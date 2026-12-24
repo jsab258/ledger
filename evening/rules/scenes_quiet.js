@@ -364,7 +364,8 @@ export const HAPPENS = {
     if (S.did.broke || S.did.string || cross(X, 'peart') || S.resolve.peart) return;
     S.did.stringcue = true;
     put(X, { do: 'person', who: 'peart', what: 'is stood in his doorway with a ball of string' });
-    if (!S.frank.asleep && (inStreet(X, S.frank.at) || near(X))) X.stops = true;
+    // (a man with his elbow at a window is not stopped by a ball of string)
+    if (!S.frank.asleep && (inStreet(X, S.frank.at) || near(X)) && !['ritas', 'lane'].includes(S.frank.at)) X.stops = true;
   },
   stringEnds(X) {
     X.S.did.stringover = true;

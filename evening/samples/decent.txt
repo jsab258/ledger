@@ -12,6 +12,10 @@ SHEILA DUNN: I count at a quarter past five tomorrow. Be stood here.
     FRANK: Don't miss your bus, Mrs Dunn.
 SHEILA DUNN (does up her top button): Turn that fire off when you go up. It eats.
 Sheila goes for her bus.
+PAULINE KITCHING (through the hatch, one earphone off): Eighteen, is it? I heard. ... She counts it
+tomorrow, and the landlord's woman comes for it Friday at ten. It's three pounds a fare, car two,
+and I've had two ring all day. Rita Welburn lends, over the road, if you've anything to leave with
+her. ... Not you, Kevin, you've left her everything.
 
 Wed 17.13
 A knuckle on glass, across the road. An old woman at her window. She points at him, and then at her
@@ -75,7 +79,7 @@ Wed 18.10
 RITA WELBURN: Three pounds. There's the slippers, look. She puts them out so the cabs can find her.
 Goodnight, Mr Nowak.
 She goes in by the back. Somebody has the television on.
-In his pocket: seven pounds. The rent wants eleven pounds more.
+In his pocket: seven pounds, towards the eighteen for the rent. That leaves eleven pounds to find.
 
 Wed 18.28
 DARREN MILNER (out of the dark by the phone box with his collar up): Mr Nowak. So listen, that was
@@ -118,6 +122,9 @@ ADA VANE: Mr Nowak. The kettle's cold.
 ADA VANE: Everything that goes past. It isn't much, most nights.
     FRANK: Mind the cold, Mrs Vane.
 ADA VANE: Goodnight, Mr Nowak.
+
+Wed 20.05
+Mr Peart is stood in his shop doorway with a ball of string, looking up the street and down it.
 
 Wed 20.09
 Laverack's, shut. It smells of bleach and fish.
@@ -223,7 +230,7 @@ pane.
     FRANK: There's four now. You'll have the rest.
 RITA WELBURN: Four. That's a corner of it. I'll write the other eight down where you can't see me do
 it.
-In his pocket: three pounds. The rent wants fifteen pounds more.
+In his pocket: three pounds, towards the eighteen for the rent. That leaves fifteen pounds to find.
     FRANK: Let me take the weight of that.
 RITA WELBURN (drives a nail while he holds the board): Up your end. There. People have walked past
 me all morning with their collars up.
@@ -296,17 +303,40 @@ SHEILA DUNN: Right you are, love.
 SHEILA DUNN: Is it money?
     FRANK: I'll let you get on, Mrs Dunn.
 SHEILA DUNN: Mind the bucket.
-> Talk to Sheila
 
-Thu 14.00
-SHEILA DUNN (does not stop writing): Yes, love.
-    FRANK: Tell me about Mickey's watch.
-SHEILA DUNN: I don't know where it is, love. Nobody's told me.
-    FRANK: What was he like, to work for?
-SHEILA DUNN: Thirty-one years I sat across from him. He'd start a sentence Monday and I'd have the
-end of it by Thursday.
-    FRANK: I'll let you get on, Mrs Dunn.
-SHEILA DUNN: Pull that door, it bangs.
+Thu 12.14
+Rita Welburn has turned her card round, and is coming over with her bag on her arm.
+RITA WELBURN (inside the door with her bag on her arm): They're telling me in my own shop it was the
+small hours. I sweep up at eleven, Mr Nowak, and I'm told I did it in my sleep.
+    FRANK: I've things to see to.
+RITA WELBURN: Good afternoon.
+> Talk to Pauline
+
+Thu 13.34
+PAULINE KITCHING: If it's a fare you're after, so is Terry, and he asked nicer.
+    FRANK: Is there any work going, Pauline? Anything.
+PAULINE KITCHING: There's Mr Peart's returns for the station van. A pound. ... It's what he pays,
+Kevin. ... He'll want to tell you what was in them. Do you want it?
+    FRANK: Is it busy?
+PAULINE KITCHING: It's rung more since Monday. I'm not saying why. ... Mickey's, hello? ... See?
+    FRANK: I'll do it.
+PAULINE KITCHING: Car two, out on a job. ... I've wrote it down. ... He asked for it, Kevin. You
+want to try it.
+Mr Peart's returns go to the station van in a tea chest. They are counted twice, and he is back by
+the time the kettle has boiled.
+
+Thu 14.09
+In his pocket: four pounds, towards the eighteen for the rent. That leaves fourteen pounds to find.
+
+Thu 14.12
+Ada Vane is crossing the road with her stick, and a van has stopped for her.
+ADA VANE (at the door with both hands on her stick): I'm told it was the small hours. I was in bed
+in the small hours, Mr Nowak. I expect you were.
+    FRANK: You'd better get on.
+ADA VANE: Mind how you go.
+
+Thu 15.44
+Pauline Kitching and Sheila Dunn are stood close together, talking.
 
 Thu 16.00
 PAULINE KITCHING (leans out of the hatch with one earphone on): Car two, are you doing anything?
@@ -324,14 +354,15 @@ now getting my door for me and I thought, well.
 BRENDA LAVERACK: If you ask me he'd a van. You'd want a van, for that.
 > Take her up there steady
 BRENDA LAVERACK: Ooh, very nice. I feel like the Lord Mayor.
+> Laugh.
+BRENDA LAVERACK: That's it. You've a nice laugh. I'd not known you had one in there.
     FRANK: Who told you that?
 BRENDA LAVERACK: Ada Vane! Who do you think? And I'd have had it anyway by dinner, off three other
 people, and they'd none of them have got it right.
-> Laugh.
-BRENDA LAVERACK: That's it. You've a nice laugh. I'd not known you had one in there.
-    FRANK: It wasn't like that. It was one pane, and one watch.
-BRENDA LAVERACK: So it was you, then. I'd got a face all ready for you saying it wasn't, and now I
-don't know what to do with it.
+    FRANK: It was me, Brenda.
+BRENDA LAVERACK (puts her shoe down on the floor of the car): You never. ... You're telling me that?
+Me? You know I can't, I'll burst, I've a shop. ... Why did you? No, don't. Tell me tomorrow. Let me
+get this one out first.
 > Drive.
 BRENDA LAVERACK: I'll shut up for a bit. I will. Watch me.
 
@@ -339,7 +370,7 @@ Thu 16.25
 BRENDA LAVERACK: Three pounds, and there's a bit of haddock in that paper for your tea. It's this
 morning's. I'll be an hour, don't wait, he likes to talk.
 A brass plate by a green door. It takes her a while to get to it.
-In his pocket: six pounds. The rent wants twelve pounds more.
+In his pocket: seven pounds, towards the eighteen for the rent. That leaves eleven pounds to find.
 
 Thu 17.03
 Mickey's. The counter, the photograph, the board with two cars chalked on it: one says KEVIN and two
@@ -347,8 +378,8 @@ says NEPHEW. Sheila is at her desk. Pauline is on the radio. Ron is out on the r
 
 Thu 17.15
 SHEILA DUNN (turns the wireless down): That's quarter past. On the counter, love, notes this side
-and coins that side. ... Six pounds. I make it that twice.
-SHEILA DUNN: Six pounds. It wants eighteen. You're twelve pounds short, and the woman with the
+and coins that side. ... Seven pounds. I make it that twice.
+SHEILA DUNN: Seven pounds. It wants eighteen. You're eleven pounds short, and the woman with the
 clipboard comes at ten.
 SHEILA DUNN: Rita Welburn, for glass. She'll tell me what, to the penny.
 SHEILA DUNN: Mr Peart knows. Whoever's bought a paper today knows.
@@ -364,17 +395,19 @@ pounds. Then a line with nothing on it. Do I leave it like that, or does somethi
 Behind the glass Pauline has taken one earphone off.
 Ron is near enough to have heard that.
 SHEILA DUNN (writes it, and blots it): If you like. It's only ink.
+SHEILA DUNN (writes it, and blots it): 'Nowak, F. One window.' ... There. That's the first line in
+here that's all your own.
 SHEILA DUNN (takes car two's key off its nail and drops it in the envelope with the landlord's name
 on): She'll want something to hold, that woman, if she can't have her eighteen. So it's this. You'll
 be walking, love, while it's made up.
 Pauline gets up from the radio and rubs car two off the board with her sleeve. There is one car on
 it.
-SHEILA DUNN (her coat again, the same button): That's the bus. I'll be in at half past eight. Turn
-that fire off.
+SHEILA DUNN: Good night, love. ... I'm in at half past eight, and so are you.
 
 THE LEDGER
   Wed 17.00  Eighteen pounds, by Friday. Sheila counts Thursday, quarter past five.
   Wed 17.00  ~~Darren Milner, twenty-two pounds. On the rank, half past six.~~
+  Wed 17.00  Three pounds a fare, and Pauline has not got six of them. Rita Welburn lends.
   Wed 17.17  Tea, at Ada Vane's. After the fare, before half past eight.
   Wed 18.10  Drove Rita Welburn to Fairview. Three pounds. She is out till eleven; told him and Darren Milner.
   Wed 18.28  Darren Milner says nobody is in at Rita's till eleven. He would give nine pounds for Mickey's watch.
@@ -410,11 +443,16 @@ THE LEDGER
   Thu 11.00  Danny Cammack came. The lad had told him about the window.
   Thu 11.00  Told Danny Cammack it was him.
   Thu 11.00  Pushed Danny Cammack's twenty back.
+  Thu 12.14  Rita Welburn said to his face what is going round.
+  Thu 13.34  Took Mr Peart's returns to the station van. One pound.
+  Thu 14.12  Ada Vane said to his face what is going round.
+  Thu 15.44  (pencil) Pauline and Sheila, heads together.
   Thu 16.00  Brenda Laverack told it to him in his own car, not quite as it was.
   Thu 16.00  Brenda Laverack has it, from Ada Vane. So has everybody she serves.
   Thu 16.00  Told Brenda it was him.
   Thu 16.25  Drove Brenda Laverack to Fairview. Three pounds.
-  Thu 17.15  £12 short.
+  Thu 17.15  £11 short.
   Thu 17.15  Told Sheila it was him.
   Thu 17.15  Wednesday, in Sheila's book: 'One window, Welburn's. F. Nowak.'
+  Thu 17.15  Sheila asked was it him. He said yes.
   Thu 17.15  Car two's key went in the landlord's envelope, against what is missing.

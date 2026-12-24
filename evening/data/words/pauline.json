@@ -354,6 +354,9 @@
   {"id":"pauline.count.writes.lie.1","b":"count.writes.lie","t":"I'll put 'no', car two. ... I'm putting what he said, Kevin. I'm not putting what you said."},
   {"id":"pauline.count.writes.silence.1","b":"count.writes.silence","t":"I'll put a dash. That's what you put when nobody answers."},
   {"id":"pauline.count.writes.named.1","b":"count.writes.named","t":"I'll put that, car two. ... I'm not reading it out, Kevin."},
-  {"id":"pauline.count.last.true.1","b":"count.last.true","t":"Night night, car two."}
+  {"id":"pauline.count.last.true.1","b":"count.last.true","t":"Night night, car two."},
+  {"id":"pauline.count.asks.back.1","b":"count.asks.back","d":"turns the rent book over to look","t":"It doesn't say what I'm to do if you ask me things, car two. It just says was it him."},
+  {"id":"pauline.ask.ms.1","b":"ask.ms","t":"That's your uncle, car two. M.S. ... It wasn't short for anything else, Kevin. We asked him."},
+  {"id":"pauline.ask.tenoclock.1","b":"ask.tenoclock","if":"tenoclock thu","t":"You took her out at ten. I'd have known that engine going anywhere, only I was at home in my bath. ... Kevin rang me. He said, he's back."}
  ]
 }

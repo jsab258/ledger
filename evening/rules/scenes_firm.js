@@ -229,30 +229,38 @@ function countAnswer(X, A) {
     }
     const as = { truth: 'true', excuse: 'true', right: 'true', yes: 'true', deny: 'lie', no: 'lie', nope: 'lie', blame: 'named', blank: 'silence', nothing: 'silence', leave: 'silence', unsure: 'silence' }[A.act];
     if (as) return void closes(X, as, A.about);
-    // she asks once. Whatever else he says to it is not an answer, and that is written too
+    // she asks once. A question back she lets him have, and whatever he says after that is his answer, if it is none
+    if (!c.back && has(X, who, 'count.asks.back')) {
+      c.back = true;
+      return void sayFirst(X, who, ['count.asks.back']);
+    }
     return void closes(X, 'silence');
   }
   if (c.step === 'stops') {
     const as = { yes: 'yes', promise: 'yes', no: 'no', nope: 'no', later: 'unsure', unsure: 'unsure', leave: 'unsure', nothing: 'unsure' }[A.act];
-    if (as || t_(X).n > c.asked + 1) return void stays(X, as || 'unsure');
+    if (!as && !c.back) {
+      c.back = true;
+      return void sayFirst(X, who, ['count.stops.back']);
+    }
+    return void stays(X, as || 'unsure');
   }
   generic(X, who, A);
 }
-const t_ = (X) => X.S.talk;
 // She holds something of what he did, and he has not told her himself.
 const holdsDeed = (X, who) => heldBy(X.S, who).some((h) => ['window', 'blow', 'wire'].includes(h.kind) && h.how !== 'guess');
 // Once, and plainly. Whoever has a deed of his in her book asks was it him; whoever has not asks is he stopping.
 function asksOnce(X) {
   const S = X.S, c = S.count, who = c.teller, hers = person(X, who).did;
   if (S.over) return;
-  c.asked = S.talk ? S.talk.n : 0;
   if (holdsDeed(X, who)) {
     if (hers.owned || hers.ownedblow) return void closes(X, 'true', null, true);
     c.step = 'asks';
+    S.did.sheasks = true;
     return void sayFirst(X, who, ['count.asks']);
   }
   if (!has(X, who, 'count.stops')) return void ends(X);
   c.step = 'stops';
+  S.did.shestops = true;
   sayFirst(X, who, ['count.stops']);
 }
 // What she writes, what she does about it, and the last thing she says. It is weighed against what she holds: whether she

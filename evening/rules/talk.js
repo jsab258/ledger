@@ -90,8 +90,13 @@ export function typed(X, text) {
   // the very next thing he says may be a bare no to it; later in the same talk it has to be said what is taken back
   if (t.undo && !t.maybe && ((t.undoAt === t.n && saysAll(s, R.meansNo)) || takesBack(s, R, X.N))) return void answer(X, act('notmeant'));
   if (!t.job && jobNow(X) && ['ron', 'pauline'].includes(t.who) && S.did['offered:' + jobNow(X)] && takesOn(text, R, R.jobNames[jobNow(X)])) t.job = jobNow(X);
+  // what he said last was meant to hurt, and he says that he did not mean it: that is what it is to be sorry
+  if (takesBack(s, R, X.N) && R.unsaid.includes(t.lastAct)) return void answer(X, act('sorry'));
+  // a yes and a no to the same thing in one breath is neither: he is asked what he said, and nothing of it is kept
+  if (R.conflicts.some(([a, b]) => says_(text, a) && says_(text, b))) return void answer(X, act('lost'));
   if (t.job && (yes || takesOn(text, R, R.jobWords))) return void answer(X, act('yes'));
   const A = made(X, partsWay(read(text, X.S, X.D), text, R), text);
+  if (t.mode === 'count' && (S.did.sheasks || S.did.shestops)) A.unsure = false; // she has asked him plainly, and this is his answer to that
   // asked did he mean it, he says it again, or says that he does: then he means it
   if (t.maybe && !R.costNot.some((w) => s.includes(' ' + w + ' ')) && (A.act === t.maybe.act || (!text.includes('?') && R.confirms.some((w) => s.startsWith(' ' + w + ' '))))) return void answer(X, act('meant'));
   hearsOf(X, text);
@@ -105,6 +110,7 @@ export function typed(X, text) {
 const takesBack = (s, R, N) => R.takesBack.some((p) => s.startsWith(' ' + p + ' ') || (s.includes(' ' + p + ' ') && s.trim().split(' ').length <= p.split(' ').length + N.talk.read.fewEnough));
 // He takes the work: said in any part of it that asks nothing and has no not in it.
 const takesOn = (text, R, list) => plainly(text, list, R);
+const says_ = (text, list) => text.split(/[.?!,;:]+|\s+but\s+/i).some((x) => { const s = plain(x); return list.some((p) => s.endsWith(' ' + p + ' ')); });
 // A word of parting anywhere in what he says, and nothing asked in it, is a parting, whatever else he puts round it.
 function partsWay(A, text, R) {
   const s = plain(text);
@@ -144,6 +150,7 @@ export function answer(X, given) {
   }
   if (A.words && !A.asked) put(X, { do: 'say', who: 'frank', to: t.who, text: A.words, aloud: 'talk' });
   t.said = A.words || null;
+  t.lastAct = A.act;
   t.about = A.about || null;
   if (A.act === 'ask' && X.D.words.reading.speaksOf.includes(A.about)) t.whom = A.about;
   if (A.act === 'deny') for (const k of heard(X, t.said)) S.did['saidto:' + t.who + ':' + k] = true; // what he said it was, kept for when it comes up again
@@ -193,7 +200,10 @@ export function generic(X, who, given) {
   }
   if (A.act === 'leave') {
     // in the car he has said goodbye before they are there
-    sayFirst(X, who, (m === 'ride' && !A.id && !S.did.onfoot && X.D.words.reading.bids.some((p) => plain(A.words || '').includes(' ' + p + ' ')) ? ['ride.notyet'] : []).concat([m + '.bye', 'bye']));
+    const byes = (m === 'ride' && !A.id && !S.did.onfoot && X.D.words.reading.bids.some((p) => plain(A.words || '').includes(' ' + p + ' ')) ? ['ride.notyet'] : []).concat([m + '.bye', 'bye']);
+    // somebody who has said goodbye once can say it again
+    if (byes.some((b) => has(X, who, b))) sayFirst(X, who, byes);
+    else sayOneOf(X, who, ['bye']);
     return void endTalk(X);
   }
   if (A.act === 'hit' || A.act === 'shove') {

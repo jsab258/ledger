@@ -421,6 +421,10 @@
   {"id":"sheila.count.last.unsure.1","b":"count.last.unsure","t":"Good night, love. It'll keep while Friday."},
   {"id":"sheila.count.key.1","b":"count.key","d":"takes a key off her ring and pushes it over the page","t":"That's the drawer. There's two keys, and I've got the other, so I'll know."},
   {"id":"sheila.alibi.yes.1","b":"alibi.yes","t":"In bed. That'd do it. That fits what I was told. ... I'll have to see was I told right.","c":"k:window"},
-  {"id":"sheila.alibi.no.1","b":"alibi.no","t":"I've got an hour for that window, love, and it's not that one.","c":"k:window"}
+  {"id":"sheila.alibi.no.1","b":"alibi.no","t":"I've got an hour for that window, love, and it's not that one.","c":"k:window"},
+  {"id":"sheila.count.asks.back.1","b":"count.asks.back","d":"does not pick the pencil up","t":"I've asked you mine, love. You can have yours after."},
+  {"id":"sheila.count.stops.back.1","b":"count.stops.back","t":"That's not what I asked, love. ... I'd sooner you did than didn't."},
+  {"id":"sheila.count.tenoclock.1","b":"count.tenoclock","if":"tenoclock","d":"turns back a page, and lays her hand flat on it","t":"There's four miles on car two that I've no fare for, ten o'clock last night. ... I've written 'paper'."},
+  {"id":"sheila.ask.ms.1","b":"ask.ms","t":"That's him, love. Michael Suddaby. He'd not have it written out in full, he said it looked like a summons."}
  ]
 }

@@ -350,6 +350,7 @@
   {"id":"ron.matter.nights.1","b":"matter.nights","t":"You asked where he went, boss. I've asked on the quay. There's a feller mends nets says he'd stand at the end with his lamps off, ten while eleven. He weren't meeting nobody. He'd just stand."},
   {"id":"ron.matter.none.1","b":"matter.none","t":"You've not asked, boss. Where he went, or owt. ... Folk thought you'd ask."},
   {"id":"ron.alibi.yes.1","b":"alibi.yes","t":"Aye, boss. I'd shut the door."},
-  {"id":"ron.alibi.no.1","b":"alibi.no","d":"looking at the water","t":"Aye, boss. If you like.","p":-1}
+  {"id":"ron.alibi.no.1","b":"alibi.no","d":"looking at the water","t":"Aye, boss. If you like.","p":-1},
+  {"id":"ron.matter.tenoclock.1","b":"matter.tenoclock","t":"You went at ten, boss. I'd me hand up to him before I'd thought."}
  ]
 }

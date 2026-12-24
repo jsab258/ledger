@@ -154,5 +154,6 @@
    ]
   }
  },
- "finds": ["desk", "photo", "daybook", "otherbook", "room"]
+ "finds": ["desk", "photo", "daybook", "otherbook", "room"],
+ "quayend": { "from": 1310, "until": 1395 }
 }

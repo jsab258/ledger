@@ -24,6 +24,10 @@ SHEILA DUNN: There's a washer in the tin and a Danish coin. You're welcome to go
     FRANK: Don't miss your bus, Mrs Dunn.
 SHEILA DUNN (does up her top button): Turn that fire off when you go up. It eats.
 Sheila goes for her bus.
+PAULINE KITCHING (through the hatch, one earphone off): Eighteen, is it? I heard. ... She counts it
+tomorrow, and the landlord's woman comes for it Friday at ten. It's three pounds a fare, car two,
+and I've had two ring all day. Rita Welburn lends, over the road, if you've anything to leave with
+her. ... Not you, Kevin, you've left her everything.
 
 Wed 17.13
 A knuckle on glass, across the road. An old woman at her window. She points at him, and then at her
@@ -91,6 +95,9 @@ Wed 19.38
 RON KIRBY: That lad's been stood at that box since dinner, boss. He's gone blue.
     FRANK: Right, Ron.
 RON KIRBY: Boss.
+
+Wed 20.05
+Mr Peart is stood in his shop doorway with a ball of string, looking up the street and down it.
 
 Wed 20.46
 RON KIRBY: She's left a note on the spike, boss. Brenda's boxes, for Fairview. Two pound. I'll lift
@@ -264,6 +271,41 @@ Mr Peart is in the phone box, with the door pulled to.
 Thu 11.51
 Mr Peart comes out of the phone box and does not look round.
 
+Thu 12.14
+PAULINE KITCHING (one earphone off): Kevin's just had a fare tell him it was the small hours, that
+window. ... I know, Kevin. ... He wants to know were you in, car two. He says he doesn't, but he
+does.
+> Shove
+Ada Vane, at her window, again. She takes her spectacles off, and wipes them, and puts them on.
+Mr Peart again, half behind the curtain.
+Ron does not turn round.
+Her chair goes over.
+PAULINE KITCHING (the headset round her neck, her hand up to her ear): All cars. ... No. Nothing. As
+you were. ... Get away from this desk.
+Ada Vane's door opens. She has her coat on over her apron.
+
+Thu 12.35
+She is banging on Mr Peart's door with the flat of her hand.
+
+Thu 12.41
+Through the blind there are two people in Mr Peart's shop.
+
+Thu 12.44
+Mr Peart comes out of his shop door in his slippers, and sets off for the phone box.
+
+Thu 12.59
+Mr Peart is in the phone box, with the door pulled to.
+
+Thu 13.05
+Mr Peart comes out of the phone box and does not look round.
+
+Thu 14.12
+Ada Vane is crossing the road with her stick, and a van has stopped for her.
+ADA VANE (at the door with both hands on her stick): I've had three people tell me today what
+happened to that window. I didn't put them right. I only wondered whether you had.
+    FRANK: You'd better get on.
+ADA VANE: Mind how you go.
+
 Thu 14.30
 BRIAN HAIGH (in his own mackintosh over his uniform trousers, unshaven): I should be in my bed. Mrs
 Vane's given it to the day man, all of it, with your name in it, and he's got me up to fetch you.
@@ -300,6 +342,14 @@ PAULINE KITCHING: Last thing, car two. She says there's a line for Wednesday wit
 What goes there? Go ahead.
     FRANK: Put: went out for some air.
 PAULINE KITCHING: ... with nothing after it. There. That's wrote.
+PAULINE KITCHING (reads it with her glasses pushed up): She's left me one thing to ask you, car two.
+She's wrote it on the back of the rent book. ... 'Was it him?' That's all it says.
+    FRANK: I shouldn't have shoved you.
+PAULINE KITCHING (turns the rent book over to look): It doesn't say what I'm to do if you ask me
+things, car two. It just says was it him.
+    FRANK: No. It wasn't me.
+PAULINE KITCHING: I'll put 'no', car two. ... I'm putting what he said, Kevin. I'm not putting what
+you said.
 PAULINE KITCHING (takes car two's key off its nail with two fingers): She's wrote it down here what
 I've to do if it's short. I've to put your key in with it. ... No, Kevin, he's not. He's walking.
 Pauline gets up from the radio and rubs car two off the board with her sleeve. There is one car on
@@ -309,6 +359,7 @@ PAULINE KITCHING: Half past five. I've three lights on. Go and see how she is, c
 THE LEDGER
   Wed 17.00  Eighteen pounds, by Friday. Sheila counts Thursday, quarter past five.
   Wed 17.00  Darren Milner, twenty-two pounds. On the rank, half past six.
+  Wed 17.00  Three pounds a fare, and Pauline has not got six of them. Rita Welburn lends.
   Wed 17.17  Tea at Ada Vane's. Mickey's chair. She can see the whole street from it.
   Wed 18.05  Let Rita Welburn's fare go. She took the bus.
   Wed 18.16  Darren Milner says nobody is in at Rita's till eleven. He would give nine pounds for Mickey's watch.
@@ -339,6 +390,9 @@ THE LEDGER
   Thu 11.00  Danny Cammack came. Rita rang him. He does not know which of two.
   Thu 11.00  Hit Danny Cammack.
   Thu 11.00  Danny Cammack's twenty is on the counter. Nobody has picked it up.
+  Thu 12.14  Pauline said to his face what is going round.
+  Thu 12.14  Shoved Pauline.
+  Thu 14.12  Ada Vane said to his face what is going round.
   Thu 14.30  The constable came back. It is signed, with his name in it.
   Thu 14.30  Somebody has signed for it. The constable would not say who.
   Thu 14.30  Fetched by the constable for what he did this morning. Station. Back by five.
@@ -346,4 +400,5 @@ THE LEDGER
   Thu 17.15  Left Danny Cammack's twenty for him to fetch.
   Thu 17.15  £14 short.
   Thu 17.15  Wednesday, in Sheila's book: 'Went out for some air.'
+  Thu 17.15  Sheila asked was it him. He said no.
   Thu 17.15  Car two's key went in the landlord's envelope, against what is missing.

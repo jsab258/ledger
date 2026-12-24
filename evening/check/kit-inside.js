@@ -24,12 +24,14 @@ function list() {
   return l;
 }
 const book = () => ['WHAT IS OPEN', ...ledgerText(K.S, D).filter((x) => x.page === 'open').map((x) => '  ' + (x.struck ? '(struck through) ' : '') + x.text), 'WHAT HAS BEEN', ...ledgerText(K.S, D).filter((x) => x.page !== 'open').map((x) => '  ' + x.time + '  ' + (x.ink ? '' : '(pencil) ') + (x.struck ? '(struck through) ' : '') + x.text)].join('\n');
+// with nothing to press in a talk but his hands, they have numbers of their own: a 1 that was meant for the street strikes nobody
+const first = () => (mode === 'type' && K.S.talk ? 91 : 1);
 function menu_() {
   const S = K.S;
   if (S.over) return;
   print('');
   if (S.talk && mode === 'type') print('Things on the page he could say (you do not press them this time, you type your own):\n' + K.offer.talk.filter((c) => !c.hands).map((c) => '     - ' + c.says).join('\n'));
-  print(list().map(([t], i) => `  ${i + 1}. ${t}`).join('\n') + (S.talk ? (mode === 'type' ? '\n  or type what he says' : '\n  or type what he says, in your own words') : '\n  or type what he says or does') + '\n  ' + purseText(S, D, G));
+  print(list().map(([t], i) => `  ${i + first()}. ${t}`).join('\n') + (S.talk ? (mode === 'type' ? '\n  or type what he says' : '\n  or type what he says, in your own words') : '\n  or type what he says or does') + '\n  ' + purseText(S, D, G));
   print('  (the Ledger, his notebook, lies beside this: ./evening ' + name + ' ledger)');
   if (K.owes) print('\n[Next time put your mark for that last answer first: y it fits what you said, b beside the point, a it did not understand you or asked what you mean, w something happened that you did not want]');
 }
@@ -45,7 +47,7 @@ function start(seed) {
 function move(said, mark) {
   const t = said.trim(), m = t.match(/^(run )?(\d+)$/), l = list(), was = K.S;
   let action = null;
-  if (m && l[Number(m[2]) - 1]) action = Object.assign({}, l[Number(m[2]) - 1][1], m[1] ? { run: true } : {});
+  if (m && l[Number(m[2]) - first()]) action = Object.assign({}, l[Number(m[2]) - first()][1], m[1] ? { run: true } : {});
   else if (!m && t) action = (typeof wayTyped === 'function' && wayTyped(t, K.S, D, G)) || { say: t };
   if (!action) return void print('  (There is no such number.)');
   if (K.owes) put_({ mark, n: K.n });

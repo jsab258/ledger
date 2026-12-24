@@ -1,4 +1,4 @@
-New spoken lines since 17a67e6, the commit the voices are recorded from. 454 of them; every other line of that commit stands letter for letter, but for the few named next (node check/frozen.mjs).
+New spoken lines since 17a67e6, the commit the voices are recorded from. 723 of them; every other line of that commit stands letter for letter, but for the few named next (node check/frozen.mjs).
 Each row: the name for the recording, who says it, how it is meant, and the words. What stands in braces is filled in play. Three dots are a pause.
 
 Other words than in 17a67e6: 
@@ -12,478 +12,800 @@ haigh.glass.open.9 -> haigh.glass.open.11	Now then, Mr Nowak. I was sat in there
 haigh.knock.adds.6 -> haigh.knock.adds.7	Before you do. I'm told you asked for me not to be rung. Well, you'll have gathered.
 haigh.afternoon.adds.21 -> haigh.afternoon.adds.23	I had my word with {of}, like you said I should. It was a short one. ... I felt a bit of a fool, sir.
 
+
+1. FIRST: the scenes. The openings, the quiet hours, what comes back on the Thursday, Sheila's question and her last sentence. 293 lines.
+
 SHEILA DUNN (53)
-sheila.count.card.1	Sheila Dunn	count.card	And two pounds of that came from Esbjerg with a pin in it. ... I've ruled a line under that man every New Year since 1986. I'll have to find the page.
-sheila.count.stood.1	Sheila Dunn	count.stood	Ron says you stood out with him last night. I asked him what about. He said, about twenty-five minutes.
-sheila.count.ticket.1	Sheila Dunn	count.ticket	Ron's told me about his ticket. He took his cap off to do it, and then he'd nowhere to put it.
-sheila.count.ticket.2	Sheila Dunn	count.ticket	I'd a word with Ron about that ticket. I said, you could have asked me. He said, asked you what?
-sheila.count.lesson.1	Sheila Dunn	count.lesson	Ron's been up and down that quay in first gear. ... He's asked me what a licence costs.
-sheila.count.set.1	Sheila Dunn	count.set	Pauline had twenty minutes to herself dinner time. She came back and told me what was in the sandwich.
-sheila.count.set.2	Sheila Dunn	count.set	Kevin sat an hour at that station and never had a fare. One of Danny Cammack's was stood there before him. Somebody'd told them where to stand.
-sheila.count.set.3	Sheila Dunn	count.set	That set was left with nobody on it. I've nine rings down here and not a name to one of them.
-sheila.count.knows.brick.1	Sheila Dunn	count.knows.brick	And I'm told you were stood outside Rita's last night with half a brick, and that you never threw it. ... I've looked. I've nothing to put that under.
-sheila.count.knows.brick.2	Sheila Dunn	count.knows.brick	And you've sent Danny Cammack word by Darren Milner that it was you stopped him at Rita's. I'd have liked to hear what was left of it when it got there.
-sheila.tail.who.1	Sheila Dunn	tail.who	I'd want it in writing before I said who, love.
-sheila.tail.when.1	Sheila Dunn	tail.when	I couldn't give you a date, love. And I like a date.
-sheila.tail.where.1	Sheila Dunn	tail.where	I couldn't tell you where, love. I go to work and I go home.
-sheila.tail.why.1	Sheila Dunn	tail.why	There's no column for why, love.
-sheila.tail.how.1	Sheila Dunn	tail.how	Don't ask me how, love. I only see what it comes to.
-sheila.tail.what.1	Sheila Dunn	tail.what	I couldn't tell you what, love. It never came through this book.
-sheila.tail.him.1	Sheila Dunn	tail.him	You'd have to ask him that, love. He'd not tell you, but you'd have asked.
-sheila.tail.him.2	Sheila Dunn	tail.him	He never said, love, and I never asked him twice.
-sheila.tail.her.1	Sheila Dunn	tail.her	You'd have to ask her that, love. I've enough with ours.
-sheila.tail.you.1	Sheila Dunn	tail.you	I might, love. It'd depend who was adding up.
-sheila.tail.you.2	Sheila Dunn	tail.you	What a thing to ask a woman with a pen in her hand.
-sheila.tail.yours.1	Sheila Dunn	tail.yours	There's not much to tell, love. It's a bus and a walk and a cat.
-sheila.tail.me.1	Sheila Dunn	tail.me	That's for you to settle, love. I only want telling which.
-sheila.tail.can.1	Sheila Dunn	tail.can	Not now, love. I've a column open.
-sheila.tail.can.2	Sheila Dunn	tail.can	I'll see. ... That's not a yes, love.
-sheila.tail.guess.1	Sheila Dunn	tail.guess	I don't guess, love. I've had thirty-one years of not guessing.
-sheila.tail.told.1	Sheila Dunn	tail.told	Well, I've heard you, love. I'll not write it down.
-sheila.tail.plan.1	Sheila Dunn	tail.plan	If you like, love. So long as it doesn't cost anything.
-sheila.tail.meant.1	Sheila Dunn	tail.meant	I meant it as I said it, love.
-sheila.ask.miss.1	Sheila Dunn	ask.miss	I still get two cups out. I've stopped pouring the one.
-sheila.ask.family.1	Sheila Dunn	ask.family	There's a cat, love. He'd sooner I was out.
-sheila.feel.1	Sheila Dunn	feel	It was a Tuesday, love. You get on.
-sheila.ask.takeit.1	Sheila Dunn	ask.takeit	I'd want to know what it was for, love, before I spent it. I'd want that in writing, and he doesn't write.
-sheila.ask.hisprice.1	Sheila Dunn	ask.hisprice	He'll not say, love. He'll say a day, and then it'll be a day he wants the car.
-sheila.ask.left.1	Sheila Dunn	ask.left	He wanted his name on that board. Mickey said he'd think about it, and Mickey was a slow thinker.
-sheila.ask.whyowe.1	Sheila Dunn	ask.whyowe	Boots, mostly. One of them wanted a suit to be buried in, and then he got better.
-sheila.ask.heardmeans.1	Sheila Dunn	ask.heardmeans	Darren hears things, love. If it was a good one Mickey'd knock him two pounds off. I never knew what to write it under.
-sheila.ask.bed.1	Sheila Dunn	ask.bed	It's the one lease, love. The shop, and the bed over it.
-sheila.ask.letter.1	Sheila Dunn	ask.letter	The page was blank, love. I looked.
-sheila.ask.room.1	Sheila Dunn	ask.room	It's how he left it, love. I've had the sheets off, and that's all I've had off.
-sheila.rent.have.1	Sheila Dunn	rent.have	I've got it here, love. I've my hand on it.
-sheila.rent.early.1	Sheila Dunn	counts it onto the open page, notes and then coins; rent.early	Eighteen. ... I'll write it in now, before you've had time to think about it. You can still be stood here at quarter past five.
-sheila.rent.part.1	Sheila Dunn	rent.part	Keep it while it's all there, love. I can't rule half a line.
-sheila.rent.again.1	Sheila Dunn	rent.again	You've paid it, love. It's there, with the time by it.
-sheila.count.paidearly.1	Sheila Dunn	count.paidearly	That's yours, then. The eighteen went in the book when you gave it me, and it's still in it. I've looked twice.
-sheila.count.coal.1	Sheila Dunn	count.coal	There's a bag of coal gone out of the yard. It was always down as sundries. ... I've left it as sundries.
-sheila.ask.photo.1	Sheila Dunn	ask.photo	He'd not stand still for it, love. That's the third one I took, and his eyes are shut in all of them.
-sheila.evening.first.2	Sheila Dunn	at the window of car two, her coat on, one glove; evening.first	Wind that down, love. ... I'd have had this out with your uncle, and he's dead. It's your name on the letter now, so it's you I tell. You've had his keys since Monday, and this is what's on the other end of them.
-sheila.evening.open.2	Sheila Dunn	has the day book open on the roof of the car, and reads it to him down the side; evening.open	Rent. Forty-five a week. There's twenty-seven in the tin and there's no more coming. That leaves eighteen pounds, love, by Friday, or the landlord changes that lock.
-sheila.evening.page.2	Sheila Dunn	turns up a second book from under the first; evening.page	And there's people owe us. Five of them, and four I'll not see before Christmas. Darren Milner's the one with legs. Twenty-two pounds. He comes by here at half past six, and he'll not have it.
-sheila.evening.when.2	Sheila Dunn	evening.when	I count tomorrow. Quarter past five, in there, at my counter. What you've got is what there is.
-sheila.ask.coal.1	Sheila Dunn	ask.coal	V's Ada Vane, love. A bag, every Thursday. She thinks nobody knows, so I've never said it.
-sheila.ask.salt.1	Sheila Dunn	ask.salt	He told me it was the puddle by the pump. ... There's no pump, love.
+sheila.count.card.1	Sheila Dunn	at Sheila's count on Thursday (card)	And two pounds of that came from Esbjerg with a pin in it. ... I've ruled a line under that man every New Year since 1986. I'll have to find the page.
+sheila.count.stood.1	Sheila Dunn	at Sheila's count on Thursday (stood)	Ron says you stood out with him last night. I asked him what about. He said, about twenty-five minutes.
+sheila.count.ticket.1	Sheila Dunn	at Sheila's count on Thursday (ticket)	Ron's told me about his ticket. He took his cap off to do it, and then he'd nowhere to put it.
+sheila.count.ticket.2	Sheila Dunn	at Sheila's count on Thursday (ticket)	I'd a word with Ron about that ticket. I said, you could have asked me. He said, asked you what?
+sheila.count.lesson.1	Sheila Dunn	at Sheila's count on Thursday (lesson)	Ron's been up and down that quay in first gear. ... He's asked me what a licence costs.
+sheila.count.set.1	Sheila Dunn	at Sheila's count on Thursday (set)	Pauline had twenty minutes to herself dinner time. She came back and told me what was in the sandwich.
+sheila.count.set.2	Sheila Dunn	at Sheila's count on Thursday (set)	Kevin sat an hour at that station and never had a fare. One of Danny Cammack's was stood there before him. Somebody'd told them where to stand.
+sheila.count.set.3	Sheila Dunn	at Sheila's count on Thursday (set)	That set was left with nobody on it. I've nine rings down here and not a name to one of them.
+sheila.count.knows.brick.1	Sheila Dunn	at Sheila's count on Thursday (knows brick)	And I'm told you were stood outside Rita's last night with half a brick, and that you never threw it. ... I've looked. I've nothing to put that under.
+sheila.count.knows.brick.2	Sheila Dunn	at Sheila's count on Thursday (knows brick)	And you've sent Danny Cammack word by Darren Milner that it was you stopped him at Rita's. I'd have liked to hear what was left of it when it got there.
+sheila.rent.have.1	Sheila Dunn	he hands over the rent before the count (have)	I've got it here, love. I've my hand on it.
+sheila.rent.early.1	Sheila Dunn	counts it onto the open page, notes and then coins; he hands over the rent before the count (early)	Eighteen. ... I'll write it in now, before you've had time to think about it. You can still be stood here at quarter past five.
+sheila.rent.part.1	Sheila Dunn	he hands over the rent before the count (part)	Keep it while it's all there, love. I can't rule half a line.
+sheila.rent.again.1	Sheila Dunn	he hands over the rent before the count (again)	You've paid it, love. It's there, with the time by it.
+sheila.count.paidearly.1	Sheila Dunn	at Sheila's count on Thursday (paidearly)	That's yours, then. The eighteen went in the book when you gave it me, and it's still in it. I've looked twice.
+sheila.count.coal.1	Sheila Dunn	at Sheila's count on Thursday (coal)	There's a bag of coal gone out of the yard. It was always down as sundries. ... I've left it as sundries.
+sheila.ask.photo.1	Sheila Dunn	asked about the photograph	He'd not stand still for it, love. That's the third one I took, and his eyes are shut in all of them.
+sheila.evening.first.2	Sheila Dunn	at the window of car two, her coat on, one glove; the opening, Sheila at the window of car two (first)	Wind that down, love. ... I'd have had this out with your uncle, and he's dead. It's your name on the letter now, so it's you I tell. You've had his keys since Monday, and this is what's on the other end of them.
+sheila.evening.open.2	Sheila Dunn	has the day book open on the roof of the car, and reads it to him down the side; the opening, Sheila at the window of car two	Rent. Forty-five a week. There's twenty-seven in the tin and there's no more coming. That leaves eighteen pounds, love, by Friday, or the landlord changes that lock.
+sheila.evening.page.2	Sheila Dunn	turns up a second book from under the first; the opening, Sheila at the window of car two (page)	And there's people owe us. Five of them, and four I'll not see before Christmas. Darren Milner's the one with legs. Twenty-two pounds. He comes by here at half past six, and he'll not have it.
+sheila.evening.when.2	Sheila Dunn	the opening, Sheila at the window of car two (when)	I count tomorrow. Quarter past five, in there, at my counter. What you've got is what there is.
+sheila.count.asks.1	Sheila Dunn	puts the pencil down; Sheila's one question at the end of the count, plain, no reproach in it	I'll ask you a thing now, love, and I'll only ask it once. Rita's window. ... Was it you?
+sheila.count.asks.2	Sheila Dunn	puts the pencil down; Sheila's one question at the end of the count, plain, no reproach in it	I'll ask you a thing now, love, and I'll only ask it once. {blowon}. ... Was it you did that?
+sheila.count.asks.3	Sheila Dunn	puts the pencil down; Sheila's one question at the end of the count, plain, no reproach in it	I'll ask you a thing now, love, and I'll only ask it once. Ada Vane's telephone. ... Was it you?
+sheila.count.writes.true.1	Sheila Dunn	writes it, and blots it; what she writes after his answer: true, lie, silence or a name; known means that she knows better (true)	'Nowak, F. One window.' ... There. That's the first line in here that's all your own.
+sheila.count.writes.true.2	Sheila Dunn	writes it, and blots it; what she writes after his answer: true, lie, silence or a name; known means that she knows better (true)	'Nowak, F. Struck {blowon}.' ... I've not had to write that word in here before.
+sheila.count.writes.true.3	Sheila Dunn	writes it, and blots it; what she writes after his answer: true, lie, silence or a name; known means that she knows better (true)	'Nowak, F. One telephone.' I'll leave the sum while she tells me it.
+sheila.count.writes.lie.known.1	Sheila Dunn	what she writes after his answer: true, lie, silence or a name; known means that she knows better (lie)	'He says not.' ... I've written it the way you said it, love. I've left room underneath for who says different.
+sheila.count.writes.lie.unknown.1	Sheila Dunn	what she writes after his answer: true, lie, silence or a name; known means that she knows better (lie)	'Not known.' Then that's what it says. I'm glad I asked.
+sheila.count.writes.silence.1	Sheila Dunn	what she writes after his answer: true, lie, silence or a name; known means that she knows better (silence)	I'll leave the line, then. It can sit there and look at us both.
+sheila.count.writes.named.known.1	Sheila Dunn	what she writes after his answer: true, lie, silence or a name; known means that she knows better (named)	No. ... I'll not write his name, love. I'll write that you gave it me.
+sheila.count.writes.named.unknown.1	Sheila Dunn	what she writes after his answer: true, lie, silence or a name; known means that she knows better (named)	{of}. ... I've written it. I'd not have thought it, but there's a lot I'd not have thought.
+sheila.count.writes.named.unknown.2	Sheila Dunn	what she writes after his answer: true, lie, silence or a name; known means that she knows better (named)	'A man off the boats.' ... I've written it. We've had him in here before. He's done a lot, that man.
+sheila.count.last.true.1	Sheila Dunn	the very last sentence of the evening, after his answer: true, lie, silence, a name; yes, no or unsure when she asked is he stopping (true)	Good night, love. ... I'm in at half past eight, and so are you.
+sheila.count.last.lie.known.1	Sheila Dunn	the very last sentence of the evening, after his answer: true, lie, silence, a name; yes, no or unsure when she asked is he stopping (lie)	That's my bus.
+sheila.count.last.lie.unknown.1	Sheila Dunn	the very last sentence of the evening, after his answer: true, lie, silence, a name; yes, no or unsure when she asked is he stopping (lie)	Good night, love. Turn that fire off.
+sheila.count.last.silence.1	Sheila Dunn	the very last sentence of the evening, after his answer: true, lie, silence, a name; yes, no or unsure when she asked is he stopping (silence)	That's the bus, Mr Nowak.
+sheila.count.last.named.known.1	Sheila Dunn	the very last sentence of the evening, after his answer: true, lie, silence, a name; yes, no or unsure when she asked is he stopping (named)	Put the light out when you've finished.
+sheila.count.last.named.unknown.1	Sheila Dunn	the very last sentence of the evening, after his answer: true, lie, silence, a name; yes, no or unsure when she asked is he stopping (named)	Good night, love. I'll have to walk past him now, and I'll have to not look.
+sheila.count.last.named.unknown.2	Sheila Dunn	the very last sentence of the evening, after his answer: true, lie, silence, a name; yes, no or unsure when she asked is he stopping (named)	Good night, love. Lock that door after me, then.
+sheila.count.stops.1	Sheila Dunn	puts the pencil down; asks him, who has done nothing, is he staying; and what she says to his answer	I'll ask you a thing now, love, and I'll only ask it once. Are you stopping?
+sheila.count.stops.yes.1	Sheila Dunn	asks him, who has done nothing, is he staying; and what she says to his answer (yes)	Then I'll rule the page for next week. I'd not ruled it.
+sheila.count.stops.no.1	Sheila Dunn	asks him, who has done nothing, is he staying; and what she says to his answer (no)	No. ... Well. I'd sooner have it said.
+sheila.count.stops.unsure.1	Sheila Dunn	asks him, who has done nothing, is he staying; and what she says to his answer (unsure)	That's what I said when I started. I said I'd see how it went. It went thirty-one years.
+sheila.count.last.yes.1	Sheila Dunn	the very last sentence of the evening, after his answer: true, lie, silence, a name; yes, no or unsure when she asked is he stopping (yes)	Good night, love. Half past eight.
+sheila.count.last.no.1	Sheila Dunn	the very last sentence of the evening, after his answer: true, lie, silence, a name; yes, no or unsure when she asked is he stopping (no)	Good night, then. Hang his keys up where I can see them.
+sheila.count.last.unsure.1	Sheila Dunn	the very last sentence of the evening, after his answer: true, lie, silence, a name; yes, no or unsure when she asked is he stopping (unsure)	Good night, love. It'll keep while Friday.
+sheila.count.key.1	Sheila Dunn	takes a key off her ring and pushes it over the page; gives him the key of the counter drawer	That's the drawer. There's two keys, and I've got the other, so I'll know.
+sheila.alibi.yes.1	Sheila Dunn	he says he was in bed by then, and it is believed for now	In bed. That'd do it. That fits what I was told. ... I'll have to see was I told right.
+sheila.alibi.no.1	Sheila Dunn	he says he was in bed by then, and it is known better	I've got an hour for that window, love, and it's not that one.
+sheila.count.asks.back.1	Sheila Dunn	does not pick the pencil up; he has asked her something back	I've asked you mine, love. You can have yours after.
+sheila.count.stops.back.1	Sheila Dunn	asks him, who has done nothing, is he staying; and what she says to his answer (back)	That's not what I asked, love. ... I'd sooner you did than didn't.
+sheila.count.tenoclock.1	Sheila Dunn	turns back a page, and lays her hand flat on it; at Sheila's count on Thursday (tenoclock)	There's four miles on car two that I've no fare for, ten o'clock last night. ... I've written 'paper'.
 
-ADA VANE (54)
-ada.idle.open.14	Ada Vane	idle.open	I knocked, and you went. I'd the telephone in my other hand, Mr Nowak. I put it down again.
-ada.idle.open.15	Ada Vane	idle.open	I knocked for you last night and you never came. He put it down by himself in the finish. I stood there till he did.
-ada.ringing.open.1	Ada Vane	on the telephone; ringing.open	This is Mrs Vane, over the road. There's one of your cars gone past with no light at the back. ... You're not Pauline Kitching.
-ada.ringing.itsme.1	Ada Vane	ringing.itsme	I know who it is. I can see you from here. Sit up.
-ada.ringing.kevin.1	Ada Vane	ringing.kevin	It is always Kevin. I've rung eleven times since June, and I write down what she says.
-ada.ringing.ask.fare.1	Ada Vane	ringing.ask.fare	I want that one mended.
-ada.ringing.bye.1	Ada Vane	ringing.bye	Thank you, Mr Nowak. That was two rings. She lets it go to four.
-ada.tail.who.1	Ada Vane	tail.who	I couldn't put a name to it, Mr Nowak, and I'd not want to try.
-ada.tail.when.1	Ada Vane	tail.when	I couldn't tell you when. If I'd seen it I'd know the minute.
-ada.tail.where.1	Ada Vane	tail.where	I couldn't say where. I can only see as far as the chapel.
-ada.tail.why.1	Ada Vane	tail.why	You'd have to ask somebody who knows what goes on indoors, Mr Nowak.
-ada.tail.how.1	Ada Vane	tail.how	I don't know how. It was over by the time it got as far as my window.
-ada.tail.what.1	Ada Vane	tail.what	I couldn't tell you what, Mr Nowak. I only ever had the outside of it.
-ada.tail.him.1	Ada Vane	tail.him	I never asked him, Mr Nowak, and he never said.
-ada.tail.him.2	Ada Vane	tail.him	You'd have to ask him that. I mostly see the top of his head.
-ada.tail.her.1	Ada Vane	tail.her	You'd have to ask her that, Mr Nowak. She's not one for coming over.
-ada.tail.you.1	Ada Vane	tail.you	I may do. I don't see that it matters, at my age.
-ada.tail.you.2	Ada Vane	tail.you	That's a question to ask a person on her own step.
-ada.tail.yours.1	Ada Vane	tail.yours	It's a long time ago, Mr Nowak, and it isn't very interesting.
-ada.tail.me.1	Ada Vane	tail.me	You must please yourself, Mr Nowak. Your uncle did.
-ada.tail.can.1	Ada Vane	tail.can	Not at the moment, Mr Nowak.
-ada.tail.can.2	Ada Vane	tail.can	I'll think about it. I don't like to be hurried.
-ada.tail.guess.1	Ada Vane	tail.guess	I say what I've seen, or I say nothing. I'd not know how to guess.
-ada.tail.told.1	Ada Vane	tail.told	I'd not have known that from my window. ... Well, you've told me.
-ada.tail.plan.1	Ada Vane	tail.plan	As you please, Mr Nowak. You'll do it anyway.
-ada.tail.meant.1	Ada Vane	tail.meant	I should have thought it was plain enough, Mr Nowak.
-ada.ask.miss.1	Ada Vane	ask.miss	Thursdays are long.
-ada.ask.family.1	Ada Vane	ask.family	Walter. He whistled on the stairs, going up. I don't talk about him on the step, Mr Nowak.
-ada.feel.1	Ada Vane	feel	It was what it was. I put the kettle on.
-ada.ask.takeit.1	Ada Vane	ask.takeit	Mickey had a rule about that man's money. He never told me what it was. He never had any of it, that's all I saw.
-ada.ask.left.1	Ada Vane	ask.left	He stopped washing that car. That's how I knew.
-ada.ask.pawned.1	Ada Vane	ask.pawned	I saw a man go in there with his cap in his hand, and come out without looking up. He didn't see me, so I'll not say who.
-ada.ask.biscuit.1	Ada Vane	ask.biscuit	There's one in that tin. It's been in there since Sunday. You'd better have it.
-ada.ask.errand.1	Ada Vane	ask.errand	I'd want a quarter of mince, and somebody to see he keeps his thumb off it. ... No. I'll go myself. I like to stand there.
-ada.ask.wireless.1	Ada Vane	ask.wireless	There's a man reads a book on it at nine. He's got to the part where they can't get off the island.
-ada.tea.coal.1	Ada Vane	looks at the bag, and then at him; tea.coal	Who told you that? ... Put it by the grate. He always put it by the grate.
-ada.coal.1	Ada Vane	has the door wide open; coal	Bring it in, then, before somebody trips on it. ... Mickey never said it was for me. He said he was passing.
-ada.kerb.open.1	Ada Vane	at the kerb in her good coat, a stick in one hand and a prescription in the other; kerb.open	Ada Vane, from over there. The chemist on Fairview shuts at half past five and I've got as far as this. Mickey used to run me up. I'm not saying you have to.
-ada.kerb.yes.1	Ada Vane	gets in at the back, one foot at a time; kerb.yes	You've moved this seat. He had it back as far as it went.
-ada.kerb.no.1	Ada Vane	kerb.no	No. Well, I've a stick.
-ada.kerb.bye.1	Ada Vane	kerb.bye	No. Well, I've my stick, and it isn't raining.
-ada.kerb.ask.way.1	Ada Vane	kerb.ask.way	Past the chapel, on the left. There's a green cross. He never once missed it.
-ada.kerb.ask.farepay.1	Ada Vane	kerb.ask.farepay	I never paid him, Mr Nowak. He never let me, and I never let him say so.
-ada.ride.open.1	Ada Vane	in the back, both hands on her stick; ride.open	I've not been in this since the spring. It smells the same. ... He came to me of a Thursday, and once a month he took me up for my tablets, and he'd talk about the weather, and I'd look at the backs of the houses.
-ada.ride.steady.1	Ada Vane	ride.steady	That'll do very nicely.
-ada.ride.quick.1	Ada Vane	ride.quick	I'm seventy-eight, Mr Nowak. I'd like to be seventy-nine.
-ada.ride.bye.1	Ada Vane	ride.bye	I'll look out, then. I only ever see the one street.
-ada.ride.notyet.1	Ada Vane	ride.notyet	We're not there, Mr Nowak. I can see we're not.
-ada.ride.crash.1	Ada Vane	has hold of the strap; ride.crash	Was that a person? ... Then it'll mend.
-ada.ride.arrive.1	Ada Vane	ride.arrive	I'll walk down. It's all downhill. ... There's a chair at my window, half past two of a Thursday. It's doing nothing.
-ada.ask.coal.1	Ada Vane	ask.coal	V. ... He never could spell Vane. He'd got as far as the V.
-ada.ask.coal.2	Ada Vane	ask.coal	Thursday, then, after dinner. It's in your yard, under the sheet. ... He told me it was left over.
-ada.ask.coal.3	Ada Vane	ask.coal	It's in your yard, under the sheet. I'm not asking for it, Mr Nowak. I'm telling you where it is.
-ada.ask.salt.1	Ada Vane	ask.salt	He'd wipe them on my scraper of a Thursday. I never asked what off.
+ADA VANE (40)
+ada.idle.open.14	Ada Vane	he comes up to them, nothing particular	I knocked, and you went. I'd the telephone in my other hand, Mr Nowak. I put it down again.
+ada.idle.open.15	Ada Vane	he comes up to them, nothing particular	I knocked for you last night and you never came. He put it down by himself in the finish. I stood there till he did.
+ada.ringing.open.1	Ada Vane	on the telephone; Ada on the telephone	This is Mrs Vane, over the road. There's one of your cars gone past with no light at the back. ... You're not Pauline Kitching.
+ada.ringing.itsme.1	Ada Vane	Ada on the telephone (itsme)	I know who it is. I can see you from here. Sit up.
+ada.ringing.kevin.1	Ada Vane	Ada on the telephone (kevin)	It is always Kevin. I've rung eleven times since June, and I write down what she says.
+ada.ringing.ask.fare.1	Ada Vane	Ada on the telephone (ask fare)	I want that one mended.
+ada.ringing.bye.1	Ada Vane	Ada on the telephone (bye)	Thank you, Mr Nowak. That was two rings. She lets it go to four.
+ada.tea.coal.1	Ada Vane	looks at the bag, and then at him; he has brought Ada the coal Mickey used to bring	Who told you that? ... Put it by the grate. He always put it by the grate.
+ada.coal.1	Ada Vane	has the door wide open; he has brought Ada the coal Mickey used to bring	Bring it in, then, before somebody trips on it. ... Mickey never said it was for me. He said he was passing.
+ada.kerb.open.1	Ada Vane	at the kerb in her good coat, a stick in one hand and a prescription in the other; Ada at the kerb, she wants taking up to the chemist and will not ask	Ada Vane, from over there. The chemist on Fairview shuts at half past five and I've got as far as this. Mickey used to run me up. I'm not saying you have to.
+ada.kerb.yes.1	Ada Vane	gets in at the back, one foot at a time; Ada at the kerb, she wants taking up to the chemist and will not ask (yes)	You've moved this seat. He had it back as far as it went.
+ada.kerb.no.1	Ada Vane	Ada at the kerb, she wants taking up to the chemist and will not ask (no)	No. Well, I've a stick.
+ada.kerb.bye.1	Ada Vane	Ada at the kerb, she wants taking up to the chemist and will not ask (bye)	No. Well, I've my stick, and it isn't raining.
+ada.kerb.ask.way.1	Ada Vane	Ada at the kerb, she wants taking up to the chemist and will not ask (ask way)	Past the chapel, on the left. There's a green cross. He never once missed it.
+ada.kerb.ask.farepay.1	Ada Vane	Ada at the kerb, she wants taking up to the chemist and will not ask (ask farepay)	I never paid him, Mr Nowak. He never let me, and I never let him say so.
+ada.ride.open.1	Ada Vane	in the back, both hands on her stick; in the car	I've not been in this since the spring. It smells the same. ... He came to me of a Thursday, and once a month he took me up for my tablets, and he'd talk about the weather, and I'd look at the backs of the houses.
+ada.ride.steady.1	Ada Vane	in the car (steady)	That'll do very nicely.
+ada.ride.quick.1	Ada Vane	in the car (quick)	I'm seventy-eight, Mr Nowak. I'd like to be seventy-nine.
+ada.ride.bye.1	Ada Vane	in the car (bye)	I'll look out, then. I only ever see the one street.
+ada.ride.notyet.1	Ada Vane	in the car (notyet)	We're not there, Mr Nowak. I can see we're not.
+ada.ride.crash.1	Ada Vane	has hold of the strap; in the car (crash)	Was that a person? ... Then it'll mend.
+ada.ride.arrive.1	Ada Vane	in the car (arrive)	I'll walk down. It's all downhill. ... There's a chair at my window, half past two of a Thursday. It's doing nothing.
+ada.ask.nights.2	Ada Vane	asked about where Mickey went at ten	The car went at ten and it was back before I went up. He never had a paper under his arm, Mr Nowak. I'd have seen.
+ada.word.window.1	Ada Vane	at the door with both hands on her stick; comes to him on the Thursday with what is going round about what he did, as she or he has heard it	I'm told it was the small hours. I was in bed in the small hours, Mr Nowak. I expect you were.
+ada.word.window.2	Ada Vane	at the door with both hands on her stick; comes to him on the Thursday with what is going round about what he did, as she or he has heard it	A tray of rings, Mr Nowak. That's what's been said to me across a counter, and I was looked at while it was said.
+ada.word.window.3	Ada Vane	at the door with both hands on her stick; comes to him on the Thursday with what is going round about what he did, as she or he has heard it	I'm told it was half a brick. I was told it by somebody who'd been told it. ... Was it, Mr Nowak?
+ada.word.window.4	Ada Vane	at the door with both hands on her stick; comes to him on the Thursday with what is going round about what he did, as she or he has heard it	I've had three people tell me today what happened to that window. I didn't put them right. I only wondered whether you had.
+ada.word.blow.1	Ada Vane	at the door with both hands on her stick; comes to him on the Thursday with what is going round about what he did, as she or he has heard it (blow)	I'm told you put {blowon} on the floor. I was told by somebody who enjoyed telling it.
+ada.word.stands.1	Ada Vane	he has let it stand	I see. Then I'll leave it as I found it, and we'll see who else picks it up.
+ada.word.putright.1	Ada Vane	he has put the story right	Thank you. I like a thing to be the size it was. ... I had it off {winsrc}, and I'll say so to whoever asks me.
+ada.word.putright.2	Ada Vane	he has put the story right	Thank you. I like a thing to be the size it was.
+ada.alibi.yes.1	Ada Vane	he says he was in bed by then, and it is believed for now	In your bed. Then there's somebody will have seen your light go out, and I'll find out who. I'm not asking to be awkward, Mr Nowak.
+ada.alibi.no.1	Ada Vane	he says he was in bed by then, and it is known better	I sat in that window until midnight. It had been lying on the pavement since long before that.
+ada.alibi.no.2	Ada Vane	he says he was in bed by then, and it is known better	That isn't the hour I have, Mr Nowak. You'd have done better to ask me what I had.
+ada.checked.yes.1	Ada Vane	at the door with both hands on her stick; has been asked was Frank in that night (yes)	I was asked did your light go out last night. It did. I said so, and I said when.
+ada.checked.no.1	Ada Vane	at the door with both hands on her stick; has been asked was Frank in that night (no)	I was asked was your light out, Mr Nowak. I say what I've seen. I told them I hadn't seen it go.
+ada.named.open.1	Ada Vane	at the door with both hands on her stick; has heard that Frank gave the police or the street this name	I hear I broke a window. I'm seventy-eight. ... I've come over so you can say it to me.
+ada.matter.nights.1	Ada Vane	at the door with both hands on her stick; comes back to him on the Thursday about what he asked on the Wednesday (nights)	You asked me about ten o'clock. I've been through it in my head. It was every other night, Mr Nowak, and never once in a wind.
+ada.matter.coal.1	Ada Vane	at the door with both hands on her stick; comes back to him on the Thursday about what he asked on the Wednesday (coal)	I hear you've been asking who V was. ... You might have come and asked V.
+ada.matter.tenoclock.1	Ada Vane	at the door with both hands on her stick; comes back to him on the Thursday about what he asked on the Wednesday (tenoclock)	The car went at ten last night. I'd got up to see him off, and I was stood there with my hand on the curtain. ... It was you, of course.
 
-HERBERT PEART (37)
-peart.string.open.1	Herbert Peart	in his shop doorway, a stack of Pilots held shut under his chin; string.open	Mr Nowak. Have you got a finger? It wants a finger on it while I do the knot.
-peart.string.open.2	Herbert Peart	in his shop doorway, a stack of Pilots held shut under his chin; string.open	It's you again, that's good. Cab Man Has Finger. It's this knot, it wants holding.
-peart.string.finger.1	Herbert Peart	ties it off, and lets him have his finger back; string.finger	There. Returns Go Back. That's every night, that, thirty years, and I've always used my chin.
-peart.string.card.1	Herbert Peart	goes on with a knot that is tied already; string.card	There's a card, as well. It came Tuesday. The boats send them care of me, and it's got Mickey's name on it, and I didn't know who to. I've had it by the till. ... I've not read it.
-peart.string.ask.card.1	Herbert Peart	string.ask.card	'Mick. Two of it. Rest when we are paid off.' And a picture of Esbjerg. ... You can't help it, they're only a sentence.
-peart.string.takecard.1	Herbert Peart	has had it inside his cardigan; string.takecard	There's a postal order pinned to it, two pounds. I'd have brought it over. I was going to on Tuesday, and then I was going to on Tuesday night.
-peart.string.no.1	Herbert Peart	string.no	No, no, of course. I've my chin.
-peart.string.bye.1	Herbert Peart	string.bye	Goodnight, Mr Nowak. Mind that step, it's all string.
-peart.ask.card.1	Herbert Peart	ask.card	I only saw the picture. It was a very nice harbour. I thought, Mickey'd have liked that.
-peart.ask.flowers.1	Herbert Peart	ask.flowers	Lilies In October. I'd nowhere to put it on the board. Brenda Laverack had them down at twelve pounds before they'd got round the corner.
-peart.tail.who.1	Herbert Peart	tail.who	Oh, I couldn't say who. I'd get it wrong, and then it'd be up on that board all day.
-peart.tail.when.1	Herbert Peart	tail.when	When? I'd have to look it up. I keep them all, you know, they're in piles.
-peart.tail.where.1	Herbert Peart	tail.where	I don't know where. They never put where. They put 'locally'.
-peart.tail.why.1	Herbert Peart	tail.why	They don't put why. There's never the room.
-peart.tail.how.1	Herbert Peart	tail.how	I don't know how, I'm sorry. I only get the headline.
-peart.tail.what.1	Herbert Peart	tail.what	I couldn't tell you what. I only had the one side of it, over the counter.
-peart.tail.him.1	Herbert Peart	tail.him	He says what he's come in for, and he goes. I don't, no. I couldn't say.
-peart.tail.him.2	Herbert Peart	tail.him	I don't know that he'd like me to say. I don't know, is what I mean.
-peart.tail.her.1	Herbert Peart	tail.her	I'd have to ask her, and I don't think I would.
-peart.tail.you.1	Herbert Peart	tail.you	Do I? I suppose I do. I'd not thought of it as anything.
-peart.tail.you.2	Herbert Peart	tail.you	Sometimes. Not so it'd make a line.
-peart.tail.yours.1	Herbert Peart	tail.yours	Oh, there's nothing in it. Man Lives Over Shop.
-peart.tail.me.1	Herbert Peart	tail.me	I'd not like to say, Mr Nowak. I'd only be telling you what I'd do, and I'd go home.
-peart.tail.can.1	Herbert Peart	tail.can	I would, only I've the shop.
-peart.tail.can.2	Herbert Peart	tail.can	Could I let you know? I'm better if I can let people know.
-peart.tail.guess.1	Herbert Peart	tail.guess	If it was a headline I'd put a question mark on it.
-peart.tail.told.1	Herbert Peart	tail.told	Is that right? I'll not put it up. I'll think about it, but I'll not.
-peart.tail.plan.1	Herbert Peart	tail.plan	Right you are, Mr Nowak. Nephew Makes Plans.
-peart.tail.meant.1	Herbert Peart	tail.meant	Oh. Did it come out wrong? I didn't mean anything by it.
-peart.ask.miss.1	Herbert Peart	ask.miss	I kept his Pilot back, the first week. I'd got it folded and everything.
-peart.ask.family.1	Herbert Peart	ask.family	She'd a blue coat. She went to Canada. It was in the Pilot, there was a list of them.
-peart.feel.1	Herbert Peart	feel	Well. Yes. Thank you. People don't, as a rule.
-peart.ask.left.1	Herbert Peart	ask.left	Driver Leaves. I never put it up. Mickey asked me not to, and he'd never asked me anything.
-peart.ask.pawned.1	Herbert Peart	ask.pawned	I saw a cap. I'm not saying who was, I only saw the cap.
-peart.ask.smokes.1	Herbert Peart	ask.smokes	Ten Marlin? I could let you have them till, no, I'd worry. I could let you have the matches.
-peart.ask.coal.1	Herbert Peart	ask.coal	V? I couldn't say. ... I could. It's Mrs Vane, she's the only V I've got. I put her magazine by.
-peart.ask.salt.1	Herbert Peart	ask.salt	His shoes? No. No, I only ever see the top half of people.
+HERBERT PEART (27)
+peart.string.open.1	Herbert Peart	in his shop doorway, a stack of Pilots held shut under his chin; Mr Peart in his doorway with the returns and a ball of string	Mr Nowak. Have you got a finger? It wants a finger on it while I do the knot.
+peart.string.open.2	Herbert Peart	in his shop doorway, a stack of Pilots held shut under his chin; Mr Peart in his doorway with the returns and a ball of string	It's you again, that's good. Cab Man Has Finger. It's this knot, it wants holding.
+peart.string.finger.1	Herbert Peart	ties it off, and lets him have his finger back; Mr Peart in his doorway with the returns and a ball of string (finger)	There. Returns Go Back. That's every night, that, thirty years, and I've always used my chin.
+peart.string.card.1	Herbert Peart	goes on with a knot that is tied already; Mr Peart in his doorway with the returns and a ball of string (card)	There's a card, as well. It came Tuesday. The boats send them care of me, and it's got Mickey's name on it, and I didn't know who to. I've had it by the till. ... I've not read it.
+peart.string.ask.card.1	Herbert Peart	Mr Peart in his doorway with the returns and a ball of string (ask card)	'Mick. Two of it. Rest when we are paid off.' And a picture of Esbjerg. ... You can't help it, they're only a sentence.
+peart.string.takecard.1	Herbert Peart	has had it inside his cardigan; Mr Peart in his doorway with the returns and a ball of string (takecard)	There's a postal order pinned to it, two pounds. I'd have brought it over. I was going to on Tuesday, and then I was going to on Tuesday night.
+peart.string.no.1	Herbert Peart	Mr Peart in his doorway with the returns and a ball of string (no)	No, no, of course. I've my chin.
+peart.string.bye.1	Herbert Peart	Mr Peart in his doorway with the returns and a ball of string (bye)	Goodnight, Mr Nowak. Mind that step, it's all string.
+peart.ask.card.1	Herbert Peart	asked about card	I only saw the picture. It was a very nice harbour. I thought, Mickey'd have liked that.
+peart.ask.flowers.1	Herbert Peart	asked about the flowers	Lilies In October. I'd nowhere to put it on the board. Brenda Laverack had them down at twelve pounds before they'd got round the corner.
+peart.word.window.1	Herbert Peart	in the doorway, with the shop key in his hand; comes to him on the Thursday with what is going round about what he did, as she or he has heard it	I've had it in the shop all morning, Mr Nowak. The small hours, they're saying. I was, well, I'm up at five. I'd have thought I'd hear.
+peart.word.window.2	Herbert Peart	in the doorway, with the shop key in his hand; comes to him on the Thursday with what is going round about what he did, as she or he has heard it	They've got it down as rings now. Raid On Rings. I've not put that up. I only, I thought you'd want to know what it had got to.
+peart.word.window.3	Herbert Peart	in the doorway, with the shop key in his hand; comes to him on the Thursday with what is going round about what he did, as she or he has heard it	It's a brick now, Mr Nowak. This morning it was an elbow. I don't know who changes them.
+peart.word.window.4	Herbert Peart	in the doorway, with the shop key in his hand; comes to him on the Thursday with what is going round about what he did, as she or he has heard it	They're all in about that window. I'd sold out by nine, and I don't, I'd sooner it was the wardrobe. ... They look at me and then they look over here.
+peart.word.blow.1	Herbert Peart	in the doorway, with the shop key in his hand; comes to him on the Thursday with what is going round about what he did, as she or he has heard it (blow)	They've asked me had I a photograph of it. Of {blowon} on the ground. I said no. I'd not, Mr Nowak. I'd not have one.
+peart.word.wire.1	Herbert Peart	comes to him on the Thursday with what is going round about what he did, as she or he has heard it (wire)	People have been trying Mrs Vane's number. It rings, and there's nobody. ... I've been told why. I'd sooner I hadn't.
+peart.word.stands.1	Herbert Peart	he has let it stand	Oh. So it, right. Then that's what I'll say, when they ask. I only have to say what I'm told.
+peart.word.putright.1	Herbert Peart	he has put the story right	No, don't, I. Well. You've told me now. ... It was {winsrc} I had it from, Mr Nowak, so that's where it wants putting right.
+peart.word.putright.2	Herbert Peart	he has put the story right	No, don't, I. Well. You've told me now. ... I'll not put it up. I'd not know how to say it in three words.
+peart.alibi.yes.1	Herbert Peart	he says he was in bed by then, and it is believed for now	In bed. Yes. Well, you would be, at that hour. ... I'll ask him, if you don't mind. Only so I can stop thinking about it.
+peart.alibi.no.1	Herbert Peart	he says he was in bed by then, and it is known better	I was at my window, Mr Nowak. It was, it was nowhere near the small hours.
+peart.alibi.no.2	Herbert Peart	he says he was in bed by then, and it is known better	Only that's not the hour I was told. ... I wish you'd not said that. I'd have been better not knowing you'd said that.
+peart.named.open.1	Herbert Peart	has heard that Frank gave the police or the street this name	I've been told it was me, Mr Nowak. In my own shop. Newsagent Held. ... I'd my slippers on. Everybody knows I'd my slippers on.
+peart.over.window.1	Herbert Peart	said to somebody else; he only overhears it	The small hours, they're saying. ... No, I didn't. No. I only sell them the paper.
+peart.over.window.2	Herbert Peart	said to somebody else; he only overhears it	Rings, it's got to now. ... I don't know who's counted them.
+peart.over.window.3	Herbert Peart	said to somebody else; he only overhears it	They look at me, and then they look at Mickey's. ... I've not said a word. I've said good morning.
+peart.matter.salt.1	Herbert Peart	comes back to him on the Thursday about what he asked on the Wednesday (salt)	You asked after his shoes, Mr Nowak. ... He'd come in for matches, the morning after, and he'd leave two wet marks on my lino. I've a dry patch where he stood. I've never washed it, I don't know why.
 
-PAULINE KITCHING (47)
-pauline.set.open.1	Pauline Kitching	has the headset off, and holds it out to him by the one ear; set.open	Car two. I've had nothing since six o'clock, and there's a bacon sandwich in that caff. Twenty minutes. You press it to talk and you let go to listen. ... That's Mr Nowak coming on, Kevin. Be nice.
-pauline.set.ask.set.1	Pauline Kitching	set.ask.set	You say Mickey's, and then you say two minutes. That's all it is, car two. I've made nineteen years out of it.
-pauline.set.yes.1	Pauline Kitching	has her coat on already; set.yes	If it's Ada Vane, it's Kevin's light. If it's anybody else, two minutes. ... Don't touch the red one.
-pauline.set.no.1	Pauline Kitching	set.no	No. ... No, Kevin, he's not. ... I'll have a biscuit.
-pauline.setback.open.1	Pauline Kitching	her coat half off, and the headset already on; setback.open	Who's been sat in this? It's warm. ... Kevin says you were very polite, car two. He didn't know where to look. ... There's a pound in that biscuit tin for whoever sits in. It's been there since 1983.
-pauline.setback.open.2	Pauline Kitching	three lights lit in front of her; setback.open	All cars, this is base, I'm back. ... I know. ... I know he did, Kevin. He's stood here.
-pauline.setback.tellsdanny.1	Pauline Kitching	setback.tellsdanny	On my channel? He's after Kevin's fares, that's all he's ever after. You never told him anything? ... He says he never, Kevin.
-pauline.setback.tellsdanny.2	Pauline Kitching	setback.tellsdanny	And you told him. ... Kevin, have you had anybody? ... He's had nobody, car two. He's sat there with his hazards on.
-pauline.setback.tellsada.1	Pauline Kitching	setback.tellsada	I know she did. She'll have been watching you do it. ... It is your light, Kevin. It's been your light since June.
-pauline.setback.bye.1	Pauline Kitching	setback.bye	Go on. Out of my chair, car two. ... No, he did all right, Kevin. He did.
-pauline.ask.flowers.1	Pauline Kitching	ask.flowers	They went up in car one, car two. He'd to drive with his head out. ... You did, Kevin. You'd yellow on your sleeve while Sunday.
-pauline.tail.who.1	Pauline Kitching	tail.who	I get voices, car two. I don't get faces.
-pauline.tail.when.1	Pauline Kitching	tail.when	I only write the time down when it moves, car two.
-pauline.tail.where.1	Pauline Kitching	tail.where	I can only tell you where my cars are, car two. ... I can't even do that, Kevin. Where are you?
-pauline.tail.why.1	Pauline Kitching	tail.why	Why's not in the log, car two. There's only from and to.
-pauline.tail.how.1	Pauline Kitching	tail.how	Don't ask me how, car two, I've never had the bonnet up.
-pauline.tail.what.1	Pauline Kitching	tail.what	It never came over this, car two. If it had I'd have told you. I'd have told all cars.
-pauline.tail.him.1	Pauline Kitching	tail.him	You'd have to raise him and ask him, car two. ... Not you, Kevin. Somebody else.
-pauline.tail.him.2	Pauline Kitching	tail.him	He never told me, car two. I only ever had his voice.
-pauline.tail.her.1	Pauline Kitching	tail.her	Ask her, car two. She'll not mind. She'll mind, but ask her.
-pauline.tail.you.1	Pauline Kitching	tail.you	Me? Some days, car two. ... He's asking me things, Kevin. I don't know why.
-pauline.tail.you.2	Pauline Kitching	tail.you	I've not had a minute to find out, car two.
-pauline.tail.yours.1	Pauline Kitching	tail.yours	I've been nineteen years in this chair, car two, and nobody's asked me that. ... You never did, Kevin.
-pauline.tail.me.1	Pauline Kitching	tail.me	I only send you places, car two. What you do when you get there's up to you.
-pauline.tail.can.1	Pauline Kitching	tail.can	Not with my hands full, car two.
-pauline.tail.can.2	Pauline Kitching	tail.can	Stick it on the spike, car two. I'll look at it when this stops ringing.
-pauline.tail.guess.1	Pauline Kitching	tail.guess	I'd say yes, and I'd be wrong, car two. ... It's what I always do, Kevin.
-pauline.tail.told.1	Pauline Kitching	tail.told	Well I never, car two. ... Did you hear that, Terry? ... No, nor did he.
-pauline.tail.plan.1	Pauline Kitching	tail.plan	Right you are, car two. Shout me when you're clear.
-pauline.tail.meant.1	Pauline Kitching	tail.meant	What it said, car two. ... I'm asked what I mean, Kevin. I've never been asked that.
-pauline.ask.miss.1	Pauline Kitching	ask.miss	I still say night night on here, last thing. ... You answer, Kevin, I know. I wasn't saying it to you.
-pauline.ask.family.1	Pauline Kitching	ask.family	There's me and a budgie, car two. ... He does the pips, Kevin. He does them better than the pips.
-pauline.feel.1	Pauline Kitching	feel	You just answer the next one, car two.
-pauline.ask.takeit.1	Pauline Kitching	ask.takeit	I'd not touch it, car two. ... Kevin says he would. Kevin'd pick up a hot plate.
-pauline.ask.left.1	Pauline Kitching	ask.left	He switched off one Friday, car two, and he never switched back on. ... I did ask, Kevin. I got a crackle.
-pauline.ask.terry.1	Pauline Kitching	ask.terry	Terry's nights, car two. He has Kevin's car, and he puts the seat back wrong. ... You do, Terry. He's got a crick.
-pauline.ask.tip.1	Pauline Kitching	ask.tip	Rita Welburn? ... Kevin's laughing, car two. That's your answer.
-pauline.ask.minding.1	Pauline Kitching	ask.minding	There's a light on in the window, car two. That's who's minding it.
-pauline.ask.pawned.1	Pauline Kitching	ask.pawned	It never came through here, car two. Whoever it was, they walked.
-pauline.ask.boxes.1	Pauline Kitching	ask.boxes	Cold store, top end of Fairview, round the back. You bang on the shutter. You'll know it by the cats.
-pauline.work.gone.1	Pauline Kitching	work.gone	That's gone off the spike, car two. ... Somebody has it, Kevin. I don't know, it's a fish.
-pauline.count.rent.1	Pauline Kitching	count.rent	It's on the counter, car two. I've put my mug on it so it can't blow off.
-pauline.sum.1	Pauline Kitching	through the hatch, one earphone off; sum	Eighteen, is it? I heard. ... She counts it tomorrow, and the landlord's woman comes for it Friday at ten. It's three pounds a fare, car two, and I've had two ring all day. Rita Welburn lends, over the road, if you've anything to leave with her. ... Not you, Kevin, you've left her everything.
-pauline.sum.2	Pauline Kitching	over the set in car two; sum	Did you get all that, car two? Eighteen. She counts tomorrow, and there's a woman comes for it Friday at ten. It's three pounds a fare, and I've had two all day. ... You'll want something else as well. There's Rita Welburn lends, and there's Darren Milner owes. Over.
-pauline.sum.3	Pauline Kitching	through the hatch, a biscuit in her other hand; sum	He's read you it, has he? ... She counts tomorrow, because the landlord's woman's here Friday at ten. I've three pounds a fare, car two, and I've not got six of them. You'll have to go round and ask. There's Rita Welburn lends, and there's twenty-two pounds walking about out there in a nylon jacket.
-pauline.ask.coal.1	Pauline Kitching	ask.coal	V? That'll be over the road, car two, with the curtains. ... No, Kevin, coal. Coal!
-pauline.ask.salt.1	Pauline Kitching	ask.salt	Salt? He told me he never got out of the car. He said he sat in it and read. ... No, Kevin. Nothing.
+PAULINE KITCHING (35)
+pauline.set.open.1	Pauline Kitching	has the headset off, and holds it out to him by the one ear; Pauline wants twenty minutes off the radio	Car two. I've had nothing since six o'clock, and there's a bacon sandwich in that caff. Twenty minutes. You press it to talk and you let go to listen. ... That's Mr Nowak coming on, Kevin. Be nice.
+pauline.set.ask.set.1	Pauline Kitching	Pauline wants twenty minutes off the radio (ask set)	You say Mickey's, and then you say two minutes. That's all it is, car two. I've made nineteen years out of it.
+pauline.set.yes.1	Pauline Kitching	has her coat on already; Pauline wants twenty minutes off the radio (yes)	If it's Ada Vane, it's Kevin's light. If it's anybody else, two minutes. ... Don't touch the red one.
+pauline.set.no.1	Pauline Kitching	Pauline wants twenty minutes off the radio (no)	No. ... No, Kevin, he's not. ... I'll have a biscuit.
+pauline.setback.open.1	Pauline Kitching	her coat half off, and the headset already on; Pauline is back at the radio	Who's been sat in this? It's warm. ... Kevin says you were very polite, car two. He didn't know where to look. ... There's a pound in that biscuit tin for whoever sits in. It's been there since 1983.
+pauline.setback.open.2	Pauline Kitching	three lights lit in front of her; Pauline is back at the radio	All cars, this is base, I'm back. ... I know. ... I know he did, Kevin. He's stood here.
+pauline.setback.tellsdanny.1	Pauline Kitching	Pauline is back at the radio (tellsdanny)	On my channel? He's after Kevin's fares, that's all he's ever after. You never told him anything? ... He says he never, Kevin.
+pauline.setback.tellsdanny.2	Pauline Kitching	Pauline is back at the radio (tellsdanny)	And you told him. ... Kevin, have you had anybody? ... He's had nobody, car two. He's sat there with his hazards on.
+pauline.setback.tellsada.1	Pauline Kitching	Pauline is back at the radio (tellsada)	I know she did. She'll have been watching you do it. ... It is your light, Kevin. It's been your light since June.
+pauline.setback.bye.1	Pauline Kitching	Pauline is back at the radio (bye)	Go on. Out of my chair, car two. ... No, he did all right, Kevin. He did.
+pauline.ask.flowers.1	Pauline Kitching	asked about the flowers	They went up in car one, car two. He'd to drive with his head out. ... You did, Kevin. You'd yellow on your sleeve while Sunday.
+pauline.work.gone.1	Pauline Kitching	the job has gone to somebody else (gone)	That's gone off the spike, car two. ... Somebody has it, Kevin. I don't know, it's a fish.
+pauline.count.rent.1	Pauline Kitching	at Sheila's count on Thursday (rent)	It's on the counter, car two. I've put my mug on it so it can't blow off.
+pauline.sum.1	Pauline Kitching	through the hatch, one earphone off; Pauline puts together for him what he owes and what there is to do about it	Eighteen, is it? I heard. ... She counts it tomorrow, and the landlord's woman comes for it Friday at ten. It's three pounds a fare, car two, and I've had two ring all day. Rita Welburn lends, over the road, if you've anything to leave with her. ... Not you, Kevin, you've left her everything.
+pauline.sum.2	Pauline Kitching	over the set in car two; Pauline puts together for him what he owes and what there is to do about it	Did you get all that, car two? Eighteen. She counts tomorrow, and there's a woman comes for it Friday at ten. It's three pounds a fare, and I've had two all day. ... You'll want something else as well. There's Rita Welburn lends, and there's Darren Milner owes. Over.
+pauline.sum.3	Pauline Kitching	through the hatch, a biscuit in her other hand; Pauline puts together for him what he owes and what there is to do about it	He's read you it, has he? ... She counts tomorrow, because the landlord's woman's here Friday at ten. I've three pounds a fare, car two, and I've not got six of them. You'll have to go round and ask. There's Rita Welburn lends, and there's twenty-two pounds walking about out there in a nylon jacket.
+pauline.word.window.1	Pauline Kitching	one earphone off; comes to him on the Thursday with what is going round about what he did, as she or he has heard it	Kevin's just had a fare tell him it was the small hours, that window. ... I know, Kevin. ... He wants to know were you in, car two. He says he doesn't, but he does.
+pauline.word.window.2	Pauline Kitching	one earphone off; comes to him on the Thursday with what is going round about what he did, as she or he has heard it	There's a tray of rings gone now, according to Kevin's last fare. ... Two trays, Kevin? ... It was one at dinner time, car two.
+pauline.word.window.3	Pauline Kitching	one earphone off; comes to him on the Thursday with what is going round about what he did, as she or he has heard it	It's a brick now, car two. It was an elbow when I came on. ... Kevin's lady says she's seen it. She's seen the brick.
+pauline.word.window.4	Pauline Kitching	one earphone off; comes to him on the Thursday with what is going round about what he did, as she or he has heard it	That's three fares running he's had that window off, car two. ... He's asking do they get it cheaper if they were there.
+pauline.word.blow.1	Pauline Kitching	one earphone off; comes to him on the Thursday with what is going round about what he did, as she or he has heard it (blow)	I've had it over this about {blowon}, car two. I said I'd not heard anything. ... I had, Kevin. You told me.
+pauline.word.wire.1	Pauline Kitching	one earphone off; comes to him on the Thursday with what is going round about what he did, as she or he has heard it (wire)	I've tried Ada Vane's number twice, car two, and it just rings. They're saying it's been had out of the wall. ... I didn't say who's saying, Kevin.
+pauline.word.stands.1	Pauline Kitching	he has let it stand	Received. ... He says that's what it was, Kevin, so that's what it was. You can tell your lady.
+pauline.word.putright.1	Pauline Kitching	takes the other earphone off as well; he has put the story right	Oh, car two. ... No, nothing, Kevin. Nobody said anything. The kettle's on. ... I'll tell him it was a cat.
+pauline.alibi.yes.1	Pauline Kitching	he says he was in bed by then, and it is believed for now	There you are, Kevin. He was in his bed. ... He says who saw you, car two. I'm not asking. He's asking.
+pauline.alibi.no.1	Pauline Kitching	he says he was in bed by then, and it is known better	That's not the time I've got written down, car two. ... I know I wrote it down. I write everything down.
+pauline.named.danny.1	Pauline Kitching	one earphone off; has heard that Frank gave the police or the street this name (danny)	Danny Cammack's on the air, car two. He's been told he broke a window. ... He's laughing. ... He's not laughing, Kevin.
+pauline.matter.nights.1	Pauline Kitching	one earphone off; comes back to him on the Thursday about what he asked on the Wednesday (nights)	You asked where he went, car two, so I've been back through the log. Every other night, ten o'clock, and Kevin says he passed him once with his lamps off. ... You never said, Kevin! Nineteen years!
+pauline.count.asks.1	Pauline Kitching	reads it with her glasses pushed up; Sheila's one question at the end of the count, plain, no reproach in it	She's left me one thing to ask you, car two. She's wrote it on the back of the rent book. ... 'Was it him?' That's all it says.
+pauline.count.writes.true.1	Pauline Kitching	what she writes after his answer: true, lie, silence or a name; known means that she knows better (true)	I'll put 'yes'. ... She's left a space just about that size.
+pauline.count.writes.lie.1	Pauline Kitching	what she writes after his answer: true, lie, silence or a name; known means that she knows better (lie)	I'll put 'no', car two. ... I'm putting what he said, Kevin. I'm not putting what you said.
+pauline.count.writes.silence.1	Pauline Kitching	what she writes after his answer: true, lie, silence or a name; known means that she knows better (silence)	I'll put a dash. That's what you put when nobody answers.
+pauline.count.writes.named.1	Pauline Kitching	what she writes after his answer: true, lie, silence or a name; known means that she knows better (named)	I'll put that, car two. ... I'm not reading it out, Kevin.
+pauline.count.last.true.1	Pauline Kitching	the very last sentence of the evening, after his answer: true, lie, silence, a name; yes, no or unsure when she asked is he stopping (true)	Night night, car two.
+pauline.count.asks.back.1	Pauline Kitching	turns the rent book over to look; he has asked her something back	It doesn't say what I'm to do if you ask me things, car two. It just says was it him.
 
-RITA WELBURN (50)
-rita.late.open.1	Rita Welburn	on the kerb in her hat, and the car that brought her going off up the hill; late.open	Five past eleven, Mr Nowak, and you're stood out here with half a brick.
-rita.late.offdarren.1	Rita Welburn	late.offdarren	He's asked me about that watch three times. I suppose that was the fourth. ... He'd have cut himself.
-rita.late.onstep.1	Rita Welburn	looks at the step, and at him; late.onstep	Was it. I swept that step at half past five.
-rita.late.thrown.1	Rita Welburn	late.thrown	That's what I've been stood here working out.
-rita.late.bye.1	Rita Welburn	holds her hand out for it; late.bye	I'll have that. It's off my own back wall.
-rita.boards.open.27	Rita Welburn	winding the watches in her window, with a pound coin put down on the glass in front of her; boards.open	That's yours. I don't have a man stand outside my shop at that time of night for nothing, and I'd not know what else to call it.
-rita.boards.open.28	Rita Welburn	half a brick on the counter in front of her, with a ticket tied to it; boards.open	That was on my sill when I got home. Nobody'd thrown it. I've put it down as left.
-rita.redeem.1	Rita Welburn	reads the ticket, counts the nine, and has the watch off its square of blue; redeem	Ron Kirby. ... He's four paid. Eight, and a pound for the lending. You'll tell him I never said a word, Mr Nowak. He took his cap off to me.
-rita.redeem.short.1	Rita Welburn	redeem.short	That's nine to come, with that ticket. You've not got nine.
-rita.tail.who.1	Rita Welburn	tail.who	If I'd a name for you, Mr Nowak, I'd want something for it.
-rita.tail.when.1	Rita Welburn	tail.when	I don't keep dates for other people. It'd be on the ticket.
-rita.tail.where.1	Rita Welburn	tail.where	I couldn't tell you where, Mr Nowak. Things turn up.
-rita.tail.why.1	Rita Welburn	tail.why	I never ask them why. I'd be here all night.
-rita.tail.how.1	Rita Welburn	tail.how	I've no idea how. I only see a thing when it's finished with.
-rita.tail.what.1	Rita Welburn	tail.what	I couldn't tell you what, Mr Nowak. Nobody's brought it in.
-rita.tail.him.1	Rita Welburn	tail.him	I've never asked him. It'd only start him off wanting something.
-rita.tail.him.2	Rita Welburn	tail.him	You'd get a better price on that from him, Mr Nowak.
-rita.tail.her.1	Rita Welburn	tail.her	I couldn't say. She's never brought me anything.
-rita.tail.you.1	Rita Welburn	tail.you	I'd not tell you if I did, Mr Nowak.
-rita.tail.you.2	Rita Welburn	tail.you	That's not for sale.
-rita.tail.yours.1	Rita Welburn	tail.yours	That's my own, Mr Nowak. It's not in the window.
-rita.tail.me.1	Rita Welburn	tail.me	I can only tell you what you'd fetch.
-rita.tail.can.1	Rita Welburn	tail.can	What would I get for it?
-rita.tail.can.2	Rita Welburn	tail.can	Not for nothing, Mr Nowak.
-rita.tail.guess.1	Rita Welburn	tail.guess	I weigh things, Mr Nowak. I don't guess at them.
-rita.tail.told.1	Rita Welburn	tail.told	I'll bear it in mind. It costs nothing to.
-rita.tail.plan.1	Rita Welburn	tail.plan	Please yourself, Mr Nowak. It's your shoe leather.
-rita.tail.meant.1	Rita Welburn	tail.meant	It wasn't a riddle, Mr Nowak.
-rita.ask.miss.1	Rita Welburn	ask.miss	He was a Friday. I've had to find something else to do with it.
-rita.ask.family.1	Rita Welburn	ask.family	I've buried two. I opened because there were people wanted their coats back.
-rita.feel.1	Rita Welburn	feel	I'd a shop to open, Mr Nowak.
-rita.ask.howcome.1	Rita Welburn	ask.howcome	Somebody was short. That's how I come by all of it.
-rita.ask.pawnedwhen.1	Rita Welburn	ask.pawnedwhen	It came in after, Mr Nowak. It didn't come in before.
-rita.ask.stillhere.1	Rita Welburn	ask.stillhere	You're stood in front of it, Mr Nowak.
-rita.ask.stillhere.2	Rita Welburn	ask.stillhere	No.
-rita.ask.stillhere.3	Rita Welburn	ask.stillhere	It's not where it was, and I'm not saying where it is.
-rita.ask.suit.1	Rita Welburn	ask.suit	Five pounds, for one that's been worn once and rained on.
-rita.ask.suit.2	Rita Welburn	ask.suit	You've had your five. It'll be five when you come for it, and something for the hanger.
-rita.ask.redeemby.1	Rita Welburn	ask.redeemby	Six months and a week. After that it goes in the window, and I'd not want to see you looking at it.
-rita.suitback.1	Rita Welburn	lifts the black suit down off its rail and lays it over the counter; suitback	Five. That's quicker than most, Mr Nowak. It's not had time to get cold.
-rita.suitback.short.1	Rita Welburn	suitback.short	It's five pounds, that suit. You've not got five pounds.
-rita.ask.sisters.1	Rita Welburn	ask.sisters	She'd a cold, and he'd a cold, and there was a gas fire on in every room.
-rita.ride.notyet.1	Rita Welburn	ride.notyet	You've to get me there first, Mr Nowak.
-rita.calls.open.1	Rita Welburn	inside the door with her bag on her arm. She looks at the photograph, and the clock, and the bench; calls.open	Rita Welburn, the pawnshop. I came to ask for a car, and I thought I'd see what he'd left. ... Forty pounds, the lot, and you'd be carrying it.
-rita.calls.watch.1	Rita Welburn	calls.watch	There's a watch of his in my window. I'm telling you, so you'll not have to hear it from Brenda Laverack.
-rita.calls.yes.1	Rita Welburn	calls.yes	Quarter to six. I'll ring Pauline Kitching and do it properly. I like a thing written down.
-rita.calls.notsale.1	Rita Welburn	calls.notsale	They all say that on the Wednesday, Mr Nowak. I see them on the Friday.
-rita.calls.bye.1	Rita Welburn	calls.bye	Quarter to six. I'm never late, and I pay.
-rita.lend.2	Rita Welburn	lend	On a good suit, five pounds. On somebody's word I've lost more than I've lent.
-rita.ask.coal.1	Rita Welburn	ask.coal	I lend on things, Mr Nowak. I don't read other people's lists.
+RITA WELBURN (28)
+rita.late.open.1	Rita Welburn	on the kerb in her hat, and the car that brought her going off up the hill; Rita comes home at five past eleven and finds him outside her shop with the brick	Five past eleven, Mr Nowak, and you're stood out here with half a brick.
+rita.late.offdarren.1	Rita Welburn	Rita comes home at five past eleven and finds him outside her shop with the brick (offdarren)	He's asked me about that watch three times. I suppose that was the fourth. ... He'd have cut himself.
+rita.late.onstep.1	Rita Welburn	looks at the step, and at him; Rita comes home at five past eleven and finds him outside her shop with the brick (onstep)	Was it. I swept that step at half past five.
+rita.late.thrown.1	Rita Welburn	Rita comes home at five past eleven and finds him outside her shop with the brick (thrown)	That's what I've been stood here working out.
+rita.late.bye.1	Rita Welburn	holds her hand out for it; Rita comes home at five past eleven and finds him outside her shop with the brick (bye)	I'll have that. It's off my own back wall.
+rita.boards.open.27	Rita Welburn	winding the watches in her window, with a pound coin put down on the glass in front of her; Rita in the morning	That's yours. I don't have a man stand outside my shop at that time of night for nothing, and I'd not know what else to call it.
+rita.boards.open.28	Rita Welburn	half a brick on the counter in front of her, with a ticket tied to it; Rita in the morning	That was on my sill when I got home. Nobody'd thrown it. I've put it down as left.
+rita.redeem.1	Rita Welburn	reads the ticket, counts the nine, and has the watch off its square of blue; he brings Ron's ticket and nine pounds	Ron Kirby. ... He's four paid. Eight, and a pound for the lending. You'll tell him I never said a word, Mr Nowak. He took his cap off to me.
+rita.redeem.short.1	Rita Welburn	he brings Ron's ticket and nine pounds (short)	That's nine to come, with that ticket. You've not got nine.
+rita.suitback.1	Rita Welburn	lifts the black suit down off its rail and lays it over the counter; he wants his suit back	Five. That's quicker than most, Mr Nowak. It's not had time to get cold.
+rita.suitback.short.1	Rita Welburn	he wants his suit back (short)	It's five pounds, that suit. You've not got five pounds.
+rita.ride.notyet.1	Rita Welburn	in the car (notyet)	You've to get me there first, Mr Nowak.
+rita.calls.open.1	Rita Welburn	inside the door with her bag on her arm. She looks at the photograph, and the clock, and the bench; Rita comes over in the first quarter of an hour	Rita Welburn, the pawnshop. I came to ask for a car, and I thought I'd see what he'd left. ... Forty pounds, the lot, and you'd be carrying it.
+rita.calls.watch.1	Rita Welburn	Rita comes over in the first quarter of an hour (watch)	There's a watch of his in my window. I'm telling you, so you'll not have to hear it from Brenda Laverack.
+rita.calls.yes.1	Rita Welburn	Rita comes over in the first quarter of an hour (yes)	Quarter to six. I'll ring Pauline Kitching and do it properly. I like a thing written down.
+rita.calls.notsale.1	Rita Welburn	Rita comes over in the first quarter of an hour (notsale)	They all say that on the Wednesday, Mr Nowak. I see them on the Friday.
+rita.calls.bye.1	Rita Welburn	Rita comes over in the first quarter of an hour (bye)	Quarter to six. I'm never late, and I pay.
+rita.lend.2	Rita Welburn	asked for a loan	On a good suit, five pounds. On somebody's word I've lost more than I've lent.
+rita.word.window.1	Rita Welburn	inside the door with her bag on her arm; comes to him on the Thursday with what is going round about what he did, as she or he has heard it	They're telling me in my own shop it was the small hours. I sweep up at eleven, Mr Nowak, and I'm told I did it in my sleep.
+rita.word.window.2	Rita Welburn	inside the door with her bag on her arm; comes to him on the Thursday with what is going round about what he did, as she or he has heard it	It's a brick now. I swept that floor, Mr Nowak. If there'd been a brick I'd have had it on the scales.
+rita.word.window.3	Rita Welburn	inside the door with her bag on her arm; comes to him on the Thursday with what is going round about what he did, as she or he has heard it	I've had nine in since I opened, and eight of them only wanted to look at the ply. They all looked over here when they'd done.
+rita.word.blow.1	Rita Welburn	inside the door with her bag on her arm; comes to him on the Thursday with what is going round about what he did, as she or he has heard it (blow)	{blowon}, they're saying, on the floor. I've put the bell back on my door. It'll ring for you as well as anybody.
+rita.word.stands.1	Rita Welburn	he has let it stand	Then I'll go on hearing it. I've a stool.
+rita.word.putright.1	Rita Welburn	he has put the story right	Well. That's the first thing anybody's brought me today that was what they said it was.
+rita.alibi.yes.1	Rita Welburn	he says he was in bed by then, and it is believed for now	In bed. It's a good story, is bed, it doesn't cost anything. ... I'll ask at your door, Mr Nowak, and if it's so I'll say so.
+rita.alibi.no.1	Rita Welburn	he says he was in bed by then, and it is known better	I'd the glass in a bucket by then. You want to find out what time a thing happened, Mr Nowak, before you're asleep for it.
+rita.named.open.1	Rita Welburn	has heard that Frank gave the police or the street this name	I'm told it was me. For the insurance. ... I've not got insurance, Mr Nowak. I've got a hammer.
+rita.matter.watch.1	Rita Welburn	inside the door with her bag on her arm; comes back to him on the Thursday about what he asked on the Wednesday (watch)	You asked about that watch. So has somebody else since, and he'd clean hands. I've moved it to the back of the window. I've not said why, and I'm not saying who.
 
-DARREN MILNER (42)
-darren.brick.open.1	Darren Milner	at Rita's glass, with one hand inside his jacket; brick.open	Don't. I know. I've not done it, have I, I've been stood here I don't know how long and I've not done it. He wants it by tomorrow, that watch. I said I'd get it, I said it in front of people.
-darren.brick.open.2	Darren Milner	at Rita's glass, with one hand inside his jacket; brick.open	Oh, not you. You let me off, and I'm stood here. ... I've not done it. I've had it in my hand since half ten and it's gone warm.
-darren.brick.open.3	Darren Milner	at Rita's glass, with one hand inside his jacket; brick.open	Mr Nowak. This isn't, what it is, I'm only holding it. It's half a brick. I'm holding it for, no, there's nobody, it's mine.
-darren.brick.takebrick.1	Darren Milner	lets go of it as if it had been hurting him; brick.takebrick	Have it. Go on, have it, it weighs a ton. ... What do I tell him, though? He'll say, where is it, and I'll say, what?
-darren.brick.standsfor.1	Darren Milner	has forgotten he is holding a brick, and holds it out; brick.standsfor	What, say it was you? To his face? ... Say it again, how you said it. Mr Nowak stopped me, and you can come and see him about it. I'll never remember that. I will. I'll say it all the way home.
-darren.brick.sendhome.1	Darren Milner	puts it down on the sill, very quietly, and wipes his hand; brick.sendhome	Can I? ... Only I've still got it to do tomorrow, haven't I. It's all right for you, mate, you've only got a landlord.
-darren.brick.dare.1	Darren Milner	looks at the glass, and at his own face in it, and puts the brick down on the sill; brick.dare	No, don't say that. You're meant to say don't. ... I can't, can I? I don't even know if you throw it or what.
-darren.brick.ask.who.1	Darren Milner	brick.ask.who	You know who. He's got a heater. ... I never said a name.
-darren.brick.ask.why.1	Darren Milner	brick.ask.why	Because I said I would. I was warm, and they were all laughing, and I said, I'll get it you, and it had come out by then.
-darren.brick.ask.watch.1	Darren Milner	brick.ask.watch	It's there, look, you can see the hand going round. It'd take a second. I've been telling myself that for twenty minutes.
-darren.brick.threaten.1	Darren Milner	brick.threaten	I've got him up there and you down here, mate. I'm running out of street.
-darren.brick.bye.1	Darren Milner	brick.bye	Right. ... You'll not say anything to my mam?
-darren.back.open.15	Darren Milner	back.open	So listen, I told him you'd got it. He laughed, and then he stopped laughing, and then he gave me a sandwich. I don't know what that means. Do you know what that means?
-darren.back.open.16	Darren Milner	back.open	I said it. I said it just how you said it, I only got the end wrong. And he gave me a chair, mate. He's never given me a chair.
-darren.back.open.17	Darren Milner	back.open	You know last night? That wasn't me. ... I put it down, though, didn't I. I could've not put it down.
-darren.ask.flowers.1	Darren Milner	ask.flowers	I held one. Somebody had to hold one while they got the doors shut. They get it on your sleeve, lilies, I've still got it, look.
-darren.tail.who.1	Darren Milner	tail.who	Who? I could find out, mate, I'd only have to stand there.
-darren.tail.when.1	Darren Milner	tail.when	When? I don't know, mate, it was light. It was mostly light.
-darren.tail.where.1	Darren Milner	tail.where	Don't know, mate. I'm generally where I am, so it wasn't here.
-darren.tail.why.1	Darren Milner	tail.why	Don't ask me why, mate, nobody gives me the why, I get the what, and I get about half of that.
-darren.tail.how.1	Darren Milner	tail.how	How? No idea, mate, I was looking the other way. I always am, that's what gets me.
-darren.tail.what.1	Darren Milner	tail.what	I don't know what, mate. I could say something if you like, but I'd be making it up.
-darren.tail.him.1	Darren Milner	tail.him	You'd have to ask him, mate. Don't say I said to.
-darren.tail.him.2	Darren Milner	tail.him	He never said, mate, not with me stood there.
-darren.tail.her.1	Darren Milner	tail.her	I'd not ask her, mate. She'd only look at you.
-darren.tail.you.1	Darren Milner	tail.you	Me? Yeah. No. Some days. Why, who's asking?
-darren.tail.you.2	Darren Milner	tail.you	I might do. What do you want me to say?
-darren.tail.yours.1	Darren Milner	tail.yours	What, me? It's boring, is that. You'd want your money back.
-darren.tail.me.1	Darren Milner	tail.me	You're asking me? I'd do the wrong thing, mate, and then I'd do it again.
-darren.tail.can.1	Darren Milner	tail.can	I would, mate, any other time, I've just got to be here.
-darren.tail.can.2	Darren Milner	tail.can	What, now? ... What's it worth? No, I'm only asking.
-darren.tail.guess.1	Darren Milner	tail.guess	If I'd to guess? Yeah. No. Put me down for yeah.
-darren.tail.told.1	Darren Milner	tail.told	Is that right? I'll not tell anybody. ... Is it a secret, though, or can I have it?
-darren.tail.plan.1	Darren Milner	tail.plan	Right. Good. You do that, and I'll stand here.
-darren.tail.meant.1	Darren Milner	tail.meant	Nothing, mate. It was just something to say, it was my turn.
-darren.ask.miss.1	Darren Milner	ask.miss	He used to leave that gate for me. It's shut now. I mean, I can climb it.
-darren.ask.family.1	Darren Milner	ask.family	There's my mam. There's me and my mam. She does the talking.
-darren.feel.1	Darren Milner	feel	S'all right. It's only, no. It's all right.
-darren.ask.takeit.1	Darren Milner	ask.takeit	What, turn it down? Twenty pound? ... You could, though. I'd tell people about that for years.
-darren.ask.left.1	Darren Milner	ask.left	Nobody'll say. I've sat there nights waiting for somebody to say. They put the wireless on.
-darren.ask.pawned.1	Darren Milner	ask.pawned	It wasn't me, mate, I'd have got more for it. I'd have got less for it. It wasn't me.
-darren.ask.salt.1	Darren Milner	ask.salt	Everything's got salt on it down here, mate. I've got salt on me.
+DARREN MILNER (29)
+darren.brick.open.1	Darren Milner	at Rita's glass, with one hand inside his jacket; Darren at Rita's window with half a brick in his jacket, frightened	Don't. I know. I've not done it, have I, I've been stood here I don't know how long and I've not done it. He wants it by tomorrow, that watch. I said I'd get it, I said it in front of people.
+darren.brick.open.2	Darren Milner	at Rita's glass, with one hand inside his jacket; Darren at Rita's window with half a brick in his jacket, frightened	Oh, not you. You let me off, and I'm stood here. ... I've not done it. I've had it in my hand since half ten and it's gone warm.
+darren.brick.open.3	Darren Milner	at Rita's glass, with one hand inside his jacket; Darren at Rita's window with half a brick in his jacket, frightened	Mr Nowak. This isn't, what it is, I'm only holding it. It's half a brick. I'm holding it for, no, there's nobody, it's mine.
+darren.brick.takebrick.1	Darren Milner	lets go of it as if it had been hurting him; Darren at Rita's window with half a brick in his jacket, frightened (takebrick)	Have it. Go on, have it, it weighs a ton. ... What do I tell him, though? He'll say, where is it, and I'll say, what?
+darren.brick.standsfor.1	Darren Milner	has forgotten he is holding a brick, and holds it out; Darren at Rita's window with half a brick in his jacket, frightened (standsfor)	What, say it was you? To his face? ... Say it again, how you said it. Mr Nowak stopped me, and you can come and see him about it. I'll never remember that. I will. I'll say it all the way home.
+darren.brick.sendhome.1	Darren Milner	puts it down on the sill, very quietly, and wipes his hand; Darren at Rita's window with half a brick in his jacket, frightened (sendhome)	Can I? ... Only I've still got it to do tomorrow, haven't I. It's all right for you, mate, you've only got a landlord.
+darren.brick.dare.1	Darren Milner	looks at the glass, and at his own face in it, and puts the brick down on the sill; Darren at Rita's window with half a brick in his jacket, frightened (dare)	No, don't say that. You're meant to say don't. ... I can't, can I? I don't even know if you throw it or what.
+darren.brick.ask.who.1	Darren Milner	Darren at Rita's window with half a brick in his jacket, frightened (ask who)	You know who. He's got a heater. ... I never said a name.
+darren.brick.ask.why.1	Darren Milner	Darren at Rita's window with half a brick in his jacket, frightened (ask why)	Because I said I would. I was warm, and they were all laughing, and I said, I'll get it you, and it had come out by then.
+darren.brick.ask.watch.1	Darren Milner	Darren at Rita's window with half a brick in his jacket, frightened (ask watch)	It's there, look, you can see the hand going round. It'd take a second. I've been telling myself that for twenty minutes.
+darren.brick.threaten.1	Darren Milner	Darren at Rita's window with half a brick in his jacket, frightened (threaten)	I've got him up there and you down here, mate. I'm running out of street.
+darren.brick.bye.1	Darren Milner	Darren at Rita's window with half a brick in his jacket, frightened (bye)	Right. ... You'll not say anything to my mam?
+darren.back.open.15	Darren Milner	Darren in the morning	So listen, I told him you'd got it. He laughed, and then he stopped laughing, and then he gave me a sandwich. I don't know what that means. Do you know what that means?
+darren.back.open.16	Darren Milner	Darren in the morning	I said it. I said it just how you said it, I only got the end wrong. And he gave me a chair, mate. He's never given me a chair.
+darren.back.open.17	Darren Milner	Darren in the morning	You know last night? That wasn't me. ... I put it down, though, didn't I. I could've not put it down.
+darren.ask.flowers.1	Darren Milner	asked about the flowers	I held one. Somebody had to hold one while they got the doors shut. They get it on your sleeve, lilies, I've still got it, look.
+darren.word.window.1	Darren Milner	comes to him on the Thursday with what is going round about what he did, as she or he has heard it	So listen, it's the small hours now, that window. I never said that. I said a bit after, and somebody's gone and put hours on it.
+darren.word.window.2	Darren Milner	comes to him on the Thursday with what is going round about what he did, as she or he has heard it	Rings, Mr Nowak. They've got somebody down for a tray of rings. I'd have heard about rings. I'd have been shown one.
+darren.word.window.3	Darren Milner	comes to him on the Thursday with what is going round about what he did, as she or he has heard it	It's a brick now. I've had four people do me the brick. One of them did it with a pie.
+darren.word.window.4	Darren Milner	comes to him on the Thursday with what is going round about what he did, as she or he has heard it	They're all on about that window in the caff. I never said nothing. I said a bit. I said it was a window.
+darren.word.blow.1	Darren Milner	comes to him on the Thursday with what is going round about what he did, as she or he has heard it (blow)	They're saying you flattened {blowon}. I said no, he's all right, he is, and then I couldn't think what came next.
+darren.word.wire.1	Darren Milner	comes to him on the Thursday with what is going round about what he did, as she or he has heard it (wire)	Is it right about the old lady's phone? They're saying it come out the wall. I said it might have been loose.
+darren.word.stands.1	Darren Milner	he has let it stand	Right. Yeah. So that's what it was, then. I'll go with that. I'm good at going with things.
+darren.word.putright.1	Darren Milner	he has put the story right	Don't tell me, mate, don't tell me, I'm not safe to tell. ... It was {winsrc} gave me the other one, if you want to go and shout at somebody.
+darren.word.putright.2	Darren Milner	he has put the story right	Don't tell me, mate, don't tell me, I'm not safe to tell. ... You've told me now.
+darren.alibi.yes.1	Darren Milner	he says he was in bed by then, and it is believed for now	In bed, right, yeah, that's good, that is. And there's somebody seen you? 'Cause they always ask me that, and there never is.
+darren.alibi.no.1	Darren Milner	he says he was in bed by then, and it is known better	No, see, that doesn't work, mate, 'cause I know what time it was. I wish I didn't. I'd have loved that one.
+darren.named.open.1	Darren Milner	has heard that Frank gave the police or the street this name	You've told them it was me. ... I've been good all day! I've had a broom in my hand! They come up to me while I'd the broom in my hand!
+darren.matter.watch.1	Darren Milner	comes back to him on the Thursday about what he asked on the Wednesday (watch)	That watch. You asked, so I've asked. There's a feller had his nose on that glass before I'd had my breakfast, and he drove off up North Road. I'm only saying who drives a car like that.
 
-RON KIRBY (60)
-ron.door.open.11	Ron Kirby	door.open	Peart's stood in his doorway with a ball of string, boss. He's got it round his own thumb.
-ron.stand.1	Ron Kirby	moves along the wall; stand	If you like, boss. ... Stand this side. There's a wind comes round that corner about nine.
-ron.stand.2	Ron Kirby	moves along the wall; stand	Aye, boss. Get your back on that bit there. It's had the sun on it.
-ron.stood.open.1	Ron Kirby	has not turned his head; stood.open	Darren Milner come by at dinner, boss. He'd a look at Rita's sill, how high it were. He put his hand on it.
-ron.stood.open.2	Ron Kirby	has not turned his head; stood.open	Mickey'd come out and stand there, boss, where you are. He'd not say owt either. You'd hear him wind his watch.
-ron.stood.open.3	Ron Kirby	has not turned his head; stood.open	I said to him, you've left your light on. ... I'd said it before I looked, boss.
-ron.stood.bye.1	Ron Kirby	stood.bye	Aye. Get in, boss, you've gone blue.
-ron.flowers.1	Ron Kirby	takes his cap off, and there is a pawn ticket folded in the band of it; flowers	Who's told you what they came to? ... It were his watch, boss. I'd nowt else would fetch it. I've paid her four. I were having it out by Christmas, and I'd have put it back in his drawer.
-ron.flowers.2	Ron Kirby	takes his cap off, and there is a pawn ticket folded in the band of it; flowers	They were twelve pound, boss. I've not got twelve pound. ... It's in Rita's window, what I did have. It's that on the blue.
-ron.undercap.1	Ron Kirby	puts the ticket back in the band, and the cap back on; undercap	Aye. ... I'd sooner Sheila had it off me, boss. I'll tell her. I'll do it when she's sat down.
-ron.getticket.1	Ron Kirby	holds it out, and does not let go of it at once; getticket	It's nine pound to have it out, boss. You want your nine pound for other things.
-ron.give.2	Ron Kirby	holds it to his ear, with his eyes on the road; give	It's stopped, boss. ... No. It's going. It's me.
-ron.lesson.no.1	Ron Kirby	looks at the car for some time; lesson.no	I'd only put her in the dock, boss.
-ron.lesson.yes.1	Ron Kirby	looks up the street and down it, and takes his cap off to get in; lesson.yes	Just along the quay, then, boss. Where it's flat.
-ron.lesson.open.1	Ron Kirby	out on the quay, and shuts her door as if there were somebody asleep in there; lesson.open	I've washed that car since last back end, boss. ... I never knew it were that far down to the pedals.
-ron.lesson.open.2	Ron Kirby	out on the quay, his hand still on the roof of her; lesson.open	She went, boss. ... I thought there'd be more to it.
-ron.lesson.praise.1	Ron Kirby	lesson.praise	I hit that bollard, boss. ... Only the once.
-ron.lesson.tomorrow.1	Ron Kirby	lesson.tomorrow	Aye. If there's nobody wants her, boss.
-ron.lesson.bye.1	Ron Kirby	lesson.bye	I'll get a cloth on that wheel, boss. I'd wet hands.
-ron.idle.open.11	Ron Kirby	idle.open	I've told her about that ticket, boss. She never said owt. She gave us a biscuit.
-ron.tail.who.1	Ron Kirby	tail.who	I never saw who, boss.
-ron.tail.when.1	Ron Kirby	tail.when	I couldn't tell you when, boss. It were dark.
-ron.tail.where.1	Ron Kirby	tail.where	I'd not know, boss. I don't go far.
-ron.tail.why.1	Ron Kirby	tail.why	I never got told why, boss.
-ron.tail.how.1	Ron Kirby	tail.how	I don't know how, boss. I weren't asked to look.
-ron.tail.what.1	Ron Kirby	tail.what	I couldn't tell you what, boss. I were on the door.
-ron.tail.him.1	Ron Kirby	tail.him	You'd want to ask him that, boss.
-ron.tail.him.2	Ron Kirby	tail.him	He'd not say, boss. You'd see it on him.
-ron.tail.her.1	Ron Kirby	tail.her	I'd not ask her, boss. I'd leave it.
-ron.tail.you.1	Ron Kirby	tail.you	Now and again, boss.
-ron.tail.you.2	Ron Kirby	tail.you	I've not thought about it, boss.
-ron.tail.yours.1	Ron Kirby	tail.yours	There's nowt to tell, boss. I were on the dock, and then I were on here.
-ron.tail.me.1	Ron Kirby	tail.me	That's one for you, boss.
-ron.tail.can.1	Ron Kirby	tail.can	When I'm off, boss.
-ron.tail.can.2	Ron Kirby	tail.can	I'd have to ask Sheila, boss.
-ron.tail.guess.1	Ron Kirby	tail.guess	I'd not like to guess, boss. Not about folk.
-ron.tail.told.1	Ron Kirby	tail.told	Right, boss. I'll know for next time.
-ron.tail.plan.1	Ron Kirby	tail.plan	Aye, you do that, boss.
-ron.tail.meant.1	Ron Kirby	tail.meant	Just that, boss.
-ron.ask.miss.1	Ron Kirby	ask.miss	It's quiet, boss.
-ron.ask.family.1	Ron Kirby	ask.family	There were a wife, boss. She went to stop with her sister, in 1971.
-ron.feel.1	Ron Kirby	feel	You get on with it, boss.
-ron.ask.left.1	Ron Kirby	ask.left	They'd words, boss. It were one word, mostly.
-ron.ask.letter.1	Ron Kirby	ask.letter	He'd a pen in his hand, boss. There were nowt under it.
-ron.ask.room.1	Ron Kirby	ask.room	I've not been up, boss. It weren't mine to.
-ron.ask.boxes.1	Ron Kirby	ask.boxes	Top of Fairview, boss, round the back. She says bang on the shutter.
-ron.ask.shoes.1	Ron Kirby	ask.shoes	It's a quay, boss. It gets on everything.
-ron.work.gone.1	Ron Kirby	work.gone	It's gone off the spike, boss.
-ron.nogive.1	Ron Kirby	nogive	You've nowt in your hand, boss.
-ron.ask.photo.1	Ron Kirby	ask.photo	I don't look at it, boss.
-ron.note.first.1	Ron Kirby	a sheet of paper held out a long way off, and his cap under his arm; note.first	Sheila's had to go for the early bus, boss. It's her feet. She's wrote it down, and I'm to read it you, and I'm to read all of it.
-ron.note.open.1	Ron Kirby	finds the place with his thumb; note.open	'Rent is forty-five a week. The tin found twenty-seven and that is the tin done. Tell him eighteen pounds by Friday, love, or the landlord has the keys.' ... That's her, boss, the love. I'm only reading it.
-ron.note.page.1	Ron Kirby	note.page	'Five people owe us. The one he can get hold of is Darren Milner, twenty-two pounds, under our lamp at half past six. He will not have it.' ... He won't, neither.
-ron.note.when.1	Ron Kirby	note.when	'I count tomorrow, quarter past five, at my counter, and he is to be stood there with it.' ... That's you, boss, is 'he'. ... That's the end. She's put S. Dunn.
-ron.note.ask.purse.1	Ron Kirby	note.ask.purse	Aye. She's got that down and all. 'He has four.'
-ron.note.ask.short.1	Ron Kirby	note.ask.short	It doesn't say, boss. It says P.T.O., and there's nowt on the back.
-ron.note.promise.1	Ron Kirby	note.promise	I'll tell her, boss. She'll say, will I.
-ron.note.bye.1	Ron Kirby	note.bye	I'm for the boat queue, boss. I'm back on here at half six.
-ron.ask.coal.1	Ron Kirby	ask.coal	That's Mrs Vane's, boss. It's in the yard, under the sheet. He'd take it over of a Thursday, after his dinner.
-ron.ask.salt.1	Ron Kirby	ask.salt	He'd come back with his feet wet, boss. I said to him once, your feet are wet. He said aye.
+RON KIRBY (40)
+ron.door.open.11	Ron Kirby	at her door	Peart's stood in his doorway with a ball of string, boss. He's got it round his own thumb.
+ron.stand.1	Ron Kirby	moves along the wall; Ron, asked may he stand with him	If you like, boss. ... Stand this side. There's a wind comes round that corner about nine.
+ron.stand.2	Ron Kirby	moves along the wall; Ron, asked may he stand with him	Aye, boss. Get your back on that bit there. It's had the sun on it.
+ron.stood.open.1	Ron Kirby	has not turned his head; beside Ron at the wall, late, two men not saying much	Darren Milner come by at dinner, boss. He'd a look at Rita's sill, how high it were. He put his hand on it.
+ron.stood.open.2	Ron Kirby	has not turned his head; beside Ron at the wall, late, two men not saying much	Mickey'd come out and stand there, boss, where you are. He'd not say owt either. You'd hear him wind his watch.
+ron.stood.open.3	Ron Kirby	has not turned his head; beside Ron at the wall, late, two men not saying much	I said to him, you've left your light on. ... I'd said it before I looked, boss.
+ron.stood.bye.1	Ron Kirby	beside Ron at the wall, late, two men not saying much (bye)	Aye. Get in, boss, you've gone blue.
+ron.flowers.1	Ron Kirby	takes his cap off, and there is a pawn ticket folded in the band of it; Ron owns up to the ticket: it paid for Mickey's flowers	Who's told you what they came to? ... It were his watch, boss. I'd nowt else would fetch it. I've paid her four. I were having it out by Christmas, and I'd have put it back in his drawer.
+ron.flowers.2	Ron Kirby	takes his cap off, and there is a pawn ticket folded in the band of it; Ron owns up to the ticket: it paid for Mickey's flowers	They were twelve pound, boss. I've not got twelve pound. ... It's in Rita's window, what I did have. It's that on the blue.
+ron.undercap.1	Ron Kirby	puts the ticket back in the band, and the cap back on; the ticket stays under his cap	Aye. ... I'd sooner Sheila had it off me, boss. I'll tell her. I'll do it when she's sat down.
+ron.getticket.1	Ron Kirby	holds it out, and does not let go of it at once; gives him the ticket	It's nine pound to have it out, boss. You want your nine pound for other things.
+ron.give.2	Ron Kirby	holds it to his ear, with his eyes on the road; he gives it	It's stopped, boss. ... No. It's going. It's me.
+ron.lesson.no.1	Ron Kirby	looks at the car for some time; Ron and the driving lesson on the quay (no)	I'd only put her in the dock, boss.
+ron.lesson.yes.1	Ron Kirby	looks up the street and down it, and takes his cap off to get in; Ron and the driving lesson on the quay (yes)	Just along the quay, then, boss. Where it's flat.
+ron.lesson.open.1	Ron Kirby	out on the quay, and shuts her door as if there were somebody asleep in there; Ron and the driving lesson on the quay	I've washed that car since last back end, boss. ... I never knew it were that far down to the pedals.
+ron.lesson.open.2	Ron Kirby	out on the quay, his hand still on the roof of her; Ron and the driving lesson on the quay	She went, boss. ... I thought there'd be more to it.
+ron.lesson.praise.1	Ron Kirby	Ron and the driving lesson on the quay (praise)	I hit that bollard, boss. ... Only the once.
+ron.lesson.tomorrow.1	Ron Kirby	Ron and the driving lesson on the quay (tomorrow)	Aye. If there's nobody wants her, boss.
+ron.lesson.bye.1	Ron Kirby	Ron and the driving lesson on the quay (bye)	I'll get a cloth on that wheel, boss. I'd wet hands.
+ron.idle.open.11	Ron Kirby	he comes up to them, nothing particular	I've told her about that ticket, boss. She never said owt. She gave us a biscuit.
+ron.ask.shoes.1	Ron Kirby	asked about shoes	It's a quay, boss. It gets on everything.
+ron.work.gone.1	Ron Kirby	the job has gone to somebody else (gone)	It's gone off the spike, boss.
+ron.nogive.1	Ron Kirby	he will not give it	You've nowt in your hand, boss.
+ron.ask.photo.1	Ron Kirby	asked about the photograph	I don't look at it, boss.
+ron.note.first.1	Ron Kirby	a sheet of paper held out a long way off, and his cap under his arm; the opening, Ron reads out Sheila's note, word for word, a big man with a small sheet of paper (first)	Sheila's had to go for the early bus, boss. It's her feet. She's wrote it down, and I'm to read it you, and I'm to read all of it.
+ron.note.open.1	Ron Kirby	finds the place with his thumb; the opening, Ron reads out Sheila's note, word for word, a big man with a small sheet of paper	'Rent is forty-five a week. The tin found twenty-seven and that is the tin done. Tell him eighteen pounds by Friday, love, or the landlord has the keys.' ... That's her, boss, the love. I'm only reading it.
+ron.note.page.1	Ron Kirby	the opening, Ron reads out Sheila's note, word for word, a big man with a small sheet of paper (page)	'Five people owe us. The one he can get hold of is Darren Milner, twenty-two pounds, under our lamp at half past six. He will not have it.' ... He won't, neither.
+ron.note.when.1	Ron Kirby	the opening, Ron reads out Sheila's note, word for word, a big man with a small sheet of paper (when)	'I count tomorrow, quarter past five, at my counter, and he is to be stood there with it.' ... That's you, boss, is 'he'. ... That's the end. She's put S. Dunn.
+ron.note.ask.purse.1	Ron Kirby	the opening, Ron reads out Sheila's note, word for word, a big man with a small sheet of paper (ask purse)	Aye. She's got that down and all. 'He has four.'
+ron.note.ask.short.1	Ron Kirby	the opening, Ron reads out Sheila's note, word for word, a big man with a small sheet of paper (ask short)	It doesn't say, boss. It says P.T.O., and there's nowt on the back.
+ron.note.promise.1	Ron Kirby	the opening, Ron reads out Sheila's note, word for word, a big man with a small sheet of paper (promise)	I'll tell her, boss. She'll say, will I.
+ron.note.bye.1	Ron Kirby	the opening, Ron reads out Sheila's note, word for word, a big man with a small sheet of paper (bye)	I'm for the boat queue, boss. I'm back on here at half six.
+ron.checked.yes.1	Ron Kirby	has been asked was Frank in that night (yes)	There's been somebody asking were you in last night, boss. I said I'd shut the door on you at eleven. ... Well, I had.
+ron.checked.no.1	Ron Kirby	looking at the water; has been asked was Frank in that night (no)	There's been somebody asking were you in at eleven, boss. I said you were. ... You weren't, though.
+ron.named.open.1	Ron Kirby	his cap in both hands; has heard that Frank gave the police or the street this name	They're saying I put her window in, boss. ... I've not said it weren't me. I thought you might want it left.
+ron.matter.nights.1	Ron Kirby	comes back to him on the Thursday about what he asked on the Wednesday (nights)	You asked where he went, boss. I've asked on the quay. There's a feller mends nets says he'd stand at the end with his lamps off, ten while eleven. He weren't meeting nobody. He'd just stand.
+ron.matter.none.1	Ron Kirby	comes back to him on the Thursday about what he asked on the Wednesday (none)	You've not asked, boss. Where he went, or owt. ... Folk thought you'd ask.
+ron.alibi.yes.1	Ron Kirby	he says he was in bed by then, and it is believed for now	Aye, boss. I'd shut the door.
+ron.alibi.no.1	Ron Kirby	looking at the water; he says he was in bed by then, and it is known better	Aye, boss. If you like.
+ron.matter.tenoclock.1	Ron Kirby	comes back to him on the Thursday about what he asked on the Wednesday (tenoclock)	You went at ten, boss. I'd me hand up to him before I'd thought.
 
-JASON PINDER (21)
-jason.tail.who.1	Jason Pinder	tail.who	Some bloke. I don't know. I don't get told names.
-jason.tail.when.1	Jason Pinder	tail.when	Dunno. Before.
-jason.tail.where.1	Jason Pinder	tail.where	Round here somewhere. How should I know?
-jason.tail.why.1	Jason Pinder	tail.why	Danny never says why. You don't ask him why.
-jason.tail.how.1	Jason Pinder	tail.how	I don't know how, do I? I wasn't doing it.
-jason.tail.what.1	Jason Pinder	tail.what	Stuff. I don't know what. Just stuff.
-jason.tail.him.1	Jason Pinder	tail.him	Ask him, then. ... Don't say it was me told you to.
-jason.tail.her.1	Jason Pinder	tail.her	I don't know her, do I? I just stand here.
-jason.tail.you.1	Jason Pinder	tail.you	Might do. What's it to you?
-jason.tail.you.2	Jason Pinder	tail.you	No. ... Sometimes.
-jason.tail.yours.1	Jason Pinder	tail.yours	Nothing. It's private.
-jason.tail.me.1	Jason Pinder	tail.me	Don't ask me. You're the old one.
-jason.tail.can.1	Jason Pinder	tail.can	What do I get for it? ... No. I can't, anyway. I've got to stop here.
-jason.tail.guess.1	Jason Pinder	tail.guess	I'm not guessing. You'll tell Danny I said it.
-jason.tail.told.1	Jason Pinder	tail.told	Yeah? ... I'm not writing that down.
-jason.tail.plan.1	Jason Pinder	tail.plan	Go on, then. I'm not stopping you.
-jason.tail.meant.1	Jason Pinder	tail.meant	It means what it means. God.
-jason.ask.family.1	Jason Pinder	ask.family	None of your business.
-jason.feel.1	Jason Pinder	feel	Whatever.
-jason.ask.left.1	Jason Pinder	ask.left	Danny says he was wasted here. Danny says a lot of people were.
-jason.ask.pawned.1	Jason Pinder	ask.pawned	Danny's asked. Nobody'll say.
+JASON PINDER (3)
+jason.named.open.1	Jason Pinder	one foot on the pedal of his bike; has heard that Frank gave the police or the street this name	You said it was me. You did, you told them it was me. ... I was stood at that box! I was on a job!
+jason.alibi.yes.1	Jason Pinder	he says he was in bed by then, and it is believed for now	All right. I wasn't there in the middle of the night, was I?
+jason.alibi.no.1	Jason Pinder	he says he was in bed by then, and it is known better	It wasn't then, though. I know when it was.
 
-BRIAN HAIGH (23)
-haigh.tail.who.1	Brian Haigh	tail.who	I'd want a name from somebody who was there, sir.
-haigh.tail.when.1	Brian Haigh	tail.when	I'd have to look back through this, sir, and it's not in any order.
-haigh.tail.where.1	Brian Haigh	tail.where	I couldn't say where, sir. Somewhere on this end, or I'd not be asked.
-haigh.tail.why.1	Brian Haigh	tail.why	They don't give me a line for why, sir.
-haigh.tail.how.1	Brian Haigh	tail.how	I don't know how, sir. It's generally done when I get there.
-haigh.tail.what.1	Brian Haigh	tail.what	I've not got what, sir. I've got where, and about what time.
-haigh.tail.him.1	Brian Haigh	tail.him	You'd have to put that to him, sir. I've never had much of an answer.
-haigh.tail.her.1	Brian Haigh	tail.her	That's hers to say, sir. I'd not like to say it for her.
-haigh.tail.you.1	Brian Haigh	tail.you	When I'm off, sir. I'm on till six.
-haigh.tail.you.2	Brian Haigh	tail.you	I've been asked worse on this street, sir.
-haigh.tail.yours.1	Brian Haigh	tail.yours	It's boots and a flask, sir. There's no more to it.
-haigh.tail.me.1	Brian Haigh	tail.me	I can't advise you, sir. I can only tell you what's shut.
-haigh.tail.can.1	Brian Haigh	tail.can	I'd have to ask the sergeant, sir, and I'd sooner not wake him.
-haigh.tail.guess.1	Brian Haigh	tail.guess	I'm not to guess, sir. There's a box for it and we leave it empty.
-haigh.tail.told.1	Brian Haigh	tail.told	Is that so, sir. I'll remember you said it.
-haigh.tail.plan.1	Brian Haigh	tail.plan	I'll not stop you, sir. It's not against anything.
-haigh.tail.meant.1	Brian Haigh	tail.meant	Only what I said, sir. I've not the breath for more.
-haigh.ask.miss.1	Brian Haigh	ask.miss	There's no light on in there at four in the morning, sir. I still look.
-haigh.ask.family.1	Brian Haigh	ask.family	There's the wife, sir. She leaves me a plate. We've not had a meal at the one table since Easter.
-haigh.feel.1	Brian Haigh	feel	It's the job, sir. Somebody has to be stood in it.
-haigh.ask.left.1	Brian Haigh	ask.left	I couldn't say, sir. I noticed he'd a different car.
-haigh.ask.whenround.1	Brian Haigh	ask.whenround	Once an hour, sir, and a bit over. Why, will you be wanting me?
-haigh.ask.badeyes.1	Brian Haigh	ask.badeyes	You can put that to the sergeant, sir. He'll ask her to read him his calendar.
+BRIAN HAIGH (4)
+haigh.ask.nights.2	Brian Haigh	asked about where Mickey went at ten	At the end of the quay, sir, with his lamps off. He'd wind the window down and say it was a cold one, and I'd say it was.
+haigh.alibi.yes.1	Brian Haigh	he says he was in bed by then, and it is believed for now	In bed. I'll put that, sir. And I'll have a word with whoever you say saw you in it. That's not doubting you. That's the form.
+haigh.alibi.no.1	Brian Haigh	he says he was in bed by then, and it is known better	I've it as {whenexact}, sir. I don't know anybody was in bed at {whenexact}.
+haigh.alibi.no.2	Brian Haigh	he says he was in bed by then, and it is known better	That's not the hour I was given, sir.
 
-DANNY CAMMACK (30)
-danny.counter.thing.brick.1	Danny Cammack	counter.thing.brick	A lad I know went out last night with half a brick, and he's come home without it. I said, where is it, and he said, the nephew's got it. Do you collect them?
-danny.counter.thing.brick.2	Danny Cammack	counter.thing.brick	Darren's been stood in front of my heater, telling me it was you stopped him at Rita's and I can come and see you about it. He'd practised. Nobody's ever stuck up for Darren, nephew. I had to find him a chair.
-danny.air.open.1	Danny Cammack	over the set, with an engine running behind him; air.open	Base, this is a customer. Where's your car one? Only I'm stood here getting wet. ... You're not Pauline. She'd have sworn at me by now. Nephew! Has she let you have a go?
-danny.air.tellkevin.1	Danny Cammack	air.tellkevin	Is he? At the front? ... Ta, nephew. I'll send somebody round the side.
-danny.air.offair.1	Danny Cammack	air.offair	It's everybody's channel, nephew. That's what's nice about it. ... Go on, then, I'm off. You sound just like him when you're cross.
-danny.air.bye.1	Danny Cammack	air.bye	You've to say over, nephew. Nobody's taught you. ... Over.
-danny.tail.who.1	Danny Cammack	tail.who	I always say who, nephew. When I know. It's very annoying, not knowing.
-danny.tail.when.1	Danny Cammack	tail.when	When? I'd a different car then. I go by cars.
-danny.tail.where.1	Danny Cammack	tail.where	Somewhere with no street lamps, nephew. They all are.
-danny.tail.why.1	Danny Cammack	tail.why	You'd have to have been there, nephew. I was, and I don't know.
-danny.tail.how.1	Danny Cammack	tail.how	No idea. I've people who know how. I just pay for the petrol.
-danny.tail.what.1	Danny Cammack	tail.what	I couldn't tell you what, nephew. It wasn't mine, or I'd have noticed.
-danny.tail.him.1	Danny Cammack	tail.him	Ask him, nephew. Say I sent you, and watch his face.
-danny.tail.him.2	Danny Cammack	tail.him	He never told me. He never told me anything, it was like driving a wardrobe.
-danny.tail.her.1	Danny Cammack	tail.her	Ask her yourself, nephew. She'd sooner it was you.
-danny.tail.you.1	Danny Cammack	tail.you	Do I look like I do?
-danny.tail.you.2	Danny Cammack	tail.you	I've been known to. Don't tell Mrs Dunn.
-danny.tail.yours.1	Danny Cammack	tail.yours	Ooh, he wants my life story. I've a man in the car, nephew, he's heard it, you can have him.
-danny.tail.me.1	Danny Cammack	tail.me	You want me to tell you what to do? I'd love to, nephew. I'd be ever so good at it.
-danny.tail.can.1	Danny Cammack	tail.can	What'll you give me for it?
-danny.tail.guess.1	Danny Cammack	tail.guess	I'd say yes, nephew. I say it to everybody, it gets them out of the car.
-danny.tail.told.1	Danny Cammack	tail.told	Did you now. I'll have that, I can use that.
-danny.tail.plan.1	Danny Cammack	tail.plan	Go on, then, nephew. I'll come and watch.
-danny.tail.meant.1	Danny Cammack	tail.meant	You know what I meant, nephew. You've gone a funny colour.
-danny.ask.miss.1	Danny Cammack	ask.miss	I'd sooner he'd shouted, nephew. Just the once.
-danny.ask.family.1	Danny Cammack	ask.family	There's my mother. She does a cooked breakfast for whoever's in the house, and she never asks.
-danny.feel.1	Danny Cammack	feel	Are you being nice to me, nephew? Pack it in.
-danny.ask.pawned.1	Danny Cammack	ask.pawned	I've asked her who. She held the ticket up so I could see the back of it. She's very good, is Rita.
-danny.ask.mess.1	Danny Cammack	ask.mess	It's only crumbs, nephew. He used to do his in egg.
-danny.ask.photo.1	Danny Cammack	looks up at the photograph, and stops chewing; ask.photo	I know I am. I'd that sponge six years. ... I look happy, don't I? He'd just told me the time.
+DANNY CAMMACK (9)
+danny.counter.thing.brick.1	Danny Cammack	Danny on the counter, Thursday at eleven (thing brick)	A lad I know went out last night with half a brick, and he's come home without it. I said, where is it, and he said, the nephew's got it. Do you collect them?
+danny.counter.thing.brick.2	Danny Cammack	Danny on the counter, Thursday at eleven (thing brick)	Darren's been stood in front of my heater, telling me it was you stopped him at Rita's and I can come and see you about it. He'd practised. Nobody's ever stuck up for Darren, nephew. I had to find him a chair.
+danny.air.open.1	Danny Cammack	over the set, with an engine running behind him; Danny over the radio	Base, this is a customer. Where's your car one? Only I'm stood here getting wet. ... You're not Pauline. She'd have sworn at me by now. Nephew! Has she let you have a go?
+danny.air.tellkevin.1	Danny Cammack	Danny over the radio (tellkevin)	Is he? At the front? ... Ta, nephew. I'll send somebody round the side.
+danny.air.offair.1	Danny Cammack	Danny over the radio (offair)	It's everybody's channel, nephew. That's what's nice about it. ... Go on, then, I'm off. You sound just like him when you're cross.
+danny.air.bye.1	Danny Cammack	Danny over the radio (bye)	You've to say over, nephew. Nobody's taught you. ... Over.
+danny.ask.photo.1	Danny Cammack	looks up at the photograph, and stops chewing; asked about the photograph	I know I am. I'd that sponge the whole of the first summer. ... I look happy, don't I? He'd just told me the time.
+danny.alibi.yes.1	Danny Cammack	he says he was in bed by then, and it is believed for now	In bed. On your own? ... That's a shame, nephew. It's always better with a witness.
+danny.alibi.no.1	Danny Cammack	he says he was in bed by then, and it is known better	That's a lovely story, nephew. It's the wrong time of night, but it's lovely.
 
-BRENDA LAVERACK (37)
-brenda.ask.flowers.1	Brenda Laverack	ask.flowers	Them lilies! In October! I stood in that chapel and I priced them, God forgive me, I couldn't stop myself, and I got to twelve pounds! And Ron Kirby on what he's on!
-brenda.idle.open.11	Brenda Laverack	wiping the slab down; idle.open	Come here, love, I've been wanting to ask you. Who paid for all them lilies?
-brenda.ride.story.string.1	Brenda Laverack	ride.story.string	You held Herbert's string for him! He told me while I was doing his plaice! Thirty years he's been tying his own chin into them papers!
-brenda.ride.story.brick.1	Brenda Laverack	ride.story.brick	What were you doing with half a brick? Outside Rita's, at eleven o'clock at night! {bricksrc} says so! And the window never went! I said, well, he's lost his nerve, bless him.
-brenda.ride.story.lesson.1	Brenda Laverack	ride.story.lesson	I saw Ron Kirby in your car! In the front, love, with the wheel! He came past my step that slow I could have wrapped him something!
-brenda.ride.whotold.5	Brenda Laverack	ride.whotold	{talesrc}, love! And then I went out on my own step to have a look, and there was nothing there. Well, there wouldn't be.
-brenda.ride.whotold.12	Brenda Laverack	ride.whotold	Nobody told me, I was stood there! With a bucket!
-brenda.ride.whotold.13	Brenda Laverack	ride.whotold	Herbert! He showed me the thumb!
-brenda.tail.who.1	Brenda Laverack	tail.who	I don't know who, love! I've asked everybody but the vicar!
-brenda.tail.when.1	Brenda Laverack	tail.when	Ooh, when? It was a haddock day. That's no help, is it?
-brenda.tail.where.1	Brenda Laverack	tail.where	I don't know where, love! I never get past that step!
-brenda.tail.why.1	Brenda Laverack	tail.why	Why? I've been stood here all day wondering why!
-brenda.tail.how.1	Brenda Laverack	tail.how	Don't ask me how, love, I can't work the till!
-brenda.tail.what.1	Brenda Laverack	tail.what	I don't know what, love, and I don't like not knowing what!
-brenda.tail.him.1	Brenda Laverack	tail.him	Ask him, love! And then come and tell me!
-brenda.tail.him.2	Brenda Laverack	tail.him	He'd never say! I've tried him with a fishcake and he still wouldn't say!
-brenda.tail.her.1	Brenda Laverack	tail.her	You'd have to ask her, love! I have, and I got a look!
-brenda.tail.you.1	Brenda Laverack	tail.you	Do I? I do! I don't! I couldn't tell you, love, I've not sat down to think!
-brenda.tail.you.2	Brenda Laverack	tail.you	Ooh, you are nosy! I like that!
-brenda.tail.yours.1	Brenda Laverack	tail.yours	Me? It's fish, love! It's fish, and then it's my feet!
-brenda.tail.me.1	Brenda Laverack	tail.me	Don't ask me, love, I'd have you married by Friday!
-brenda.tail.can.1	Brenda Laverack	tail.can	I would, love, only look at my hands!
-brenda.tail.can.2	Brenda Laverack	tail.can	I'll ask my Dennis! ... He'll say no, love.
-brenda.tail.guess.1	Brenda Laverack	tail.guess	I'd say yes, love! I always say yes, it's more fun!
-brenda.tail.told.1	Brenda Laverack	tail.told	You never! Does anybody else know? They will!
-brenda.tail.plan.1	Brenda Laverack	tail.plan	You do that, love! And come and tell me after!
-brenda.tail.meant.1	Brenda Laverack	tail.meant	I don't know what I meant, love, I'd only just said it!
-brenda.ask.miss.1	Brenda Laverack	ask.miss	Every Friday, love! I drop two in the fat, and I've to stand there and eat the other one!
-brenda.ask.family.1	Brenda Laverack	ask.family	My Dennis! Twenty-nine years, love, and he still asks me where the spoons are!
-brenda.feel.1	Brenda Laverack	feel	Oh, don't, love. You'll set me off, and I've a queue.
-brenda.ask.takeit.1	Brenda Laverack	ask.takeit	Ooh, I would! And then I'd lie awake! ... I wouldn't, love. I'd want to, though.
-brenda.ask.left.1	Brenda Laverack	ask.left	Nobody knows, love! Nine years, and then he's in here buying skate in somebody else's car!
-brenda.ask.courting.1	Brenda Laverack	ask.courting	He went the colour of that prawn! So I'd say yes, love! But I never got a name out of him, and I tried twice!
-brenda.ask.pawned.1	Brenda Laverack	ask.pawned	I don't know, love, and I've had my nose on that glass!
-brenda.ride.notyet.1	Brenda Laverack	ride.notyet	Not yet, love! It's past the chapel! Where do you think I live, on the bend?
-brenda.ask.coal.1	Brenda Laverack	ask.coal	That's Ada! He took it over himself so she'd not have to ask! We all know, love, only nobody's to tell her!
-brenda.ask.salt.1	Brenda Laverack	ask.salt	Them shoes! I said, Mickey, that's never polish! He looked down as if they were somebody else's!
+BRENDA LAVERACK (25)
+brenda.ask.flowers.1	Brenda Laverack	asked about the flowers	Them lilies! In October! I stood in that chapel and I priced them, God forgive me, I couldn't stop myself, and I got to twelve pounds! And Ron Kirby on what he's on!
+brenda.idle.open.11	Brenda Laverack	wiping the slab down; he comes up to them, nothing particular	Come here, love, I've been wanting to ask you. Who paid for all them lilies?
+brenda.ride.story.string.1	Brenda Laverack	in the car (story string)	You held Herbert's string for him! He told me while I was doing his plaice! Thirty years he's been tying his own chin into them papers!
+brenda.ride.story.brick.1	Brenda Laverack	in the car (story brick)	What were you doing with half a brick? Outside Rita's, at eleven o'clock at night! {bricksrc} says so! And the window never went! I said, well, he's lost his nerve, bless him.
+brenda.ride.story.lesson.1	Brenda Laverack	in the car (story lesson)	I saw Ron Kirby in your car! In the front, love, with the wheel! He came past my step that slow I could have wrapped him something!
+brenda.ride.whotold.5	Brenda Laverack	in the car (whotold)	{talesrc}, love! And then I went out on my own step to have a look, and there was nothing there. Well, there wouldn't be.
+brenda.ride.whotold.12	Brenda Laverack	in the car (whotold)	Nobody told me, I was stood there! With a bucket!
+brenda.ride.whotold.13	Brenda Laverack	in the car (whotold)	Herbert! He showed me the thumb!
+brenda.ride.notyet.1	Brenda Laverack	in the car (notyet)	Not yet, love! It's past the chapel! Where do you think I live, on the bend?
+brenda.word.window.1	Brenda Laverack	in her apron, on the step; comes to him on the Thursday with what is going round about what he did, as she or he has heard it	I'm only stopping a minute, I've fat on. The small hours, they're saying, that window! I said, well, who's up?
+brenda.word.window.2	Brenda Laverack	in her apron, on the step; comes to him on the Thursday with what is going round about what he did, as she or he has heard it	It's rings now, love! A whole tray! I said, he'd have wanted a bag!
+brenda.word.window.3	Brenda Laverack	in her apron, on the step; comes to him on the Thursday with what is going round about what he did, as she or he has heard it	They're all looking for the brick! I've had them looking behind my bins for it!
+brenda.word.window.4	Brenda Laverack	in her apron, on the step; comes to him on the Thursday with what is going round about what he did, as she or he has heard it	I'm only stopping a minute, I've fat on. They're saying it was somebody from this end, that window. I said, this end of what?
+brenda.word.blow.1	Brenda Laverack	in her apron, on the step; comes to him on the Thursday with what is going round about what he did, as she or he has heard it (blow)	You never did that to {blowon}! Did you? They're doing it in my queue with a haddock!
+brenda.word.wire.1	Brenda Laverack	in her apron, on the step; comes to him on the Thursday with what is going round about what he did, as she or he has heard it (wire)	Her telephone! Out of the wall! I said, she's only ever rung for a cab, that woman, and she never gets one!
+brenda.word.stands.1	Brenda Laverack	he has let it stand	Is that all you're going to say? I'll have to fill the rest in myself, then!
+brenda.word.putright.1	Brenda Laverack	he has put the story right	Ooh, now you've told me! You shouldn't tell me, love! ... I'll tell it right, though. I'll tell it right to everybody.
+brenda.alibi.yes.1	Brenda Laverack	he says he was in bed by then, and it is believed for now	In your bed! Well, that's you out of it! And who's seen you in it? ... No, I'm only asking!
+brenda.alibi.no.1	Brenda Laverack	he says he was in bed by then, and it is known better	No, love, it wasn't then! I've had it off somebody who knows what time it was! You want to go home and think of another one!
+brenda.over.window.1	Brenda Laverack	said to somebody else; he only overhears it	The small hours! He'd have had to set an alarm!
+brenda.over.window.2	Brenda Laverack	said to somebody else; he only overhears it	A tray of rings! And him with the one suit!
+brenda.over.window.3	Brenda Laverack	said to somebody else; he only overhears it	They're saying it's the nephew! I'm not saying it! I'm saying they're saying it!
+brenda.over.window.4	Brenda Laverack	said to somebody else; he only overhears it	Somebody from this end, they say! And I looked, and there's only four of us at this end!
+brenda.matter.salt.1	Brenda Laverack	in her apron, on the step; comes back to him on the Thursday about what he asked on the Wednesday (salt)	You asked about them shoes, and I've not slept! ... He'd a flask filled off me, them nights. Two cups. And he never once brought one back dirty, he'd rinsed it in the sea!
+brenda.matter.none.1	Brenda Laverack	in her apron, on the step; comes back to him on the Thursday about what he asked on the Wednesday (none)	You've not asked, have you? About Mickey? Everybody's waiting for you to ask, love! I'd something all ready!
+
+
+2. NEXT: what each of them says to a sentence of no particular kind, a when, a who, a thing only told. Whoever types hears one of these every third or fourth time. 325 lines.
+
+SHEILA DUNN (30)
+sheila.tail.who.1	Sheila Dunn	typed talk: he is asked who	I'd want it in writing before I said who, love.
+sheila.tail.when.1	Sheila Dunn	typed talk: asked when	I couldn't give you a date, love. And I like a date.
+sheila.tail.where.1	Sheila Dunn	typed talk: asked where	I couldn't tell you where, love. I go to work and I go home.
+sheila.tail.why.1	Sheila Dunn	typed talk: asked why	There's no column for why, love.
+sheila.tail.how.1	Sheila Dunn	typed talk: asked how	Don't ask me how, love. I only see what it comes to.
+sheila.tail.what.1	Sheila Dunn	typed talk: asked what	I couldn't tell you what, love. It never came through this book.
+sheila.tail.him.1	Sheila Dunn	typed talk: asked about another man	You'd have to ask him that, love. He'd not tell you, but you'd have asked.
+sheila.tail.him.2	Sheila Dunn	typed talk: asked about another man	He never said, love, and I never asked him twice.
+sheila.tail.her.1	Sheila Dunn	typed talk: asked about another woman	You'd have to ask her that, love. I've enough with ours.
+sheila.tail.you.1	Sheila Dunn	typed talk: asked do you, are you	I might, love. It'd depend who was adding up.
+sheila.tail.you.2	Sheila Dunn	typed talk: asked do you, are you	What a thing to ask a woman with a pen in her hand.
+sheila.tail.yours.1	Sheila Dunn	typed talk: asked about his or her own life	There's not much to tell, love. It's a bus and a walk and a cat.
+sheila.tail.me.1	Sheila Dunn	typed talk: Frank asks what he should do	That's for you to settle, love. I only want telling which.
+sheila.tail.can.1	Sheila Dunn	typed talk: asked to do something	Not now, love. I've a column open.
+sheila.tail.can.2	Sheila Dunn	typed talk: asked to do something	I'll see. ... That's not a yes, love.
+sheila.tail.guess.1	Sheila Dunn	typed talk: asked for a guess, or is it so	I don't guess, love. I've had thirty-one years of not guessing.
+sheila.tail.told.1	Sheila Dunn	typed talk: only told something	Well, I've heard you, love. I'll not write it down.
+sheila.tail.plan.1	Sheila Dunn	typed talk: Frank has said what he will do	If you like, love. So long as it doesn't cost anything.
+sheila.tail.meant.1	Sheila Dunn	typed talk: asked what do you mean	I meant it as I said it, love.
+sheila.tail.self.1	Sheila Dunn	typed talk: Frank has said something about himself	Well, you'd know, love.
+sheila.tail.ofyou.1	Sheila Dunn	typed talk: Frank has said something about the person	Am I, love. I'll have to watch that.
+sheila.tail.mewas.1	Sheila Dunn	typed talk: Frank asks did he do right	You did what you did, love. It's in the book.
+sheila.tail.howmuch.1	Sheila Dunn	typed talk: asked how much, how many, how long	I'd have to add it up, love, and I'd only tell you if it came out.
+sheila.tail.guess.2	Sheila Dunn	typed talk: asked for a guess, or is it so	It could be, love. I'd want to see it added up.
+sheila.tail.told.2	Sheila Dunn	typed talk: only told something	Is that a fact.
+sheila.tail.youdid.1	Sheila Dunn	typed talk: asked did you, have you	Not that I wrote down, love.
+sheila.tail.whyyou.1	Sheila Dunn	typed talk: asked why do you	Because that's how I do it, love.
+sheila.tail.dead.1	Sheila Dunn	typed talk: asked something about Mickey that nobody can know now	I never knew, love. You'd think I would, thirty-one years.
+sheila.tail.dead.2	Sheila Dunn	typed talk: asked something about Mickey that nobody can know now	He'd not have said, and I'd not have asked him. That was how we went on.
+sheila.tail.bid.1	Sheila Dunn	typed talk: told to do something	I'll do it when I've done this, love.
+
+ADA VANE (30)
+ada.tail.who.1	Ada Vane	typed talk: he is asked who	I couldn't put a name to it, Mr Nowak, and I'd not want to try.
+ada.tail.when.1	Ada Vane	typed talk: asked when	I couldn't tell you when. If I'd seen it I'd know the minute.
+ada.tail.where.1	Ada Vane	typed talk: asked where	I couldn't say where. I can only see as far as the chapel.
+ada.tail.why.1	Ada Vane	typed talk: asked why	You'd have to ask somebody who knows what goes on indoors, Mr Nowak.
+ada.tail.how.1	Ada Vane	typed talk: asked how	I don't know how. It was over by the time it got as far as my window.
+ada.tail.what.1	Ada Vane	typed talk: asked what	I couldn't tell you what, Mr Nowak. I only ever had the outside of it.
+ada.tail.him.1	Ada Vane	typed talk: asked about another man	I never asked him, Mr Nowak, and he never said.
+ada.tail.him.2	Ada Vane	typed talk: asked about another man	You'd have to ask him that. I mostly see the top of his head.
+ada.tail.her.1	Ada Vane	typed talk: asked about another woman	You'd have to ask her that, Mr Nowak. She's not one for coming over.
+ada.tail.you.1	Ada Vane	typed talk: asked do you, are you	I may do. I don't see that it matters, at my age.
+ada.tail.you.2	Ada Vane	typed talk: asked do you, are you	That's a question to ask a person on her own step.
+ada.tail.yours.1	Ada Vane	typed talk: asked about his or her own life	It's a long time ago, Mr Nowak, and it isn't very interesting.
+ada.tail.me.1	Ada Vane	typed talk: Frank asks what he should do	You must please yourself, Mr Nowak. Your uncle did.
+ada.tail.can.1	Ada Vane	typed talk: asked to do something	Not at the moment, Mr Nowak.
+ada.tail.can.2	Ada Vane	typed talk: asked to do something	I'll think about it. I don't like to be hurried.
+ada.tail.guess.1	Ada Vane	typed talk: asked for a guess, or is it so	I say what I've seen, or I say nothing. I'd not know how to guess.
+ada.tail.told.1	Ada Vane	typed talk: only told something	I'd not have known that from my window. ... Well, you've told me.
+ada.tail.plan.1	Ada Vane	typed talk: Frank has said what he will do	As you please, Mr Nowak. You'll do it anyway.
+ada.tail.meant.1	Ada Vane	typed talk: asked what do you mean	I should have thought it was plain enough, Mr Nowak.
+ada.tail.self.1	Ada Vane	typed talk: Frank has said something about himself	You sound like your uncle.
+ada.tail.ofyou.1	Ada Vane	typed talk: Frank has said something about the person	I'm whatever I am, Mr Nowak. It's late to be told.
+ada.tail.mewas.1	Ada Vane	typed talk: Frank asks did he do right	I'd not have done it. But I'm not you, Mr Nowak.
+ada.tail.howmuch.1	Ada Vane	typed talk: asked how much, how many, how long	I never counted. I'd all the time in the world for it, and I never did.
+ada.tail.guess.2	Ada Vane	typed talk: asked for a guess, or is it so	It may be. It's not gone past here.
+ada.tail.told.2	Ada Vane	typed talk: only told something	I see. Thank you for telling me.
+ada.tail.youdid.1	Ada Vane	typed talk: asked did you, have you	Not that I recall, Mr Nowak. And I'd recall it.
+ada.tail.whyyou.1	Ada Vane	typed talk: asked why do you	Because I choose to, Mr Nowak.
+ada.tail.dead.1	Ada Vane	typed talk: asked something about Mickey that nobody can know now	He may have done. He'd not have told me, and I'd have known better than ask.
+ada.tail.dead.2	Ada Vane	typed talk: asked something about Mickey that nobody can know now	He kept a good deal to himself, and he brought the rest of it here and didn't say it.
+ada.tail.bid.1	Ada Vane	typed talk: told to do something	I'll do as I think best. I generally have.
+
+HERBERT PEART (30)
+peart.tail.who.1	Herbert Peart	typed talk: he is asked who	Oh, I couldn't say who. I'd get it wrong, and then it'd be up on that board all day.
+peart.tail.when.1	Herbert Peart	typed talk: asked when	When? I'd have to look it up. I keep them all, you know, they're in piles.
+peart.tail.where.1	Herbert Peart	typed talk: asked where	I don't know where. They never put where. They put 'locally'.
+peart.tail.why.1	Herbert Peart	typed talk: asked why	They don't put why. There's never the room.
+peart.tail.how.1	Herbert Peart	typed talk: asked how	I don't know how, I'm sorry. I only get the headline.
+peart.tail.what.1	Herbert Peart	typed talk: asked what	I couldn't tell you what. I only had the one side of it, over the counter.
+peart.tail.him.1	Herbert Peart	typed talk: asked about another man	He says what he's come in for, and he goes. I don't, no. I couldn't say.
+peart.tail.him.2	Herbert Peart	typed talk: asked about another man	I don't know that he'd like me to say. I don't know, is what I mean.
+peart.tail.her.1	Herbert Peart	typed talk: asked about another woman	I'd have to ask her, and I don't think I would.
+peart.tail.you.1	Herbert Peart	typed talk: asked do you, are you	Do I? I suppose I do. I'd not thought of it as anything.
+peart.tail.you.2	Herbert Peart	typed talk: asked do you, are you	Sometimes. Not so it'd make a line.
+peart.tail.yours.1	Herbert Peart	typed talk: asked about his or her own life	Oh, there's nothing in it. Man Lives Over Shop.
+peart.tail.me.1	Herbert Peart	typed talk: Frank asks what he should do	I'd not like to say, Mr Nowak. I'd only be telling you what I'd do, and I'd go home.
+peart.tail.can.1	Herbert Peart	typed talk: asked to do something	I would, only I've the shop.
+peart.tail.can.2	Herbert Peart	typed talk: asked to do something	Could I let you know? I'm better if I can let people know.
+peart.tail.guess.1	Herbert Peart	typed talk: asked for a guess, or is it so	If it was a headline I'd put a question mark on it.
+peart.tail.told.1	Herbert Peart	typed talk: only told something	Is that right? I'll not put it up. I'll think about it, but I'll not.
+peart.tail.plan.1	Herbert Peart	typed talk: Frank has said what he will do	Right you are, Mr Nowak. Nephew Makes Plans.
+peart.tail.meant.1	Herbert Peart	typed talk: asked what do you mean	Oh. Did it come out wrong? I didn't mean anything by it.
+peart.tail.self.1	Herbert Peart	typed talk: Frank has said something about himself	Oh. Well, that's, good. Or it isn't. I don't know which you'd want.
+peart.tail.ofyou.1	Herbert Peart	typed talk: Frank has said something about the person	Am I? Nobody's ever, no. I'll have to think about that.
+peart.tail.mewas.1	Herbert Peart	typed talk: Frank asks did he do right	Oh, I'm sure you, yes. I'm sure it was all right.
+peart.tail.howmuch.1	Herbert Peart	typed talk: asked how much, how many, how long	Oh, a, a fair few. I'd not like to put a number on it.
+peart.tail.guess.2	Herbert Peart	typed talk: asked for a guess, or is it so	It might be. I'd not swear to it. It might.
+peart.tail.told.2	Herbert Peart	typed talk: only told something	Oh yes? I didn't know that. I don't know a lot of it.
+peart.tail.youdid.1	Herbert Peart	typed talk: asked did you, have you	I may have. I don't know that I, I may have.
+peart.tail.whyyou.1	Herbert Peart	typed talk: asked why do you	I don't know. I've always, it's just how I've always done.
+peart.tail.dead.1	Herbert Peart	typed talk: asked something about Mickey that nobody can know now	I don't know. I never asked him a thing, and now I, well. Now I can't.
+peart.tail.dead.2	Herbert Peart	typed talk: asked something about Mickey that nobody can know now	He'd nod. I always took it he was all right, because he nodded.
+peart.tail.bid.1	Herbert Peart	typed talk: told to do something	Oh. Yes. I'll, yes, I'll do that.
+
+PAULINE KITCHING (30)
+pauline.tail.who.1	Pauline Kitching	typed talk: he is asked who	I get voices, car two. I don't get faces.
+pauline.tail.when.1	Pauline Kitching	typed talk: asked when	I only write the time down when it moves, car two.
+pauline.tail.where.1	Pauline Kitching	typed talk: asked where	I can only tell you where my cars are, car two. ... I can't even do that, Kevin. Where are you?
+pauline.tail.why.1	Pauline Kitching	typed talk: asked why	Why's not in the log, car two. There's only from and to.
+pauline.tail.how.1	Pauline Kitching	typed talk: asked how	Don't ask me how, car two, I've never had the bonnet up.
+pauline.tail.what.1	Pauline Kitching	typed talk: asked what	It never came over this, car two. If it had I'd have told you. I'd have told all cars.
+pauline.tail.him.1	Pauline Kitching	typed talk: asked about another man	You'd have to raise him and ask him, car two. ... Not you, Kevin. Somebody else.
+pauline.tail.him.2	Pauline Kitching	typed talk: asked about another man	He never told me, car two. I only ever had his voice.
+pauline.tail.her.1	Pauline Kitching	typed talk: asked about another woman	Ask her, car two. She'll not mind. She'll mind, but ask her.
+pauline.tail.you.1	Pauline Kitching	typed talk: asked do you, are you	Me? Some days, car two. ... He's asking me things, Kevin. I don't know why.
+pauline.tail.you.2	Pauline Kitching	typed talk: asked do you, are you	I've not had a minute to find out, car two.
+pauline.tail.yours.1	Pauline Kitching	typed talk: asked about his or her own life	I've been nineteen years in this chair, car two, and nobody's asked me that. ... You never did, Kevin.
+pauline.tail.me.1	Pauline Kitching	typed talk: Frank asks what he should do	I only send you places, car two. What you do when you get there's up to you.
+pauline.tail.can.1	Pauline Kitching	typed talk: asked to do something	Not with my hands full, car two.
+pauline.tail.can.2	Pauline Kitching	typed talk: asked to do something	Stick it on the spike, car two. I'll look at it when this stops ringing.
+pauline.tail.guess.1	Pauline Kitching	typed talk: asked for a guess, or is it so	I'd say yes, and I'd be wrong, car two. ... It's what I always do, Kevin.
+pauline.tail.told.1	Pauline Kitching	typed talk: only told something	Well I never, car two. ... Did you hear that, Terry? ... No, nor did he.
+pauline.tail.plan.1	Pauline Kitching	typed talk: Frank has said what he will do	You do that, car two. ... He's off to do something, Kevin. He's not said how long for.
+pauline.tail.meant.1	Pauline Kitching	typed talk: asked what do you mean	What it said, car two. ... I'm asked what I mean, Kevin. I've never been asked that.
+pauline.tail.self.1	Pauline Kitching	typed talk: Frank has said something about himself	I'm sure, car two. ... He's telling me all about himself, Kevin.
+pauline.tail.ofyou.1	Pauline Kitching	typed talk: Frank has said something about the person	Am I? ... Kevin, am I? ... He says yes, car two, and he's never met me sat down.
+pauline.tail.mewas.1	Pauline Kitching	typed talk: Frank asks did he do right	You did all right, car two. I've had worse. ... I'm not saying who, Kevin.
+pauline.tail.howmuch.1	Pauline Kitching	typed talk: asked how much, how many, how long	More than you'd think, car two. I've not kept count, I've only the one pencil.
+pauline.tail.guess.2	Pauline Kitching	typed talk: asked for a guess, or is it so	It could be, car two. I've heard dafter over this.
+pauline.tail.told.2	Pauline Kitching	typed talk: only told something	Go on, car two, I'm still with you.
+pauline.tail.youdid.1	Pauline Kitching	typed talk: asked did you, have you	I might have, car two. I say that much.
+pauline.tail.whyyou.1	Pauline Kitching	typed talk: asked why do you	Habit, car two. ... You do it as well, Kevin.
+pauline.tail.dead.1	Pauline Kitching	typed talk: asked something about Mickey that nobody can know now	I only had his voice, car two. He never wasted it.
+pauline.tail.dead.2	Pauline Kitching	typed talk: asked something about Mickey that nobody can know now	He never let on, car two. He'd say 'received', and that was him for the night.
+pauline.tail.bid.1	Pauline Kitching	typed talk: told to do something	Will do, car two. ... Not you, Kevin.
+
+RITA WELBURN (30)
+rita.tail.who.1	Rita Welburn	typed talk: he is asked who	If I'd a name for you, Mr Nowak, I'd want something for it.
+rita.tail.when.1	Rita Welburn	typed talk: asked when	I don't keep dates for other people. It'd be on the ticket.
+rita.tail.where.1	Rita Welburn	typed talk: asked where	I couldn't tell you where, Mr Nowak. Things turn up.
+rita.tail.why.1	Rita Welburn	typed talk: asked why	I never ask them why. I'd be here all night.
+rita.tail.how.1	Rita Welburn	typed talk: asked how	I've no idea how. I only see a thing when it's finished with.
+rita.tail.what.1	Rita Welburn	typed talk: asked what	I couldn't tell you what, Mr Nowak. Nobody's brought it in.
+rita.tail.him.1	Rita Welburn	typed talk: asked about another man	I've never asked him. It'd only start him off wanting something.
+rita.tail.him.2	Rita Welburn	typed talk: asked about another man	You'd get a better price on that from him, Mr Nowak.
+rita.tail.her.1	Rita Welburn	typed talk: asked about another woman	I couldn't say. She's never brought me anything.
+rita.tail.you.1	Rita Welburn	typed talk: asked do you, are you	I'd not tell you if I did, Mr Nowak.
+rita.tail.you.2	Rita Welburn	typed talk: asked do you, are you	I might. It'd depend what was in it for me.
+rita.tail.yours.1	Rita Welburn	typed talk: asked about his or her own life	That's my own, Mr Nowak. It's not in the window.
+rita.tail.me.1	Rita Welburn	typed talk: Frank asks what he should do	I can only tell you what you'd fetch.
+rita.tail.can.1	Rita Welburn	typed talk: asked to do something	What would I get for it?
+rita.tail.can.2	Rita Welburn	typed talk: asked to do something	Not for nothing, Mr Nowak.
+rita.tail.guess.1	Rita Welburn	typed talk: asked for a guess, or is it so	I weigh things, Mr Nowak. I don't guess at them.
+rita.tail.told.1	Rita Welburn	typed talk: only told something	I'll bear it in mind. It costs nothing to.
+rita.tail.plan.1	Rita Welburn	typed talk: Frank has said what he will do	Please yourself, Mr Nowak. It's your shoe leather.
+rita.tail.meant.1	Rita Welburn	typed talk: asked what do you mean	It wasn't a riddle, Mr Nowak.
+rita.tail.self.1	Rita Welburn	typed talk: Frank has said something about himself	That's your business, Mr Nowak. I've enough of other people's in the window.
+rita.tail.ofyou.1	Rita Welburn	typed talk: Frank has said something about the person	Am I, Mr Nowak. Nobody's complained of the money.
+rita.tail.mewas.1	Rita Welburn	typed talk: Frank asks did he do right	I've seen worse done, Mr Nowak. I've had it brought in.
+rita.tail.howmuch.1	Rita Welburn	typed talk: asked how much, how many, how long	More than you'd like and less than I would.
+rita.tail.guess.2	Rita Welburn	typed talk: asked for a guess, or is it so	It might be, Mr Nowak. I'd not lend on it.
+rita.tail.told.2	Rita Welburn	typed talk: only told something	So you tell me, Mr Nowak.
+rita.tail.youdid.1	Rita Welburn	typed talk: asked did you, have you	If I did, Mr Nowak, I've forgotten what for.
+rita.tail.whyyou.1	Rita Welburn	typed talk: asked why do you	It's my shop, Mr Nowak.
+rita.tail.dead.1	Rita Welburn	typed talk: asked something about Mickey that nobody can know now	He never said, Mr Nowak. He wasn't one for saying.
+rita.tail.dead.2	Rita Welburn	typed talk: asked something about Mickey that nobody can know now	He was my Friday mornings. I couldn't tell you what he did with the rest.
+rita.tail.bid.1	Rita Welburn	typed talk: told to do something	I generally please myself, Mr Nowak.
+
+DARREN MILNER (30)
+darren.tail.who.1	Darren Milner	typed talk: he is asked who	Who? I could find out, mate, I'd only have to stand there.
+darren.tail.when.1	Darren Milner	typed talk: asked when	When? I don't know, mate, it was light. It was mostly light.
+darren.tail.where.1	Darren Milner	typed talk: asked where	Don't know, mate. I'm generally where I am, so it wasn't here.
+darren.tail.why.1	Darren Milner	typed talk: asked why	Don't ask me why, mate, nobody gives me the why, I get the what, and I get about half of that.
+darren.tail.how.1	Darren Milner	typed talk: asked how	How? No idea, mate, I was looking the other way. I always am, that's what gets me.
+darren.tail.what.1	Darren Milner	typed talk: asked what	I don't know what, mate. I could say something if you like, but I'd be making it up.
+darren.tail.him.1	Darren Milner	typed talk: asked about another man	You'd have to ask him, mate. Don't say I said to.
+darren.tail.him.2	Darren Milner	typed talk: asked about another man	He never said, mate, not with me stood there.
+darren.tail.her.1	Darren Milner	typed talk: asked about another woman	I'd not ask her, mate. She'd only look at you.
+darren.tail.you.1	Darren Milner	typed talk: asked do you, are you	Me? Yeah. No. Some days. Why, who's asking?
+darren.tail.you.2	Darren Milner	typed talk: asked do you, are you	I might do. What do you want me to say?
+darren.tail.yours.1	Darren Milner	typed talk: asked about his or her own life	What, me? It's boring, is that. You'd want your money back.
+darren.tail.me.1	Darren Milner	typed talk: Frank asks what he should do	You're asking me? I'd do the wrong thing, mate, and then I'd do it again.
+darren.tail.can.1	Darren Milner	typed talk: asked to do something	I would, mate, any other time, I've just got to be here.
+darren.tail.can.2	Darren Milner	typed talk: asked to do something	What, now? ... What's it worth? No, I'm only asking.
+darren.tail.guess.1	Darren Milner	typed talk: asked for a guess, or is it so	If I'd to guess? Yeah. No. Put me down for yeah.
+darren.tail.told.1	Darren Milner	typed talk: only told something	Is that right? I'll not tell anybody. ... Is it a secret, though, or can I have it?
+darren.tail.plan.1	Darren Milner	typed talk: Frank has said what he will do	Right. Good. You do that, and I'll stand here.
+darren.tail.meant.1	Darren Milner	typed talk: asked what do you mean	Nothing, mate. It was just something to say, it was my turn.
+darren.tail.self.1	Darren Milner	typed talk: Frank has said something about himself	I'm the same, mate. I'm exactly the same.
+darren.tail.ofyou.1	Darren Milner	typed talk: Frank has said something about the person	Me? Who's said that? ... No, it's fair. Who's said it, though?
+darren.tail.mewas.1	Darren Milner	typed talk: Frank asks did he do right	You're all right, mate. You're doing better than me, and I was born here.
+darren.tail.howmuch.1	Darren Milner	typed talk: asked how much, how many, how long	Loads, mate. Loads. Well. Three.
+darren.tail.guess.2	Darren Milner	typed talk: asked for a guess, or is it so	Could be, mate. I've heard worse than that and it was true.
+darren.tail.told.2	Darren Milner	typed talk: only told something	Yeah? Yeah. I'd heard something like that.
+darren.tail.youdid.1	Darren Milner	typed talk: asked did you, have you	Not me, mate. When was it? ... No, not me.
+darren.tail.whyyou.1	Darren Milner	typed talk: asked why do you	Dunno, mate. It seemed like a good idea when I was stood there.
+darren.tail.dead.1	Darren Milner	typed talk: asked something about Mickey that nobody can know now	He never said, did he? He'd just look at you, and you'd forget what you'd asked.
+darren.tail.dead.2	Darren Milner	typed talk: asked something about Mickey that nobody can know now	Search me, mate. I only ever got two pound at a time of him.
+darren.tail.bid.1	Darren Milner	typed talk: told to do something	Right. Yeah. I'll do that. I'll do that now.
+
+RON KIRBY (30)
+ron.tail.who.1	Ron Kirby	typed talk: he is asked who	I never saw who, boss.
+ron.tail.when.1	Ron Kirby	typed talk: asked when	I couldn't tell you when, boss. It were dark.
+ron.tail.where.1	Ron Kirby	typed talk: asked where	I'd not know, boss. I don't go far.
+ron.tail.why.1	Ron Kirby	typed talk: asked why	I never got told why, boss.
+ron.tail.how.1	Ron Kirby	typed talk: asked how	I don't know how, boss. I weren't asked to look.
+ron.tail.what.1	Ron Kirby	typed talk: asked what	I couldn't tell you what, boss. I were on the door.
+ron.tail.him.1	Ron Kirby	typed talk: asked about another man	You'd want to ask him that, boss.
+ron.tail.him.2	Ron Kirby	typed talk: asked about another man	He'd not say, boss. You'd see it on him.
+ron.tail.her.1	Ron Kirby	typed talk: asked about another woman	I'd not ask her, boss. I'd leave it.
+ron.tail.you.1	Ron Kirby	typed talk: asked do you, are you	Now and again, boss.
+ron.tail.you.2	Ron Kirby	typed talk: asked do you, are you	I've not thought about it, boss.
+ron.tail.yours.1	Ron Kirby	typed talk: asked about his or her own life	There's nowt to tell, boss. I were on the dock, and then I were on here.
+ron.tail.me.1	Ron Kirby	typed talk: Frank asks what he should do	That's one for you, boss.
+ron.tail.can.1	Ron Kirby	typed talk: asked to do something	When I'm off, boss.
+ron.tail.can.2	Ron Kirby	typed talk: asked to do something	I'd have to ask Sheila, boss.
+ron.tail.guess.1	Ron Kirby	typed talk: asked for a guess, or is it so	I'd not like to guess, boss. Not about folk.
+ron.tail.told.1	Ron Kirby	typed talk: only told something	Right, boss. I'll know for next time.
+ron.tail.plan.1	Ron Kirby	typed talk: Frank has said what he will do	Aye, you do that, boss.
+ron.tail.meant.1	Ron Kirby	typed talk: asked what do you mean	Just that, boss.
+ron.tail.self.1	Ron Kirby	typed talk: Frank has said something about himself	Aye. I'm same, boss.
+ron.tail.ofyou.1	Ron Kirby	typed talk: Frank has said something about the person	Aye, I've been told, boss.
+ron.tail.mewas.1	Ron Kirby	typed talk: Frank asks did he do right	You did right enough, boss.
+ron.tail.howmuch.1	Ron Kirby	typed talk: asked how much, how many, how long	Not so many, boss. A few.
+ron.tail.guess.2	Ron Kirby	typed talk: asked for a guess, or is it so	Might be, boss.
+ron.tail.told.2	Ron Kirby	typed talk: only told something	I didn't know that, boss.
+ron.tail.youdid.1	Ron Kirby	typed talk: asked did you, have you	Once, boss.
+ron.tail.whyyou.1	Ron Kirby	typed talk: asked why do you	It's just what I do, boss.
+ron.tail.dead.1	Ron Kirby	typed talk: asked something about Mickey that nobody can know now	He'd not say, boss. ... I'd have liked to ask him.
+ron.tail.dead.2	Ron Kirby	typed talk: asked something about Mickey that nobody can know now	I couldn't tell you, boss. I stood at his back.
+ron.tail.bid.1	Ron Kirby	typed talk: told to do something	Aye, boss.
+
+JASON PINDER (28)
+jason.tail.who.1	Jason Pinder	typed talk: he is asked who	Some bloke. I don't know. I don't get told names.
+jason.tail.when.1	Jason Pinder	typed talk: asked when	Dunno. Before.
+jason.tail.where.1	Jason Pinder	typed talk: asked where	Round here somewhere. How should I know?
+jason.tail.why.1	Jason Pinder	typed talk: asked why	Danny never says why. You don't ask him why.
+jason.tail.how.1	Jason Pinder	typed talk: asked how	I don't know how, do I? I wasn't doing it.
+jason.tail.what.1	Jason Pinder	typed talk: asked what	Stuff. I don't know what. Just stuff.
+jason.tail.him.1	Jason Pinder	typed talk: asked about another man	Ask him, then. ... Don't say it was me told you to.
+jason.tail.her.1	Jason Pinder	typed talk: asked about another woman	I don't know her, do I? I just stand here.
+jason.tail.you.1	Jason Pinder	typed talk: asked do you, are you	Might do. What's it to you?
+jason.tail.you.2	Jason Pinder	typed talk: asked do you, are you	No. ... Sometimes.
+jason.tail.yours.1	Jason Pinder	typed talk: asked about his or her own life	Nothing. It's private.
+jason.tail.me.1	Jason Pinder	typed talk: Frank asks what he should do	Don't ask me. You're the old one.
+jason.tail.can.1	Jason Pinder	typed talk: asked to do something	What do I get for it? ... No. I can't, anyway. I've got to stop here.
+jason.tail.guess.1	Jason Pinder	typed talk: asked for a guess, or is it so	I'm not guessing. You'll tell Danny I said it.
+jason.tail.told.1	Jason Pinder	typed talk: only told something	Yeah? ... I'm not writing that down.
+jason.tail.plan.1	Jason Pinder	typed talk: Frank has said what he will do	Go on, then. I'm not stopping you.
+jason.tail.meant.1	Jason Pinder	typed talk: asked what do you mean	It means what it means. God.
+jason.tail.self.1	Jason Pinder	typed talk: Frank has said something about himself	So? Everybody is.
+jason.tail.ofyou.1	Jason Pinder	typed talk: Frank has said something about the person	No I'm not. ... Who said?
+jason.tail.mewas.1	Jason Pinder	typed talk: Frank asks did he do right	How should I know? ... You were all right.
+jason.tail.howmuch.1	Jason Pinder	typed talk: asked how much, how many, how long	Dunno. A lot.
+jason.tail.guess.2	Jason Pinder	typed talk: asked for a guess, or is it so	Might be. I'm not bothered.
+jason.tail.told.2	Jason Pinder	typed talk: only told something	Nobody told me that.
+jason.tail.youdid.1	Jason Pinder	typed talk: asked did you, have you	No. ... When?
+jason.tail.whyyou.1	Jason Pinder	typed talk: asked why do you	'Cause. I don't know.
+jason.tail.dead.1	Jason Pinder	typed talk: asked something about Mickey that nobody can know now	I never knew him. He was just some old bloke.
+jason.tail.dead.2	Jason Pinder	typed talk: asked something about Mickey that nobody can know now	How should I know? I only ever saw his back.
+jason.tail.bid.1	Jason Pinder	typed talk: told to do something	All right. Keep your hair on.
+
+BRIAN HAIGH (28)
+haigh.tail.who.1	Brian Haigh	typed talk: he is asked who	I'd want a name from somebody who was there, sir.
+haigh.tail.when.1	Brian Haigh	typed talk: asked when	I'd have to look back through this, sir, and it's not in any order.
+haigh.tail.where.1	Brian Haigh	typed talk: asked where	I couldn't say where, sir. Somewhere on this end, or I'd not be asked.
+haigh.tail.why.1	Brian Haigh	typed talk: asked why	They don't give me a line for why, sir.
+haigh.tail.how.1	Brian Haigh	typed talk: asked how	I don't know how, sir. It's generally done when I get there.
+haigh.tail.what.1	Brian Haigh	typed talk: asked what	I've not got what, sir. I've got where, and about what time.
+haigh.tail.him.1	Brian Haigh	typed talk: asked about another man	You'd have to put that to him, sir. I've never had much of an answer.
+haigh.tail.her.1	Brian Haigh	typed talk: asked about another woman	That's hers to say, sir. I'd not like to say it for her.
+haigh.tail.you.1	Brian Haigh	typed talk: asked do you, are you	When I'm off, sir. I'm on till six.
+haigh.tail.you.2	Brian Haigh	typed talk: asked do you, are you	I've been asked worse on this street, sir.
+haigh.tail.yours.1	Brian Haigh	typed talk: asked about his or her own life	It's boots and a flask, sir. There's no more to it.
+haigh.tail.me.1	Brian Haigh	typed talk: Frank asks what he should do	I can't advise you, sir. I can only tell you what's shut.
+haigh.tail.can.1	Brian Haigh	typed talk: asked to do something	I'd have to ask the sergeant, sir, and I'd sooner not wake him.
+haigh.tail.guess.1	Brian Haigh	typed talk: asked for a guess, or is it so	I'm not to guess, sir. There's a box for it and we leave it empty.
+haigh.tail.told.1	Brian Haigh	typed talk: only told something	Is that so, sir. I'll remember you said it.
+haigh.tail.plan.1	Brian Haigh	typed talk: Frank has said what he will do	I'll not stop you, sir. It's not against anything.
+haigh.tail.meant.1	Brian Haigh	typed talk: asked what do you mean	Only what I said, sir. I've not the breath for more.
+haigh.tail.self.1	Brian Haigh	typed talk: Frank has said something about himself	I'm sure, sir.
+haigh.tail.ofyou.1	Brian Haigh	typed talk: Frank has said something about the person	So I've been told, sir. There's a form for it.
+haigh.tail.mewas.1	Brian Haigh	typed talk: Frank asks did he do right	I've nothing down against it, sir.
+haigh.tail.howmuch.1	Brian Haigh	typed talk: asked how much, how many, how long	Enough, sir. I'd not put a number to it.
+haigh.tail.guess.2	Brian Haigh	typed talk: asked for a guess, or is it so	It's possible, sir. I'd not write it down.
+haigh.tail.told.2	Brian Haigh	typed talk: only told something	Right you are, sir.
+haigh.tail.youdid.1	Brian Haigh	typed talk: asked did you, have you	Not on duty, sir.
+haigh.tail.whyyou.1	Brian Haigh	typed talk: asked why do you	It's the job, sir.
+haigh.tail.dead.1	Brian Haigh	typed talk: asked something about Mickey that nobody can know now	I only knew him to nod to, sir. And the flask.
+haigh.tail.dead.2	Brian Haigh	typed talk: asked something about Mickey that nobody can know now	I never had cause to find out, sir. That's a compliment.
+haigh.tail.bid.1	Brian Haigh	typed talk: told to do something	I'll bear it in mind, sir.
+
+DANNY CAMMACK (29)
+danny.tail.who.1	Danny Cammack	typed talk: he is asked who	I always say who, nephew. When I know. It's very annoying, not knowing.
+danny.tail.when.1	Danny Cammack	typed talk: asked when	When? I'd a different car then. I go by cars.
+danny.tail.where.1	Danny Cammack	typed talk: asked where	Somewhere with no street lamps, nephew. They all are.
+danny.tail.why.1	Danny Cammack	typed talk: asked why	You'd have to have been there, nephew. I was, and I don't know.
+danny.tail.how.1	Danny Cammack	typed talk: asked how	No idea. I've people who know how. I just pay for the petrol.
+danny.tail.what.1	Danny Cammack	typed talk: asked what	I couldn't tell you what, nephew. It wasn't mine, or I'd have noticed.
+danny.tail.him.1	Danny Cammack	typed talk: asked about another man	Ask him, nephew. Say I sent you, and watch his face.
+danny.tail.him.2	Danny Cammack	typed talk: asked about another man	He never told me. He never told me anything, it was like driving a wardrobe.
+danny.tail.her.1	Danny Cammack	typed talk: asked about another woman	Ask her yourself, nephew. She'd sooner it was you.
+danny.tail.you.1	Danny Cammack	typed talk: asked do you, are you	Do I look like I do?
+danny.tail.you.2	Danny Cammack	typed talk: asked do you, are you	I've been known to. Don't tell Mrs Dunn.
+danny.tail.yours.1	Danny Cammack	typed talk: asked about his or her own life	Ooh, he wants my life story. I've a man in the car, nephew, he's heard it, you can have him.
+danny.tail.me.1	Danny Cammack	typed talk: Frank asks what he should do	You want me to tell you what to do? I'd love to, nephew. I'd be ever so good at it.
+danny.tail.can.1	Danny Cammack	typed talk: asked to do something	What'll you give me for it?
+danny.tail.guess.1	Danny Cammack	typed talk: asked for a guess, or is it so	I'd say yes, nephew. I say it to everybody, it gets them out of the car.
+danny.tail.told.1	Danny Cammack	typed talk: only told something	Did you now. I'll have that, I can use that.
+danny.tail.plan.1	Danny Cammack	typed talk: Frank has said what he will do	Go on, then, nephew. I'll come and watch.
+danny.tail.meant.1	Danny Cammack	typed talk: asked what do you mean	You know what I meant, nephew. You've gone a funny colour.
+danny.tail.self.1	Danny Cammack	typed talk: Frank has said something about himself	I can see that about you, nephew.
+danny.tail.ofyou.1	Danny Cammack	typed talk: Frank has said something about the person	I am, nephew. I work at it.
+danny.tail.mewas.1	Danny Cammack	typed talk: Frank asks did he do right	You're doing beautifully, nephew. I've told people.
+danny.tail.howmuch.1	Danny Cammack	typed talk: asked how much, how many, how long	Plenty, nephew. I stopped counting, it was making me sad.
+danny.tail.guess.2	Danny Cammack	typed talk: asked for a guess, or is it so	Could be, nephew. Wouldn't that be nice?
+danny.tail.told.2	Danny Cammack	typed talk: only told something	Is that so? And there was me thinking you'd nothing to say.
+danny.tail.youdid.1	Danny Cammack	typed talk: asked did you, have you	Once, nephew. It didn't take.
+danny.tail.whyyou.1	Danny Cammack	typed talk: asked why do you	Because I can, nephew.
+danny.tail.dead.1	Danny Cammack	typed talk: asked something about Mickey that nobody can know now	Nine years in that car and I couldn't tell you, nephew. That's him all over.
+danny.tail.dead.2	Danny Cammack	typed talk: asked something about Mickey that nobody can know now	You'd have to have caught him at it, nephew. I never did.
+danny.tail.bid.1	Danny Cammack	typed talk: told to do something	Since you ask so nicely, nephew.
+
+BRENDA LAVERACK (30)
+brenda.tail.who.1	Brenda Laverack	typed talk: he is asked who	I don't know who, love! I've asked everybody but the vicar!
+brenda.tail.when.1	Brenda Laverack	typed talk: asked when	Ooh, when? It was a haddock day. That's no help, is it?
+brenda.tail.where.1	Brenda Laverack	typed talk: asked where	I don't know where, love! I never get past that step!
+brenda.tail.why.1	Brenda Laverack	typed talk: asked why	Why? I've been stood here all day wondering why!
+brenda.tail.how.1	Brenda Laverack	typed talk: asked how	Don't ask me how, love, I can't work the till!
+brenda.tail.what.1	Brenda Laverack	typed talk: asked what	I don't know what, love, and I don't like not knowing what!
+brenda.tail.him.1	Brenda Laverack	typed talk: asked about another man	Ask him, love! And then come and tell me!
+brenda.tail.him.2	Brenda Laverack	typed talk: asked about another man	He'd never say! I've tried him with a fishcake and he still wouldn't say!
+brenda.tail.her.1	Brenda Laverack	typed talk: asked about another woman	You'd have to ask her, love! I have, and I got a look!
+brenda.tail.you.1	Brenda Laverack	typed talk: asked do you, are you	Do I? I do! I don't! I couldn't tell you, love, I've not sat down to think!
+brenda.tail.you.2	Brenda Laverack	typed talk: asked do you, are you	Ooh, you are nosy! I like that!
+brenda.tail.yours.1	Brenda Laverack	typed talk: asked about his or her own life	Me? It's fish, love! It's fish, and then it's my feet!
+brenda.tail.me.1	Brenda Laverack	typed talk: Frank asks what he should do	Don't ask me, love, I'd have you married by Friday!
+brenda.tail.can.1	Brenda Laverack	typed talk: asked to do something	I would, love, only look at my hands!
+brenda.tail.can.2	Brenda Laverack	typed talk: asked to do something	I'll ask my Dennis! ... He'll say no, love.
+brenda.tail.guess.1	Brenda Laverack	typed talk: asked for a guess, or is it so	I'd say yes, love! I always say yes, it's more fun!
+brenda.tail.told.1	Brenda Laverack	typed talk: only told something	You never! Does anybody else know? They will!
+brenda.tail.plan.1	Brenda Laverack	typed talk: Frank has said what he will do	You do that, love! And come and tell me after!
+brenda.tail.meant.1	Brenda Laverack	typed talk: asked what do you mean	I don't know what I meant, love, I'd only just said it!
+brenda.tail.self.1	Brenda Laverack	typed talk: Frank has said something about himself	Aw, love! You want feeding!
+brenda.tail.ofyou.1	Brenda Laverack	typed talk: Frank has said something about the person	I am, love! I've always been! Ask my Dennis!
+brenda.tail.mewas.1	Brenda Laverack	typed talk: Frank asks did he do right	You did lovely, love! I'd have made a right mess of it!
+brenda.tail.howmuch.1	Brenda Laverack	typed talk: asked how much, how many, how long	Hundreds, love! ... Well, a few!
+brenda.tail.guess.2	Brenda Laverack	typed talk: asked for a guess, or is it so	I shouldn't wonder, love!
+brenda.tail.told.2	Brenda Laverack	typed talk: only told something	Well, I didn't know that! And I'm stood here all day!
+brenda.tail.youdid.1	Brenda Laverack	typed talk: asked did you, have you	I might have done, love! I've done most things!
+brenda.tail.whyyou.1	Brenda Laverack	typed talk: asked why do you	I can't help it, love! It's how I'm made!
+brenda.tail.dead.1	Brenda Laverack	typed talk: asked something about Mickey that nobody can know now	He'd never say, love! I'd ask him, and he'd say, salt and vinegar!
+brenda.tail.dead.2	Brenda Laverack	typed talk: asked something about Mickey that nobody can know now	I don't know, love! He'd eat what you gave him and he'd look at the floor!
+brenda.tail.bid.1	Brenda Laverack	typed talk: told to do something	I will, love! If I remember!
+
+
+3. CAN STAY AS TEXT UNTIL LATER: answers to typed questions that are asked seldom. 105 lines.
+
+SHEILA DUNN (14)
+sheila.ask.miss.1	Sheila Dunn	asked about do they miss Mickey	I still get two cups out. I've stopped pouring the one.
+sheila.ask.family.1	Sheila Dunn	asked about have they a family	There's a cat, love. He'd sooner I was out.
+sheila.feel.1	Sheila Dunn	Frank has said that he is sorry for them	It was a Tuesday, love. You get on.
+sheila.ask.takeit.1	Sheila Dunn	asked about should he take Danny's money	I'd want to know what it was for, love, before I spent it. I'd want that in writing, and he doesn't write.
+sheila.ask.hisprice.1	Sheila Dunn	asked about hisprice	He'll not say, love. He'll say a day, and then it'll be a day he wants the car.
+sheila.ask.left.1	Sheila Dunn	asked about why Danny left	He wanted his name on that board. Mickey said he'd think about it, and Mickey was a slow thinker.
+sheila.ask.whyowe.1	Sheila Dunn	asked about whyowe	Boots, mostly. One of them wanted a suit to be buried in, and then he got better.
+sheila.ask.heardmeans.1	Sheila Dunn	asked about heardmeans	Darren hears things, love. If it was a good one Mickey'd knock him two pounds off. I never knew what to write it under.
+sheila.ask.bed.1	Sheila Dunn	asked about bed	It's the one lease, love. The shop, and the bed over it.
+sheila.ask.letter.1	Sheila Dunn	asked about letter	The page was blank, love. I looked.
+sheila.ask.room.1	Sheila Dunn	asked about room	It's how he left it, love. I've had the sheets off, and that's all I've had off.
+sheila.ask.coal.1	Sheila Dunn	asked about the coal, and who V. is	V's Ada Vane, love. A bag, every Thursday. She thinks nobody knows, so I've never said it.
+sheila.ask.salt.1	Sheila Dunn	asked about the salt on Mickey's shoes	He told me it was the puddle by the pump. ... There's no pump, love.
+sheila.ask.ms.1	Sheila Dunn	asked about who M.S. is	That's him, love. Michael Suddaby. He'd not have it written out in full, he said it looked like a summons.
+
+ADA VANE (13)
+ada.ask.miss.1	Ada Vane	asked about do they miss Mickey	Thursdays are long.
+ada.ask.family.1	Ada Vane	asked about have they a family	Walter. He whistled on the stairs, going up. I don't talk about him on the step, Mr Nowak.
+ada.feel.1	Ada Vane	Frank has said that he is sorry for them	It was what it was. I put the kettle on.
+ada.ask.takeit.1	Ada Vane	asked about should he take Danny's money	Mickey had a rule about that man's money. He never told me what it was. He never had any of it, that's all I saw.
+ada.ask.left.1	Ada Vane	asked about why Danny left	He stopped washing that car. That's how I knew.
+ada.ask.pawned.1	Ada Vane	asked about who pawned the watch	I saw a man go in there with his cap in his hand, and come out without looking up. He didn't see me, so I'll not say who.
+ada.ask.biscuit.1	Ada Vane	asked about biscuit	There's one in that tin. It's been in there since Sunday. You'd better have it.
+ada.ask.errand.1	Ada Vane	asked about errand	I'd want a quarter of mince, and somebody to see he keeps his thumb off it. ... No. I'll go myself. I like to stand there.
+ada.ask.wireless.1	Ada Vane	asked about wireless	There's a man reads a book on it at nine. He's got to the part where they can't get off the island.
+ada.ask.coal.1	Ada Vane	asked about the coal, and who V. is	V. ... He never could spell Vane. He'd got as far as the V.
+ada.ask.coal.2	Ada Vane	asked about the coal, and who V. is	Thursday, then, after dinner. It's in your yard, under the sheet. ... He told me it was left over.
+ada.ask.coal.3	Ada Vane	asked about the coal, and who V. is	It's in your yard, under the sheet. I'm not asking for it, Mr Nowak. I'm telling you where it is.
+ada.ask.salt.1	Ada Vane	asked about the salt on Mickey's shoes	He'd wipe them on my scraper of a Thursday. I never asked what off.
+
+HERBERT PEART (8)
+peart.ask.miss.1	Herbert Peart	asked about do they miss Mickey	I kept his Pilot back, the first week. I'd got it folded and everything.
+peart.ask.family.1	Herbert Peart	asked about have they a family	She'd a blue coat. She went to Canada. It was in the Pilot, there was a list of them.
+peart.feel.1	Herbert Peart	Frank has said that he is sorry for them	Well. Yes. Thank you. People don't, as a rule.
+peart.ask.left.1	Herbert Peart	asked about why Danny left	Driver Leaves. I never put it up. Mickey asked me not to, and he'd never asked me anything.
+peart.ask.pawned.1	Herbert Peart	asked about who pawned the watch	I saw a cap. I'm not saying who was, I only saw the cap.
+peart.ask.smokes.1	Herbert Peart	asked about smokes	Ten Marlin? I could let you have them till, no, I'd worry. I could let you have the matches.
+peart.ask.coal.1	Herbert Peart	asked about the coal, and who V. is	V? I couldn't say. ... I could. It's Mrs Vane, she's the only V I've got. I put her magazine by.
+peart.ask.salt.1	Herbert Peart	asked about the salt on Mickey's shoes	His shoes? No. No, I only ever see the top half of people.
+
+PAULINE KITCHING (14)
+pauline.ask.miss.1	Pauline Kitching	asked about do they miss Mickey	I still say night night on here, last thing. ... You answer, Kevin, I know. I wasn't saying it to you.
+pauline.ask.family.1	Pauline Kitching	asked about have they a family	There's me and a budgie, car two. ... He does the pips, Kevin. He does them better than the pips.
+pauline.feel.1	Pauline Kitching	Frank has said that he is sorry for them	You just answer the next one, car two.
+pauline.ask.takeit.1	Pauline Kitching	asked about should he take Danny's money	I'd not touch it, car two. ... Kevin says he would. Kevin'd pick up a hot plate.
+pauline.ask.left.1	Pauline Kitching	asked about why Danny left	He switched off one Friday, car two, and he never switched back on. ... I did ask, Kevin. I got a crackle.
+pauline.ask.terry.1	Pauline Kitching	asked about terry	Terry's nights, car two. He has Kevin's car, and he puts the seat back wrong. ... You do, Terry. He's got a crick.
+pauline.ask.tip.1	Pauline Kitching	asked about tip	Rita Welburn? ... Kevin's laughing, car two. That's your answer.
+pauline.ask.minding.1	Pauline Kitching	asked about minding	There's a light on in the window, car two. That's who's minding it.
+pauline.ask.pawned.1	Pauline Kitching	asked about who pawned the watch	It never came through here, car two. Whoever it was, they walked.
+pauline.ask.boxes.1	Pauline Kitching	asked about boxes	Cold store, top end of Fairview, round the back. You bang on the shutter. You'll know it by the cats.
+pauline.ask.coal.1	Pauline Kitching	asked about the coal, and who V. is	V? That'll be over the road, car two, with the curtains. ... No, Kevin, coal. Coal!
+pauline.ask.salt.1	Pauline Kitching	asked about the salt on Mickey's shoes	Salt? He told me he never got out of the car. He said he sat in it and read. ... No, Kevin. Nothing.
+pauline.ask.ms.1	Pauline Kitching	asked about who M.S. is	That's your uncle, car two. M.S. ... It wasn't short for anything else, Kevin. We asked him.
+pauline.ask.tenoclock.1	Pauline Kitching	asked about the drive at ten	You took her out at ten. I'd have known that engine going anywhere, only I was at home in my bath. ... Kevin rang me. He said, he's back.
+
+RITA WELBURN (14)
+rita.ask.miss.1	Rita Welburn	asked about do they miss Mickey	He was a Friday. I've had to find something else to do with it.
+rita.ask.family.1	Rita Welburn	asked about have they a family	I've buried two. I opened because there were people wanted their coats back.
+rita.feel.1	Rita Welburn	Frank has said that he is sorry for them	I'd a shop to open, Mr Nowak.
+rita.ask.howcome.1	Rita Welburn	asked about howcome	Somebody was short. That's how I come by all of it.
+rita.ask.pawnedwhen.1	Rita Welburn	asked about pawnedwhen	It came in after, Mr Nowak. It didn't come in before.
+rita.ask.stillhere.1	Rita Welburn	asked about stillhere	You're stood in front of it, Mr Nowak.
+rita.ask.stillhere.2	Rita Welburn	asked about stillhere	No.
+rita.ask.stillhere.3	Rita Welburn	asked about stillhere	It's not where it was, and I'm not saying where it is.
+rita.ask.suit.1	Rita Welburn	asked about suit	Five pounds, for one that's been worn once and rained on.
+rita.ask.suit.2	Rita Welburn	asked about suit	You've had your five. It'll be five when you come for it, and something for the hanger.
+rita.ask.redeemby.1	Rita Welburn	asked about redeemby	Six months and a week. After that it goes in the window, and I'd not want to see you looking at it.
+rita.ask.sisters.1	Rita Welburn	asked about sisters	She'd a cold, and he'd a cold, and there was a gas fire on in every room.
+rita.ask.coal.1	Rita Welburn	asked about the coal, and who V. is	I lend on things, Mr Nowak. I don't read other people's lists.
+rita.ask.brick.1	Rita Welburn	asked about the brick	It's a pound's worth of brick, that. I've had offers. ... I know whose it was, Mr Nowak. I've only not said it.
+
+DARREN MILNER (7)
+darren.ask.miss.1	Darren Milner	asked about do they miss Mickey	He used to leave that gate for me. It's shut now. I mean, I can climb it.
+darren.ask.family.1	Darren Milner	asked about have they a family	There's my mam. There's me and my mam. She does the talking.
+darren.feel.1	Darren Milner	Frank has said that he is sorry for them	S'all right. It's only, no. It's all right.
+darren.ask.takeit.1	Darren Milner	asked about should he take Danny's money	What, turn it down? Twenty pound? ... You could, though. I'd tell people about that for years.
+darren.ask.left.1	Darren Milner	asked about why Danny left	Nobody'll say. I've sat there nights waiting for somebody to say. They put the wireless on.
+darren.ask.pawned.1	Darren Milner	asked about who pawned the watch	It wasn't me, mate, I'd have got more for it. I'd have got less for it. It wasn't me.
+darren.ask.salt.1	Darren Milner	asked about the salt on Mickey's shoes	Everything's got salt on it down here, mate. I've got salt on me.
+
+RON KIRBY (11)
+ron.ask.miss.1	Ron Kirby	asked about do they miss Mickey	It's quiet, boss.
+ron.ask.family.1	Ron Kirby	asked about have they a family	There were a wife, boss. She went to stop with her sister, in 1971.
+ron.feel.1	Ron Kirby	Frank has said that he is sorry for them	You get on with it, boss.
+ron.ask.left.1	Ron Kirby	asked about why Danny left	They'd words, boss. It were one word, mostly.
+ron.ask.letter.1	Ron Kirby	asked about letter	He'd a pen in his hand, boss. There were nowt under it.
+ron.ask.room.1	Ron Kirby	asked about room	I've not been up, boss. It weren't mine to.
+ron.ask.boxes.1	Ron Kirby	asked about boxes	Top of Fairview, boss, round the back. She says bang on the shutter.
+ron.ask.coal.1	Ron Kirby	asked about the coal, and who V. is	That's Mrs Vane's, boss. It's in the yard, under the sheet. He'd take it over of a Thursday, after his dinner.
+ron.ask.salt.1	Ron Kirby	asked about the salt on Mickey's shoes	He'd come back with his feet wet, boss. I said to him once, your feet are wet. He said aye.
+ron.ask.itsyou.1	Ron Kirby	takes his cap off, looks in it, and puts it back on; asked about was it you who pawned it	Boss.
+ron.ask.itsyou.2	Ron Kirby	asked about was it you who pawned it	I've told you, boss. It's under my cap.
+
+JASON PINDER (4)
+jason.ask.family.1	Jason Pinder	asked about have they a family	None of your business.
+jason.feel.1	Jason Pinder	Frank has said that he is sorry for them	Whatever.
+jason.ask.left.1	Jason Pinder	asked about why Danny left	Danny says he was wasted here. Danny says a lot of people were.
+jason.ask.pawned.1	Jason Pinder	asked about who pawned the watch	Danny's asked. Nobody'll say.
+
+BRIAN HAIGH (6)
+haigh.ask.miss.1	Brian Haigh	asked about do they miss Mickey	There's no light on in there at four in the morning, sir. I still look.
+haigh.ask.family.1	Brian Haigh	asked about have they a family	There's the wife, sir. She leaves me a plate. We've not had a meal at the one table since Easter.
+haigh.feel.1	Brian Haigh	Frank has said that he is sorry for them	It's the job, sir. Somebody has to be stood in it.
+haigh.ask.left.1	Brian Haigh	asked about why Danny left	I couldn't say, sir. I noticed he'd a different car.
+haigh.ask.whenround.1	Brian Haigh	asked about whenround	Once an hour, sir, and a bit over. Why, will you be wanting me?
+haigh.ask.badeyes.1	Brian Haigh	asked about badeyes	You can put that to the sergeant, sir. He'll ask her to read him his calendar.
+
+DANNY CAMMACK (5)
+danny.ask.miss.1	Danny Cammack	asked about do they miss Mickey	I'd sooner he'd shouted, nephew. Just the once.
+danny.ask.family.1	Danny Cammack	asked about have they a family	There's my mother. She does a cooked breakfast for whoever's in the house, and she never asks.
+danny.feel.1	Danny Cammack	Frank has said that he is sorry for them	Are you being nice to me, nephew? Pack it in.
+danny.ask.pawned.1	Danny Cammack	asked about who pawned the watch	I've asked her who. She held the ticket up so I could see the back of it. She's very good, is Rita.
+danny.ask.mess.1	Danny Cammack	asked about mess	It's only crumbs, nephew. He used to do his in egg.
+
+BRENDA LAVERACK (9)
+brenda.ask.miss.1	Brenda Laverack	asked about do they miss Mickey	Every Friday, love! I drop two in the fat, and I've to stand there and eat the other one!
+brenda.ask.family.1	Brenda Laverack	asked about have they a family	My Dennis! Twenty-nine years, love, and he still asks me where the spoons are!
+brenda.feel.1	Brenda Laverack	Frank has said that he is sorry for them	Oh, don't, love. You'll set me off, and I've a queue.
+brenda.ask.takeit.1	Brenda Laverack	asked about should he take Danny's money	Ooh, I would! And then I'd lie awake! ... I wouldn't, love. I'd want to, though.
+brenda.ask.left.1	Brenda Laverack	asked about why Danny left	Nobody knows, love! Nine years, and then he's in here buying skate in somebody else's car!
+brenda.ask.courting.1	Brenda Laverack	asked about courting	He went the colour of that prawn! So I'd say yes, love! But I never got a name out of him, and I tried twice!
+brenda.ask.pawned.1	Brenda Laverack	asked about who pawned the watch	I don't know, love, and I've had my nose on that glass!
+brenda.ask.coal.1	Brenda Laverack	asked about the coal, and who V. is	That's Ada! He took it over himself so she'd not have to ask! We all know, love, only nobody's to tell her!
+brenda.ask.salt.1	Brenda Laverack	asked about the salt on Mickey's shoes	Them shoes! I said, Mickey, that's never polish! He looked down as if they were somebody else's!

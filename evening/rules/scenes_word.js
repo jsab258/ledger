@@ -92,6 +92,9 @@ export function wordSays(X, who, A) {
   if (m !== 'word') return false;
   if (A.act === 'letstand') {
     person(X, who).did.stands = true;
+    // a man who takes it so calmly in the wrong shape was never there: the name is off him with this one, until somebody who
+    // has it right speaks to him or her (travel.js tells it again to whoever has been talked out of it)
+    talkedOut(X, who);
     S.did.letstand = true;
     moment(X, 'let it stand with ' + who);
     return !!sayFirst(X, who, ['word.stands', 'remark']);
@@ -103,12 +106,19 @@ export function wordSays(X, who, A) {
     moment(X, 'put it right with ' + who);
     return !!sayFirst(X, who, ['word.putright', 'truth']);
   }
+  // a plain no is weighed by whoever likes him, and has only been told
+  if (A.act === 'deny' && person(X, who).regard >= X.N.word.waitsFrom) talkedOut(X, who);
   if (A.act === 'blame' && A.about && A.about !== who) {
     blames(X, who, A.about);
     later(X, X.N.day.namedAfter, 'namedHears', { who, of: A.about });
     return !!sayFirst(X, who, ['word.blame', 'blame.' + A.about, 'blame']);
   }
   return false;
+}
+// Only what was told goes; what somebody saw with his own eyes nobody talks him out of.
+function talkedOut(X, who) {
+  if (person(X, who).did.caughtout || heldBy(X.S, who).some((h) => WINDOW.includes(h.kind) && BYEYE.includes(h.how) && h.by === 'frank')) return;
+  for (const h of heldBy(X.S, who)) if (WINDOW.includes(h.kind) && h.by === 'frank') h.shaken = true;
 }
 // By that hour he was in his bed, and there is somebody who can say so. It is held against what this one has: his own eyes,
 // or the right hour from somebody, or Frank's own mouth, and it falls; else it stands, and the name is off him there.
@@ -210,7 +220,7 @@ export const COMES = {
 // ---------- the man who has done nothing ----------
 // What he asked on the Wednesday has been asked again by those he asked it of, and one of them has something. If he asked
 // nothing, that has been noticed too.
-const MATTERS = [['ron', 'nights'], ['ada', 'nights'], ['peart', 'salt'], ['brenda', 'salt'], ['rita', 'watch'], ['ada', 'coal'], ['darren', 'watch'], ['pauline', 'nights'], ['ron', 'none'], ['brenda', 'none']];
+const MATTERS = [['ada', 'tenoclock'], ['ron', 'tenoclock'], ['ron', 'nights'], ['ada', 'nights'], ['peart', 'salt'], ['brenda', 'salt'], ['rita', 'watch'], ['ada', 'coal'], ['darren', 'watch'], ['pauline', 'nights'], ['ron', 'none'], ['brenda', 'none']];
 function matterComes(X, again) {
   const S = X.S, asked = S.matters || {};
   const m = MATTERS.filter(([w, k]) => (k === 'none' ? !S.did.matterscame : asked[k]) && !S.did['matter:' + w] && !S.did['matterof:' + k] && about_(X, w) && has(X, w, 'matter.' + k)).sort((a, b) => (a[1] === 'none') - (b[1] === 'none') || roll(S.seed, 'matter' + b[0] + b[1], X.N) - roll(S.seed, 'matter' + a[0] + a[1], X.N))[0];

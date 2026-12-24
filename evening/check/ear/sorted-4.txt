@@ -1115,3 +1115,43 @@ what do you mean he took it in what hed heard
 in what hed heard how does that work
 took it off him how
 what does that mean took it in what hed heard
+[ask:ms - - 1.5]
+who is ms
+what does ms stand for in the book
+whos this ms car two paper
+does ms mean mickey
+[ask:brick rita - 2]
+is that the brick
+i took it away from darren last night
+that brick has a story
+what will you do with the brick
+how much for the brick
+youve put a ticket on a brick
+[ask:brick darren - 2]
+where did you get the brick
+have you still got that brick
+[ask:itsyou ron - 2]
+was it you that pawned it ron
+did you take it to rita yourself
+it was you wasnt it ron
+is it your name on the ticket
+you pawned the watch for the flowers didnt you
+[ask:tenoclock pauline - 1.5]
+i drove out at ten like he did
+i went to the end of the quay last night
+theres new rope on the ring down there
+[alibi - - 1.5]
+i was in bed by then
+i was asleep in the small hours
+ask ron he shut the door on me
+i never left my bed
+[letstand - - 1.5]
+so ive heard
+thats what i heard as well
+if thats what they say
+people will talk
+[correct - - 1.5]
+it wasnt like that at all
+there were no rings
+there was no brick it was my elbow
+it was gone eight not the small hours

@@ -8,8 +8,8 @@ from scipy.sparse import csr_matrix
 from sklearn.linear_model import LogisticRegression
 HERE = os.path.dirname(os.path.abspath(__file__))
 EAR = os.environ.get('EAROUT') or os.path.join(HERE, '..', '..', 'data', 'words', 'ear.json')
-C, LEVEL, LEAST, SMALL, SCALE = 30, 0.5, int(os.environ.get('LEAST', 5)), float(os.environ.get('SMALL', 0.6)), 5
-PAST = float(os.environ.get('PAST', 0.7))
+C, LEVEL, LEAST, SMALL, SCALE = 30, 0.5, int(os.environ.get('LEAST', 5)), float(os.environ.get('SMALL', 0.85)), 5
+PAST = float(os.environ.get('PAST', 0.6))
 rows = [json.loads(l) for l in open(sys.argv[1])]
 seen = collections.Counter(f for r in rows for f in r['f'])
 often = collections.Counter(u for r in rows for u in set(r['u']))

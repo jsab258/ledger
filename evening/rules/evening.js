@@ -820,6 +820,7 @@ function overheard(X, text) {
   put(X, { do: 'say', who: 'frank', to: null, text, aloud: 'street' });
   // called by name, and she is on the other side of the glass
   const inside = !to && X.S.frank.at === 'rank' && ['sheila', 'pauline'].find((w) => whereIs(X, w) === 'mickeys' && X.D.words.reading.people.some((p) => p.id === w && p.any.some((n) => said.includes(' ' + n + ' '))));
+  if (X.S.did.onset && X.S.did.setwaits === undefined && !X.S.did.setleft && !to) return void put(X, { do: 'nothing', act: 'say', on: 'kevin' });
   if (inside) return void put(X, { do: 'nothing', act: 'say', on: inside });
   if (!to) put(X, { do: 'nothing', act: 'say', on: X.D.words.reading.drives.some((w) => said.includes(' ' + w + ' ')) ? 'car' : null });
 }
@@ -853,6 +854,9 @@ export function handsHere(X) {
       if (who !== 'jason') can('drive', who);
     }
   }
+  // where Mickey went, at the hour at which he went there: for whoever has read of it or asked
+  const Q = X.D.street.quayend;
+  if (wed(X) && ['mickeys', 'rank', 'quay'].includes(a) && S.min >= Q.from && S.min < Q.until && !S.did.tenoclock && T.car < 1 + 1 && (S.did['saw:daybook'] || (S.matters && S.matters.nights))) can('see', 'quayend');
   if (a === 'mickeys' && (S.did.sheilaGone || !wed(X)) && whereIs(X, 'danny') !== 'mickeys') for (const w of X.D.street.finds) if (!S.did['saw:' + w]) can('see', w);
   if (a === 'mickeys') {
     if (T.watch === 'frank') can('hide', 'watch');
@@ -884,7 +888,16 @@ function hands(X, h) {
     case 'see':
       // what there is of Mickey's to be looked at: it costs a few minutes, and some of it is of use to him with somebody else
       S.did['saw:' + h.on] = true;
-      advance(X, X.N.day.seeMinutes);
+      if (h.on === 'quayend') {
+        // the street sees the lamps go by, and he is not in it while he is there
+        const from = S.frank.at;
+        S.did.tenoclock = true;
+        S.matters = Object.assign({}, S.matters, { tenoclock: 'ada' });
+        S.frank.at = 'car';
+        advance(X, X.N.day.quayMinutes, true);
+        S.frank.at = from === 'quay' ? 'quay' : 'rank';
+        put(X, { do: 'frank', at: S.frank.at });
+      } else advance(X, X.N.day.seeMinutes);
       put(X, { do: 'finds', what: h.on });
       noteDown(S, 'day', 'saw:' + h.on, { line: 'saw.' + h.on });
       moment(X, 'looked at: ' + h.on);
