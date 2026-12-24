@@ -95,3 +95,11 @@ What was asked: typed words, the newest lines, the empty hours, two new first pl
 ## Next, if this is picked up again
 
 Measure the typed words again with strangers (`node check/strangers.mjs`), on numbers nobody has used. Then the voices of Danny, Darren and Sheila: by ear they are the three most often taken for somebody else.
+
+## Evening-2 (from 17:06 on 24 December, up to eight hours)
+
+Branch evening-2, made from 17a67e6. The task: typed talk (90 in a hundred, at most 2 wrong; in long play at most one in eight missed), the quiet hours, three openings, the first ten minutes. The voices are being recorded from 17a67e6: no line that stood there changes its name or its words. New ones go on `VOICES-NEW.txt`.
+
+- No helper can be started from this session. The coordinator starts them from prompts in /home/claude/ev2-strangers (each in a folder of its own, with a sealed program made by `check/kit.mjs`, so that nothing but the page can be seen).
+- Round 1, on the untouched evening: two typing players, one ten-minute reader, one writer of 264 sentences to learn from.
+- What the 69 that failed have in common, looked at one by one, and then 264 new ones: (1) a remark of no known kind gets "I don't follow you", though a person would have said something to it: about a third of what is missed; (2) the kind is right and has one line, which answers another side of it (who somebody is, when he asked is he honest): another third; (3) the wrong kind: a sixth; (4) an offer or a threat is asked back though it was plain: a tenth; the rest leans on what the other has just said. The report of evening-1 held that only more lines would mend it. That is true of (2) and not of (1), (3) and (4).
