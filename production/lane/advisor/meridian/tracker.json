@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-24T19:05+01:00",
+ "updated": "2026-12-24T19:30+01:00",
  "headline": "The line stands at the first of six stations, the evening: the night at the window, the people, the clothes and the voices are all being built on your PC now.",
  "jobs": [
   {
@@ -50,7 +50,7 @@
     "2.1"
    ],
    "name": "The Hook in the real game",
-   "what": "The new streets joined to the game with the real brick, to drive round. Back Parade then comes to you for a yes or no.",
+   "what": "It stands in the real game and can be driven. No more standstills, but only 30 to 34 pictures a second instead of 60; that is the work now.",
    "at": "2026-12-24T17:10"
   },
   {
@@ -88,7 +88,7 @@
     "1.2"
    ],
    "name": "Seven people",
-   "what": "Ada, Danny, Rita, Brenda and Pauline get the clothes and hair of their approved casting sheets; my order had described them wrongly. Faces and bodies stay.",
+   "what": "Ada is finished; Rita, Jason, Danny, Brenda, Pauline and Peart are being mended after judging. Ada and Danny come a second time in the hair and clothes of their approved sheets; you pick.",
    "at": "2026-12-24T10:04"
   },
   {
@@ -98,13 +98,13 @@
     "1.2"
    ],
    "name": "Voices",
-   "what": "Three voices for each of eleven people on one page, for your ear. A fault that cut the last word off many lines is found and mended; the page is being spoken again.",
+   "what": "The page with three voices each is yours to hear. Darren and Ron are recorded, as proposals.",
    "at": "2026-12-24T10:04"
   },
   {
    "where": "pc",
    "state": "waiting",
-   "wait": "after the people, on Friday afternoon",
+   "wait": "after the people, on Friday at about ten",
    "steps": [
     "3.12"
    ],
@@ -1327,7 +1327,7 @@
   }
  ],
  "needs": [],
- "coming": "Tonight, if all goes well: the night at the window in a first rough form, and a page of voices to choose from. Tomorrow morning: six pictures of Back Parade for your yes or no. On Sunday 3 January your friends play the whole evening.",
+ "coming": "Tonight: the voices page and the night at the window are ready for you. Tomorrow morning: Back Parade, if the pictures hold. On Sunday 3 January your friends play the whole evening.",
  "play": {
   "name": "The joined game, with the evening street",
   "text": "Drive and walk the block from five in the afternoon to the next morning. Break the glass at Rita's and take the watch, walk into Mickey's office, crash, listen to the street. Frank, Sheila, Ron, Darren and Constable Haigh are in it.",
