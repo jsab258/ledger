@@ -7859,7 +7859,8 @@
    2,
    null,
    []
-  ]
+  ],
+  "rita.buy.gone.1": ["hard", 1, "rita.buy.gone.1"]
  },
  "waiting": ["sheila.pay.1",
   "sheila.nomoney.1",
@@ -7880,7 +7881,6 @@
   "rita.ride.enough.1",
   "rita.step.truth.1",
   "rita.boards.truth.12",
-  "rita.buy.gone.1",
   "rita.late.thrown.1",
   "darren.ask.other.2",
   "darren.enough.1",

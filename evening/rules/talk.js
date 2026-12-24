@@ -275,6 +275,11 @@ export function generic(X, who, given) {
     threatens(X, who, A.own);
     warm(X, who, -X.N.word.threatCosts);
     speak('threaten');
+  } else if (A.act === 'truthnothing') {
+    // owned up to, and nothing has happened
+    speak('truth.nothing', 'other');
+  } else if (A.act === 'nogive') {
+    speak('nogive', 'other');
   } else if (A.act === 'fists') {
     // he says that he hits, and does not: it is taken as said, and nothing comes of it but that
     t.idle += 1;

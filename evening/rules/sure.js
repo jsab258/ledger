@@ -55,7 +55,10 @@ export function made(X, read, text) {
   if (R.fists.includes(A.act)) return plainly(text, C.plain, R) ? Object.assign({}, A, { act: 'fists', about: null, pence: null, unsure: false }) : instead();
   if (!C) return A;
   // held out, and not there to be held out: some have a word for that
-  if (C.needs && !fits(C.needs, tokens(X, who))) return (C.lacks || []).includes(who) ? Object.assign({}, A, { act: 'nogive', about: null, pence: null, unsure: false }) : instead();
+  if (C.needs && !fits(C.needs, tokens(X, who))) {
+    const L = C.lacks;
+    return L && (!L.with || L.with.includes(who)) && (!L.if || fits(L.if, tokens(X, who))) && (does === A.act || !C.plain || plainly(text, C.plain, R)) ? Object.assign({}, A, { act: L.act, about: null, unsure: false }) : instead();
+  }
   if (does === A.act) return Object.assign({}, A, { unsure: false });
   const sure = C.plain && plainly(text, C.plain, R);
   if (sure && !(C.asked && asksIn(text, R))) return Object.assign({}, A, { unsure: !!C.always });
