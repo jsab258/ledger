@@ -1,4 +1,4 @@
-The owner has said yes (24 December, 09:30) to about 12 GB of old leftovers being deleted, so that several jobs can work side by side. Do it in twenty minutes; nobody answers questions.
+The owner has said yes (24 December, 09:30) to about 12 GB of old leftovers being deleted, and at 09:52: "just make sure our folder doesn't get bloated and stays well organized". Do it in half an hour; nobody answers questions. ..\HOUSE-RULES.md holds from now on.
 
 His yes covers exactly this, inside C:\Users\Jafar\ledger-work\old (if a folder has not been moved yet: C:\Users\Jafar under the same name):
 1. movement\plays (films and logs of our own test players)
@@ -15,7 +15,8 @@ His yes covers exactly this, inside C:\Users\Jafar\ledger-work\old (if a folder 
 Before each one: look what lies in it. It stays, and is named in the report, if
 - it holds anything of the owner's: a folder marks, a pad_last20min.jsonl, a report, notes, or a picture named in a report (copy such single files into C:\Users\Jafar\ledger-work\old\KEPT first; then the rest may go)
 - anything in ..\game, or a tool that game still uses, points into it (search game for the path; tidy\REPORT.md and FOLDERS.md say what is still needed)
+- one of the jobs at work now reads from it: look into running\*.txt and the NOTES.md of window, kiln, people and voices (kiln learns from old\clothes, people from old\driving and old\man, voices from old\tests)
 - a link or junction leads into it or out of it. Never delete through a link; remove only the link.
 Never touch: driving\builds\played-22-dec, driving\ue, driving\assets, movement\mocap\raw, any folder keys, anything outside the ten points. Files in use stay.
 
-Start with 1, 4 and 5: other jobs wait for room at this moment. Delete for good, not into the recycle bin. Then write C:\Users\Jafar\ledger-work\cleanup\REPORT.md: each point, how many GB went, what stayed and why, how much is free now on C: and on F:, and up to five further large things that could go with their sizes, for his later yes.
+Four other jobs work at the same time: run at low priority and disturb nothing. Delete for good, not into the recycle bin, and write each point into old\DELETED.md. Then write C:\Users\Jafar\ledger-work\cleanup\REPORT.md: each point, how many GB went, what stayed and why, how much is free now on C: and on F:, the size of every folder in ledger-work and old, one line each, what does not lie where HOUSE-RULES.md says, and up to five further large things that could go, for his later yes.
