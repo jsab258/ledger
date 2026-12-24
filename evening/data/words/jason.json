@@ -260,6 +260,10 @@
   {"id":"jason.tail.howmuch.1","b":"tail.howmuch","t":"Dunno. A lot."},
   {"id":"jason.tail.guess.2","b":"tail.guess","t":"Might be. I'm not bothered.","p":1},
   {"id":"jason.tail.told.2","b":"tail.told","t":"Nobody told me that."},
-  {"id":"jason.tail.youdid.1","b":"tail.youdid","t":"No. ... When?"}
+  {"id":"jason.tail.youdid.1","b":"tail.youdid","t":"No. ... When?"},
+  {"id":"jason.tail.whyyou.1","b":"tail.whyyou","t":"'Cause. I don't know."},
+  {"id":"jason.tail.dead.1","b":"tail.dead","t":"I never knew him. He was just some old bloke."},
+  {"id":"jason.tail.dead.2","b":"tail.dead","t":"How should I know? I only ever saw his back."},
+  {"id":"jason.tail.bid.1","b":"tail.bid","t":"All right. Keep your hair on."}
  ]
 }

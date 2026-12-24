@@ -455,6 +455,11 @@
   {"id":"ada.tail.howmuch.1","b":"tail.howmuch","t":"I never counted. I'd all the time in the world for it, and I never did."},
   {"id":"ada.tail.guess.2","b":"tail.guess","t":"It may be. It's not gone past here.","p":1},
   {"id":"ada.tail.told.2","b":"tail.told","t":"I see. Thank you for telling me."},
-  {"id":"ada.tail.youdid.1","b":"tail.youdid","t":"Not that I recall, Mr Nowak. And I'd recall it."}
+  {"id":"ada.tail.youdid.1","b":"tail.youdid","t":"Not that I recall, Mr Nowak. And I'd recall it."},
+  {"id":"ada.tail.whyyou.1","b":"tail.whyyou","t":"Because I choose to, Mr Nowak."},
+  {"id":"ada.tail.dead.1","b":"tail.dead","t":"He may have done. He'd not have told me, and I'd have known better than ask."},
+  {"id":"ada.tail.dead.2","b":"tail.dead","t":"He kept a good deal to himself, and he brought the rest of it here and didn't say it."},
+  {"id":"ada.tail.bid.1","b":"tail.bid","t":"I'll do as I think best. I generally have."},
+  {"id":"ada.ask.nights.2","b":"ask.nights","t":"The car went at ten and it was back before I went up. He never had a paper under his arm, Mr Nowak. I'd have seen."}
  ]
 }

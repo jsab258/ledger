@@ -329,6 +329,11 @@
   {"id":"haigh.tail.howmuch.1","b":"tail.howmuch","t":"Enough, sir. I'd not put a number to it."},
   {"id":"haigh.tail.guess.2","b":"tail.guess","t":"It's possible, sir. I'd not write it down.","p":1},
   {"id":"haigh.tail.told.2","b":"tail.told","t":"Right you are, sir."},
-  {"id":"haigh.tail.youdid.1","b":"tail.youdid","t":"Not on duty, sir."}
+  {"id":"haigh.tail.youdid.1","b":"tail.youdid","t":"Not on duty, sir."},
+  {"id":"haigh.tail.whyyou.1","b":"tail.whyyou","t":"It's the job, sir."},
+  {"id":"haigh.tail.dead.1","b":"tail.dead","t":"I only knew him to nod to, sir. And the flask."},
+  {"id":"haigh.tail.dead.2","b":"tail.dead","t":"I never had cause to find out, sir. That's a compliment."},
+  {"id":"haigh.tail.bid.1","b":"tail.bid","t":"I'll bear it in mind, sir."},
+  {"id":"haigh.ask.nights.2","b":"ask.nights","t":"At the end of the quay, sir, with his lamps off. He'd wind the window down and say it was a cold one, and I'd say it was."}
  ]
 }

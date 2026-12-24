@@ -337,6 +337,12 @@
   {"id":"ron.tail.howmuch.1","b":"tail.howmuch","t":"Not so many, boss. A few."},
   {"id":"ron.tail.guess.2","b":"tail.guess","t":"Might be, boss.","p":1},
   {"id":"ron.tail.told.2","b":"tail.told","t":"I didn't know that, boss."},
-  {"id":"ron.tail.youdid.1","b":"tail.youdid","t":"Once, boss."}
+  {"id":"ron.tail.youdid.1","b":"tail.youdid","t":"Once, boss."},
+  {"id":"ron.tail.whyyou.1","b":"tail.whyyou","t":"It's just what I do, boss."},
+  {"id":"ron.tail.dead.1","b":"tail.dead","t":"He'd not say, boss. ... I'd have liked to ask him."},
+  {"id":"ron.tail.dead.2","b":"tail.dead","t":"I couldn't tell you, boss. I stood at his back."},
+  {"id":"ron.tail.bid.1","b":"tail.bid","t":"Aye, boss."},
+  {"id":"ron.ask.itsyou.1","b":"ask.itsyou","if":"!ronstold","d":"takes his cap off, looks in it, and puts it back on","t":"Boss."},
+  {"id":"ron.ask.itsyou.2","b":"ask.itsyou","if":"ronstold","t":"I've told you, boss. It's under my cap."}
  ]
 }

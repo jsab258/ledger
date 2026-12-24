@@ -183,7 +183,7 @@ el('say').onsubmit = (e) => {
   e.preventDefault();
   const t = el('words').value;
   el('words').value = '';
-  act({ say: t });
+  act(wayTyped(t, S, DATA, PLACES) || { say: t });
 };
 el('again').onclick = () => startEvening(Math.floor(Date.now() / 1000) % 100000);
 document.addEventListener('keydown', (e) => {

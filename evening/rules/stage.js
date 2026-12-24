@@ -398,7 +398,7 @@ export function sayOneOf(X, who, beats, o) {
   for (const l of X.D.words.lines[who]) {
     const at = beats.indexOf(l.b);
     if (at < 0 || !fits(l.if, T)) continue;
-    const v = S.said[l.id] === undefined ? beats.length - at + roll(S.seed, l.id, X.N) : l.id === last ? -1 - 1 : -S.said[l.id] / X.N.clock.lastEnd;
+    const v = S.said[l.id] === undefined ? beats.length - at + roll(S.seed, l.id, X.N) + (l.p || 0) : l.id === last ? -1 - 1 : -S.said[l.id] / X.N.clock.lastEnd;
     if (!got || v > most) {
       most = v;
       got = l;
@@ -435,7 +435,7 @@ export function sayFirst(X, who, beats, o) {
     if (l) return l;
   }
   // he has been spoken to, and has said all he has on it: he still answers, and says he has told him only when he has
-  if (X.replying === who && !beats.includes('again')) return (X.S.talk && X.S.talk.said && !X.S.talk.pressed && sayOneOf(X, who, X.D.words.reading.tails[shapeOf(X.S.talk.said, X.D.words.reading, who)], o)) || sayFirst(X, who, ['again', 'enough']);
+  if (X.replying === who && !beats.includes('again')) return (X.S.talk && X.S.talk.said && !X.S.talk.pressed && sayOneOf(X, who, X.D.words.reading.tails[shapeOf(X.S.talk.said, X.D.words.reading, who, X.S.talk.whom)], o)) || sayFirst(X, who, ['again', 'enough']);
   return null;
 }
 export const has = (X, who, beat) => !!choose(X, who, beat).line;

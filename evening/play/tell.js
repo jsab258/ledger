@@ -86,7 +86,7 @@ export function narrate(before, S, out, D, G, mem) {
     }
     if (o.do === 'finds') add('see', G.finds[o.what]);
     if (o.do === 'thing' && !asleep && !(o.thing === 'watch' && o.is === 'office' && before.talk && before.talk.mode === 'count')) add('see', G.thing[o.thing + '=' + o.is]);
-    if (o.do === 'nothing') add('see', o.on === 'car' ? G.nokeys : G.nothing[o.act] || G.nothing.any);
+    if (o.do === 'nothing') add('see', o.on === 'car' ? G.nokeys : G.nothing[o.act + '.' + o.on] || G.nothing[o.act] || G.nothing.any);
     if (o.do === 'person' && !asleep) {
       if (sameLook && LOOKS.includes(o.what)) {
         if (!still) add('see', G.still);

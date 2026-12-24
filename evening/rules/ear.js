@@ -17,6 +17,7 @@ export function partsHeard(s, asks, E, talk) {
   if (talk) out['@' + talk.who] = out['@' + talk.who + ' ' + talk.mode] = true;
   // and the words of what had just been said to him: who asks how long, after a ticket, means the ticket
   if (talk && talk.heard) for (const x of talk.heard.trim().split(' ')) if (x.length > E.piece) out['&' + x] = true;
+  if (talk && talk.beat) out['&#' + talk.beat] = true;
   return Object.keys(out);
 }
 // The likeliest first, each with how likely it is among the kinds that can be meant in this talk.

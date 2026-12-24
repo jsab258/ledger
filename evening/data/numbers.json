@@ -310,7 +310,7 @@
  },
  "talk": {
   "choicesAtMost": 8, "soundsAtMost": 8, "soundsFromWords": 7,
-  "read": { "ownTalk": 0.5, "ownPerson": 0.25, "name": 0.5, "question": 1.1, "anyQuestion": 0.9, "mention": 0.75, "sureFrom": 2, "fewWords": 2, "graveShare": 0.25, "sureShare": 0.4, "fewEnough": 5, "shortEnough": 8, "nameNear": 3, "earSure": 0.6, "earCertain": 0.85, "earNoDoubt": 0.93, "earFrom": 0.42, "earHalf": 0.35, "earLeast": 0.08, "phraseShare": 0.6, "phraseLong": 4, "partShare": 0.9, "wholeShare": 0.4, "earTwin": 0.4, "earTwice": 1.6, "rootLongerThan": 4, "tellingFrom": 4, "offer": 4 },
+  "read": { "ownTalk": 0.5, "ownPerson": 0.25, "name": 0.5, "question": 1.1, "anyQuestion": 0.9, "mention": 0.75, "sureFrom": 2, "fewWords": 2, "graveShare": 0.25, "sureShare": 0.4, "fewEnough": 5, "shortEnough": 8, "nameNear": 3, "earSure": 0.6, "earCertain": 0.85, "earNoDoubt": 0.93, "earFrom": 0.42, "earHalf": 0.35, "earLeast": 0.15, "phraseShare": 0.8, "phraseLong": 4, "partShare": 0.9, "wholeShare": 0.6, "earTwin": 0.4, "earTwice": 1.6, "rootLongerThan": 4, "tellingFrom": 4, "offer": 4 },
   "gateSays": 0.6, "gateAsks": 0.5, "retoldWords": 13, "readBackWords": 7, "patience": 6, "patienceTyped": 18, "justRang": 12, "leaveAloneMinutes": 15, "knowsAtMost": 5, "lastWords": 12, "lastAtMost": 24, "longestWords": 75, "smallFigures": 3,
   "overheardMetres": 6,
   "countsAtMost": 3

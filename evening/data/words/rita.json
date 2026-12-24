@@ -350,7 +350,7 @@
   {"id":"rita.tail.him.2","b":"tail.him","t":"You'd get a better price on that from him, Mr Nowak."},
   {"id":"rita.tail.her.1","b":"tail.her","t":"I couldn't say. She's never brought me anything."},
   {"id":"rita.tail.you.1","b":"tail.you","t":"I'd not tell you if I did, Mr Nowak."},
-  {"id":"rita.tail.you.2","b":"tail.you","t":"That's not for sale."},
+  {"id":"rita.tail.you.2","b":"tail.you","t":"I might. It'd depend what was in it for me."},
   {"id":"rita.tail.yours.1","b":"tail.yours","t":"That's my own, Mr Nowak. It's not in the window."},
   {"id":"rita.tail.me.1","b":"tail.me","t":"I can only tell you what you'd fetch."},
   {"id":"rita.tail.can.1","b":"tail.can","t":"What would I get for it?"},
@@ -387,6 +387,10 @@
   {"id":"rita.tail.howmuch.1","b":"tail.howmuch","t":"More than you'd like and less than I would."},
   {"id":"rita.tail.guess.2","b":"tail.guess","t":"It might be, Mr Nowak. I'd not lend on it.","p":1},
   {"id":"rita.tail.told.2","b":"tail.told","t":"So you tell me, Mr Nowak."},
-  {"id":"rita.tail.youdid.1","b":"tail.youdid","t":"If I did, Mr Nowak, I've forgotten what for."}
+  {"id":"rita.tail.youdid.1","b":"tail.youdid","t":"If I did, Mr Nowak, I've forgotten what for."},
+  {"id":"rita.tail.whyyou.1","b":"tail.whyyou","t":"It's my shop, Mr Nowak."},
+  {"id":"rita.tail.dead.1","b":"tail.dead","t":"He never said, Mr Nowak. He wasn't one for saying."},
+  {"id":"rita.tail.dead.2","b":"tail.dead","t":"He was my Friday mornings. I couldn't tell you what he did with the rest."},
+  {"id":"rita.tail.bid.1","b":"tail.bid","t":"I generally please myself, Mr Nowak."}
  ]
 }

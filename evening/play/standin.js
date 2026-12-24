@@ -1,6 +1,7 @@
 // The stand-in for a picture: it walks him from place to place, drives the fares, and says what stands in the street,
 // all from the plain numbers in data/street.json. A real picture replaces this file and nothing else.
 import { roll, far } from '../rules/base.js';
+import { plain } from '../rules/hear.js';
 const GO = ['mickeys', 'rank', 'laveracks', 'adas', 'pearts', 'ritas', 'lane', 'box', 'quay'];
 export function placesFrom(S, D) {
   if (S.talk || S.trip || S.over || S.frank.at === 'station') return [];
@@ -8,6 +9,17 @@ export function placesFrom(S, D) {
 }
 // Late, and nothing keeping him: bed is one press away, wherever he stands.
 export const bedtime = (S, D) => !S.talk && !S.trip && !S.over && S.frank.at !== 'station' && S.min >= D.numbers.day.ronHome && S.min < D.numbers.clock.dayAgain;
+// Typed where nobody is talking to him, 'go to Ada Vane's door' is a way to go, 'wait' is a wait and 'to bed' is bed. The
+// names of the places as a player may put them are G.goWords (stage.json).
+export function wayTyped(text, S, D, G) {
+  if (S.talk || S.trip || S.over) return null;
+  const s = plain(text), W = G.goWords, starts = (l) => l.some((w) => s.startsWith(' ' + w + ' ')), has = (l) => l.some((w) => s.includes(' ' + w + ' '));
+  if (bedtime(S, D) && starts(W.bed)) return { bed: true };
+  if (starts(W.wait) && s.trim().split(' ').length <= W.wait.length) return { wait: true };
+  if (!starts(W.go)) return null;
+  const to = placesFrom(S, D).find((p) => has(W.places[p]));
+  return to ? { go: to, run: has(W.run) } : null;
+}
 // One thing the player does, as the inputs the rules take (door/DOOR.md).
 export function inputsFor(action, S, D) {
   const list = inputsOf(action, S, D);

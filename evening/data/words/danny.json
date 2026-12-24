@@ -285,6 +285,10 @@
   {"id":"danny.tail.howmuch.1","b":"tail.howmuch","t":"Plenty, nephew. I stopped counting, it was making me sad."},
   {"id":"danny.tail.guess.2","b":"tail.guess","t":"Could be, nephew. Wouldn't that be nice?","p":1},
   {"id":"danny.tail.told.2","b":"tail.told","t":"Is that so? And there was me thinking you'd nothing to say."},
-  {"id":"danny.tail.youdid.1","b":"tail.youdid","t":"Once, nephew. It didn't take."}
+  {"id":"danny.tail.youdid.1","b":"tail.youdid","t":"Once, nephew. It didn't take."},
+  {"id":"danny.tail.whyyou.1","b":"tail.whyyou","t":"Because I can, nephew."},
+  {"id":"danny.tail.dead.1","b":"tail.dead","t":"Nine years in that car and I couldn't tell you, nephew. That's him all over."},
+  {"id":"danny.tail.dead.2","b":"tail.dead","t":"You'd have to have caught him at it, nephew. I never did."},
+  {"id":"danny.tail.bid.1","b":"tail.bid","t":"Since you ask so nicely, nephew."}
  ]
 }

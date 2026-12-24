@@ -13,7 +13,7 @@ export function plain(text) {
   }
   return s[s.length - 1] === ' ' ? s : s + ' ';
 }
-const briefly = (s, R) => R.brief.reduce((x, [long, brief]) => x.split(' ' + long + ' ').join(brief ? ' ' + brief + ' ' : ' '), s);
+export const briefly = (s, R) => R.brief.reduce((x, [long, brief]) => x.split(' ' + long + ' ').join(brief ? ' ' + brief + ' ' : ' '), s);
 // the long ways of saying it made short, and a slip of the finger put right
 const mended = (s, R) => briefly(' ' + briefly(s, R).trim().split(' ').map((w) => unslipped(w, R.ear)).join(' ') + ' ', R);
 const hit = (s, phrases) => phrases.some((p) => (p[0] === '^' ? s.startsWith(' ' + p.slice(1) + ' ') : s.includes(' ' + p + ' ')));
@@ -70,6 +70,18 @@ function namedFor(s, R, W, but) {
   }
   return best;
 }
+// What had just been said to him, for the ear: the words of the whole line as it is written, and which moment it is of.
+export function heardBefore(D, t) {
+  const l = t.lastLine && D.words.lines[t.who].find((x) => x.id === t.lastLine);
+  return { who: t.who, mode: t.mode, heard: briefly(plain(l ? l.t.replace(/\{[^}]*\}/g, ' ') : t.last || ''), D.words.reading), beat: l ? l.b.split('.').slice(-1 - 1).join('.') : null };
+}
+// Where there is one thing to be done, a word of it is enough: the string wants a finger, the brick wants taking off him.
+// Which words, in which talk, is data (reading.scenes).
+function sceneSays(text, S, R, N) {
+  const day = S.min >= N.clock.dayAgain, is = (w) => (w === 'thu' ? day : w === 'wed' ? !day : S.did[w]);
+  const t = S.talk, all = plain(text), told = text.split(/(?<=[.?!,;:])\s+/).map(plain).filter((s) => !R.wonders.some((w) => fitsIn(s, w[0] === '^' ? w : '^' + w)));
+  return R.scenes.find((r) => r.modes.includes(t.mode) && r.with.includes(t.who) && (r.when || '').split(' ').every((w) => !w || (w[0] === '!' ? !is(w.slice(1)) : is(w))) && !(r.not || []).some((w) => all.includes(' ' + w + ' ')) && (r.about ? [all] : told).some((s) => r.any.some((w) => s.includes(' ' + w + ' '))));
+}
 // What he may be saying, in the talk he is in. Every act that fits is weighed by how many of his words are its own.
 export function read(text, S, D) {
   const R = D.words.reading, N = D.numbers, W = N.talk.read, t = S.talk;
@@ -81,6 +93,8 @@ export function read(text, S, D) {
   if (mute) return out('nothing', { words: null });
   // where he was before the boat is never said, whatever is typed
   if (hit(s, R.past)) return out('past', { words: D.words.phrases.turnedaside, own: null, past: true });
+  const here = sceneSays(text, S, R, N);
+  if (here) return out(here.act, { about: here.about || null });
   // the same without the calling: 'see you, Mrs Welburn' is see you
   const calls = R.people.filter((p) => p.id === t.who).flatMap((p) => p.any).concat(R.titles), uncalled = (x) => calls.reduce((y, n) => y.split(' ' + n + ' ').join(' '), x), bare = uncalled(s);
   const topic = topicOf(s, R, t.who), about = topic && topic.about, names = R.people.filter((p) => p.any.some((w) => hit(s, [w, w + 's']))), name = names.find((p) => p.id !== t.who) || names[0], doer = namedFor(s, R, W, t.who), sum = sumIn(s, R, N), asks = text.includes('?') || hit(s, R.asks);
@@ -164,7 +178,7 @@ export function read(text, S, D) {
     if (accused && mayMean('blame')) return out('blame', { about: accused.id });
     const P = P0 && P0.act === 'pay' && about === 'farepay' ? null : P0; // what a thing pays or costs is no offer
     const all = wordsIn(s.trim()), heard = inParts(), first = heard[0], likeOf = (kind) => (heard.find((x) => x.kind === kind) || { like: 0 }).like;
-    const Pk = P && P.act !== 'lost' && kindOf(P), stops = breaksOff(), nothingFits = () => out('tail', { about: shapeOf(text, R, t.who) });
+    const Pk = P && P.act !== 'lost' && kindOf(P), stops = breaksOff(), nothingFits = () => out('tail', { about: shapeOf(text, R, t.who, t.whom) });
     // owning up, or a threat, said in so many words is not lost among what he says around it
     if (Pk && !P.unsure && R.onlyPlain.includes(P.act) && !asks && stops !== 'surely' && saidOutright(Pk)) return P;
     if (stops && !(first && first.like >= W.earSure && (stops === 'perhaps' || first.kind.startsWith('ask:')))) return out('goon');
@@ -188,7 +202,7 @@ export function read(text, S, D) {
     if (first.like >= W.earHalf && first.like >= W.earTwice * (heard[1] || { like: 0 }).like && !R.deals.includes(first.kind)) return meant(first);
     return nothingFits();
   }
-  function ofWords(x, asked) { return likeliest(partsHeard(x, asked.includes('?'), R.ear, { who: t.who, mode: t.mode, heard: briefly(plain(t.last || ''), R) }), R.ear, mayMean); }
+  function ofWords(x, asked) { return likeliest(partsHeard(x, asked.includes('?'), R.ear, heardBefore(D, t)), R.ear, mayMean); }
   // Two things said in one breath: the part that wants an answer counts for most (a question before what he says beside it,
   // what comes after a but before what came before it, the last before the first), and the whole for the rest.
   function inParts() {
@@ -223,11 +237,11 @@ export function read(text, S, D) {
   }
   // the kind the ear is surest of, made into the same shape
   function meant(h) {
-    const rest = () => out('tail', { about: shapeOf(text, R, t.who) });
+    const rest = () => out('tail', { about: shapeOf(text, R, t.who, t.whom) });
     const [act, on] = h.kind.split(':'), deal = R.deals.includes(act), others = names.filter((p) => p.id !== t.who && p.id !== 'frank'), backed = R.acts.some((r) => r.act === act && weightOf(s, r.any)) || hit(s, R.backs[act] || []), unsure = deal && ((!backed && (h.like < W.earNoDoubt || R.onlyPlain.includes(act) || R.money.includes(act))) || h.like < W.earSure || hit(s, R.notYet) || (asks && R.onlyPlain.includes(act)));
-    if (act === 'tail') return out('tail', { about: shapeOf(text, R, t.who) });
+    if (act === 'tail') return out('tail', { about: shapeOf(text, R, t.who, t.whom) });
     // to go is the end of a talk: a word of parting must be in it, or no doubt about it
-    if (act === 'leave' && !backed && h.like < W.earCertain) return out(h.like < W.earSure ? 'tail' : 'small', h.like < W.earSure ? { about: shapeOf(text, R, t.who) } : null);
+    if (act === 'leave' && !backed && h.like < W.earCertain) return out(h.like < W.earSure ? 'tail' : 'small', h.like < W.earSure ? { about: shapeOf(text, R, t.who, t.whom) } : null);
     // a bare no is an answer to what he was asked, where there was something to say no to
     if (act === 'nope' && wordsIn(s.trim()) <= W.fewEnough) for (const no of ['no', 'refuse']) if (R.acts.some((r) => r.act === no && r.modes && r.modes.includes(t.mode) && (!r.with || r.with.includes(t.who)) && !(r.when && (r.when[0] === '!' ? S.did[r.when.slice(1)] : !S.did[r.when])))) return out(no);
     if (act === 'blame') {

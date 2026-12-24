@@ -264,6 +264,12 @@
   "tail:told": {"means": "tells something, about himself or somebody or the day, and asks nothing"},
   "tail:plan": {"means": "says what he is going to do, or proposes something they do together"},
   "ask:coal": {"means": "the coal Mickey took to Ada, the list with V. on it, offers to bring it", "for example": ["have you got enough coal", "i could do the coal thursday same as mickey", "do you know who v might be", "hed written down your coal for thursday i found the list"]},
-  "ask:salt": {"means": "the salt on his shoes", "for example": ["why would there be salt on his shoes", "where did he get his shoes wet", "there was a white line round his shoes", "hed been in the sea by the look of his shoes"]}
+  "ask:salt": {"means": "the salt on his shoes", "for example": ["why would there be salt on his shoes", "where did he get his shoes wet", "there was a white line round his shoes", "hed been in the sea by the look of his shoes"]},
+  "tail:self": {"means": "tells something about himself or his own, and asks nothing"},
+  "tail:ofyou": {"means": "says something about this person to their face, and asks nothing"},
+  "tail:mewas": {"means": "asks whether he himself did or was something (did I, was I, am I)"},
+  "tail:howmuch": {"means": "asks how much, how many, how long, how often, how old"},
+  "tail:youdid": {"means": "asks this person whether they did or have done something (did you, have you, were you)"},
+  "tail:whyyou": {"means": "asks this person why they do or did something"}
  }
 }

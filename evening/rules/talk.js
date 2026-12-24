@@ -77,18 +77,20 @@ export function chosen(X, id) {
 // His own words. Said as they stand on the list, they are that line; else they are read (hear.js), and a question he has
 // put in his own way is not offered to him again.
 export function typed(X, text) {
-  const S = X.S, s = plain(text), same = menu(X).find((c) => plain(c.says) === s || (c.words && plain(c.words) === s));
+  const S = X.S, s = plain(text), same = menu(X).find((c) => !c.hands && (plain(c.says) === s || (c.words && plain(c.words) === s)));
   if (same) return void chosen(X, same.id);
   const t = X.S.talk, R = X.D.words.reading;
   const yes = saysAll(s, R.meansYes) || agrees(text, R, X.N.talk.read), words = text.trim(), act = (a) => ({ act: a, about: null, pence: null, words });
   t.pressed = false;
   if (t.maybe && yes && !saysAll(s, R.meansNo)) return void answer(X, act('meant'));
-  if (t.maybe && (saysAll(s, R.meansNo) || takesBack(s, R))) return void answer(X, act('notmeant'));
+  if (t.maybe && (saysAll(s, R.meansNo) || takesBack(s, R, X.N))) return void answer(X, act('notmeant'));
   // the very next thing he says may be a bare no to it; later in the same talk it has to be said what is taken back
-  if (t.undo && !t.maybe && ((t.undoAt === t.n && saysAll(s, R.meansNo)) || takesBack(s, R))) return void answer(X, act('notmeant'));
+  if (t.undo && !t.maybe && ((t.undoAt === t.n && saysAll(s, R.meansNo)) || takesBack(s, R, X.N))) return void answer(X, act('notmeant'));
   if (!t.job && jobNow(X) && ['ron', 'pauline'].includes(t.who) && S.did['offered:' + jobNow(X)] && takesOn(text, R, R.jobNames[jobNow(X)])) t.job = jobNow(X);
   if (t.job && (yes || takesOn(text, R, R.jobWords))) return void answer(X, act('yes'));
   const A = made(X, partsWay(read(text, X.S, X.D), text, R), text);
+  // asked did he mean it, he says it again, or says that he does: then he means it
+  if (t.maybe && !R.costNot.some((w) => s.includes(' ' + w + ' ')) && (A.act === t.maybe.act || (!text.includes('?') && R.confirms.some((w) => s.startsWith(' ' + w + ' '))))) return void answer(X, act('meant'));
   hearsOf(X, text);
   for (const c of X.D.words.frank) if (c.w === t.who && c.a === A.act && (c.o || null) === (A.about || null) && !c.hands) {
     t.used[c.id] = true;
@@ -96,7 +98,8 @@ export function typed(X, text) {
   }
   answer(X, A);
 }
-const takesBack = (s, R) => R.takesBack.some((p) => s.includes(' ' + p + ' '));
+// It is said short, or it is the first thing he says; in the middle of a long sentence it is about something else.
+const takesBack = (s, R, N) => R.takesBack.some((p) => s.startsWith(' ' + p + ' ') || (s.includes(' ' + p + ' ') && s.trim().split(' ').length <= p.split(' ').length + N.talk.read.fewEnough));
 // He takes the work: said in any part of it that asks nothing and has no not in it.
 const takesOn = (text, R, list) => plainly(text, list, R);
 // A word of parting anywhere in what he says, and nothing asked in it, is a parting, whatever else he puts round it.
@@ -121,6 +124,8 @@ export function answer(X, given) {
   if (!t) return;
   t.n += 1;
   t.maybe = null;
+  // a name given for something that never happened needs no asking back
+  if (A.act === 'blame' && !S.did.broke && !S.did.blow) A = Object.assign({}, A, { unsure: false });
   // it might be a promise, a payment or a name given, and it might not: the other one asks before anything counts
   if (A.unsure && has(X, t.who, 'askback') && (X.D.words.phrases.deals[A.act + ':' + t.who] || X.D.words.phrases.deals[A.act])) {
     t.maybe = Object.assign({}, A, { unsure: false, asked: true });
@@ -176,8 +181,9 @@ export function generic(X, who, given) {
   const S = X.S, t = S.talk, P = person(X, who), m = t ? t.mode : 'idle';
   const speak = (...beats) => sayFirst(X, who, beats.flatMap((b) => [m + '.' + b, b])) || sayFirst(X, who, ['again', 'enough']);
   // nothing particular to say to it: what a person says to a when, a who, a thing asked of him or only told him
-  const shrug = () => sayOneOf(X, who, X.D.words.reading.tails[A.act === 'tail' && A.about ? A.about : shapeOf(A.words || '', X.D.words.reading, who)]) || speak('ask.other');
-  if (A.act === 'tail') {
+  const shrug = () => sayOneOf(X, who, X.D.words.reading.tails[A.act === 'tail' && A.about ? A.about : shapeOf(A.words || '', X.D.words.reading, who, t && t.whom)]) || speak('ask.other');
+  // a yes, a no or a later, where nobody has offered him anything: it was only said
+  if (A.act === 'tail' || X.D.words.reading.toOffers.includes(A.act)) {
     t.idle += 1;
     return void shrug();
   }
@@ -215,6 +221,10 @@ export function generic(X, who, given) {
   if (A.act === 'threaten') {
     threatens(X, who, A.own);
     warm(X, who, -X.N.word.threatCosts);
+    speak('threaten');
+  } else if (A.act === 'fists') {
+    // he says that he hits, and does not: it is taken as said, and nothing comes of it but that
+    t.idle += 1;
     speak('threaten');
   } else if (A.act === 'rob') {
     // asked for by force: there is nothing to have, and it is seen why, and it is a threat all the same

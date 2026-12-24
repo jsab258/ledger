@@ -46,7 +46,7 @@ function move(said, mark) {
   const t = said.trim(), m = t.match(/^(run )?(\d+)$/), l = list(), was = K.S;
   let action = null;
   if (m && l[Number(m[2]) - 1]) action = Object.assign({}, l[Number(m[2]) - 1][1], m[1] ? { run: true } : {});
-  else if (!m && t) action = { say: t };
+  else if (!m && t) action = (typeof wayTyped === 'function' && wayTyped(t, K.S, D, G)) || { say: t };
   if (!action) return void print('  (There is no such number.)');
   if (K.owes) put_({ mark, n: K.n });
   K.owes = false;

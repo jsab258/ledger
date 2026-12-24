@@ -799,7 +799,8 @@ function arrived(X, place) {
 function overheard(X, text) {
   const near = handsHere(X).filter((h) => h.act === 'talk' || h.act === 'knock'), said = plain(text);
   // told to do a thing and not to say it: his hands do it, when it can be done here
-  const does = X.D.words.reading.handwords.find((h) => h.any.some((w) => said.includes(' ' + w + ' ')));
+  // (looked at is looked at, wherever the word stands; the rest is done only when it is all he says he does)
+  const does = X.D.words.reading.handwords.find((h) => h.any.some((w) => (['see', 'look'].includes(h.act) ? said.includes(' ' + w + ' ') : ['', 'i ', 'frank ', 'he ', 'now ', 'then '].some((p) => said.startsWith(' ' + p + w + ' ')))));
   if (does) {
     const h = handsHere(X).find((x) => x.act === does.act && (x.on || null) === does.on);
     if (h) return void hands(X, { hands: h.act, on: h.on, how: h.how });
@@ -812,6 +813,9 @@ function overheard(X, text) {
     if (X.S.talk) return;
   }
   put(X, { do: 'say', who: 'frank', to: null, text, aloud: 'street' });
+  // called by name, and she is on the other side of the glass
+  const inside = !to && X.S.frank.at === 'rank' && ['sheila', 'pauline'].find((w) => whereIs(X, w) === 'mickeys' && X.D.words.reading.people.some((p) => p.id === w && p.any.some((n) => said.includes(' ' + n + ' '))));
+  if (inside) return void put(X, { do: 'nothing', act: 'say', on: inside });
   if (!to) put(X, { do: 'nothing', act: 'say', on: X.D.words.reading.drives.some((w) => said.includes(' ' + w + ' ')) ? 'car' : null });
 }
 

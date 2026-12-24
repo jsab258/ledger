@@ -395,6 +395,10 @@
   {"id":"peart.tail.howmuch.1","b":"tail.howmuch","t":"Oh, a, a fair few. I'd not like to put a number on it."},
   {"id":"peart.tail.guess.2","b":"tail.guess","t":"It might be. I'd not swear to it. It might.","p":1},
   {"id":"peart.tail.told.2","b":"tail.told","t":"Oh yes? I didn't know that. I don't know a lot of it."},
-  {"id":"peart.tail.youdid.1","b":"tail.youdid","t":"I may have. I don't know that I, I may have."}
+  {"id":"peart.tail.youdid.1","b":"tail.youdid","t":"I may have. I don't know that I, I may have."},
+  {"id":"peart.tail.whyyou.1","b":"tail.whyyou","t":"I don't know. I've always, it's just how I've always done."},
+  {"id":"peart.tail.dead.1","b":"tail.dead","t":"I don't know. I never asked him a thing, and now I, well. Now I can't."},
+  {"id":"peart.tail.dead.2","b":"tail.dead","t":"He'd nod. I always took it he was all right, because he nodded."},
+  {"id":"peart.tail.bid.1","b":"tail.bid","t":"Oh. Yes. I'll, yes, I'll do that."}
  ]
 }

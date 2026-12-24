@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { HOME, loadData } from './load.mjs';
 import { begin, step } from '../rules/evening.js';
-import { play, placesFrom, bedtime, canStay } from '../play/standin.js';
+import { play, placesFrom, bedtime, canStay, wayTyped } from '../play/standin.js';
 import { narrate, quiet, purseText, ledgerText, opening } from '../play/tell.js';
 const D = loadData(), G = JSON.parse(readFileSync(join(HOME, 'play/stage.json'), 'utf8'));
 const [seedText, ...moves] = process.argv.slice(2), seed = Number(seedText || 1), MEM = { shown: D.numbers.clock.start };
@@ -33,7 +33,7 @@ function move(text) {
   const t = text.trim(), m = t.match(/^(run )?(\d+)$/), l = list();
   let action = null;
   if (m && l[Number(m[2]) - 1]) action = Object.assign({}, l[Number(m[2]) - 1][1], m[1] ? { run: true } : {});
-  else if (!m && t) action = { say: t };
+  else if (!m && t) action = wayTyped(t, S, D, G) || { say: t };
   if (!action) return void console.log('  (There is no such number.)');
   const before = [], was = S.min;
   S = play(step, S, action, D, (a, b, out) => { before.push(...narrate(a, b, out, D, G, MEM)); offer = out.filter((o) => o.do === 'choices').pop() || offer; }).state;

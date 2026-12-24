@@ -307,7 +307,7 @@
   {"id":"pauline.tail.can.2","b":"tail.can","t":"Stick it on the spike, car two. I'll look at it when this stops ringing."},
   {"id":"pauline.tail.guess.1","b":"tail.guess","t":"I'd say yes, and I'd be wrong, car two. ... It's what I always do, Kevin."},
   {"id":"pauline.tail.told.1","b":"tail.told","t":"Well I never, car two. ... Did you hear that, Terry? ... No, nor did he."},
-  {"id":"pauline.tail.plan.1","b":"tail.plan","t":"Right you are, car two. Shout me when you're clear."},
+  {"id":"pauline.tail.plan.1","b":"tail.plan","t":"You do that, car two. ... He's off to do something, Kevin. He's not said how long for."},
   {"id":"pauline.tail.meant.1","b":"tail.meant","t":"What it said, car two. ... I'm asked what I mean, Kevin. I've never been asked that."},
   {"id":"pauline.ask.miss.1","b":"ask.miss","t":"I still say night night on here, last thing. ... You answer, Kevin, I know. I wasn't saying it to you."},
   {"id":"pauline.ask.family.1","b":"ask.family","t":"There's me and a budgie, car two. ... He does the pips, Kevin. He does them better than the pips."},
@@ -332,6 +332,10 @@
   {"id":"pauline.tail.howmuch.1","b":"tail.howmuch","t":"More than you'd think, car two. I've not kept count, I've only the one pencil."},
   {"id":"pauline.tail.guess.2","b":"tail.guess","t":"It could be, car two. I've heard dafter over this.","p":1},
   {"id":"pauline.tail.told.2","b":"tail.told","t":"Go on, car two, I'm still with you."},
-  {"id":"pauline.tail.youdid.1","b":"tail.youdid","t":"I might have, car two. I say that much."}
+  {"id":"pauline.tail.youdid.1","b":"tail.youdid","t":"I might have, car two. I say that much."},
+  {"id":"pauline.tail.whyyou.1","b":"tail.whyyou","t":"Habit, car two. ... You do it as well, Kevin."},
+  {"id":"pauline.tail.dead.1","b":"tail.dead","t":"I only had his voice, car two. He never wasted it."},
+  {"id":"pauline.tail.dead.2","b":"tail.dead","t":"He never let on, car two. He'd say 'received', and that was him for the night."},
+  {"id":"pauline.tail.bid.1","b":"tail.bid","t":"Will do, car two. ... Not you, Kevin."}
  ]
 }

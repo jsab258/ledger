@@ -314,6 +314,10 @@
   {"id":"darren.tail.howmuch.1","b":"tail.howmuch","t":"Loads, mate. Loads. Well. Three."},
   {"id":"darren.tail.guess.2","b":"tail.guess","t":"Could be, mate. I've heard worse than that and it was true.","p":1},
   {"id":"darren.tail.told.2","b":"tail.told","t":"Yeah? Yeah. I'd heard something like that."},
-  {"id":"darren.tail.youdid.1","b":"tail.youdid","t":"Not me, mate. When was it? ... No, not me."}
+  {"id":"darren.tail.youdid.1","b":"tail.youdid","t":"Not me, mate. When was it? ... No, not me."},
+  {"id":"darren.tail.whyyou.1","b":"tail.whyyou","t":"Dunno, mate. It seemed like a good idea when I was stood there."},
+  {"id":"darren.tail.dead.1","b":"tail.dead","t":"He never said, did he? He'd just look at you, and you'd forget what you'd asked."},
+  {"id":"darren.tail.dead.2","b":"tail.dead","t":"Search me, mate. I only ever got two pound at a time of him."},
+  {"id":"darren.tail.bid.1","b":"tail.bid","t":"Right. Yeah. I'll do that. I'll do that now."}
  ]
 }

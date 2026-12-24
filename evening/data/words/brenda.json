@@ -327,6 +327,10 @@
   {"id":"brenda.tail.howmuch.1","b":"tail.howmuch","t":"Hundreds, love! ... Well, a few!"},
   {"id":"brenda.tail.guess.2","b":"tail.guess","t":"I shouldn't wonder, love!","p":1},
   {"id":"brenda.tail.told.2","b":"tail.told","t":"Well, I didn't know that! And I'm stood here all day!"},
-  {"id":"brenda.tail.youdid.1","b":"tail.youdid","t":"I might have done, love! I've done most things!"}
+  {"id":"brenda.tail.youdid.1","b":"tail.youdid","t":"I might have done, love! I've done most things!"},
+  {"id":"brenda.tail.whyyou.1","b":"tail.whyyou","t":"I can't help it, love! It's how I'm made!"},
+  {"id":"brenda.tail.dead.1","b":"tail.dead","t":"He'd never say, love! I'd ask him, and he'd say, salt and vinegar!"},
+  {"id":"brenda.tail.dead.2","b":"tail.dead","t":"I don't know, love! He'd eat what you gave him and he'd look at the floor!"},
+  {"id":"brenda.tail.bid.1","b":"tail.bid","t":"I will, love! If I remember!"}
  ]
 }

@@ -388,6 +388,10 @@
   {"id":"sheila.tail.howmuch.1","b":"tail.howmuch","t":"I'd have to add it up, love, and I'd only tell you if it came out."},
   {"id":"sheila.tail.guess.2","b":"tail.guess","t":"It could be, love. I'd want to see it added up.","p":1},
   {"id":"sheila.tail.told.2","b":"tail.told","t":"Is that a fact."},
-  {"id":"sheila.tail.youdid.1","b":"tail.youdid","t":"Not that I wrote down, love."}
+  {"id":"sheila.tail.youdid.1","b":"tail.youdid","t":"Not that I wrote down, love."},
+  {"id":"sheila.tail.whyyou.1","b":"tail.whyyou","t":"Because that's how I do it, love."},
+  {"id":"sheila.tail.dead.1","b":"tail.dead","t":"I never knew, love. You'd think I would, thirty-one years."},
+  {"id":"sheila.tail.dead.2","b":"tail.dead","t":"He'd not have said, and I'd not have asked him. That was how we went on."},
+  {"id":"sheila.tail.bid.1","b":"tail.bid","t":"I'll do it when I've done this, love."}
  ]
 }
