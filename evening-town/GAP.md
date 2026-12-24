@@ -55,6 +55,14 @@ or a sum is written, whether a line fits its place, two bits of arithmetic).
 - A night slept gave the town only its last two hours: a witness who meant to ring at ten rang after breakfast.
 - An owner who had heard her window go, or been told of it, and then found it herself, never reported it.
 - A hold-up was an arrest next day whatever the one behind the counter thought of it.
+- One arrest wiped out another: taken tonight for a blow, he was never fetched for the window in the morning; and a
+  statement made while he sat in the cells brought nobody. Now what else is on record waits its turn (src/game/wanted.js).
+- He could be taken twice for one deed, and a second note to the constable was charged as whatever stood on the book.
+- The constable never went home after his round. He stood in the street all day.
+- A witness knocked down, or in a hospital bed, still rang.
+- Wanted for a killing and taken for a window, he was let off both in two hours; running from an arrest wiped it out.
+- A week saved the moment he woke lost the night for the firm's money and the rest. Loading while a fare had him wait lost
+  the fare.
 - What was done to one of them went round from nobody: the compiled town was told only of what people saw.
 
 ## Where the two still differ
@@ -78,5 +86,9 @@ or a sum is written, whether a line fits its place, two bits of arithmetic).
 - A telephone: the design says some homes have one. Six are given one, and three rooms (src/game/tune/folk.js).
 - What a suspicion weighs besides the evening's own figures (a quarrel, some lad of the street, how near, how long) is
   this branch's, marked so in data/tune.json.
+- While time is passed for him the street goes on (the walks, the constable, the talk, what is found) and what comes to him
+  waits: a detective, a demand, an ending. He is given those minutes when he is there again, as the old town did.
+- Hours in the cells: a gun twelve (2.6.4); a second note two and a caution (as WI-P08 has a threat to a constable); a thing
+  found on him six, as a window, for which the blueprint has no figure.
 - A message needs somebody who does not think too ill of him (0.2), and is told to nobody else on the way.
 - The evening's meetings, timetables and words are left where they are: they are its content, not rules.

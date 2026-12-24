@@ -3,7 +3,7 @@
 import { num } from '../data.js';
 export const TUNE = {
   // what an arrest costs in game hours, never the game
-  custodyGameHours: { damage: num('law.custody_game_hours.damage'), damageOwnedUp: num('law.custody_game_hours.damage_owned_up'), assault: num('law.custody_game_hours.assault'), wounding: num('law.custody_game_hours.wounding'), robbery: num('law.custody_game_hours.robbery'), killing: num('law.custody_game_hours.killing') },
+  custodyGameHours: { damage: num('law.custody_game_hours.damage'), damageOwnedUp: num('law.custody_game_hours.damage_owned_up'), assault: num('law.custody_game_hours.assault'), wounding: num('law.custody_game_hours.wounding'), robbery: num('law.custody_game_hours.robbery'), killing: num('law.custody_game_hours.killing'), gun: num('law.custody_game_hours.gun'), theft: num('law.custody_game_hours.theft'), bribery: num('law.custody_game_hours.bribery') },
   arrestRealSecondsAtMost: num('law.arrest_real_seconds_at_most'),
   oneCaseAddsGameHours: num('law.one_case_adds_game_hours'), // once the street crimes and the fire are one case
   announcesBeforeChallengeRealSeconds: num('law.announces_before_challenge_real_seconds'),

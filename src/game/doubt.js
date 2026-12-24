@@ -40,6 +40,7 @@ function think(P, E, m) {
 register({
   id: 'doubt',
   fresh: () => ({ made: [] }),
+  whileAway: ['hourly'],
   hourly() {
     for (const E of G.events) {
       if (G.t - E.t > T.thinksOverForMinutes) continue;

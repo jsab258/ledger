@@ -36,7 +36,7 @@ async function bundle() {
     fs.writeFileSync(there, fs.readFileSync(entry, 'utf8').split("'../../").join("'" + REPO + '/'));
     entry = there;
   }
-  const stamp = createHash('sha256').update([REPO, WASM, entry, fs.statSync(WASM).mtimeMs, fs.statSync(entry).mtimeMs, newest(path.join(REPO, 'src')), newest(path.join(REPO, 'data')), newest(path.join(REPO, 'harness'))].join('|')).digest('hex').slice(0, 16);
+  const stamp = createHash('sha256').update([REPO, WASM, entry, fs.statSync(new URL(import.meta.url)).mtimeMs, fs.statSync(WASM).mtimeMs, fs.statSync(entry).mtimeMs, newest(path.join(REPO, 'src')), newest(path.join(REPO, 'data')), newest(path.join(REPO, 'harness'))].join('|')).digest('hex').slice(0, 16);
   const file = path.join(OUT, 'town-' + stamp + '.mjs');
   if (fs.existsSync(file)) return file;
   fs.mkdirSync(OUT, { recursive: true });
@@ -60,8 +60,20 @@ async function bundle() {
       });
     },
   };
+  // the constable's own scene speaks to the page itself, not through the town's way out: a check that answers for the
+  // screen (globalThis.TOWN_SCREEN = true) is asked instead
+  const screen = {
+    name: 'screen',
+    setup(b) {
+      b.onLoad({ filter: /[\\/]src[\\/]police\.js$/ }, (a) => {
+        const names = ['sub', 'say', 'choose', 'scene', 'fade', 'tomName', 'bubble'];
+        const text = fs.readFileSync(a.path, 'utf8').replace(/import \{([^}]*)\} from '\.\/ui\.js';/, () => `import * as UI_ from './ui.js'; import * as OUT_ from './game/out.js'; const { news, $ } = UI_; ${names.map((n) => `const ${n} = (...a) => (globalThis.TOWN_SCREEN ? OUT_ : UI_).${n}(...a);`).join(' ')}`).replace(/import \{ setInside \} from '\.\/render\/effects\.js';/, () => `import * as FX_ from './render/effects.js'; const setInside = (...a) => (globalThis.TOWN_SCREEN ? undefined : FX_.setInside(...a));`);
+        return { contents: text, loader: 'js' };
+      });
+    },
+  };
   const tmp = file + '.' + process.pid + '.tmp';
-  await build({ entryPoints: [entry], bundle: true, format: 'esm', platform: 'node', target: 'node22', outfile: tmp, nodePaths: [mods], loader: { '.txt': 'text' }, define: { __LEDGER_BUILD__: '"evening-town"', __LEDGER_NO_TOWN__: 'false' }, plugins: [town, reader], logLevel: 'error' });
+  await build({ entryPoints: [entry], bundle: true, format: 'esm', platform: 'node', target: 'node22', outfile: tmp, nodePaths: [mods], loader: { '.txt': 'text' }, define: { __LEDGER_BUILD__: '"evening-town"', __LEDGER_NO_TOWN__: 'false' }, plugins: [town, reader, screen], logLevel: 'error' });
   fs.renameSync(tmp, file);
   return file;
 }

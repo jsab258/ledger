@@ -14,6 +14,7 @@ import { goToPoint, resolve, gameMinPerSec } from '../routines.js';
 import { KINDS } from '../kinds.js';
 import { tomNotices, attached } from '../seeing.js';
 import { meansToReport, answered, regardBy } from './people.js';
+import { wantedFor } from './wanted.js';
 import { ROOMS, SPOTS, freeSpot } from '../map.js';
 import { RULES } from '../rules.js';
 import { PIECE as EYES } from './pieces/eyes.js';
@@ -56,13 +57,7 @@ function statementMade(E, id) {
   if (!E.stmt.includes(id)) E.stmt.push(id);
   let due = Math.floor(G.t / N_GAME_MINUTES_PER_DAY) * N_GAME_MINUTES_PER_DAY + W.officerComesNextAtHour * N_GAME_MINUTES_PER_HOUR;
   while (due < G.t + W.officerComesAtLeastGameHoursAfter * N_GAME_MINUTES_PER_HOUR) due += N_GAME_MINUTES_PER_DAY;
-  const a = st.arrest;
-  if (a && !a.st) {
-    const worse = !a.e || !G.ev[a.e] || KINDS[E.kind].crime > KINDS[G.ev[a.e].kind].crime;
-    if (worse) a.e = E.id;
-    a.violent = a.violent || violent;
-    a.by = (a.by || []).concat(a.by && a.by.includes(id) ? [] : [id]);
-  } else if (!a) st.arrest = { e: E.id, violent, due, by: [id] };
+  wantedFor({ e: E.id, violent, due, by: [id] });
   logLine('A statement was made to the police: ' + KINDS[E.kind].truth(E) + ' (by ' + (G.people[id]?.def.name || id) + ')', 'police');
   return st.arrest;
 }
@@ -90,6 +85,7 @@ export function walkFor(E, P, o = {}) {
   x.walks.push(w);
   return w;
 }
+const laidUp = (P) => P.down || (G.x.cars && G.x.cars.inHospital[P.id] && G.x.cars.inHospital[P.id].untilT > G.t);
 function setOff(w) {
   const P = G.people[w.who],
     E = G.ev[w.e];
@@ -98,7 +94,7 @@ function setOff(w) {
     if (w.aftermath && P) emit('walks.stopped', { who: P.id, e: w.e, how: 'stayed', aftermath: true }); // the next to pass finds it too
     return;
   }
-  if (P.fight || P.down || P.busy || P.chat) return; // not this minute
+  if (P.fight || P.busy || P.chat || laidUp(P)) return; // not this minute, nor from a hospital bed
   if (P.space !== 'street' || P.gone) {
     // out of the door: no witness tells from an armchair
     const door = ROOMS[P.space] ? ROOMS[P.space].street : null,
@@ -198,6 +194,7 @@ async function reach(w) {
 register({
   id: 'walks',
   fresh: () => ({ n: 1, walks: [], reached: [] }),
+  whileAway: ['step'],
   loaded() {
     G.hooks.morningWalk = (E, ids) => {
       E.stmt = [];
@@ -221,6 +218,12 @@ register({
       }
       if (w.st === 'means') {
         if (G.t >= w.atT) setOff(w);
+        continue;
+      }
+      if (laidUp(P)) {
+        // knocked down or taken to hospital on the way: when he is on his feet he sets out again
+        w.st = 'means';
+        w.atT = G.t;
         continue;
       }
       seenGoing(w, P);

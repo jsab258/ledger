@@ -5,9 +5,10 @@
 //   node evening-town/check/kinds.mjs [--show] [name]      exit 1 when a scene ends otherwise
 const { L, G, newTown, passTown, saveTown, loadTown } = await import('../lib/open.mjs');
 const args = process.argv.slice(2), show = args.includes('--show'), only = args.find((a) => !a.startsWith('--'));
+globalThis.TOWN_SCREEN = true;
 let answers = [], asked = [], said = [];
 const real = {
-  sub: (t) => void said.push(t), say: async (who, t) => void said.push(t), panel: async () => 0, closePanel() {}, showWatch() {}, noted() {}, tomName: (P) => (P.def ? P.def.name : P), after: (s, fn) => void queueMicrotask(fn), fade: async (fn) => fn && fn(), bubble() {}, soundWord() {},
+  sub: (t) => void said.push(t), say: async (who, t) => void said.push(t), panel: async () => 0, closePanel() {}, showWatch() {}, noted() {}, tomName: (P) => (P.def ? P.def.name : P), after: (s, fn) => void queueMicrotask(fn), fade: async (fn) => (typeof fn === 'function' ? fn() : undefined), bubble() {}, soundWord() {},
   scene: async (fn) => fn(),
   choose: async (who, line, list) => {
     asked.push({ who, line, list });
@@ -65,7 +66,7 @@ scene('witness: she sets off, rings, and only then is it on record; the constabl
   want(walk('ada').st === 'going' || walk('ada').st === 'calling', 'she has not set off: ' + walk('ada').st);
   await step(40);
   want(walk('ada').st === 'told' && E.stmt.includes('ada'), 'no call was made: ' + walk('ada').st);
-  want(G.story.arrest && G.story.arrest.by.includes('ada'), 'nobody comes for him over it');
+  want([G.story.arrest, ...(G.story.wanted || [])].some((a) => a && a.by.includes('ada')), 'nobody comes for him over it');
   want(L.X('law').reports.some((r) => r.e === E.id && r.named), 'the constable has it not on his book');
   want(L.X('law').watched.some((w) => w.e === E.id), 'nobody at the spot');
 });
@@ -430,6 +431,175 @@ scene('news: somebody who saw it rings the one she is closest to, once', async (
   for (let i = 0; i < 80 && !Sheila.mind.by[E.id]; i++) { L.advanceTo(G.t + 1, true); Object.assign(Ada, { space: 'home', gone: false, awake: true }); Object.assign(Sheila, { space: 'mickeys', gone: false, awake: true }); L.gameStep(0); }
   want(Sheila.mind.by[E.id] && Sheila.mind.by[E.id].from === 'ada', 'Sheila never heard');
   want(L.X('town').rang.filter((r) => r[0] === 'ada').length === 1, JSON.stringify(L.X('town').rang));
+});
+
+// ---------- found by the second fresh pair of eyes on 24 December, and kept ----------
+const law = () => L.X('law'), stop = async (giving, cause = { backAtTheSpot: true }) => { answers = giving.slice(); law().spot = null; at(P_('pc'), 5.6, -24); L.SYSTEMS.find((s) => s.id === 'law').hook.challenge(cause); await settle(); return law().challenges.at(-1); };
+/** They come for him and he goes with them; the hours he was held. */
+const taken = async () => {
+  const from = G.t, a = G.story.arrest;
+  for (let i = 0; i < 300 && G.story.arrest === a; i++) { answers = [/^Go with/]; for (const id of ['pc', 'ellis']) if (!P_(id).gone && P_(id).space === 'street') Object.assign(P_(id), { x: G.tom.x, z: G.tom.z + 1.5 }); L.policeStep(0.2); await settle(); }
+  for (let i = 0; i < 40; i++) await settle();
+  return (G.t - from) / 60;
+};
+scene('away: a detective, a demand and an ending wait until he is awake; the street does not', async () => {
+  const { E } = await window_(['ada'], { hour: 8 });
+  G.story.ended = 1;
+  Object.assign(L.X('acts'), { act: 3, insp: { letterT: G.t, startDay: 2, day: 1, grades: ['holds'], inWriting: 0, done: false, lastDay: 2 } });
+  Object.assign(L.X('law').ellis, { stage: 1 });
+  Object.assign(L.X('acts').insp, { startDay: 1 });
+  L.X('endings').landAfterT = G.t + 60;
+  L.X('rivals').moves.push({ id: 'widow', rung: 2, name: 'x', show: { how: 'said to his face', by: 'lee', line: 'Mrs Jensen', pressure: true }, t: G.t, shownT: null });
+  Object.assign(G.tom, { space: 'caff', x: 0, z: 0 });
+  Object.assign(P_('lee'), { space: 'caff', x: 1, z: 0, gone: false, awake: true, hold: true });
+  asked = [];
+  G.paused = true;
+  L.advanceTo(G.t + 9.5 * 60, false);
+  await settle();
+  want(!asked.length && !L.X('endings').done, 'while the time went: ' + asked.map((a) => a.line).join(' / '));
+  want((E.stmt || []).includes('ada'), 'and she did not ring meanwhile');
+  G.paused = false;
+});
+scene('arrests: a statement made while he is in the cells for one deed brings them again for the other', async () => {
+  const { E: A } = await window_([]);
+  G.story.arrest = { e: A.id, violent: false, due: G.t, by: [] };
+  Object.assign(G.tom, { x: 5.6, z: -40 });
+  const W = at(P_('ada'), 5.6, -45); W.ang = 0; W.mind.fam = 0.7;
+  const B = L.act('window_in', { thing: 'the other window', owner: 'rita', noiseR: 45 });
+  await taken();
+  want(law().takenFor[A.id] && !law().takenFor[B.id], 'done with ' + JSON.stringify(law().takenFor));
+  want((B.stmt || []).includes('ada') && G.story.arrest && G.story.arrest.e === B.id, 'nobody comes for the second: ' + JSON.stringify(G.story.arrest));
+});
+scene('arrests: taken tonight for a blow, he is still wanted in the morning for the window, and never twice for one', async () => {
+  const { E: B } = await window_(['ada']);
+  Object.assign(G.tom, { space: 'boarding' });
+  await step(40);
+  want(G.story.arrest && G.story.arrest.e === B.id, 'she did not ring');
+  Object.assign(G.tom, { space: 'street' });
+  const A = L.act('strike', { target: 'kevin', silent: true });
+  law().reports.push({ e: A.id, t: G.t, named: true, victim: true });
+  await stop(['I have been indoors.']);
+  want(G.story.arrest.e === A.id, 'taken for ' + JSON.stringify(G.story.arrest));
+  await taken();
+  want(G.story.arrest && G.story.arrest.e === B.id && G.story.arrest.due > G.t, 'the morning is forgotten: ' + JSON.stringify(G.story.arrest));
+  G.story.arrest.due = G.t;
+  await taken();
+  want(!G.story.arrest && law().takenFor[A.id] && law().takenFor[B.id], 'still wanted: ' + JSON.stringify(G.story.arrest));
+});
+scene('arrests: what was found on him is its own deed, and he is not taken again when somebody rings about it', async () => {
+  const { E } = await window_([], { kind: 'pocket', target: 'ada' });
+  L.X('crime').pockets.push({ id: 'watch', name: "a man's gold watch", unlawful: true, e: E.id });
+  await stop(['Turn them out.']);
+  want(G.story.arrest && G.story.arrest.e === E.id, JSON.stringify(G.story.arrest));
+  const held = await taken();
+  want(held === 6 && law().charges.at(-1).offence === 'theft', `held ${held} hours, ${JSON.stringify(law().charges)}`);
+  L.X('walks').walks.length = 0;
+  L.emit('crime.lifted', { e: E.id, from: 'ada', missedBy: G.t });
+  Object.assign(G.tom, { space: 'boarding' });
+  await step(90);
+  want(!G.story.arrest, 'and he is wanted for it again');
+});
+scene('arrests: a second note is a second note, whatever is on the book, and a gun is a gun', async () => {
+  const { E } = await window_([], { kind: 'kill', target: 'wayne' });
+  G.money.clean = 5000;
+  law().reports.push({ e: E.id, t: G.t, described: true });
+  for (let i = 0; i < 2; i++) await stop(['A note, folded small.']);
+  want(G.story.arrest && !G.story.arrest.e && G.story.arrest.offence === 'bribery', JSON.stringify(G.story.arrest));
+  const note = await taken();
+  await window_([]);
+  L.X('crime').pockets.push({ id: 'gun', name: 'a revolver', unlawful: true });
+  await stop(['Turn them out.'], { carryingAtNight: true });
+  const gun = await taken();
+  want(note === 2 && gun === 12, `${note} hours for the note and ${gun} for the gun`);
+  return 'two hours and a caution; twelve and a charge';
+});
+scene('constable: his round over, he goes in, and comes out again the next night', async () => {
+  await window_([], { hour: 22 });
+  law().beat = null; // the scene put everybody away
+  Object.assign(G.tom, { space: 'boarding' });
+  await step(5);
+  want(P_('pc').space === 'street' && !P_('pc').gone, 'he is not out at ten');
+  passTown(12 * 60);
+  want(P_('pc').gone || P_('pc').space !== 'street', 'he stands in the street at ten in the morning');
+  passTown(12.5 * 60);
+  want(P_('pc').space === 'street' && !P_('pc').gone, 'and he did not come out the next night');
+});
+scene('witness: down, or in a hospital bed, she rings nobody until she is on her feet', async () => {
+  for (const how of ['hospital', 'down']) for (const when of [0, 4]) {
+    const { E } = await window_(['ada']), P = P_('ada');
+    if (when) await step(when);
+    if (how === 'down') Object.assign(P, { down: true, downT: G.t + 6000, route: null });
+    else { L.X('cars').inHospital.ada = { untilT: G.t + 1440 }; Object.assign(P, { gone: true, override: { where: 'off', act: 'idle', until: G.t + 1440 } }); }
+    Object.assign(G.tom, { space: 'boarding' });
+    await step(50);
+    want(!(E.stmt || []).length, `${how}, after ${when} minutes, and she rang`);
+    if (how === 'down') P.down = false;
+    else { delete L.X('cars').inHospital.ada; P.gone = false; P.override = null; }
+    await step(50);
+    want((E.stmt || []).includes('ada'), `${how}: up again, and she never rang: ${walk('ada').st}`);
+  }
+});
+scene('save: a car stopped by the patrol car is caught after a load too, and a waiting fare still pays', async () => {
+  await window_([]);
+  Object.assign(G.car, { x: 5, z: -20, v: 0 });
+  Object.assign(G.tom, { x: 5, z: -20, inCar: true });
+  law().carChase = { seconds: 0, unseen: 0, slow: 0, trail: [[5, -20]] };
+  await loadTown(saveTown());
+  L.plug(real);
+  for (let i = 0; i < 80 && law().carChase; i++) { L.simStep(0.1); L.gameStep(0.1); }
+  want(G.story.arrest && G.story.arrest.ran, 'he got away by loading');
+  G.story.arrest = null;
+  Object.assign(G.tom, { x: 5, z: -20, inCar: true });
+  L.X('fares').log.push({ id: 'wait', st: 'carrying' });
+  L.X('fares').waiting = { pid: 'darren', untilPlayed: G.played + 10, x: 5, z: -20, pay: 300 };
+  const had = G.money.clean + G.money.dirty;
+  await loadTown(saveTown());
+  L.plug(real);
+  for (let i = 0; i < 200; i++) { L.simStep(0.1); L.gameStep(0.1); G.played += 0.1; }
+  want(G.money.clean + G.money.dirty === had + 900, `he was paid ${G.money.clean + G.money.dirty - had} pence`);
+});
+
+scene('arrests: the gravest leads: the killing is not let off with the window, nor the gun, nor by running', async () => {
+  const { E: W } = await window_([]);
+  const K = L.act('kill', { target: 'wayne', silent: true });
+  law().reports.push({ e: W.id, t: G.t, named: true });
+  G.story.arrest = { e: K.id, violent: true, due: G.t + 700, by: ['ada'], also: [W.id] };
+  await stop(['It was me.']);
+  let held = await taken();
+  want(held === 22 && law().takenFor[K.id] && law().takenFor[W.id], `owned up to the window, wanted for a killing: ${held} hours`);
+  const { E } = await window_([]);
+  law().reports.push({ e: E.id, t: G.t, named: true });
+  L.X('crime').pockets.push({ id: 'gun', name: 'a revolver', unlawful: true });
+  await stop(['I have been indoors.', 'Turn them out.']);
+  held = await taken();
+  want(held === 12 && law().takenFor[E.id], `named for a window with a gun on him: ${held} hours`);
+  const { E: K2 } = await window_([], { kind: 'kill', target: 'wayne' });
+  const a = (G.story.arrest = { e: K2.id, violent: true, due: G.t, by: ['ada'] });
+  for (let i = 0; i < 900 && G.story.arrest === a && a.st !== 'gone'; i++) { answers = [/^Run/]; if (a.st === 'come') Object.assign(P_('ellis'), { x: G.tom.x, z: G.tom.z + 1.5 }); if (a.st === 'chase') G.tom.x = 300; L.policeStep(0.2); await settle(); }
+  want(G.story.arrest && G.story.arrest.e === K2.id && !G.story.arrest.st && G.story.arrest.due === 3 * 1440 + 540, 'he ran from her, and the killing is forgotten: ' + JSON.stringify(G.story.arrest));
+});
+scene('save: written the moment he wakes, it still owes the night to those who waited; an older save puts the constable right', async () => {
+  const ends = [];
+  for (const load of [false, true]) {
+    await window_([], { hour: 22 });
+    L.gameStep(0);
+    Object.assign(G.tom, { space: 'boarding', x: 7.2, z: -46.5 });
+    L.advanceTo(3 * 1440 + 7 * 60);
+    if (load) { await loadTown(saveTown()); L.plug(real); }
+    L.gameStep(0);
+    ends.push(JSON.stringify([L.X('econ').firmDays, L.X('econ').firmDue, G.money.clean, G.money.dirty]));
+  }
+  want(ends[0] === ends[1], ends.join(' and '));
+  await window_([], { hour: 22 });
+  law().beat = null;
+  Object.assign(G.tom, { space: 'boarding', x: 7.2, z: -46.5 });
+  await step(5);
+  const old = JSON.parse(saveTown());
+  delete old.x.law.out; delete old.x.lastMin; delete old.x.streetMin; delete old.story.wanted;
+  await loadTown(JSON.stringify(old));
+  L.plug(real);
+  passTown(12 * 60);
+  want(P_('pc').gone || P_('pc').space !== 'street', 'from an older save he stands out all day');
 });
 
 let bad = 0, n = 0;

@@ -65,6 +65,7 @@ function passOn(s, A, B, phone) {
 register({
   id: 'sentword',
   fresh: () => ({ list: [] }),
+  whileAway: ['minute'],
   loaded() {
     G.hooks.wordToTake = wordToTake; // the talk (talk.js) asks here
     G.hooks.sendWord = send;

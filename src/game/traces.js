@@ -64,6 +64,7 @@ function find(tr, by, atT) {
 register({
   id: 'traces',
   fresh: () => ({ n: 1, list: [] }),
+  whileAway: ['minute'],
   minute() {
     const x = X('traces');
     for (const tr of x.list) {

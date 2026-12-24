@@ -139,7 +139,7 @@ function waitStep() {
   const x = X('fares'),
     w = x.waiting;
   if (!w || G.paused) return;
-  const near = hyp(G.car.x, G.car.z, w.x, w.z) < T.waitWithinMetres && G.tom.inCar;
+  const near = hyp(G.car.x, G.car.z, w.x, w.z) < T.waitWithinMetres && (G.tom.inCar || hyp(G.tom.x, G.tom.z, G.car.x, G.car.z) < T.waitWithinMetres); // at the wheel, or standing at his cab (a load sets him down beside it)
   if (!near) {
     x.waiting = null;
     logOf('wait').choice = 'left';

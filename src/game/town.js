@@ -186,7 +186,9 @@ function tempers() {
     const P = G.people[id];
     if (!P) continue;
     const t = temperOf(P),
-      say = { nerve: t.nerve, greed: t.greed, mouth: t.mouth, law: t.law, grudge: t.grudge, regard: (x.saidRegard[id] ??= regardOf(P)), ownStreet: ownStreet(P, E), noReport: P.mind.mem.filter((m) => m.noReport).map((m) => factOf(G.ev[m.e])) };
+      said = x.saidRegard[id] ?? regardOf(P);
+    x.saidRegard[id] = said;
+    const say = { nerve: t.nerve, greed: t.greed, mouth: t.mouth, law: t.law, grudge: t.grudge, regard: said, ownStreet: ownStreet(P, E), noReport: P.mind.mem.filter((m) => m.noReport).map((m) => factOf(G.ev[m.e])) };
     if (E && !say.noReport.includes(factOf(E)) && P.mind.by[E.id] && !meansToReport(P, E)) say.noReport.push(factOf(E)); // who goes over the deed is one question, asked once (game/people.js)
     S.town.temper(id, say);
   }
@@ -319,6 +321,7 @@ register({
       );
     else open(gen, () => townCode().then((code) => openTown({ wasm: code, castJson: castJson(), startMinute: Math.floor(G.t) })));
   },
+  whileAway: ['step'],
   step() {
     if (S.town) sync();
   },

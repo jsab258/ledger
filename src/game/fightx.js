@@ -53,9 +53,9 @@ function searchHotspot(out) {
     const r = EYES.fns.search('man', {});
     S.doing = { left: r.seconds, x: t.x, z: t.z, done: () => {
       x.searched[P.id] = Math.round(G.t);
-      act('searched_man', { target: P.id });
+      const Ev = act('searched_man', { target: P.id });
       const thing = RULES.game.crime.pockets[P.id];
-      if (thing && !G.x.crime.lifted[P.id] && take(thing, { key: RULES.game.crime.things[thing].key })) {
+      if (thing && !G.x.crime.lifted[P.id] && take(thing, { key: RULES.game.crime.things[thing].key, e: Ev.id })) {
         G.x.crime.lifted[P.id] = Math.round(G.t);
         write(`Went through ${P.def.name}'s pockets while he was down: ${RULES.game.crime.things[thing].name}.`, { who: P.id, how: 'Did it' });
       } else write(`Went through ${P.def.name}'s pockets while he was down. Nothing worth the taking.`, { who: P.id, how: 'Did it' });

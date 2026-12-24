@@ -15,6 +15,7 @@
 //   beatFor(P)         a written scene waiting with this person, or null (the first system to answer wins)
 //   matters(P, a)      push what is open between Tom and this person onto a (the talk's decisions, as scenes.js mattersFor)
 //   key(code)          a key press nobody else took: return true if it was this system's
+//   whileAway          the names of its own passes that go on while time is passed for him ('step', 'minute', 'hourly')
 //   hook               an object of test calls, shown as LEDGER.game.<id>
 // Systems speak to each other only through on() and emit(), or through each other's exported functions.
 import { G } from '../state.js';
@@ -44,7 +45,8 @@ export const SYSTEMS = [];
 export const FAULTS = []; // a fault inside one system never stops the game; every one is kept here, and tests assert none
 const LISTEN = {};
 const MINUTES_A_TEST_STEP = N_MINUTES_A_TEST_STEP; // a test's skip of time gives the systems their minutes as it goes
-let lastMin = -1;
+let lastMin = -1,
+  streetMin = -1; // the last minute the street had while time was passed for him
 
 export function register(sys) {
   if (SYSTEMS.some((s) => s.id === sys.id)) throw new Error('two systems called ' + sys.id);
@@ -88,10 +90,12 @@ export function passStopwatch(fn) {
 }
 export const everyStepPassTimed = (on) => PASSES.everyStep(on);
 export const slowestPass = () => PASSES.take();
-const each = (name, ...a) => {
+const goesOn = (s, name) => !!(s.whileAway && s.whileAway.includes(name));
+const each = (name, ...a) => eachOf(null, name, ...a);
+const eachOf = (may, name, ...a) => {
   const timed = watch !== null && PASSES.times(name);
   for (const s of SYSTEMS)
-    if (s[name]) {
+    if (s[name] && (!may || may(s, name))) {
       const t0 = timed ? watch() : 0;
       guard(s.id + '.' + name, () => s[name](...a));
       if (timed) PASSES.note(s.id + '.' + name, watch() - t0);
@@ -119,7 +123,9 @@ const SAID_ONCE_FROM_WORDS = N_SAID_ONCE_FROM_WORDS,
 // After a new game starts or a save is loaded.
 export function gameLoaded() {
   ensureX();
-  lastMin = Math.floor(G.t);
+  // the minutes a sleep still owes the systems are in the save (it is written the moment he wakes, before they are given)
+  lastMin = G.x.lastMin ?? Math.floor(G.t);
+  streetMin = G.x.streetMin ?? -1;
   G.hooks.emit = emit;
   G.hooks.minuteGone = minuteGone;
   G.hooks.modal = () => ui.modal;
@@ -132,17 +138,25 @@ export function gameLoaded() {
   };
   for (const s of SYSTEMS) if (s.loaded) guard(s.id + '.loaded', () => s.loaded(G.x[s.id]));
 }
-// While time is passed for him (a sleep, the cells, a wait) every system has its minutes as they go, as if he had been
-// there: until 24 December 2026 a night slept gave them only its last two hours, and a witness who had meant to ring at
-// night rang after breakfast. What waits for the screen to be free does not wait then.
+// While time is passed for him (a sleep, the cells, a cup of tea) the street goes on: the systems that say so (whileAway)
+// have their minutes as they go, as if he had been there. Until 24 December 2026 a night slept gave them only its last two
+// hours, and a witness who had meant to ring at night rang after breakfast. What comes to HIM (a detective, a demand, a
+// scene of the story) waits until he is there: every other system has those minutes when the time has passed, once each.
 let inStep = false;
 function minuteGone() {
   if (inStep) return; // a wait begun by a system inside its own step: that step gives the minutes when it ends
   const was = G.paused;
+  inStep = true;
   G.paused = false;
   try {
-    gameStep(0);
+    ensureX();
+    const m = Math.floor(G.t);
+    eachOf(goesOn, 'step', 0);
+    for (let t = Math.max(lastMin < 0 || m < lastMin ? m : lastMin, streetMin > m ? -1 : streetMin) + 1; t <= m; t++) minutePasses(t, goesOn);
+    G.x.streetMin = streetMin = m;
+    G.x.lastMin = lastMin;
   } finally {
+    inStep = false;
     G.paused = was;
   }
 }
@@ -155,27 +169,36 @@ export function gameStep(dt) {
     inStep = outer;
   }
 }
+const dayOf = (t) => Math.floor(t / N_GAME_MINUTES_PER_DAY);
+const hourOf = (t) => Math.floor((t % N_GAME_MINUTES_PER_DAY) / N_GAME_MINUTES_PER_HOUR);
+function hoursPass(t, may) {
+  if (t % N_GAME_MINUTES_PER_HOUR === 0) eachOf(may, 'hourly', hourOf(t), dayOf(t));
+  if (t % N_GAME_MINUTES_PER_DAY === 0) eachOf(may, 'daily', dayOf(t));
+}
+function minutePasses(t, may) {
+  eachOf(may, 'minute', t);
+  hoursPass(t, may);
+}
 function stepAll(dt) {
   ensureX();
   each('step', dt);
   const m = Math.floor(G.t);
   if (lastMin < 0 || m < lastMin) lastMin = m;
+  if (streetMin > m) streetMin = -1;
+  const had = streetMin; // the street has had its minutes up to here already
+  const notYet = (t) => (t > had ? null : (s, name) => !goesOn(s, name));
   let n = 0;
   // every minute is given once, also across a skip of time (capped: a skip of days gives its hours and days, and the
   // minutes of its last two hours)
   if (m - lastMin > N_N_180) {
-    for (let t = lastMin + 1; t <= m - N_M; t++) {
-      if (t % N_GAME_MINUTES_PER_HOUR === 0) each('hourly', Math.floor((t % N_GAME_MINUTES_PER_DAY) / N_GAME_MINUTES_PER_HOUR), Math.floor(t / N_GAME_MINUTES_PER_DAY));
-      if (t % N_GAME_MINUTES_PER_DAY === 0) each('daily', Math.floor(t / N_GAME_MINUTES_PER_DAY));
-    }
+    for (let t = lastMin + 1; t <= m - N_M; t++) hoursPass(t, notYet(t));
     lastMin = m - N_M;
   }
   while (lastMin < m && n++ < N_N_400) {
     lastMin++;
-    each('minute', lastMin);
-    if (lastMin % N_GAME_MINUTES_PER_HOUR === 0) each('hourly', Math.floor((lastMin % N_GAME_MINUTES_PER_DAY) / N_GAME_MINUTES_PER_HOUR), Math.floor(lastMin / N_GAME_MINUTES_PER_DAY));
-    if (lastMin % N_GAME_MINUTES_PER_DAY === 0) each('daily', Math.floor(lastMin / N_GAME_MINUTES_PER_DAY));
+    minutePasses(lastMin, notYet(lastMin));
   }
+  G.x.lastMin = lastMin;
 }
 export function gameHotspots(out) {
   each('hotspots', out);

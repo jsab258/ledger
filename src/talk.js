@@ -369,7 +369,7 @@ export async function checkTalk(show) {
 }
 
 // ---------- the rules ----------
-function spend(pence) {
+function spend(pence, to) {
   // dirty money first, then pocket
   const m = G.money;
   if (m.clean + m.dirty < pence) return false;
@@ -378,8 +378,8 @@ function spend(pence) {
   m.clean -= pence - d;
   m.spent += pence;
   if (G.hooks.flow) {
-    if (d > 0) G.hooks.flow('tin', 'world', d, 'paid in a talk');
-    if (pence - d > 0) G.hooks.flow('pocket', 'world', pence - d, 'paid in a talk');
+    if (d > 0) G.hooks.flow('tin', 'world', d, 'paid in a talk', to);
+    if (pence - d > 0) G.hooks.flow('pocket', 'world', pence - d, 'paid in a talk', to);
   }
   return true;
 }
@@ -510,7 +510,7 @@ function decide(P, it, text) {
           directive: 'He offers money he plainly has not got on him. React, in character.',
         };
       if (!d.police && answered(P, heldAgainstHim(P), 'pay', { pence: p }).takes) {
-        spend(p);
+        spend(p, P.id);
         act('paid_info', { target: P.id });
         const extra = G.hooks.bought ? G.hooks.bought(P, p) : null;
         return {

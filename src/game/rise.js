@@ -83,14 +83,14 @@ function weekly() {
     const r = R.front(id, { held: true, manShort: G.x.law && G.x.law.edge, trouble });
     G.money.dirty += r.pence;
     G.money.earnedDirty += r.pence;
-    G.hooks.flow('world', 'tin', r.pence, 'the share from ' + T.fronts[id].name);
+    G.hooks.flow('world', 'tin', r.pence, 'the share from ' + T.fronts[id].name, r.through);
     const who = P_(r.through);
     write(`${who && !who.anon ? who.def.name : 'The keeper'} brought the week's share from ${T.fronts[id].name}${r.trouble ? ', and says ' + r.trouble.what : ''}.`, { how: 'Brought to him', kind: 'money' });
   }
   for (const rd of x.rounds) {
     G.money.dirty += T.roundPaysPencePerWeek;
     G.money.earnedDirty += T.roundPaysPencePerWeek;
-    G.hooks.flow('world', 'tin', T.roundPaysPencePerWeek, 'the round, by ' + rd.man);
+    G.hooks.flow('world', 'tin', T.roundPaysPencePerWeek, 'the round, by ' + rd.man, rd.id || rd.man);
   }
 }
 

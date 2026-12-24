@@ -58,7 +58,7 @@ export function drop(id) {
   return i >= 0 ? x.pockets.splice(i, 1)[0] : null;
 }
 // What a constable's search finds: exactly what he carries (ER-POCKET-01).
-export const carried = () => X('crime').pockets.map((p) => ({ id: p.id, name: p.name, unlawful: p.unlawful })).concat(G.tom.carry === 'bag' ? [{ id: 'bag', name: 'the holdall', unlawful: true }] : []);
+export const carried = () => X('crime').pockets.map((p) => ({ id: p.id, name: p.name, unlawful: p.unlawful, e: p.e })).concat(G.tom.carry === 'bag' ? [{ id: 'bag', name: 'the holdall', unlawful: true }] : []);
 export const stored = () => X('crime').stored.slice();
 // ---- a thing that takes a moment: started with one press, done if he stays put (ER-SEARCH-02) ----
 function begin(label, seconds, done) {
@@ -185,7 +185,7 @@ function pocketHotspot(out) {
           x.lifted[P.id] = Math.round(G.t);
           const Lv = act('pocket', { name: P.def.name, silent: true, unfelt: true });
           emit('crime.lifted', { e: Lv.id, from: P.id, missedBy: (dayNow() + 1) * N_GAME_MINUTES_PER_DAY + N_MISSED_BY * N_GAME_MINUTES_PER_HOUR });
-          take(T.pockets[P.id], { key: T.things[T.pockets[P.id]].key });
+          take(T.pockets[P.id], { key: T.things[T.pockets[P.id]].key, e: Lv.id });
           write(`Lifted ${T.things[T.pockets[P.id]].name} from ${P.def.name}'s pocket. It will be missed by morning.`, { who: P.id, how: 'Did it' });
         });
     },
@@ -319,7 +319,7 @@ async function holdup(shop, keeper, gun) {
   if (r.flow) {
     earn(r.take, true, r.flow.why, keeper.id, 1);
     x.purse[shop] = 0;
-    take('tillnotes');
+    take('tillnotes', { e: Ev.id });
   }
   x.holdups.push({ shop, outcome: r.outcome, take: r.take, witnesses: r.witnesses, e: Ev.id, t: Math.round(G.t) });
   write(`Held up ${p.name}: ${r.outcome}${r.take ? ', ' + quid(r.take) + ' in the tin' : ''}. Everybody in there saw his face.`, { how: 'Did it', ev: Ev.id });

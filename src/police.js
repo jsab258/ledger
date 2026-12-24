@@ -13,6 +13,7 @@ import { setInside } from './render/effects.js';
 import { fl, advanceTo } from './work.js';
 import { RULES } from './rules.js';
 import { meansToReport } from './game/people.js';
+import { nextWanted, takenNow, gotAway } from './game/wanted.js';
 
 const POL = RULES.police;
 
@@ -76,10 +77,11 @@ export function policeStep(dt) {
         a.st = 'gone';
         P.hurry = 1;
         P.mark = null;
+        P.hold = false; // he goes in again, and does not stand where he gave up
         P.override = { where: 'off', act: 'idle' };
         P.goalKey = '';
         fl().ranPolice = 1;
-        st.arrest = null;
+        st.arrest = gotAway();
         sub('You have lost him. He knows your name, and where you sleep.', '', 'over', 5);
         st.nightDone[day()] = 0;
       }
@@ -89,7 +91,7 @@ export function policeStep(dt) {
 
 export function arrestNow(P) {
   const st = G.story;
-  st.arrest = { e: null, violent: true, due: G.t, st: 'held', by: [] };
+  takenNow({ e: null, violent: true, due: G.t, st: 'held', by: [] });
   custody(P, st.arrest, true);
 }
 
@@ -165,7 +167,7 @@ async function custody(P, a, ran) {
     const paid = Math.min(m.clean, bill);
     m.clean -= paid;
     m.spent += paid;
-    if (paid > 0 && G.hooks.flow) G.hooks.flow('pocket', 'world', paid, "the solicitor's bill");
+    if (paid > 0 && G.hooks.flow) G.hooks.flow('pocket', 'world', paid, "the solicitor's bill", 'Agar & Co');
     if (paid < bill) {
       fl().oweAgar = (fl().oweAgar || 0) + bill - paid;
     }
@@ -182,9 +184,10 @@ async function custody(P, a, ran) {
       }
     advanceTo(G.t + hours * 60);
     P.hurry = 1;
+    P.hold = false;
     P.override = { where: 'off', act: 'idle' };
     P.goalKey = '';
-    G.story.arrest = null;
+    G.story.arrest = nextWanted(); // what else is on record has its own coming
     fl().ranPolice = 0;
     fl().assaultPolice = 0;
     t.space = 'street';
@@ -338,7 +341,7 @@ export function nightly(d) {
   if (G.hooks.morningWalk) for (const E of evs) G.hooks.morningWalk(E, E.stmt.slice());
   // running from an officer, or laying hands on one, he saw for himself: no witness needs to walk anywhere
   if (!fl().ranPolice && !fl().assaultPolice) return;
-  if (st.arrest) return void (st.arrest.violent = true);
+  if (st.arrest) return void (st.arrest.violent = st.arrest.violent || !st.arrest.st); // whoever is on his way already is not changed for another
   st.arrest = { e: null, violent: true, due: (d + 1) * 1440 + POL.comesNextDayAtHour * 60, by: [] };
   logLine('The police have their own reason to come for him: he ran from them', 'police');
 }

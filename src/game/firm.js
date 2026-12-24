@@ -119,7 +119,7 @@ register({
       const pence = fr.accountFares * RULES.game.econ.firmFareAveragePence;
       G.money.clean += pence;
       G.money.earnedClean += pence;
-      G.hooks.flow('world', 'pocket', pence, "the accounts' fares");
+      G.hooks.flow('world', 'pocket', pence, "the accounts' fares", 'the fare');
       G.money.fares += pence;
       G.money.sinceWash += pence;
     }

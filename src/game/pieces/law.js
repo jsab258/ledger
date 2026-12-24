@@ -23,7 +23,7 @@ function mayArrest(deed) {
 function custody(offence, s = {}) {
   const key = offence === 'damage' && s.ownedUp ? 'damageOwnedUp' : offence;
   const hours = T.custodyGameHours[key] ?? T.custodyGameHours.damage;
-  const ends = offence === 'damage' && (s.ownedUp || s.first) ? 'cautioned' : offence === 'killing' ? 'charged, bail' : 'charged';
+  const ends = (offence === 'damage' || offence === 'bribery') && (s.ownedUp || s.first) ? 'cautioned' : offence === 'killing' ? 'charged, bail' : 'charged';
   return { gameHours: hours, ends, coatKept: !!s.woreCoat, solicitor: 'the duty solicitor, free', gameOver: false, joinsEllisCase: ends !== 'cautioned' };
 }
 // DS Ellis's four stages. No stage is skipped unseen (ER-POL-05): the file moves one stage at a time and each

@@ -36,3 +36,4 @@ import CAST_TEXT from '../../src/game/sim/hook-cast.txt';
 export * as WALKS from '../../src/game/walks.js';
 export * as GOSSIP from '../../src/gossip.js';
 export * as LINES from '../../src/talk_lines.js';
+export { policeStep } from '../../src/police.js';
