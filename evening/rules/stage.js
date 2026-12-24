@@ -421,7 +421,7 @@ function sayLine(X, who, l, T, beat, o) {
   hearsOf(X, text);
   if (X.S.talk && X.S.talk.who === who && !beat.endsWith('ask.what')) X.S.talk.last = lastOf(text, X.N);
   if (X.S.talk && X.S.talk.who === who) X.S.talk.lastLine = l.id;
-  if (!SMALLTALK.some((w) => beat === w || beat.endsWith('.' + w) || beat.includes('ask.'))) moment(X, who + ' ' + beat + (l.if ? ' [' + l.if + ']' : ''));
+  if (!beat.startsWith('tail.') && !SMALLTALK.some((w) => beat === w || beat.endsWith('.' + w) || beat.includes('ask.'))) moment(X, who + ' ' + beat + (l.if ? ' [' + l.if + ']' : ''));
   for (const n of l.n || []) {
     const [w, b] = n.split(':');
     if (w === who || whereIs(X, w) === X.S.frank.at || inOffice(X, w)) say(X, w, b);

@@ -74,7 +74,7 @@ export const RITA = {
   },
   answer(X, A) {
     const S = X.S, m = S.talk.mode, P = person(X, 'rita'), night = m === 'step' || m === 'boards';
-    if (A.act === 'steady' || A.act === 'quick') {
+    if (S.trip && (A.act === 'steady' || A.act === 'quick')) {
       S.trip.how = A.act;
       S.trip.set = true;
       return void sayFirst(X, 'rita', ['ride.' + A.act]);
@@ -475,7 +475,7 @@ export const BRENDA = {
   },
   answer(X, A) {
     const S = X.S, m = S.talk.mode, h = S.brenda ? heldBy(S, 'brenda').find((x) => x.id === S.brenda.hold) : null;
-    if (A.act === 'steady' || A.act === 'quick') {
+    if (S.trip && (A.act === 'steady' || A.act === 'quick')) {
       S.trip.how = A.act;
       S.trip.set = true;
       return void sayFirst(X, 'brenda', ['ride.' + A.act]);

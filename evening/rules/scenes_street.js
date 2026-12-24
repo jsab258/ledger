@@ -165,7 +165,7 @@ export const ADA = {
       }
     }
     if (A.act === 'ask' && A.about === 'thursdays' && wed(X)) S.did.saidthursday = true;
-    if (m === 'ride' && (A.act === 'steady' || A.act === 'quick')) {
+    if (m === 'ride' && S.trip && (A.act === 'steady' || A.act === 'quick')) {
       S.trip.how = A.act;
       S.trip.set = true;
       return void sayFirst(X, 'ada', ['ride.' + A.act]);
