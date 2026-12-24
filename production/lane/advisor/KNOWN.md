@@ -168,7 +168,7 @@ Branch lane-2026-11 unless marked [stage] stage-1-build, [look] look-1-exp, [wip
 
 ## Speed, testing, Unreal
 
-- R 60 pictures a second at 3440 x 1440 on his card, never under 30 (23 Sep, ENF). M 58 to 60 with eight people, drawn at 1920 and enlarged (24 Dec). Measure alone, or say so
+- R 60 pictures a second at 3440 x 1440 on his card, never under 30 (23 Sep, ENF). M 58 to 60 with eight people, drawn at 1920 and enlarged (24 Dec). AMD's FSR 4.1 runs on his RX 6700 since 20 Oct, DirectX 12 only: for Unreal, not the browser; nothing like DLSS 5 on AMD yet (REG 24 Dec 21:38). Measure alone, or say so
 - R Nothing reaches him before AI players rate it good (17 Dec). How they play: THU/PLAYERS.md; since 24 Dec a fourth, the tinkerer, fed by what real people do in GTA VI (his idea, 21:28: the 2,200 questions were a theory; job tinker); machine checks: [stage] harness/playtest (8 of his ten faults; two players 2.5). Never ask of a lab "would you play an hour" (22 Dec)
 - M Blind marks scatter by three; a step needs four and one cause. NOTEBOOK.md, Dec-7
 - R Nothing is multiplied before he approves one complete sample in the game (CLAUDE.md)
