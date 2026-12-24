@@ -38,18 +38,11 @@ function ellis(file, ev, t) {
 }
 // May an arrest land from a manhunt? Only an hour after its sign showed.
 const manhuntArrest = (file, t) => file.stage === N_STAGE && file.signShown && file.signShownT != null && t - file.signShownT >= T.manhuntSignShowsGameHoursBeforeArrest * N_GAME_MINUTES_PER_HOUR;
-// The constable's challenge: what he has cause for, and the three answers (stand, run, a word).
+// The constable's challenge: what he has cause for. What he does with the answer: pieces/folk.js officer.
 function challenge(s) {
-  const cause = s.carryingAtNight || s.running || s.bloodied || s.trespassing || s.weaponShown;
+  const cause = s.carryingAtNight || s.running || s.bloodied || s.trespassing || s.weaponShown || s.reported;
   if (!cause) return { challenges: false };
   return { challenges: true };
-}
-function answerChallenge(answer, s) {
-  if (answer === 'stand and be searched') return { result: 'searched', finds: (s.carried || []).slice(), keeps: (s.carried || []).filter((c) => c.unlawful).map((c) => c.id) };
-  if (answer === 'run') return { result: 'a chase', finds: [], keeps: [] };
-  // a word: talked round if he has no real cause; a note to a bought man; to an honest one it is a crime he saw
-  if (s.noteOffered) return s.officerBought ? { result: 'he looks away', finds: [], keeps: [] } : { result: 'a crime he saw: bribery', finds: [], keeps: [] };
-  return s.weakCause ? { result: 'talked round', finds: [], keeps: [] } : { result: 'searched', finds: (s.carried || []).slice(), keeps: (s.carried || []).filter((c) => c.unlawful).map((c) => c.id) };
 }
 // Traffic stops (A12): only on a reckless act an officer saw; ordinary fast driving is never stopped.
 function stop(s) {
@@ -74,7 +67,7 @@ function onEdge(deeds, street, t) {
   return { onEdge: edge, beatVisitsTimes: edge ? T.edgeBeatVisitsTimes : 1 };
 }
 // Police after a deed (A36).
-const afterDeed = (deed) => (!deed.reported ? { officer: false } : { officer: true, withinGameMinutes: T.officerAtTheSpotWithinGameMinutes, tape: !!deed.body, torchAtNight: true, ellisNextMorning: !!deed.body, watchedUntilHour: T.spotWatchedUntilHour });
+const afterDeed = (deed) => (!deed.reported ? { officer: false } : { officer: true, tape: !!deed.body, torchAtNight: true, ellisNextMorning: !!deed.body, watchedUntilHour: T.spotWatchedUntilHour });
 // Cars and people (DESIGN 5): a hit hurts by speed and never kills; then the choice, at once.
 function carHit(speed, aimed) {
   if (speed < T.carForgivenBelowMetresPerSecond) return { hurt: 'a mouthful', dies: false, rung: null, choiceWithinSeconds: null };
@@ -86,4 +79,4 @@ function afterHit(choice) {
   return { firmFaresShare: T.hitAndRunFareShare, forGameDays: T.hitAndRunCostsFirmGameDays };
 }
 const ambulance = (calledT) => ({ arrivesT: calledT + T.ambulanceArrivesGameMinutes });
-export const PIECE = { name: 'law', fns: { mayArrest, custody, ellis, manhuntArrest, challenge, answerChallenge, stop, officeSearch, onEdge, afterDeed, carHit, afterHit, ambulance } };
+export const PIECE = { name: 'law', fns: { mayArrest, custody, ellis, manhuntArrest, challenge, stop, officeSearch, onEdge, afterDeed, carHit, afterHit, ambulance } };

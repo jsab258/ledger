@@ -74,7 +74,7 @@ function handOver() {
   x.envelope = 'done';
   X('outfit').envelope = 'done';
   happened('made', [T.landingManIs]); // the outfit's man was there: he knows, and Ron will have it from him
-  earn(T.firstCutPence, true, "his cut of the landing's envelope");
+  earn(T.firstCutPence, true, "his cut of the landing's envelope", 'ron');
   sub(`Right. ${money(T.firstCutPence).replace('£', '')} pounds, that's yours. Tell Ron it's the same again Wednesday.`, 'The man by the shelter', 'face', N_SUB_THE_MAN_BY_THE_SHELTER_ARG_3);
   if (G.hooks.sfx) G.hooks.sfx('paper');
   write(`Handed the envelope to the man at the ferry landing. He said "Mickey's?" and nothing else worth keeping.`, { key: 'carry1-handed', how: 'He did it' });

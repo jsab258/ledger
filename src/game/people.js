@@ -32,6 +32,15 @@ function fileOf(P) {
 export const temperOf = (P) => (fileOf(P) || N.unknown).temper;
 // The rest of the compiled town's cast, who have no body here: [cast id, file].
 export const castWithoutBodies = () => personFiles().filter((d) => d.cast_id && !Object.values(PROTOTYPE_TO_CAST).includes(d.cast_id)).map((d) => [d.cast_id, d]);
+// The compiled town's cast with the ties of data/ties.json, the one home of who is close to whom (its own list was older:
+// it had no tie between Pauline and Sheila, who have shared an office for years).
+export function castWithTies(text) {
+  const cast = JSON.parse(text),
+    ids = new Set(cast.people.map((p) => p.id)),
+    castOf = new Map(personFiles().filter((d) => ids.has(d.cast_id)).map((d) => [d.id, d.cast_id]));
+  cast.ties = tieRows().filter(([a, b]) => castOf.has(a) && castOf.has(b)).map(([a, b, w]) => [castOf.get(a), castOf.get(b), w]);
+  return JSON.stringify(cast);
+}
 // How he stands to him, 0 to 1 as the rules count it: his file's word at the start, moved by all that has passed between
 // them since (his mind keeps that as -1 to 1).
 const firstRegard = (P) => (fileOf(P) || N.unknown).regard;
@@ -60,18 +69,19 @@ export const seriousOf = (E) => N.report[N.graveness[E.kind]] || 0;
 export const ownStreet = (P, E) => !!(E && KINDS[E.kind].damage && P.win && hyp(P.win.x, P.win.z, E.x, E.z) <= N.report.ownStreetWithinMetres);
 // How much he fears him, as the threat and the report read it.
 export const menaceOf = (P) => N.report.menace + N.report.menaceFearedTimes * P.mind.fear;
-// WHO GOES TO THE POLICE over a deed: somebody who saw it or had it done to him, by the one rule of the witness (his law,
+// WHO GOES TO THE POLICE over a deed: somebody who saw it, found it or had it done to him, by the one rule of the witness (his law,
 // his nerve, how he stands to him, how grave it is and how near it came), unless Frank has stopped him over it (paid,
 // talked round, put right: his memory of it says so), or his file keeps him quiet about Mickey's own (ruling of 1 October).
 export function meansToReport(P, E) {
   const m = P.mind.by[E.id];
-  if (!m || m.src === 'told' || m.src === 'heard' || m.rung < A_SHAPE || m.noReport) return false;
+  if (!m || m.src === 'told' || m.src === 'heard' || (m.rung < A_SHAPE && !m.aftermath) || m.noReport) return false;
   const him = m.who === 'tom' || m.who === 'owner',
     f = fileOf(P),
     t = temperOf(P);
   if (him && f && f.keepsQuiet === 'owner') return false;
-  const serious = seriousOf(E);
-  if (!serious) return false;
+  const serious = seriousOf(E),
+    afraid = P.mind.fear >= RULES.police.noStatementIfFearAtLeast;
+  if (!serious || (afraid && E.kind === 'threat' && E.target === P.id)) return false; // the threat he gave way to has done its work
   return FOLK.fns.wouldReport({
     law: t.law,
     nerve: t.nerve,
@@ -81,7 +91,7 @@ export function meansToReport(P, E) {
     victim: E.target === P.id || E.owner === P.id,
     menace: menaceOf(P),
     threatened: !!P.mind.threatened,
-    afraid: P.mind.fear >= RULES.police.noStatementIfFearAtLeast,
+    afraid,
   });
 }
 // ONE ANSWER OF FRANK'S to somebody who could go to the police: on the walk to the phone box (game/walks.js) or in any

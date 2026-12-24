@@ -403,6 +403,13 @@ function decide(P, it, text) {
     d = P.def;
   const hook = G.hooks.pending && G.hooks.pending(P, it, text);
   if (hook) return hook;
+  const word = !d.police && G.hooks.wordToTake && G.hooks.wordToTake(text, P); // "tell Rita I will pay for the glass" (game/sentword.js)
+  if (word) {
+    const name = word.to.def.name.replace(/^(Father|DS|PC) /, '').split(' ')[0];
+    return G.hooks.sendWord(P, word.to, word.words)
+      ? { fb: 'ok', say: `I'll tell ${name}. When I see ${word.to.def.sex === 'm' ? 'him' : 'her'}, like.`, directive: `He has asked you to pass a word on to ${word.to.def.name}. You will, when you next see them. Say so, shortly, in character.` }
+      : { fb: 'no', say: `Tell ${name} yourself.`, directive: `He has asked you to pass a word on to ${word.to.def.name}. You will not carry anything for him. Say so, shortly, in character.` };
+  }
   switch (it.intent) {
     case 'ask': {
       if (it.topic === 'me') {

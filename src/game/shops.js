@@ -20,7 +20,7 @@ export function buy(shop, item) {
   const r = LIFE.fns.shop(shop, item, { hour: hourNow(), dayIndex: dayNow(), pocketPence: G.money.clean, refusesHim: G.x.crime.refused[shop] !== undefined });
   if (!r.ok) return r;
   if (['torch', 'crowbar', 'scrap'].includes(item) && !take(item)) return { ok: false, why: 'his coat is full' };
-  pay(r.pence, true, r.flow.why);
+  pay(r.pence, true, r.flow.why, shop);
   x.bought.push({ shop, item, pence: r.pence, t: Math.round(G.t) });
   const foot = G.x.foot;
   if (r.outfit) {

@@ -25,6 +25,7 @@ export const TUNE = {
     harker: { name: 'PC Harker', pricePence: 5000, limit: 'looks away from a car', uses: num('law.bought.harker.uses') },
     pollitt: { name: 'DC Pollitt', pricePence: 15000, limit: 'loses a statement', uses: num('law.bought.pollitt.uses') },
   },
+  noteToAConstablePence: num('law.note_to_a_constable_pence'),
   // a street on edge (A37)
   edgeDeeds: 3,
   edgeWithinGameDays: 2,
@@ -32,7 +33,6 @@ export const TUNE = {
   edgeWalkStartsSoonerTimes: 0.5,
   edgeBeatVisitsTimes: num('law.edge_beat_visits_times'),
   // police after a deed (A36)
-  officerAtTheSpotWithinGameMinutes: num('law.officer_at_the_spot_within_game_minutes'),
   spotWatchedUntilHour: num('law.spot_watched_until_hour'),
   officerToTheSpotMetresPerSecond: num('law.officer_to_the_spot_metres_per_second'),
   officerStaysAtTheSpotGameMinutes: num('law.officer_stays_at_the_spot_game_minutes'),

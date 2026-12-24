@@ -557,6 +557,7 @@ namespace Ledger.Core
             {
                 // The speaker's copies in telling order, built once per speaker
                 // (the fourth pass: once per pair it cost four times the tick).
+                if (snapshot[speaker.Id].Count == 0) continue;   // nothing to tell, nobody to ask after
                 var slots = TellingSlots(snapshot[speaker.Id]);
                 var temper = speaker.Temper;
                 IEnumerable<string> with = _graph.Contacts(speaker.Id);

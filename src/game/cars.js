@@ -159,7 +159,7 @@ async function respray() {
   const cost = RULES.game.econ.prices.respray;
   const i = await scene(() => choose('shaun', `"Sign off, new colour, nobody the wiser. ${cost / N_COST} pounds, and I never saw it."`, ['Do it.', 'Not today.']));
   if (i !== 0) return;
-  if (!pay(cost, false, 'a respray at Shaun Hewson\'s lock-up')) return tell('"Come back with the money."', 'shaun');
+  if (!pay(cost, false, 'a respray at Shaun Hewson\'s lock-up', 'shaun')) return tell('"Come back with the money."', 'shaun');
   x.resprayed = { t: G.t, paint: 'dark blue' };
   act('resprayed', { silent: true, told: ['shaun'] });
   write("Shaun Hewson resprayed car two dark blue and took the roof sign off. Nobody who saw the white cab will know this car.", { who: 'shaun', how: 'Did it' });

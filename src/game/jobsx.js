@@ -140,7 +140,7 @@ function stepWatch(dt) {
       if (job.mindT >= st.mind.minutes) {
         const m = J.minding(job.mindT);
         act('minded', { target: st.mind.with, place: p.name });
-        if (SPEC[id].family === 'minding' && m.pence) earn(m.pence, false, 'minding: ' + SPEC[id].name);
+        if (SPEC[id].family === 'minding' && m.pence) earn(m.pence, false, 'minding: ' + SPEC[id].name, 'whoever set it');
         apply(id, { what: 'done' });
       }
     } else if (st.near) apply(id, { what: 'done' });

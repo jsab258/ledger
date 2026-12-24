@@ -223,9 +223,9 @@ export async function openTown(options = {}) {
     const w = where(minute) || { bodies: [], calls: [] };
     sim.now(...clockOf(minute).slice(0, 2), w.bodies.map((b) => ({ ...b, id: castId(b.id) ?? '' })), (w.calls || []).map((c) => c.map((id) => castId(id) ?? '')));
   };
-  let said = at;   // the minute up to which the page has been asked
+  let said = at, asked = -ROUND_MINUTES;   // the minute the talk has run to, and the last round the page was asked about
   const talkTo = (minute, where) => {
-    if (where) for (let r = Math.floor(said / ROUND_MINUTES) * ROUND_MINUTES; r <= minute; r += ROUND_MINUTES) { sayNow(where, r); sim.roundsTo(...clockOf(r)); }
+    if (where) for (let r = Math.max(asked + ROUND_MINUTES, Math.floor(said / ROUND_MINUTES) * ROUND_MINUTES); r <= minute; r += ROUND_MINUTES) { sayNow(where, r); sim.roundsTo(...clockOf(r)); asked = r; }
     said = Math.max(said, minute);
     sim.roundsTo(...clockOf(minute));
   };

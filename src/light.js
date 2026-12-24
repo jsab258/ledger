@@ -5,6 +5,10 @@ import { BOUNDS, LAMPS, GLOWS, SHADE, los } from './map.js';
 import { hour } from './state.js';
 import { nightF } from './seeing.js';
 import { RULES } from './rules.js';
+import { PIECE as FOLK } from './game/pieces/folk.js';
+import { num } from './game/data.js';
+const F = FOLK.fns,
+  MINUTES_PER_HOUR = num('clock.game_minutes_per_hour');
 const LIGHTS = RULES.light;
 
 const LIGHT = RULES.light;
@@ -88,12 +92,14 @@ export function lightAt(x, z, space) {
 // doorway or other cover 0.12): the same field the picture is drawn from, read on that scale.
 export function lightOn(x, z, space) {
   if (space && space !== 'street') return LIGHT.indoors;
-  const K = RULES.game.folk.light,
-    s = lightState();
-  if (!s.n) return K.day;
-  const ofALamp = clamp((lightAt(x, z) - s.day) / (1 - s.day), 0, 1),
-    bare = SHADE.some((r) => inRect(x, z, r)) ? K.doorway : K.dark;
-  return K.day * (1 - s.n) + s.n * (bare + (K.lamp - bare) * ofALamp);
+  const day = F.lightOn({ when: 'day' });
+  if (F.daylight(hour() * MINUTES_PER_HOUR) === 'day') return day;
+  const s = lightState(),
+    doorway = SHADE.some((r) => inRect(x, z, r)),
+    bare = F.lightOn({ when: 'dark', doorway }),
+    lit = F.lightOn({ when: 'dark', doorway, lamp: true }),
+    ofALamp = clamp((lightAt(x, z) - s.day) / (1 - s.day), 0, 1);
+  return day * (1 - s.n) + s.n * (bare + (lit - bare) * ofALamp); // dusk and dawn go from the one to the other
 }
 export const lightWord = (L) =>
   L < LIGHTS.wordDarkBelowLight

@@ -53,8 +53,8 @@
    "sha256": "7f37fbd56f3fee7ce3c16e9eccdc4c92d8d852b5bc36b6056f8eb8627d2b5a56"
   },
   "wasm/one-sim.wasm": {
-   "bytes": 438509,
-   "sha256": "cb8683606ba3d44fa23df13c18a00ca6cf243fbb0e366e1d0f047dcd6fb4580a"
+   "bytes": 438687,
+   "sha256": "fb58f4ce21b059d9a0bac1ee6a18c699b0f4413acfe9a5ec40dab535906a96e5"
   }
  },
  "hashed_on": "bfc619701388b97335b09def1b23d1bc4a68d5cb",

@@ -74,7 +74,7 @@ async function buyCar() {
     return choose('', 'A car for the firm.', ['Buy it.', 'Not today.']);
   });
   if (i !== 0) return;
-  if (!pay(cost, true, 'a used car for the firm')) return tell('"Cash from the firm\'s book, friend, or it stays where it is."', 'The man at the lot');
+  if (!pay(cost, true, 'a used car for the firm', 'the man at the lot')) return tell('"Cash from the firm\'s book, friend, or it stays where it is."', 'The man at the lot');
   const r = apply({ what: 'buy car', seller: 'the man at the lot on the north road' });
   act('bought_car', { silent: true, told: ['sheila', 'pauline'] });
   write(`Bought a car for the firm at the lot on the north road: ${quid(cost)}. It is on the board, without a driver.`, { kind: 'money', how: 'Did it' });

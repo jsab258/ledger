@@ -2,7 +2,7 @@
 import { fill } from './controls.js';
 import { G, day, hour, resetState, pausedWhile, setPaused } from './state.js';
 import { clock as worldClock } from './game/time.js';
-import { hyp, pick, rnd, money, pounds, clamp, listAnd } from './util.js';
+import { hyp, pick, rnd, money, pounds, quid, clamp, listAnd } from './util.js';
 import { act, seed, logLine } from './events.js';
 import { comeback, markSaid, tell, loudness, nameLevel } from './gossip.js';
 import { heardCall, meet, note, ledgerSeen, learnName, knownNames } from './ledger.js';
@@ -24,6 +24,7 @@ import { ellisClock, arrestNow } from './police.js';
 import { RULES } from './rules.js';
 import { gameHotspots, gameBeatFor, gameMatters, freshLine, sameKeyAsOne } from './game/index.js';
 import { num } from './game/data.js';
+import { PIECE as FOLK } from './game/pieces/folk.js';
 // numbers from data/tune.json (A3: numbers only in data files, each with its src)
 const N_BUBBLE_ARG_2_3 = num('code.top.scenes.bubble_arg_2_3');
 const N_BUBBLE_ARG_2_4 = num('code.top.scenes.bubble_arg_2_4');
@@ -612,7 +613,7 @@ function collect(P, part = 1) {
   d.st = part >= 1 ? 'paid' : 'part';
   d.owed -= amt;
   if (d.owed > 0) d.st = 'open';
-  earn(amt, true);
+  earn(amt, true, 'paid on the debt book', P.id);
   act('debt_paid', { target: P.id });
   return amt;
 }
@@ -1101,7 +1102,7 @@ function mattersFor(P) {
             noSay: 'Right you are, boss.',
             take: () => {
               mark('door');
-              if (!pay(PRICE.ronWatchesTheDoorPence)) return "Come back when you've got it, boss.";
+              if (!pay(PRICE.ronWatchesTheDoorPence, false, 'for watching the door', 'ron')) return "Come back when you've got it, boss.";
               act('paid_info', { target: 'ron' });
               P.mind.regard = clamp(P.mind.regard + STORY.darrenRegardAddedWhenPaid, -1, 1);
               return ronEyes();
@@ -1128,7 +1129,7 @@ function mattersFor(P) {
             noSay: 'Suit yourself, chief.',
             take: () => {
               mark('heard');
-              if (!pay(PRICE.darrenSaysWhatHeHeardPence))
+              if (!pay(PRICE.darrenSaysWhatHeHeardPence, false, 'for what he had heard', 'darren'))
                 return "So listen, I'd love to, but I've got to eat.";
               act('paid_info', { target: 'darren' });
               return darrenHeard(STORY.darrenSmallPaymentPence);
@@ -1153,7 +1154,7 @@ function mattersFor(P) {
             noSay: 'No bother. Offer stands.',
             take: () => {
               mark('word');
-              if (!pay(PRICE.darrenPutsAGoodWordAboutPence)) return 'Not for nothing, chief.';
+              if (!pay(PRICE.darrenPutsAGoodWordAboutPence, false, 'for a good word put about', 'darren')) return 'Not for nothing, chief.';
               act('paid_info', { target: 'darren' });
               return darrenHeard(STORY.darrenLargePaymentPence);
             },
@@ -1270,11 +1271,13 @@ function mattersFor(P) {
           },
           noSay: 'Friday, Mr Nowak.',
           take: () => {
-            if (!pay(MONEY.rentPence, true)) return "That's not eighteen pounds, Mr Nowak. I can count.";
+            const c = FOLK.fns.counted(G.money.clean); // she counts it (pieces/folk.js)
+            if (!c.paid) return `That's not eighteen pounds, Mr Nowak. I can count. It wants ${quid(c.short)} more.`;
+            pay(MONEY.rentPence, true, 'the rent', 'sylvia');
             f.rent = 1;
             act('rent_paid', { target: 'sylvia' });
             P.mind.regard = clamp(P.mind.regard + STORY.sylviaRegardAddedWhenPaid, -1, 1);
-            return 'Thank you. On the Friday. I shall say so if anybody asks.';
+            return c.over ? 'Thank you. On the Friday. I shall say so if anybody asks.' : 'Thank you. On the Friday. And that was the last of it, by the look of your hand. There is tea in the pot.';
           },
         },
       ],
@@ -1303,7 +1306,7 @@ function mattersFor(P) {
           keepSay: `It does what it's for. ${money(c)}. Yes?`,
           take: () => {
             mark('wares');
-            if (!pay(c)) return "Cash, pal. I'm not the Co-operative.";
+            if (!pay(c, false, 'something from under the counter', P.id)) return "Cash, pal. I'm not the Co-operative.";
             G.tom.weapon = x;
             return 'You never got that here. You following?';
           },
@@ -1404,7 +1407,7 @@ function yielded(P, demand, rung) {
   );
   if (P.id === 'dennis' && fl().ask2 === 'yes' && !fl().job3) {
     fl().job3 = 'done';
-    earn(PRICE.scrapyardCollectionPayPence, true);
+    earn(PRICE.scrapyardCollectionPayPence, true, "for collecting at Iveson's", "Garbutt's people");
     note("Iveson paid. £100.00 from Garbutt's people is in the tin.", 'money', null, { how: 'Counted it' });
     G.story.objective =
       'It is done. Thursday and Friday are yours. Sheila will want an answer by Friday evening.';
@@ -1414,7 +1417,7 @@ function fightOver() {
   const D = P_('dennis');
   if (fl().ask2 === 'yes' && !fl().job3 && (D.down || D.hurt > STORY.yardLadBeatenAboveHurt) && F.struck) {
     fl().job3 = 'done';
-    earn(PRICE.scrapyardCollectionPayPence, true);
+    earn(PRICE.scrapyardCollectionPayPence, true, "for collecting at Iveson's", "Garbutt's people");
     note("Iveson has stopped laughing. £100.00 from Garbutt's people is in the tin.", 'money', null, {
       how: 'Counted it',
     });
@@ -1423,7 +1426,7 @@ function fightOver() {
 
 // ---------- small verbs ----------
 async function teaSit() {
-  if (!pay(REST.teaAtTheCaffPence, true)) return sub("You haven't twenty pence.", '', 'over');
+  if (!pay(REST.teaAtTheCaffPence, true, 'a tea', 'grace')) return sub("You haven't twenty pence.", '', 'over');
   const here = G.named.filter((p) => p.space === 'caff' && !p.gone);
   sub(`${tomName(P_('grace'))} puts a mug down in front of you. You sit, and listen.`, '', 'over', N_SUB_ARG_3_3P5);
   await pausedWhile('tea at the caff', async () => {
@@ -1449,7 +1452,7 @@ async function teaSit() {
   overhear(true);
 }
 function paper() {
-  if (!pay(PRICE.eveningPaperPence, true)) return sub("You haven't twenty pence.", '', 'over');
+  if (!pay(PRICE.eveningPaperPence, true, 'the evening paper', 'the newsagent')) return sub("You haven't twenty pence.", '', 'over');
   const d = day();
   news(
     G.story.flags.dead ? 'MAN FOUND DEAD ON THE HOOK' : G.story.lastNews || HEADLINES[d % HEADLINES.length],
@@ -1519,7 +1522,7 @@ export function hotspots() {
         k: 'T',
         t: 'Chips (45p)',
         run: () => {
-          if (pay(PRICE.chipsPence, true)) {
+          if (pay(PRICE.chipsPence, true, 'chips', 'peter')) {
             sub("Ten minutes. If I say ten, it's ten.", tomName(P_('peter')));
             for (const id of ['peter', 'lily'])
               P_(id).mind.fam = clamp(P_(id).mind.fam + STORY.familiarityAddedWhenSpokenTo, 0, 1);

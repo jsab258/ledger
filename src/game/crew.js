@@ -285,7 +285,7 @@ register({
     }
     if (t.space === 'iron' && !x.men.ian.in) out.push({ k: 'G', t: x.ianPaid ? 'Offer Ian Megginson work' : "Pay Ian Megginson's rent arrears (twenty pounds)", run: () => {
       if (!x.ianPaid) {
-        if (!pay(T.ianRentPence, false, "Ian Megginson's rent arrears")) return tell('He has not got it on him.', '');
+        if (!pay(T.ianRentPence, false, "Ian Megginson's rent arrears", 'ian_megginson')) return tell('He has not got it on him.', '');
         x.ianPaid = true;
         return write("Paid Ian Megginson's rent arrears at the ironmonger's. He cuts keys there, and knows every lock on the street.", { how: 'Did it' });
       }

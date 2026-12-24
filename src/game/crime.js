@@ -119,7 +119,7 @@ function searchStart(site, c) {
   begin('Searching ' + c.name, r.seconds, () => {
     x.searched[site.place + ':' + c.id] = Math.round(G.t);
     const Sv = act('searched', { thing: c.name, place: site.name });
-    if (c.holds) earn(c.holds.pence, true, c.holds.why);
+    if (c.holds) earn(c.holds.pence, true, c.holds.why, (PLACES[site.place] || {}).owner, 1);
     if (c.goods) x.goods.push(Object.assign({ takenT: G.t, from: site.place }, c.goods));
     if (c.fact) x.facts[c.fact] = Math.round(G.t);
     write(c.line, { key: 'found:' + site.place + ':' + c.id, how: 'Found it' });
@@ -154,7 +154,7 @@ async function fence() {
   if (st.done === 'sold') {
     x.goods.shift();
     x.purse.rita -= r.price;
-    earn(r.price, true, 'sold ' + g.name + " at Rita's");
+    earn(r.price, true, 'sold ' + g.name + " at Rita's", 'rita', 1);
     act('fenced', { thing: g.name, silent: true, told: ['rita'] });
     write(`Sold ${g.name} in Rita's back room for ${quid(r.price)}. It went in the tin.`, { kind: 'money', who: 'rita', how: 'Did it' });
   } else write(`Rita would not come up on ${g.name}. She will remember he walked.`, { who: 'rita', how: 'Did it' });
@@ -317,7 +317,7 @@ async function holdup(shop, keeper, gun) {
   x.heldUp.push(shop);
   x.refused[shop] = dayNow();
   if (r.flow) {
-    earn(r.take, true, r.flow.why);
+    earn(r.take, true, r.flow.why, keeper.id, 1);
     x.purse[shop] = 0;
     take('tillnotes');
   }

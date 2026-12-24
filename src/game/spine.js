@@ -54,10 +54,13 @@ export function fightKindOf(name) {
   return KINDS.get(name);
 }
 
+// How a second mouth turns his words (data/retold.json), for game/sentword.js.
+export const retoldWords = () => readData('retold.json');
 // Every person's file (data/people/ID.json) and the ties between them (data/ties.json: [a, b, strength 0 to 1, where they
 // meet]), for game/people.js.
 export const personFiles = () => Object.keys(TEXTS).filter((rel) => rel.startsWith('people/')).map(readData);
-export const tieRows = () => readData('ties.json').ties;
+// The ones the file left out because the two never met by their timetables are ties too: bodies meet where they meet.
+export const tieRows = () => readData('ties.json').ties.concat(readData('ties.json').dropped_never_meet);
 
 // A6 (8.11.3's depth audit; R23): the version of every data file the page carries, so a save names the content it
 // was made with. A file that states a version of its own names it; the job, person and side-story files state none,

@@ -126,7 +126,7 @@ function told(w) {
   spare(P);
   P.mind.stmtGiven = 1;
   // ER-POL-01: no arrest without a named statement, and never twice for one deed
-  const may = LAW.fns.mayArrest({ takenFor: !!(G.x.law && G.x.law.takenFor[E.id]), officerSaw: false, statements: [{ namesHim: !w.aftermath && attached(P.mind.by[E.id] || {}), signed: true }] });
+  const may = LAW.fns.mayArrest({ takenFor: !!(G.x.law && G.x.law.takenFor[E.id]), officerSaw: false, statements: [{ namesHim: !w.aftermath && attached(P.mind.by[E.id] || {}) && !(P.mind.by[E.id] || {}).guess, signed: true }] });
   if (may.may) statementMade(E, P.id);
   if (w.seenGoing) write(`${tomName(P)} made the call. It is on record now: ${KINDS[E.kind].mine(E).toLowerCase()}.`, { key: 'walktold' + w.n, who: P.id, how: 'Saw it himself', ev: E.id });
   emit('walks.told', { who: P.id, e: E.id, arrest: may.may, aftermath: !!w.aftermath });
@@ -163,7 +163,7 @@ async function reach(w) {
     sooner = !stops && (choice === 'threaten' || (choice === 'pay' && !short) || r.caught || (w.asked && choice !== 'let go'));
   w.asked = true;
   w.answer = choice;
-  if (stops && pence) pay(pence, false, choice === 'pay' ? 'paid a witness to keep quiet' : 'paid for the mending');
+  if (stops && pence) pay(pence, false, choice === 'pay' ? 'paid a witness to keep quiet' : 'paid for the mending', P.id);
   if (choice === 'put it right' && stops) P.mind.by[E.id].noReport = 'put right';
   if (choice === 'threaten') act('threat', { target: P.id }); // a thing done to them, seen by whoever is about: the street hears of it
   else if (choice === 'pay' && !short) act(stops ? 'paid_quiet' : 'bribe_try', { target: P.id, silent: stops });

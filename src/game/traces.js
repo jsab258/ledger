@@ -66,6 +66,14 @@ register({
     const x = X('traces');
     for (const tr of x.list) {
       if (tr.found || tr.hidden || G.t < tr.notBefore) continue;
+      // the constable on his round (2.6.10; pieces/folk.js comes: uncalled, on his next time past it)
+      const pc = G.people.pc;
+      if (tr.kind !== 'pocket' && !tr.ownerOnly && pc && G.x.law && G.x.law.beat && !pc.gone && pc.space === 'street' && hyp(pc.x, pc.z, tr.x, tr.z) <= T.foundWithinMetres && G.env.los(pc.x, pc.z, tr.x, tr.z)) {
+        tr.found = { by: 'pc', t: Math.round(G.t) };
+        logLine('The constable found ' + tr.what + ' on his round', 'police');
+        emit('traces.byTheLaw', { e: tr.e });
+        continue;
+      }
       const r = EYES.fns.found({ t: tr.t, trace: tr.what, hidden: tr.hidden }, passing(tr));
       if (r.by && r.holds === 'aftermath') find(tr, r.by, r.atT);
     }

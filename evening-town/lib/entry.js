@@ -33,3 +33,6 @@ export { PIECE as FOLK } from '../../src/game/pieces/folk.js';
 export { PROTOTYPE_TO_CAST } from '../../src/game/sim/one-sim-bridge.mjs';
 export const PEOPLE_OF_CAST = () => JSON.parse(CAST_TEXT).people.map((p) => p.id);
 import CAST_TEXT from '../../src/game/sim/hook-cast.txt';
+export * as WALKS from '../../src/game/walks.js';
+export * as GOSSIP from '../../src/gossip.js';
+export * as LINES from '../../src/talk_lines.js';

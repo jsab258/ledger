@@ -7,6 +7,7 @@ import { sub } from './out.js';
 import { pay, earn } from '../money.js';
 import { RULES } from '../rules.js';
 import { PIECE as MONEY } from './pieces/money.js';
+import { PIECE as FOLK } from './pieces/folk.js';
 import { num } from './data.js';
 // numbers from data/tune.json (A3: numbers only in data files, each with its src)
 const N_D = num('code.econ.d');
@@ -18,13 +19,39 @@ const N_SUB_FACE_ARG_3 = num('code.econ.sub_face_arg_3');
 
 const T = RULES.game.econ;
 const M = MONEY.fns;
+const F = FOLK.fns;
 
-function flow(from, to, pence, why) {
+function flow(from, to, pence, why, who, hot) {
   const x = X('econ');
-  x.flows.push({ from, to, pence, why, t: Math.round(G.t) });
-  if (x.flows.length > N_LENGTH) x.old += x.flows.splice(0, N_SPLICE_ARG_1).length;
+  x.flows.push(Object.assign({ from, to, pence, why, t: Math.round(G.t) }, who ? { who } : {}, hot ? { hot: 1 } : {}));
+  if (x.flows.length > N_LENGTH) {
+    // the oldest lines go; what is left of them in his pocket and the tin stays, still under whoever it came from
+    const old = x.flows.splice(0, N_SPLICE_ARG_1);
+    x.old += old.length;
+    x.flows.unshift(...POTS.flatMap((pot) => cameFrom(pot, old).map((s) => ({ from: 'world', to: pot, pence: s.pence, why: s.why, t: old.at(-1).t, who: s.from, ...(s.hot ? { hot: 1 } : {}) }))));
+  }
   if (to !== 'world') x.sum[to] += pence;
   if (from !== 'world') x.sum[from] -= pence;
+}
+// WHERE THE MONEY ON HIM CAME FROM (pieces/folk.js sources): every pound still in this pot, by who gave it and for what,
+// spent money taken off the oldest first. A pound put through the fare book is the book's.
+const POTS = ['pocket', 'tin'];
+function cameFrom(pot, flows = X('econ').flows) {
+  const side = (f, end) => (f[end] === pot ? pot : f.who || f[end]);
+  return F.sources(flows.filter((f) => f.from === pot || f.to === pot).map((f) => ({ pence: f.pence, from: side(f, 'from'), to: side(f, 'to'), why: f.why, hot: f.hot })), pot);
+}
+// What of it he could not explain to a sergeant (2.6.2, RT-17: what his known means explain stays with him, the rest is
+// held against a receipt and goes into the file). Taken off him; answers the pence.
+export function heldAsUnexplained() {
+  const m = G.money,
+    of = (pot) => cameFrom(pot).reduce((a, s) => a + (s.hot ? s.pence : 0), 0),
+    tin = Math.min(m.dirty, of('tin')),
+    pocket = Math.min(m.clean, of('pocket'));
+  m.dirty -= tin;
+  m.clean -= pocket;
+  flow('tin', 'world', tin, 'held by the police against a receipt', 'the station');
+  flow('pocket', 'world', pocket, 'held by the police against a receipt', 'the station');
+  return tin + pocket;
 }
 // ER-MONEY-01: the pocket and the tin each equal the sum of their flows.
 export function balances() {
@@ -67,7 +94,7 @@ register({
       if (y.firmDue > 0 && G.tom.space === 'mickeys' && !G.paused) {
         const pence = y.firmDue;
         y.firmDue = 0;
-        earn(pence, false, "the firm's own fares");
+        earn(pence, false, "the firm's own fares", "the firm's drivers");
         G.money.fares += pence;
         G.money.sinceWash += pence;
         const who = ['pauline', 'sheila', 'terry', 'kevin'].map((id) => G.people[id]).find((P) => P && P.space === 'mickeys' && !P.gone);
@@ -100,7 +127,7 @@ register({
     if (d % N_D === 0 && h === N_H_8 && week >= 1 && x.wagesWeek < week) {
       x.wagesWeek = week;
       const due = M.weekCosts(x.cars, x.drivers) - T.rentPence;
-      if (pay(due, true, "the week's wages and upkeep")) {
+      if (pay(due, true, "the week's wages and upkeep", 'the drivers and the garage')) {
         x.unpaidWeeks = 0;
         write(`Sheila paid the drivers and the garage out of the book: ${M.words(due)}.`, { kind: 'money', key: 'wages' + week, who: 'sheila', how: 'Sheila says' });
       } else {
@@ -113,6 +140,7 @@ register({
   },
   hook: {
     balances,
+    cameFrom,
     flows: () => X('econ').flows,
     inWords,
     washRoom,

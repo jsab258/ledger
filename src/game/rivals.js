@@ -89,7 +89,7 @@ async function pressure(m, P) {
   const choice = T.answers[i];
   let r = R.answer(m.id, x.r[m.id], choice, { pocketPence: G.money.clean + G.money.dirty, knows });
   if (!r.ok) r = R.answer(m.id, x.r[m.id], 'defy', {}); // an answer he cannot make is a defiance: nothing ends
-  if (r.flow) pay(r.flow.pence, false, r.flow.why);
+  if (r.flow) pay(r.flow.pence, false, r.flow.why, m.id);
   x.r[m.id] = R.shown(r.rival);
   x.answers.push({ id: m.id, rung: m.rung, choice: r.flow ? 'pay' : r.rival.answered[m.rung], t: Math.round(G.t) });
   write(`${called(m.id)}'s pressure: ${Rv.pressure}. ${r.flow ? 'Paid.' : r.then[0].toUpperCase() + r.then.slice(1)}.`, { how: 'Did it', key: 'pressure:' + m.id + ':' + m.rung });
@@ -131,7 +131,7 @@ function standingWeek() {
     sd = x.sitDown;
   if (!sd) return;
   if (sd.how === 'under') {
-    if (pay(sd.tributePencePerWeek, false, sd.headCalled + "'s share, Friday")) {
+    if (pay(sd.tributePencePerWeek, false, sd.headCalled + "'s share, Friday", sd.headCalled)) {
       sd.weeksPaid++;
       tell(`A man of ${sd.headCalled}'s is at the counter for the Friday envelope. ${quid(sd.tributePencePerWeek)} goes up the hill.`, '', N_TELL_ARG_2_8);
       write(`Friday: ${quid(sd.tributePencePerWeek)} to ${sd.headCalled}. That is what being under him costs, and what keeps the other two off.`, { how: 'Did it', key: 'tribute:' + sd.weeksPaid });
@@ -167,7 +167,7 @@ async function fixer() {
   const worst = Object.keys(x.r).sort((a, b) => x.r[b].rung - x.r[a].rung)[0];
   const r = R.fixer(buy, { pocketPence: G.money.clean + G.money.dirty, rival: x.r[worst], trucesSold: x.truces, t: G.t });
   if (!r.ok) return tell(r.why === 'one truce only' ? '"I sold you the one truce there is."' : '"Come back when you can pay."', F.name);
-  pay(r.pence, false, 'Keith Garbutt, for a ' + buy);
+  pay(r.pence, false, 'Keith Garbutt, for a ' + buy, 'keith_garbutt');
   x.fixer.push({ buy, about: worst, pence: r.pence, read: r.read || null, t: Math.round(G.t) });
   if (buy === 'read') {
     const knows = r.read.knows.length ? r.read.knows.join('; ') : 'nothing yet';

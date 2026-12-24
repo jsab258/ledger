@@ -38,7 +38,7 @@ export const TUNE = {
     throughWindow: n('sound.through_window'),
     asleep: n('sound.asleep'),
   },
-  sure: { noise: n('sure.noise'), shape: n('sure.shape'), mark: n('sure.mark'), face: n('sure.face'), known: n('sure.known'), nameHoldsFrom: n('sure.name_holds_from'), firmHoldsFrom: n('sure.firm_holds_from') },
+  sure: { noise: n('sure.noise'), shape: n('sure.shape'), mark: n('sure.mark'), face: n('sure.face'), known: n('sure.known'), guess: n('sure.guess'), nameHoldsFrom: n('sure.name_holds_from'), firmHoldsFrom: n('sure.firm_holds_from') },
   tell: {
     hopTimes: n('tell.hop_times'),
     floor: n('tell.floor'),
@@ -49,6 +49,7 @@ export const TUNE = {
     closedMouth: n('tell.closed_mouth'),
     closedNeedsTie: n('tell.closed_needs_tie'),
     retoldWords: n('tell.retold_words'),
+    carriesAMessageFromRegard: n('tell.carries_a_message_from_regard'),
     carriesNewsAboveMouth: n('tell.carries_news_above_mouth'),
     setsOffAfterMinutes: n('tell.sets_off_after_minutes'),
     setsOffLaterMinutes: n('tell.sets_off_later_minutes'),
@@ -116,11 +117,19 @@ export const TUNE = {
     named: n('suspect.named'),
     denied: n('suspect.denied'),
     seenNear: n('suspect.seen_near'),
+    quarrel: n('suspect.quarrel'),
+    someLad: n('suspect.some_lad'),
+    quarrels: ['threat', 'shove', 'strike', 'squareup', 'leaned', 'hard_look', 'weapon_out'],
+    quarrelLastsMinutes: n('suspect.quarrel_lasts_minutes'),
+    nearWithinMinutes: n('suspect.near_within_minutes'),
+    cutShowsAboveHurt: num('code.law.hurt'),
+    thinksOverForMinutes: n('suspect.thinks_over_for_minutes'),
     gap: n('suspect.gap'),
     firm: n('suspect.firm'),
   },
   constable: { beatFrom: at(num('beat.night_from_hour')), comesAfterMinutesEarly: n('constable.comes_after_minutes_early'), comesAfterMinutesOnBeat: n('constable.comes_after_minutes_on_beat') },
   money: { rent: ECON.rentPence },
+  message: [n('message.news'), n('message.reads'), n('message.crime')], // as a kind of act: how newsworthy, how it reads, how much of a crime
   hash: { start: n('hash.start'), times: n('hash.times'), fold: n('hash.fold'), span: n('hash.span') },
 };
 export const SCHEDULES = {};

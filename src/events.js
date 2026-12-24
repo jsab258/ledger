@@ -110,6 +110,7 @@ export function remember(P, E, m) {
     said: false,
     hop: m.hop || 0,
     rung: m.rung || 0,
+    ...(m.lost && m.lost.length ? { lost: m.lost } : {}),
   };
   mind.mem.push(r);
   mind.by[E.id] = r;

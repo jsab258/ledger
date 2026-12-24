@@ -43,7 +43,7 @@ async function gunAt(how, from) {
   const x = X('dial');
   const r = R.gun(how, { from, foundBefore: x.foundAtMickeys });
   if (!r.has) return false;
-  if (how === 'bought' && !pay(T.gunPricePence, false, 'a revolver, from ' + from)) return tell('"Come back with the money."', ''), false;
+  if (how === 'bought' && !pay(T.gunPricePence, false, 'a revolver, from ' + from, from)) return tell('"Come back with the money."', ''), false;
   if (!take('gun')) return false;
   if (how === 'found') x.foundAtMickeys = true;
   x.gunThrough = r.through;

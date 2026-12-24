@@ -151,10 +151,10 @@ function waitStep() {
   x.waiting = null;
   logOf('wait').choice = 'waited';
   act('waited_for', { place: 'the Harbour Office' });
-  earn(w.pay, false, 'a fare');
+  earn(w.pay, false, 'a fare', 'the fare');
   G.money.fares += w.pay;
   G.money.sinceWash += w.pay;
-  earn(T.waitPaysPence, true, 'for keeping the engine running');
+  earn(T.waitPaysPence, true, 'for keeping the engine running', 'the fare');
   sub('"Go. Not fast." He has something under his coat that he did not have before. Six pounds over the fare, folded small.', 'The fare', '', N_SUB_ARG_3_7);
   write('Kept the engine running outside the Harbour Office while a fare was in and out with something under his coat. Six pounds for it, in the tin. Anybody watching saw a Mickey\'s cab wait.', { how: 'Did it' });
 }
@@ -167,7 +167,7 @@ function parcelHotspot(out) {
     const i = G.x.crime.pockets.findIndex((q) => q.id === 'parcel');
     if (i >= 0) G.x.crime.pockets.splice(i, 1);
     x.parcel = null;
-    earn(T.parcelPaysPence, true, 'a parcel taken round for a fare');
+    earn(T.parcelPaysPence, true, 'a parcel taken round for a fare', 'wayne');
     act('drop', { zone: "Rita's side door", told: ['wayne'] });
     write(`Handed the parcel in at Rita's side door. ${quid(T.parcelPaysPence)} in the tin, and Wayne Harrison saw who brought it.`, { how: 'Did it', who: 'wayne' });
   } });
@@ -218,7 +218,7 @@ on('foot.chase', async ({ id, st, why }) => {
     const i = await scene(() => choose('', 'He is bent double, getting his breath. "All right. All right."', ['Have the fare off him.', 'Let him go.']));
     logOf('runner').choice = i === 0 ? 'paid' : 'let go';
     if (i === 0) {
-      earn(r.pay, false, 'a fare');
+      earn(r.pay, false, 'a fare', 'the runner');
       G.money.fares += r.pay;
       G.money.sinceWash += r.pay;
       act('runner_paid', {});

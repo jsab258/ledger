@@ -87,7 +87,7 @@ async function deliver(j, J) {
   endBeat(j, null);
   j.st = 'done';
   j.carrying = false;
-  earn(J.pay, true);
+  earn(J.pay, true, 'for a night errand', who);
   fl()['job' + j.n] = 'done';
   await scene(async () => {
     if (j.n === 1) {

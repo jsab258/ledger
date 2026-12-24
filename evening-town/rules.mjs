@@ -10,7 +10,8 @@ const table = (N) => {
 export const RUNGS = TOWN_RUNGS;
 // base
 export const roll = (seed, name, N) => F.roll(seed, name, table(N));
-export const wobble = (value, by, seed, name, N) => F.wobble(value, by, seed, name, table(N));
+// the evening's timetables run a few minutes either way: its own arithmetic, on the town's draw
+export const wobble = (value, by, seed, name, N) => value + Math.round((roll(seed, name, N) * 2 - 1) * by);
 // clock
 export const daylight = (min, N) => F.daylight(min, N);
 export const quietStreet = (min, N) => F.quietStreet(min, N);

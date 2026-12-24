@@ -143,7 +143,7 @@ function frontedUp(E) {
   if (amt > 0) {
     d.owed -= amt;
     if (d.owed <= 0) d.st = 'paid';
-    earn(amt, true, NAMES[id] + ' paid on the debt book');
+    earn(amt, true, NAMES[id] + ' paid on the debt book', id);
     P.mind.regard = clamp(P.mind.regard - T.squeezedRegardLost, -1, 1);
     P.mind.fear = clamp((P.mind.fear || 0) + T.squeezedFearGained, 0, 1);
     sub(d.owed > 0 ? `Here. ${cap(pounds(amt))}. That's every penny on me. The rest stands, I know it stands.` : `Here. ${cap(pounds(amt))}. That's us square.`, NAMES[id], 'face', N_SUB_FACE_ARG_3);

@@ -225,7 +225,7 @@ const counted = (pence, N = TOWN) => (pence >= N.money.rent ? { paid: true, over
 function sources(flows, him = 'frank') {
   const pots = [];
   for (const f of flows) {
-    if (f.to === him) pots.push({ why: f.why, from: f.from, pence: f.pence });
+    if (f.to === him) pots.push(Object.assign({ why: f.why, from: f.from, pence: f.pence }, f.hot ? { hot: 1 } : {}));
     if (f.from === him) {
       let left = f.pence;
       for (const p of pots) {
@@ -247,9 +247,8 @@ function roll(seed, name, N = TOWN) {
   h = Math.imul(h ^ (h >>> H.fold), H.times) >>> 0;
   return h / H.span;
 }
-const wobble = (value, by, seed, name, N = TOWN) => value + Math.round((roll(seed, name, N) * 2 - 1) * by);
 
 export const PIECE = {
   name: 'folk',
-  fns: { caught, lightOn, daylight, quietStreet, carried, carries, hears, sureOf, named, passes, thinned, retold, wouldReport, yields, takesMoney, reached, cause, officer, comes, suspects, counted, sources, roll, wobble },
+  fns: { caught, lightOn, daylight, quietStreet, carried, carries, hears, sureOf, named, passes, thinned, retold, wouldReport, yields, takesMoney, reached, cause, officer, comes, suspects, counted, sources, roll },
 };

@@ -1,0 +1,65 @@
+{
+ "file": "retold.json",
+ "version": "evening-town-2026-12-24",
+ "clock": {
+  "realSecondsPerGameHour": 120
+ },
+ "src": "evening-1 evening/data/words/phrases.json retell (the one evening, agreed 23 Dec 2026)",
+ "what": "How a second mouth turns his words: he for I, and the verb with it. opens: what is dropped from the front; says: word for word; between: words that may stand between I and its verb; verbs: the verb after it.",
+ "opens": [
+  "tell them ",
+  "tell 'em ",
+  "you can tell them ",
+  "you tell them ",
+  "say ",
+  "just say ",
+  "that "
+ ],
+ "says": {
+  "i": "he",
+  "i'm": "he's",
+  "i've": "he's",
+  "i'll": "he'll",
+  "i'd": "he'd",
+  "my": "his",
+  "me": "him",
+  "mine": "his",
+  "myself": "himself"
+ },
+ "between": [
+  "only",
+  "just",
+  "never",
+  "still",
+  "always",
+  "also",
+  "really"
+ ],
+ "verbs": {
+  "want": "wants",
+  "pay": "pays",
+  "carry": "carries",
+  "run": "runs",
+  "need": "needs",
+  "am": "is",
+  "have": "has",
+  "do": "does",
+  "don't": "doesn't",
+  "mean": "means",
+  "own": "owns",
+  "keep": "keeps",
+  "work": "works",
+  "drive": "drives",
+  "stand": "stands",
+  "say": "says",
+  "know": "knows",
+  "think": "thinks",
+  "owe": "owes",
+  "live": "lives",
+  "like": "likes",
+  "take": "takes",
+  "make": "makes",
+  "come": "comes",
+  "go": "goes"
+ }
+}

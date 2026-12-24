@@ -265,7 +265,7 @@ async function fareDone(f, P, D) {
   }
   if (G.hooks.emit) G.hooks.emit('fare.done', { f, P, paid });
   if (paid) {
-    earn(paid, false, 'a fare');
+    earn(paid, false, 'a fare', P ? P.id : 'a fare');
     G.money.fares += paid;
     G.money.sinceWash += paid;
     // the fare is spoken by the one who pays it, in words; then it is in the fare book (the Ledger's Money page says so)

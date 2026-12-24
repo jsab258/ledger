@@ -18,12 +18,12 @@ import { G } from '../state.js';
 import { clamp } from '../util.js';
 import { KINDS } from '../kinds.js';
 import { remember } from '../events.js';
-import { ringing, tell } from '../gossip.js';
-import { temperOf, regardOf, ownStreet, meansToReport, castWithoutBodies } from './people.js';
+import { ringing, tell, lostAfter } from '../gossip.js';
+import { temperOf, regardOf, ownStreet, meansToReport, castWithoutBodies, castWithTies } from './people.js';
 import { RULES } from '../rules.js';
 import { AREA_OF_ROOM, AREA_OF_ZONE, PLACE_OF_ROOM, PLACE_OF_AREA, NOWHERE } from './tune/town.js';
 import wasmBytes from './sim/one-sim.wasm';
-import castJson from './sim/hook-cast.txt';
+import castText from './sim/hook-cast.txt';
 import { openTown, openTownFromOldSave, PROTOTYPE_TO_CAST, CAST_TO_PROTOTYPE, PROTOTYPE_ACTS, TOWN_OWN_FACTS, NightAnswer, WeekAnswer } from './sim/one-sim-bridge.mjs';
 // numbers from data/tune.json (A3: numbers only in data files, each with its src)
 const N_GAME_MINUTES_PER_HOUR = num('clock.game_minutes_per_hour');
@@ -44,13 +44,15 @@ const townCode = () =>
   compiled ||
   (compiled = WebAssembly.compile(wasmBytes).then(async (code) => {
     try {
-      const warm = await openTown({ wasm: code, castJson, startMinute: 0 });
+      const warm = await openTown({ wasm: code, castJson: castJson(), startMinute: 0 });
       for (let h = 1; h <= WARM_HOURS; h++) warm.tick(h * N_GAME_MINUTES_PER_HOUR + 1); // each hour's call and the talk of the minute after it
     } catch (e) {
       console.error('GAME FAULT town: the warm-up town failed: ' + String((e && e.message) || e));
     }
     return code;
   }));
+let castOnce = null;
+const castJson = () => castOnce || (castOnce = castWithTies(castText));
 const S = { where: new Map(), saidRound: null, town: null, opening: null, queue: [], fault: null, gen: 0, lost: null, hours: 0 };
 const X = () => G.x.town;
 
@@ -160,9 +162,10 @@ function sync() {
   if (!S.town || G.t < S.town.now()) return;
   const t0 = watch();
   whereabouts(G.t);
-  tempers();
+  const newRound = tempers();
   const hours = S.town.tick(G.t, areaNow(), whereAt);
   for (const h of hours) hour(h);
+  if (newRound || hours.length) told(); // what this round's talk passed on is in their minds here at once, not on the hour
   spentMs += watch() - t0;
 }
 // WHAT THEY ARE LIKE, for the real town's own talk and reports (24 December 2026): their file's dials, how he stands with
@@ -170,7 +173,7 @@ function sync() {
 // round of the talk and after a load: the page's word stands, whatever the real town's own week has made of it since.
 function tempers() {
   const round = Math.floor(G.t / ROUND);
-  if (S.saidRound === round) return;
+  if (S.saidRound === round) return false;
   const deed = X().deeds.find((q) => q.deed),
     E = deed && G.ev[deed.e];
   if (S.saidRound === null) for (const [id, f] of castWithoutBodies()) S.town.temper(id, { ...f.temper, regard: f.regard });
@@ -183,6 +186,7 @@ function tempers() {
     S.town.temper(id, say);
   }
   S.saidRound = round;
+  return true;
 }
 // Somebody the real town has no mind for (a passer-by, Grace, the Tangs) told one of its people: it is the town's story now.
 function toldTown(A, B, m, E) {
@@ -205,7 +209,6 @@ function hour(h) {
   // the hour's news for the rest of the game, each under its own name (A2, B-055): DS Ellis comes, or he is taken
   if (h.ellis) emit('town.ellis', h);
   if (h.taken) emit('town.taken', h);
-  told();
 }
 // What the real town's talk has passed to the people of both casts becomes their memory here: a telling, from whom,
 // how many tellings from the one who saw it. gossip.js no longer passes anything between two people of the real cast.
@@ -227,6 +230,7 @@ function told() {
       sure: clamp(k.sure, 0, 1),
       heat: clamp(KINDS[E.kind].sev * T.toldHeatShareOfSeverity + T.toldHeatAdded, 0, 1),
       hop: k.hops,
+      lost: lostAfter(k.hops),
     });
     x.chains.push({ who: id, e: E.id, from: k.from, hops: k.hops, t: Math.round(G.t) });
     if (x.chains.length > N_LENGTH_400) x.chains.shift();
@@ -297,16 +301,16 @@ register({
         x.saved = S.town.save();
       }
     };
-    if (x.saved) open(gen, () => townCode().then((code) => openTown({ wasm: code, castJson, saved: x.saved })));
+    if (x.saved) open(gen, () => townCode().then((code) => openTown({ wasm: code, castJson: castJson(), saved: x.saved })));
     else if (G.events.length > 1 && G.t > RULES.time.weekStartsGameMinute + 1)
       // a save from before the town was the real one: a fresh town at its clock, told what its people saw with their
       // own eyes. It runs the page's one compiled code too, so its first hour is no first run either (B-027).
       open(gen, () =>
         townCode().then((code) =>
-          openTownFromOldSave({ wasm: code, castJson, old: { t: G.t, minds: G.minds, events: G.events }, areaOf: (E) => areaNow(E.x, E.z, 'street'), wordsOf: (E) => (KINDS[E.kind] ? wordsOf(E) : 'he was seen') }),
+          openTownFromOldSave({ wasm: code, castJson: castJson(), old: { t: G.t, minds: G.minds, events: G.events }, areaOf: (E) => areaNow(E.x, E.z, 'street'), wordsOf: (E) => (KINDS[E.kind] ? wordsOf(E) : 'he was seen') }),
         ),
       );
-    else open(gen, () => townCode().then((code) => openTown({ wasm: code, castJson, startMinute: Math.floor(G.t) })));
+    else open(gen, () => townCode().then((code) => openTown({ wasm: code, castJson: castJson(), startMinute: Math.floor(G.t) })));
   },
   step() {
     if (S.town) sync();

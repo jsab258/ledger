@@ -747,6 +747,7 @@ namespace LedgerCore
 				const GossiperPtr Speaker = AgentList[SI];
 				// The speaker's copies in telling order, built once per speaker
 				// (the fourth pass: once per pair it cost four times the tick).
+				if (SnapshotOf(Snapshot, Speaker->Id).empty()) continue;   // nothing to tell, nobody to ask after
 				const std::vector<TellingSlot> Slots = TellingSlots(SnapshotOf(Snapshot, Speaker->Id));
 				std::vector<std::string> Contacts = Graph->Contacts(Speaker->Id);
 				const Temper* Tm = Speaker->TemperOf.get();

@@ -127,7 +127,9 @@ export function sense(P, T) {
   return { see: rung >= A_SHAPE, hear, c, d, rung };
 }
 
-export const attached = (m) => m.who === 'tom' || m.who === 'owner';
+// Does he hold that it was Frank? The name stands as long as the rule lets it (pieces/folk.js named: for good, unless he
+// has been talked out of it).
+export const attached = (m) => (m.who === 'tom' || m.who === 'owner') && F.named({ by: 'frank', sure: m.sure, rung: m.rung, shaken: m.shaken }) === 'frank';
 
 export function knowsWho(P) {
   return !!P.mind.inh || P.mind.fam > SEE.knowsHimAboveFamiliarity;

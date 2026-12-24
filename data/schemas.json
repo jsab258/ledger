@@ -21269,6 +21269,17 @@
     }
    }
   },
+  "retold.json": {
+   "x-made": "by hand, 24 December 2026 (evening-town): how a second mouth turns his words",
+   "type": "object",
+   "required": ["file", "version", "src", "opens", "says", "between", "verbs"],
+   "properties": {
+    "opens": {"type": "array", "items": {"type": "string"}},
+    "between": {"type": "array", "items": {"type": "string"}},
+    "says": {"type": "object"},
+    "verbs": {"type": "object"}
+   }
+  },
   "routines.json": {
    "x-made": "by hand from the sweep (file 4)",
    "type": "object",

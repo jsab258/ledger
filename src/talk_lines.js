@@ -19,6 +19,11 @@ import {
 const TALKING = RULES.talk;
 
 export const SAY = {
+  // a word of his, as it came to them (game/sentword.js)
+  message: {
+    saw: [],
+    told: ['{src} had a word from you for me. "{words}." Well, here I am.', '"{words}." That is how {src} had it, and I had it from {src}.', '{src} gave me your message: "{words}." I heard it.'],
+  },
   night_out: {
     saw: [
       'Funny hours you keep.',
@@ -215,6 +220,7 @@ export function vocative(P) {
   if (l === 2) return P.def.upright || P.def.voice === 'official' ? 'Mr Nowak' : 'Nowak';
   return l === 3 ? 'Tom' : 'Tommy';
 }
+const gone = (m, part) => !!(m && m.lost && m.lost.includes(part)); // a detail the story lost on its way to him (gossip.js)
 function fill(s, P, m, E) {
   const src =
     m && m.from && m.from !== 'someone' && G.people[m.from]
@@ -224,8 +230,9 @@ function fill(s, P, m, E) {
   return s
     .replace(/\{src\}/g, src)
     .replace(/\{t\}/g, tgt)
-    .replace(/\{z\}/g, (E && E.zone) || 'the street')
-    .replace(/\{d\}/g, E ? dayOf(E.t) : '')
+    .replace(/\{z\}/g, (E && !gone(m, 'where') && E.zone) || 'the street')
+    .replace(/\{words\}/g, (E && E.words) || '')
+    .replace(/\{d\}/g, E ? (gone(m, 'when') ? 'the other day' : dayOf(E.t)) : '')
     .replace(/\{w\}/g, (E && E.weapon) || 'blade')
     .replace(/\{n\}/g, vocative(P));
 }
@@ -238,7 +245,7 @@ export function comebackLine(P, m) {
   else if (OWN[P.id] && OWN[P.id][kind]) s = OWN[P.id][kind];
   else {
     const bank = SAY[kind] || { saw: [], told: [] };
-    const list = m.src === 'told' ? bank.told : bank.saw;
+    const list = m.src === 'told' || m.guess ? bank.told : bank.saw; // what he only suspects he never says he saw
     s = list.length
       ? pick(list)
       : bank.told[0] || bank.saw[0] || "I heard something about you. I'll not say what.";
@@ -719,7 +726,8 @@ export function describeMem(P, m) {
     : ' (does not know it was Tom: saw only ' +
       ({ coat: 'a man in a long dark coat', man: 'a man', cab: "one of Mickey's cars" }[m.who] || 'a man') +
       ')';
-  return `${k.truth(E)}, ${dayOf(E.t)}${who}. [${how}, ${m.sure > TALKING.soundsSureAboveSureness ? 'sure' : m.sure > TALKING.soundsFairlySureAboveSureness ? 'fairly sure' : 'not sure'}]`;
+  const what = gone(m, 'where') && E.zone ? k.truth(E).split(E.zone).join('the street') : k.truth(E);
+  return `${what}, ${gone(m, 'when') ? 'the other day' : dayOf(E.t)}${who}. [${how}, ${m.sure > TALKING.soundsSureAboveSureness ? 'sure' : m.sure > TALKING.soundsFairlySureAboveSureness ? 'fairly sure' : 'not sure'}]`;
 }
 
 // Round 6 (the gate): what the screen says at once, in words, when the cab hits something or somebody, so that

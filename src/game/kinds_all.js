@@ -20,4 +20,5 @@ import { KINDS_ADD as rise } from './kinds/rise.js';
 import { KINDS_ADD as firm } from './kinds/firm.js';
 import { KINDS_ADD as dial } from './kinds/dial.js';
 import { KINDS_ADD as econ } from './kinds/econ.js';
-export const KINDS_ADD = Object.assign({}, town, feel, foot, fightx, cars, fares, jobsx, crime, life, shops, way, law, acts, endings, ledgerx, crew, rivals, rise, firm, dial, econ);
+import { KINDS_ADD as sentword } from './kinds/sentword.js';
+export const KINDS_ADD = Object.assign({}, sentword, town, feel, foot, fightx, cars, fares, jobsx, crime, life, shops, way, law, acts, endings, ledgerx, crew, rivals, rise, firm, dial, econ);

@@ -1,11 +1,12 @@
 // LEDGER. Gossip: how a memory passes from one person to the next (together, or by telephone), fades, comes back to Tom, and what the street calls him.
-import { hyp, chance } from './util.js';
-import { G, hour, tally } from './state.js';
+import { hyp } from './util.js';
+import { G, hour, day, tally } from './state.js';
 import { KINDS, NAMES } from './kinds.js';
 import { attached, tomNotices } from './seeing.js';
 import { logLine, remember } from './events.js';
 import { ledgerSeen, ledgerTalking } from './ledger.js';
 import { RULES } from './rules.js';
+import { seedNow } from './game/time.js';
 import { PIECE as FOLK } from './game/pieces/folk.js';
 import { temperOf, tieOf } from './game/people.js';
 
@@ -34,16 +35,28 @@ function pickStory(A, B) {
   return best;
 }
 
+// What a telling leaves of it (2.4.1, item 10b): less sure, one mouth further, and thinner: the first telling keeps no
+// hour ("the other day"), the second no exact place ("down the street"). Never bigger, never a draw: always in this order.
+const SHEDS = ['when', 'where'];
+const thinner = (m) => FOLK.fns.thinned({ slots: { when: 1, where: 1 }, lost: m.lost, sure: m.sure, hop: m.hop || 0 }, SHEDS, null, 0);
+/** What is gone from a story that has crossed so many mouths. */
+export function lostAfter(hops) {
+  let m = { lost: [], sure: 1, hop: 0 };
+  while (m.hop < Math.min(hops, SHEDS.length)) m = thinner(m);
+  return m.lost;
+}
 export function tell(A, B, m, place, phone) {
   const E = G.ev[m.e];
+  const v = thinner(m);
   remember(B, E, {
     src: 'told',
     from: A.anon ? 'someone' : A.id,
     who: m.who,
-    sure: m.sure * TELL.hopTimes,
+    sure: v.sure,
     rung: m.rung,
     heat: m.heat * GOS.toldHeatTimes,
-    hop: m.hop + 1,
+    hop: v.hop,
+    lost: v.lost,
   });
   m.heat = Math.min(1, m.heat + GOS.tellerHeatAdded);
   G.transfers.push({
@@ -93,7 +106,7 @@ export function gossipTick() {
     for (const B of ps) {
       if (B.space !== C.space || hyp(C.x, C.z, B.x, B.z) > GOS.passerByWithinMetres) continue;
       const m = C.mind.mem.find((r) => !B.mind.by[r.e] && r.heat > GOS.passerByTellsAboveHeat);
-      if (m && chance(GOS.passerByChance)) {
+      if (m && FOLK.fns.roll(seedNow(), ['passer-by', m.e, C.id, B.id, day()].join(' ')) < GOS.passerByChance) {
         tell(C, B, m);
         m.heat = 0;
         break;
@@ -103,14 +116,18 @@ export function gossipTick() {
 }
 
 // ---------- the telephone ----------
+// Is he by one, at an hour when people ring?
+export function byTelephone(P) {
+  const h = hour();
+  if (h < TELL.ringsFromHour || h >= TELL.ringsUntilHour) return false;
+  return P.awake && !P.dead && !P.down && !P.def.police && (P.space === 'home' ? TELL.telephones.homes.includes(P.id) : !P.gone && TELL.telephones.rooms.includes(P.space));
+}
 // Somebody who saw it himself, and who talks (2.5.3: he carries the news from mouth 0.4 up, after 20 minutes and 70 more
-// the less he talks), rings the one he is closest to who has not heard, when each of them is by a telephone at a decent
-// hour and he has nobody to tell where he is. Once a story. Answers [who rings, whom, the memory].
+// the less he talks), rings the one he is closest to who has not heard, when each of them is by a telephone and they are
+// not in one room. Once a story. Answers [who rings, whom, the memory].
 export function ringing() {
-  const h = hour(),
-    out = [];
-  if (h < TELL.ringsFromHour || h >= TELL.ringsUntilHour) return out;
-  const by = (P) => P.awake && !P.dead && !P.down && !P.def.police && (P.space === 'home' ? TELL.telephones.homes.includes(P.id) : !P.gone && TELL.telephones.rooms.includes(P.space));
+  const out = [],
+    by = byTelephone;
   for (const A of G.named) {
     if (!by(A) || temperOf(A).mouth <= TELL.carriesNewsAboveMouth) continue;
     for (const m of A.mind.mem) {
@@ -145,7 +162,7 @@ export function comeback(P) {
     if (m.said || m.heat < GOS.saysItAboveHeat || !attached(m)) continue;
     const E = G.ev[m.e],
       k = KINDS[E.kind];
-    if (E.kind === 'inherit' || k.priv) continue;
+    if (E.kind === 'inherit' || (k.priv && E.to !== P.id)) continue; // a word sent to him is his to answer
     if (m.src === 'self' && !(k.grudge && G.t - m.t > GOS.grudgeSpokenAfterGameMinutes)) continue;
     const sc = m.heat * (GOS.saysScoreSeverityBase + k.sev);
     if (sc > bs) {

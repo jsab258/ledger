@@ -9,17 +9,19 @@ import { RULES } from './rules.js';
 const MONEY = RULES.money;
 
 // ---------- money ----------
-// Every movement of money is also told to the whole game's flows ledger (game/econ.js): no money from nowhere.
-export const flow = (from, to, pence, why) => {
-  if (pence > 0 && G.hooks.flow) G.hooks.flow(from, to, pence, why);
+// Every movement of money is also told to the whole game's flows ledger (game/econ.js): no money from nowhere, and every
+// pound from somebody and to somebody: who is on the other side of it (a person's id, or a few plain words), and whether
+// it is money he would have to explain (hot: out of a till, or for a thing that was taken).
+export const flow = (from, to, pence, why, who, hot) => {
+  if (pence > 0 && G.hooks.flow) G.hooks.flow(from, to, pence, why, who, hot);
 };
-export function pay(pence, cleanOnly, why = 'spent') {
+export function pay(pence, cleanOnly, why = 'spent', to) {
   const m = G.money;
   if (cleanOnly) {
     if (m.clean < pence) return false;
     m.clean -= pence;
     m.spent += pence;
-    flow('pocket', 'world', pence, why);
+    flow('pocket', 'world', pence, why, to);
     return true;
   }
   if (m.clean + m.dirty < pence) return false;
@@ -27,12 +29,12 @@ export function pay(pence, cleanOnly, why = 'spent') {
   m.dirty -= d;
   m.clean -= pence - d;
   m.spent += pence;
-  flow('tin', 'world', d, why);
-  flow('pocket', 'world', pence - d, why);
+  flow('tin', 'world', d, why, to);
+  flow('pocket', 'world', pence - d, why, to);
   return true;
 }
 
-export function earn(pence, dirty, why = 'earned') {
+export function earn(pence, dirty, why = 'earned', from, hot) {
   const m = G.money;
   if (dirty) {
     m.dirty += pence;
@@ -41,7 +43,7 @@ export function earn(pence, dirty, why = 'earned') {
     m.clean += pence;
     m.earnedClean += pence;
   }
-  flow('world', dirty ? 'tin' : 'pocket', pence, why);
+  flow('world', dirty ? 'tin' : 'pocket', pence, why, from, hot);
   if (G.hooks.sfx) G.hooks.sfx('coin');
 }
 
