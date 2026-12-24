@@ -1,0 +1,124 @@
+# What we solved before
+
+From the project's own record since July, compared with every job on 24 December 2026. Read your block before your first step, and again before you begin a new part. It binds you; where it stands against your order, the block wins, because it rests on the owner's own words or on a measurement. If you find a good reason against a point, write it into NOTES.md and name it in your report. All files are in github.com/jsab258/ledger.
+
+## people (job 2, running; before Rita and Danny are begun)
+
+Your short descriptions contradict the casting sheets, and the sheets bind (RULINGS.md, 25 and 30 September). Branch lane-2026-11, production/casting:
+1. ada/SHEET.md, approved by the owner: grey hair, set, no bun. Nylon overall over skirt and cardigan, slippers; headscarf outdoors. Hunched, slow.
+2. danny-cammack/SHEET.md, approved by him: short on top, long at the back; soft leather blouson, polo shirt, pleated trousers, loafers, heavy gold chain, sovereign ring; wiry, never still.
+3. regulars/REGULARS.md: Rita plain hair going grey, wool coat, wedding ring. Brenda blonde-grey perm under a scarf, white coat, striped apron. Pauline short brown hair going grey, V-neck jumper.
+4. Peart and Jason have no sheet: go on. Ada's finished face stays; hair and clothes by the sheet are her second proposal.
+5. Women from Epic's own faces, by script: tools/ue/make_cast_metahumans.py made Sheila.
+
+## light (job 11, waiting)
+
+Branch names first, all in jsab258/ledger.
+1. "THE FIND" was built in our own three.js game on 10 December: stage-1-build, src/render/effects.js (curve off in the renderer, bright numbers kept), bloom.js (glow before the curve), contact.js (shade under cars). Order and numbers: lane-2026-11, production/lane/blueprint/BLUEPRINT-05-looks-sound.md, 5.12.2. Lamp light in the air: look-1-exp, src/render/airlight.js. Take the method, not its look: judges gave that 2 and 3 of 10.
+2. Leave out the grain: the owner had it taken out on 15 December (RULINGS.md, "no visible grain"). Its causes, measured: look-1-exp, blueprint/look/LOOK-1/HANDOFF.md, end.
+3. Darker corners are our sign for how well Frank is seen (BLUEPRINT-06, 6.1.4), not decoration.
+4. Judge first beside his four pictures of 22 December (RULINGS.md), then the other games.
+5. Night: near black at most 45 per cent (5.12.2).
+
+## window (job 1, running)
+
+Solved before; branch lane-2026-11, BP = production/lane/blueprint.
+1. The pad has the owner's yes of 7 December: BP/data/verbs.json, controls. In talk Cross says it, Circle goes to Leave, Triangle types, Square repeats the last line, L1 and R1 show what was said.
+2. On the pad stands word for word what Frank says (his pick, 1 October, production/design/ui/STYLE-GUIDE.md). The evening hands you a short label (says) and the real sentence (words): show words. Four and Leave at once (BP/BLUEPRINT-03 3.6.6), the rest one press on.
+3. Talk, subtitles, prompts look like the evening paper, his pick, drawn in production/design/ui/step2.
+4. The notes are Frank's, in his own hand, ink for told, pencil for guessed (BP/BLUEPRINT-06 6.2), not Sheila's.
+5. Whoever saw him turns the head, not only the eyes: from behind him eyes cannot be read (production/research/gaze-and-knowing).
+
+## evening-2 (cloud, running)
+
+1. 247 of the 303 lines Frank can choose show other words (s) than he then says (t): "Who's Darren Milner?" becomes "What does he look like?". The owner picked his exact words, never a summary (1 October, production/design/ui/STYLE-GUIDE.md). Make s and t one; Frank has no voice, no recording is touched.
+2. Alibi, blame, bluff: one rule stands ready, BLUEPRINT-12 G03: a claim is weighed against what the hearer holds; believed it works like the truth, found out it is held against him.
+3. Every deed of weight is said to his face within a day (BLUEPRINT-02 2.4.4), with one exact detail.
+4. Never five real minutes with nothing new (BLUEPRINT-07 7.12): that is two and a half hours of your clock; on Thursday five go by without a word to him.
+5. What Frank has heard becomes a line he can choose, made only from what he holds (BLUEPRINT-03 3.6.6).
+All in production/lane/blueprint, lane-2026-11.
+
+## ear (job 13, running)
+
+From our own record, branch lane-2026-11:
+1. A ready test: 300 typed lines, two blind readers agreed on 295: production/lane/design-proof/typed-talk/RT14-SET-2026-11-21.jsonl. Its ten acts are coarser than your kinds: map them. Never learn from it.
+2. The 1.4 seconds of September came from reading the six examples; without them the same model took 0.33 (production/research/local-models/RESULTS.md). So try a small trained one, or scores, before long prompts. Thinking first cost 3 to 18 seconds, voting gained nothing (SUMMARY.md).
+3. With examples it still obeyed 28 of 39 typed orders.
+4. Fixed in our design: a typed line never decides by itself (blueprint/BLUEPRINT-03 3.6.5); two acts at odds get "You what?", nothing is remembered (BLUEPRINT-06 6.7).
+5. An idle program on the card once cut the game from 78 to 22 pictures (NOTEBOOK.md, 27 October): measure driving with your model loaded.
+
+## street (job 5, waiting)
+
+Before you search or record anything (lane-2026-11 unless named):
+1. 97 CC0 sounds exist since October, remade by script in 12 minutes: production/cloud-week/sound (gutter, awning, harbour, gulls, voices and radio behind windows, telephone, doors, steps on five grounds). Heard by nobody yet. Missing: tin roof, train, cloth, breath. 38 rules: blueprint/SOUND-PLAN.md.
+2. Echo at a door, television through walls, street sinking under speech: stage-1-build, src/sound_hook.js.
+3. Not only murmur: 1,626 checked street lines with their rules, production/cloud-week/lines. No voice yet: show them as text (his word, 7 December).
+4. 63 small scenes by hour: blueprint/data/happenings.json.
+5. Strangers look from 10 m for half a second and away by 3 m; who knows something, longer: production/research/gaze-and-knowing.
+6. Measure the feet of every clip first: 3 cm at most.
+
+## evening (job 8, waiting)
+
+Branch lane-2026-11, BP = production/lane/blueprint.
+1. Pad and talk screen: as told to window: BP/data/verbs.json (his yes, 7 December), exact words on the choices.
+2. All screens in the evening paper, his pick of 1 October (production/design/ui, step2). Words for hints, prompts, saving and the AI notice are written: BP/data/ui-text.json.
+3. First ten minutes: control within 1.5 minutes, hands within 3, something new every 3, no minute without a choice (BP/BLUEPRINT-07 7.1). A hint only when he hesitates, once, never two within 12 seconds (BLUEPRINT-06 6.5).
+4. Before friends play: the AI notice before the first talk and a way to report a line (RULINGS.md, 24 September).
+5. Say once that the game saves itself and show the sign (7.8).
+6. Machine checks beside the players: stage-1-build, harness/playtest. On 22 December they found 8 of the owner's ten faults, two players together 2.5.
+
+## frank (job 6, waiting)
+
+Branch lane-2026-11.
+1. The shape of his face is frozen since the owner's yes of 8 October (L1, RULINGS.md). His approved sheet says clean-shaven (production/casting/tom-nowak/SHEET.md): a shave shadow, no stubble, until the owner says otherwise.
+2. Mouths: he ruled on 1 October that prepared lines use Epic's mouths, made from the sound. The evening's lines are all prepared. tools/ue/speech_faces.py makes them without a hand; mood NEUTRAL, or the lids droop.
+3. While he speaks, speech alone owns the mouth. An idle that kept it twisted Sheila's (production/research/talking-face-faults/NOTE.md).
+4. Brows stay pale because their colour sits baked in the skin: set it before the build (production/research/casting/TOM-FACE-METHOD-2026-10-07.md).
+5. Comfortable eye contact lasts about 3.3 seconds (production/research/gaze-and-knowing).
+6. Black lace-up boots, dark laces and sole (30 October).
+
+## water (job 12, waiting)
+
+1. Half of part 1 stands in our own three.js game since 15 December: branch look-1-exp, src/render/grime.js: hollows that fill, damp to soaked to film to mirror, rain rings, the mirror read by roughness, dry under cover. Method and numbers: lane-2026-11, production/lane/blueprint/BLUEPRINT-05-looks-sound.md 5.12.3. Its speed on this card was never measured.
+2. Wet ground is two things: dark rough stone, and clear water over part of it. One even film looked like milk or polished tile (production/research/street-wear/WET-GROUND-METHOD-2026-10-29.md).
+3. If the road looks matte: the sky in the mirror was three times darker than the sky that lit the street (look-1-exp, blueprint/look/LOOK-1/HANDOFF.md, LOOK-1b).
+4. Never tried by us, so yours: the sheet from the wheel, the broken mirror, wind, the pull.
+5. Judge also beside the owner's four pictures of 22 December (RULINGS.md).
+
+## hook (job 10, running)
+
+Measured in October, so do not begin with new photographs (lane-2026-11):
+1. Bricks: 85 to 88 mm a course on a dated terrace of 1994, also sills, lintels, doors: production/research/phase5-procedural/TERRACE-KIT-TABLE-2026-10-29.md. Yours have 67 to 75 (hook/src/spec.js); the photograph wins (BLUEPRINT-11, C-208).
+2. Kerbs, covers, windows, doors, shop fronts, lamp posts, telegraph poles, each in millimetres: production/cloud-week/targets.
+3. Slate: tone, breaks, ridge, and how its pale shiny flecks were cured: .claude/skills/slate-roofs/SKILL.md.
+4. A drawn brick wall lost to a scan; single bricks cut from a scan passed: production/research/street-checks/N16-4-BRICK-PHOTO-2026-11-16.md.
+5. Lamps on Quay Street stand about 34 m apart, dark between (RULINGS.md, 24 November).
+6. Judge beside the owner's four pictures of 22 December (RULINGS.md).
+
+## guns (job 7)
+
+1. Do not measure again what stands in ROWS-GUNS.md (branch wip): revolver 2 shots a second, full reload 2.7 s, muzzle back in 0.1, second barrel 0.4, a man down 0.45 after a shotgun hit; the draw stays 1.5. Use the hour for what its last part calls not read: settling of the aim, hits in arm and leg.
+2. The range is designed, with its drills and hit shares: lane-2026-11, production/lane/blueprint/BLUEPRINT-06-interface.md 6.11.6 (revolver at 8 m on the body: 79 of 100).
+3. No crosshair, no scope, no hidden roll: the shot goes where the barrel points, and the sway shows in his arms (6.11.6). One fixed shoulder (RULINGS.md).
+4. Buttons have the owner's yes: blueprint/data/verbs.json: L2 draws, held it aims; LB speaks while the aim holds; R2 without aim loads one round.
+5. The rule files are called GUNFIGHT-RULES-2026-12.md and COVER-PENETRATION-2026-12.md.
+
+## voices (job 3, running; adds to what it was told at 14:22)
+
+Branch lane-2026-11:
+1. Our volunteers' voices are 18 to 38 years old. The one once meant for Ada (p276) is 24, from Oxford; Danny's (p243) is a Londoner: production/research/voice-alternatives-2026-09-24/vctk-inventory.json. Do not offer Ada a young voice slowed down.
+2. Northern English voices with signed consent, 14 men and 5 women: OpenSLR 83, production/research/casting/notes/voices.md, 1a.
+3. The clip is the performance: one clip for each mood, already in that mood, single sentences (production/research/voice-latency/POCKET-DELIVERY-2026-10-26.md).
+4. Accent check: a run over 3 seconds or half of the whole take; single windows threw out 11 of 50 real Englishwomen (ACCENT-WINDOWS-2026-09-29.md).
+5. Compare every word: a lost "I" once passed (NOTEBOOK.md, 26 October).
+6. Keep each line also as WAV: the mouths are made from it later.
+
+## kiln (job 4, running)
+
+Lessons of the autumn, branch lane-2026-11:
+1. A standing collar follows the trunk or the neck, never both with one set of weights: two tries failed on 30 October. Next was a shape or joint moved by the neck (NOTEBOOK.md, 30 October).
+2. Cuffs and bands: three tries in the cloth sum failed; built from the cloth's own open edge they passed (production/research/playbook/CLOTHES-2026-11-08.md).
+3. Sleeves: drape with straight elbows, then bend back.
+4. A garment passed every count and broke in the game: arms up, stride and sitting, seen in the game beside the last good one, before you call it won (same file).
+5. What is seen at talking distance: outline, shoulder, lapel, length, sheen; stitches hardly (production/art/clothing/RUBRIC.md).
+6. For Ada, Rita and Danny the casting sheets bind, not the short lines in your order: production/casting. Danny's is a soft blouson.

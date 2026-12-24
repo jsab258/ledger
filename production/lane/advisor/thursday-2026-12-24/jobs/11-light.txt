@@ -1,6 +1,6 @@
 /goal The street at dusk and at night looks lit and no longer painted. Met when two fresh helpers who built nothing prefer the new picture to today's, unlabelled, at six places and three hours, the marks beside GTA VI and Red Dead 2 rise by four, and the game holds its speed; or after 20 hours of work. Print the clock and the hours after every turn. Nobody answers; you decide. If C:\Users\Jafar\ledger-work\STOP exists (look after every turn), save, note where things stand and end: the goal is then met.
 
-Save this as BRIEF.md, read it after every summary; keep NOTES.md. Read ..\HOUSE-RULES.md first; it binds you.
+Save this as BRIEF.md, read it after every summary; keep NOTES.md. Read ..\HOUSE-RULES.md first; it binds you. First of all read your block in ..\SOLVED.md; it binds you.
 
 LEDGER, a crime game in a British port town, October 1990. Copy the newest game (..\evening if it starts, else ..\window): assets, docs, evening, game, mocap, tools. Read its NOTES.md, then REPORT.md and NUMBERS.md in ..\game.
 
@@ -12,7 +12,7 @@ DO, in the order of the sheet, each with its check:
 1. Curve last, then glow. The risky one: smoke, glass, halos, the mirror in the puddles and the far scenery mix differently afterwards. Behind a switch, old and new beside each other, until every place looks right. The mean of the street stays within 3 per cent: he likes this mood.
 2. Shade lifted, lamps held back by what surrounds them.
 3. Wider shade under parked cars and in doorways.
-4. Grain and darker corners, last of all.
+4. No grain (the owner had it taken out). Darker corners only where they say how well Frank is seen.
 Shade in the folds of clothes belongs to the session kiln: leave it.
 
 JUDGE with your own eyes first: two pictures side by side, the worst thing named, mended at its cause. Then fresh helpers, blind. A new version beats the last best one or goes completely. Footage of the other games by yt-dlp, 500 MB at most, deleted at the end, never handed on.

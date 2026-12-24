@@ -1,8 +1,16 @@
 {
  "shape": 2,
- "updated": "2026-12-24T18:41+01:00",
+ "updated": "2026-12-24T19:05+01:00",
  "headline": "The line stands at the first of six stations, the evening: the night at the window, the people, the clothes and the voices are all being built on your PC now.",
  "jobs": [
+  {
+   "where": "cloud",
+   "state": "done",
+   "at": "2026-12-24T19:02",
+   "steps": [],
+   "name": "What we had solved before",
+   "what": "40 matters since July compared with every job: 10 are in, 14 half in, 9 were missing, 7 were being done the other way round. Every job now has its points."
+  },
   {
    "where": "pc",
    "state": "running",
@@ -80,7 +88,7 @@
     "1.2"
    ],
    "name": "Seven people",
-   "what": "Ada is finished and stands in the night. Peart, Rita and Jason are being mended after their first judging; Danny, Brenda and Pauline are dressed.",
+   "what": "Ada, Danny, Rita, Brenda and Pauline get the clothes and hair of their approved casting sheets; my order had described them wrongly. Faces and bodies stay.",
    "at": "2026-12-24T10:04"
   },
   {
@@ -96,7 +104,7 @@
   {
    "where": "pc",
    "state": "waiting",
-   "wait": "after the people",
+   "wait": "after the people, on Friday afternoon",
    "steps": [
     "3.12"
    ],

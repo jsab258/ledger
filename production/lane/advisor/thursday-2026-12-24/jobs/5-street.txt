@@ -1,6 +1,6 @@
 /goal The evening street sounds and moves like a place where people live. Met when two fresh players who know nothing prefer the new street to today's, seen and heard blind, in all three parts below, and READY.md names them; or after 24 hours of work. Print the clock and the hours after every turn. Nobody answers; you decide. If C:\Users\Jafar\ledger-work\STOP exists (look after every turn), save, note where things stand and end: the goal is then met.
 
-Save this as BRIEF.md, read it after every summary; keep NOTES.md.
+Save this as BRIEF.md, read it after every summary; keep NOTES.md. First of all read your block in ..\SOLVED.md; it binds you.
 
 LEDGER, a crime game in a British port town, October 1990. Copy the newest game (..\evening if it starts, else ..\window): assets, docs, evening, game, mocap, tools. Read its NOTES.md, ..\game\NOTES.md, ..\old\place\REPORT.md, old\movement\NOTES.md.
 
@@ -10,7 +10,7 @@ PART 1, MORE PEOPLE. At seven in the evening of a working Wednesday about twenty
 
 PART 2, LIVELIER MOVEMENT. His bar, today, of a longboard game made with this model: "just the body, the motion". A helper read its code: ..\sheets\BODY.md. Clips, and springs on top: hips lead, shoulders follow, arms come last. Film ours from the side, name what looks dead beside footage of real streets around 1990 (yt-dlp, 500 MB at most, deleted at the end). Then the sheet's five steps in order, Frank first, each with its check. Clips: what our folders have. The controls must answer as fast as before: measure it.
 
-PART 3, SOUND. From what place and the game have, add what is missing in a street at night: rain in gutters and on a tin roof, water under the quay, a far train, gulls at dusk, a radio behind a window, telephone, doors, glass breaking, steps on six grounds and indoors, cloth and breath of Frank, voices of passers-by as murmur without words, shouts when a car skids. Real recordings, CC0 only, sources in CREDITS.md. Indoors and outdoors sound different, walls muffle, nothing repeats audibly within a minute. You cannot hear: measure loudness, clipping, repeats, what covers what; the sound of tyres and engine stays as it is, he likes it. No music.
+PART 3, SOUND. Our own 97 sounds first (SOLVED.md), then what is still missing in a street at night: a tin roof, a far train, breaking glass, cloth and breath of Frank, shouts when a car skids. Real recordings, CC0 only, sources in CREDITS.md. Indoors and outdoors sound different, walls muffle, nothing repeats audibly within a minute. You cannot hear: measure loudness, clipping, repeats, what covers what; the sound of tyres and engine stays as it is, he likes it. No music.
 
 SPEED. The game holds 58 to 60 pictures a second on 3440 x 1440 with eight people near. It must stay there with twenty on the street. Measure before and after each part; make lighter before you go on.
 
