@@ -10,7 +10,7 @@ Branch evening-2, made from 17a67e6, 24 December 2026. Take it as it stands at i
 2. **Several people dodge a question the same way.** Two of the last three players named it. They now take turns at it, which only the three on the Thursday have seen.
 3. **Thursday between one and four is still thin** for whoever has his rent, and waiting goes in long steps.
 4. **Everybody who tried this was an AI reader.** They forget nothing and do not get bored the way people do. On 3 January people play it for the first time.
-5. **Some mends came after the last measure** and have been tried by the machine only (`NOTES.md`, 20.10 onwards). 53 of the 4,039 lines have not been met in any evening yet; `cases/lines.json` names them.
+5. **Some mends came after the last measure** and have been tried by the machine only (`NOTES.md`, 20.10 onwards). 45 of the 4,039 lines have not been met in any evening yet; `cases/lines.json` names them.
 
 ## The numbers
 
