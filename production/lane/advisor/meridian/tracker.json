@@ -1,8 +1,24 @@
 {
  "shape": 2,
- "updated": "2026-12-24T22:00+01:00",
+ "updated": "2026-12-24T22:09+01:00",
  "headline": "The line stands at the first of six stations, the evening: the night at the window, the people, the clothes and the voices are all being built on your PC now.",
  "jobs": [
+  {
+   "where": "pc",
+   "state": "running",
+   "at": "2026-12-24T22:12",
+   "steps": [],
+   "name": "People answer live",
+   "what": "Whoever you talk to answers live, out of what this person knows, feels and has just heard. Sonnet 5.6 finds the words, the rules decide. Speed first: in November it took two and a half seconds."
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "wait": "after the round on what real players try, tonight at about one",
+   "steps": [],
+   "name": "The testers",
+   "what": "A session that only plays. Nothing reaches you that it has not passed, and nobody overrules it."
+  },
   {
    "where": "pc",
    "state": "running",

@@ -174,5 +174,27 @@ Branch lane-2026-11 unless named.
 3. What readers found this week (branch evening-2, evening/NOTES.md): the commonest fault is a last sentence that rounds the thing off. 660 of 1,434 lines were made plainer for it.
 4. A choice shows Frank's exact words. No dashes, no dots, no stock AI words on the screen (17 December).
 5. Humour: dry, British, never American satire. Real 1990 news only in bulletins.
-6. When models are compared, all get the same: brief, effort, tries, readers (his word, 8 and 15 December: no favour to Claude's own makers either way). He sees the versions without names.
+6. His verdict on tonight's lines (22:05): "By Christmas. He never said which." was fine; "Him as used to drive your car" he "didn't get at all". So a joke may ask for a moment's thought; a grammar or word that hides the meaning may not stay. And: whoever Frank talks to is to answer live (job live); your winner is asked for openings, for what the town says unasked, for the line that steps in, and as the voice behind the live answers.
+7. When models are compared, all get the same: brief, effort, tries, readers (his word, 8 and 15 December: no favour to Claude's own makers either way). He sees the versions without names.
+
+## live (job 19)
+
+Branch evening-2 for the evening, wip for the November papers (production/research/voice-latency, invented-claims, talk-providers), lane-2026-11 for the rest.
+1. Rulings: live talk only when he starts it, what the town says unasked is written ahead (24 September); a character says only what the simulation knows, rules decide, models only read; no thinking sound; later than 2 s comes the written line (24 November); Sonnet for real talk, a small model for small talk (30 November); the newest model of its kind, so Sonnet 5.6.
+2. Measured in November, in the Unreal game: first sound 2.63 s with Sonnet 5.5 at its lowest thinking, 5.34 s when it thinks as it likes; the voice was 0.02 to 0.15 s of it, the words are the delay. WITHOUT any thinking 26 of 60 answers came back empty with 5.5. Cost about 0.6 US cents a line. voice-latency/N23-3-RECOMMENDATION-2026-11-25.md.
+3. Failed, do not repeat: a small model starts and a big one goes on; a model that repairs a false answer (invents again); a bigger local checker (slower).
+4. Inventions fell from 30 in 100 to 7 by numbered facts, a hard rule on names and a check for each sentence: invented-claims/SUMMARY-2026-09-28.md. Never tested: false denials, claims about the listener.
+5. On this PC no key is used: the login only. If a key is needed one day, the owner puts it in himself, where no session reads it.
+6. The people: production/casting/NAME/SHEET.md; what makes them sound alike or like a machine: branch evening-2, evening/NOTES.md, and ..\words\HOW-WE-WRITE.md when it stands.
+7. The AI notice before the first talk and a way to report a line, before friends play (24 September).
+
+## testers (job 20)
+
+1. The rule is his since 17 December: nothing reaches him before AI players rate it good. It was broken on 24 December.
+2. ..\PLAYERS.md: what he found and our players did not. First count a quarter, second about half.
+3. How AI players are made: lane-2026-11, production/research/lane/AI-PLAYTESTING-METHODS-2026-11-20.md: aims, not moods; judge from what happened on the screen; three in ten of their fault reports are wrong; plant a fault now and then to see whether they find it.
+4. Machine checks: branch stage-1-build, harness/playtest (found 8 of his ten faults of 22 December, two players together 2.5).
+5. A good report looks like ..\window\plays\p2\REPORT.txt: second by second, what he wanted, what he saw, what he knew.
+6. Blind marks scatter by three; what counts is what two name.
+7. Never ask "would you play an hour".
 

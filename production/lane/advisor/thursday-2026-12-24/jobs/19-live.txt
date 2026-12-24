@@ -1,0 +1,27 @@
+/goal Whoever Frank talks to answers him live, out of what this person knows, feels and has just heard. Met when an evening can be played with live answers, 200 answers have been read blind beside the written ones, READY.md stands and the numbers below are measured; or after 16 hours of work. Print the clock and the hours after every turn. You decide alone. If C:\Users\Jafar\ledger-work\STOP exists (look after every turn), save, note where things stand and end: the goal is then met.
+
+Save this as BRIEF.md, read it after every summary; keep NOTES.md. First of all read ..\HOUSE-RULES.md and your block in ..\SOLVED.md; both bind you.
+
+WHY. The owner after tonight's play: "oh I thought they were replying live based on their memories, personality, my own speaking etc. so it was just scripted and they didn't actually react live?" So he ruled on 24 September, so it shall be.
+
+START. github.com/jsab258/ledger, branch evening-2, folder evening: rules (the simulation decides), door\LIVE-TALK.md, rules\live.js (what a model is told), rules\gate.js (throws out what nobody can know). No model was ever asked. Begin in the evening without pictures (play\, node), no game window.
+
+THE PRINCIPLE. Rules decide what happens and what is true; the model finds the words. Today only small talk is free (data\words\live.json). Go further: also where something has been decided, tell the model what has been decided and must be plain in the answer, and let it say it. What costs him something is still asked back in plain words.
+
+1. SPEED FIRST, two hours. claude-sonnet-5-6 through the login of this PC: a process that stays open (claude -p with stream-json in and out, or the Agent SDK), thinking at its lowest, no tools, the unchanging part first so that it is cached. No key: never look for one. Measure 100 answers: first words and whole sentence, middle, slowest tenth. Then what shortens it: answers to the lines on his list asked for while he reads them; the talk opened when he walks up; short briefs. Bar: first words within 1 second for a line from the list, within 2 for typed ones; later than that the written line, never both. If this road is too slow, say what another would need.
+
+2. WHAT THEY KNOW. Who he is, how he speaks (his sheet), what he holds this minute and from whom, what he thinks of Frank and why, what the two have said to each other tonight, what he wants and hides, who stands near and hears. A deed an hour ago colours everything: a man just knocked down does not chat. Understandable English: northern in tone, no grammar that hides the meaning; no line longer than two sentences; nobody explains the rules.
+
+3. THE GATE. Read the first 200 answers with what the gate said. False claims under 1 in 100 through it; true ones thrown out under 1 in 10. Content: canon's rule, no real names, no alcohol, gambling, children, slurs.
+
+4. BLIND. Three fresh players, a whole evening each, typing and choosing, half the talks live, half written, not told: after each answer does it fit, would a person say it, sounds like a machine. Before: 75 of 100 typed sentences fit. Which people are better live, which lines must stay written (openings, what the town says unasked)?
+
+5. INTO THE GAME. ready\live with JOIN.md for the session evening: a small server beside the game, words appearing as they come, a sign of life in face and body while he waits, the notice that answers are made by an AI, a way to report a line. Tried once in the newest game.
+
+6. LAST, measuring only: one live sentence in Ron's own voice on this card beside the running game: how long until the first sound?
+
+MEASURE what an evening costs in tokens and money's worth.
+
+HOUSE RULES. At most two helpers. No keys: never open, print or copy one; never open a folder named keys. Nothing paid, no accounts. Heavy steps wait while he plays. Stay above 15 GB free on C:; delete only files you made. Push nothing.
+
+END: REPORT.md, one page in plain words, with ten talks to read.

@@ -23,13 +23,15 @@ For every session that lets somebody try its work. Kept by the advisor; it grows
 
 He likes: the sound of car and tyres, the light at dusk, the street, the cars, small details nobody asked for, dry lines. Do not break these.
 
-## How he plays (24 December, his recording)
+## Who plays, and who says it is good
 
-Swears in the first minute, chooses the biggest answer, knocks his own man down after four minutes, drives off and into a wall at 49 miles an hour after six, tells the constable the truth, sleeps, shoves Rita, knocks twice at Ada's and gets the same line twice, knocks Brenda down, then Ron again. Twelve minutes. Our player of the same afternoon was polite, took 21, and hit nobody. **One player in every round plays like this**; his recording (`pad_2137_2150.jsonl`) belongs to the hands program.
+His words, 24 December: "I think proper playtesting is the most important thing before you hand something over to me." The session **testers** plays and judges, nobody else says that a build is good: a line into `TEST-ME.md` brings it there. A builder's own rounds are for the builder.
+
+Our player of that afternoon was polite and hit nobody; the owner swore, struck people and drove into a wall. Copying his evening would be as random as that. Take **another habit each round**, out of what people really do in games (`tinker\HABITS.md`).
 
 ## Rules
 
-- **He gets a build only when two fresh players in a row name nothing serious in common, one of them playing as he does.** The build is the one they played, not one mended afterwards. With it goes a short list of what is known to be missing; what he names beyond it is a fault.
+- **He gets a build only when two fresh players in a row name nothing serious in common, each with a habit of his own.** The build is the one they played, not one mended afterwards. With it goes a short list of what is known to be missing; what he names beyond it is a fault.
 
 - A player's silence proves nothing. "Met" in a table proves nothing until somebody has looked.
 - What two players name, or one player and the owner, beats a target. The target changes, and that is written down.
