@@ -1,8 +1,16 @@
 {
  "shape": 2,
- "updated": "2026-12-24T17:07+01:00",
+ "updated": "2026-12-24T17:27+01:00",
  "headline": "The line stands at the first of six stations, the evening: the night at the window, the people, the clothes and the voices are all being built on your PC now.",
  "jobs": [
+  {
+   "where": "pc",
+   "state": "running",
+   "at": "2026-12-24T17:27",
+   "steps": [],
+   "name": "A better ear for typed talk",
+   "what": "A small free model on your PC that only works out what was meant; the written lines and the rules stay. Today 57 of 100 typed sentences fit over a whole evening; the aim is more than nine in ten."
+  },
   {
    "where": "cloud",
    "state": "running",
