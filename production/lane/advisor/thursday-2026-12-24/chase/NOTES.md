@@ -141,7 +141,7 @@ In the street of today a picture costs a twentieth less. In the test quarter it 
 - `game/src/chase/`: the modules, see JOIN.md. rules.js has every number.
 - `test/`, each with `node test/<name>.mjs` from this folder; `bash test/all.sh` runs every check:
   checks: course (the stop, 13 checks), out (the soft edge and coming back), misuse (the game calls it wrongly), break and monkey (a player at his worst), folly (the fool's 46), fair (did they know too much), saves, slip (leaves the car unseen), onfoot, blocked (a street shut);
-  numbers: share (`run <tag> from to`, then `table <tag>`), both (before and now side by side), theft, cost, tricks (ten tricks of mine), stranger (his 24);
+  numbers: share (`run <tag> from to`, then `table <tag>`), both (before and now side by side), theft, cost, tricks (ten tricks of mine), stranger (the trickster's own);
   looking into one chase: run, crawl, hard, near, what, shunt, shuntshare, blocks, cutpath, trace, slow, drive1, lane, speed, prof;
   what they stand on: world (a small town without pictures), quarter (15 roads as boxes, from data/quarter.json), walkers (stick men), bots (the drivers), try (play Frank with a function);
   page: record (writes five chases down, the choice stands in five-choice.json), build5 (makes chase.html from five.html), look5.py (pictures of it).
