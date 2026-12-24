@@ -404,12 +404,16 @@ export function sayOneOf(X, who, beats, o) {
   for (const l of X.D.words.lines[who]) {
     const at = beats.indexOf(l.b);
     if (at < 0 || !fits(l.if, T)) continue;
-    const v = S.said[l.id] === undefined ? beats.length - at + roll(S.seed, l.id, X.N) + (l.p || 0) : l.id === last ? -1 - 1 : -S.said[l.id] / X.N.clock.lastEnd;
+    const way = X.D.words.reading.waysOut[l.id], fresh = beats.length - at + roll(S.seed, l.id, X.N) + (l.p || 0);
+    // two people in one street do not get out of a question the same way while there is anything else to be said
+    const v = S.said[l.id] === undefined ? (way && S.did['way:' + way] ? fresh / (beats.length + 1 + 1) : fresh) : l.id === last ? -1 - 1 : -S.said[l.id] / X.N.clock.lastEnd;
     if (!got || v > most) {
       most = v;
       got = l;
     }
   }
+  const out = got && X.D.words.reading.waysOut[got.id];
+  if (out) S.did['way:' + out] = true;
   return got ? sayLine(X, who, got, T, got.b, o) : null;
 }
 // What he has been told and could say to somebody else: which thing, by whom, and when.

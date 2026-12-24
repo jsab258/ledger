@@ -820,6 +820,12 @@ function overheard(X, text) {
     return void put(X, { do: 'nothing', act: does.act, on: does.on });
   }
   const named = near.find((h) => X.D.words.reading.people.some((p) => p.id === h.on && p.any.some((w) => said.includes(' ' + w + ' ')))), to = named || near.find((h) => h.act === 'talk') || near[0];
+  // a hand put up to a window gets one back, from whoever is at it and has nothing against him
+  const waves = X.D.words.reading.waves.some((w) => said.includes(' ' + w + ' ')) && inStreet(X, X.S.frank.at) && ['ada', 'peart'].find((w) => atWindow(X, w) && !X.S.resolve[w] && !person(X, w).did.struck && !person(X, w).did.threatened && (w === 'ada' || !said.includes(' vane ')));
+  if (waves) {
+    put(X, { do: 'does', who: 'frank', to: null, text: text.trim(), held: true });
+    return void put(X, { do: 'person', who: waves, what: 'lifts a hand to him' });
+  }
   if (deedIn(text, X.D.words.reading, true) && !(named && X.D.words.reading.comesTo.some((w) => said.includes(' ' + w + ' ')))) return void put(X, { do: 'does', who: 'frank', to: null, text: text.trim(), held: false });
   if (to && !X.D.words.reading.leave.some((w) => said.includes(' ' + w.replace('^', '') + ' '))) {
     hands(X, { hands: to.act, on: to.on });
@@ -951,7 +957,12 @@ function hands(X, h) {
       if (!S.talk && !X.meets) knocks(X, h.on);
       return 0;
     case 'carry':
-      if (!spend(H.carrySeconds)) return 0;
+      // who stops him on the way does not send him back for it: next time he has it in his arms
+      if (!S.did.coalUp) {
+        S.did.coalUp = true;
+        advance(X, X.N.day.coalMinutes);
+        if (S.talk || S.over || X.meets) return 0;
+      }
       S.frank.at = 'adas';
       put(X, { do: 'frank', at: 'adas' });
       knocks(X, 'ada');

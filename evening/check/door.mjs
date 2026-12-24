@@ -40,10 +40,33 @@ for (let s = 1, got = {}; s <= 200 && !(got.frank && got.rita); s++) {
     }
   }
 }
+// Ron at the wheel of car two, and Ron's ticket handed over: both are for whoever has listened to him first
+for (let s = 1, got = {}; s <= 120 && !(got.lesson && got.ticket); s++) {
+  let S = begin(D, s, { opening: s }).state;
+  for (const l of evening(KIND_NAMES[s % KIND_NAMES.length], s, D, { opening: s }).log.slice(1)) {
+    S = play(step, S, l.action, D).state;
+    if (!S.talk || S.talk.who !== 'ron' || S.talk.mode !== 'idle' || S.min < D.numbers.clock.nine) continue;
+    for (const words of ['What do you do all day?', 'Get in the other side, Ron. You drive.', 'Give me the ticket, Ron.']) {
+      const r = step(S, { say: words }, D);
+      for (const o of r.out) {
+        heard(o);
+        if (o.do === 'thing') got[o.thing] = true;
+      }
+    }
+  }
+}
 // what he types that he does
 {
   const r = step(begin(D, 1).state, { say: 'I nod.' }, D);
   r.out.forEach(heard);
+  let S = r.state;
+  for (let i = 0; i < 20 && S.talk; i++) S = step(S, { say: 'bye' }, D).state;
+  for (let i = 0; i < 20 && !seen['p:lifts a hand to him']; i++) {
+    const z = step(S, { say: 'I wave to Mrs Vane at her window.' }, D);
+    z.out.forEach(heard);
+    S = step(z.state, { until: S.min + i }, D).state;
+    for (let k = 0; k < 20 && S.talk; k++) S = step(S, { say: 'bye' }, D).state;
+  }
 }
 // a touch too slow to leave a mark
 {

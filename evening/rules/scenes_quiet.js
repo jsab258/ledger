@@ -168,6 +168,11 @@ export const QUIET = {
       if (A.act !== 'yes') return false;
       S.did.onset = true;
       sayFirst(X, 'pauline', ['set.yes']);
+      if (S.frank.at !== 'mickeys') {
+        // she asked him out on the rank, and the set is on her desk
+        S.frank.at = 'mickeys';
+        put(X, { do: 'frank', at: 'mickeys' });
+      }
       person(X, 'pauline').put = { at: 'the caff', until: S.min + N.setMinutes };
       put(X, { do: 'person', who: 'pauline', what: 'goes out with her coat on' });
       put(X, { do: 'thing', thing: 'set', is: 'frank' });

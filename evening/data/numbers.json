@@ -84,7 +84,7 @@
   "setFrom": 2195,
   "setUntil": 2212,
   "setMinutes": 20,
-  "coalFrom": 2160, "coalUntil": 2460, "seeMinutes": 6,
+  "coalFrom": 2160, "coalUntil": 2460, "coalMinutes": 6, "seeMinutes": 6,
   "adaKerb": 1024,
   "adaKerbUntil": 1038,
   "adaHome": 1085,
@@ -162,7 +162,7 @@
   "shoveDownSeconds": 4,
   "hitDownSeconds": 8,
   "lookSeconds": 3,
-  "carrySeconds": 240, "knockSeconds": 3, "catchSeconds": 5, "driveAtSeconds": 6
+  "knockSeconds": 3, "catchSeconds": 5, "driveAtSeconds": 6
  },
  "sure": {
   "known": 0.95,

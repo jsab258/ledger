@@ -98,6 +98,8 @@ export function read(text, S, D) {
   if (here) return out(here.act, { about: here.about || null });
   // the same without the calling: 'see you, Mrs Welburn' is see you
   const calls = R.people.filter((p) => p.id === t.who).flatMap((p) => p.any).concat(R.titles), uncalled = (x) => calls.reduce((y, n) => y.split(' ' + n + ' ').join(' '), x), bare = uncalled(s);
+  // good morning is hello when it opens a talk, and goodbye when the talk has been going on and nothing comes after it
+  if (t.n > 1 && R.partings.some((p) => bare.endsWith(' ' + p + ' ')) && !text.trim().endsWith('?')) return out('leave');
   const topic = topicOf(s, R, t.who), about = topic && topic.about, names = R.people.filter((p) => p.any.some((w) => hit(s, [w, w + 's']))), name = names.find((p) => p.id !== t.who) || names[0], doer = namedFor(s, R, W, t.who), sum = sumIn(s, R, N), asks = text.includes('?') || hit(s, R.asks);
   // he, or she, with nothing else in it to go by: the last one they spoke of
   const whom = topic || (name && name.id !== t.who) || !hit(s, R.refers) ? null : t.whom || (hit(s, R.was) ? R.wasHe : null);
@@ -181,7 +183,7 @@ export function read(text, S, D) {
     // what only these words ask for: where somebody is, what the Hook is, that somebody is going to do Rita's window
     if (P0 && R.byPhrase.includes(P0.about)) return P0;
     // 'it was Pauline', 'Darren broke it': that gives a name, whatever else is said about them on other days
-    const accused = asks ? null : R.people.find((p) => ![t.who, 'frank'].includes(p.id) && p.any.some((n) => R.saidOf.some((q) => { const x = ' ' + q.replace('#', n) + ' '; return (q[0] === '#' && s.startsWith(x) && wordsIn(s.trim()) <= wordsIn(x.trim()) + 1) || [s, bare].includes(x); })));
+    const accused = asks ? null : R.people.find((p) => ![t.who, 'frank'].includes(p.id) && p.any.some((n) => R.saidOf.some((q) => { const x = ' ' + q.replace('#', n) + ' '; return (q[0] === '#' && s.startsWith(x) && wordsIn(s.trim()) <= wordsIn(x.trim()) + 1) || (!q.endsWith('#') && s.startsWith(x)) || [s, bare].includes(x); })));
     if (accused && mayMean('blame')) return out('blame', { about: accused.id });
     const P = P0 && P0.act === 'pay' && about === 'farepay' ? null : P0; // what a thing pays or costs is no offer
     const all = wordsIn(s.trim()), heard = inParts(), first = heard[0], likeOf = (kind) => (heard.find((x) => x.kind === kind) || { like: 0 }).like;

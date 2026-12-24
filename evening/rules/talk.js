@@ -173,8 +173,8 @@ export function answer(X, given) {
   if (A.act === 'ask' && X.D.words.reading.speaksOf.includes(A.about)) t.whom = A.about;
   if (A.act === 'deny') for (const k of heard(X, t.said)) S.did['saidto:' + t.who + ':' + k] = true; // what he said it was, kept for when it comes up again
   X.replying = t.who;
-  if (A.past) return void generic(X, t.who, A);
-  if (A.act === 'blame' && A.about !== t.who && !S.did.broke && !S.did.blow) return void generic(X, t.who, { act: 'blamesnothing' });
+  if (A.past) return void (generic(X, t.who, A), tires(X, t, A));
+  if (A.act === 'blame' && A.about !== t.who && !S.did.broke && !S.did.blow) return void (generic(X, t.who, { act: 'blamesnothing' }), tires(X, t, A));
   // what costs money, or lets somebody off some, and was typed: until he says the next thing he can still say it was not that
   const was = !A.id && X.D.words.reading.undoes.includes(A.act) ? copy(S) : null;
   if (was) was.talk.undo = null;
@@ -192,10 +192,13 @@ export function answer(X, given) {
     t.undo = was;
     t.undoAt = t.n;
   }
-  if (S.talk && S.talk === t && t.idle > (A.id ? X.N.talk.patience : X.N.talk.patienceTyped)) {
-    sayFirst(X, t.who, [t.mode + '.enough', 'enough']);
-    endTalk(X);
-  }
+  tires(X, t, A);
+}
+// Nobody stands there for ever while nothing comes of it.
+function tires(X, t, A) {
+  if (!X.S.talk || X.S.talk !== t || t.idle <= (A.id ? X.N.talk.patience : X.N.talk.patienceTyped)) return;
+  sayFirst(X, t.who, [t.mode + '.enough', 'enough']);
+  endTalk(X);
 }
 // The answers that are the same whoever it is. Each has the person's own words for it.
 // About Danny one can ask a dozen things. That he has been told one of them does not mean he has been told this one: only
