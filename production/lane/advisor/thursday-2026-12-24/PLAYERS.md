@@ -7,7 +7,7 @@ For every session that lets somebody try its work. Kept by the advisor; it grows
 ## A round is three players, not one
 
 1. **Eyes.** A fresh helper on a frozen copy. Told what the game wants to be, never what was wrong, mended or measured. Plays by pad, then watches the film of his own play at full speed, not stills. Says all a demanding player would hate, worst first, with the second it happened.
-2. **Hands.** A program, not a helper. It plays the owner's own recordings again (every `pad_last20min.jsonl` and every folder `marks`, in `..\game` and `..\old`) and it plays like a thumb: a tenth to a fifth of a second late, too far, corrected, thrown from side to side at full speed, handbrake in the middle, stick let go, stick held against a wall. It measures what the hand would feel: how the picture turns and shakes, pictures that come late, seconds until the man or the car obeys. Any standstill over 0.1 second is a fault.
+2. **Hands.** A program, not a helper. It plays the owner's own recordings again (every `pad_last20min.jsonl` and every folder `marks`, in `..\game` and `..\old`) and it plays like a thumb: a tenth to a fifth of a second late, too far, corrected, thrown from side to side at full speed, handbrake in the middle, stick let go, stick held against a wall. It measures what the hand would feel: how the picture turns and shakes, pictures that come late, seconds until the man or the car obeys. Any standstill over 0.1 second is a fault. Give it several characters, as the maker of a much-praised rally game does (github.com/matthewthedude/rallybench, test/feel.people.ts): one sees late, one misjudges every bend, one panics and brakes in the middle, one holds two keys at once, one never lets go of the gas. What only a perfect driver gets through is a fault.
 3. **Breaker.** Wants to get out of the street, into walls, stuck, rich, or everybody angry at once. Does things in the wrong order, stops in the middle, saves in the middle.
 
 ## What the owner has found, and what would have caught it
@@ -28,5 +28,6 @@ He likes: the sound of car and tyres, the light at dusk, the street, the cars, s
 - What two players name, or one player and the owner, beats a target. The target changes, and that is written down.
 - What the owner has named once is tried again in every round, in every build, for ever.
 - Never ask "would you play an hour". Ask: what did you hate first, where were you lost, what felt dead.
+- A new version must beat the last best one before blind judges, or it is thrown away completely; nothing half good stays. When marks stand still, stop reading critiques: enlarge the same small piece of ours and of the real photograph and measure colour, light and edge.
 - Judges of pictures differ by about three marks in a hundred on one and the same picture. Less than four marks is no gain. One cause at a time.
 - Write down who found what. After the owner has played, count how many of his finds our players had named before: that number is how good our players are. First count, 22 December: a quarter. It has to rise.
