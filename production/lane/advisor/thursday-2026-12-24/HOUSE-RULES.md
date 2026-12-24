@@ -22,3 +22,4 @@ One folder for everything LEDGER does on this PC. Kept by the advisor, checked e
 7. A fault is mended at its cause. Before a patch: what lies underneath, and does it make other faults too? The wide turning circle was patched four times, and the patches made two new faults.
 8. Nothing is made ready for the first time while he plays: programs, pictures, sounds, people are prepared while loading, or in small slices in the milliseconds left over.
 9. A new version beats the last best one before blind judges or goes completely.
+10. Memory: one test browser per job, closed after each look, by its process number and only your own. If less than 4 GB of memory are free, wait with the next heavy step. (24 December, 13:28: 0.8 of 62 GB free, 25 GB of it forgotten test browsers.)
