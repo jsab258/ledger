@@ -112,7 +112,10 @@ export function typed(X, text) {
   }
   if (t.mode === 'count' && (S.did.sheasks || S.did.shestops)) A.unsure = false; // she has asked him plainly, and this is his answer to that
   // asked did he mean it, he says it again, or says that he does: then he means it
-  if (t.maybe && !R.costNot.some((w) => s.includes(' ' + w + ' ')) && (A.act === t.maybe.act || (!text.includes('?') && R.confirms.some((w) => s.startsWith(' ' + w + ' '))))) return void answer(X, act('meant'));
+  // (yes, but only if you can spare it: that is a yes)
+  if (t.maybe && ((!R.costNot.some((w) => s.includes(' ' + w + ' ')) && A.act === t.maybe.act) || (!text.includes('?') && !R.confirmNot.some((w) => s.includes(' ' + w + ' ')) && R.confirms.some((w) => s.startsWith(' ' + w + ' '))))) return void answer(X, act('meant'));
+  // no, and then more: it is a no first of all, unless what comes after it is something that can be answered by itself
+  if (t.maybe && A.act !== t.maybe.act && R.startsNo.some((w) => s.startsWith(' ' + w + ' ')) && ['tail', 'lost', 'nope', 'no'].includes(A.act)) return void answer(X, act('notmeant'));
   hearsOf(X, text);
   for (const c of X.D.words.frank) if (c.w === t.who && c.a === A.act && (c.o || null) === (A.about || null) && !c.hands) {
     t.used[c.id] = true;

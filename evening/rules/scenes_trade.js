@@ -99,7 +99,9 @@ export const RITA = {
       moment(X, 'bought Mickey\'s watch back');
       return void sayFirst(X, 'rita', ['buy']);
     }
-    if (night && S.did.broke) {
+    // she takes money for her glass wherever she is stood
+    const pays = ['glass', 'glasspart', 'oweglass'].includes(A.act) && P.did.owned && m !== 'ride';
+    if ((night || pays) && S.did.broke) {
       if (A.act === 'truth') {
         S.did.saidwhere = saysWhere(X, A);
         ownsUp(X, 'rita');

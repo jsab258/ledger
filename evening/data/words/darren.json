@@ -171,7 +171,7 @@
   {"id":"darren.debt.open.7","b":"debt.open","if":"i:met early !i:struck !i:threatened","p":1,"d":"looks up the street and down it before he says anything","t":"So listen. Twenty-two. I've not got it, nobody's got it at this time of day. I've got something, though. I was saving it for when it got dark."},
   {"id":"darren.debt.news.2","b":"debt.news","if":"!ritagone","p":1,"c":"k:ritaout","t":"Rita's off to her sister's at a quarter to six. Not back till eleven. She told me herself so I'd not be stood there like a lemon, and there's Mickey's watch in that window with a light on it, and I'd give nine pound for that watch, I would, tonight, cash. I'm only saying."},
   {"id":"darren.lend.1","b":"lend","t":"You're asking me? I owe you twenty-two pounds. ... Are you all right?"},
-  {"id":"darren.ask.dannysays.1","b":"ask.dannysays","if":"debt:strike|debt:takenews|paid","t":"He's coming down tomorrow. Eleven. He says he'll have his breakfast on your counter, and he says it nice. ... Don't say I said."},
+  {"id":"darren.ask.dannysays.1","b":"ask.dannysays","if":"wed debt:strike|debt:takenews|paid","t":"He's coming down tomorrow. Eleven. He says he'll have his breakfast on your counter, and he says it nice. ... Don't say I said."},
   {"id":"darren.ask.dannysays.2","b":"ask.dannysays","t":"He says all sorts. ... It'd be worth something, what he says. It'd be worth about twenty-two pounds."},
   {"id":"darren.other.2","b":"other","t":"What? No, go on. What?","r":1},
   {"id":"darren.back.open.kind","b":"back.open","if":"i:cared !i:struck !broke","p":2,"d":"wiping his mouth on his cuff","t":"You said had I eaten. I have, I've had two breakfasts, one was Brenda's. ... There's nothing on, though. I'm just stood here."},
@@ -344,6 +344,8 @@
   {"id":"darren.truth.known.1","b":"truth.known","t":"I know, mate, you said. I've still not got over it."},
   {"id":"darren.ask.lastnight.1","b":"ask.lastnight","if":"thu","d":"counts it off","t":"Up at the lock-ups till half ten, mate, sat by that heater, and then I went for my chips. Why, was I meant to be somewhere?"},
   {"id":"darren.debt.ask.wherefind.1","b":"debt.ask.wherefind","if":"wed","d":"proud of having an address","t":"Phone box, half ten, mate, when I've had my chips. I'll be the one stood there."},
-  {"id":"darren.ask.whoisit.1","b":"ask.whoisit","d":"looks behind him","t":"I never said Danny. You said Danny. I said a bloke."}
+  {"id":"darren.ask.whoisit.1","b":"ask.whoisit","d":"looks behind him","t":"I never said Danny. You said Danny. I said a bloke."},
+  {"id":"darren.twomore.1","b":"twomore","d":"suspicious, then pleased","t":"Two off? What for? ... No, I'll have it. I'm only asking so I can do it again."},
+  {"id":"darren.ask.dannysays.3","b":"ask.dannysays","if":"thu dannycame|dannygone|dannymissed","t":"He's been, hasn't he? He came back up in a right mood. He had the heater to himself.","p":2}
  ]
 }

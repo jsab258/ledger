@@ -279,7 +279,7 @@
   {"id":"pauline.ask.plan.1","b":"ask.plan","t":"I've got this on my ears, car two. I never heard that. ... Nor did you, Kevin."},
   {"id":"pauline.fare.open.5","b":"fare.open","if":"!i:fareasked","d":"the microphone in one hand and a biscuit in the other","t":"Car two. That's you. Mrs Welburn from the pawnshop, for her sister's, Fairview. Up past the chapel, second left, there's slippers on the step. Three pounds. She's looked at her watch twice. ... Well?"},
   {"id":"pauline.ask.nights.1","b":"ask.nights","t":"I'm off at seven, car two. ... No, Kevin, he never called in. He'd just switch off."},
-  {"id":"pauline.set.open.1","b":"set.open","d":"has the headset off, and holds it out to him by the one ear","t":"Car two. I've had nothing since six o'clock, and there's a bacon sandwich in that caff. Twenty minutes. You press it to talk and you let go to listen. ... That's Mr Nowak coming on, Kevin. Be nice."},
+  {"id":"pauline.set.open.1","b":"set.open","d":"has the headset off, and holds it out to him by the one ear","t":"Car two. I've had nothing since six o'clock, and there's a bacon sandwich in that caff. Twenty minutes. You press it to talk and you let go to listen. ... That's car two coming on himself, Kevin. Be nice."},
   {"id":"pauline.set.ask.set.1","b":"set.ask.set","t":"You say Mickey's, and then you say two minutes. That's all it is, car two. I've made nineteen years out of it."},
   {"id":"pauline.set.yes.1","b":"set.yes","d":"has her coat on already","t":"If it's Ada Vane, it's Kevin's light. If it's anybody else, two minutes. ... Don't touch the red one."},
   {"id":"pauline.set.no.1","b":"set.no","t":"No. ... No, Kevin, he's not. ... I'll have a biscuit."},

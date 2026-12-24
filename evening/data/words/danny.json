@@ -299,6 +299,8 @@
   {"id":"danny.ask.hisprice.1","b":"ask.hisprice","if":"talk:counter","d":"easy, and he means it","t":"What do I want for it? Nothing, nephew. I'll think of something, and you'll remember you had it."},
   {"id":"danny.ask.hisprice.2","b":"ask.hisprice","if":"talk:counter","t":"You might have to move a box for me one night. You might not. That's what's nice about it."},
   {"id":"danny.ask.hisprice.3","b":"ask.hisprice","if":"talk:counter","t":"I don't lend, nephew. I give, and I remember. It comes to the same, only nobody writes it down."},
-  {"id":"danny.truth.known.1","b":"truth.known","t":"You've told me, nephew. I liked it the first time."}
+  {"id":"danny.truth.known.1","b":"truth.known","t":"You've told me, nephew. I liked it the first time."},
+  {"id":"danny.ask.whywatch.1","b":"ask.whywatch","d":"quieter than he has been","t":"He'd tell me the time off that, every morning, and I'd say, I can see a clock. ... I want it, nephew. That's all there is to it."},
+  {"id":"danny.ask.hisprice.4","b":"ask.hisprice","if":"talk:counter","t":"I want to sit where I sat. I'd not say no to the kettle, either."}
  ]
 }

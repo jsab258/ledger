@@ -214,7 +214,9 @@ export function keepsHisWord(X, to) {
   const S = X.S, told = to || 'rita';
   for (const who in S.resolve) {
     const r = S.resolve[who];
-    if (r.signs === 'if' && !r.kept && (r.promise || 'rita') === told) {
+    // she left it till the morning and said, unless you've been and told her: that is the same bargain, whether he said yes to it or not
+    const leftIt = r.signs === 'morning' && told === 'rita' && person(X, who).did.owned;
+    if ((r.signs === 'if' || leftIt) && !r.kept && (r.promise || 'rita') === told) {
       r.kept = true;
       r.signs = 'no';
       const ev = happened(S, 'promise', { on: who, kept: true, to: told === 'rita' ? 'rita' : S.events.find((e) => e.id === r.ev).on });

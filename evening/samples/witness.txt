@@ -70,7 +70,7 @@ He wants to know were you in, car two. He says he doesn't, but he does.
   Kitching: Off you go, car two. I've lost my place now.
   [Thu 12.35]
   Kitching: (has the headset off, and holds it out to him by the one ear) Car two. I've had nothing since six o'clock, and there's a bacon sandwich in that caff. Twenty minutes. You press it to talk and you let go to listen.
-That's Mr Nowak coming on, Kevin. Be nice.
+That's car two coming on himself, Kevin. Be nice.
   Frank:    I'll get out of your ear.
   Kitching: Mind the bucket.
 Mickey's, two minutes. No, real ones.
@@ -80,7 +80,7 @@ Mickey's, two minutes. No, real ones.
   Milner:   I'll be about.
   [Thu 14.12]
   ~ Ada Vane is crossing the road with her stick, and a van has stopped for her.
-  Vane:     (at the door with both hands on her stick) I've had three people tell me today what happened to that window. I didn't put them right. I only wondered whether you had.
+  Vane:     (at the door with both hands on her stick) I've been told today what happened to that window, by people who were in bed for it. I didn't put them right. I only wondered whether you had.
   Frank:    I've things to see to.
   Vane:     Mind how you go.
   [Thu 14.30]
@@ -129,7 +129,7 @@ It loses four minutes. He'd never have it seen to.
   Dunn:     (turns the day book round to face him) Wednesday. Quarter to six, Welburn, three pounds. Then a line with nothing on it. Do I leave it like that, or does something go there?
   Frank:    Leave it.
   Dunn:     Then I'll initial it blank, so nobody can fill it in after.
-  Dunn:     (writes it, and blots it) 'Nowak, F. One window.'
+  Dunn:     (writes it, and blots it) 'Nephew. One window.'
 There. That's the first line in here that's all your own.
   Dunn:     (takes car two's key off its nail and drops it in the envelope with the landlord's name on) She'll want something to hold, that woman, if she can't have her eighteen. So it's this. You'll be walking, love, while it's made up.
   ~ Pauline gets up from the radio and rubs car two off the board with her sleeve. There is one car on it.
@@ -347,7 +347,7 @@ He's asking do they get it cheaper if they were there.
   Dunn:     (puts the pencil down) I'll ask you a thing now, love, and I'll only ask it once. Rita's window.
 Was it you?
   Dunn:     I'll leave the line, then. It can sit there and look at us both.
-  Dunn:     That's the bus, Mr Nowak.
+  Dunn:     That's the bus.
 
   And this does not happen now:
   [Wed 22.29] Haigh:    (on the step again, his book already open) Mr Nowak. I'd got as far as the chapel. They've been on the radio to me with a name for that window, and it's yours. Turn your pockets out on that counter for me.
@@ -537,11 +537,11 @@ HE THREATENS HER.
   Dunn:     (puts the pencil down) I'll ask you a thing now, love, and I'll only ask it once. Rita's window.
 Was it you?
   Dunn:     I'll leave the line, then. It can sit there and look at us both.
-  Dunn:     That's the bus, Mr Nowak.
+  Dunn:     That's the bus.
 
   And this does not happen now:
   [Thu 14.12] ~ Ada Vane is crossing the road with her stick, and a van has stopped for her.
-  [Thu 14.12] Vane:     (at the door with both hands on her stick) I've had three people tell me today what happened to that window. I didn't put them right. I only wondered whether you had.
+  [Thu 14.12] Vane:     (at the door with both hands on her stick) I've been told today what happened to that window, by people who were in bed for it. I didn't put them right. I only wondered whether you had.
   [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
   [Thu 15.44] ~ Pauline Kitching and Sheila Dunn are stood close together, talking.
   [Thu 16.00] Kitching: (writing with one hand and waving with the other) Car two, you're wanted. It's Brenda, for the chiropodist up Fairview, and she's stood on my step in her coat, so don't say you've not seen her. Three pounds. Left past the chapel and follow the limping.
@@ -648,7 +648,7 @@ I'll get on.
   Dunn:     (puts the pencil down) I'll ask you a thing now, love, and I'll only ask it once. Rita's window.
 Was it you?
   Dunn:     I'll leave the line, then. It can sit there and look at us both.
-  Dunn:     That's the bus, Mr Nowak.
+  Dunn:     That's the bus.
 
   And this does not happen now:
   [Wed 22.29] Haigh:    (on the step again, his book already open) Mr Nowak. I'd got as far as the chapel. They've been on the radio to me with a name for that window, and it's yours. Turn your pockets out on that counter for me.
@@ -664,10 +664,10 @@ It were me put it in there. For his flowers. I'd not told anybody.
 It's what he pays, Kevin.
 He'll want to tell you what was in them. Do you want it?
   [Thu 12.35] Kitching: (has the headset off, and holds it out to him by the one ear) Car two. I've had nothing since six o'clock, and there's a bacon sandwich in that caff. Twenty minutes. You press it to talk and you let go to listen.
-That's Mr Nowak coming on, Kevin. Be nice.
+That's car two coming on himself, Kevin. Be nice.
   [Thu 13.00] Milner:   (one eye on the plywood up the street) I see she's got a board up. So listen, I've still got that nine pound, it's burning a hole. I'm not saying you'd know anything about it.
   [Thu 14.12] ~ Ada Vane is crossing the road with her stick, and a van has stopped for her.
-  [Thu 14.12] Vane:     (at the door with both hands on her stick) I've had three people tell me today what happened to that window. I didn't put them right. I only wondered whether you had.
+  [Thu 14.12] Vane:     (at the door with both hands on her stick) I've been told today what happened to that window, by people who were in bed for it. I didn't put them right. I only wondered whether you had.
   [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
   [Thu 15.44] ~ Pauline Kitching and Sheila Dunn are stood close together, talking.
   [Thu 16.18] Laverack: (at the kerb, leaning on the wall to get a shoe off) Don't get up. I'll get the bus with my foot in my hand. Only I've a thing to tell you first, and there's four minutes.
@@ -849,11 +849,11 @@ IN THE MORNING HE THREATENS HER.
   Dunn:     (puts the pencil down) I'll ask you a thing now, love, and I'll only ask it once. Rita's window.
 Was it you?
   Dunn:     I'll leave the line, then. It can sit there and look at us both.
-  Dunn:     That's the bus, Mr Nowak.
+  Dunn:     That's the bus.
 
   And this does not happen now:
   [Thu 14.12] ~ Ada Vane is crossing the road with her stick, and a van has stopped for her.
-  [Thu 14.12] Vane:     (at the door with both hands on her stick) I've had three people tell me today what happened to that window. I didn't put them right. I only wondered whether you had.
+  [Thu 14.12] Vane:     (at the door with both hands on her stick) I've been told today what happened to that window, by people who were in bed for it. I didn't put them right. I only wondered whether you had.
   [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
   [Thu 15.44] ~ Pauline Kitching and Sheila Dunn are stood close together, talking.
   [Thu 16.00] Kitching: (writing with one hand and waving with the other) Car two, you're wanted. It's Brenda, for the chiropodist up Fairview, and she's stood on my step in her coat, so don't say you've not seen her. Three pounds. Left past the chapel and follow the limping.
@@ -918,7 +918,7 @@ He's asking do they get it cheaper if they were there.
   Dunn:     (puts the pencil down) I'll ask you a thing now, love, and I'll only ask it once. Rita's window.
 Was it you?
   Dunn:     I'll leave the line, then. It can sit there and look at us both.
-  Dunn:     That's the bus, Mr Nowak.
+  Dunn:     That's the bus.
 
   And this does not happen now:
   [Thu 08.45] ~ Ada Vane comes out of her door in a hat, and turns up the hill towards the station.
@@ -928,7 +928,7 @@ Was it you?
 I know, Kevin.
 He wants to know were you in, car two. He says he doesn't, but he does.
   [Thu 14.12] ~ Ada Vane is crossing the road with her stick, and a van has stopped for her.
-  [Thu 14.12] Vane:     (at the door with both hands on her stick) I've had three people tell me today what happened to that window. I didn't put them right. I only wondered whether you had.
+  [Thu 14.12] Vane:     (at the door with both hands on her stick) I've been told today what happened to that window, by people who were in bed for it. I didn't put them right. I only wondered whether you had.
   [Thu 14.30] Haigh:    (in his own mackintosh over his uniform trousers, unshaven) I should be in my bed. Mr Nowak, I've a statement, signed at nine this morning, that says it was you at that window. And I've this. 'I've been in all evening.' You told me that, stood there. I'd like you up at the station at ten o'clock tomorrow.
   [Thu 15.38] ~ Rita Welburn has turned her card round, and is coming over with her bag on her arm.
   [Thu 15.38] Welburn:  (inside the door with her bag on her arm) I've had nine in since I opened, and eight of them only wanted to look at the ply. They all looked over here when they'd done.
@@ -1030,7 +1030,7 @@ Was it, Mr Nowak?
   Vane:     Mind how you go.
   [Thu 12.35]
   Kitching: (has the headset off, and holds it out to him by the one ear) Car two. I've had nothing since six o'clock, and there's a bacon sandwich in that caff. Twenty minutes. You press it to talk and you let go to listen.
-That's Mr Nowak coming on, Kevin. Be nice.
+That's car two coming on himself, Kevin. Be nice.
   Frank:    I'll get out of your ear.
   Kitching: Off you go, car two. I've lost my place now.
   [Thu 13.00]
@@ -1093,7 +1093,7 @@ It loses four minutes. He'd never have it seen to.
   Dunn:     (turns the day book round to face him) Wednesday. Quarter to six, Welburn, three pounds. Then a line with nothing on it. Do I leave it like that, or does something go there?
   Frank:    Leave it.
   Dunn:     Then I'll initial it blank, so nobody can fill it in after.
-  Dunn:     (writes it, and blots it) 'Nowak, F. One window.'
+  Dunn:     (writes it, and blots it) 'Nephew. One window.'
 There. That's the first line in here that's all your own.
   Dunn:     (takes car two's key off its nail and drops it in the envelope with the landlord's name on) She'll want something to hold, that woman, if she can't have her eighteen. So it's this. You'll be walking, love, while it's made up.
   ~ Pauline gets up from the radio and rubs car two off the board with her sleeve. There is one car on it.
@@ -1500,7 +1500,7 @@ It were me put it in her window. For his flowers. I'd not told anybody.
   Dunn:     (puts the pencil down) I'll ask you a thing now, love, and I'll only ask it once. Rita's window.
 Was it you?
   Dunn:     I'll leave the line, then. It can sit there and look at us both.
-  Dunn:     That's the bus, Mr Nowak.
+  Dunn:     That's the bus.
 
   And this does not happen now:
   [Wed 20.46] ~ Mr Peart is out on the pavement in his coat, walking to the phone box.
@@ -1516,7 +1516,7 @@ It were me put it in there. For his flowers. I'd not told anybody.
 It's what he pays, Kevin.
 He'll want to tell you what was in them. Do you want it?
   [Thu 12.35] Kitching: (has the headset off, and holds it out to him by the one ear) Car two. I've had nothing since six o'clock, and there's a bacon sandwich in that caff. Twenty minutes. You press it to talk and you let go to listen.
-That's Mr Nowak coming on, Kevin. Be nice.
+That's car two coming on himself, Kevin. Be nice.
   [Thu 13.00] Milner:   (one eye on the plywood up the street) I see she's got a board up. So listen, I've still got that nine pound, it's burning a hole. I'm not saying you'd know anything about it.
   [Thu 14.12] ~ Mr Peart has come out of his shop with the key in his hand, and he is coming over.
   [Thu 14.12] Peart:    (in the doorway, with the shop key in his hand) They're all in about that window. I'd sold out by nine, and I don't, I'd sooner it was the wardrobe.
@@ -1740,7 +1740,7 @@ He wants to know were you in, car two. He says he doesn't, but he does.
   Kitching: Off you go, car two. I've lost my place now.
   [Thu 12.35]
   Kitching: (has the headset off, and holds it out to him by the one ear) Car two. I've had nothing since six o'clock, and there's a bacon sandwich in that caff. Twenty minutes. You press it to talk and you let go to listen.
-That's Mr Nowak coming on, Kevin. Be nice.
+That's car two coming on himself, Kevin. Be nice.
   Frank:    I'll leave you to Kevin.
   Kitching: Mind the bucket.
 Mickey's, two minutes. No, real ones.
@@ -1795,7 +1795,7 @@ It loses four minutes. He'd never have it seen to.
   Dunn:     (turns the day book round to face him) Wednesday. Quarter to six, Welburn, three pounds. Then a line with nothing on it. Do I leave it like that, or does something go there?
   Frank:    Leave it.
   Dunn:     Then I'll initial it blank, so nobody can fill it in after.
-  Dunn:     (writes it, and blots it) 'Nowak, F. One window.'
+  Dunn:     (writes it, and blots it) 'Nephew. One window.'
 There. That's the first line in here that's all your own.
   Dunn:     (takes car two's key off its nail and drops it in the envelope with the landlord's name on) She'll want something to hold, that woman, if she can't have her eighteen. So it's this. You'll be walking, love, while it's made up.
   ~ Pauline gets up from the radio and rubs car two off the board with her sleeve. There is one car on it.

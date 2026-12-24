@@ -24,12 +24,12 @@ export function clauseOf(text, R) {
 // 'I'll sit with him, all right?' asks nothing: the last words of it only want a nod.
 const asksHere = (x, R) => { const s = withoutCalls(x, R), H = R.shape, nod = H.nods.find((p) => s.endsWith(' ' + p + ' ') && s !== ' ' + p + ' '); return (starts(s, H.asks) && !starts(s, H.asksNot)) || (x.trim().endsWith('?') && !(nod && /[,.!]\s*[a-z ]+\?$/i.test(x.trim()))); };
 // He types what he does, and not what he says: I turn the card round, (nods), Frank looks out of the window.
-export function deedIn(text, R) {
+export function deedIn(text, R, alone) {
   const raw = text.trim(), he = (p, w) => ['i ', 'i ' + R.deedWords.find((x) => p.startsWith(' i ' + x + ' ')) + ' '].some((b) => p.startsWith(' ' + b + w + ' ')) || p.startsWith(' frank ' + w.replace(/^\S+/, (v) => v + 's') + ' ');
   if (/^[(*[].+[)*\]]$/.test(raw)) return true;
   if (raw.includes('?') || inside(plain(raw), R.shape.yours)) return false;
   const parts = raw.split(/(?<=[.!])\s+/).filter((x) => /[a-z]/i.test(x));
-  return !!parts.length && parts.every((x) => R.deeds.some((w) => he(plain(x), w)));
+  return !!parts.length && parts.every((x) => R.deeds.some((w) => he(plain(x), w) || (alone && plain(x).startsWith(' ' + w + ' ')))); // alone: nobody is there to be told to
 }
 // Without the well and the so and the name it begins with.
 export function withoutCalls(x, R) {

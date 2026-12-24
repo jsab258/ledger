@@ -9,7 +9,7 @@ import { tell, meet } from './travel.js';
 import { put, later, at, wed, whereIs, awake, atWindow, person, inStreet, canSee, say, sayFirst, moment, warm, indoorsOf, inOffice } from './stage.js';
 import { breaks, takesWatch, watchGoes, watched, look, strikes, noise } from './deeds.js';
 import { setsOff, atTheBox, turnsHome, rings, called, tellsAll, tellsSeen, rodeOff, live, inHisSight } from './walks.js';
-import { openTalk, menu, chosen, typed } from './talk.js';
+import { openTalk, menu, chosen, typed, answer } from './talk.js';
 import { hurt, struckToday } from './scenes_street.js';
 import { hisPost, jobNow } from './scenes_firm.js';
 import { ritaThinks, dannyHolds } from './scenes_trade.js';
@@ -820,7 +820,7 @@ function overheard(X, text) {
     return void put(X, { do: 'nothing', act: does.act, on: does.on });
   }
   const named = near.find((h) => X.D.words.reading.people.some((p) => p.id === h.on && p.any.some((w) => said.includes(' ' + w + ' ')))), to = named || near.find((h) => h.act === 'talk') || near[0];
-  if (!named && deedIn(text, X.D.words.reading)) return void put(X, { do: 'does', who: 'frank', to: null, text: text.trim(), held: false });
+  if (deedIn(text, X.D.words.reading, true) && !(named && X.D.words.reading.comesTo.some((w) => said.includes(' ' + w + ' ')))) return void put(X, { do: 'does', who: 'frank', to: null, text: text.trim(), held: false });
   if (to && !X.D.words.reading.leave.some((w) => said.includes(' ' + w.replace('^', '') + ' '))) {
     hands(X, { hands: to.act, on: to.on });
     if (X.S.talk && X.S.talk.who === to.on) return void typed(X, text);
@@ -866,7 +866,10 @@ export function handsHere(X) {
   // where Mickey went, at the hour at which he went there: for whoever has read of it or asked
   const Q = X.D.street.quayend;
   if (wed(X) && ['mickeys', 'rank', 'quay'].includes(a) && S.min >= Q.from && S.min < Q.until && !S.did.tenoclock && T.car < 1 + 1 && (S.did['saw:daybook'] || S.did['saw:room'] || (S.matters && S.matters.nights))) can('see', 'quayend');
-  if (S.did.card && !S.did['saw:card'] && !S.did.over) can('see', 'card');
+  if (S.did.card && !S.did['saw:card']) can('see', 'card');
+  if (T.watch === 'frank' && !S.did['saw:watch']) can('see', 'watch');
+  // Mickey's list said coal, Thursday, and it is Thursday after dinner
+  if (['mickeys', 'rank'].includes(a) && !wed(X) && S.min >= X.N.day.coalFrom && S.min < X.N.day.coalUntil && !S.did.coal && (S.did['saw:desk'] || (S.matters && S.matters.coal)) && !S.people.ada.did.struck && !S.people.ada.down) can('carry', 'coal');
   if (a === 'mickeys' && (S.did.sheilaGone || !wed(X)) && whereIs(X, 'danny') !== 'mickeys') for (const w of X.D.street.finds) if (!S.did['saw:' + w]) can('see', w);
   if (a === 'mickeys') {
     if (T.watch === 'frank') can('hide', 'watch');
@@ -946,6 +949,13 @@ function hands(X, h) {
     case 'knock':
       spend(H.knockSeconds);
       if (!S.talk && !X.meets) knocks(X, h.on);
+      return 0;
+    case 'carry':
+      if (!spend(H.carrySeconds)) return 0;
+      S.frank.at = 'adas';
+      put(X, { do: 'frank', at: 'adas' });
+      knocks(X, 'ada');
+      if (S.talk && S.talk.who === 'ada') answer(X, { act: 'coal', about: null, pence: null, words: null, own: null, hands: false, id: null });
       return 0;
     case 'talk':
       knocks(X, h.on);

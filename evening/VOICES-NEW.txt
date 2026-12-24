@@ -1,4 +1,4 @@
-New spoken lines since 17a67e6, the commit the voices are recorded from. 821 of them; every other line of that commit stands letter for letter, but for the few named next (node check/frozen.mjs).
+New spoken lines since 17a67e6, the commit the voices are recorded from. 827 of them; every other line of that commit stands letter for letter, but for the few named next (node check/frozen.mjs).
 Each row: the name for the recording, who says it, how it is meant, and the words. What stands in braces is filled in play. Three dots are a pause.
 
 Other words than in 17a67e6: 
@@ -13,7 +13,7 @@ haigh.knock.adds.6 -> haigh.knock.adds.7	Before you do. I'm told you asked for m
 haigh.afternoon.adds.21 -> haigh.afternoon.adds.23	I had my word with {of}, like you said I should. It was a short one. ... I felt a bit of a fool, sir.
 
 
-1. FIRST: the scenes. The openings, the quiet hours, what comes back on the Thursday, Sheila's question and her last sentence. 327 lines.
+1. FIRST: the scenes. The openings, the quiet hours, what comes back on the Thursday, Sheila's question and her last sentence. 330 lines.
 
 SHEILA DUNN (57)
 sheila.count.card.1	Sheila Dunn	at Sheila's count on Thursday (card)	And two pounds of that came from Esbjerg with a pin in it. ... I've ruled a line under that man every New Year since 1986. I'll have to find the page.
@@ -40,9 +40,9 @@ sheila.evening.when.2	Sheila Dunn	the opening, Sheila at the window of car two (
 sheila.count.asks.1	Sheila Dunn	puts the pencil down; Sheila's one question at the end of the count, plain, no reproach in it	I'll ask you a thing now, love, and I'll only ask it once. Rita's window. ... Was it you?
 sheila.count.asks.2	Sheila Dunn	puts the pencil down; Sheila's one question at the end of the count, plain, no reproach in it	I'll ask you a thing now, love, and I'll only ask it once. {blowon}. ... Was it you did that?
 sheila.count.asks.3	Sheila Dunn	puts the pencil down; Sheila's one question at the end of the count, plain, no reproach in it	I'll ask you a thing now, love, and I'll only ask it once. Ada Vane's telephone. ... Was it you?
-sheila.count.writes.true.1	Sheila Dunn	writes it, and blots it; what she writes after his answer: true, lie, silence or a name; known means that she knows better (true)	'Nowak, F. One window.' ... There. That's the first line in here that's all your own.
-sheila.count.writes.true.2	Sheila Dunn	writes it, and blots it; what she writes after his answer: true, lie, silence or a name; known means that she knows better (true)	'Nowak, F. Struck {blowon}.' ... I've not had to write that word in here before.
-sheila.count.writes.true.3	Sheila Dunn	writes it, and blots it; what she writes after his answer: true, lie, silence or a name; known means that she knows better (true)	'Nowak, F. One telephone.' I'll leave the sum while she tells me it.
+sheila.count.writes.true.1	Sheila Dunn	writes it, and blots it; what she writes after his answer: true, lie, silence or a name; known means that she knows better (true)	'Nephew. One window.' ... There. That's the first line in here that's all your own.
+sheila.count.writes.true.2	Sheila Dunn	writes it, and blots it; what she writes after his answer: true, lie, silence or a name; known means that she knows better (true)	'Nephew. Struck {blowon}.' ... I've not had to write that word in here before.
+sheila.count.writes.true.3	Sheila Dunn	writes it, and blots it; what she writes after his answer: true, lie, silence or a name; known means that she knows better (true)	'Nephew. One telephone.' I'll leave the sum while she tells me it.
 sheila.count.writes.lie.known.1	Sheila Dunn	what she writes after his answer: true, lie, silence or a name; known means that she knows better (lie)	'He says not.' ... I've written it the way you said it, love. I've left room underneath for who says different.
 sheila.count.writes.lie.unknown.1	Sheila Dunn	what she writes after his answer: true, lie, silence or a name; known means that she knows better (lie)	'Not known.' Then that's what it says. I'm glad I asked.
 sheila.count.writes.silence.1	Sheila Dunn	what she writes after his answer: true, lie, silence or a name; known means that she knows better (silence)	I'll leave the line, then. It can sit there and look at us both.
@@ -52,7 +52,7 @@ sheila.count.writes.named.unknown.2	Sheila Dunn	what she writes after his answer
 sheila.count.last.true.1	Sheila Dunn	the very last sentence of the evening, after his answer: true, lie, silence, a name; yes, no or unsure when she asked is he stopping (true)	Good night, love. ... I'm in at half past eight, and so are you.
 sheila.count.last.lie.known.1	Sheila Dunn	the very last sentence of the evening, after his answer: true, lie, silence, a name; yes, no or unsure when she asked is he stopping (lie)	That's my bus.
 sheila.count.last.lie.unknown.1	Sheila Dunn	the very last sentence of the evening, after his answer: true, lie, silence, a name; yes, no or unsure when she asked is he stopping (lie)	Good night, love. Turn that fire off.
-sheila.count.last.silence.1	Sheila Dunn	the very last sentence of the evening, after his answer: true, lie, silence, a name; yes, no or unsure when she asked is he stopping (silence)	That's the bus, Mr Nowak.
+sheila.count.last.silence.1	Sheila Dunn	the very last sentence of the evening, after his answer: true, lie, silence, a name; yes, no or unsure when she asked is he stopping (silence)	That's the bus.
 sheila.count.last.named.known.1	Sheila Dunn	the very last sentence of the evening, after his answer: true, lie, silence, a name; yes, no or unsure when she asked is he stopping (named)	Put the light out when you've finished.
 sheila.count.last.named.unknown.1	Sheila Dunn	the very last sentence of the evening, after his answer: true, lie, silence, a name; yes, no or unsure when she asked is he stopping (named)	Good night, love. I'll have to walk past him now, and I'll have to not look.
 sheila.count.last.named.unknown.2	Sheila Dunn	the very last sentence of the evening, after his answer: true, lie, silence, a name; yes, no or unsure when she asked is he stopping (named)	Good night, love. Lock that door after me, then.
@@ -101,7 +101,7 @@ ada.ask.nights.2	Ada Vane	asked about where Mickey went at ten	The car went at t
 ada.word.window.1	Ada Vane	at the door with both hands on her stick; comes to him on the Thursday with what is going round about what he did, as she or he has heard it	I'm told it was the small hours. I was in bed in the small hours, Mr Nowak. I expect you were.
 ada.word.window.2	Ada Vane	at the door with both hands on her stick; comes to him on the Thursday with what is going round about what he did, as she or he has heard it	A tray of rings, Mr Nowak. That's what's been said to me across a counter, and I was looked at while it was said.
 ada.word.window.3	Ada Vane	at the door with both hands on her stick; comes to him on the Thursday with what is going round about what he did, as she or he has heard it	I'm told it was half a brick. I was told it by somebody who'd been told it. ... Was it, Mr Nowak?
-ada.word.window.4	Ada Vane	at the door with both hands on her stick; comes to him on the Thursday with what is going round about what he did, as she or he has heard it	I've had three people tell me today what happened to that window. I didn't put them right. I only wondered whether you had.
+ada.word.window.4	Ada Vane	at the door with both hands on her stick; comes to him on the Thursday with what is going round about what he did, as she or he has heard it	I've been told today what happened to that window, by people who were in bed for it. I didn't put them right. I only wondered whether you had.
 ada.word.blow.1	Ada Vane	at the door with both hands on her stick; comes to him on the Thursday with what is going round about what he did, as she or he has heard it (blow)	I'm told you put {blowon} on the floor. I was told by somebody who enjoyed telling it.
 ada.word.stands.1	Ada Vane	he has let it stand	I see. Then I'll leave it as I found it, and we'll see who else picks it up.
 ada.word.putright.1	Ada Vane	he has put the story right	Thank you. I like a thing to be the size it was. ... I had it off {winsrc}, and I'll say so to whoever asks me.
@@ -150,7 +150,7 @@ peart.matter.salt.1	Herbert Peart	comes back to him on the Thursday about what h
 peart.truth.known.1	Herbert Peart	truth.known	Yes. You did say. I've, yes. I had to sit down.
 
 PAULINE KITCHING (38)
-pauline.set.open.1	Pauline Kitching	has the headset off, and holds it out to him by the one ear; Pauline wants twenty minutes off the radio	Car two. I've had nothing since six o'clock, and there's a bacon sandwich in that caff. Twenty minutes. You press it to talk and you let go to listen. ... That's Mr Nowak coming on, Kevin. Be nice.
+pauline.set.open.1	Pauline Kitching	has the headset off, and holds it out to him by the one ear; Pauline wants twenty minutes off the radio	Car two. I've had nothing since six o'clock, and there's a bacon sandwich in that caff. Twenty minutes. You press it to talk and you let go to listen. ... That's car two coming on himself, Kevin. Be nice.
 pauline.set.ask.set.1	Pauline Kitching	Pauline wants twenty minutes off the radio (ask set)	You say Mickey's, and then you say two minutes. That's all it is, car two. I've made nineteen years out of it.
 pauline.set.yes.1	Pauline Kitching	has her coat on already; Pauline wants twenty minutes off the radio (yes)	If it's Ada Vane, it's Kevin's light. If it's anybody else, two minutes. ... Don't touch the red one.
 pauline.set.no.1	Pauline Kitching	Pauline wants twenty minutes off the radio (no)	No. ... No, Kevin, he's not. ... I'll have a biscuit.
@@ -189,7 +189,7 @@ pauline.ask.courting.1	Pauline Kitching	asked about courting	Courting! On my fre
 pauline.ask.lamps.1	Pauline Kitching	asked about lamps	With his lamps off and his set off. ... I'd have kept him company on the air, Kevin. I'd not have minded.
 pauline.truth.known.1	Pauline Kitching	truth.known	I've got that, car two. ... He's told me twice now, Kevin.
 
-RITA WELBURN (33)
+RITA WELBURN (35)
 rita.late.open.1	Rita Welburn	on the kerb in her hat, and the car that brought her going off up the hill; Rita comes home at five past eleven and finds him outside her shop with the brick	Five past eleven, Mr Nowak, and you're stood out here with half a brick.
 rita.late.offdarren.1	Rita Welburn	Rita comes home at five past eleven and finds him outside her shop with the brick (offdarren)	He's asked me about that watch three times. I suppose that was the fourth. ... He'd have cut himself.
 rita.late.onstep.1	Rita Welburn	looks at the step, and at him; Rita comes home at five past eleven and finds him outside her shop with the brick (onstep)	Was it. I swept that step at half past five.
@@ -223,8 +223,10 @@ rita.pledge.no.4	Rita Welburn	pledge.no (no)	You pay for the glass first, Mr Now
 rita.truth.known.1	Rita Welburn	truth.known	You've said, Mr Nowak. I heard it the first time.
 rita.calls.ask.where.1	Rita Welburn	Rita comes over in the first quarter of an hour (ask where)	Fairview, up the hill, my sister's. A quarter to six, at my door. She dishes up at six whether I'm there or not.
 rita.calls.ask.lot.1	Rita Welburn	has counted it already, from the door; Rita comes over in the first quarter of an hour (ask lot)	What's in here, Mr Nowak. The desk, two chairs, that strip light. I've left out the kettle.
+rita.ride.wish.1	Rita Welburn	in the car (wish)	I'll tell her you said so, Mr Nowak. She'll ask what you charged me.
+rita.wish.1	Rita Welburn	wish	That's civil of you, Mr Nowak.
 
-DARREN MILNER (36)
+DARREN MILNER (37)
 darren.brick.open.1	Darren Milner	at Rita's glass, with one hand inside his jacket; Darren at Rita's window with half a brick in his jacket, frightened	Don't. I know. I've not done it, have I, I've been stood here I don't know how long and I've not done it. He wants it by tomorrow, that watch. I said I'd get it, I said it in front of people.
 darren.brick.open.2	Darren Milner	at Rita's glass, with one hand inside his jacket; Darren at Rita's window with half a brick in his jacket, frightened	Oh, not you. You let me off, and I'm stood here. ... I've not done it. I've had it in my hand since half ten and it's gone warm.
 darren.brick.open.3	Darren Milner	at Rita's glass, with one hand inside his jacket; Darren at Rita's window with half a brick in his jacket, frightened	Mr Nowak. This isn't, what it is, I'm only holding it. It's half a brick. I'm holding it for, no, there's nobody, it's mine.
@@ -261,6 +263,7 @@ darren.debt.ask.nine.2	Darren Milner	debt.ask.nine (ask nine)	I know. I heard it
 darren.debt.takenews.2	Darren Milner	debt.takenews (takenews)	Two? Right. Twenty, then. ... That's what Mickey gave me, two, he'd write it down while I was stood there.
 darren.truth.known.1	Darren Milner	truth.known	I know, mate, you said. I've still not got over it.
 darren.debt.ask.wherefind.1	Darren Milner	proud of having an address; debt.ask.wherefind (ask wherefind)	Phone box, half ten, mate, when I've had my chips. I'll be the one stood there.
+darren.twomore.1	Darren Milner	suspicious, then pleased; twomore	Two off? What for? ... No, I'll have it. I'm only asking so I can do it again.
 
 RON KIRBY (44)
 ron.door.open.11	Ron Kirby	at her door	Peart's stood in his doorway with a ball of string, boss. He's got it round his own thumb.
@@ -270,7 +273,7 @@ ron.stood.open.1	Ron Kirby	has not turned his head; beside Ron at the wall, late
 ron.stood.open.2	Ron Kirby	has not turned his head; beside Ron at the wall, late, two men not saying much	Mickey'd come out and stand there, boss, where you are. He'd not say owt either. You'd hear him wind his watch.
 ron.stood.open.3	Ron Kirby	has not turned his head; beside Ron at the wall, late, two men not saying much	I said to him, you've left your light on. ... I'd said it before I looked, boss.
 ron.stood.bye.1	Ron Kirby	beside Ron at the wall, late, two men not saying much (bye)	Aye. Get in, boss, you've gone blue.
-ron.flowers.1	Ron Kirby	takes his cap off, and there is a pawn ticket folded in the band of it; Ron owns up to the ticket: it paid for Mickey's flowers	Who's told you what they came to? ... It were his watch, boss. I'd nowt else would fetch it. I've paid her four. I were having it out by Christmas, and I'd have put it back in his drawer.
+ron.flowers.1	Ron Kirby	takes his cap off, and there is a pawn ticket folded in the band of it; Ron owns up to the ticket: it paid for Mickey's flowers	Who's told you what they came to? ... It were his watch, boss. I'd nowt else would fetch it. I've paid her four. I were having it back out in the new year, and I'd have put it in his drawer.
 ron.flowers.2	Ron Kirby	takes his cap off, and there is a pawn ticket folded in the band of it; Ron owns up to the ticket: it paid for Mickey's flowers	They were twelve pound, boss. I've not got twelve pound. ... It's in Rita's window, what I did have. It's that on the blue.
 ron.undercap.1	Ron Kirby	puts the ticket back in the band, and the cap back on; the ticket stays under his cap	Aye. ... I'd sooner Sheila had it off me, boss. I'll tell her. I'll do it when she's sat down.
 ron.getticket.1	Ron Kirby	holds it out, and does not let go of it at once; gives him the ticket	It's nine pound to have it out, boss. You want your nine pound for other things.
@@ -759,7 +762,7 @@ brenda.tail.any.3	Brenda Laverack	laughs at herself; typed talk: any	Now you've 
 brenda.tail.fair.1	Brenda Laverack	agrees with all of it; typed talk: fair	Well, that's it, love, isn't it!
 
 
-3. CAN STAY AS TEXT UNTIL LATER: answers to typed questions that are asked seldom. 125 lines.
+3. CAN STAY AS TEXT UNTIL LATER: answers to typed questions that are asked seldom. 128 lines.
 
 SHEILA DUNN (17)
 sheila.ask.miss.1	Sheila Dunn	asked about do they miss Mickey	I still get two cups out. I've stopped pouring the one.
@@ -846,7 +849,7 @@ rita.ask.fortnight.1	Rita Welburn	asked about fortnight	It's what I have for min
 rita.ask.suit.3	Rita Welburn	asked about suit	Five, as a rule. Not off you, Mr Nowak, not with my window the way it is. You pay me for the glass and then ask me.
 rita.ask.shallwe.1	Rita Welburn	asked about shallwe	Quarter to six, Mr Nowak. I've the watches to put away yet.
 
-DARREN MILNER (9)
+DARREN MILNER (10)
 darren.ask.miss.1	Darren Milner	asked about do they miss Mickey	He used to leave that gate for me. It's shut now. I mean, I can climb it.
 darren.ask.family.1	Darren Milner	asked about have they a family	There's my mam. There's me and my mam. She does the talking.
 darren.feel.1	Darren Milner	Frank has said that he is sorry for them	S'all right. It's only, no. It's all right.
@@ -856,6 +859,7 @@ darren.ask.pawned.1	Darren Milner	asked about who pawned the watch	It wasn't me,
 darren.ask.salt.1	Darren Milner	asked about the salt on Mickey's shoes	Everything's got salt on it down here, mate. I've got salt on me.
 darren.ask.lastnight.1	Darren Milner	counts it off; asked about lastnight	Up at the lock-ups till half ten, mate, sat by that heater, and then I went for my chips. Why, was I meant to be somewhere?
 darren.ask.whoisit.1	Darren Milner	looks behind him; asked about whoisit	I never said Danny. You said Danny. I said a bloke.
+darren.ask.dannysays.3	Darren Milner	asked about dannysays	He's been, hasn't he? He came back up in a right mood. He had the heater to himself.
 
 RON KIRBY (13)
 ron.ask.miss.1	Ron Kirby	asked about do they miss Mickey	It's quiet, boss.
@@ -886,7 +890,7 @@ haigh.ask.left.1	Brian Haigh	asked about why Danny left	I couldn't say, sir. I n
 haigh.ask.whenround.1	Brian Haigh	asked about whenround	Once an hour, sir, and a bit over. Why, will you be wanting me?
 haigh.ask.badeyes.1	Brian Haigh	asked about badeyes	You can put that to the sergeant, sir. He'll ask her to read him his calendar.
 
-DANNY CAMMACK (8)
+DANNY CAMMACK (10)
 danny.ask.miss.1	Danny Cammack	asked about do they miss Mickey	I'd sooner he'd shouted, nephew. Just the once.
 danny.ask.family.1	Danny Cammack	asked about have they a family	There's my mother. She does a cooked breakfast for whoever's in the house, and she never asks.
 danny.feel.1	Danny Cammack	Frank has said that he is sorry for them	Are you being nice to me, nephew? Pack it in.
@@ -895,6 +899,8 @@ danny.ask.mess.1	Danny Cammack	asked about mess	It's only crumbs, nephew. He use
 danny.ask.hisprice.1	Danny Cammack	easy, and he means it; asked about hisprice	What do I want for it? Nothing, nephew. I'll think of something, and you'll remember you had it.
 danny.ask.hisprice.2	Danny Cammack	asked about hisprice	You might have to move a box for me one night. You might not. That's what's nice about it.
 danny.ask.hisprice.3	Danny Cammack	asked about hisprice	I don't lend, nephew. I give, and I remember. It comes to the same, only nobody writes it down.
+danny.ask.whywatch.1	Danny Cammack	quieter than he has been; asked about whywatch	He'd tell me the time off that, every morning, and I'd say, I can see a clock. ... I want it, nephew. That's all there is to it.
+danny.ask.hisprice.4	Danny Cammack	asked about hisprice	I want to sit where I sat. I'd not say no to the kettle, either.
 
 BRENDA LAVERACK (10)
 brenda.ask.miss.1	Brenda Laverack	asked about do they miss Mickey	Every Friday, love! I drop two in the fat, and I've to stand there and eat the other one!

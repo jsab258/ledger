@@ -66,14 +66,22 @@ export const QUIET = {
   brick: {
     answer(X, A) {
       const S = X.S, how = { takebrick: 'took', give: 'took', standsfor: 'stoodfor', sendhome: 'left', order: 'left', quiet: 'left', dare: 'left' }[A.act];
+      // the brick is out of his hand, and he has asked what he is to say up there: that can still be answered
+      if (S.did.brickdone) {
+        if (how !== 'stoodfor') return false;
+        S.did['brickhow:stoodfor'] = true;
+        return lastWord(X, 'darren', 'brick.standsfor');
+      }
       if (!how) return false;
       sayFirst(X, 'darren', ['brick.' + (how === 'took' ? 'takebrick' : how === 'stoodfor' ? 'standsfor' : A.act === 'dare' ? 'dare' : 'sendhome')]);
       brickGoes(X, how);
-      if (S.talk) endTalk(X);
+      if (S.talk && how !== 'took') endTalk(X);
       return true;
     },
     ended(X) {
-      if (!X.S.did.brickdone) brickGoes(X, 'left');
+      if (!X.S.did.brickdone) return void brickGoes(X, 'left');
+      const P = person(X, 'darren');
+      if (!P.put || P.put.at !== 'home') darrenHome(X);
     }
   },
   // ---------- Rita on the kerb at five past eleven ----------
@@ -245,7 +253,7 @@ function rentNow(X, who) {
 // What is said in a talk there already is. True when that was all there was to answer.
 export function quietSays(X, who, A) {
   const S = X.S, N = X.N, asksFlowers = A.act === 'ask' && A.about === 'flowers';
-  if (who === 'sheila' && !wed(X) && (A.act === 'rent' || A.act === 'pay')) return rentNow(X, who);
+  if (who === 'sheila' && !wed(X) && (A.act === 'rent' || A.act === 'rentpart' || A.act === 'pay')) return rentNow(X, who);
   if (who === 'sheila' && (A.act === 'rent' || A.act === 'pay')) return !!sayFirst(X, who, ['rent.part', 'again']);
   if (who === 'pauline' && A.act === 'rent' && S.talk.mode === 'count') return !!sayFirst(X, who, ['count.rent', 'again']);
   if (who === 'rita' && A.act === 'suitback') {
@@ -321,6 +329,15 @@ export function quietSays(X, who, A) {
     moment(X, 'brought Ada her coal');
     return !!sayFirst(X, 'ada', ['tea.coal', 'coal']);
   }
+  // two pounds more off what he owes, on the Thursday, for whatever it was: once
+  if (who === 'darren' && A.act === 'twomore' && !wed(X)) {
+    if (S.did.twomore || S.did['debt:strike']) return false;
+    S.did.twomore = true;
+    noteDown(S, 'day', 'twomore', { line: 'debt.twomore' });
+    warm(X, 'darren', N.word.smallKindness);
+    moment(X, 'took two pounds more off Darren\'s debt');
+    return !!sayFirst(X, 'darren', ['twomore']);
+  }
   if (who === 'rita' && A.act === 'buy' && S.did.hadticket && !S.did.redeemed && !S.did.broke && !wed(X) && S.things.watch === 'window') {
     if (S.frank.pence < N.money.redeem) {
       sayFirst(X, 'rita', ['redeem.short', 'again']);
@@ -354,8 +371,10 @@ function brickGoes(X, how) {
     noteDown(S, 'day', 'brick', { line: 'brick.' + how });
   } else if (S.did['faced:brick']) noteDown(S, 'day', 'brick', { line: 'brick.left' });
   moment(X, 'Darren\'s brick: ' + how);
-  const P = person(X, 'darren');
-  P.put = { at: 'home', until: N.clock.wake };
+  if (how !== 'took' || !S.talk) darrenHome(X);
+}
+function darrenHome(X) {
+  person(X, 'darren').put = { at: 'home', until: X.N.clock.wake };
   put(X, { do: 'person', who: 'darren', what: 'goes off up the street' });
 }
 export const HAPPENS = {
