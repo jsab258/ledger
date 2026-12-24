@@ -121,17 +121,19 @@ export class Driver {
     this.nn = n; if (!end) return false; const seq = []; for (let q = end; q.from; q = q.from) seq.push(q); seq.reverse(); const segs = []; for (const q of seq) { const l = segs[segs.length - 1]; if (!l || l.dir !== q.dir) segs.push({ dir: q.dir, pts: [[q.from.x, q.from.z], [q.x, q.z]], k: [q.k] }); else { l.pts.push([q.x, q.z]); l.k.push(q.k); } }
     S.shunt = segs; S.seg = 0; S.segT = 0; S.at = 0; S.went = 0; S.turning = false; S.moves = (S.moves || 0) + segs.length; return true;
   }
+  /** backwards along these points, as far as they go: out of a lane in which somebody comes the other way */
+  backOut(pts) { const S = this.s; S.shunt = [{ dir: -1, pts, k: pts.map(() => 0) }]; S.seg = 0; S.segT = 0; S.at = 0; S.went = 0; S.turning = true; }
   /** no way found: straight back a little, or forwards if something stands behind */
   backOff(car) { const S = this.s, s = sin(car.yaw), c = cos(car.yaw), dir = S.tries++ % 3 === 2 ? 1 : -1, l = 2 + this.luck.next() * 2.5; const pts = []; for (let d = 0; d <= l; d += .8) pts.push([car.x + s * d * dir, car.z + c * d * dir]); S.shunt = [{ dir, pts, k: pts.map(() => 0), blind: true }]; S.seg = 0; S.segT = 0; S.at = 0; S.went = 0; S.turning = false; }
   shunting(dt, car) {
     const S = this.s, K = this.K, g = S.shunt[S.seg]; S.segT += dt; const v = car.speed, av = abs(v), s = sin(car.yaw), c = cos(car.yaw), last = g.pts[g.pts.length - 1];
     // how far along this move
     let b = 1e18, k = S.at; for (let j = S.at; j < g.pts.length; j++) { const d = (g.pts[j][0] - car.x) ** 2 + (g.pts[j][1] - car.z) ** 2; if (d < b) { b = d; k = j; } } S.at = k; const left = ((last[0] - car.x) * s + (last[1] - car.z) * c) * g.dir, going = v * g.dir > .3;
-    S.stuckT = !going && S.segT > .9 && av < .25 ? S.stuckT + dt : 0; S.went += av * dt; const over = left < .25 || S.segT > 7 || S.went > (g.pts.length - 1) * SHUNT.step + .8;
+    S.stuckT = !going && S.segT > .9 && av < .25 ? S.stuckT + dt : 0; S.went += av * dt; const over = left < .25 || S.segT > max(7, g.pts.length * .9) || S.went > (g.pts.length - 1) * SHUNT.step + .8;
     if (over || S.stuckT > .7) { const bumped = S.stuckT > .7; S.stuckT = 0; S.seg++; S.segT = 0; S.at = 0; S.went = 0; if (bumped && S.seg < S.shunt.length) { S.shunt = null; S.tries++; if (S.tries > 6 || !this.plan(car)) this.backOff(car); return; } if (S.seg >= S.shunt.length) { S.shunt = null; S.freed = .8; S.off = S.now = this.lat ?? 0; S.eyeT = 0; if (!bumped) S.tries = 0; S.aim = 0; return; } }
     const q = S.shunt[S.seg], dir = q.dir, pts = q.pts, j = min(pts.length - 1, S.at + 2), tx = pts[j][0] - car.x, tz = pts[j][1] - car.z, d2 = max(1, tx * tx + tz * tz), lat = tx * c - tz * s, meant = (q.k[min(q.k.length - 1, S.at)] || 0) / SHUNT.R;
     // wheels to the left turn her round a point on her left, forwards and backwards alike: one sum for both
-    S.aim = q.blind ? 0 : clamp(this.stick(car, -(.5 * 2 * lat / d2 + .5 * meant), av) * 1.05, -1, 1); const pace = K.turn ?? SHUNT.pace; S.vWant = pace * dir; S.why = 'shunt'; S.hit = null;
+    S.aim = q.blind ? 0 : clamp(this.stick(car, -(.5 * 2 * lat / d2 + .5 * meant), av) * 1.05, -1, 1); const pace = g.pts.length > 9 ? 4 : K.turn ?? SHUNT.pace; S.vWant = pace * dir; S.why = 'shunt'; S.hit = null;
     const people = this.things.some(o => o.kind === 'man' && ((o.x - car.x) * s + (o.z - car.z) * c) * dir > 0 && hyp(o.x - car.x, o.z - car.z) < 4.4 && abs((o.x - car.x) * c - (o.z - car.z) * s) < 1.5); S.hand = 0;
     if (people) { S.gas = 0; S.brk = 0; S.hand = 1; S.segT -= dt; S.stuckT = 0; return; } // somebody stands there: he waits
     const e = pace - v * dir, pull = clamp(.2 + e * .3, 0, .75); S.back = dir < 0; if (dir > 0) { S.gas = pull; S.brk = 0; } else { S.gas = 0; S.brk = v > .3 ? .6 : pull; }

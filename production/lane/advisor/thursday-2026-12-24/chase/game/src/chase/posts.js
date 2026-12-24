@@ -24,7 +24,7 @@ export function posts(net) {
 }
 /** how long (s) a car at { e, s, dir } needs to every corner, turning round included */
 export function reach(net, at, { speed = 11.5, turn = 10 } = {}) {
-  const N = net.nodes.length, T = new Array(N).fill(1e9), done = new Array(N).fill(false), E = net.edges[at.e]; const a = at.s / speed, b = (E.len - at.s) / speed; T[E.a] = a + (at.dir > 0 ? turn : 0); T[E.b] = b + (at.dir < 0 ? turn : 0);
+  const N = net.nodes.length, T = new Array(N).fill(1e9), done = new Array(N).fill(false), E = net.edges[at.e]; if (E.narrow && !E.dead) turn += 30; const a = at.s / speed, b = (E.len - at.s) / speed; T[E.a] = a + (at.dir > 0 ? turn : 0); T[E.b] = b + (at.dir < 0 ? turn : 0);
   for (;;) { let n = -1; for (let i = 0; i < N; i++) if (!done[i] && T[i] < 1e9 && (n < 0 || T[i] < T[n])) n = i; if (n < 0) break; done[n] = true; for (const o of net.nodes[n].out) { const e = net.edges[o.e]; if (e.yard) continue; const m = net.end(o.e, o.dir).i, t = T[n] + e.len / speed * (e.narrow ? 1.5 : 1) + 1.4; if (t < T[m]) T[m] = t; } } return T;
 }
 /** how long to a post */

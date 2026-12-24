@@ -1,6 +1,6 @@
 // One police car's crew: what they know, what they make of it, where they drive. They know the streets, what they themselves saw or heard, and what the radio says. Nothing else is handed in.
 // The place of Frank reaches this file only through `saw(look)`, `heard(noise)` and `told(message)`; think() uses what those left behind.
-import { MPH, clamp, wrap, hyp, smooth } from './small.js';
+import { MPH, clamp, wrap, hyp, smooth, Luck } from './small.js';
 import { lineOf, Path } from './roads.js';
 import { Driver } from './hands.js';
 import * as Guess from './guess.js';
@@ -10,10 +10,10 @@ const { abs, min, max, sin, cos, atan2, sign } = Math;
 
 export class Crew {
   /** known: { net, R (rules), luck, solid(x, z, r), beat: [[x, z, secs]], now() } */
-  constructor(car, H, known, seed) { this.car = car; this.K = known; this.drv = new Driver(H, 'constable', seed); this.n = car.n; this.s = this.blank(); }
+  constructor(car, H, known, seed) { this.car = car; this.K = Object.create(known); this.K.luck = new Luck(seed * 7 + 3); /* each crew guesses for itself */ this.drv = new Driver(H, 'constable', seed); this.n = car.n; this.s = this.blank(); }
   blank() { return { role: 'off', tactic: '', t: 0, tacT: 0, q: [], last: null, seenT: 99, own: null, fix: null, trail: [], guess: null, goal: null, goalT: 0, planT: 0, beat: this.n * 3, gaze: 0, plateT: 0, plate: 0, faceT: 0, face: false, followed: 0, legs: null, passT: 0, blockV: 0, still: 0, strikeT: 0, post: 0, slot: 0, tries: 0, dirT: 0, off: 0, holdFor: 0 }; }
-  save() { return { s: pack(this.s), drv: this.drv.save(), car: this.car.save() }; }
-  load(o) { this.s = open(o.s); this.drv.load(o.drv); this.car.load(o.car); }
+  save() { return { luck: this.K.luck.s, s: pack(this.s), drv: this.drv.save(), car: this.car.save() }; }
+  load(o) { this.K.luck.s = o.luck; this.s = open(o.s); this.drv.load(o.drv); this.car.load(o.car); }
   role(r) { const s = this.s; if (s.role === r) return; s.role = r; this.drv.s.anew = true; s.t = 0; s.planT = 0; s.tactic = ''; s.tacT = 0; s.goal = null; s.legs = null; s.part = null; this.drv.s.done = false; }
   tactic(a) { const s = this.s; if (s.tactic !== a) { this.drv.s.anew = true; s.tactic = a; s.tacT = 0; s.planT = 0; s.blockV = 0; } }
 
@@ -24,16 +24,23 @@ export class Crew {
   /** over the radio, or shouted by somebody on the pavement: { x, z, vx, vz, wide, t } */
   told(p, now, how = 'radio') { this.s.q.push({ at: now, how, x: p.x, z: p.z, yaw: p.yaw || 0, vx: p.vx || 0, vz: p.vz || 0, wide: p.wide ?? 12, t: p.t ?? now, man: p.man }); }
   take(now) {
-    const s = this.s; while (s.q.length && s.q[0].at <= now) { const p = s.q.shift();
+    const s = this.s; for (let i = 0; i < s.q.length;) { if (s.q[i].at > now) { i++; continue; } /* a message still on its way does not close their eyes */ const p = s.q.splice(i, 1)[0];
       if (p.how === 'saw') { s.last = p; s.seenT = now - p.t; s.fix = p; s.guess = null; const l = s.trail[s.trail.length - 1]; if (!l || hyp(l[0] - p.x, l[1] - p.z) > 1.4) { s.trail.push([+p.x.toFixed(2), +p.z.toFixed(2)]); if (s.trail.length > 60) s.trail.shift(); } }
-      else if (!s.fix || p.t > s.fix.t + .3 && (p.how !== 'heard' || s.seenT > 1.5)) { s.fix = p; s.guess = Guess.begin(this.K.net, p, p.wide ?? 12, this.K.luck, this.K.R.search.guesses); const lag = now - p.t; if (lag > .3) Guess.roll(this.K.net, s.guess, lag, this.K.luck); s.goal = null; s.goalT = 0; } }
+      else if (!s.fix || p.t > s.fix.t + .3 && (p.how !== 'heard' || s.seenT > 1.5)) { s.fix = p; s.guess = Guess.begin(this.K.net, p, p.wide ?? 12, this.K.luck, this.K.R.search.guesses); const lag = now - p.t; if (lag > .3) Guess.roll(this.K.net, s.guess, lag, this.K.luck); s.goal = null; s.goalT = 0; if (p.ahead) this.K.heardOf(this, p); } }
   }
 
   // ------------------------------------------------------------ roads
   place() { const c = this.car.car, o = this.K.net.near(c.x, c.z, {}); o.dir = sin(c.yaw) * o.hx + cos(c.yaw) * o.hz >= 0 ? 1 : -1; return o; }
   /** a line from here to there (and `on` metres further). to: { x, z, e, s, dir } */
   drive(to, { lane = 1, cut = 14, on = 0, turn = 9, tail = null, cost = null } = {}) {
-    const net = this.K.net, A = this.place(), B = to.e === undefined ? net.near(to.x, to.z, {}) : to, q = this.s.shut, shut = q && this.K.now() - q.t < 120 ? q : null, from = { e: A.e, s: A.s, dir: A.dir }, goal = { e: B.e, s: B.s, dir: to.dir || 0 }, r = net.route(from, goal, { turn, cost, shut }) || (shut ? net.route(from, goal, { turn, cost }) : null); if (!r) return null; if (!tail && this.goesOn(r)) return this.drv.path; if (on) this.onward(r, on, to.dir); const p = lineOf(net, r, { lane, cut, tail }); if (p.n < 3) return null; this.drv.take(p, this.car.car); this.s.legs = r.map(l => [l.e, l.dir]); return p;
+    const net = this.K.net, A = this.place(), B = to.e === undefined ? net.near(to.x, to.z, {}) : to, q = this.s.shut, shut = q && this.K.now() - q.t < 120 ? q : null, from = { e: A.e, s: A.s, dir: A.dir }, goal = { e: B.e, s: B.s, dir: to.dir || 0 }, full = this.lanesTaken(A.e), dear = full.size ? e => full.has(e.i) ? 9 : 1 : cost, r = net.route(from, goal, { turn, cost: dear, shut }) || (shut ? net.route(from, goal, { turn, cost: dear }) : null); if (!r) return null; if (!tail && this.goesOn(r)) return this.drv.path; if (on) this.onward(r, on, to.dir); const p = lineOf(net, r, { lane, cut, tail }); if (p.n < 3) return null; this.drv.take(p, this.car.car); this.s.legs = r.map(l => [l.e, l.dir]); return p;
+  }
+  /** lanes one car wide in which the other panda is (it has said so): two cars do not pass each other there */
+  lanesTaken(mine) { const net = this.K.net, L = new Set(); for (const o of this.K.mates(this, true)) { const e = net.near(o.x, o.z, {}).e; if (net.edges[e].narrow && e !== mine) L.add(e); } return L; }
+  /** nose to nose with the other panda in a lane: the second car backs out of it to the corner it came from */
+  noseToNose(dt) {
+    const s = this.s, D = this.drv, S = D.s, id = S.hit?.id; s.noseT = this.n > 0 && String(id).startsWith('police') && abs(this.car.v) < .8 && !(S.shunt && S.shunt[0].pts.length > 9) ? (s.noseT || 0) + dt : max(0, (s.noseT || 0) - dt * .5); if (s.noseT < 1.2) return; const net = this.K.net, A = this.place(), e = net.edges[A.e]; if (!e.narrow) { s.noseT = 0; return; } s.noseT = 0;
+    const c = this.car.car, back = -A.dir, L = back > 0 ? e.len - A.s : A.s, pts = [[c.x, c.z]], o = {}; for (let d = 1.5; d < L + 7; d += 1.5) { net.at(A.e, clamp(A.s + back * d, 0, e.len), o); const more = max(0, d - L); pts.push([o.x + o.hx * back * more, o.z + o.hz * back * more]); } if (pts.length > 3) { D.backOut(pts); s.shut = { e: A.e, s: A.s, t: this.K.now() }; }
   }
   /** the line he drives already leads there: he keeps it. A new one begun in the middle of a corner makes him stop and think */
   goesOn(r) { const s = this.s, D = this.drv, P = D.path, L = s.legs; if (!P || !L || D.s.anew || D.s.turning || D.s.shunt || P.n - D.s.i < 45 || abs(D.lat ?? 9) > 2.5 || abs(D.head ?? 9) > .7) return false; let k = L.findIndex(l => l[0] === r[0].e && l[1] === r[0].dir); if (k < 0) return false; let far = 0; for (let j = 0; j < r.length; j++) { if (k + j >= L.length || L[k + j][0] !== r[j].e || L[k + j][1] !== r[j].dir) return false; far += abs(r[j].s1 - r[j].s0); } return far + 14 < P.n - D.s.i; }
@@ -45,7 +52,7 @@ export class Crew {
   think(dt, things) {
     const s = this.s, now = this.K.now(), c = this.car.car; s.t += dt; s.tacT += dt; s.seenT += dt; s.planT -= dt; s.goalT -= dt; this.take(now); this.things = things; this.want = { v: 0, stop: null, pref: 0, wide: false, press: .8 };
     if (s.guess) { s.strikeT -= dt; if (s.strikeT <= 0) { s.strikeT = this.K.R.search.every; Guess.roll(this.K.net, s.guess, this.K.R.search.every, this.K.luck); } }
-    const f = this['do_' + s.role]; if (f) f.call(this, dt, now); if (s.holdFor > 0) { s.holdFor -= dt; this.want.halt = true; } this.drv.think(dt, c, this.want, things, this.K.solid); this.jammed(now, c);
+    if (s.driverOut) { this.want.halt = true; this.drv.think(dt, c, this.want, things, this.K.solid); return; } /* both are out: she stands */ const f = this['do_' + s.role]; if (f) f.call(this, dt, now); if (s.holdFor > 0) { s.holdFor -= dt; this.want.halt = true; } this.noseToNose(dt); this.drv.think(dt, c, this.want, things, this.K.solid); this.jammed(now, c);
     // where the one beside the driver looks
     const lead = s.fix && s.seenT < 4 && !['patrol', 'wait', 'off'].includes(s.role) ? wrap(atan2(s.fix.x - c.x, s.fix.z - c.z) - c.yaw) : (s.tactic === 'lie' ? 2.1 : 1.5) * sin(now * (s.role === 'search' ? 1.9 : .7) + this.n * 2); s.gaze += clamp(clamp(lead, -2.1, 2.1) - s.gaze, -3.2 * dt, 3.2 * dt);
   }
@@ -84,15 +91,18 @@ export class Crew {
   // ---- after him
   do_chase(dt, now) {
     const s = this.s, R = this.K.R, C = R.chase, f = s.fix, W = this.want, c = this.car.car; W.press = 1; W.wide = true; if (!f) return this.do_search(dt, now);
+    if (s.cut?.lie) { /* they lay in wait, and here he is. If he comes towards them, they turn across his way; else after him */ const g = s.cut, dx = c.x - f.x, dz = c.z - f.z, d = hyp(dx, dz), v = hyp(f.vx, f.vz), A = this.place(), on = this.K.net.edges[A.e]; s.cut = null; if (g.there && s.seenT < .6 && v > 3 && d > 14 + v && d < 120 && (dx * f.vx + dz * f.vz) / d / v > .8 && abs(c.speed) < 3) { const o = this.K.net.at(A.e, A.s, {}), left = (c.x - o.x) * Math.cos(c.yaw) - (c.z - o.z) * Math.sin(c.yaw) >= 0; s.cut = { i: -3, e: A.e, s: A.s, x: o.x, z: o.z, w: on.w, there: false, fine: true, swing: wrap(c.yaw + (left ? -1.15 : 1.15)), at: 0 }; this.tactic('cut'); this.drv.s.done = false; } }
     if (s.tactic === 'cut' && s.cut && s.seenT > 1.6) { if (s.tacT < 60 && this.cutOff()) return; s.cut = null; } if (s.seenT > 1.6 && !(f.how !== 'saw' && now - f.t < 1.2)) { this.tactic('hunt'); return this.hunt(R.pace.near + 3, true); }
-    const vF = hyp(f.vx, f.vz), fresh = s.seenT < .6; if (f.man) { this.tactic('near'); const g = this.tail(5, .3, R.pace.near, 0); if (g < 9) W.v = 0; return; }
-    if (s.tactic === 'cut' && s.cut) { if (s.tacT < 60 && this.cutOff()) return; s.cut = null; this.tactic('tail'); } if (fresh && this.meets(f, c)) return; if (['along', 'block', 'hem'].includes(s.tactic) && !(vF < 1.3 && fresh && s.still > .45)) { s.still = vF < 1.3 && fresh ? s.still + dt : 0; s.followed = 0; return this.beside(dt, vF, fresh); } const gap = this.tail(C.gap[0] * (vF < 7 ? .75 : 1), C.gap[1], R.pace.chase); s.followed = fresh && gap < 26 ? s.followed + dt : max(0, s.followed - dt * 2);
+    const vF = hyp(f.vx, f.vz), fresh = s.seenT < .6; if (f.man) { this.tactic('near'); const g = this.tail(5, .3, R.pace.near, 0); if (g < 9 || hyp(f.x - c.x, f.z - c.z) < 14 && fresh) W.v = 0; return; }
+    if (s.tactic === 'cut' && s.cut) { if (s.tacT < 60 && this.cutOff()) return; s.cut = null; this.tactic('tail'); } if (fresh && this.meets(f, c)) return; if (['along', 'block', 'hem'].includes(s.tactic) && !(vF < 1.3 && fresh && s.still > .45 && !(s.baits > 1))) { s.still = vF < 1.3 && fresh ? s.still + dt : 0; s.followed = 0; return this.beside(dt, vF, fresh); } const gap = this.tail(C.gap[0] * (vF < 7 ? .75 : 1), C.gap[1], R.pace.chase); s.followed = fresh && gap < 26 ? s.followed + dt : max(0, s.followed - dt * 2);
     s.still = vF < 1.3 && fresh ? s.still + dt : 0; s.slowT = vF < 2.4 && fresh ? (s.slowT || 0) + dt : 0;
-    if (s.still > .45 && gap < 20 && s.tactic !== 'pin' && s.tries < 3) { this.tactic('pin'); }
-    if (s.tactic === 'pin') { if (vF > 2.2 || !fresh && s.seenT > 1.2) { this.tactic('tail'); s.tries = 0; } else return this.pin(); }
-    this.tactic('tail'); s.passT -= dt; if (s.followed > C.alongAfter && s.passT <= 0 && vF > 2.5 && vF < C.alongMost && gap < 15 && this.roomBeside(vF) && this.leads(f)) this.tactic('along'); else if (s.followed > 1.2 && s.passT <= 0 && vF > 1.3 && vF < C.alongMost && gap < 15 && this.mateAhead(f, vF) && this.roomBeside(vF)) this.tactic('hem');
+    if (s.still > .45 && gap < 20 && s.tactic !== 'pin') { if (s.baits > 1 && !s.driverOut && gap > 4 && this.roomBeside(1)) { this.tactic('along'); return; } /* twice he has let them come up and driven off again: this time they go in front of him first */ this.tactic('pin'); }
+    if (s.tactic === 'pin') { if (vF > 2.2 || !fresh && s.seenT > 1.2) { this.tactic('tail'); if (vF > 2.2) s.baits = (s.baits || 0) + 1; } else return this.pin(); }
+    this.tactic('tail'); s.passT -= dt; if (s.followed > (vF < 3.5 ? 1.5 : C.alongAfter) && s.passT <= 0 && vF > .9 && vF < C.alongMost && gap < 12 + vF && this.roomBeside(vF) && this.leads(f)) this.tactic('along'); else if (s.followed > 1.2 && s.passT <= 0 && vF > 1.3 && vF < C.alongMost && gap < 12 + vF && this.mateAhead(f, vF) && this.roomBeside(vF)) this.tactic('hem');
     if (vF <= 2.5 && gap < 12) W.near = 2.2; void c;
   }
+  /** he drives round and round: whoever is behind him stops following and stands where he has to come by next. When: the radio has had him in the same street, the same way, for the third time */
+  goesRound(round) { const s = this.s; if (!round || s.waited === round || !['tail', 'hunt'].includes(s.tactic) || s.fix?.man) return; s.waited = round; const c = this.car.car, A = this.place(), e = this.K.net.edges[A.e], q = clamp(A.s + A.dir * (6 + c.speed * c.speed / 7), 6, e.len - 6), o = this.K.net.at(A.e, q, {}); if (e.dead || e.len < 26) { s.waited = null; return; } s.cut = { i: -2, e: A.e, s: q, x: o.x, z: o.z, w: e.w, there: false, fine: true, round: true }; this.tactic('cut'); s.planT = 0; }
   /** he comes straight at them: well over to the left, slow down, let him by and then round after him. Nobody plays at who gives way first */
   meets(f, c) {
     const s = this.s, S = sin(c.yaw), K = cos(c.yaw), dx = f.x - c.x, dz = f.z - c.z, d = hyp(dx, dz), on = dx * S + dz * K, his = f.vx * S + f.vz * K; if (!(his < (s.tactic === 'face' ? -.4 : -1.5) && on > 1 && d < 95 && abs(dx * K - dz * S) < 5 + d * .2)) return false; const W = this.want;
@@ -112,7 +122,8 @@ export class Crew {
     if (!fresh || vF > C.alongMost + 2.5 || abs(dx * K - dz * S) > 9 || gap > 24 || s.tactic === 'along' && (s.tacT > 11 || !this.stillRoom())) { this.tactic('tail'); s.passT = 4; return; }
     if (s.planT <= 0 || !D.path) { s.planT = .8; const A = this.place(); this.drive({ x: 0, z: 0, e: A.e, s: A.s, dir: A.dir }, { lane: 1.0, cut: 9, on: 90 }); if (!D.path) return; } s.latF = this.across(f); W.touch = 'frank'; W.wide = true; s.gap = gap;
     if (s.tactic === 'hem') { /* the other car is in front of him: this one stays at his side, so that he cannot pull out */ W.pref = s.latF + s.sideF * 2.3; W.v = clamp(vF + gap * .7, 0, C.alongMost + 2); W.near = 0; if (s.tacT > 12) { this.tactic('tail'); s.passT = 3; } return; }
-    if (s.tactic === 'along') { W.pref = s.latF + s.sideF * 2.35; W.v = min(vF + 3.6, C.alongMost + 3); W.near = 0; if (gap > 3.5 && abs((this.drv.lat ?? 0) - s.latF) < 1.95) { W.v = min(W.v, vF + clamp((gap - 6) * .5, -4, 3.6)); W.touch = null; W.near = 1; } /* still behind him: first out, then past */ if (gap < -C.blockAhead) { this.tactic('block'); s.blockV = this.car.v; } return; }
+    if (s.tactic === 'along') { W.pref = s.latF + s.sideF * 2.35; W.v = min(vF + 3.6, C.alongMost + 3); W.near = 0; if (gap > 3.5 && abs((this.drv.lat ?? 0) - s.latF) < 1.95) { W.v = min(W.v, vF + clamp((gap - 6) * .5, -4, 3.6)); W.touch = null; W.near = 1; } /* still behind him: first out, then past */ if (gap < -C.blockAhead - vF * .35) { this.tactic('block'); s.blockV = this.car.v; } return; }
+    if (this.car.v < 5.2 && gap < -5.5 && fresh) { const A = this.place(), e = this.K.net.edges[A.e], q = clamp(A.s + A.dir * 3, 1, e.len - 1), o = this.K.net.at(A.e, q, {}); s.cut = { i: -1, e: A.e, s: q, x: o.x, z: o.z, w: e.w, there: false, fine: true, front: true }; this.tactic('cut'); s.cut.swing = wrap(atan2(A.hx * A.dir, A.hz * A.dir) + (s.latF >= (D.lat ?? 0) ? 1.05 : -1.05)); s.cut.at = 0; W.swing = s.cut.swing; W.v = 2.8; D.s.done = false; return; } /* she turns across his bonnet, towards the side he is on */
     s.blockV = max(0, s.blockV - 2.1 * dt); W.pref = s.latF * .8; W.v = s.blockV; W.near = 0; if (gap > 2 || s.tacT > 14) { this.tactic('tail'); s.passT = 3; } if (gap < -26) s.blockV = max(s.blockV, vF - 1);
   }
   /** no other panda is nearer to him */
@@ -124,17 +135,19 @@ export class Crew {
   pin() {
     const s = this.s, f = s.fix, c = this.car.car, W = this.want, S = sin(f.yaw), K = cos(f.yaw); W.touch = 'frank'; W.wide = true; W.press = .6;
     if (!s.pinned || s.planT <= 0 && s.pinTry < 2 && hyp(s.pinned.x - f.x, s.pinned.z - f.z) > 1.5) {
-      s.pinned = { x: f.x, z: f.z }; s.pinTry = (s.pinTry || 0) + 1; s.planT = 2; const lat = (c.x - f.x) * K - (c.z - f.z) * S, on = (c.x - f.x) * S + (c.z - f.z) * K, side = lat >= 0 ? 1 : -1, at = (a, b) => ({ x: f.x + S * a + K * b, z: f.z + K * a - S * b, c: 0, w: 6, e: -1 }), behind = this.n % 2 === 1 || on > 2;
+      s.pinned = { x: f.x, z: f.z }; s.held = false; s.pinTry = (s.pinTry || 0) + 1; s.planT = 2; const lat = (c.x - f.x) * K - (c.z - f.z) * S, on = (c.x - f.x) * S + (c.z - f.z) * K, side = lat >= 0 ? 1 : -1, at = (a, b) => ({ x: f.x + S * a + K * b, z: f.z + K * a - S * b, c: 0, w: 6, e: -1 }), behind = this.n % 2 === 1 || on > 2;
       const free = p => { for (const w of this.K.solid(p.x, p.z, 1.6)) if (!w.down && w.only !== 'foot' && (w.h ?? 9) > .3) return false; for (const o of this.things) if (o.id !== 'frank' && hyp(o.x - p.x, o.z - p.z) < 2.4) return false; return true; };
       const pts = [{ x: c.x, z: c.z, c: 0, w: 6, e: -1 }]; const pass = b => [at(-1.5, b * 2.45), at(2.6, b * 2.3), at(5.0, b * .9)]; let way = null; if (!behind) for (const b of [side, -side]) { const L = pass(b); if (L.every(free) && (b === side || on < -5)) { way = L; break; } } if (!way) way = on < 0 ? [at(-8, 0), at(-4.9, side * .3)] : [at(8, 0), at(5.4, side * .3)]; pts.push(...way); this.drv.take(new Path(pts), c); s.pinFront = way.length === 3 || on > 0;
     }
-    W.v = s.pinFront ? 3.4 : 2.6; W.near = .5; W.stop = this.drv.path.n - 1; W.patience = 99; if (this.drv.s.done || s.tacT > 7) W.v = 0;
+    W.v = s.pinFront ? 3.4 : 2.6; W.near = .5; W.stop = this.drv.path.n - 1; W.patience = 99; const past = (c.x - f.x) * S + (c.z - f.z) * K, going = (sin(c.yaw) * S + cos(c.yaw) * K) * c.speed; if (this.drv.s.done || s.tacT > 7 || s.held || past > 5 && going > 0 || past < -5 && going < 0) { s.held = true; W.v = 0; W.stop = null; } /* never away from him: where she is now she stands */
   }
   /** where he has to come by: asked of the streets (posts.js), of what was last seen or told, and of where the other car stands */
   askPost(roots, old, least, o = {}) { const net = this.K.net, W = Posts.ways(net, roots, o), A = this.place(), r = Posts.choose(net, W, A, { old, taken: this.K.mates(this), ...o }); const b = r.best; if (!b || b.v < least) return { post: null, late: r.late }; const q = { i: b.q.i, e: b.q.e, s: b.q.s, x: b.q.x, z: b.q.z, w: b.q.w, there: false }; if (A.e === q.e && abs(A.s - q.s) < 24 && !(old && old.i === q.i)) { /* he is there already: he stops where he is and does not turn round for a few yards */ const v = abs(this.car.v); q.s = clamp(A.s + A.dir * (5 + v * v / 7), 6, net.edges[q.e].len - 6); const o = net.at(q.e, q.s, {}); q.x = o.x; q.z = o.z; q.fine = true; } return { post: q, p: b.p, late: r.late }; }
   /** the second car: to the mouth of a street he has to come by. In along the left, then on full lock across the middle, and there it stands with the lamp on */
   cutOff() {
     const s = this.s, g = s.cut; if (!g) return false; const f = s.fix, c = this.car.car, net = this.K.net, W = this.want, D = this.drv, age = min(1, this.K.now() - f.t), fx = f.x + f.vx * age, fz = f.z + f.vz * age, vF = hyp(f.vx, f.vz), av = abs(c.speed); if (s.seenT < 1 && hyp(f.x - g.x, f.z - g.z) < 16 && vF > 3 && f.vx * (c.x - fx) + f.vz * (c.z - fz) < -2) return false; // he is past
+    if (g.round && s.seenT > 2 && s.tacT > 50) return false;
+    s.awayT = s.seenT < 1 && vF > 2 && f.vx * (c.x - fx) + f.vz * (c.z - fz) < 0 && hyp(fx - c.x, fz - c.z) > 13 && !g.round ? (s.awayT || 0) + .05 : 0; if (s.awayT > 1.2) { s.awayT = 0; return false; } /* he has turned round and drives away from them */
     if (g.there) { s.acrossT = this.K.now(); W.v = 0; W.roll = s.seenT < .6 && !f.man ? this.closes(fx, fz, f.vx, f.vz, vF) : 0; return true; } if (g.swing !== undefined) { W.swing = g.swing; W.v = 2.8; W.touch = null; if (D.s.done || s.tacT - g.at > 5) { g.there = true; g.yaw = c.yaw; } return true; }
     const mine = hyp(g.x - c.x, g.z - c.z), A = this.place(); if (!g.fine && mine < 45) { g.fine = true; this.tightest(g); s.planT = 0; } const left = A.e === g.e ? (g.s - A.s) * A.dir : 99, along = abs(sin(c.yaw) * A.hx + cos(c.yaw) * A.hz);
     if (left < 4.4 && left > -4 && av < 5.5 && along > .8) { g.swing = wrap(atan2(A.hx * A.dir, A.hz * A.dir) - 1.1); g.at = s.tacT; W.swing = g.swing; W.v = 2.8; D.s.done = false; return true; } if (left <= -4 && left > -20 && along > .8) { const o = net.at(g.e, clamp(A.s + A.dir * (5 + av * av / 6), 6, net.edges[g.e].len - 6), {}); g.s = clamp(A.s + A.dir * (5 + av * av / 6), 6, net.edges[g.e].len - 6); g.x = o.x; g.z = o.z; g.fine = true; }
@@ -160,7 +173,7 @@ export class Crew {
   /** gone from sight. The one that is nearer to where he was turns the streets over, first at a good pace, then at a crawl; the other drives to where he has to come by if he wants out, stands there without lamp or horns and looks both ways */
   do_search(dt, now) {
     const s = this.s, R = this.K.R.search, P = this.K.R.pace; s.lieT = (s.lieT || 0) - dt; if (!s.part) { const m = this.K.mates(this, true), f = s.fix, d = o => f ? hyp(o.x - f.x, o.z - f.z) : 0; s.part = m.length && (m.some(o => o.part === 'turns over') || !m.some(o => o.part === 'waits') && m.some(o => d(o) < d(this.car) + (this.n ? 0 : -.01))) ? 'waits' : 'turns over'; }
-    if (s.part === 'waits' && s.guess) { if (s.lieT <= 0) { const G = s.guess.L.filter((q, i) => i % 3 === 0), roots = G.filter(q => !q.hold).map(q => ({ e: q.e, s: q.s, dir: q.dir, v: max(9, q.v), p: 1 / G.length })), old = s.cut, a = this.askPost(roots, old, .02, { least: .003, secs: 36, keep: 2 }); s.lieT = 5; if (a.post && !(old && old.i === a.post.i)) { s.cut = a.post; s.cut.lie = true; s.planT = 0; s.lieT = 9; } } if (s.cut) { this.tactic('lie'); if (this.lie()) return; } }
+    if (s.part === 'waits' && s.guess) { if (s.lieT <= 0) { const G = s.guess.L.filter((q, i) => i % 3 === 0), roots = G.filter(q => !q.hold).map(q => ({ e: q.e, s: q.s, dir: q.dir, v: max(9, q.v), p: 1 / G.length })), old = s.cut, a = this.askPost(roots, old, .02, { least: .003, secs: 36, keep: 2, worth: q => q.narrow ? 0 : 1 }); /* nobody waits in a lane: there he sees nothing, and stands in the way */ s.lieT = 5; if (a.post && !(old && old.i === a.post.i)) { s.cut = a.post; s.cut.lie = true; s.planT = 0; s.lieT = 9; } } if (s.cut) { this.tactic('lie'); if (this.lie()) return; } }
     if (s.part !== 'waits') s.cut = null; this.tactic('search'); this.hunt(s.t < R.first ? R.quick : P.search, false);
   }
   /** drives there quietly and stands at the kerb, a car's length from the corner */

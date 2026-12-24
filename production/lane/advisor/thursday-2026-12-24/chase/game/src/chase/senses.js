@@ -22,7 +22,7 @@ export class Senses {
    */
   look(eye, t, held = false, lost = false) {
     const S = this.R.sight, dx = t.x - eye.x, dz = t.z - eye.z, d = hyp(dx, dz), to = atan2(dx, dz); if (d > this.range(t, held, lost)) return null;
-    const ahead = abs(wrap(to - eye.yaw)), side = abs(wrap(to - (eye.gaze ?? eye.yaw))); const mirror = held && eye.lamps && d < S.mirror && ahead > 2.6; /* straight behind them: in the mirror */ if (d > S.close && ahead > (eye.front ?? S.front) && side > (eye.half ?? S.half) && !mirror) return null;
+    const ahead = abs(wrap(to - eye.yaw)), side = abs(wrap(to - (eye.gaze ?? eye.yaw))); const mirror = eye.lamps && d < S.mirror && ahead > 2.6; /* straight behind them: in the mirror. A driver looks into it on an ordinary round too */ if (d > S.close && ahead > (eye.front ?? S.front) && side > (eye.half ?? S.half) && !mirror) return null;
     const open = this.open(eye.x, eye.y, eye.z, t); if (open < .3) return null; const L = this.light(t.x, t.z), lit = max(L, eye.lamps && d < 26 && ahead < .5 ? .85 : 0);
     const from = wrap(atan2(-dx, -dz) - t.yaw), end = min(abs(from), Math.PI - abs(from)); // 0: straight before or behind him, where the plates are
     return { x: t.x, z: t.z, yaw: t.yaw, vx: t.vx, vz: t.vz, d, open, man: !!t.man, lamps: !!t.lamps, brake: !!t.brake, plate: !t.man && d < S.plate * clamp(lit / S.plateLight, .3, 1) && lit > .3 && end < .75 && lit >= S.plateLight * .6, behind: abs(from) > Math.PI / 2, face: this.facing(d, lit, from, t), light: lit };
