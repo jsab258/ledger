@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-24T17:10+01:00",
+ "updated": "2026-12-24T17:07+01:00",
  "headline": "The line stands at the first of six stations, the evening: the night at the window, the people, the clothes and the voices are all being built on your PC now.",
  "jobs": [
   {
@@ -324,7 +324,7 @@
     {
      "id": "2.1",
      "order": 8,
-     "state": "next",
+     "state": "running",
      "name": "The long loop",
      "plays": "A lap of a mile round the Hook in your cab: six roads at their true size, houses still plain.",
      "parts": [
