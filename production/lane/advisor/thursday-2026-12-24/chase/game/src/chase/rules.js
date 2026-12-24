@@ -3,7 +3,7 @@
 export const RULES = {
   police: {
     cars: 1, called: 1, // on duty in the quarter: one panda; one more comes when it is called (design: one by day and night; the second is the next beat's car, and has to drive here)
-    callAfter: 2, grave: ['hit_person', 'car_taken', 'struck_officer', 'wanted'], free: [.5, .95], askAgain: 55, comesAfter: [[32, 62], [20, 40]], // "he's made off" goes out over the air at once and the next beat's car hears it. Two numbers: for a man who only drove too fast, and for a grave thing. free: how often there is one that can come; if not, they ask again after so many seconds; comesAfter: seconds until it is at the edge of the quarter (chosen: a mile or two through town)
+    callAfter: 2, grave: ['hit_person', 'car_taken', 'struck_officer', 'wanted'], free: [.5, .95], askAgain: 55, comesAfter: [[38, 72], [20, 40]], // "he's made off" goes out over the air at once and the next beat's car hears it. Two numbers: for a man who only drove too fast, and for a grave thing. free: how often there is one that can come; if not, they ask again after so many seconds; comesAfter: seconds until it is at the edge of the quarter (chosen: a mile or two through town)
     knowsFrank: false, crew: 2
   },
   pace: { patrol: 10.7, look: 12.5, search: 7, slow: 4.5, chase: 20.5, near: 13 }, // design: patrol 24 mph, search crawl 4.5; the car itself is Frank's car: nothing here makes it faster
