@@ -208,3 +208,10 @@ Branch evening-2 for the evening, wip for the November papers (production/resear
 8. BLUEPRINT-09 9.5 had it all since November: "a play build reaches him only with a publish-gate pass and a known-issues note"; six styles of play (ghost, talker, brute, stealth, schemer, clean man), each by pad alone from beginning to end; a check counts only when it passes twice and off its path. Its own measure: machine checks and AI players together found 4 of 14 fresh planted faults for certain, so plan on a third; what slips: faults off the path, repeated lines, a talk nobody reaches, half-solid things, a room nobody entered. production/lane/checkers/CHECKERS-PROVEN.md; tools/lane/gate.
 9. EMERGENT-MEASURE.md (production/lane/story/frame): count the moments that came back to him in an evening.
 
+## blueprint (job 21)
+
+1. The blueprint is 2.4 MB in twelve files; BLUEPRINT-12 holds the general rules and his decisions 1 to 63, BLUEPRINT-11 the settled contradictions and gaps, BLUEPRINT-CHANGELOG.md what changed when.
+2. On 23 December six helpers read all of it for the evening: production/lane/advisor/evening-2026-12/READ-*.md. Begin there; it was read for the evening's rules, not for light, bodies, movement, sound or testing.
+3. Known to have been overtaken this week: the look (his four pictures of 22 December win over the Hook sheet and over "darker" in BLUEPRINT-05 5.4.1); live talk after stage 3 (now); a page or film at the evening's end (nothing after the last scene); guns before the town (a yard of their own); the camera and the buttons as in KNOWN.md.
+4. Blocks of ..\SOLVED.md that name no part of the blueprint yet: people, frank, voices, voices2, kiln, hook2.
+

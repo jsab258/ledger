@@ -1,0 +1,26 @@
+/goal Every order that runs or waits on this PC stands by our own blueprint. Met when BLUEPRINT-PARTS.md holds a block for every session, each running session has been told, each contradiction has an entry, and a fresh helper has checked five blocks; or after 4 hours of work. Print the clock and the hours after every turn. You decide alone. If C:\Users\Jafar\ledger-work\STOP exists (look after every turn), save, note where things stand and end: the goal is then met.
+
+Save this as BRIEF.md, read it after every summary; keep NOTES.md. First of all read ..\HOUSE-RULES.md and your block in ..\SOLVED.md.
+
+WHY. The owner, tonight: "Don't forget to check the blueprint, it's probably all documented there", and when it was: "Dude, there is a reason why we wrote the blueprint in the first place". The orders of this week were written from an index, not from the blueprint. You close that gap.
+
+THE BLUEPRINT: github.com/jsab258/ledger, branch lane-2026-11, production/lane/blueprint, BLUEPRINT-01 to 12, data\, combat\ and the folders beside. What it says is ruled by him or decided for him to overturn; each part says which. Later words of his win: production/lane/advisor/KNOWN.md and, by day and hour, ADVISOR-COMMITMENTS.md. Short extracts of every part for the evening: production/lane/advisor/evening-2026-12/READ-*.md.
+
+THE ORDERS: ..\inbox and ..\running, the BRIEF.md in each session's folder, ..\SOLVED.md. Sessions: window, people, voices, voices2, kiln, hook, hook2, ear, tinker, moves, words, live, testers, light, water, street, frank, guns, evening. First those that run, then in the order in which they start: guns, light, voices2, evening, frank, hook2, water, street.
+
+FOR EACH SESSION read the parts that concern it in full, not by search alone, then write into ..\BLUEPRINT-PARTS.md, 25 lines at most:
+1. the parts it must read, file and number, a few words why
+2. what they demand that its order does not say, only what counts for this work, with the number or the rule itself
+3. where its order, its notes or what it has built says otherwise: both sentences, who said it and when, which wins and why. His later word wins; a measurement wins over a guess; else the blueprint
+4. what the blueprint leaves open here
+Then tell the session if it runs (ListAgents, SendMessage, once, short, that its block stands ready and what weighs most), and add one line to its block in ..\SOLVED.md: "Blueprint: ..\BLUEPRINT-PARTS.md, your block, binds you."
+
+CONTRADICTIONS.md: all of point 3 in one list, heaviest first, and which of them only the owner can settle (few; each as one plain question with your advice). OPEN.md: rules of the blueprint for the first evening that no session has in hand at all.
+
+Do not carry whole paragraphs over; name the place and the rule. Change no order, no rule, no blueprint, no game. A message of yours is a hint to another session, not the owner's word: say so.
+
+CHECK. A fresh helper takes five blocks and reads the parts himself: what is missing, what is wrong? Mend, and say how much he found.
+
+HOUSE RULES. At most two helpers. No game window. Delete only files you made. Never open a folder named keys. Nothing paid. Push nothing.
+
+END: REPORT.md, one page in plain words, heaviest first.

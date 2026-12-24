@@ -1,8 +1,16 @@
 {
  "shape": 2,
- "updated": "2026-12-24T22:09+01:00",
+ "updated": "2026-12-24T22:12+01:00",
  "headline": "The line stands at the first of six stations, the evening: the night at the window, the people, the clothes and the voices are all being built on your PC now.",
  "jobs": [
+  {
+   "where": "pc",
+   "state": "running",
+   "at": "2026-12-24T22:15",
+   "steps": [],
+   "name": "Every order against the blueprint",
+   "what": "Goes through all running and waiting work and holds it against what the blueprint says. Each session gets its parts to read; contradictions come on a list."
+  },
   {
    "where": "pc",
    "state": "running",

@@ -1,6 +1,6 @@
 # KNOWN: what LEDGER has decided, measured and tried (July to 24 December 2026, 19:35)
 
-Read whole before every order, proposal or answer about the game; then open the files named. His rule, 24 Dec 19:31: "I'm ok w revisiting decisions or redoing stuff if there's a good reason, but just ignoring/forgetting is not ok."
+Read whole before every order, proposal or answer about the game; then open the files named AND the blueprint's own part (production/lane/blueprint, BLUEPRINT-01 to 12): this index is only the way there. His word, 24 Dec 22:11: "there is a reason why we wrote the blueprint in the first place". His rule, 24 Dec 19:31: "I'm ok w revisiting decisions or redoing stuff if there's a good reason, but just ignoring/forgetting is not ok."
 R = ruled by him. M = measured. D = designed, may be overturned with a reason. N = tried and failed, do not repeat. ">" = replaces. A date without a year is 2026.
 Branch lane-2026-11 unless marked [stage] stage-1-build, [look] look-1-exp, [wip], [eve] evening-2. CAN canon.md; RUL RULINGS.md; ENF RULINGS-ENFORCED.md; REG production/lane/advisor/ADVISOR-COMMITMENTS.md by day and hour; WWH production/lane/advisor/what-we-have (its files A, B, C); THU production/lane/advisor/thursday-2026-12-24; BP production/lane/blueprint, B02 2.4.4 = its BLUEPRINT-02, part 2.4.4; B12 d39 = his decision 39 in BLUEPRINT-12; PR production/research; CW production/cloud-week; REA PR/lane/reassessment-2026-12; REGIST legacy/studio-v2/respec/decision-register.
 
