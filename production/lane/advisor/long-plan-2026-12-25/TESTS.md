@@ -1,4 +1,4 @@
-# Step 5: what must be true for each way, and what the tests said (25 December, 12:41 to 13:55)
+# Step 5: what must be true for each way, and what the tests said (25 December, 12:41 to 14:06)
 
 All trials ran in a scratch copy outside the game. Marks are blind: the readers knew neither who wrote what nor what we hoped for. One reader family (Claude), small numbers: they show large differences, not small ones.
 
@@ -68,6 +68,18 @@ Honest limits: text, not play; one town, one week; I wrote the rules after readi
 So the pushing makes nearly all of the difference, and who writes when makes little. The advance scenes were called the better scenes ("the shirt, the key, Darren leaving Henry's gate counting notes"); the week written after the event had the better chain ("only it makes the unpaid rent close the office"). Unequal models, one reading each. New slips came with the marks: a gap beside the wrong gate, "today" for yesterday, a deadline nobody remembered. All nine readers of the trial miss the same in even the best week: why Frank did it, a choice they feel, danger, somebody to lose, one long scene that goes wrong.
 
 **10. Do small things stay small when people push matters?** (trial-week/twinmatters.mjs, asked by the fourth critic of the plan.) The week of trial 8 again: Frank one metre aside, nothing changes; each of the five deeds taken out in turn, its own two to six steps go and at most one step of another matter changes (Sheila stands in for him against somebody else). There matters only shared the hours of the day; purse and men were told by the writer and not yet reckoned.
+
+**11. Can rules alone make matters cross, and are twenty doings enough?** (trial-week/crossing.mjs, asked by critics C1 and C2.) The same five deeds. New: his purse (38 pounds, the rent of 45 due on Sunday), his two drivers and the hours are reckoned by the program; every entry names the entries that caused it; nobody who knew the week supplied a link. A writer (Opus) got fifteen moves, not the week, and a list of **twenty doings and nothing else**. Three blind readers (Sonnet), beside the week of matters written after the event and the week of gossip:
+
+| | Reader 10 | 11 | 12 |
+|---|---|---|---|
+| rules, in advance, twenty doings | **7, first** | **8, first** | **8, first** |
+| matters, written after the event | 7, second | 7, second | 6, second |
+| gossip | 3, last | 3, last | 4, last |
+
+Asked where two or more of their deeds had met, all three named it unprompted by any hint in the text: the debt let go, the glass and the blackmail left the envelope short, and the day of grace came from Wednesday's kindness ("four deeds, one short count"; "best thing in all three"). For gossip: none. What they missed in it: the police, a move of their own besides paying and saying sorry, somebody dangerous, a night to retell; and the two public apologies were "the same scene twice". One deed taken out removes 4 to 14 of the 25 entries, most of them traceable to it. *Limits:* one week; the small town, not the evening's own rules; I wrote the rules for pushing, about a hundred lines; one rule was mended before the writing (at most one public head an evening); the writer knew which moves were needed; writers of different strength in weeks one and two.
+
+**11b. An evening of ten deeds** (trial-week/ten.mjs, rules only): five against people with answers of their own, five against people without. Three came to a head, five were settled small and at once, two waited; none stayed silent; each of the five without answers had somebody tied to him who carried it. Fault seen: two men named the same price for the same noon.
 
 ## B. The ways, and what the tests do to them
 

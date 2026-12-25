@@ -9,7 +9,7 @@ S={
 '1':'''G01 G03 G04 G07 G08 G09 G12 G13 G23 G26 2.1.1 2.1.3 2.1.4 2.1.6 2.2.* WI-P09 RT2-03 2.3.* 2.4.1 2.4.2 2.4.3 2.4.4 2.5.1 2.5.2 2.5.3 2.5.5 GV-02 2.6.1 2.6.3 2.6.10 FIT-G5 2.14 2.14.1 2.12.4
  3.6.1 3.6.2 3.6.3 3.6.5 3.6.6 3.6.8 RT-14 6.1.* 6.2.1 6.2.2 6.2.3 6.2.5 6.7 7.8 7.13 RT-18 RT2-20 CLK-03 4.7 4.8 1.1.1 1.1.2 1.1.3 1.1.7 1.4.1 1.4.2 1.4.3 CS-12 1.4.5 1.4.6 1.4.7 5.2.6 5.4.* 5.12.* 5.3.2 5.3.3 5.5.1 5.5.2 5.5.3 5.5.4 5.5.7 5.6.2 5.6.3 5.8.3 5.9
  8.8 RT-15 8.10 8.11.* 8.12.* 9.3 9.5 9.6 9.13.* 9.9 7.2 GV-06 6.6 2.7.4 RT-16 1.6.14 9.7 9.12 9.14 9.10 9.11 9.7.1 9.7.2 G02''',
-'2':'''1.3.1 1.3.2 1.3.3 1.3.4 1.3.5 1.3.6 1.3.7 1.3.8 1.3.9 1.3.11 1.3.12 CS-08 CS-13 CS-16 CS-17 CS-20 CS-24 CS-26 CS-27 CS-28 CS-29 CS-30 CS-31 CS-33 CS-34 CS-35 RT-09 RT-11 RT2-11 RT2-12 RT2-13 WI-P15 FIT-P17 FIT-P18 FIT-P04 1.2.10 1.1.4 1.1.5 1.1.6 1.1.8 1.4.4 1.4.8
+'2':'''1.2.3 5.5.5 1.3.1 1.3.2 1.3.3 1.3.4 1.3.5 1.3.6 1.3.7 1.3.8 1.3.9 1.3.11 1.3.12 CS-08 CS-13 CS-16 CS-17 CS-20 CS-24 CS-26 CS-27 CS-28 CS-29 CS-30 CS-31 CS-33 CS-34 CS-35 RT-09 RT-11 RT2-11 RT2-12 RT2-13 WI-P15 FIT-P17 FIT-P18 FIT-P04 1.2.10 1.1.4 1.1.5 1.1.6 1.1.8 1.4.4 1.4.8
  1.6.* WI-P05 WI-P12 G05 G11 G14 G17 G19 G25 2.5.4 RT2-10 2.6.2 WI-P08 RT2-16 2.16 RT2-05 WI-P02 2.18 WI-P11 3.6.4 FIT-F19 FIT-L01 RT-07 2.12.5 2.14.2 3.5.3 3.5.6 6.11.4 6.11.5 6.11.1 6.11.2 1.2.4 1.2.5 5.5.6 FIT-G4 GV-01 FIT-P52 2.12.3 4.3.8 2.19 5.1.5 2.1.5 1.5.3 1.5.4 FIT-G3 FIT-F03 FIT-F04 DP5-* 4.1.4 FIT-G1 3.2.6''',
 '3':'''1.2.* DRV-REP GV-03 FIT-G2 FIT-F05 2.7.* RT-17 FIT-G8 FIT-F24 GD-07 2.8.* 2.9.* RT2-01 2.15.* RT2-06 3.4.* FIT-G7 FIT-F20 3.5.1 3.5.2 3.5.7 3.5.8 RT2-19 G20 6.2.4 6.2.6 6.2.7 6.2.8 6.3 6.9 6.10 7.1 7.3 7.9 7.11 7.12 GD-02 FIT-F32 CLK-* 5.5.5 5.7.1 FIT-P09 2.1.2 FIT-G9 FIT-G10 4.5.1 4.1.1 4.3.1 4.3.2 3.7 FIT-G6 3.2.2 6.11.3 7.18-FF 3.1.7 GD-01 G22 2.4.5 3.2.7 6.5 4.6.1 GD-08 RT-03 3.2.1 3.1.1 RT-02 3.2.5 4.2.1 4.3.3''',
 '4':'''1.5.1 1.5.2 RT2-22 WI-P10 2.6.* LH-* WI-P03 WI-P07 WI-P04 RT-13 RT2-02 G15 G16 CS-19 4.3.7''',
@@ -76,7 +76,28 @@ for x in csv.DictReader(open(N,encoding='utf-8')):
     if s is None: miss.append(i)
     R.append(dict(list='building list',id=i,what=x['what'][:110],step=s or '?',made='',reason=w))
 for r in R: r['begun']=BEGUN.get(r['id'].split('+')[0],'')
-w=csv.DictWriter(open(H+'/COVERAGE.csv','w',encoding='utf-8',newline=''),['list','id','what','step','begun','made','reason']); w.writeheader(); w.writerows(R)
+# LANE: which line of the step's work makes it; PRICE: points that line has in that step (PLAN 9). A row in a line without points stops the program.
+LN=[('mending',r'^[YZ]\d'),('the whole',r'^(X2\.19b|7\.(?!8)|GD-|CLK|RT-04$|RT-18$|FIT-F1[356]|FIT-F32|RT2-2[01]$|G24$|G27$|G28$|G29$|G3|TP-07|INV-33|X5\.1[78]|X5\.2|C13)'),
+ ('contests',r'^(1\.[2-7]|6\.11\.6|CS-|DRV|GV-0[123]|FIT-G[234]$|FIT-F0|FIT-P(04|17|18)|DP5|RT-(09|10|11)$|RT2-(11|12|13|14|22)$|WI-P(05|10|12|15)$|combat|X1\.4|X2\.[156][a-z]|GV3|GV8|GV6|S1[1-9]|S20|N0[47])'),
+ ('bodies',r'^(1\.1|5\.[128]|X1\.5|GV-06|GV2$|X1\.3)'),('talk and sound',r'^(5\.[567]|FIT-P09|3\.6|FIT-F19|FIT-L|RT-1[45]$|6\.7|8\.[68]|9\.8|X1\.2|ai-|SM-10|R20)'),
+ ('places and things',r'^(4\.|5\.(3|4|9|10|11|12\.[1-689])|5\.11|FIT-G1$|FIT-P(34|45|52)|GV-04|GV[15]$|G21|data/(map|rooms|places)|X2\.1[5-9]|X2\.2|X4|X5\.5|D19|D14|INV-2[2-6]|G13$|G14$)'),
+ ('people and words',r'^(3\.|S3[1-6]|FIT-G[67]$|FIT-F20|RT-0[123]$|RT-19|RT2-(04|15)$|G22|G25|G06|data/(lines|fares|people|crowd|content)|S0|X3|X5\.(1|6|7|9|1[1-6])|N\d|D\d|INV)'),
+ ('screens and comfort',r'^(6\.|7\.8|8\.|AX|GV-05|5\.12\.7|10\.|TP-|X1\.7|S3[789]|S40)')]
+def lane(i,w):
+    for n,r in LN:
+        if re.match(r,i): return n
+    return 'rules'
+PRICE={'1':dict(zip(['rules','contests','bodies','people and words','talk and sound','places and things','screens and comfort','the whole'],[19,10,12,4,5,16,3,4])),
+'2':dict(zip(['rules','contests','bodies','people and words','talk and sound','places and things','screens and comfort','the whole'],[5,54,10,14,13,3,2,8])),
+'3':dict(zip(['rules','contests','bodies','people and words','talk and sound','places and things','screens and comfort','the whole'],[8,5,8,35,7,14,8,12])),
+'4':dict(zip(['rules','contests','bodies','people and words','talk and sound','places and things','screens and comfort','the whole'],[8,7,2,8,2,5,1,4])),
+'5':dict(zip(['rules','contests','bodies','people and words','talk and sound','places and things','screens and comfort','the whole'],[8,36,4,4,3,4,0,5])),
+'6':dict(zip(['rules','contests','bodies','people and words','talk and sound','places and things','screens and comfort','the whole'],[2,0,12,48,8,47,0,8])),
+'7':dict(zip(['rules','contests','bodies','people and words','talk and sound','places and things','screens and comfort','the whole'],[0,0,4,65,12,6,0,8])),
+'8':dict(zip(['rules','contests','bodies','people and words','talk and sound','places and things','screens and comfort','the whole'],[2,1,0,1,1,0,13,36]))}
+for r in R:
+    r['line']=lane(r['id'],r['what']) if r['step'] not in('out','9','?') else ''
+w=csv.DictWriter(open(H+'/COVERAGE.csv','w',encoding='utf-8',newline=''),['list','id','what','step','line','begun','made','reason']); w.writeheader(); w.writerows(R)
 print('blueprint parts',len(P),'; building list rows',len(R)-len(P),'; without a place:',miss)
 for l in('blueprint','building list'): print(l,dict(sorted(collections.Counter(r['step'] for r in R if r['list']==l).items())))
 c=collections.defaultdict(collections.Counter)
@@ -86,3 +107,11 @@ for s in sorted(c): print('  step',s,dict(c[s]))
 if '-v' in sys.argv:
     for s in sorted(c): print('\n## '+s+': '+'; '.join(r['id']+' '+r['what'][:28] for r in R if r['list']=='blueprint' and r['step']==s))
 print('placed only by the old plan:',left)
+
+Q=collections.defaultdict(collections.Counter)
+for r in R:
+    if r['line']: Q[r['step']][r['line']]+=1
+print('\nrows and points, step by step:')
+for s in sorted(Q): print(s,'sum',sum(PRICE[s].values()),'; '.join(f'{n} {Q[s][n]}/{PRICE[s].get(n,"mending")}' for n in ['rules','contests','bodies','people and words','talk and sound','places and things','screens and comfort','the whole','mending'] if Q[s][n] or PRICE[s].get(n)))
+bad=[(s,n,Q[s][n]) for s in Q for n in Q[s] if n!='mending' and not PRICE[s].get(n)]; print('rows in a line without points:',bad)
+for s,n,k in bad: print(s,n,[r['id']+' '+r['what'][:30] for r in R if r['step']==s and r['line']==n][:12])
