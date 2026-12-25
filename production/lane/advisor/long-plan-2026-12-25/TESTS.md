@@ -1,4 +1,4 @@
-# Step 5: what must be true for each way, and what the tests said (25 December, 12:41 to 13:45)
+# Step 5: what must be true for each way, and what the tests said (25 December, 12:41 to 13:55)
 
 All trials ran in a scratch copy outside the game. Marks are blind: the readers knew neither who wrote what nor what we hoped for. One reader family (Claude), small numbers: they show large differences, not small ones.
 
@@ -66,6 +66,8 @@ Honest limits: text, not play; one town, one week; I wrote the rules after readi
 | gossip by rule, written after the event | 3, 4, 3 | 4.0 | last, last, last |
 
 So the pushing makes nearly all of the difference, and who writes when makes little. The advance scenes were called the better scenes ("the shirt, the key, Darren leaving Henry's gate counting notes"); the week written after the event had the better chain ("only it makes the unpaid rent close the office"). Unequal models, one reading each. New slips came with the marks: a gap beside the wrong gate, "today" for yesterday, a deadline nobody remembered. All nine readers of the trial miss the same in even the best week: why Frank did it, a choice they feel, danger, somebody to lose, one long scene that goes wrong.
+
+**10. Do small things stay small when people push matters?** (trial-week/twinmatters.mjs, asked by the fourth critic of the plan.) The week of trial 8 again: Frank one metre aside, nothing changes; each of the five deeds taken out in turn, its own two to six steps go and at most one step of another matter changes (Sheila stands in for him against somebody else). There matters only shared the hours of the day; purse and men were told by the writer and not yet reckoned.
 
 ## B. The ways, and what the tests do to them
 
