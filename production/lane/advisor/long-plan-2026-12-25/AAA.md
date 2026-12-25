@@ -47,5 +47,5 @@ Faces, eyes and mouths (Naughty Dog, RDR2), bodies and hair, clothes and cloth, 
 
 1. The rules hold nothing of the browser: a record in, a record out, a list of orders to the picture. Translated by machine once, at the end; accepted when recorded weeks reach the same midnight in both. We did this once: C# to C++, 102,949 rows equal.
 2. The picture only obeys orders from the list of doings. Unreal obeys the same orders with better bodies.
-3. Feel crosses as numbers and as recorded pad runs: same input, same path, same stopping distance. It is tuned again. What bodies, places, light and clothes look like is made again. Together about a quarter of the points of the whole plan (ITEMS.csv, column "again", guesses): 264 of 1,017. That is the double work there is, and the reason why whatever is mostly made again is only made readable here.
+3. Feel crosses as numbers and as recorded pad runs: same input, same path, same stopping distance. It is tuned again. What bodies, places, light and clothes look like is made again. Together about a quarter of the points of the whole plan (ITEMS.csv, column "again", guesses): 273 of 1,047. That is the double work there is, and the reason why whatever is mostly made again is only made readable here.
 4. Words, voices, sounds, map, tables: files.
