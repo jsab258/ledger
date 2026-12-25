@@ -1,6 +1,10 @@
+model: claude-opus-5-6
+effort: high
+after: voices
+
 /goal Every one of the eleven speaks with the voice the owner chose. Met when a small page with new proposals for Mr Peart, the constable and Danny stands before eight on Friday morning, all lines of the eight he has settled are recorded, checked and handed over, and the three others follow within the hours left after his choice; or after 24 hours of work. Print the clock and the hours after every turn. Nobody answers; you decide. If ..\STOP or STOP exists (look after every turn), save, note where things stand and end: the goal is then met.
 
-Save this as BRIEF.md, read it after every summary; keep NOTES.md. PRICE: 4 points (house rule 15). Read ..\HOUSE-RULES.md and your block in ..\SOLVED.md first; both bind you. You go on where ..\voices stopped: read its NOTES.md, JOIN.md, READY.md, REPORT.md completely and use its tools, its engine and its F:\LedgerTools\voices-2026-12 again.
+Save this as BRIEF.md, read it after every summary; keep NOTES.md. Read ..\HOUSE-RULES.md and your block in ..\SOLVED.md first; both bind you. You go on where ..\voices stopped: read its NOTES.md, JOIN.md, READY.md, REPORT.md completely and use its tools, its engine and its F:\LedgerTools\voices-2026-12 again.
 
 HIS CHOICE, by his own ear, Thursday 24 December 19:39, his words: "Pearts voices are female" and "VOICES sheila=1 ada=1 peart=none pauline=1 rita=2 darren=2 ron=3 jason=2 haigh=3 danny=3 brenda=1 take=B".
 What follows:

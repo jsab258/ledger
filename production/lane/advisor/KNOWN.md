@@ -4,13 +4,17 @@ Read whole before every order, proposal or answer about the game; then open the 
 R = ruled by him. M = measured. D = designed, may be overturned with a reason. N = tried and failed, do not repeat. ">" = replaces. A date without a year is 2026.
 Branch lane-2026-11 unless marked [stage] stage-1-build, [look] look-1-exp, [wip], [eve] evening-2. CAN canon.md; RUL RULINGS.md; ENF RULINGS-ENFORCED.md; REG production/lane/advisor/ADVISOR-COMMITMENTS.md by day and hour; WWH production/lane/advisor/what-we-have (its files A, B, C); THU production/lane/advisor/thursday-2026-12-24; BP production/lane/blueprint, B02 2.4.4 = its BLUEPRINT-02, part 2.4.4; B12 d39 = his decision 39 in BLUEPRINT-12; PR production/research; CW production/cloud-week; REA PR/lane/reassessment-2026-12; REGIST legacy/studio-v2/respec/decision-register.
 
+## How we work now (his decision, 25 December 01:30 to 01:37; it stands above every older way of working)
+
+One run owns the whole game, one page of order, Opus 5.6 at max, as with the driving (21 h, about 28 points of the double week, "easily the best piece of work we've ever produced"). Nobody builds beside it. No side jobs, no new rules, no messages into the run, no optimising of little things. Next one thing (guns, Monday), then what he names as worst. He plays only what the run has finished AND two players from outside found nothing serious in: "I also told you I dont want to play untested slop". If a run is not clearly better than the last thing he played: stop and think, never more sessions. Measured on 24 December: 48 points spread over about twenty things gave him nothing like it; the night at the window got 8 of them.
+
 ## The twenty most easily forgotten (this week's first)
 
 1. The town has seven districts, each with a picture and a plan (his 24 Dec 19:26): next section.
 2. Looks of named people come from production/casting, never from BP/data/people: Ada was made with the wrong hair.
 3. How anything he knows is shown: REGIST/D12 and B06 6.1.3, 6.2 first. A table and a film at the end were refused on 24 Dec.
 4. An ending ends on its last scene; nothing after it (7 Dec).
-5. Live talk is his ruling since September. A substitute (typed sentences on written lines) ate 13 of 48 points on 24 Dec; live talk cost 1. Before every order: does it serve his ruling or a way round it? What does it cost in points (75 units a point, starter/tokens2.py), what does he see for it (his word 25 Dec 01:13: "properly analyze and mitigate")? The week counts half until 4 January 01:00: after that every point is worth two.
+5. Live talk is his ruling since September. A substitute (typed sentences on written lines) ate 13 of 48 points on 24 Dec; live talk cost 1. The week counts half until 4 January 01:00: after that every point is worth two.
 6. Voices: the clip is the performance; our volunteers are 18 to 38 years old.
 7. A choice shows Frank's exact words, never a summary (1 Oct). 247 of 303 did not.
 8. Street sizes were measured in October, down to doors and kerbs.

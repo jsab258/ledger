@@ -1,26 +1,28 @@
-/goal The whole evening is played in the game, from Wednesday five o'clock to Sheila's count on Thursday, with every finished part of the other sessions in it. Met only when a fresh player who knows nothing (a helper with pad input) has gone through it three times without a fault, three different ways, REPORT.md stands and PLAY.bat starts it; or after 30 hours of work (print the clock and the hours after every turn). You decide alone. If ..\STOP or STOP exists (look after every turn), save, note where things stand and end: the goal is then met.
+model: claude-opus-5-6
+effort: max
+after: window
 
-Save this as BRIEF.md, read it after every summary; keep NOTES.md. PRICE: 14 points (house rule 15). First of all read your block in ..\SOLVED.md; it binds you.
+/goal Make the first evening of LEDGER so good that the owner, who has just come from GTA VI, forgets the clock. Met only when twenty hours of work have passed (print the clock and the hours after every turn, waits not counted), every row of TARGETS.md is met or says why not, the last two fresh players share no complaint and PLAY.bat starts it; or after 30 hours. Nobody answers; you decide. If C:\Users\Jafar\ledger-work\STOP exists (look after every turn), save, note where things stand and end: the goal is then met.
 
-WHAT IT IS. LEDGER, a crime game in a British port town, October 1990. He does something, somebody saw it, the town makes something of it. Britain, no drink, no gambling, no children; third person only; no markers, no small map.
+Save this as BRIEF.md, read it after every summary; keep NOTES.md.
 
-TAKE. The last build of ..\window: the night at the pawnshop window stands there; read its REPORT.md, STATE.md, NOTES.md first. The evening's rules and words: folder evening of github.com/jsab258/ledger, branch evening-2 if its REPORT.md calls it finished, else evening-1 (door\DOOR.md, REPORT.md). Change nothing in rules or data; what is missing goes on a list.
+LEDGER, a third-person crime game in a British port town, October 1990: Frank has his dead uncle's minicab office since Monday. Whatever he does, somebody may see it, tell it, get it wrong, and remember it.
 
-ORDER, each playable before the next:
-1. Join what is ready: ..\people, ..\voices, ..\kiln, ..\guns, ..\street, ..\frank, ..\light, ..\water, ..\hook, ..\live, ..\moves, ..\words2, ..\ear each have READY.md, ready\ and JOIN.md, or not yet. Take in what stands there, one part at a time, with the game's own tests and the speed after each; what breaks or slows the game stays out and is named. Look again after every step below.
-2. The fares: she gets in, sits in the back, says where, talks on the way; he drives, the price goes by the miles, the tip by how he drove; what he did earlier is known or not known by her. A crash with a fare in the car is remembered.
-3. The office: Sheila, Darren, the board with the two cars, the telephone, the money he has and lacks in sight without a floating number.
-4. Danny and his twenty pounds: on foot, no car of his (owner, 23 December), the offer, what it costs later. Then Darren, Ron, Ada, whoever the rules bring, each at his place at his hour.
-5. The empty hours: something to do or see in each of them; waiting that is never a black picture for long.
-6. Thursday to the count: paid or short, and the last scene of each. Saving and loading at any moment, in the car and inside a talk too.
-7. The first ten minutes for somebody who has never held it: he learns pad, car, talk and window from what happens, not from a page of text. On Sunday 3 January friends of the owner who have never seen it play it one after the other: a new evening by one button within ten seconds, each evening kept under its own name. It ends on Sheila's last sentence: no page, film or score after it; what the town made of him he meets while he can still act.
+YOU OWN THE WHOLE GAME: picture, movement, people, talk, car, sound. Nobody builds beside you. On 22 December one session with one page of order made the driving here in 21 hours; the owner: "easily the best piece of work we've ever produced". Since then many sessions made parts and nobody looked at the whole. You do.
 
-MEASURE after every part: 60 pictures a second on 3440 x 1440 as the game is set, eight people near, dusk, nine at night, in the car with a fare talking.
+HIS WORDS on the last build (Thursday, ..\window\played): "a lot livelier and interesting"; but held in a talk before he could move, hit a man from inside the car, lines he "didn't get at all", "animations still suck", "probably a ton of other issues". Examples of a game not played enough, not the list.
 
-JUDGE after 4 and after 6 as ..\PLAYERS.md says (read it first): eyes twice, hands, breaker, and a tinkerer with ..\tinker\EVENING-LIST.md. Ask: what happened tonight and why, who knows what about you, where were you lost, what bored you. Mend what both name.
+TAKE, change nothing there: the last frozen build of ..\window with its NOTES.md and LIST_FOR_EVENING.md; ready\ and JOIN.md in ..\people (all seven), ..\voices, ..\live (people answer live), ..\moves, ..\words2 (new lines), ..\hook (the quarter round the street). What does not fit in within an hour stays out. Read once your blocks in ..\SOLVED.md and ..\BLUEPRINT-PARTS.md, what the owner has decided; no other paper of ours.
 
-Keep the last three builds that start, and STATE.md after each part.
+MEASURE, two hours at most: film of GTA VI on foot (walk, stop, turn, talk, a blow, a fall, in and out of a car, how a street reacts), a second helper blind. TARGETS.md before you build: theirs, ours, why.
 
-HOUSE RULES. At most three helpers. One game window at a time; other sessions use the PC, so measure speed only when no other window runs, and say so. Stay above 15 GB free on C:; delete only files you made yourself in this folder, never through a link or junction. Never open a folder named keys. I allow in this folder: npm and pip packages, ffmpeg, your own Blender and Chrome. Nothing paid, no accounts, no system installs. Push nothing.
+ORDER. First what exists, Wednesday five o'clock to Thursday nine: until two players share no complaint, ten hours at most, add nothing. Then the fares, Danny's offer, Sheila's count.
+It must hold: a short scene, then free within ninety seconds. He knows without a map or arrow what he could do next. What he picks up he can carry anywhere and put down, and somebody finds it. A blow staggers before it fells. Nobody in the game speaks of what never happened. It is plain when it is over: Sheila's last sentence, nothing after it. A button keeps the picture with the last lines. Each evening is kept, a new one starts by one button: friends play it on 3 January.
 
-At the end REPORT.md, one page, and a film of two minutes.
+PLAY AND MEND until the time is up. Every hour or so freeze a copy and hand the pad to a fresh helper, told only what the game wants to be, never what was wrong or mended, each with another habit out of ..\tinker\HABITS.md. He plays the whole of it, sees the film of his own play beside GTA VI's and says everything a demanding player would hate. Worst first, one cause at a time; trust his eyes over your checks. When a later build is worse, go back. Two rounds without gain: leave it.
+
+SPEED: 60 pictures a second at 3440 x 1440, in the worst moment too, no picture over a tenth of a second.
+
+HOUSE. Helpers take whole parts with written briefs, four at most at once; two game windows. Keep 15 GB free on C:, 5 GB of memory; delete only files you made yourself in this folder, never through a link, never anything of the owner's. Never open a folder named keys. I allow in this folder: npm and pip packages, ffmpeg, yt-dlp, your own Blender and Chrome, free CC0 sounds and surfaces. Nothing paid, no accounts, no system installs. No children, drink, gambling, real makers; nothing of GTA VI's story. Push nothing.
+
+END: PLAY.bat, a line in ..\TEST-ME.md, TARGETS.md with our numbers, a one minute film, REPORT.md of one page: what is good, what gives it away.
