@@ -1592,9 +1592,9 @@
    {
     "id": "key.run",
     "context": "foot",
-    "act": "Run (on the pad a click toggles it)",
+    "act": "Run, only while held (his word of 21 Dec 2026)",
     "keys": "Shift (held)",
-    "pad": "left stick click (LS / L3), a toggle",
+    "pad": "left stick click (LS / L3), held",
     "hold": true,
     "toggle_alternative": true,
     "hint_names": [

@@ -2849,10 +2849,10 @@
    },
    {
     "id": "key.run",
-    "verb": "Run (on the pad a click toggles it)",
+    "verb": "Run, only while held (his word of 21 Dec 2026)",
     "context": "foot",
     "key": "Shift (held)",
-    "pad": "left stick click (LS / L3), a toggle",
+    "pad": "left stick click (LS / L3), held",
     "hold": true,
     "toggle_alternative": true,
     "rebindable": true,
