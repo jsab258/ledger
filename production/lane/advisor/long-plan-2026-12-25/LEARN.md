@@ -57,4 +57,4 @@ Their width is one kind of thing, many times, from a table somebody else had fil
 - We have no older LEDGER to compare with. Our nearest: the blueprint's own numbers, two rule sets that can be run against each other, 2,076 cases, his recorded evenings.
 - "Good" is taste for looks, feel, words and fun. No gate measures it; only players and he do. Kitchen Loop warns against its own method there.
 - Nobody shown here has put depth and looks together with AI. Whatever we choose is untried in that point.
-- Their budgets: Bun about 22 of our doubled weeks, vinext a sixth of one.
+- Their budgets: Bun about 22 of our doubled weeks, vinext about a seventh of one (one point is 75 units, a unit about a dollar at list price).
