@@ -23,12 +23,12 @@ blueprint,1.2.11,The horn,2,2.1b,contests,,rule,"Holds H to sound horn: heads tu
 blueprint,GV-01,"The boot, seen",2,2.3c,contests,,rule,GTA VI yardstick,,,,same,
 blueprint,GV-03,The passenger who knows the way,3,3.3,contests,,rule,GTA VI yardstick; 1 line per 20 s of chase,,,,same,
 blueprint,FIT-G2,Car speeds and the stop band,2,2.1d,contests,,rule,1990 30 mph limit; 420 m straights,,,,same,
-blueprint,FIT-F05,How often the one-hit wreck happens in ordinary driving,2,2.1b,contests,,rule,Nothing seen directly: bots check ordinary driving under 30 mph wrecks the car under once an hour.,,,,same,
+blueprint,FIT-F05,How often the one-hit wreck happens in ordinary driving,2,2.1b,contests,,rule,Nothing seen directly: bots check ordinary driving under 30 mph wrecks the car under once an hour.,,,,"none needed: Bot measurement of wreck rate, not a thing played",
 blueprint,FIT-P04,The struck person's fall,2,2.1b,contests,,both,"A struck person staggers, sits up or lies still up to 20 s then moves; never flung or dead.",,,,same,
 blueprint,1.3.1,Blows and contact,1,1.2b,contests,1,both,,"He sees Frank's jab land within a quarter second, the screen catch for an instant, and the man reel with a thud.",,,same,
 blueprint,1.3.2,Reading and answering blows,2,2.2a,contests,1,both,Sleeping Dogs and KCD2 warnings 0.43 to 0.8 s,,,,same,
 blueprint,1.3.3,Targeting without lock-on,1,1.2b,contests,,both,,"He sees Frank strike in a doorway and hit exactly the man he faces, with no marker or lock-on.",,,same,
-blueprint,1.3.4,The lower rungs and the one fight model,2,2.4a,contests,,rule,"Simulator: cosh folds 28%, knife 47% of lone men",,,,same,
+blueprint,1.3.4,The lower rungs and the one fight model,2,2.4a,contests,,rule,"Simulator: cosh folds 28%, knife 47% of lone men",,,,2.2a,
 blueprint,CS-08,"Grabs, holds and the ground",2,2.2b,contests,,both,"KCD2 clinch, Sleeping Dogs grapples",,,,same,
 blueprint,CS-13,Takedowns from behind,2,2.2a,contests,,both,Carotid studies 5 to 10 s; simulator,,,,same,
 blueprint,1.3.5,The street as a weapon,2,2.2a,contests,,both,Sleeping Dogs environment moves,,,,same,
@@ -38,14 +38,14 @@ blueprint,1.3.8,"Odds, crowds and nerve in a fight",2,2.2a,contests,1,both,"Simu
 blueprint,1.3.9,How a fight ends and Frank losing,1,1.2b,contests,1,rule,,"He sees beaten Frank wake elsewhere, poorer or later in the day, and has control again within 60 seconds.",,,same,
 blueprint,CS-16,"Bodies and evidence, 1990",4,4.1,contests,,rule,1990 fingerprint 16-point standard; PACE s.62,,,,,
 blueprint,CS-17,How the street reads a fight,2,2.7,contests,,rule,"Hears how he fought come back in talk; manner changes reading, service, fear and the paper.",,,,same,
-blueprint,CS-19,"Police, charges and the heat after a fight",4,4.4,contests,,rule,1861 Act; CJA 1988 s.39; Police Act 1964 s.51,,,,same,
+blueprint,CS-19,"Police, charges and the heat after a fight",4,4.4,contests,,rule,1861 Act; CJA 1988 s.39; Police Act 1964 s.51,,,,4.2,
 blueprint,CS-20,Revenge and the man who comes back,2,2.2d,contests,,rule,"Simulator: 3 in 10 revenge, 1 in 12 report",,,,same,
 blueprint,CS-21,Sending men to do violence,5,5.2,contests,,rule,"Orders a man hurt through a crewman who may overdo, refuse or betray.",,,,same,
 blueprint,1.3.10,Firearms,5,5.3,contests,,both,"GTA V, RDR2, RDR Online rate 2.0/s, reload 2.7 s",,,,same,
 blueprint,1.3.11,Marks that last,2,2.2a,contests,,both,MEM-04,,,,same,
 blueprint,CS-22,Fire,5,5.5,contests,,both,"Sets fire that spreads, draws crowd and brigade and can kill; arson read as grave.",,,,same,
 blueprint,1.3.12,Fighter types,2,2.2a,contests,,both,"Meets different fighter kinds (boxer, brawler, big man, knife, wiry) with outfit habits.",,,,same,
-blueprint,CS-24,Frank's growth in the hands,2,2.2a,contests,,rule,"Improves a little through lessons and practice, at most a quarter; no skill tree or numbers.",,,,same,
+blueprint,CS-24,Frank's growth in the hands,2,2.2a,contests,,rule,"Improves a little through lessons and practice, at most a quarter; no skill tree or numbers.",,,,6.6,
 blueprint,CS-25,"Fight difficulty, assists and accessibility",8,8.2,contests,,both,"Turns on assists (longer wind-ups, auto-resolve, outlines, sound words); no difficulty levels.",,,,8.1,
 blueprint,CS-26,Fight sound and animation,2,2.2a,contests,,eye,Motion matching,,,,same,
 blueprint,CS-27,The inquiry into a death that is not a constable's,2,2.2c,contests,,rule,"A death or missing man opens a CID inquiry with statements, post-mortem and linked cases; unsolved without proof.",,,,same,
@@ -54,7 +54,7 @@ blueprint,CS-29,Smaller fight rules the census asked for,2,2.2a,contests,,rule,"
 blueprint,CS-30,Rules the second blind check asked for,2,2.2a,contests,,rule,"One-line rules: no action queue, grit and groin kicks, held men talk, orders, funerals, waiting deeds.",,,,same,
 blueprint,CS-31,What each part of the body does,2,2.2a,contests,,both,Two Swedish gunshot series,,,,same,
 blueprint,CS-32,"Where weapons come from, and the law of 1990",2,2.2a,contests,,rule,legislation.gov.uk 1990,,,,same,
-blueprint,CS-33,"Searching anyone who is down, and the constable's kit",2,2.8,contests,,rule,"Searches anyone down, takes what their role holds; can wear a constable's tunic that fools distant strangers.",,,,same,
+blueprint,CS-33,"Searching anyone who is down, and the constable's kit",2,2.8,contests,,rule,"Searches anyone down, takes what their role holds; can wear a constable's tunic that fools distant strangers.",,,,2.2b,
 blueprint,CS-34,Can-yous beyond the big three,2,2.2a,contests,,eye,"KCD2, RDR2, GTA V (on paper)",,,,same,
 blueprint,CS-35,Lines the outside questions asked for,2,2.2a,contests,,rule,"Thrown things, falls, car doors and collar grabs have set effects.",,,,same,
 blueprint,CS-36,The armed man's choice,5,5.4,contests,,both,RAND 2008 NYPD hit rates,,,,same,
@@ -68,7 +68,7 @@ blueprint,CS-43,"The War stage, for men with guns",5,5.4,contests,,rule,At War s
 blueprint,CS-44,"What the police do when shots are fired, 1990",5,5.4,contests,,rule,"1990: police fired in 3 of 2,874 armed operations",,,,same,
 blueprint,CS-45,Gunshot sound in bands,5,5.3,contests,,both,Indiana police test; 1990 noise study,,,,same,
 blueprint,CS-46,What the player meets in a gunfight,5,5.4,contests,,both,RDR2 and GTA V footage; rate 2.0/s,,,,same,
-blueprint,RT-09,"Frank's line against women, over-sixties and the priest",2,2.2a,contests,,rule,"No rule stops Frank striking women, the old or the priest; children still absent.",,,,same,
+blueprint,RT-09,"Frank's line against women, over-sixties and the priest",2,2.2a,contests,,rule,"No rule stops Frank striking women, the old or the priest; children still absent.",,,,none needed: Removes a limit; nothing separate to make,
 blueprint,RT-10,Firearms as a verb,5,5.3,contests,,both,Footage-measured draw and aim timings,,,,same,
 blueprint,RT-11,Hidden damage and injury states,2,2.2a,contests,,both,"KCD2, Sleeping Dogs, RDR2 blows to put down",,,,same,
 blueprint,RT2-11,"Finishing a downed man, kicks and bodies",2,2.2c,contests,,both,PEGI 18; R21 ceilings,,,,same,
@@ -93,10 +93,10 @@ blueprint,1.5.3,Car chases,2,2.1c,contests,,both,Lost chase median 60 to 120 s,,
 blueprint,1.5.4,Pursuers,2,2.1c,contests,,both,Patrol no faster than Frank's car,,,,same,
 blueprint,RT2-22,A foot chase caught by a constable,2,2.2e,contests,,rule,A catching constable searches him and takes a name or arrests.,,,,same,
 blueprint,FIT-G3,A chase at the soft edge,2,2.1c,contests,,rule,A chase reaching the map edge ends as lost; he returns 30 game minutes later.,,,,same,
-blueprint,FIT-F03,What the 70 m of a lost chase means,2,2.1c,contests,,rule,Sleeping Dogs about 45 m for 20 s (lead),,,,same,
-blueprint,FIT-F04,Chase length against the reference games (GTA IV in Mafia DE's place),2,2.1c,contests,,rule,"GTA V, RDR2, GTA VI, GTA IV chase lengths",,,,same,
-blueprint,DP5-C01,A chase has no timer (car and foot),2,2.1c,contests,,rule,GTA VI heat samples,,,,same,
-blueprint,DP5-C02,Chase length on the Hook's loops,2,2.1c,contests,,rule,Sheet's chases 2 to 8 minutes,,,,same,
+blueprint,FIT-F03,What the 70 m of a lost chase means,2,2.1c,contests,,rule,Sleeping Dogs about 45 m for 20 s (lead),,,,none needed: Distance threshold; the lost chase belongs to other parts,
+blueprint,FIT-F04,Chase length against the reference games (GTA IV in Mafia DE's place),2,2.1c,contests,,rule,"GTA V, RDR2, GTA VI, GTA IV chase lengths",,,,none needed: Measurement against other games,
+blueprint,DP5-C01,A chase has no timer (car and foot),2,2.1c,contests,,rule,GTA VI heat samples,,,,none needed: Absence of a timer; nothing to show,
+blueprint,DP5-C02,Chase length on the Hook's loops,2,2.1c,contests,,rule,Sheet's chases 2 to 8 minutes,,,,"none needed: Target chase lengths, checked by bots",
 blueprint,DP5-C03,The search after a chase is lost,2,2.1c,contests,,both,GTA VI heat median 47 s; RDR2 70.5 s,,,,same,
 blueprint,WI-P10,Hiding indoors during a chase,2,2.2e,contests,,rule,Hides indoors: pursuer enters only doors seen used; shopkeeper tells.,,,,same,
 blueprint,1.6.1,Getting in,2,2.3a,contests,1,rule,1982 alarm code of practice,,,,same,
@@ -105,7 +105,7 @@ blueprint,1.6.3,Lifts and the hot mark,2,2.3c,contests,,rule,Fence about 0.33 of
 blueprint,1.6.4,Fronting up,2,2.4b,contests,1,both,Collects five debts from named debtors by pressure; every one has three answers.,,,,same,
 blueprint,1.6.5,Minding and waiting,3,3.14,contests,,rule,Stands at a door or sits in car minding; sighting records who stood with whom.,,,,,
 blueprint,1.6.6,Getting ready,3,3.14,contests,,rule,"At dusk dons dark coat, picks two coat things, hand thing, car and company.",,,,,
-blueprint,1.6.7,Getting rid of things,2,2.3a,contests,,rule,IM-03 to IM-05,,,,same,
+blueprint,1.6.7,Getting rid of things,2,2.3a,contests,,rule,IM-03 to IM-05,,,,2.3c,
 blueprint,1.6.8,Using the world,1,1.2a,contests,,rule,,"He sees a named prompt on any needed object, presses one key, and Frank uses it.",,,same,
 blueprint,1.6.9,"Coat, pockets and office storage",2,2.3c,contests,,rule,"Carries two coat things, one hand thing, few pocket things; rest stored in drawer, shed, tin, boot.",,,,same,
 blueprint,1.6.10,Frank's wardrobe,2,2.8,contests,,both,"Changes among outfits that alter how strangers speak, doors open and witness matches.",,,,same,
@@ -127,7 +127,7 @@ blueprint,4.1.2,The rest of the Hook,6,6.1,places and things,1,both,"Hook sheet,
 blueprint,4.1.3,Landmarks and signs,6,6.1,places and things,,both,DENSE-07; reach any place in 3 minutes,,,,same,
 blueprint,4.1.4,The soft edge,2,2.9,places and things,,rule,MS-01,,,,same,
 blueprint,4.1.5,Street build rules,6,6.1,places and things,,both,KCD2 median width 9.9 m,,,,same,
-blueprint,GD-01,Travel time across the playable map,6,6.1,the whole,,rule,"KCD2 Kuttenberg, RDR2 Saint Denis, GTA V, GTA VI",,,,same,
+blueprint,GD-01,Travel time across the playable map,6,6.1,the whole,,rule,"KCD2 Kuttenberg, RDR2 Saint Denis, GTA V, GTA VI",,,,"none needed: Travel time band, checked by timing bots",
 blueprint,FIT-G1,"The Hook's road plan in metres, the chase loop",2,2.9,places and things,,rule,Lap 76 to 96 s,,,,same,
 blueprint,4.2.1,Ferry landing and quay,3,3.7,places and things,,both,"Hook sheet, KCD2 frames",,,,same,
 blueprint,4.2.2,"Old Basin, fish dock, cold stores",6,6.8,places and things,,both,"Hook sheet, KCD2",,,,same,
@@ -167,7 +167,7 @@ blueprint,6.2.4,Money in words,3,3.3,screens and comfort,,both,"Reads money in w
 blueprint,6.2.5,Frank's reading,3,3.3,screens and comfort,,both,"Reads Frank's own view of how things stand, enough to predict the ending.",,,,same,
 blueprint,6.2.6,Holdings,3,3.3,screens and comfort,,both,"Reads everything he owns, where, last seen state and losses.",,,,same,
 blueprint,6.2.7,Arrangements,3,3.3,screens and comfort,,rule,"Reads standing arrangements, next due and what breaks each.",,,,same,
-blueprint,6.2.8,Claims about secrets (Ledger L7),3,3.3,screens and comfort,,rule,"Claims about secrets succeed or fail by fit, source and hearer's nerve.",,,,same,
+blueprint,6.2.8,Claims about secrets (Ledger L7),3,3.3,screens and comfort,,rule,"Claims about secrets succeed or fail by fit, source and hearer's nerve.",,,,2.4b,
 blueprint,6.3,The paper map,3,3.3,screens and comfort,,both,DENSE-07,,,,same,
 blueprint,6.4,Menus,8,8.1,screens and comfort,,both,"Uses title, pause, settings, saves and Labs entry.",,,,same,
 blueprint,6.5,Teaching the player,3,3.11,screens and comfort,,both,KCD2 prompts on hesitation,,,,same,
@@ -211,14 +211,14 @@ blueprint,2.5.1,The walk to tell,1,1.1a,rules,,rule,,"He sees a witness hurry of
 blueprint,2.5.2,Stopping a witness,2,2.4a,rules,,rule,"1991 reporting rates; TALK-02, TALK-03",,,,same,
 blueprint,2.5.3,Crowd reaction to a deed,2,2.8,rules,,both,Philpot et al. 90.9% of 219 fights,,,,same,
 blueprint,2.5.4,A street on edge,2,2.8,rules,,rule,Reference mechanics M2.16,,,,same,
-blueprint,2.5.5,Finding an unseen deed,2,2.2c,rules,,rule,1990 forensics,,,,same,
+blueprint,2.5.5,Finding an unseen deed,2,2.2c,rules,,rule,1990 forensics,,,,2.8,
 blueprint,GV-02,"Shedding what a witness holds, slot by slot",1,1.1a,contests,,rule,,Fails when a witness who caught only a coat still names Frank.,2.8,,,
 blueprint,RT2-10,Crowd extras as witnesses,2,2.8,rules,,rule,MEM-07,,,,same,
 blueprint,2.6.1,The beat constable,1,1.1a,rules,,both,,"He sees the constable on his beat call out to Frank, and stop for a word when Frank hails him.",,,1.1f,
 blueprint,2.6.2,Challenge and search,4,4.2,rules,,rule,PACE 1984 s.1,,,,same,
 blueprint,2.6.3,Statements and the arrest rule,4,4.1,rules,,rule,"PACE 1984 s.24, s.25; FF-05",,,,,
 blueprint,WI-P07,A witness after she has signed,4,4.1,rules,,rule,MEM-09; CJA 1988 s.23,,,,,
-blueprint,2.6.4,Custody as hours,4,4.5,rules,,rule,Home Office Study 104; 6h window to 22h killing; under 2 real min,,,,same,
+blueprint,2.6.4,Custody as hours,4,4.5,rules,,rule,Home Office Study 104; 6h window to 22h killing; under 2 real min,,,,4.2,
 blueprint,WI-P03,"What is taken at an arrest, and the solicitor",4,4.5,rules,,rule,"PACE 1984 s.22, s.54, s.56",,,,same,
 blueprint,2.6.5,DS Ellis and the four stages,4,4.1,rules,,both,manhunt sign at least one game hour; FF-05,,,,4.5,
 blueprint,2.6.6,Armed response and the dial's police,5,5.4,rules,,both,"Hungerford 1987 timings; 3 of 2,874 operations 1990",,,,same,
@@ -228,14 +228,14 @@ blueprint,WI-P08,"Talking to a constable: threats, lies, a second bribe",1,1.2c,
 blueprint,2.6.9,"Charges, bail and the office searched",4,4.1,rules,,rule,"DESIGN 8, 18; FF-02, FF-04",,,,4.2,
 blueprint,2.6.10,Police after a deed,4,4.1,rules,,both,Reference mechanics M2.8; Home Office and 1990 powers,,,,4.5,
 blueprint,2.6.11,The arrest interview,4,4.2,rules,,both,"Played interview in live talk: lie, stay silent, ask solicitor or blame; records catch lies",,,,same,
-blueprint,RT-13,Ellis's case model,4,4.4,rules,,rule,Charges and talk drive Ellis's four stages; officers say why they call; manhunt knocks doors,,,,same,
+blueprint,RT-13,Ellis's case model,4,4.4,rules,,rule,Charges and talk drive Ellis's four stages; officers say why they call; manhunt knocks doors,,,,4.5,
 blueprint,RT2-02,Attacking the police,4,4.4,rules,,rule,Struck officers know only what they saw; backup comes; killing one starts the long heat,,,,same,
 blueprint,LH-01,Which road a constable's killing takes,4,4.4,rules,,rule,Seen by a knower: immediate manhunt; unseen: the squad's week; hidden bodies searched,,,,same,
 blueprint,LH-02,The squad arrives,4,4.4,rules,,both,HOLMES incident rooms; at least 4 world signs in first game hour,,,,same,
 blueprint,LH-03,"Door to door, men stopped, the reward",4,4.4,rules,,rule,5000 pounds reward; Crimestoppers 1988,,,,same,
 blueprint,LH-04,Everyone who knows anything is leaned on,4,4.4,rules,,rule,Squad visits up to four knowers a day as seen scenes; some sign,,,,same,
 blueprint,LH-05,"The bought men, Ellis and the rivals in the squad's week",4,4.4,rules,,rule,canon police corruption; 200 pounds (GD-07),,,,same,
-blueprint,LH-06,What is enough to charge him,4,4.4,rules,,rule,"1990 forensics, PACE",,,,same,
+blueprint,LH-06,What is enough to charge him,4,4.4,rules,,rule,"1990 forensics, PACE",,,,none needed: Points sum; only the resulting charge is seen,
 blueprint,LH-07,The remand road (every remand in custody),4,4.5,rules,,both,under 2 real min; eight-day remands,,,,same,
 blueprint,LH-08,"The bribe: rare, costly, risky",4,4.4,rules,,rule,canon; Ellis price 800,,,,same,
 blueprint,LH-09,Collapse or trial: the committal and the way back,4,4.1,rules,,both,under 2 real min; Turnbull caution,,,,4.5,
@@ -297,7 +297,7 @@ blueprint,2.13,The escalation dial,5,5.1,rules,,rule,"Town's memory of guns move
 blueprint,RT-12,Escalation dial War trigger,5,5.1,rules,,rule,War only when town learns of a rival-to-rival shooting or many carriers,,,,,
 blueprint,2.14,Each person's temper,1,1.1a,rules,,rule,,"He sees Frank do the same thing to two people, and one shrug it off while the other takes offence.",,,1.1f,
 blueprint,2.14.1,The brain level: rules or AI proposes (pending his decision),1,1.1a,rules,,both,,"He hears the first word of an answer within 2 seconds of Frank speaking, never outside what that person may do.",,,1.1f,
-blueprint,2.14.2,"Each person's condition, stand-in and heir (R12)",2,2.2c,rules,,rule,16 bytes a person,,,,same,
+blueprint,2.14.2,"Each person's condition, stand-in and heir (R12)",2,2.2c,rules,,rule,16 bytes a person,,,,none needed: Record field; its effects are other parts,
 blueprint,2.15.1,Fleet and drivers,3,3.2,rules,,rule,cars 600 to 1200 pounds,,,,,
 blueprint,2.15.2,Ranks and accounts,3,3.13,rules,,rule,1990 cab office research,,,,,
 blueprint,2.15.3,Other firms on the ranks,3,3.13,rules,,rule,DESIGN 5 drive-off,,,,3.19,
@@ -352,7 +352,7 @@ blueprint,5.6.3,Thinking sound and timing,2,2.5c,talk and sound,,rule,2.0 s; Unr
 blueprint,5.7.1,Radio programmes and period songs,3,3.9,talk and sound,,both,his ear,,,,same,
 blueprint,FIT-P09,"Music made for the game, placed in the world",3,3.9,talk and sound,,rule,canon fictional brands; allowlist,,,,same,
 blueprint,5.8.1,Camera rig by state,6,6.8,bodies,,both,"KCD2, GTA V, RDR2 to be measured",,,,same,
-blueprint,5.8.2,Cut scenes,3,3.6,bodies,,rule,"Few short skippable scenes, the ferry shot about 20 s",,,,same,
+blueprint,5.8.2,Cut scenes,3,3.6,bodies,,rule,"Few short skippable scenes, the ferry shot about 20 s",,,,3.7,
 blueprint,5.8.3,Staged scenes in play,3,3.6,bodies,,rule,Talk runs while walking or driving; control rarely taken,,,,same,
 blueprint,GV-06,How a deed is told: restraint and cruelty,2,2.7,bodies,,rule,GTA VI yardstick idea,,,,same,
 blueprint,5.9,Effects,1,1.3b,places and things,,both,,He sees blood from a fight stay on Frank's coat for the rest of the evening.,2.8,,same,
@@ -376,7 +376,7 @@ blueprint,7.3,A week,3,3.8,the whole,,both,7 of 8 panel,,,,same,
 blueprint,7.4,Acts II and III pacing,7,7.2,the whole,,both,RDR2 chapter 2 loses 31.2 points,,,,same,
 blueprint,GD-03,Jobs done out of order and sequence breaks,3,3.14,the whole,,rule,Any job order or route works; nothing ends stuck,,,,,
 blueprint,RT-04,Act transitions and stall paths,7,7.2,the whole,,rule,Refusing or doing nothing still reaches Act II and its sit-down,,,,same,
-blueprint,FIT-F13,Act II's week count and its fail-safe,7,7.2,the whole,,rule,Act II never runs past Garbutt's tea in week 7,,,,same,
+blueprint,FIT-F13,Act II's week count and its fail-safe,7,7.2,the whole,,rule,Act II never runs past Garbutt's tea in week 7,,,,none needed: Hidden week count and fail-safe,
 blueprint,7.5,The hour budget,8,8.2,the whole,,rule,reference games timed hour (owed),,,,,
 blueprint,FIT-F15,What the act hours include,8,8.2,the whole,,rule,Main line about 12 h plus 25 side stories makes about 20 h,,,,,
 blueprint,FIT-F16,Act hours against places and people,8,8.2,the whole,,rule,Each place and named person has enough to carry its share of Act II,,,,,
@@ -389,18 +389,18 @@ blueprint,7.10,Difficulty as assists,8,8.2,the whole,,rule,No difficulty levels;
 blueprint,7.11,Waiting and time skips,3,3.11,the whole,,rule,Shenmue II arrival wake,,,,same,
 blueprint,7.12,Always something to do,3,3.11,the whole,,rule,"By day a fare, debt or person within 30 s",,,,same,
 blueprint,GD-02,Density,3,3.11,the whole,,rule,KCD2 and RDR2 median 6 per busiest view,,,,same,
-blueprint,FIT-F32,Something within 30 s by day,3,3.11,the whole,,rule,Something always within 30 s of walking,,,,same,
+blueprint,FIT-F32,Something within 30 s by day,3,3.11,the whole,,rule,Something always within 30 s of walking,,,,none needed: Bot measure of idle gaps,
 blueprint,7.13,The game clock,1,1.1c,the whole,,rule,,"Fails when a game day lasts other than 48 real minutes, or the story other than 7 game weeks.",,,,
 blueprint,RT-18,Pause and clock,1,1.1c,the whole,,rule,,He sees the clock stop for talk and for pause and for nothing else.,3.3,,1.1f,
 blueprint,RT2-20,The clock in moving talk,1,1.1c,the whole,,rule,,"He sees a passing event break in while Frank talks on the move, though standing talk holds the clock still.",,,1.1f,
-blueprint,CLK-01,The staged first hour against the landing's window,3,3.7,the whole,,rule,Landing hand-over falls 22:00 to 01:00,,,,same,
+blueprint,CLK-01,The staged first hour against the landing's window,3,3.7,the whole,,rule,Landing hand-over falls 22:00 to 01:00,,,,none needed: Timing lint on the first hour,
 blueprint,CLK-02,The hurry wrinkle in clock terms,3,3.1,the whole,,rule,A hurry fare gives 1.5 game hours to the ferry,,,,same,
 blueprint,CLK-03,Routines against walking,1,1.1a,the whole,,rule,,Fails when a person's next routine place is more than about 200 m walk from the last.,,,,
-blueprint,CLK-04,Job windows against the walk to them,3,3.11,the whole,,rule,"Windows at least 4 real min, known 10 min ahead",,,,same,
+blueprint,CLK-04,Job windows against the walk to them,3,3.11,the whole,,rule,"Windows at least 4 real min, known 10 min ahead",,,,"none needed: Limit on job windows, checked by lint",
 blueprint,CLK-05,The evening and the shop day,1,1.1c,the whole,,rule,,"Fails when the evening is not 12 real minutes, the shop day not 17, or dark not 28 of 48.",,,,
 blueprint,CLK-06,Calendar and acts,1,1.1c,the whole,,rule,,"Fails when the calendar does not start 15 October 1990, or the clock stops after 1 December.",,,,
-blueprint,CLK-07,Weekly rhythms,3,3.11,the whole,,rule,"Rent Fridays, dial cools, a rival rung a week, talk fades",,,,same,
-blueprint,7.14,Variety,6,6.4,the whole,,rule,No set piece twice in 30 min; fares carry varied wrinkles,,,,same,
+blueprint,CLK-07,Weekly rhythms,3,3.11,the whole,,rule,"Rent Fridays, dial cools, a rival rung a week, talk fades",,,,none needed: Table of periods and sums,
+blueprint,7.14,Variety,6,6.4,the whole,,rule,No set piece twice in 30 min; fares carry varied wrinkles,,,,"none needed: Repetition limit, checked in logs",
 blueprint,7.15,After the ending,8,8.2,the whole,,rule,"Close and credits, then town plays on; walk-out goes to title",,,,,
 blueprint,GD-04,A second playthrough,8,8.2,the whole,,both,KCD2 1 ending 8 epilogue choices; RDR2 2,,,,8.1,
 blueprint,RT2-21,After the ending and past seven weeks,8,8.2,the whole,,rule,land register 1990,,,,,
@@ -445,10 +445,10 @@ blueprint,8.8,Runtime content guards,2,2.5c,talk and sound,,both,PEGI 18,,,,same
 blueprint,RT-15,Live-talk abuse and off-limits input,2,2.5c,talk and sound,,both,Abuse gets a cold end; out of period gets puzzlement,,,,same,
 blueprint,8.9,Text and language,8,8.3,screens and comfort,,rule,"English only, text in data",,,,,
 blueprint,8.10,Collision and physics,1,1.1c,screens and comfort,,rule,,"He sees Frank shove through a crowded doorway with nothing passing through anything, nobody stuck and nobody launched.",,,1.1f,
-blueprint,8.11.1,Browser build budgets,1,1.2e,screens and comfort,,rule,,"Fails when the browser game on his PC exceeds its set frame time, load time or size limit.",,,same,
+blueprint,8.11.1,Browser build budgets,1,1.2e,screens and comfort,,rule,,"Fails when the browser game on his PC exceeds its set frame time, load time or size limit.",,,none needed: Frame and load budget,
 blueprint,8.11.2,Fixed step and job queue,1,1.1c,screens and comfort,,rule,,Fails when the same inputs at 30 and 144 frames a second give different outcomes.,,,,
 blueprint,8.11.3,Browser save format,1,1.1c,screens and comfort,,rule,,"Fails when a save reloads to a different state, or will not load after a patch.",,,,
-blueprint,8.12.1,What runs where,1,1.2d,screens and comfort,,rule,,Fails when the game will not start or play with the local voice helper switched off.,,,same,
+blueprint,8.12.1,What runs where,1,1.2d,screens and comfort,,rule,,Fails when the game will not start or play with the local voice helper switched off.,,,none needed: Where code runs; player never sees it,
 blueprint,8.12.2,How one line flows,2,2.5c,screens and comfort,,rule,Unreal median 2.02 s,,,,same,
 blueprint,8.12.3,"Watermark, consent and notices",9,9,,,rule,,,,,,Unreal's own or feeds it (see the part of the same name)
 blueprint,9.1,Kiln,9,,,,,,,,,,clothes tool and art pipeline: feeds Unreal
@@ -532,7 +532,7 @@ blueprint,3.1.6,Mickey's past,7,7.1,people and words,,both,"Regulars give two ap
 blueprint,3.1.7,"The story engine: cards, chairs, lapses and signs",3,3.15,people and words,,rule,The director picks ready story cards; missing people get stand-ins; lapses and role changes are told within a game day.,,,,,
 blueprint,RT-01,Act III morning grading,out,out,,,rule,,,,,,"a list of what is left out, or replaced since"
 blueprint,RT-02,Main-story beat content,3,3.6,people and words,,both,Each Act II beat plays as a written scene with at least one choice and one return.,,,,same,
-blueprint,RT2-04,How the ending is chosen,7,7.2,people and words,,rule,"At five on the last day the save decides the ending from firm, books, friendships, rackets known and charges.",,,,same,
+blueprint,RT2-04,How the ending is chosen,7,7.2,people and words,,rule,"At five on the last day the save decides the ending from firm, books, friendships, rackets known and charges.",,,,none needed: Rule over the save; endings are other parts,
 blueprint,RT2-15,The successor's offer and the last day,7,7.2,people and words,,both,A long-serving crewman offers to take over; on the last day Frank calls on up to three people before five.,,,,same,
 blueprint,3.2.1,Principals,3,3.8,people and words,,eye,"Named main cast each with routine, memory and live talk; what the town calls Frank changes as he rises.",,,,same,
 blueprint,3.2.2,The firm's people,2,2.5b,people and words,,both,"Pauline calls fares, Kevin and Terry drive days and nights, Ron is on the door, Sheila keeps the book.",,,,same,
@@ -566,7 +566,7 @@ blueprint,3.6.5,Decision lines,1,stands,talk and sound,,rule,,"He sees Frank ans
 blueprint,3.6.6,Suggested lines,1,stands,talk and sound,,both,,"He sees four suggested lines and Leave on the pad, and can reach every act through them while offline.",,,the night,
 blueprint,3.6.7,AI notice and line report,8,8.3,talk and sound,,rule,EU AI Act Article 50; ER-TALK-07,,,,,
 blueprint,3.6.8,How the player speaks,1,stands,talk and sound,,rule,,"He sees every timer hold while Frank, on foot, types a line, and Frank never speaks aloud.",,,the night,
-blueprint,FIT-F19,Enough shared-line situations live each hour,2,2.5b,talk and sound,,rule,Up to 80 remarks an hour,,,,same,
+blueprint,FIT-F19,Enough shared-line situations live each hour,2,2.5b,talk and sound,,rule,Up to 80 remarks an hour,,,,none needed: Count over the line table,
 blueprint,FIT-L01,"60 street lines for the 12 people seen most, 30 for the rest",2,2.5b,talk and sound,,rule,The twelve people seen most say fresh lines longer than the rest.,,,,same,
 blueprint,3.7,Street happenings,3,3.8,people and words,,both,Under 2 minutes; none twice in 3 real hours,,,,same,
 blueprint,RT-19,Content supply at night and late in Acts II-III,7,7.1,people and words,,rule,Never 5 minutes with nothing new; by day within 30 s,,,,7.7,
@@ -606,10 +606,10 @@ building list,9.11,Reference studies and re-checks,1,stands,rules,,,,Fails when 
 building list,9.12,Design records,1,stands,rules,,,,Fails when something built differs from the design record and nothing says why.,,,,
 building list,INV-32,What to make ahead (before 7 Dec),1,,people and words,,,,,,,,its dates have passed; the pieces and their order replace it
 building list,INV-33,Hours budget,8,8.2,the whole,,,,,,,,
-building list,TP-01,Measured baseline on the prototype (23 Nov),1,,screens and comfort,,,,,,,,exists and is used
-building list,TP-07,Lessons: where the first one-shot lost time,1,,the whole,,,,,,,,exists and is used
+building list,TP-01,Measured baseline on the prototype (23 Nov),1,,screens and comfort,,,,,,,,"exists; a tool or a paper, nothing for a player"
+building list,TP-07,Lessons: where the first one-shot lost time,1,,the whole,,,,,,,,"exists; a tool or a paper, nothing for a player"
 building list,TP-09,Plumbing hour before any story,1,,screens and comfort,,,,,,,,replaced by the seam of 1.1c
-building list,data/content-words.json,"88 gate patterns, prototype-banned words, runtime guard, 20 clauses; Complete; gate patterns equal ContentWord",1,,people and words,,,,,,,,exists and is used
+building list,data/content-words.json,"88 gate patterns, prototype-banned words, runtime guard, 20 clauses; Complete; gate patterns equal ContentWord",1,,people and words,,,,,,,,"exists; a tool or a paper, nothing for a player"
 building list,SM-02,SM-02 The walk to the phone box,1,1.1f,rules,,,,,,,,
 building list,SM-03,"SM-03 ""Nobody saw."" then ""Ada knows.""",1,1.1f,rules,,,,,,,,
 building list,5.12.9,"What is left out of Saltline, and why",out,out,,,,,,,,,"a list of what is left out, or replaced since"
@@ -661,7 +661,7 @@ building list,8.11.1,Browser build budgets,1,1.2e,screens and comfort,,,,"Fails 
 building list,TP-06.1,Budget: frame,1,,screens and comfort,,,,,,,,a rule every piece obeys; a nightly check or reader holds it (1.1c)
 building list,TP-06.3,Budget: draw calls and triangles,1,,screens and comfort,,,,,,,,a rule every piece obeys; a nightly check or reader holds it (1.1c)
 building list,TP-06.4,Budget: load times,1,,screens and comfort,,,,,,,,a rule every piece obeys; a nightly check or reader holds it (1.1c)
-building list,data/map.json,"Roads (15), plots (187), doors (201), name plates (20), lamp columns (93), quay edges, ladders, phone boxes, c",1,,places and things,,,,,,,,exists and is used
+building list,data/map.json,"Roads (15), plots (187), doors (201), name plates (20), lamp columns (93), quay edges, ladders, phone boxes, c",1,,places and things,,,,,,,,exists; comes before a player with 2.9
 building list,5.12.7,Quality presets and dynamic resolution,8,8.1,bodies,,,"RX 6700, 3440 by 1440, 60 fps",,,,,
 building list,8.1.2,Streaming and loading,9,,,,,,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,X2.1a,streets that load as he drives: never tried in any build of ours,2,2.9,contests,,,,,,,,
@@ -685,18 +685,18 @@ building list,TP-02.3,Layer 3: The town,1,1.1a,screens and comfort,,,,,,,,
 building list,TP-02.4,Layer 4: Systems,1,1.1a,screens and comfort,,,,,,,,
 building list,TP-02.5,Layer 5: Presentation,1,1.1c,screens and comfort,,,,,,,,
 building list,TP-02.R,Boundary rules,1,,screens and comfort,,,,,,,,a rule every piece obeys; a nightly check or reader holds it (1.1c)
-building list,TP-03.1,Data: people files,1,,screens and comfort,,,,,,,,exists and is used
-building list,TP-03.2,Data: places,1,,screens and comfort,,,,,,,,exists and is used
-building list,TP-03.3,Data: jobs,1,,screens and comfort,,,,,,,,exists and is used
-building list,TP-03.4,Data: lines,1,,screens and comfort,,,,,,,,exists and is used
-building list,TP-03.5,Data: scenes and happenings,1,,screens and comfort,,,,,,,,exists and is used
+building list,TP-03.1,Data: people files,1,,screens and comfort,,,,,,,,exists; comes before a player with 1.1h
+building list,TP-03.2,Data: places,1,,screens and comfort,,,,,,,,exists; comes before a player with 1.1g
+building list,TP-03.3,Data: jobs,1,,screens and comfort,,,,,,,,exists; comes before a player with 1.1f
+building list,TP-03.4,Data: lines,1,,screens and comfort,,,,,,,,exists; comes before a player with 1.1h
+building list,TP-03.5,Data: scenes and happenings,1,,screens and comfort,,,,,,,,exists; comes before a player with 1.1f
 building list,TP-03.6,Data: the town's memory and Ledger,1,1.1a,screens and comfort,,,,,,,,
 building list,TP-03.7,Data: numbers,1,1.1c,screens and comfort,,,,,,,,
 building list,TP-04,Save system,1,1.1c,screens and comfort,,,,,,,,
 building list,TP-05,Simulation and renderer sharing state,1,1.1c,screens and comfort,,,,,,,,
 building list,G12,One sight and sound map for every watcher; stage-1 touch: S01 light/time; S05 seen and heard by constable,1,1.1a,rules,,,,Fails when a watcher sees Frank in the dark from farther than the light allows.,2.3d,,,
-building list,data/schemas.json,Formats for 14 files and the six still to come; Complete; formats of files to come are by hand,1,,rules,,,,,,,,exists and is used
-building list,data/tools/,"The generators and checkers: check_map 187 checks, validate_data 338 checks; Complete",1,,rules,,,,,,,,exists and is used
+building list,data/schemas.json,Formats for 14 files and the six still to come; Complete; formats of files to come are by hand,1,,rules,,,,,,,,"exists; a tool or a paper, nothing for a player"
+building list,data/tools/,"The generators and checkers: check_map 187 checks, validate_data 338 checks; Complete",1,,rules,,,,,,,,"exists; a tool or a paper, nothing for a player"
 building list,X2.2a,"our town runs inside the joined game: its clock, its sleep, its Frank",out,,,,,,,,,,replaced: nothing is joined to the evening as a system (PLAN 3); its rules are freed instead
 building list,X2.2c,"our town passes the evening's 2,076 cases, so that one set of rules is left",out,,,,,,,,,,replaced: nothing is joined to the evening as a system (PLAN 3); its rules are freed instead
 building list,Z2.2,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
@@ -740,7 +740,7 @@ building list,R18,The same save and the same acts give the same world (changes s
 building list,R22,The record (changes stages 1),1,1.1a,rules,,,,,,,,
 building list,R23,"Saves carry held state across versions (changes stages 1, 3)",1,1.1c,rules,,,,,,,,
 building list,data/tune.json,"917 numbers on the 120 s hour (36 recomputed from older clocks); Partial: 23 numbers owed from footage (guns, ",1,1.1c,rules,,,,,,,,
-building list,data/ties.json,"147 friendships as [a, b, strength, ""place hh:mm days""] with at most three meetings; Complete",1,,rules,,,,,,,,exists and is used
+building list,data/ties.json,"147 friendships as [a, b, strength, ""place hh:mm days""] with at most three meetings; Complete",1,,rules,,,,,,,,exists; comes before a player with 6.3
 building list,2.14.2,"Each person's condition, stand-in and heir (R12)",2,2.2c,rules,,,16 bytes a person,,,,,
 building list,X2.3d,"who told it, and how he knew",1,1.1f,rules,,,,,,,,
 building list,Z2.3,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
@@ -755,9 +755,9 @@ building list,FIT-G1,"The Hook's road plan in metres, the chase loop",2,2.9,plac
 building list,4.5.1,Traffic drivers,2,2.1b,places and things,,,Intelligent Driver Model; 1988-93 law,,,,,
 building list,D19,New places asked for,6,6.2,places and things,,,,,,,,
 building list,INV-22,Named places,6,6.2,places and things,,,,,,,,
-building list,INV-23,The road plan,6,,places and things,,,,,,,,exists and is used
+building list,INV-23,The road plan,6,,places and things,,,,,,,,exists; comes before a player with 2.9
 building list,GV5,"cramped lanes (candidate for its owning pass, DESIGN-QUEUE item 3)",6,6.1,places and things,,,,,,,,
-building list,data/map-topdown.svg,Drawing made from map.json; Complete (generated by tools/render_map.py),1,,places and things,,,,,,,,exists and is used
+building list,data/map-topdown.svg,Drawing made from map.json; Complete (generated by tools/render_map.py),1,,places and things,,,,,,,,"exists; a tool or a paper, nothing for a player"
 building list,X2.4b,91 street lamps and the light for all of it,2,2.9,rules,,,,,,,,
 building list,Z2.4,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y2.4,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,,,,,,trying it and mending: part of every step
@@ -766,9 +766,9 @@ building list,3.2.2,The firm's people,2,2.5b,people and words,,,"Pauline calls f
 building list,INV-02,Firm's people,2,2.5b,people and words,,,,,,,,
 building list,G09,Everyone holds a past and a routine of their own; stage-1 touch: S01 first talk with Sheila and Ron,1,1.1a,rules,,,,He hears a person mention a small fact of their own past that nobody else in the street would say.,,,,
 building list,GV2,"townspeople visibly differing in height, build and age (candidate for its owning pass, DESIGN-QUEUE item 3)",2,2.5d,bodies,,,,,,,,
-building list,data/cast.json,"Index of 119 people, 7 fighter kinds, residents rule, the name ladder (new owner, Nowak, Frank, Frankie); Comp",1,,rules,,,,,,,,exists and is used
-building list,data/people/,"Looks, cards, five-dial temper, regard, keepsQuiet, can_die and fallback_role; 63 invented, 11 the frame's; Co",1,,people and words,,,,,,,,exists and is used
-building list,data/routines.json,"118 weekly routines (all but Frank) on map doors, checked at foot cap 250 m; Complete; Tangs' takeaway has no ",1,,rules,,,,,,,,exists and is used
+building list,data/cast.json,"Index of 119 people, 7 fighter kinds, residents rule, the name ladder (new owner, Nowak, Frank, Frankie); Comp",1,,rules,,,,,,,,exists; comes before a player with 6.3
+building list,data/people/,"Looks, cards, five-dial temper, regard, keepsQuiet, can_die and fallback_role; 63 invented, 11 the frame's; Co",1,,people and words,,,,,,,,exists; comes before a player with 6.3
+building list,data/routines.json,"118 weekly routines (all but Frank) on map doors, checked at foot cap 250 m; Complete; Tangs' takeaway has no ",1,,rules,,,,,,,,exists; comes before a player with 6.3
 building list,data/lines/own-*.json,"Own lines per person: 384 written (Ron, Darren, Father Walsh, June), 1,800 TO WRITE over 51 people; Partial: a",2,2.5b,people and words,,,,,,,,
 building list,X2.5a,"three regulars first: Lee, Julie and Wayne",2,2.5b,contests,,,,,,,,
 building list,X2.5b,"own lines of the twenty-five, about 750",2,2.5b,contests,,,,,,,,
@@ -801,11 +801,11 @@ building list,INV-11,Shared street lines by situation,2,2.5b,people and words,,,
 building list,G02,Overheard talk comes from what people hold; stage-1 touch: S01 schedules; S06/S09 bench and crowd talk (SM-05),1,1.1a,rules,,,,"He hears two people discussing something they really saw, and they fall silent when Frank is named.",,,,
 building list,G23,The street keeps real routines with real ends; stage-1 touch: S01 schedules; S09 crowd,1,1.1a,rules,,,,"He sees Sheila, Ron and Pauline where they are at that hour, whether he comes or not.",3.11,,,
 building list,G26,"Reputation is the town's reading of Frank, per person; stage-1 touch: S06 the deed comes back (2.4.4); 7.7 ris",1,1.2c,rules,,,,"He hears one person call Frank kind and another call him cruel, each from what they know.",,,,
-building list,data/timetables.json,"49 calendar days, 24 dated events, 11 shifts, beat, ferry (two boats), market, match; Complete; open points on",1,,rules,,,,,,,,exists and is used
+building list,data/timetables.json,"49 calendar days, 24 dated events, 11 shifts, beat, ferry (two boats), market, match; Complete; open points on",1,,rules,,,,,,,,exists; comes before a player with 3.11
 building list,data/crowd.json,"12 zones by hour band, 20 events, adult look tables, spawn rule; Partial: every band provisional (24 Nov count",1,1.3a,people and words,,,,,,,,
 building list,data/lines/shared-street.json,"1,322 shared street lines by speaker kind, converted from the cloud week's bank, plus TO WRITE records; Partia",2,2.5b,people and words,,,,,,,,
-building list,data/lines/directions.json,163 landmark direction lines; Complete; old way lines to read once against map.json,3,,people and words,,,,,,,,exists and is used
-building list,data/line-situations.json,"The fixed line table: 60 situations, 5 regards, 5 standings, 10 speaker kinds; Complete",1,,rules,,,,,,,,exists and is used
+building list,data/lines/directions.json,163 landmark direction lines; Complete; old way lines to read once against map.json,3,,people and words,,,,,,,,exists; comes before a player with 3.3
+building list,data/line-situations.json,"The fixed line table: 60 situations, 5 regards, 5 standings, 10 speaker kinds; Complete",1,,rules,,,,,,,,exists; comes before a player with 2.5b
 building list,X2.6b,two sets of shouting become one,2,2.5b,contests,,,,,,,,
 building list,Z2.6,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
 building list,6.6,Controls,8,8.1,screens and comfort,,,"Plays fully by keyboard and mouse, pad or keyboard alone, with rebinding.",,,,,
@@ -816,8 +816,8 @@ building list,2.7.5,"Purses, tills and shops",3,3.2,rules,,,KCD2 shopkeeper memo
 building list,FIT-G8,Prices of what money buys,3,3.2,rules,,,1990 wages and prices (Hansard),,,,,
 building list,4.3.3,Shops and workplaces,3,3.7,places and things,3,,"Hook sheet, KCD2; 1990 hours",,,,,
 building list,5.2.3,Interaction animation,9,,,1,,,,,,,Unreal's own or feeds it (see the part of the same name)
-building list,data/rooms.json,"63 rooms (24 in named places, 17 break-in, 5 rival-base) with locks, prompts, reverb; Complete; six rooms lack",2,,places and things,,,,,,,,exists and is used
-building list,data/places.json,"77 places with hours, 3 fronts, 3 ranks, 3 accounts, 10 hold-ups, bank courier; Complete; no early-closing day",1,,places and things,,,,,,,,exists and is used
+building list,data/rooms.json,"63 rooms (24 in named places, 17 break-in, 5 rival-base) with locks, prompts, reverb; Complete; six rooms lack",2,,places and things,,,,,,,,exists; comes before a player with 6.2
+building list,data/places.json,"77 places with hours, 3 fronts, 3 ranks, 3 accounts, 10 hold-ups, bank courier; Complete; no early-closing day",1,,places and things,,,,,,,,exists; comes before a player with 6.2
 building list,Z2.7,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y2.7,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,,,,,,trying it and mending: part of every step
 building list,N01,The wash at Sheila's count,3,3.2,people and words,,,,,,,,
@@ -846,10 +846,10 @@ building list,G20,"The firm and every business by their name, week and people; s
 building list,R10,Cash is a thing as well as a sum (changes stages 1),1,1.1a,rules,,,,,,,,
 building list,R14,Obligations change hands only by a stated act or a party's condition (changes stages 1),1,,rules,,,,,,,,a rule every piece obeys; a nightly check or reader holds it (1.1c)
 building list,data/fares.json,"40 fare people with 80 rides, wrinkle and Pauline's way; Complete structure; most words TO WRITE",6,6.4,people and words,,,,,,,,
-building list,data-sweep/DATA-SWEEP-2026-11-25.md,"The sweep: 437 blueprint parts classed A 162, B 84, C 84, D 107; the 19 data files in priority order with hour",1,,rules,,,,,,,,exists and is used
-building list,data-sweep/DATA-SWEEP.csv,"One row per part: class, data file, fields, size, source, maker, effort, stale clock, depends_on; Complete",1,,rules,,,,,,,,exists and is used
-building list,economy/ECONOMY-DESIGN-2026-11-26.md,"Cab fare 80p plus £1.10 a mile, drivers keep half, protection £5 to £15, smuggled tobacco £60 a case, loans a ",3,,rules,,,,,,,,exists and is used
-building list,economy/PRICES-WAGES-1990.md,"1990 prices and wages from Parliament's written answers (cigarettes £1.61, petrol £1.86 a gallon, manual worke",3,,rules,,,,,,,,exists and is used
+building list,data-sweep/DATA-SWEEP-2026-11-25.md,"The sweep: 437 blueprint parts classed A 162, B 84, C 84, D 107; the 19 data files in priority order with hour",1,,rules,,,,,,,,"exists; a tool or a paper, nothing for a player"
+building list,data-sweep/DATA-SWEEP.csv,"One row per part: class, data file, fields, size, source, maker, effort, stale clock, depends_on; Complete",1,,rules,,,,,,,,"exists; a tool or a paper, nothing for a player"
+building list,economy/ECONOMY-DESIGN-2026-11-26.md,"Cab fare 80p plus £1.10 a mile, drivers keep half, protection £5 to £15, smuggled tobacco £60 a case, loans a ",3,,rules,,,,,,,,"exists; a tool or a paper, nothing for a player"
+building list,economy/PRICES-WAGES-1990.md,"1990 prices and wages from Parliament's written answers (cigarettes £1.61, petrol £1.86 a gallon, manual worke",3,,rules,,,,,,,,"exists; a tool or a paper, nothing for a player"
 building list,Z2.8,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y2.8,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,,,,,,trying it and mending: part of every step
 building list,S10,The witness's walk,1,1.1f,rules,,,,,,,,
@@ -869,7 +869,7 @@ building list,INV-08,Kept extras,2,2.5d,people and words,,,,,,,,
 building list,INV-25,Phone boxes,3,3.3,places and things,,,,,,,,
 building list,R05,A record is a holder (changes stages 1),1,1.1a,rules,,,,,,,,
 building list,R07,"A witness budget (changes stages 1, 2)",1,1.1a,rules,,,,,,,,
-building list,data/police.json,"Night beat 418.5 s cycle, patrol loop 1,531.7 m, chase, search rules, custody, Ellis, bought officers; Complet",4,,rules,,,,,,,,exists and is used
+building list,data/police.json,"Night beat 418.5 s cycle, patrol loop 1,531.7 m, chase, search rules, custody, Ellis, bought officers; Complet",4,,rules,,,,,,,,exists; comes before a player with 4.2
 building list,SM-08,"SM-08 The beat, learned",2,2.3a,rules,,,,,,,,
 building list,Z2.9,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y2.9,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,,,,,,trying it and mending: part of every step
@@ -912,11 +912,11 @@ building list,TP-10.1,Live voices hookup,2,2.5c,screens and comfort,,,,,,,,
 building list,TP-10.2,Live voices delay budget,2,2.5c,screens and comfort,,,,,,,,
 building list,R01,Talk voices the store and never writes it (changes stages 1),1,,rules,,,,,,,,a rule every piece obeys; a nightly check or reader holds it (1.1c)
 building list,R21,Content is held by meaning (changes stages 1),1,,rules,,,,,,,,a rule every piece obeys; a nightly check or reader holds it (1.1c)
-building list,data/lines/frank.json,58 approved suggested lines and fixed lines of Frank; Complete,1,,people and words,,,,,,,,exists and is used
-building list,ai-brain/BRAIN-SWITCH.md,"Design for two brains behind a switch (AI proposes and rules check, default; rules decide, beside it); Design ",1,,talk and sound,,,,,,,,exists and is used
-building list,"ai-brain/RESULTS.md, VARIANTS.md, SAMPLES.md, REVIEW.md, SUMMARY.md","Five brains over three evenings (15 meetings, 4 player kinds), judged blind: rules-decide 1.8 memorable moment",1,,talk and sound,,,,,,,,exists and is used
-building list,ai-brain/brain_harness.py,The test harness that ran the five variants; Complete,1,,talk and sound,,,,,,,,exists and is used
-building list,ai-brain/inputs/,"The 20 people and their moments, every call's response, metrics; Complete record",1,,talk and sound,,,,,,,,exists and is used
+building list,data/lines/frank.json,58 approved suggested lines and fixed lines of Frank; Complete,1,,people and words,,,,,,,,exists; comes before a player with 1.1d
+building list,ai-brain/BRAIN-SWITCH.md,"Design for two brains behind a switch (AI proposes and rules check, default; rules decide, beside it); Design ",1,,talk and sound,,,,,,,,"exists; a tool or a paper, nothing for a player"
+building list,"ai-brain/RESULTS.md, VARIANTS.md, SAMPLES.md, REVIEW.md, SUMMARY.md","Five brains over three evenings (15 meetings, 4 player kinds), judged blind: rules-decide 1.8 memorable moment",1,,talk and sound,,,,,,,,"exists; a tool or a paper, nothing for a player"
+building list,ai-brain/brain_harness.py,The test harness that ran the five variants; Complete,1,,talk and sound,,,,,,,,"exists; a tool or a paper, nothing for a player"
+building list,ai-brain/inputs/,"The 20 people and their moments, every call's response, metrics; Complete record",1,,talk and sound,,,,,,,,"exists; a tool or a paper, nothing for a player"
 building list,SM-10,SM-10 Talk that holds,2,2.5c,talk and sound,,,,,,,,
 building list,X2.11b,every kind of deed in plain words for the talk; voice and picture share one machine,2,2.5c,rules,,,,,,,,
 building list,Z2.11,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
@@ -939,10 +939,10 @@ building list,AX-07,"Save thumbnails, rotating autosaves and never losing the on
 building list,AX-09,Screen narration of menus,8,8.1,screens and comfort,,,XAG 106,,,,,
 building list,AX-10,"Pause and focus safety (pause on losing focus, alt-tab safe)",1,1.3c,screens and comfort,,,,He sees the game paused and intact after switching to another window in mid-walk and back.,,,,
 building list,D26,Play settings,8,8.1,people and words,,,,,,,,
-building list,INV-19,Ledger texts,1,,people and words,,,,,,,,exists and is used
+building list,INV-19,Ledger texts,1,,people and words,,,,,,,,exists; comes before a player with 3.3
 building list,R08,"The cause is said for the whole game (changes stages 1, 2, 3)",1,,rules,,,,,,,,a rule every piece obeys; a nightly check or reader holds it (1.1c)
-building list,data/paper-map.svg,"The lead's folded paper map, places hidden until known; Complete; marks crowd on Quay Street when all known",3,,rules,,,,,,,,exists and is used
-building list,data/ledger-texts.json,"116 act kinds with truth and the lead's wording, 7 slots, signs, Day book, 31 belief lines, job steps; Complet",1,,rules,,,,,,,,exists and is used
+building list,data/paper-map.svg,"The lead's folded paper map, places hidden until known; Complete; marks crowd on Quay Street when all known",3,,rules,,,,,,,,exists; comes before a player with 3.3
+building list,data/ledger-texts.json,"116 act kinds with truth and the lead's wording, 7 slots, signs, Day book, 31 belief lines, job steps; Complet",1,,rules,,,,,,,,exists; comes before a player with 3.3
 building list,data/ui-text.json,"About 200 prompts with applies_to, 50 key and pad actions, menus, save slots, hints, AI notice, privacy, acces",8,8.1,rules,,,,,,,,
 building list,6.2.8,Claims about secrets (Ledger L7),3,3.3,screens and comfort,,,"Claims about secrets succeed or fail by fit, source and hearer's nerve.",,,,,
 building list,Z2.12,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
@@ -955,7 +955,7 @@ building list,5.3.2,Materials and grime,1,1.3b,places and things,,,,"He sees the
 building list,5.3.4,Shop glass and windows,9,,,,,,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,5.5.3,Street beds and states,1,1.3b,talk and sound,,,,"He hears the street grow quieter as night comes, with the church bell and the ferry horn carrying.",,,,
 building list,INV-29,Sounds,6,6.13,people and words,,,,,,,,
-building list,data/sounds.json,"97 manifest files and 16 step files (117 sounds), mixes, footsteps, reverb for eight room kinds, Cutter FM rad",1,,rules,,,,,,,,exists and is used
+building list,data/sounds.json,"97 manifest files and 16 step files (117 sounds), mixes, footsteps, reverb for eight room kinds, Cutter FM rad",1,,rules,,,,,,,,exists; comes before a player with 1.3b
 building list,Z2.13,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y2.13,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,,,,,,trying it and mending: part of every step
 building list,2.1.4,Weather and hour change who is out,1,1.3b,rules,,,,"He sees rain empty the street as Frank walks, the few still out crowding under shelter.",,,,
@@ -965,7 +965,7 @@ building list,5.3.3,Wet street,1,1.3b,places and things,,,,He sees the wet dark 
 building list,5.4.1,Day exposure and sky,1,1.3b,places and things,,,,"He hears the radio forecast a bright spell, then sees low sun break a dull grey day.",,,,
 building list,5.4.3,"Grade, grain and depth of field",1,1.3b,places and things,,,,"He sees one consistent colour across the game, and Frank turns off depth of field and motion blur.",,,,
 building list,5.5.4,Rain and rooms,1,1.3b,talk and sound,,,,"He hears rain muffle the voices outside, and the sound change as Frank steps through a doorway.",,,,
-building list,data/light-weather.json,"Sun from NOAA equations, 15 Oct to 2 Dec 1990, per-hour light, three weathers, wet roads, lamp pools, grade; C",1,,rules,,,,,,,,exists and is used
+building list,data/light-weather.json,"Sun from NOAA equations, 15 Oct to 2 Dec 1990, per-hour light, three weathers, wet roads, lamp pools, grade; C",1,,rules,,,,,,,,exists; comes before a player with 1.3b
 building list,5.12.1,Wetness on every material,1,1.3b,bodies,,,,"He sees ground under an awning stay dry in rain, and Frank's coat still wet after stepping indoors.",,,,
 building list,5.12.2,"Exposure, tone map and grade for a grey British October",1,1.3b,bodies,,,,"He sees a cool grey day, glare when the sun breaks, and at night dark between the lamps.",,,,
 building list,5.12.3,The puddle ground and its reflections,1,1.3b,bodies,,,,He sees puddles mirror the lamps as Frank passes; only if the look test holds.,1.3b or Unreal,,,
@@ -1023,7 +1023,7 @@ building list,1.2.10,Taking a parked car,2,2.1a,contests,,,GTA VI two ways in (l
 building list,GV-01,"The boot, seen",2,2.3c,contests,,,GTA VI yardstick,,,,,
 building list,4.6.1,Car designs,2,2.1b,places and things,,,Makes-free silhouette check,,,,,
 building list,GV8,"cars with alarms or steering locks harder to take (candidate for its owning pass, DESIGN-QUEUE item 3)",2,2.1a,contests,,,,,,,,
-building list,data/vehicles.json,"5 fictional makes, 11 models, 8 colours, firm fleet (18), other firm (10), patrol cars, special vehicles; Comp",2,,rules,,,,,,,,exists and is used
+building list,data/vehicles.json,"5 fictional makes, 11 models, 8 colours, firm fleet (18), other firm (10), patrol cars, special vehicles; Comp",2,,rules,,,,,,,,exists; comes before a player with 2.1b
 building list,X3.2a,five parked makes can be driven (their owners' walk to report is 2.5.1's),2,2.1b,people and words,,,,,,,,
 building list,Z3.2,trying it with fresh players and mending what they name,5,,mending,,,,,,,,trying it and mending: part of every step
 building list,X3.2b,a moving car stopped by standing in its way; a ride hidden in the back of a van,2,2.1b,people and words,,,,,,,,
@@ -1098,9 +1098,9 @@ building list,CS-15,Frank losing,2,2.2b,contests,,,,,,,,
 building list,CS-17,How the street reads a fight,2,2.7,contests,,,"Hears how he fought come back in talk; manner changes reading, service, fear and the paper.",,,,,
 building list,G19,"One body and deed table for every harm, to people and things; stage-1 touch: S08 first fight (cited parts S05/",2,2.8,rules,,,"Every blow, takedown, drowning, vehicle strike and damaged thing shows its effect and is remembered until healed or mended.",,,,,
 building list,GV1,"hearing a shout or scuffle and going to find it (candidate for its owning pass, DESIGN-QUEUE item 3)",2,2.8,places and things,,,,,,,,
-building list,combat/COMBAT-SYSTEM.md,"CS-01 to CS-30, body zones, weapons, stealth, consequences; replaces named blueprint parts; Complete on paper;",1,,contests,,,,,,,,exists and is used
-building list,combat/SIM/combat_sim.py,Seeded Python fight and stealth simulator; reproduces results.json byte for byte (about 25 s); carefully-playe,1,,contests,,,,,,,,exists and is used
-building list,"combat/CENSUS.md, CENSUS-BLIND.md, census-work/, RESEARCH.md, rev1-work/, tests-work/, TESTS.md, REVISION-1.md, METHOD.md, RULINGS-TO-REVISIT.md, SUMMARY.md","The 30 question census against GTA, RDR2 and KCD2 (miss rate 19%, target 5% missed), research on law and wound",1,,contests,,,,,,,,exists and is used
+building list,combat/COMBAT-SYSTEM.md,"CS-01 to CS-30, body zones, weapons, stealth, consequences; replaces named blueprint parts; Complete on paper;",1,,contests,,,,,,,,"exists; a tool or a paper, nothing for a player"
+building list,combat/SIM/combat_sim.py,Seeded Python fight and stealth simulator; reproduces results.json byte for byte (about 25 s); carefully-playe,1,,contests,,,,,,,,"exists; a tool or a paper, nothing for a player"
+building list,"combat/CENSUS.md, CENSUS-BLIND.md, census-work/, RESEARCH.md, rev1-work/, tests-work/, TESTS.md, REVISION-1.md, METHOD.md, RULINGS-TO-REVISIT.md, SUMMARY.md","The 30 question census against GTA, RDR2 and KCD2 (miss rate 19%, target 5% missed), research on law and wound",1,,contests,,,,,,,,"exists; a tool or a paper, nothing for a player"
 building list,6.11.4,The fight ring,2,2.10,screens and comfort,,,"Simulator results.json, within 5 points",,,,,
 building list,Z3.6,trying it with fresh players and mending what they name,5,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y3.6,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",5,,mending,,,,,,,,trying it and mending: part of every step
@@ -1311,7 +1311,7 @@ building list,INV-16,Street happenings,7,7.1,people and words,,,,,,,7.7,
 building list,INV-20,Letters and notes,3,3.3,people and words,,,,,,,,
 building list,INV-21,The paper,3,3.11,people and words,,,,,,,,
 building list,GV4,"a weather or shipping forecast to plan a job around (candidate for its owning pass, DESIGN-QUEUE item 3)",3,3.9,rules,,,,,,,,
-building list,data/letters-and-print.json,"6 brands, 14 issues of the paper, 35 letters, 60 fascias and posters; Complete; beat-dependent letters carry s",3,,rules,,,,,,,,exists and is used
+building list,data/letters-and-print.json,"6 brands, 14 issues of the paper, 35 letters, 60 fascias and posters; Complete; beat-dependent letters carry s",3,,rules,,,,,,,,exists; comes before a player with 3.3
 building list,data/happenings.json,"63 street happenings (8 kinds) and 9 rival moves, with beats; Complete structure; words TO WRITE",3,3.8,rules,,,,,,,,
 building list,X4.5a,twenty happenings of the first week on the street,3,3.8,places and things,,,,,,,,
 building list,Z4.5,trying it with fresh players and mending what they name,7,,mending,,,,,,,,trying it and mending: part of every step
@@ -1374,7 +1374,7 @@ building list,7.5,The hour budget,8,8.2,the whole,,,reference games timed hour (
 building list,FIT-F15,What the act hours include (side stories inside the main story's about 20 h),8,8.2,the whole,,,Main line about 12 h plus 25 side stories makes about 20 h,,,,,
 building list,FIT-F16,Act hours against places and people,8,8.2,the whole,,,Each place and named person has enough to carry its share of Act II,,,,,
 building list,"data/jobs/, second group","24 files at act 2 rung 2 (ferry_rank, ron_lessons, danny_visit, five_mornings, garbutt_meeting, protection_rou",7,7.1,rules,,,,,,,6.4,
-building list,economy/economy_run.py,"Python simulation: four play styles, 13 game weeks, 300 runs each (nobody rich by week 3, no shop shuts withou",3,,rules,,,,,,,,exists and is used
+building list,economy/economy_run.py,"Python simulation: four play styles, 13 game weeks, 300 runs each (nobody rich by week 3, no shop shuts withou",3,,rules,,,,,,,,"exists; a tool or a paper, nothing for a player"
 building list,3.1.7,"The story engine: cards, chairs, lapses and signs",3,3.15,people and words,,,The director picks ready story cards; missing people get stand-ins; lapses and role changes are told within a game day.,,,,,
 building list,X5.1a,"weeks two to seven as rules and words, run by a program and read on a page",7,7.1,people and words,,,,,,,7.2,
 building list,X5.1b,the last week's old job files and letters written anew after story round three,7,7.1,people and words,,,,,,,7.2,

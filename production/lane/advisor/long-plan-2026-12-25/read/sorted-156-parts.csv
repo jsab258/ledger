@@ -1,0 +1,157 @@
+id,picture,item,reason
+1.1.5,yes,2.3a,
+FIT-G4,yes,2.2e,
+1.2.8,yes,3.1,
+1.2.9,yes,2.1b,
+1.2.11,yes,2.1b,
+GV-01,yes,2.3c,
+GV-03,yes,3.3,
+FIT-G2,yes,2.1d,
+FIT-F05,no,,"Bot measurement of wreck rate, not a thing played"
+1.3.4,yes,2.2a,"Stare, square-up and shove are the fight model in picture"
+1.3.6,yes,2.2a,
+1.3.9,yes,1.2b,
+CS-17,yes,2.7,
+CS-19,yes,4.2,Arrest and charge are met with the constable
+CS-20,yes,2.2d,
+CS-21,yes,5.2,
+CS-24,yes,2.2a,
+CS-27,yes,2.2c,
+CS-28,yes,2.2a,
+CS-29,yes,2.2a,
+CS-30,yes,2.2a,
+CS-32,yes,2.2a,
+CS-33,yes,2.2b,Searching a downed body is played there
+CS-35,yes,2.2a,
+CS-41,yes,5.4,
+CS-42,yes,5.4,
+CS-43,yes,5.4,
+CS-44,yes,5.4,
+RT-09,no,,Removes a limit; nothing separate to make
+RT2-12,yes,2.2c,
+RT2-13,yes,2.2b,
+WI-P15,yes,2.2a,
+RT2-14,yes,5.3,
+FIT-P17,yes,2.2a,
+FIT-P18,yes,2.2a,
+1.4.4,yes,2.8,
+RT2-22,yes,2.2e,
+FIT-G3,yes,2.1c,
+FIT-F03,no,,Distance threshold; the lost chase belongs to other parts
+FIT-F04,no,,Measurement against other games
+DP5-C01,no,,Absence of a timer; nothing to show
+DP5-C02,no,,"Target chase lengths, checked by bots"
+WI-P10,yes,2.2e,
+1.6.1,yes,2.3a,
+1.6.3,yes,2.3c,
+1.6.7,yes,2.3c,Carrying and hiding things is played there
+1.6.8,yes,1.2a,
+1.6.9,yes,2.3c,
+1.6.11,yes,2.3a,
+1.6.12,yes,2.3a,
+1.6.13,yes,2.4a,
+WI-P05,yes,2.4a,
+1.6.14,yes,2.4c,
+1.6.15,yes,2.4a,
+WI-P12,yes,2.4a,
+1.7.2,yes,5.2,
+RT-08,yes,5.2,
+4.1.4,yes,2.9,
+GD-01,no,,"Travel time band, checked by timing bots"
+FIT-G1,yes,2.9,
+4.2.4,yes,3.7,
+GV-04,yes,6.2,
+FIT-P34,yes,6.2,
+FIT-P52,yes,2.3c,
+4.5.1,yes,2.1b,
+6.2.2,yes,3.3,
+6.2.7,yes,3.3,
+6.2.8,yes,2.4b,"Told lies and reactions, not the book"
+2.1.2,yes,6.8,
+2.1.6,yes,3.11,
+FIT-G9,yes,6.8,
+FIT-G10,yes,3.11,
+WI-P09,yes,2.3b,
+2.2.6,yes,2.3a,
+2.4.5,yes,3.11,
+2.5.2,yes,2.4a,
+2.5.4,yes,2.8,
+2.5.5,yes,2.8,Traces and marks on the town
+RT2-10,yes,2.8,
+2.6.2,yes,4.2,
+2.6.4,yes,4.2,Custody is played there
+WI-P03,yes,4.5,
+2.6.7,yes,2.1d,
+RT-13,yes,4.5,Ellis and her four stages
+RT2-02,yes,4.4,
+LH-01,yes,4.4,
+LH-03,yes,4.4,
+LH-04,yes,4.4,
+LH-05,yes,4.4,
+LH-06,no,,Points sum; only the resulting charge is seen
+LH-08,yes,4.4,
+LH-10,yes,4.4,
+LH-11,yes,4.4,
+LH-13,yes,4.4,
+LH-15,yes,4.4,
+RT2-17,yes,5.4,
+2.7.6,yes,2.3c,
+2.9.2,yes,3.8,
+2.11.1,yes,5.2,
+2.11.3,yes,5.2,
+WI-P14,yes,5.2,
+2.11.4,yes,5.2,
+RT-07,yes,2.4b,
+2.14.2,no,,Record field; its effects are other parts
+WI-P04,yes,4.5,
+RT2-05,yes,2.2c,
+WI-P02,yes,2.2c,
+2.18,yes,2.2c,
+5.5.6,yes,2.2a,
+5.6.3,yes,2.5c,
+FIT-P09,yes,3.9,
+5.8.2,yes,3.7,Ferry shot belongs to the landing and first hour
+5.8.3,yes,3.6,
+GV-06,yes,2.7,
+5.12.7,yes,8.1,
+RT-04,yes,7.2,
+FIT-F13,no,,Hidden week count and fail-safe
+7.9,yes,3.11,
+7.11,yes,3.11,
+7.12,yes,3.11,
+GD-02,yes,3.11,
+FIT-F32,no,,Bot measure of idle gaps
+CLK-01,no,,Timing lint on the first hour
+CLK-02,yes,3.1,
+CLK-04,no,,"Limit on job windows, checked by lint"
+CLK-07,no,,Table of periods and sums
+7.14,no,,"Repetition limit, checked in logs"
+8.3.1,yes,8.1,
+8.4.1,yes,8.1,
+AX-02,yes,8.1,
+AX-03,yes,8.1,
+AX-04,yes,8.1,
+AX-05,yes,8.1,
+AX-06,yes,8.1,
+AX-07,yes,8.1,
+AX-08,yes,8.1,
+AX-09,yes,8.1,
+8.11.1,no,,Frame and load budget
+8.12.1,no,,Where code runs; player never sees it
+8.12.2,yes,2.5c,
+7.18-FF,yes,3.11,
+G05,yes,2.4b,
+G10,yes,5.2,
+G16,yes,4.5,
+G25,yes,3.4,
+RT2-04,no,,Rule over the save; endings are other parts
+3.2.5,yes,3.8,
+FIT-G7,yes,6.12,
+FIT-F20,yes,3.1,
+3.5.2,yes,3.8,
+3.5.6,yes,3.4,
+RT-03,yes,6.4,
+3.6.2,yes,2.5c,
+FIT-F19,no,,Count over the line table
+FIT-L01,yes,none,No piece writes 60 own street lines each for the twelve
+FIT-G6,yes,3.8,
