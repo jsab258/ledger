@@ -95,6 +95,8 @@ Asked where two or more of their deeds had met, all three named it unprompted by
 
 A spree of twelve deeds on one evening, what each one adds under the new rule: 30 29 36 35 31 25 23 19 19 17 12 16. In trial 13's small town the tenth had added nothing. So the queue empties, a spree stays dear, and matters still cross when he earns well. A model of a model: 1.1 a must show the same on the real rules.
 
+*All rules for heads together* (weeks7b.mjs, asked by critic G2): three evenings and three noons a week kept for the story's dated cards, waiting people come together, no kind of head again within seven days. Ten deeds a week: 42 heads, longest wait 4.7 days, 4.6 of 70 deeds still open at the end, 70 of 100 heads in week 7 changed by another matter; repeats within a week 53 of 100 with four kinds of head, 21 with eight, 4 with twelve. Twenty deeds: 51 heads, 5.2 days, 11 of 140 open. A spree, what each deed adds: 32 30 32 26 23 19 20 20 18 23 22 16.
+
 *To trial 11, two Franks:* the same week with a Frank who brings the car back, leans on the blackmailer and goes to the others first differs from the paying one in 28 of 46 entries, and he can pay the rent; refusing and staying away part too little from each other (12 of 50), a fault to mend.
 
 ## B. The ways, and what the tests do to them

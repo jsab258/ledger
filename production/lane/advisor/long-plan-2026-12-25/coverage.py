@@ -103,7 +103,10 @@ def lane(i,w):
     return 'rules'
 for r in R:
     r['line']=lane(r['id'],r['what']) if r['step'] not in('out','9','?') else ''
-w=csv.DictWriter(open(H+'/COVERAGE.csv','w',encoding='utf-8',newline=''),['list','id','what','step','item','line','begun','made','reason']); w.writeheader(); w.writerows(R)
+BAR={x['id']:x for x in P}
+for r in R: # proof: what can fail, or the moment in which a player meets it, from the blueprint's own bar; seen: the build in which a stranger met it. No step closes with an empty cell.
+    x=BAR.get(r['id']); r['proof']='' if not x or r['step'] in('9','out') else ({'rule':'check','eye':'moment','both':'check and moment'}[way(x)]+': '+(x['bar'] if x['bar'].strip().lower() not in('','none','-') else x['does'])[:140]); r['seen']='the night' if r['item']=='stands' else ''
+w=csv.DictWriter(open(H+'/COVERAGE.csv','w',encoding='utf-8',newline=''),['list','id','what','step','item','line','begun','made','proof','seen','reason']); w.writeheader(); w.writerows(R)
 print('blueprint parts',len(P),'; building list rows',len(R)-len(P),'; without a place:',miss)
 for l in('blueprint','building list'): print(l,dict(sorted(collections.Counter(r['step'] for r in R if r['list']==l).items())))
 c=collections.defaultdict(collections.Counter)
