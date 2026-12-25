@@ -277,3 +277,15 @@ His idea of 12:56 today: the new views of the night street drawn on this PC as w
 3. His verdicts of 22 December: Gemini draws well, ChatGPT's own drawings are "ugly" (grit, rust, soaked road), ChatGPT relights well.
 4. No PyTorch for this card's family on Windows (9 November): the Vulkan program is the way.
 Blueprint: 5.10 (art direction; its Hook sheet is replaced by his four pictures of 22 December), 5.4.2 (night), in lane-2026-11, production/lane/blueprint/BLUEPRINT-05-looks-sound.md.
+
+## mend (job 26, 25 December)
+
+Takes over the night at the window from "evening". Block "evening" above binds you too. Besides:
+1. His ruling of 24 December, 22:05: whoever he talks to answers live, out of memory, character and his words; written lines are for openings, for what the town says unasked and for what comes too late. The rules decide what happened, the live voice only says it (canon). Until 24 December 3 of 78 live answers were untrue. The question before the first talk stays (24 September: an AI notice, and a way to report a line).
+2. Typed sentences on the written lines: 75 of 100 answered fittingly on 24 December; more patterns brought little and cost 13 points in one day. So mend kinds of mistakes, not single sentences: who is meant, what is asked, an offer, a joke. One sentence never lays a hand on anybody, and two possible meanings get "You what?".
+3. What a man does with a thing in his hand is a row in a table, not code for each thing: BLUEPRINT-01 1.6.8 (each kind names the acts it allows on each kind of target, with time, noise and mark). Doing something with a thing nobody meant for it is what real players try most (17 of 60 attempts: ..\tinker\HABITS.md, habits 1 and 3).
+4. Every deed of weight is said to his face within a day (BLUEPRINT-02 2.4.4); neighbours usually report damage in their own street (18 December); a threat stops the report, never the talk (3 October).
+5. A hint comes only when he hesitates, once, never two within twelve seconds (BLUEPRINT-06 6.5). Never five minutes empty (BLUEPRINT-07 7.12).
+6. Not to be touched, because players loved it: the list "Not to be touched" in NOTES.md, and from outside1: the constable's notebook and the blood on the cuff, the three faces after the crash, handing over the watch, Rita's boards, Ron's flowers, Ada getting up when he knocks, the last pages and the paper.
+7. Buttons: BP/data/verbs.json and controls/CHANGE-2026-12-25.md; L3 runs only while it is held.
+Blueprint: 1.6.8, 2.4.4, 3.6.5, 3.6.6, 6.5, 7.12, in lane-2026-11, production/lane/blueprint.
