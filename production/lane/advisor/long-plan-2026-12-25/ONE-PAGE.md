@@ -1,6 +1,6 @@
 # LEDGER: the plan in short
 
-(Second version, 25 December 2026, 18:45. He read the first one: "honestly it's hard to read. What is it trying to say? I thought we were writing a plan. Highly doubt your timeline." The first version is kept beside this one. The long plan with everything behind it is PLAN.md.)
+25 December 2026, second version. The long plan behind it: PLAN.md.
 
 **In one sentence:** we stop making separate demos and grow the one night you already play, day by day, until it is the whole game.
 
@@ -20,9 +20,13 @@
 | 8 | Play all seven weeks from start to end; we mend what you find. |
 | 9 | Hand everything over to Unreal. |
 
+**Why this way.** A small test town ran the same week of five crimes in several ways, read by people who did not know which was which. Where people only talked about the crimes, the wish to read the next day was 3 to 7 of 10. Where they did something about them, 6 to 8. It beat seven other ways, among them: many demos joined at the end (they do not know each other), everything at once (that was November), and writing every reaction by hand (never enough for any crime against anybody).
+
 **How each step is made.** The people's behaviour is written and tested as text first, because that is cheap. Then it goes into the game. Two test players play it, you play it, it is mended once, the next begins.
 
 **Time.** Only step 1 has a date: mid-January if the guess of its cost holds, end of January if it costs double. The earlier "33 to 42 weeks" was a sum of guesses. In December rules cost about 1.4 times the guess, looks and feel about five times. After the first part of step 1 there is a real number, and the rest is worked out anew from it.
+
+**What nobody knows yet.** Whether two people handing something over can look right in our game: our weakest spot, so it comes first. Whether what grips as text grips with the pad in the hand. Whether the chase is fun.
 
 **Yours to decide**
 1. This way: yes or no.
