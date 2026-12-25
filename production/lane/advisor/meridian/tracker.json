@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-25T19:29+01:00",
+ "updated": "2026-12-25T19:31+01:00",
  "headline": "The line stands at the first of six stations, the evening. The night at the window is built; two players from outside are playing it now, then it is mended once and comes to you.",
  "jobs": [
   {
@@ -15,6 +15,17 @@
    ],
    "name": "Two players from outside",
    "what": "One after the other they play the finished night, told nothing. The first is through: he would start another night at once, and found nothing in the town can be picked up. After the second it is mended once, then you play."
+  },
+  {
+   "where": "pc",
+   "state": "running",
+   "at": "2026-12-25T19:32",
+   "steps": [
+    "1.1",
+    "1.3"
+   ],
+   "name": "The night at the window, mended once",
+   "what": "By the lists of the last three players, worst first: your own sentences misheard, things in the street that cannot be picked up, deeds nobody mentions. Then one more player from outside, with people answering live, and then you."
   },
   {
    "where": "pc",
