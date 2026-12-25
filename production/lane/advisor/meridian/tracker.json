@@ -1,7 +1,7 @@
 {
  "shape": 2,
- "updated": "2026-12-25T01:39+01:00",
- "headline": "The line stands at the first of six stations, the evening. From tonight one run owns the whole game, as with the driving; every other session hands over and ends.",
+ "updated": "2026-12-25T07:29+01:00",
+ "headline": "The line stands at the first of six stations, the evening. Since four this morning one run owns the whole game, as with the driving.",
  "jobs": [
   {
    "where": "pc",
@@ -13,11 +13,11 @@
   },
   {
    "where": "pc",
-   "state": "running",
-   "at": "2026-12-24T22:12",
+   "state": "done",
+   "at": "2026-12-25T04:22",
    "steps": [],
    "name": "People answer live",
-   "what": "Whoever you talk to answers live, out of what this person knows, feels and has just heard. Sonnet 5.6 finds the words, the rules decide. Speed first: in November it took two and a half seconds."
+   "what": "Whoever you talk to answers out of what this person knows, feels and has just heard, in about two seconds. 3 of 78 statements were untrue. It is in the build of the one run."
   },
   {
    "where": "pc",
@@ -29,11 +29,11 @@
   },
   {
    "where": "pc",
-   "state": "running",
-   "at": "2026-12-24T22:03",
+   "state": "stopped",
+   "at": "2026-12-25T04:22",
    "steps": [],
    "name": "Movement",
-   "what": "Brought forward from Saturday after your words tonight: walking, talking, hands that hold and give things, blows and falls, in and out of the car. Frank first."
+   "what": "Handed over to the one run: walking, blows and falls, in and out of the car. Nobody has judged it yet."
   },
   {
    "where": "pc",
@@ -71,21 +71,21 @@
   },
   {
    "where": "pc",
-   "state": "running",
-   "at": "2026-12-25T00:41",
+   "state": "stopped",
+   "at": "2026-12-25T04:22",
    "steps": [],
    "name": "The evening's own lines, written anew",
-   "what": "Openings, the radio, talk nobody asked for, and Frank's own words, so that you get each at first sight."
+   "what": "What was ready is in the build of the one run: openings, the radio, talk nobody asked for."
   },
   {
    "where": "pc",
-   "state": "waiting",
-   "wait": "after the voices, tonight at about two",
+   "state": "running",
    "steps": [
     "1.2"
    ],
    "name": "Voices, second round",
-   "what": "New voices for Mr Peart, the constable and Danny on a small page for Friday morning; the rest of the lines recorded."
+   "what": "New voices for Mr Peart, the constable and Danny lie with you. The three are recorded as soon as you have picked.",
+   "at": "2026-12-25T02:17"
   },
   {
    "where": "cloud",
@@ -147,43 +147,35 @@
   },
   {
    "where": "pc",
-   "state": "running",
-   "steps": [
-    "1.1"
-   ],
+   "state": "done",
+   "steps": [],
    "name": "The night at the window",
-   "what": "It runs from Wednesday seven to Thursday nine: the window, the witness, the constable, the morning after. A first build for tonight is frozen. Next: it still stumbles now and then while walking.",
-   "at": "2026-12-24T10:04"
+   "what": "Handed over at four with everything it had built. The one run goes on from there.",
+   "at": "2026-12-25T04:22"
   },
   {
    "where": "pc",
-   "state": "running",
-   "steps": [
-    "1.6"
-   ],
+   "state": "stopped",
+   "steps": [],
    "name": "Clothes with Kiln",
-   "what": "Frank's jacket stands in the game, better cut than today's by its maker's own eye. The torn lapel while walking is mended; blind judging is still to come.",
-   "at": "2026-12-24T10:04"
+   "what": "Handed over to the one run. Frank's jacket stands in the game; nobody has judged it blind yet.",
+   "at": "2026-12-25T04:22"
   },
   {
    "where": "pc",
-   "state": "running",
-   "steps": [
-    "1.2"
-   ],
+   "state": "stopped",
+   "steps": [],
    "name": "Seven people",
-   "what": "Ada and Mr Peart are finished. Rita, Jason, Danny, Brenda and Pauline are being judged and mended. Ada and Danny come a second time by their approved sheets; you pick.",
-   "at": "2026-12-24T10:04"
+   "what": "Seven bodies handed over to the one run. Brenda does not look like her sheet yet and is still to be made anew.",
+   "at": "2026-12-25T04:22"
   },
   {
    "where": "pc",
-   "state": "running",
-   "steps": [
-    "1.2"
-   ],
+   "state": "done",
+   "steps": [],
    "name": "Voices",
-   "what": "You chose. Eight people are settled and are being recorded. Mr Peart gets new voices, they sounded like a woman; the constable and Danny get new ones to compare, because they share a speaker with Ron and Darren.",
-   "at": "2026-12-24T10:04"
+   "what": "Eight people have a file for every written line, about three thousand. Nobody has listened to them yet.",
+   "at": "2026-12-25T06:25"
   },
   {
    "where": "pc",
@@ -197,13 +189,15 @@
   },
   {
    "where": "pc",
-   "state": "waiting",
-   "wait": "for the last parts tonight, starts at four",
+   "state": "running",
    "steps": [
-    "1.3"
+    "1.1",
+    "1.3",
+    "1.6"
    ],
    "name": "The evening, one run that owns the whole game",
-   "what": "One page of order, one session, twenty hours at least, like the driving: picture, movement, people, talk, car and sound in one hand, the worst first. Everybody else hands over tonight and ends."
+   "what": "One session, one page of order, at most fourteen hours: the night at the window first. Every build is played by somebody who knows nothing, and the worst is mended first. The first of them played this morning; his list is being worked on.",
+   "at": "2026-12-25T04:00"
   },
   {
    "where": "pc",
@@ -389,7 +383,7 @@
     {
      "id": "1.3",
      "order": 6,
-     "state": "next",
+     "state": "running",
      "name": "The evening, from five to a quarter past five",
      "plays": "All of it: two fares, Darren, Danny's twenty pounds, the last fare, Sheila's count, eighteen or short.",
      "parts": [
