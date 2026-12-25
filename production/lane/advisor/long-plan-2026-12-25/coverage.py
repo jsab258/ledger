@@ -75,6 +75,12 @@ for x in csv.DictReader(open(N,encoding='utf-8')):
     if s=='out': w=w or x['out_reason'] or OUT['OUT-*']
     if s is None: miss.append(i)
     R.append(dict(list='building list',id=i,what=x['what'][:110],step=s or '?',made='',reason=w))
+ITEM={m['id']:m['item'] for m in csv.DictReader(open(H+'/read/item-map.csv',encoding='utf-8'))}; IT={i['item']:i for i in csv.DictReader(open(H+'/ITEMS.csv',encoding='utf-8'))}
+for r in R: # a part goes where the piece of work goes that makes it (sorted by a fresh session on 25 December, doubtful ones by hand); a row of the building list that is a part, or adds to one, follows it
+    k=ITEM.get(r['id']) or ITEM.get(r['id'].split('+')[0]); r['item']=''
+    if k and r['step'] not in('out','9'):
+        r['item']=k; r['step']='1' if k=='stands' else k.split('.')[0]
+        if k=='out': r['reason']='a list of what is left out, or replaced since'
 for r in R: r['begun']=BEGUN.get(r['id'].split('+')[0],'')
 # LANE: which line of the step's work makes it; PRICE: points that line has in that step (PLAN 9). A row in a line without points stops the program.
 LN=[('mending',r'^[YZ]\d'),('the whole',r'^(X2\.19b|7\.(?!8)|GD-|CLK|RT-04$|RT-18$|FIT-F1[356]|FIT-F32|RT2-2[01]$|G24$|G27$|G28$|G29$|G3|TP-07|INV-33|X5\.1[78]|X5\.2|C13)'),
@@ -87,17 +93,9 @@ def lane(i,w):
     for n,r in LN:
         if re.match(r,i): return n
     return 'rules'
-PRICE={'1':dict(zip(['rules','contests','bodies','people and words','talk and sound','places and things','screens and comfort','the whole'],[19,10,12,4,5,16,3,4])),
-'2':dict(zip(['rules','contests','bodies','people and words','talk and sound','places and things','screens and comfort','the whole'],[5,54,10,14,13,3,2,8])),
-'3':dict(zip(['rules','contests','bodies','people and words','talk and sound','places and things','screens and comfort','the whole'],[8,5,8,35,7,14,8,12])),
-'4':dict(zip(['rules','contests','bodies','people and words','talk and sound','places and things','screens and comfort','the whole'],[8,7,2,8,2,5,1,4])),
-'5':dict(zip(['rules','contests','bodies','people and words','talk and sound','places and things','screens and comfort','the whole'],[8,36,4,4,3,4,0,5])),
-'6':dict(zip(['rules','contests','bodies','people and words','talk and sound','places and things','screens and comfort','the whole'],[2,0,12,48,8,47,0,8])),
-'7':dict(zip(['rules','contests','bodies','people and words','talk and sound','places and things','screens and comfort','the whole'],[0,0,4,65,12,6,0,8])),
-'8':dict(zip(['rules','contests','bodies','people and words','talk and sound','places and things','screens and comfort','the whole'],[2,1,0,1,1,0,13,36]))}
 for r in R:
     r['line']=lane(r['id'],r['what']) if r['step'] not in('out','9','?') else ''
-w=csv.DictWriter(open(H+'/COVERAGE.csv','w',encoding='utf-8',newline=''),['list','id','what','step','line','begun','made','reason']); w.writeheader(); w.writerows(R)
+w=csv.DictWriter(open(H+'/COVERAGE.csv','w',encoding='utf-8',newline=''),['list','id','what','step','item','line','begun','made','reason']); w.writeheader(); w.writerows(R)
 print('blueprint parts',len(P),'; building list rows',len(R)-len(P),'; without a place:',miss)
 for l in('blueprint','building list'): print(l,dict(sorted(collections.Counter(r['step'] for r in R if r['list']==l).items())))
 c=collections.defaultdict(collections.Counter)
@@ -111,7 +109,9 @@ print('placed only by the old plan:',left)
 Q=collections.defaultdict(collections.Counter)
 for r in R:
     if r['line']: Q[r['step']][r['line']]+=1
-print('\nrows and points, step by step:')
-for s in sorted(Q): print(s,'sum',sum(PRICE[s].values()),'; '.join(f'{n} {Q[s][n]}/{PRICE[s].get(n,"mending")}' for n in ['rules','contests','bodies','people and words','talk and sound','places and things','screens and comfort','the whole','mending'] if Q[s][n] or PRICE[s].get(n)))
-bad=[(s,n,Q[s][n]) for s in Q for n in Q[s] if n!='mending' and not PRICE[s].get(n)]; print('rows in a line without points:',bad)
-for s,n,k in bad: print(s,n,[r['id']+' '+r['what'][:30] for r in R if r['step']==s and r['line']==n][:12])
+N=collections.Counter(r['item'] for r in R if r['list']=='blueprint' and r['item'])
+print('\npieces of work, points / parts of the blueprint:'); pts=collections.defaultdict(float)
+for k,i in IT.items(): pts[k.split('.')[0]]+=float(i['points'])
+for st in '12345678': print(st,f'{pts[st]:.0f} points:',' '.join(f"{k}:{i['points']}/{N[k]}" for k,i in IT.items() if k.split('.')[0]==st))
+print('all',sum(pts.values()),'; stands',N['stands'],'; parts whose piece has no points:',[r['id'] for r in R if r['item'] and r['item'] not in('stands','out') and not float(IT[r['item']]['points'])])
+print('blueprint parts without a piece:',[r['id'] for r in R if r['list']=='blueprint' and not r['item'] and r['step'] not in('9','out')])
