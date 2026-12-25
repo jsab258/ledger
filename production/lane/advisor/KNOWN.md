@@ -144,7 +144,7 @@ From Monday 28 December (his "Ok", 25 December 04:05) every slice of the bluepri
 - R No minimap, marker, arrow or ring; a paper map with Frank only at a sign (24 Nov). No stats, no levels, no difficulty steps, only aids
 - R Look: evening paper, one red. production/design/ui/STYLE-GUIDE.md, all screens in step2. Texts: BP/data/ui-text.json
 - R Camera: 3.1 m behind, feet in frame, 79 degrees walking, 78 in the car (18 Dec) > 86
-- R Buttons, 7 Dec: BP/data/verbs.json; use on Cross, L2 draws. Later words: sprint only while L3 is held (21 Dec) > toggle; fight controls shown on screen (22 Dec); prompts name the pad in his hands (17 Dec)
+- R Buttons, 7 Dec, HIS WORD 25 Dec: no drifting, a change needs its reason from the research. Home: BP/data/verbs.json; the three changes of 25 Dec and why: BP/controls/CHANGE-2026-12-25.md (handbrake Cross, get in Triangle, L2 looks closer). EVERY order he will play names that file. Sprint only while L3 is held (21 Dec) > toggle; fight controls shown on screen (22 Dec); prompts name the pad in his hands (17 Dec)
 - D Saves after every deed; say once that it does (B07 7.8). R Reloading never stopped (REGIST/D35)
 
 ## Driving, chases, stolen cars

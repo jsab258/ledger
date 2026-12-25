@@ -25,7 +25,7 @@ Blueprint: ..\BLUEPRINT-PARTS.md, your block, binds you.
 ## window (job 1, running)
 
 Solved before; branch lane-2026-11, BP = production/lane/blueprint.
-1. The pad has the owner's yes of 7 December: BP/data/verbs.json, controls. In talk Cross says it, Circle goes to Leave, Triangle types, Square repeats the last line, L1 and R1 show what was said.
+1. The pad has the owner's yes of 7 December: BP/data/verbs.json, controls, with the three changes of 25 December (BP/controls/CHANGE-2026-12-25.md); his word: no drifting from it. In talk Cross says it, Circle goes to Leave, Triangle types, Square repeats the last line, L1 and R1 show what was said.
 2. On the pad stands word for word what Frank says (his pick, 1 October, production/design/ui/STYLE-GUIDE.md). The evening hands you a short label (says) and the real sentence (words): show words. Four and Leave at once (BP/BLUEPRINT-03 3.6.6), the rest one press on.
 3. Talk, subtitles, prompts look like the evening paper, his pick, drawn in production/design/ui/step2.
 4. The notes are Frank's, in his own hand, ink for told, pencil for guessed (BP/BLUEPRINT-06 6.2), not Sheila's.
@@ -115,7 +115,7 @@ Blueprint: ..\BLUEPRINT-PARTS.md, your block, binds you.
 1. Do not measure again what stands in ROWS-GUNS.md (branch wip): revolver 2 shots a second, full reload 2.7 s, muzzle back in 0.1, second barrel 0.4, a man down 0.45 after a shotgun hit; the draw stays 1.5. Use the hour for what its last part calls not read: settling of the aim, hits in arm and leg.
 2. The range is designed, with its drills and hit shares: lane-2026-11, production/lane/blueprint/BLUEPRINT-06-interface.md 6.11.6 (revolver at 8 m on the body: 79 of 100).
 3. No crosshair, no scope, no hidden roll: the shot goes where the barrel points, and the sway shows in his arms (6.11.6). One fixed shoulder (RULINGS.md).
-4. Buttons have the owner's yes: blueprint/data/verbs.json: L2 draws, held it aims; LB speaks while the aim holds; R2 without aim loads one round.
+4. Buttons have the owner's yes: blueprint/data/verbs.json and controls/CHANGE-2026-12-25.md: D-pad right held draws, tapped it opens the pick (put away first), L2 with a gun in hand aims, with empty hands it looks closer; LB speaks while the aim holds; R2 without aim loads one round.
 5. The rule files are called GUNFIGHT-RULES-2026-12.md and COVER-PENETRATION-2026-12.md.
 Blueprint: ..\BLUEPRINT-PARTS.md, your block, binds you.
 

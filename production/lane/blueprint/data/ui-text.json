@@ -2906,7 +2906,7 @@
    },
    {
     "id": "key.use",
-    "verb": "Use: doors, things, people (talk), get in, vault, help up, or carry a man who is out; a thing to hand picked up",
+    "verb": "Use: doors, things, people (talk), vault, help up, or carry a man who is out; a thing to hand picked up",
     "context": "foot",
     "contexts": [
      "foot",
@@ -2936,7 +2936,6 @@
      "dispose",
      "helpup",
      "hold",
-     "getin",
      "boot",
      "ride",
      "enter",
@@ -3002,7 +3001,7 @@
    },
    {
     "id": "key.grab",
-    "verb": "Grab: collar or arm (a runner within 1 m)",
+    "verb": "At a car's door, get in; else grab: collar or arm (a runner within 1 m)",
     "context": "foot",
     "contexts": [
      "foot",
@@ -3017,6 +3016,7 @@
     "named_in_blueprint": true,
     "chosen": false,
     "verbs": [
+     "getin",
      "grab",
      "chase"
     ]
@@ -3072,9 +3072,10 @@
      "fight"
     ],
     "key": "Q",
-    "pad": "LT, hands empty",
-    "hold": false,
-    "toggle_alternative": false,
+    "pad": "D-pad right (held)",
+    "hold": true,
+    "toggle_alternative": true,
+    "tap_route": "the hands pick: D-pad right, then the weapon",
     "rebindable": true,
     "src": "verb book (CONTROLS-1): weapon and gun; holster key (RDR2, GTA VI)",
     "named_in_blueprint": true,
@@ -3719,7 +3720,7 @@
     "verb": "Handbrake",
     "context": "car",
     "key": "Space",
-    "pad": "B",
+    "pad": "A",
     "hold": false,
     "toggle_alternative": false,
     "rebindable": true,
@@ -3784,7 +3785,7 @@
     "verb": "A fare's lines: pick and say",
     "context": "car",
     "key": "Up, Down, Enter",
-    "pad": "right stick picks, A says",
+    "pad": "right stick picks, X says",
     "hold": false,
     "toggle_alternative": false,
     "rebindable": true,
