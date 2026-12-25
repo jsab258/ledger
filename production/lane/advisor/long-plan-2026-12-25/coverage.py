@@ -118,7 +118,7 @@ OWED={m['id']:m['owed'] for m in csv.DictReader(open(H+'/read/proof-step1.csv',e
 nopic=[]
 for r in R: # what must be seen has a piece that makes the picture; a full line that needs a later piece names it
     r['owed']=OWED.get(r['id'],'') if r['step']=='1' else ''
-    if r['list']!='blueprint' or r['step'] in('9','out') or not(r['made'] in('both','eye') or re.match('he (sees|hears)',r['proof'],re.I)) or r['picture']: continue # must show
+    if r['list']!='blueprint' or r['step'] in('9','out') or r['picture'] or not(IT.get(r['item'],{}).get('judge')=='hand and eye' or r['made'] in('both','eye') or re.match('he (sees|hears)',r['proof'],re.I)): continue # must show
     if IT.get(r['item'],{}).get('judge')=='hand and eye': r['picture']='same'
     else:
         r['picture']=PICT.get(r['item'],'')
