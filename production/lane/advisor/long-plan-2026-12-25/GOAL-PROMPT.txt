@@ -1,0 +1,31 @@
+/goal Think through and build the plan that takes LEDGER from today to its finished prototype. Met only when PLAN.md and ONE-PAGE.md are pushed and your last message shows: every point under PROVE answered, with where its evidence lies; two fresh critics in a row found nothing serious; every row of the blueprint has its place in the plan or a reason; what is not known is named. Or after 4 hours or 3 points of the week (print clock and cost after every turn): then show how far it got and what is missing.
+
+THE QUESTION. Opus 5.6 makes superb demos: narrow, shallow, very well done. The blueprint describes a whole game, wide and deep. How do we get from one to the other efficiently, without drift, and without falling back into slow, wasteful work?
+
+THE BAR. The end is a AAA game. Some of it is only possible in Unreal, later. Everything else must be AAA level already in the prototype. Settle aspect by aspect which is which and why, what AAA means there against the best named games, and how the work crosses to Unreal, since nothing is built twice.
+
+FIXED. The blueprint is the what; canon; his rulings on the game. Quality before scope. One man who does not program, one PC, his Claude allowance (from 4 January everything costs double). He plays nothing untested. No Unreal until he says so.
+OPEN. Everything about how we work, also what he approved today.
+Today's PLAN-DRAFT.md is not the premise. Nobody you send may see it or hear of it; read it again only in step 6, as one more rival.
+
+WORK IN THIS ORDER, in production/lane/advisor/long-plan-2026-12-25
+1. FACTS.md, no conclusions: every way of working tried since July, what it made, what it cost, what he said; what exists today in the game and as code (open the code, do not trust lists); the whole blueprint, all twelve chapters.
+2. UNDERSTAND: what width and depth consist of in this game, what makes each hard, why each earlier way worked or failed.
+3. LEARN how others got both: software made with AI that became wide and deep, games by small teams, worlds such as London and New York. What they really did, what went wrong, what does not hold for a game. Open the sources.
+4. INVENT: three fresh thinkers, each alone, given only the question, the bar, what is fixed and FACTS.md, each build a way from scratch. Add your own. They must differ in kind, not in order.
+5. TEST: what must be true for each way to work? Check it against our code, costs and results; where reading is not enough, a small trial outside the game.
+6. CHOOSE: take the same real piece of the blueprint through every way and compare. Fresh critics who do not know your opinion attack the best: where it drifts, turns slow, is not AAA. If it falls, back to 4.
+7. PLAN: only now the steps, from tomorrow to the finished prototype.
+
+PROVE
+- How everything becomes one game and stays one.
+- That nothing in the blueprint is missing.
+- How depth comes about, how it is tested, how a player notices it. This matters most: go deepest here.
+- How width is made without looking copied.
+- Why the game does not get slower and dearer to build as it grows.
+- How we see within days that it goes wrong, and what we do then.
+- For each step: what it delivers, what it needs, how it is made, how it is judged, what he plays, when we stop.
+
+RULES. Build nothing in the game, touch no running job, add no process. Facts with their source, guesses marked, no dates. At most 4 helpers at once: readers on Sonnet 5.6, thinkers and critics on Opus 5.6. Nothing may need him. The evening run goes first: when it ends, start its two outside players; send the 19:28 summary. Stop at 87% of the week.
+
+ONE-PAGE.md is what he reads on his phone: plain words, under 500 of them: the way, why this one, what it beat, the steps, what is not known, at most three decisions that are his.
