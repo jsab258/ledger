@@ -1,6 +1,6 @@
 model: claude-opus-5-6
 effort: max
-after: window
+not before: 2026-12-25 04:00
 
 /goal Make the first evening of LEDGER so good that the owner, who has just come from GTA VI, forgets the clock. Met only when twenty hours of work have passed (print the clock and the hours after every turn, waits not counted), every row of TARGETS.md is met or says why not, the last two fresh players share no complaint and PLAY.bat starts it; or after 30 hours. Nobody answers; you decide. If C:\Users\Jafar\ledger-work\STOP exists (look after every turn), save, note where things stand and end: the goal is then met.
 
