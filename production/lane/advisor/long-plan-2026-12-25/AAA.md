@@ -30,6 +30,12 @@ The dividing line is not taste but one question: **would the work be thrown away
 | Fairness, saving, speed, comfort | Forza Motorsport, TLOU2 for access | 60 pictures a second, a save after every deed, nothing told by colour alone | 71 to 90 a second in one street | rules and settings |
 | Light of the hour and weather as information | RDR2 | he knows the hour and how well he is seen without a clock | one night | numbers (shared grade) |
 
+**How each is compared.** Nobody can be shown a browser street and RDR2 without seeing which is ours, so "blind beside the best game" works only for some:
+- *Side by side, blind:* words, story, talk, moments as text, voices, the sound of a street, letters and book pages.
+- *Measured from footage first, then reached:* walking and handling, fists, driving, getting in, chases, guns, reading people, light and hour. Three to five numbers each before a long run begins (wind-up, answer to the button, recovery, how often somebody shifts his weight), as on 24 December for standing, talking and falling (moves/WORST.md, against GTA VI and RDR2); where a picture is compared, both as the same grey figures.
+- *By program and by players:* consequences, police, money, pace, map, fairness. Skill pays, weeks part, the ten measures.
+- *By his hand:* the feel of car, walk and fist, on one minute each. In the driving run 57 targets were "met" while players or he contradicted 30; no number overrules him.
+
 ## B. Waits for Unreal
 
 Faces, eyes and mouths (Naughty Dog, RDR2), bodies and hair, clothes and cloth, final movement of bodies, houses, rooms and props at final quality, the lighting engine with soft shadow, rain and fog as effects, film scenes at final quality, crowds of more than about twenty near him (guess).

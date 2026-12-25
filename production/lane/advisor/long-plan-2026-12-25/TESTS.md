@@ -1,4 +1,4 @@
-# Step 5: what must be true for each way, and what the tests said (25 December, 12:41 to 13:32)
+# Step 5: what must be true for each way, and what the tests said (25 December, 12:41 to 13:45)
 
 All trials ran in a scratch copy outside the game. Marks are blind: the readers knew neither who wrote what nor what we hoped for. One reader family (Claude), small numbers: they show large differences, not small ones.
 
@@ -54,8 +54,18 @@ Then the fourth kind. Every deed opens a **matter**; somebody pushes it, by his 
 | the week by rule | 4.9 | 4, 5, 5 | 4, 6, 5 |
 | the week by a writer | 4.3 | 4, 5, 5 | 5, 5, 6 |
 
-"One need causes the next: rent drives me to Les, Les to the apology, Henry's forty eats the rent, and the office is to let." Nobody wrote that chain; it came out of three matters and a rent day. What it still lacks, all three: the choice in the player's own hands, danger ("nobody chases, robs or hits back"), somebody to love, all matters in one room on one night. And 8 to 11 slips of place, hour and logic a reader (two people at 12:30 in two places), which a program can find.
+"One need causes the next: rent drives me to Les, Les to the apology, Henry's forty eats the rent, and the office is to let." My rule had only laid the price for silence on the rent day. That Sheila had bought him that day, and that he had just let another man off the same forty pounds, came out of three matters crossing and a writer who had the whole week before him. What it still lacks, all three: the choice in the player's own hands, danger ("nobody chases, robs or hits back"), somebody to love, all matters in one room on one night. And 8 to 11 slips of place, hour and logic a reader (two people at 12:30 in two places), which a program can find.
 Honest limits: text, not play; one town, one week; I wrote the rules after reading what the first three readers had missed; readers and writer are one family of models.
+
+**9. Must the answers be written after the week has happened, or can they be ready before?** (trial-week/, judges 7 to 9; asked by the first critic of the plan.) The same week of matters once more. A writer got only the person, the kind of deed and the move the rules may let him make (19 of them), knew nothing of the week, and left marks for names, things, sums and hours; a program filled them in. Three new readers, blind:
+
+| | want the next day | mean of all marks | ranked |
+|---|---|---|---|
+| matters, written after the event (Sonnet) | 7, 7, 8 | 6.5 | first, second, first |
+| **matters, written in advance** (Opus, one draft) | 6, 8, 6 | 6.5 | second, first, second |
+| gossip by rule, written after the event | 3, 4, 3 | 4.0 | last, last, last |
+
+So the pushing makes nearly all of the difference, and who writes when makes little. The advance scenes were called the better scenes ("the shirt, the key, Darren leaving Henry's gate counting notes"); the week written after the event had the better chain ("only it makes the unpaid rent close the office"). Unequal models, one reading each. New slips came with the marks: a gap beside the wrong gate, "today" for yesterday, a deadline nobody remembered. All nine readers of the trial miss the same in even the best week: why Frank did it, a choice they feel, danger, somebody to lose, one long scene that goes wrong.
 
 ## B. The ways, and what the tests do to them
 

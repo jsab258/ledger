@@ -14,7 +14,7 @@ Two pieces, because the first alone hides what is weak: (a) Frank takes a vehicl
 | 7 Facts, answers, hands | true and personal | 20 / 1 | its three makers all miss it | aftermath without play, knowing without doing |
 | **8 Every deed opens a matter** | the same facts, but the owner looks for his car at Frank's own office, is told for money, names an hour | about 20 / 1 | before: a second way out; during: the sums of 24 December, then the pad; after: the number plate in the morning, the constable's evening | not yet attacked when this was written; see critics/ for what two rounds found |
 
-**Marks for a week, blind** (TESTS.md, 8): a queue of people who know (the after of ways 1 to 3, 5 and 7, as far as rules alone make it) 4.0 to 6.3; people who push their matters 7.3, and 8 of 10 for "I want the next day".
+**Marks for a week, blind** (TESTS.md, 8): a queue of people who know (the after of ways 1 to 3, 5 and 7, as far as rules alone make it) 4.0 to 6.3; people who push their matters 7.3, and 8 of 10 for "I want the next day"; with answers written in advance 6.5 beside 6.5 (TESTS.md, 9).
 
 **What way 8 took from the others:** the day that stays (1); carve each kind twice and let a stranger try (2); a return must have an answer (3); the budget of what reaches him (4); with and without, by program, at night (5); written for this person, and the person is the author's work (6); the three makers and the list of doings (7). From the noon draft: the long run for what the hands do.
 
