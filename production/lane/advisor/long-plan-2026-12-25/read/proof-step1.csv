@@ -23,7 +23,7 @@ RT-14,"Fails when fewer than 95 of 100 plain typed lines, or 90 of 100 hard ones
 2.2.2,"He hears a stranger describe only a shape or a coat, while someone who knows Frank names him.",
 2.2.3,"Fails when a watcher by daylight catches a face beyond 8 m, a mark beyond 18 or a shape beyond 35.",
 2.2.4,He sees heads turn and someone go to look after Frank breaks a window out of their sight.,
-2.2.5,He sees more people catch Frank running with blood on his coat than walking past them clean.,
+2.2.5,Fails when a running man is not caught by more watchers than a walking one.,1.3b
 RT2-03,"He hears someone use Frank's name after a second sighting at his office, having not known it before.",
 2.3.1,He hears a passer-by Frank shoved days ago bring it up when they next meet.,
 2.3.2,"He hears a witness who saw little sound unsure, and whoever had it second-hand sound less sure still.",
@@ -88,13 +88,13 @@ AX-10,He sees the game paused and intact after switching to another window in mi
 9.14,"Fails when the evening, the Thursday or the Friday cannot be started by itself.",3.7
 G01,"He hears someone repeat back what Frank claimed about himself, believing or doubting it by how they regard him.",
 G02,"He hears two people discussing something they really saw, and they fall silent when Frank is named.",
-G03,"He sees Frank bluff with a false order, and one person obey it while another refuses as unlikely.",
-G04,He hears a person refuse Frank a second favour because he broke his word over the first.,
+G03,He sees one person take his lie and another doubt it.,2.4b
+G04,He hears somebody he let down on Wednesday answer him shorter on Friday than somebody he paid.,2.4c
 G07,He sees someone who avoided Frank stop to greet him after he has made amends.,
 G09,He hears a person mention a small fact of their own past that nobody else in the street would say.,
 G12,Fails when a watcher sees Frank in the dark from farther than the light allows.,2.3d
 G13,"He sees Frank drop something, and the finder later keeps it or brings it back to him.",
-G23,He sees someone who has learnt Frank's habit come to find him at his usual table.,
+G23,"He sees Sheila, Ron and Pauline where they are at that hour, whether he comes or not.",3.11
 G26,"He hears one person call Frank kind and another call him cruel, each from what they know.",
 3.6.5,"He sees Frank answer vaguely to a deal and nothing happen until a plain yes, with Leave always offered.",
 3.6.6,"He sees four suggested lines and Leave on the pad, and can reach every act through them while offline.",
