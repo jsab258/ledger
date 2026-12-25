@@ -5,8 +5,10 @@ I={x['item'] for x in csv.DictReader(open(H+'/ITEMS.csv',encoding='utf-8'))}
 A={x['id']:x for x in csv.DictReader(open(H+'/read/sorted-156-parts.csv',encoding='utf-8'))}
 B={x['id']:x for x in csv.DictReader(open(H+'/read/sorted-43-rows.csv',encoding='utf-8'))}
 OWN={'FIT-L01':'2.5b','CS-24':'6.6'}  # own lines belong to every full part; lessons at the boxing club to the pastimes
+L={x['id']:x['line'] for x in csv.DictReader(open(H+'/read/lines-47-rows.csv',encoding='utf-8'))}
 n=[0,0,0]
 for r in R:
+    if r['list']=='building list' and r['step']=='1' and r['id'] in L and not r['proof']: r['proof']=L[r['id']]
     if r['list']=='blueprint' and r['id'] in A:
         a=A[r['id']]; it=OWN.get(r['id'],a['item'])
         if a['picture']=='yes': assert it in I,(r['id'],it); r['picture']='same' if it==r['item'] else it; n[0]+=1
