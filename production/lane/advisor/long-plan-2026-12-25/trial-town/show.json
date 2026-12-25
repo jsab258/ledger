@@ -1,0 +1,6 @@
+{
+ "lifts his head": "body", "stops and looks": "body", "comes to the window": "body", "stands with others round it": "body", "steps back": "body", "hurries off": "body",
+ "crosses over": "body", "points": "body", "heads together": "body", "stands where it was": "body", "looks up and down the street": "body", "clears up": "body", "boards it up": "body",
+ "goes to the telephone": "body", "knocks at a door": "body", "writes it down": "body", "looks at him too long": "face", "looks away": "face", "nods": "face", "greets": "line",
+ "says it to his face": "line", "asks him": "line", "warns him": "line", "thanks him": "line", "will not serve him": "line", "stops him": "body", "is not at his place": "body", "wears a bandage": "body", "asks around": "line", "takes him in": "body"
+}

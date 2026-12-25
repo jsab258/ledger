@@ -1,0 +1,91 @@
+steals a car, chapel_lane, day 1, 18:00, owner Lee
+day 1, 18:00 [Frank sees] Mrs Cronin stops and looks
+day 1, 18:00 [Frank sees] the grocer stops and looks
+day 1, 18:00 [Frank sees] Mr Wrona stops and looks
+day 1, 18:00 [Frank sees] Mrs Ellerby stops and looks
+day 1, 18:00 [Frank sees] the chandler stops and looks
+day 1, 18:00 [Frank sees] the second-hand man stops and looks
+day 1, 18:06 [Frank sees] Lee looks at him too long
+day 1, 18:06 [Frank sees] Mrs Cronin goes to the telephone
+day 1, 18:06 [Frank sees] Mrs Ellerby goes to the telephone
+day 1, 18:12 [Frank sees] Mrs Ellerby heads together (Lee)
+day 1, 18:12 [Frank sees] Mrs Ellerby heads together (Mrs Cronin)
+day 1, 18:12 [Frank sees] Lee goes to the telephone
+day 1, 18:24 [Frank sees] a docker takes him in
+day 1, 18:36 [Frank sees] the grocer goes to the telephone
+day 1, 18:42 [Frank sees] Mrs Ellerby heads together (the grocer)
+day 1, 18:48              a docker writes it down
+day 1, 19:06 [Frank sees] Lee says it to his face
+day 1, 19:18 [Frank sees] the chandler goes to the telephone
+day 1, 20:06              Lee stands where it was
+day 1, 20:06              Lee looks up and down the street
+day 1, 08:00              Lee heads together (Colin)
+day 1, 08:00              Lee heads together (Stathers)
+day 1, 08:00              Colin heads together (Bill)
+day 1, 09:00              the constable knocks at a door (Brenda)
+day 1, 09:00              the constable knocks at a door (Lee)
+day 1, 09:00 [Frank sees] the constable knocks at a door (Hal)
+day 1, 09:00              the constable knocks at a door (Miss Coverdale)
+day 1, 09:00              the constable knocks at a door (Ian)
+day 1, 09:00              the constable knocks at a door (Mrs Pickering)
+day 1, 09:00              the constable knocks at a door (Grace)
+day 1, 09:00              the constable knocks at a door (Mr Tang)
+day 1, 09:00              the constable knocks at a door (Mrs Tang)
+day 1, 09:00 [Frank sees] the constable knocks at a door (the ship's cook)
+day 1, 09:00              the constable knocks at a door (Holt)
+day 1, 09:00              the constable knocks at a door (Bill)
+day 1, 09:00              the constable knocks at a door (a docker)
+day 1, 09:00              the constable knocks at a door (a docker)
+day 1, 09:00              the constable knocks at a door (the porter)
+day 1, 09:00              the constable knocks at a door (the shipping clerk)
+day 1, 09:00              the constable knocks at a door (Mr Dobson)
+day 1, 09:00 [Frank sees] the constable knocks at a door (Mr Peart)
+day 1, 09:00              the constable knocks at a door (the grocer)
+day 1, 09:00              the constable knocks at a door (Mr Wrona)
+day 1, 09:00              the constable knocks at a door (Tony)
+day 1, 09:12              Mrs Cronin heads together (Father Walsh)
+day 1, 10:06 [Frank sees] the chandler heads together (the ship's cook)
+day 1, 10:36              Stathers heads together (the Widow)
+day 1, 11:30              Mrs Ellerby heads together (Mr Danby)
+day 1, 14:42 [Frank sees] Father Walsh looks at him too long
+day 1, 14:48              Father Walsh heads together (Ada)
+day 1, 14:54 [Frank sees] Ada goes to the telephone
+day 1, 15:06 [Frank sees] Ada heads together (Darren)
+day 1, 15:12 [Frank sees] Darren heads together (Rita)
+day 1, 15:12 [Frank sees] Darren heads together (Wayne)
+day 1, 15:12 [Frank sees] Darren heads together (Mr Hirst)
+day 1, 15:12 [Frank sees] Darren heads together (Mandy)
+day 1, 16:36 [Frank sees] Ada heads together (Mrs Duggleby)
+day 2, 18:12              Father Walsh heads together (Mrs Cronin)
+day 2, 19:00              Darren heads together (Danny)
+day 2, 19:00              Darren heads together (Wes)
+day 2, 19:00 [Frank sees] Lee heads together (Miss Coverdale)
+day 2, 20:06 [Frank sees] Ada looks at him too long
+day 2, 22:12              Danny heads together (Fewson)
+day 2, 22:12              Danny heads together (Shane)
+day 2, 22:12              Danny heads together (the snooker man)
+day 2, 22:48              Darren heads together (Kieran)
+day 2, 23:00              Darren heads together (Pat)
+day 2, 09:00 [Frank sees] Pat heads together (Doreen)
+day 2, 09:06              Doreen heads together (Irene)
+day 2, 09:42              Ada heads together (Alison)
+day 2, 09:42              Alison heads together (Mr Peart)
+day 2, 10:12              Ada heads together (Mrs Stockill)
+day 2, 10:18 [Frank sees] Mrs Stockill goes to the telephone
+day 2, 10:24 [Frank sees] Mrs Stockill says it to his face
+day 2, 11:00              Miss Coverdale heads together (Kieran)
+day 2, 11:00 [Frank sees] Mandy will not serve him
+day 2, 14:12              Mrs Cronin heads together (Brenda)
+day 2, 14:18              Brenda heads together (Sheila)
+day 2, 14:18              Brenda heads together (Pauline)
+day 2, 14:18              Brenda heads together (the late-turn constable)
+day 2, 15:06 [Frank sees] Mr Peart says it to his face
+day 2, 16:00              Darren heads together (a docker)
+day 2, 16:00              Darren heads together (a docker)
+day 2, 16:00              Darren heads together (the snooker man)
+day 2, 16:00 [Frank sees] Irene says it to his face
+day 2, 17:30 [Frank sees] Mrs Cronin looks at him too long
+day 2, 17:36              Darren heads together (Dougie)
+day 3, 18:06 [Frank sees] Pauline says it to his face
+day 3, 18:06 [Frank sees] the late-turn constable asks him
+day 3, 18:30 [Frank sees] Pauline heads together (Ron)

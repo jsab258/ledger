@@ -1,0 +1,8 @@
+{
+ "steal_car":   {"loud": 28, "serious": 0.62, "thing": "car", "then": "gone", "case": true, "about": "a car taken"},
+ "break_window":{"loud": 45, "serious": 0.45, "thing": "window", "then": "broken", "case": true, "about": "a window put in"},
+ "blow":        {"loud": 14, "serious": 0.55, "person": true, "then": "hurt", "case": true, "about": "a man hit"},
+ "threat":      {"loud": 8,  "serious": 0.42, "person": true, "then": "afraid", "about": "a man threatened"},
+ "help":        {"loud": 8,  "serious": -0.45, "person": true, "then": "helped", "about": "a good turn"},
+ "pay_debt":    {"loud": 5,  "serious": -0.3, "person": true, "then": "paid", "about": "a debt paid"}
+}
