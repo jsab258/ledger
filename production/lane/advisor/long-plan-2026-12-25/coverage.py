@@ -123,7 +123,11 @@ for r in R: # what must be seen has a piece that makes the picture; a full line 
     else:
         r['picture']=PICT.get(r['item'],'')
         if not r['picture']: nopic.append((r['id'],r['item']))
-w=csv.DictWriter(open(H+'/COVERAGE.csv','w',encoding='utf-8',newline=''),['list','id','what','step','item','line','begun','made','proof','owed','seen','picture','reason']); w.writeheader(); w.writerows(R)
+SEEN={'1.7.3':'1.1h','2.15.3':'3.19','RT2-09':'5.11','2.6.9':'4.2','2.17.3':'5.11','data/jobs/, second group':'6.4'}
+for r in R: # a bare source is no proof: it moves to "bar", and the proof of steps 2 to 8 is empty until the first job of the step writes it
+    r['picture']=SEEN.get(r['id'],r['picture']); r['bar']=''
+    if r['proof'] and not re.match('(fails when|he sees|he hears)',r['proof'],re.I): r['bar'],r['proof']=r['proof'].split(': ',1)[-1],''
+w=csv.DictWriter(open(H+'/COVERAGE.csv','w',encoding='utf-8',newline=''),['list','id','what','step','item','line','begun','made','bar','proof','owed','seen','picture','reason']); w.writeheader(); w.writerows(R)
 print('blueprint parts',len(P),'; building list rows',len(R)-len(P),'; without a place:',miss)
 for l in('blueprint','building list'): print(l,dict(sorted(collections.Counter(r['step'] for r in R if r['list']==l).items())))
 c=collections.defaultdict(collections.Counter)
@@ -150,3 +154,5 @@ bare=[r['id'] for r in R if r['list']=='blueprint' and r['step']=='1' and not re
 print('step 1: parts whose proof is not yet a sentence that can fail:',len(bare),bare[:12])
 
 print('must be seen and has no piece for the picture:',nopic)
+
+print('proofs still to be written, by step:',dict(sorted(collections.Counter(r['step'] for r in R if r['list']=='blueprint' and r['step'] not in('9','out') and not r['proof']).items())))

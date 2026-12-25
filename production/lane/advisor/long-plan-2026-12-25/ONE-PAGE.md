@@ -21,11 +21,11 @@
 
 **AAA.** 22 things must be AAA here, from driving to jobs, voices and consequences. Faces, clothes and houses wait for Unreal.
 
-**If it goes wrong.** A few numbers every evening. Two bad ones: nothing new until mended. Each step has a price; at its limit you decide.
+**If it goes wrong.** A few numbers every evening. Two bad: nothing new until mended. Each step has a price; at its limit you decide.
 
-**The price (guess).** Steps 1 to 3: next week and 10 to 15 full weeks from January. All nine: 22 to 32. If we overrun as in December, even the smallest shape fills 2027. After the first part of step 1 I know better; two smaller shapes lie ready.
+**The price (guess).** Steps 1 to 3: next week and 11 to 16 full weeks from January. All nine, with your own playing: 31 to 41. If we overrun as in December, even the smallest shape fills 2027. After the first part of step 1 I know better. Two smaller shapes lie ready.
 
-**What I don't know.** Whether our people can push an envelope across a table so that it looks right: our weakest spot, so it comes first. Whether what grips as text grips in the hand. Whether the chase is fun; only programs have driven it so far.
+**What I don't know.** Whether our people can push an envelope across a table so that it looks right: our weakest spot, so it comes first. Whether what grips as text grips in the hand. Whether the chase is fun; only programs have driven it.
 
 **Yours to decide**
 1. The way: yes or no.
