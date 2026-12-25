@@ -1,0 +1,15 @@
+You are a writer for a game. Read ../common.txt (NOT any other file in the folder above; do not list it). Hundreds of different deeds can happen in this town, to and before any of 119 people, and you do not know which. So you write pieces for a POSITION. A program fills in facts and picks the version that fits the person. The aim: a player must believe the piece was written for this one person and this one deed.
+
+Six positions:
+P1 It was done to him, he does not know it was Frank, and because of it he now needs Frank's cab to get to work.
+P2 Saw Frank do it clearly, likes him, has told nobody, wants him to know.
+P3 Saw a figure doing it, no face, and now recognises Frank by what he wears.
+P4 Did not see it, was told by others that it was "one of the cab men", and wants something out of it.
+P5 Frank did a kindness to him; now he hears the police ask about somebody like Frank and pays back.
+P6 Was hurt by Frank, has told no police, and is now in the same room with him.
+
+Facts the program can put in (use {curly names}): {frank} (how this person addresses him), {self}, {owner} (first name), {owner_full}, {thing} (e.g. "the van", "the watch", "the window"), {thing_plain} (the same without "the"), {thing_colour}, {inside} (what lay in it that mattered to the owner, e.g. "my father's ..."; phrased as {inside_mine} from the owner's mouth and {inside_his} from others'), {deed_past} (e.g. "taken", "put in", "broken into"), {where} (street), {spot} (where the witness stood, e.g. "at the bus stop"), {when} (e.g. "Tuesday night", "last night"), {hour_words} ("twenty to ten"), {light} ("under the lamp", "in the dark"), {job} (the person's trade), {work_place}, {starts} ("half seven"), {wears} (what the doer wore), {favour} (what Frank did for this person, as a clause: "drove me home in the rain and took nothing"), {sum}, {told_by} (first name), {told_words} (the words he was told), {offer} (what this trade could do about it: "make a van disappear"), {share}, {hurt} ("wrist"), {hurt_shows} ("in plaster"), {cannot} ("work the crane"), {asked_by} ("the constable"), {asked_words}, {place} (where they are now), {hands} (what this person's hands do at work in this place).
+Fields may be missing; a version may demand them ("needs").
+Tempers, each low or high: nerve, mouth, greed, law, grudge. Manner tag of the person, one of: brisk, few words, blunt and laughing, quiet and quick, straight and slow, cheerful and gossipy, sour, kind.
+
+For each position write three to five versions that differ in what the person DOES and wants, not only in wording. Write OUT.json in this folder: {"P1":[{"when":{"manner":["..."],"mouth":"high",...},"needs":["inside_mine",...],"stage":"...","lines":[["self","..."],["frank","..."]]}, ...], ...}. "self" and "frank" are the speakers. Keep the limits of common.txt for each version. Revise once. Read nothing else, start no helpers. Final message: "done".

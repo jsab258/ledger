@@ -1,0 +1,223 @@
+scene,act
+1,shakes out and folds cloth
+1,stands and talks
+2,"carries a load (basket, crate, buckets)"
+2,checks a watch
+2,looks at a person or follows them with the eyes
+2,sits and talks
+2,stands and talks
+3,"carries a load (basket, crate, buckets)"
+3,holds a thing and does not let go
+3,looks at a thing or place
+3,holds out a small thing and waits
+3,stands and talks
+3,walks to or past a spot
+4,looks at a person or follows them with the eyes
+4,stands and talks
+4,wipes a surface
+5,pushes or turns a small thing across a surface
+5,puts a small thing down on a surface
+5,opens a book or turns its pages
+5,stands and talks
+5,takes a small thing
+6,draws a bolt
+6,holds a small thing
+6,looks at a person or follows them with the eyes
+6,turns a sign
+6,stands and talks
+7,counts coins or notes
+7,puts a small thing down on a surface
+7,sits and talks
+7,sweeps
+7,takes a small thing
+8,looks him up and down (clothes)
+8,sits and talks
+8,stands and talks
+8,wipes a surface
+9,puts a small thing away
+9,holds a gate shut
+9,gives a small thing into a hand
+9,holds a small thing
+9,"leans on a counter, gate or car"
+9,looks at his hands
+9,looks at a thing or place
+9,stands and talks
+10,coils a rope
+10,shifts along a seat
+10,sits and talks
+10,stands and talks
+11,sits in the back of a car
+11,drives a car
+11,looks at a person or follows them with the eyes
+11,looks at a thing or place
+12,holds a small thing
+12,stands and talks
+12,walks to or past a spot
+12,walks beside him
+13,looks under a bonnet
+13,wipes own hands
+13,straightens up from bending
+13,stands and talks
+14,puts a small thing away
+14,looks at a thing or place
+14,stands and talks
+14,wipes a surface
+15,holds a thing and does not let go
+15,holds out an empty hand
+15,hammers a nail into a board
+15,stands and talks
+16,bites off a thread
+16,looks at a person or follows them with the eyes
+16,puts a small thing down on a surface
+16,sews cloth
+16,sits and talks
+16,shows a thing (holds it up)
+16,walks to or past a spot
+17,puts a small thing away
+17,holds a door open
+17,looks at a thing or place
+17,stands and talks
+17,writes in a book or on paper
+18,holds a thing and does not let go
+18,looks up and down the street
+18,opens a book or turns its pages
+18,stands and talks
+18,shows a thing (holds it up)
+19,"carries a load (basket, crate, buckets)"
+19,holds out an empty hand
+19,puts a load down on the ground
+19,stands and talks
+19,walks to or past a spot
+20,"leans on a counter, gate or car"
+20,looks at a thing or place
+20,pushes or turns a small thing across a surface
+20,puts a small thing down on a surface
+20,stands and talks
+21,looks at a thing or place
+21,puts a small thing down on a surface
+21,stands and talks
+21,shows a thing (holds it up)
+22,opens a car door from inside
+22,drives a car
+22,sits in the front of a car
+23,pushes or turns a small thing across a surface
+23,puts a small thing down on a surface
+23,stands and talks
+23,serves at a counter
+24,keeps a hand on a thing lying on a surface
+24,looks at his hands
+24,puts a small thing down on a surface
+24,sits and talks
+24,stands and talks
+25,sits in the back of a car
+25,counts coins or notes
+25,holds a thing and does not let go
+25,drives a car
+25,gives a small thing into a hand
+25,holds a small thing
+25,looks at a thing or place
+26,counts coins or notes
+26,shuts a door in front of him
+26,shakes out and folds cloth
+26,gives a small thing into a hand
+26,puts a small thing down on a surface
+26,turns a sign
+26,stands and talks
+27,"carries a load (basket, crate, buckets)"
+27,puts a load down on the ground
+27,looks at a person or follows them with the eyes
+27,picks up a load
+27,looks at a thing or place
+27,looks him up and down (clothes)
+27,stands and talks
+27,touches his sleeve and keeps the hand there
+27,walks to or past a spot
+28,counts coins or notes
+28,laughs
+28,"leans on a counter, gate or car"
+28,pushes or turns a small thing across a surface
+28,stands and talks
+28,takes a small thing
+29,looks at a thing or place
+29,pushes or turns a small thing across a surface
+29,puts a small thing down on a surface
+29,sits and talks
+29,stands and talks
+29,writes in a book or on paper
+30,looks at a person or follows them with the eyes
+30,pushes or turns a small thing across a surface
+30,puts a small thing down on a surface
+30,sits down
+30,sits and talks
+30,stirs a cup
+31,sits in the back of a car
+31,drives a car
+31,holds a small thing
+31,looks at a thing or place
+32,counts coins or notes
+32,shakes out and folds cloth
+32,holds out a small thing and waits
+32,stands and talks
+32,takes a small thing
+33,puts a load down on the ground
+33,looks at a person or follows them with the eyes
+33,picks up a load
+33,looks at a thing or place
+33,stands and talks
+33,tightens the lips
+33,turns round (turns back or faces again)
+33,touches his sleeve and keeps the hand there
+34,puts a small thing away
+34,counts coins or notes
+34,laughs
+34,"leans on a counter, gate or car"
+34,stands and talks
+34,shows a thing (holds it up)
+35,holds a thing and does not let go
+35,looks up and down the street
+35,looks him up and down (clothes)
+35,pushes or turns a small thing across a surface
+35,puts a small thing down on a surface
+35,stands and talks
+36,looks at a person or follows them with the eyes
+36,sits and talks
+36,stirs a cup
+37,sits in the back of a car
+37,counts coins or notes
+37,drives a car
+37,gives a small thing into a hand
+37,holds a small thing
+37,laughs
+37,takes a small thing
+38,holds a thing and does not let go
+38,shuts a door in front of him
+38,looks at his hands
+38,holds out a small thing and waits
+38,turns a sign
+38,stands and talks
+38,takes a small thing
+39,"carries a load (basket, crate, buckets)"
+39,looks at a person or follows them with the eyes
+39,looks him up and down (clothes)
+39,stands and talks
+39,touches his sleeve and keeps the hand there
+39,walks to or past a spot
+40,counts coins or notes
+40,keeps a hand on a thing lying on a surface
+40,laughs
+40,pushes or turns a small thing across a surface
+40,stands and talks
+41,looks at a person or follows them with the eyes
+41,looks up and down the street
+41,looks him up and down (clothes)
+41,holds out a small thing and waits
+41,pushes or turns a small thing across a surface
+41,puts a small thing down on a surface
+41,turns a sign
+41,stands and talks
+42,puts a small thing down on a surface
+42,sits down
+42,sits and talks
+42,stands and talks
+42,stands up
+42,walks to or past a spot

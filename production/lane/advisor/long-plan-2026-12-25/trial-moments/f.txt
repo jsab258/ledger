@@ -1,0 +1,70 @@
+M1
+[Early, street lamps still burning. Gary sits in the back of the cab, holding a key.]
+Gary: I never ring for cabs. Somebody went off with my {thing_plain} {when}.
+Frank: Have you told the police?
+Gary: They wrote it down. It had {inside_mine} in it.
+Gary: Bloke kept a chisel of mine in 1981. I've not nodded to him since.
+[He laughs. The cab stops. He counts coins into Frank's hand, the key among them.]
+Gary: Not that. That's the {thing_plain} key.
+[Frank holds it. Gary takes it back.]
+Frank: Same time tomorrow?
+Gary: Till I find him. You're doing all right out of it.
+
+M2
+[Doreen turns the laundry sign to CLOSED. In the doorway she holds out Frank's washing, folded. He takes hold of it. She does not let go.]
+Doreen: I saw you {when}, Frank, {light}. That was {owner}'s {thing_plain}.
+Frank: Who have you told?
+Doreen: Nobody. I've not forgotten {favour_line}.
+Frank: Thanks, Doreen.
+Doreen: Don't you thank me. I've got to look {owner} in the face.
+[She looks at his hands on the washing.]
+Doreen: That's one each, then.
+[She lets go, and shuts the door in his face.]
+
+M3
+[Daylight. Irene stops in front of Frank with a basket of washing. She looks him up and down, and touches his sleeve.]
+Irene: {owner}'s {thing_plain} went from here, {when}.
+Frank: So I heard.
+Irene: I never saw a face. Only {wears}.
+Frank: Plenty of people dress like this.
+Irene: Not in {where}.
+[She takes her hand away.]
+Frank: Tell the police, then.
+Irene: I don't talk to police. I've nine doors to do.
+[She carries the basket to the next door. She looks back at him.]
+
+M4
+[Dennis stands at the counter in his scrap yard, counting coins. Frank stops in the doorway.]
+Dennis: {told_by} says one of the cab men took {owner}'s {thing_plain}.
+Frank: Which one?
+[Dennis laughs.]
+Dennis: I never asked. And then you walk in.
+Dennis: A thing comes in here at night, and by morning there's no {thing_plain}.
+Frank: What does that cost?
+[This time Dennis does not laugh. He counts the coins into two piles, the same height. He pushes one across to Frank and keeps his hand on the other.]
+Dennis: I leave the gate open till ten.
+
+M5
+[Frank stands at the ticket window. Karen looks past him, up and down the street.]
+Karen: The constable's been here, asking {asked_words}.
+Frank: What did you say?
+Karen: That I couldn't say.
+[She looks him up and down. She puts a ticket on the counter and pushes it across.]
+Frank: I never asked for a ticket.
+Karen: I never asked for the money.
+[He holds out a note. She does not take it.]
+Karen: It's good for any boat. There's no name on it.
+[She turns the sign in the window to CLOSED.]
+
+M6
+[Frank sits down in the cafe. Two tables away Colin stands up, one arm in plaster. He walks over and puts a paper down in front of Frank.]
+Colin: I've not been up the crane {since}. They say {weeks}.
+Colin: Work wants to know how it happened. What do I put?
+[He waits.]
+Frank: Say you fell.
+Colin: I didn't fall.
+Frank: Have you been to the police?
+Colin: No. I'm asking you.
+[He puts a pen down on the paper.]
+Colin: You write it. I can't hold a pen.
+[He sits down opposite, and waits.]

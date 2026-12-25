@@ -1,0 +1,1347 @@
+{
+ "P1": [
+  {
+   "when": {
+    "manner": [
+     "brisk",
+     "sour",
+     "quiet and quick"
+    ]
+   },
+   "needs": [
+    "thing",
+    "deed_past",
+    "when",
+    "work_place",
+    "starts"
+   ],
+   "stage": "{self} comes into the cab office with coat buttoned and sets a week's fares on the desk, already counted.",
+   "lines": [
+    [
+     "self",
+     "To {work_place}, for {starts}. All this week."
+    ],
+    [
+     "frank",
+     "All week?"
+    ],
+    [
+     "self",
+     "Had {thing} {deed_past}, {when}. You'll have heard."
+    ],
+    [
+     "frank",
+     "I heard something."
+    ],
+    [
+     "self",
+     "I've never once been late there. Who'll be driving?"
+    ],
+    [
+     "frank",
+     "Me."
+    ],
+    [
+     "self",
+     "Good. I like to know who I'm dealing with."
+    ]
+   ]
+  },
+  {
+   "when": {
+    "manner": [
+     "few words",
+     "straight and slow",
+     "sour",
+     "quiet and quick"
+    ],
+    "grudge": "high"
+   },
+   "needs": [
+    "inside_mine",
+    "where",
+    "starts"
+   ],
+   "stage": "{self} sits in the front of the cab and wipes the side window with a sleeve. Frank pulls out.",
+   "lines": [
+    [
+     "self",
+     "Go round by {where}. Slow."
+    ],
+    [
+     "frank",
+     "You start at {starts}."
+    ],
+    [
+     "self",
+     "Slow, I said. Stop. No. Go on."
+    ],
+    [
+     "frank",
+     "What are we looking for?"
+    ],
+    [
+     "self",
+     "For {inside_mine}. No good to anyone but me. Slung over some wall, I reckon."
+    ],
+    [
+     "self",
+     "Same again tomorrow. We'll do the other side."
+    ]
+   ]
+  },
+  {
+   "when": {
+    "manner": [
+     "cheerful and gossipy",
+     "blunt and laughing"
+    ]
+   },
+   "needs": [
+    "thing_plain"
+   ],
+   "stage": "{self} climbs in the front, not the back, and is talking before the door is shut.",
+   "lines": [
+    [
+     "self",
+     "Four people have told me who did it. Four different names."
+    ],
+    [
+     "frank",
+     "Whose names?"
+    ],
+    [
+     "self",
+     "Not yours, don't look like that."
+    ],
+    [
+     "self",
+     "Your uncle would have known by dinner time. He sat there and folk told him."
+    ],
+    [
+     "frank",
+     "I'm not my uncle."
+    ],
+    [
+     "self",
+     "You've got his seat. Ask them about my {thing_plain}."
+    ],
+    [
+     "frank",
+     "And if somebody tells me?"
+    ],
+    [
+     "self",
+     "You drive me round there. I'll pay for the waiting."
+    ]
+   ]
+  },
+  {
+   "when": {
+    "manner": [
+     "kind",
+     "straight and slow",
+     "few words",
+     "cheerful and gossipy"
+    ],
+    "grudge": "low"
+   },
+   "needs": [
+    "thing_plain",
+    "starts"
+   ],
+   "stage": "{self} counts small coins onto Frank's desk, comes to the end of them, and lays a key on top.",
+   "lines": [
+    [
+     "frank",
+     "What's that?"
+    ],
+    [
+     "self",
+     "I'm short till Friday. That's the key to the {thing_plain}."
+    ],
+    [
+     "frank",
+     "What would I do with it?"
+    ],
+    [
+     "self",
+     "Hold it. So you know I'm good for the rest."
+    ],
+    [
+     "self",
+     "It's no use to me now, is it?"
+    ],
+    [
+     "frank",
+     "What time do you want to be there?"
+    ],
+    [
+     "self",
+     "By {starts}. I walked in today. I'll not say when I got there."
+    ]
+   ]
+  },
+  {
+   "when": {
+    "manner": [
+     "few words",
+     "straight and slow",
+     "kind",
+     "sour",
+     "blunt and laughing",
+     "brisk"
+    ]
+   },
+   "needs": [
+    "hurt",
+    "hurt_shows",
+    "cannot",
+    "starts"
+   ],
+   "stage": "{self} gets in the front, {hurt} {hurt_shows}, pulls the belt across and cannot make it catch.",
+   "lines": [
+    [
+     "self",
+     "You'll have to do me up."
+    ],
+    [
+     "frank",
+     "Who did that to you?"
+    ],
+    [
+     "self",
+     "Never got a look."
+    ],
+    [
+     "frank",
+     "And you're still going in for {starts}?"
+    ],
+    [
+     "self",
+     "I can't {cannot}. I can make the tea."
+    ],
+    [
+     "self",
+     "Mind. Not so tight."
+    ],
+    [
+     "self",
+     "There. You've a light touch, {frank}."
+    ]
+   ]
+  }
+ ],
+ "P2": [
+  {
+   "when": {
+    "manner": [
+     "brisk",
+     "few words",
+     "quiet and quick",
+     "sour",
+     "straight and slow",
+     "blunt and laughing"
+    ]
+   },
+   "needs": [
+    "when",
+    "spot",
+    "hour_words",
+    "where"
+   ],
+   "stage": "{self} puts the price of a fare on Frank's desk and keeps one finger on it.",
+   "lines": [
+    [
+     "self",
+     "I owe you for {when}."
+    ],
+    [
+     "frank",
+     "I never drove you {when}."
+    ],
+    [
+     "self",
+     "You did. Picked me up {spot}, {hour_words}."
+    ],
+    [
+     "self",
+     "You can see right down {where} from there."
+    ],
+    [
+     "frank",
+     "What did you see?"
+    ],
+    [
+     "self",
+     "A cab, coming for me. Write it in your book."
+    ]
+   ]
+  },
+  {
+   "when": {
+    "manner": [
+     "kind",
+     "straight and slow",
+     "few words"
+    ]
+   },
+   "needs": [
+    "owner",
+    "spot",
+    "thing_plain",
+    "inside_his"
+   ],
+   "stage": "{self} waits until the others have gone, then shuts the door and stays with a hand on it.",
+   "lines": [
+    [
+     "self",
+     "{owner} asked me if I saw anything."
+    ],
+    [
+     "frank",
+     "What did you say?"
+    ],
+    [
+     "self",
+     "That it was too dark."
+    ],
+    [
+     "frank",
+     "Was it?"
+    ],
+    [
+     "self",
+     "Not {spot}, it wasn't."
+    ],
+    [
+     "self",
+     "{owner} can live without the {thing_plain}. But I'd like to find {inside_his} on my step in the morning."
+    ]
+   ]
+  },
+  {
+   "when": {
+    "manner": [
+     "cheerful and gossipy",
+     "blunt and laughing"
+    ],
+    "mouth": "high"
+   },
+   "needs": [
+    "when",
+    "spot",
+    "owner"
+   ],
+   "stage": "{self} catches Frank's sleeve in the street, looks both ways, and then stands there with lips pressed shut.",
+   "lines": [
+    [
+     "self",
+     "Not a word since {when}. Me. Ask anyone what that costs."
+    ],
+    [
+     "frank",
+     "A word about what?"
+    ],
+    [
+     "self",
+     "I was {spot}, {frank}. I could have waved."
+    ],
+    [
+     "self",
+     "So what did {owner} ever do to you?"
+    ],
+    [
+     "frank",
+     "Nothing."
+    ],
+    [
+     "self",
+     "That's no good to me. I've got to hold this in. Give me something to hold it with."
+    ]
+   ]
+  },
+  {
+   "when": {
+    "manner": [
+     "quiet and quick",
+     "kind",
+     "cheerful and gossipy"
+    ],
+    "nerve": "low"
+   },
+   "needs": [
+    "wears",
+    "spot",
+    "when"
+   ],
+   "stage": "{self} takes an old coat off a nail and holds it out to Frank, eyes on the door.",
+   "lines": [
+    [
+     "self",
+     "Here. Put this on."
+    ],
+    [
+     "frank",
+     "I've got my own."
+    ],
+    [
+     "self",
+     "I know. I was {spot} {when}. I saw {wears}, and I knew."
+    ],
+    [
+     "frank",
+     "Who have you told?"
+    ],
+    [
+     "self",
+     "Nobody. But I'm not the only one with eyes."
+    ],
+    [
+     "self",
+     "Leave yours with me. I'm going past the tip."
+    ]
+   ]
+  },
+  {
+   "when": {
+    "manner": [
+     "blunt and laughing",
+     "cheerful and gossipy",
+     "brisk"
+    ],
+    "nerve": "high"
+   },
+   "needs": [
+    "where",
+    "when",
+    "spot",
+    "light",
+    "hour_words"
+   ],
+   "stage": "{self} sees Frank, hunches both shoulders, creeps five yards along the wall, then straightens up and grins.",
+   "lines": [
+    [
+     "self",
+     "That's you, that is. In {where}, {when}."
+    ],
+    [
+     "frank",
+     "Is it?"
+    ],
+    [
+     "self",
+     "I was {spot}. You were {light}. I could have asked you the time."
+    ],
+    [
+     "self",
+     "You never looked round once."
+    ],
+    [
+     "frank",
+     "What was the time?"
+    ],
+    [
+     "self",
+     "About {hour_words}. Next time, have somebody stand at the corner. Somebody like me."
+    ]
+   ]
+  }
+ ],
+ "P3": [
+  {
+   "when": {
+    "manner": [
+     "few words",
+     "quiet and quick",
+     "kind",
+     "sour",
+     "cheerful and gossipy",
+     "brisk",
+     "blunt and laughing"
+    ],
+    "nerve": "low"
+   },
+   "needs": [
+    "wears",
+    "when",
+    "where",
+    "work_place"
+   ],
+   "stage": "{self} has the cab door half open, then stops, looking at what Frank has on: {wears}.",
+   "lines": [
+    [
+     "frank",
+     "Where to?"
+    ],
+    [
+     "self",
+     "Just to {work_place}."
+    ],
+    [
+     "self",
+     "Do you always wear that?"
+    ],
+    [
+     "frank",
+     "Most days."
+    ],
+    [
+     "self",
+     "And {when}? In {where}?"
+    ],
+    [
+     "frank",
+     "Get in. You'll be late."
+    ],
+    [
+     "self",
+     "No. I'll walk."
+    ]
+   ]
+  },
+  {
+   "when": {
+    "manner": [
+     "straight and slow",
+     "brisk",
+     "sour",
+     "few words",
+     "blunt and laughing"
+    ],
+    "nerve": "high"
+   },
+   "needs": [
+    "spot",
+    "when",
+    "wears",
+    "owner"
+   ],
+   "stage": "{self} stands in Frank's way, then moves aside and points to the far door.",
+   "lines": [
+    [
+     "self",
+     "Walk over there for me."
+    ],
+    [
+     "frank",
+     "What for?"
+    ],
+    [
+     "self",
+     "I was {spot}, {when}. I only saw a back."
+    ],
+    [
+     "self",
+     "Slower. Now stop. Like that."
+    ],
+    [
+     "frank",
+     "Well?"
+    ],
+    [
+     "self",
+     "And {wears}. I had that right, then."
+    ],
+    [
+     "self",
+     "I'm seeing {owner} tonight. You could get there first."
+    ]
+   ]
+  },
+  {
+   "when": {
+    "manner": [
+     "cheerful and gossipy",
+     "blunt and laughing"
+    ],
+    "mouth": "high"
+   },
+   "needs": [
+    "wears",
+    "owner",
+    "thing_plain"
+   ],
+   "stage": "{self} is telling Frank about {owner}'s {thing_plain}, drawing the man's shape in the air with both hands. The hands slow down.",
+   "lines": [
+    [
+     "self",
+     "No face, but I saw the rest. He had {wears}, and he stood just like..."
+    ],
+    [
+     "frank",
+     "Like what?"
+    ],
+    [
+     "self",
+     "Oh, {frank}."
+    ],
+    [
+     "self",
+     "I've told {owner} that. I've told everybody that."
+    ],
+    [
+     "frank",
+     "Told them what?"
+    ],
+    [
+     "self",
+     "What he had on. Come away from that window."
+    ]
+   ]
+  },
+  {
+   "when": {
+    "manner": [
+     "sour",
+     "brisk",
+     "quiet and quick",
+     "blunt and laughing",
+     "few words"
+    ],
+    "greed": "high"
+   },
+   "needs": [
+    "when",
+    "hour_words",
+    "owner"
+   ],
+   "stage": "{self} takes the edge of Frank's sleeve between finger and thumb, the way people do in a shop.",
+   "lines": [
+    [
+     "self",
+     "What do you want for this?"
+    ],
+    [
+     "frank",
+     "It's not for sale."
+    ],
+    [
+     "self",
+     "Pity. I saw the same {when}, about {hour_words}. Never saw who was in it."
+    ],
+    [
+     "frank",
+     "Then you saw nothing."
+    ],
+    [
+     "self",
+     "That's what I thought. Then I thought, {owner} would buy it."
+    ],
+    [
+     "self",
+     "I'm asking you first. What's it worth, you keeping it?"
+    ]
+   ]
+  },
+  {
+   "when": {
+    "manner": [
+     "kind",
+     "straight and slow",
+     "few words",
+     "quiet and quick",
+     "cheerful and gossipy"
+    ]
+   },
+   "needs": [
+    "when",
+    "spot"
+   ],
+   "stage": "{self} sits down across from Frank, sees what he is wearing, and looks at the table instead.",
+   "lines": [
+    [
+     "self",
+     "Say you lent it to somebody."
+    ],
+    [
+     "frank",
+     "Lent what?"
+    ],
+    [
+     "self",
+     "What you've got on. Say you lent it out, {when}."
+    ],
+    [
+     "frank",
+     "Why would I say that?"
+    ],
+    [
+     "self",
+     "Because I was {spot}, and I never saw a face."
+    ],
+    [
+     "self",
+     "You say it, and I'll believe you. I'd like to."
+    ]
+   ]
+  }
+ ],
+ "P4": [
+  {
+   "when": {
+    "manner": [
+     "brisk",
+     "quiet and quick",
+     "few words",
+     "sour",
+     "straight and slow"
+    ],
+    "greed": "high",
+    "law": "low"
+   },
+   "needs": [
+    "told_by",
+    "told_words",
+    "offer",
+    "share",
+    "work_place"
+   ],
+   "stage": "{self} sits down in the cab office as if waiting for a car, and lets one go without getting up.",
+   "lines": [
+    [
+     "self",
+     "I got '{told_words}' from {told_by} this morning."
+    ],
+    [
+     "frank",
+     "People say all sorts."
+    ],
+    [
+     "self",
+     "I don't want to know which of you. Don't tell me."
+    ],
+    [
+     "frank",
+     "What do you want?"
+    ],
+    [
+     "self",
+     "I can {offer}. For {share}."
+    ],
+    [
+     "self",
+     "Pass that on. I'm at {work_place} till late. He's to come by himself."
+    ]
+   ]
+  },
+  {
+   "when": {
+    "manner": [
+     "sour",
+     "brisk",
+     "blunt and laughing",
+     "few words",
+     "quiet and quick",
+     "straight and slow"
+    ]
+   },
+   "needs": [
+    "told_by",
+    "told_words",
+    "work_place",
+    "starts"
+   ],
+   "stage": "{self} gets in the back of the cab, stretches out along the seat and shuts the door.",
+   "lines": [
+    [
+     "self",
+     "To {work_place}. On the house."
+    ],
+    [
+     "frank",
+     "Why's that?"
+    ],
+    [
+     "self",
+     "{told_by} is saying '{told_words}' to anyone who'll listen."
+    ],
+    [
+     "self",
+     "I said no, not that office. I said it loud, too."
+    ],
+    [
+     "frank",
+     "That was good of you."
+    ],
+    [
+     "self",
+     "It was. I could go on saying it. I start at {starts}, every day."
+    ]
+   ]
+  },
+  {
+   "when": {
+    "manner": [
+     "cheerful and gossipy",
+     "blunt and laughing",
+     "kind"
+    ]
+   },
+   "needs": [
+    "told_by",
+    "owner",
+    "thing_plain"
+   ],
+   "stage": "{self} leans on Frank's desk and reads down the drivers' names on the wall, one by one.",
+   "lines": [
+    [
+     "self",
+     "Which one was it, then?"
+    ],
+    [
+     "frank",
+     "Which one was what?"
+    ],
+    [
+     "self",
+     "{owner}'s {thing_plain}. {told_by} says it was one of the cab men."
+    ],
+    [
+     "frank",
+     "{told_by} wants to be careful."
+    ],
+    [
+     "self",
+     "Give me a name and I'll see it gets round. One name."
+    ],
+    [
+     "self",
+     "Otherwise it's all of you, isn't it? And it's you behind the desk."
+    ]
+   ]
+  },
+  {
+   "when": {
+    "manner": [
+     "blunt and laughing",
+     "quiet and quick",
+     "sour",
+     "few words",
+     "brisk"
+    ],
+    "grudge": "high",
+    "law": "low"
+   },
+   "needs": [
+    "told_by",
+    "owner",
+    "thing_plain",
+    "sum"
+   ],
+   "stage": "{self} turns the sign on the office door to Closed, and puts {sum} on Frank's desk.",
+   "lines": [
+    [
+     "frank",
+     "Where do you want to go?"
+    ],
+    [
+     "self",
+     "Nowhere. {owner}'s {thing_plain}. {told_by} says that was one of yours."
+    ],
+    [
+     "frank",
+     "And?"
+    ],
+    [
+     "self",
+     "I'm not complaining. I thought it was neat."
+    ],
+    [
+     "self",
+     "I know somebody else it could happen to."
+    ],
+    [
+     "frank",
+     "You've come to the wrong man."
+    ],
+    [
+     "self",
+     "Then give that to the right one. I'll bring the address tomorrow."
+    ]
+   ]
+  },
+  {
+   "when": {
+    "manner": [
+     "kind",
+     "straight and slow",
+     "cheerful and gossipy",
+     "few words"
+    ],
+    "greed": "low"
+   },
+   "needs": [
+    "sum",
+    "work_place",
+    "owner",
+    "told_by",
+    "inside_his",
+    "thing_plain"
+   ],
+   "stage": "{self} puts a brown envelope on Frank's desk, squares it up, and does not sit down.",
+   "lines": [
+    [
+     "self",
+     "That's {sum}. We had a whip-round at {work_place}, for {owner}."
+    ],
+    [
+     "frank",
+     "Why bring it here?"
+    ],
+    [
+     "self",
+     "{told_by} says it was one of the cab men. So it may as well come straight to you."
+    ],
+    [
+     "self",
+     "That {thing_plain} had {inside_his} in it. That's what the money's for."
+    ],
+    [
+     "frank",
+     "I can't promise that."
+    ],
+    [
+     "self",
+     "Everyone's signed the envelope. You'll know most of them."
+    ]
+   ]
+  }
+ ],
+ "P5": [
+  {
+   "when": {
+    "manner": [
+     "brisk",
+     "blunt and laughing",
+     "sour",
+     "few words",
+     "kind"
+    ],
+    "nerve": "high",
+    "law": "low"
+   },
+   "needs": [
+    "asked_by",
+    "asked_words",
+    "favour"
+   ],
+   "stage": "The door is open and {asked_by} is on the step, asking {self}, '{asked_words}' Frank is two yards inside.",
+   "lines": [
+    [
+     "self",
+     "Saw him, yes. He went for the station, running."
+    ],
+    [
+     "self",
+     "Mind the step, officer."
+    ],
+    [
+     "frank",
+     "I was stood right behind you."
+    ],
+    [
+     "self",
+     "I know where you were. You {favour}."
+    ],
+    [
+     "frank",
+     "They'll come back."
+    ],
+    [
+     "self",
+     "Not till the last train's gone. Go out through the yard."
+    ]
+   ]
+  },
+  {
+   "when": {
+    "manner": [
+     "quiet and quick",
+     "kind",
+     "cheerful and gossipy",
+     "few words"
+    ],
+    "nerve": "low"
+   },
+   "needs": [
+    "asked_by",
+    "asked_words",
+    "favour",
+    "sum"
+   ],
+   "stage": "{self} gets into the back of Frank's cab with a packed bag and slides down below the window.",
+   "lines": [
+    [
+     "self",
+     "Drive. Anywhere."
+    ],
+    [
+     "frank",
+     "What's happened?"
+    ],
+    [
+     "self",
+     "It's {asked_by}. Going door to door with, '{asked_words}'"
+    ],
+    [
+     "frank",
+     "What did you say?"
+    ],
+    [
+     "self",
+     "I stood behind the door and held my breath. I can't lie, {frank}. I go red."
+    ],
+    [
+     "self",
+     "You {favour}. So I'm away till Monday. How far does {sum} go?"
+    ]
+   ]
+  },
+  {
+   "when": {
+    "manner": [
+     "straight and slow",
+     "sour",
+     "few words",
+     "kind",
+     "brisk"
+    ],
+    "law": "high"
+   },
+   "needs": [
+    "asked_by",
+    "asked_words",
+    "favour"
+   ],
+   "stage": "{self} sits down next to Frank, facing the same way, and takes a while to start.",
+   "lines": [
+    [
+     "self",
+     "I've had {asked_by} round. '{asked_words}'"
+    ],
+    [
+     "frank",
+     "And?"
+    ],
+    [
+     "self",
+     "I don't lie to the police. I said I'd have to think."
+    ],
+    [
+     "self",
+     "You {favour}. So I'm thinking slowly."
+    ],
+    [
+     "frank",
+     "How slowly?"
+    ],
+    [
+     "self",
+     "Till tomorrow dinner time. Then I'll have remembered."
+    ]
+   ]
+  },
+  {
+   "when": {
+    "manner": [
+     "cheerful and gossipy",
+     "kind",
+     "blunt and laughing"
+    ]
+   },
+   "needs": [
+    "asked_by",
+    "favour",
+    "when",
+    "hour_words"
+   ],
+   "stage": "{self} hurries across the road to Frank's cab and leans in at the window, out of breath and pleased.",
+   "lines": [
+    [
+     "self",
+     "I've told {asked_by} all about you. How you {favour}."
+    ],
+    [
+     "frank",
+     "What did you do that for?"
+    ],
+    [
+     "self",
+     "I said that was {when}. About {hour_words}."
+    ],
+    [
+     "frank",
+     "It wasn't, though."
+    ],
+    [
+     "self",
+     "It is now. It's in the notebook."
+    ],
+    [
+     "self",
+     "I said you stopped an hour. So what did we talk about?"
+    ]
+   ]
+  },
+  {
+   "when": {
+    "manner": [
+     "brisk",
+     "quiet and quick",
+     "sour",
+     "few words",
+     "straight and slow"
+    ]
+   },
+   "needs": [
+    "asked_by",
+    "asked_words",
+    "favour"
+   ],
+   "stage": "{self} walks past Frank without a look, stops at the corner, back turned, and bends to a shoelace.",
+   "lines": [
+    [
+     "self",
+     "Don't come any closer. There's {asked_by} asking, '{asked_words}'"
+    ],
+    [
+     "frank",
+     "Have they got a name?"
+    ],
+    [
+     "self",
+     "Not yet. They've got your height about right."
+    ],
+    [
+     "frank",
+     "Why tell me?"
+    ],
+    [
+     "self",
+     "You {favour}. I don't like owing."
+    ],
+    [
+     "self",
+     "That's us straight. Next time they ask me, I'll answer."
+    ]
+   ]
+  }
+ ],
+ "P6": [
+  {
+   "when": {
+    "manner": [
+     "brisk",
+     "sour",
+     "straight and slow",
+     "blunt and laughing"
+    ],
+    "greed": "high",
+    "nerve": "high"
+   },
+   "needs": [
+    "hurt",
+    "hurt_shows",
+    "cannot",
+    "sum"
+   ],
+   "stage": "{self} turns in the chair so that Frank has to look at the {hurt}, {hurt_shows}.",
+   "lines": [
+    [
+     "self",
+     "I can't {cannot} like this."
+    ],
+    [
+     "frank",
+     "How long?"
+    ],
+    [
+     "self",
+     "Long enough. I'm {sum} down."
+    ],
+    [
+     "frank",
+     "I'll see it gets to you."
+    ],
+    [
+     "self",
+     "No. You'll bring it. A bit every Friday, yourself."
+    ],
+    [
+     "self",
+     "And you'll ask how it is. In front of whoever's there."
+    ]
+   ]
+  },
+  {
+   "when": {
+    "manner": [
+     "kind",
+     "quiet and quick",
+     "few words",
+     "cheerful and gossipy",
+     "brisk",
+     "sour"
+    ],
+    "nerve": "low"
+   },
+   "needs": [
+    "hurt"
+   ],
+   "stage": "{self} sees Frank come in, gets the table between them, and talks low.",
+   "lines": [
+    [
+     "self",
+     "I told them I fell."
+    ],
+    [
+     "frank",
+     "Told who?"
+    ],
+    [
+     "self",
+     "Everybody. The doctor. I said it was the stairs."
+    ],
+    [
+     "frank",
+     "How's the {hurt}?"
+    ],
+    [
+     "self",
+     "It was the stairs."
+    ],
+    [
+     "self",
+     "So you've no need to come here. Have you?"
+    ]
+   ]
+  },
+  {
+   "when": {
+    "manner": [
+     "blunt and laughing",
+     "cheerful and gossipy"
+    ]
+   },
+   "needs": [
+    "hurt",
+    "hurt_shows"
+   ],
+   "stage": "The room is half full. {self}, {hurt} {hurt_shows}, pulls out the next chair and pats it, looking at Frank.",
+   "lines": [
+    [
+     "self",
+     "Here he is. Sit down, {frank}. They've all been asking about my {hurt}."
+    ],
+    [
+     "frank",
+     "I'll stand."
+    ],
+    [
+     "self",
+     "I said, you want to hear him tell it."
+    ],
+    [
+     "frank",
+     "I heard you fell."
+    ],
+    [
+     "self",
+     "Fell! There you are, everybody. I fell."
+    ],
+    [
+     "self",
+     "Go on, then. Which way did I fall?"
+    ]
+   ]
+  },
+  {
+   "when": {
+    "manner": [
+     "straight and slow",
+     "few words",
+     "kind"
+    ]
+   },
+   "needs": [
+    "hands",
+    "hurt",
+    "hurt_shows"
+   ],
+   "stage": "{self}'s hands {hands}, at half the usual speed, the {hurt} {hurt_shows}. Frank stands watching.",
+   "lines": [
+    [
+     "frank",
+     "Give that here."
+    ],
+    [
+     "self",
+     "No."
+    ],
+    [
+     "frank",
+     "It'll take you all day."
+    ],
+    [
+     "self",
+     "It took me all day yesterday."
+    ],
+    [
+     "self",
+     "You can stop till it's done. See how long it takes."
+    ],
+    [
+     "frank",
+     "And then?"
+    ],
+    [
+     "self",
+     "Then you go home. I start again."
+    ]
+   ]
+  },
+  {
+   "when": {
+    "manner": [
+     "sour",
+     "few words",
+     "brisk",
+     "quiet and quick",
+     "straight and slow"
+    ]
+   },
+   "needs": [
+    "hurt",
+    "hurt_shows"
+   ],
+   "stage": "{self} has taken the chair by the door, {hurt} {hurt_shows}. Frank will have to pass close to get out.",
+   "lines": [
+    [
+     "self",
+     "I've not been to the police."
+    ],
+    [
+     "frank",
+     "No."
+    ],
+    [
+     "self",
+     "You'd know. You'll have been listening for it. Every car that slows down."
+    ],
+    [
+     "frank",
+     "What do you want?"
+    ],
+    [
+     "self",
+     "That. I want that to go on a while."
+    ],
+    [
+     "self",
+     "Off you go, {frank}. Mind the {hurt}."
+    ]
+   ]
+  }
+ ]
+}

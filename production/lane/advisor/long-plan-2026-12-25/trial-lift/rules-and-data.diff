@@ -1,0 +1,1334 @@
+diff --git a/data/facts.json b/data/facts.json
+index b0ee3a1..c322c41 100644
+--- a/data/facts.json
++++ b/data/facts.json
+@@ -1,6 +1,45 @@
+ {
+  "note": "The kinds of thing that can happen this evening. travels: people pass it on. weight: what is told first. thins: the parts a telling can lose; fills: what a hearer supposes in the hole. againstHim: Mickey's own people keep it from strangers.",
+  "asked": ["ron", "pauline", "brenda", "peart", "ada", "rita", "danny"],
++ "breakins": {
++  "note": "Where a window can be put in, one row each. usual: the evening as it was written, open unless begin() is told otherwise. thing: what stands in it. window, lamp: what a picture is told of. waits: where a man stands who is waiting for the windows over the street to empty. rings: whom the owner tells when it is not the police. mendedAt: the glazier. fills: what a hearer supposes in the hole. words: what makes a line speak of this place and no other. lines: stand-ins, who and beat, where nobody has a line that fits (in a row for that place only, below the rows for any). rests, beats: how a line is known to speak of tonight's window. owners, ownersActs: the talks of somebody stood at his own broken glass, and what can be said to anybody there. ledger: Frank's own lines for any place but the usual one.",
++  "rows": {
++   "ritas": { "usual": true, "owner": "rita", "short": "Rita", "window": "ritaWindow", "lamp": "ritaLamp", "thing": "watch", "waits": ["ritas", "lane", "box"], "rings": "danny", "words": ["rita", "ritas", "welburn", "welburns", "pawnshop", "pawn", "pawned", "watch", "woman", "womans", "suddabys", "her", "she", "shes", "hers", "herself"] },
++   "pearts": { "owner": "peart", "short": "Mr Peart", "window": "peartWindow", "thing": "tin", "waits": ["pearts", "adas"], "mendedAt": 2190, "says": { "tin": "the lifeboat tin", "till": "the till" }, "fills": { "took": "till" }, "words": ["lifeboat"],
++    "lines": { "peart step.open": "That's my window. ... That's my window, Mr Nowak.", "peart boards.open": "I've a board up. I've never had a board up." } },
++   "adas": { "owner": "ada", "short": "Ada Vane", "window": "adaWindow", "thing": "clock", "waits": ["adas", "pearts"], "mendedAt": 2230, "says": { "clock": "her brass clock", "purse": "her pension" }, "fills": { "took": "purse" }, "words": ["her", "she", "shes", "hers", "herself", "woman", "womans"],
++    "lines": { "ada step.open": "That was my front window, Mr Nowak. I was sat behind it.", "ada boards.open": "They have put a board across. I've sat behind it since eight with the light on." } }
++  },
++  "lines": { "sheila morning.open": "There's a board up over the road this morning that wasn't there last night.", "haigh knock.open": "Sorry to knock. There's a window gone in over the road. Did you hear anything?", "owner boards.give": "Well. ... You can put it down there.", "owner boards.oweglass": "Friday, then. Twelve pounds.", "owner boards.glass": "That's the glass, then." },
++  "rests": ["broke", "broken", "gone", "boards", "ritain", "lampout", "sawbreak", "sawreach", "sawleave", "hadname", "signed", "signednamed", "cause", "how", "w", "glasspaid", "glasspart", "glassowed", "square", "sold", "putback", "stage", "deed:window", "k:window", "k:owned", "k:frank", "k:frank?", "k:man", "k:firm", "k:gone", "k:sold", "k:found", "k:either?", "k:darren?", "i:owned", "owned", "tells:window", "tells:owned"],
++  "beats": ["takes", "door", "street", "toolate", "morning", "after", "boards", "step", "knock", "glass", "afternoon", "ticket", "saw", "truth", "owned", "window", "whodid", "see"],
++  "owners": ["boards", "step"],
++  "ownersActs": ["truth", "give", "glass", "glasspart", "oweglass", "help", "deny", "blame"],
++  "ledger": {
++   "window.stone": "Put {on}'s window in, with half a brick.",
++   "window.coat": "Put {on}'s window in, with an elbow and a coat over it.",
++   "watch.taken": "Took {thing}.",
++   "cut": "Cut his hand on the glass.",
++   "watch.in": "{on} took {thing} in, out of his reach.",
++   "watch.putback": "Put {thing} back through the hole.",
++   "watch.hid": "Hid {thing} at Mickey's.",
++   "watch.dock": "Threw {thing} in the dock.",
++   "taken.watch": "The constable has kept {thing}.",
++   "watch.back": "Gave {thing} back to {on}.",
++   "promise": "Tell {on} it was him, before nine. Told {who} he would.",
++   "promise.kept": "Told {on}. Kept his word to {who}.",
++   "stopped.if": "{who} will leave it, if {on} hears it from him before nine.",
++   "glass.paid": "Paid {on} twelve pounds for the glass.",
++   "glass.part": "Paid {on} four pounds of twelve for the glass.",
++   "glass.some": "Paid {on} something towards the glass.",
++   "glass.rest": "Paid {on} the rest for the glass.",
++   "owed": "{on}, twelve pounds, for glass. Friday.",
++   "knows": "{on} knows. Said so.",
++   "thinks.frank": "{on} thinks it was you.",
++   "thinks.darren": "{on} thinks it was Darren Milner.",
++   "thinks.null": "{on} does not know which of two."
++  }
++ },
+  "kinds": {
+   "window": { "travels": true, "deed": true, "weight": 1, "thins": ["how", "took", "when"], "fills": { "how": "stone", "took": "rings", "when": "small hours" }, "againstHim": true },
+   "blow": { "travels": true, "deed": true, "weight": 1.3, "thins": ["how"], "fills": { "how": "hit" }, "againstHim": true },
+diff --git a/rules/breakins.js b/rules/breakins.js
+new file mode 100644
+index 0000000..4ee799c
+--- /dev/null
++++ b/rules/breakins.js
+@@ -0,0 +1,59 @@
++// Where a window can be put in, whose it is and what stands in it: one row for each in data/facts.json (breakins.rows).
++// The usual row is the evening as it was written: its state is S.things. Any other keeps the same few fields in S.sites.
++// In both, watch is where the thing out of that window is now, whatever thing it is.
++import { plain } from './hear.js';
++
++const rowsOf = (D) => D.facts.breakins.rows;
++export const rowAt = (D, place) => rowsOf(D)[place] || null;
++export const usualPlace = (D) => Object.keys(rowsOf(D)).find((p) => rowsOf(D)[p].usual);
++// Can it be done there this evening? begin() may say which places are open; else only the usual one is.
++export const canBreakAt = (S, D, place) => (S.open || [usualPlace(D)]).includes(place);
++export function siteAt(S, D, place) {
++  if (rowAt(D, place).usual) return S.things;
++  return (S.sites && S.sites[place]) || { window: 'whole', how: null, watch: 'window', brokeAt: null, deed: null };
++}
++export function siteMade(S, D, place) {
++  const T = siteAt(S, D, place);
++  if (T !== S.things) S.sites = Object.assign({}, S.sites, { [place]: T });
++  return T;
++}
++export const brokenPlaces = (S, D) => Object.keys(rowsOf(D)).filter((p) => siteAt(S, D, p).window !== 'whole');
++// The places whose thing he has on him.
++export const carried = (S, D) => Object.keys(rowsOf(D)).filter((p) => siteAt(S, D, p).watch === 'frank');
++export const deedOf = (S) => S.events.filter((e) => e.kind === 'window').pop() || null;
++// Is it his own window that this holding is of?
++export const ownedBy = (S, h, who) => h.kind === 'window' && S.events.find((e) => e.id === h.ev).on === who;
++// The place this person has a broken window at, if it is his that is broken.
++export const brokenOf = (S, D, who) => brokenPlaces(S, D).find((p) => rowAt(D, p).owner === who) || null;
++// The last window broken, when it is not the one the evening was written round.
++export function elsewhere(S, D) {
++  const ev = S.sites && deedOf(S);
++  return ev && !rowAt(D, ev.at).usual ? ev.at : null;
++}
++// How the Ledger has it: the written line where it was written for that place, else the row's own.
++export const ledgerLine = (D, place, id) => (rowAt(D, place).usual ? id : D.facts.breakins.ledger[id]);
++export const ledgerFill = (D, place, fill) => (rowAt(D, place).usual ? fill : Object.assign({ on: rowAt(D, place).owner, thing: rowAt(D, place).says[rowAt(D, place).thing] }, fill));
++// What the hearer puts in the hole, and how the thing is called when it is spoken of.
++export const fillsFor = (D, ev, fills) => Object.assign({}, fills, (rowAt(D, ev.site || ev.at) || {}).fills);
++export function thingSaid(D, thing) {
++  const p = Object.keys(rowsOf(D)).find((x) => rowsOf(D)[x].says && rowsOf(D)[x].says[thing]);
++  return p ? rowsOf(D)[p].says[thing] : null;
++}
++
++// ---------- words written for one place, said of another ----------
++const hasWord = (s, list) => list.some((w) => s.includes(' ' + w + ' '));
++export function namesAnother(D, place, text, who) {
++  const s = plain(text), own = who === rowAt(D, place).owner ? [] : rowAt(D, place).words; // nobody says her window of her own
++  return Object.keys(rowsOf(D)).some((p) => p !== place && hasWord(s, rowsOf(D)[p].words.filter((w) => !own.includes(w))));
++}
++// Does a line speak of what was done tonight? By what it asks for or claims, or by the talk it belongs to.
++export function restsOnIt(D, l) {
++  const B = D.facts.breakins, list = ((l.if || '') + ' ' + (l.c || '')).split(/[ |]/).filter((c) => c && c[0] !== '!');
++  return list.some((c) => B.rests.some((r) => c === r || c.startsWith(r + ':'))) || (l.b || '').split('.').concat((l.m || '').split(' ')).some((b) => B.beats.includes(b));
++}
++// A line that speaks of tonight's window and names the wrong one is not said; nor what an owner says over her own broken glass, by one whose glass is whole.
++export function wrongPlace(X, who, l) {
++  const place = elsewhere(X.S, X.D);
++  if (!place || !restsOnIt(X.D, l)) return false;
++  return namesAnother(X.D, place, l.t, who) || (rowAt(X.D, place).owner !== who && X.D.facts.breakins.owners.includes((l.b || '').split('.')[0]));
++}
+diff --git a/rules/deeds.js b/rules/deeds.js
+index cdca799..af282c0 100644
+--- a/rules/deeds.js
++++ b/rules/deeds.js
+@@ -8,6 +8,7 @@ import { flow } from './money.js';
+ import { roll } from './base.js';
+ import { noteDown } from './ledger.js';
+ import { meansTo, wentBack } from './walks.js';
++import { rowAt, siteAt, siteMade, usualPlace, deedOf, ledgerLine, ledgerFill } from './breakins.js';
+ 
+ // A noise: whoever is in reach and is not looking comes to a window or lifts his head; he holds that he heard it.
+ export function noise(X, what, place, ev) {
+@@ -41,7 +42,7 @@ export function look(X, place, o) {
+     if (inside && !atWindow(X, who)) continue;
+     if (!awake(X, who) && !(S.people[who].window > S.min)) continue;
+     const eyes = X.eyes && X.eyes.find((e) => e.who === who);
+-    const light = eyes && eyes.light !== undefined ? eyes.light : lightAt(place, S.min, X.D.street, N, place === 'ritas' && S.things.lamp === 'out');
++    const light = eyes && eyes.light !== undefined ? eyes.light : lightAt(place, S.min, X.D.street, N, !!rowAt(X.D, place) && siteAt(S, X.D, place).lamp === 'out');
+     let rung = caught({ metres: metres(X, who, place), light, knows: !!S.knows[who], turned: !!(o && o.turned) }, N);
+     if (rung === RUNGS.indexOf('a face') && S.knows[who]) rung = RUNGS.indexOf('known');
+     if (rung) list.push({ who, rung });
+@@ -49,10 +50,10 @@ export function look(X, place, o) {
+   return list;
+ }
+ // The deed at the window as each watcher catches it, step by step: 'broke', 'reached', 'left'.
+-export function watched(X, step) {
+-  const S = X.S, N = X.N, ev = S.events.find((e) => e.id === S.things.deed);
++export function watched(X, step, place) {
++  const S = X.S, N = X.N, ev = S.events.find((e) => e.id === siteAt(S, X.D, place).deed);
+   if (!ev) return [];
+-  const seen = look(X, 'ritas');
++  const seen = look(X, place);
+   for (const w of seen) {
+     const known = w.rung === RUNGS.indexOf('known');
+     // the hour she gives is the hour she saw it first
+@@ -74,48 +75,50 @@ export function happenedOnce(X, kind, o) {
+ }
+ 
+ // ---------- the window ----------
+-export function breaks(X, how) {
+-  const S = X.S;
+-  S.things.window = 'broken';
+-  S.things.how = how;
+-  S.things.brokeAt = Math.round(S.min);
+-  const ev = happened(S, 'window', { at: 'ritas', on: 'rita', how, took: null });
+-  S.things.deed = ev.id;
++export function breaks(X, how, place) {
++  const S = X.S, row = rowAt(X.D, place), T = siteMade(S, X.D, place);
++  T.window = 'broken';
++  T.how = how;
++  T.brokeAt = Math.round(S.min);
++  const ev = happened(S, 'window', { at: place, on: row.owner, how, took: null });
++  T.deed = ev.id;
+   S.did.broke = true;
+-  put(X, { do: 'thing', thing: 'ritaWindow', is: 'broken', how });
+-  noteDown(S, 'day', 'window', { line: 'window.' + how });
+-  noise(X, how === 'stone' ? 'glassStone' : 'glassCoat', 'ritas', ev);
+-  watched(X, 'broke');
+-  if (how === 'stone' && roll(S.seed, 'lamp', X.N) < X.N.hands.stoneTakesLightOneIn) {
+-    S.things.lamp = 'out';
+-    put(X, { do: 'thing', thing: 'ritaLamp', is: 'out' });
++  put(X, { do: 'thing', thing: row.window, is: 'broken', how });
++  noteDown(S, 'day', row.usual ? 'window' : 'window:' + place, { line: ledgerLine(X.D, place, 'window.' + how), fill: ledgerFill(X.D, place) });
++  noise(X, how === 'stone' ? 'glassStone' : 'glassCoat', place, ev);
++  watched(X, 'broke', place);
++  // an owner who stood at the window and watched it go comes down to it as one who only heard it does
++  if (atWindow(X, row.owner)) later(X, minutesIn(X.N.sound.comesToWindowSeconds, X.N), 'comesToWindow', { who: row.owner, ev: ev.id });
++  if (row.lamp && how === 'stone' && roll(S.seed, 'lamp', X.N) < X.N.hands.stoneTakesLightOneIn) {
++    T.lamp = 'out';
++    put(X, { do: 'thing', thing: row.lamp, is: 'out' });
+     moment(X, 'the brick took the light out');
+   }
+   later(X, minutesIn(X.N.sound.looksOutSeconds, X.N), 'nobodySaw', null);
+-  moment(X, 'broke Rita\'s window with ' + how);
++  moment(X, 'broke ' + row.short + '\'s window with ' + how);
+   return ev;
+ }
+-export function takesWatch(X, careful) {
+-  const S = X.S, ev = S.events.find((e) => e.id === S.things.deed);
+-  ev.took = 'watch';
+-  S.things.watch = 'frank';
++export function takesWatch(X, careful, place) {
++  const S = X.S, row = rowAt(X.D, place), T = siteAt(S, X.D, place), ev = S.events.find((e) => e.id === T.deed);
++  ev.took = row.thing;
++  T.watch = 'frank';
+   S.did.took = true;
+-  put(X, { do: 'thing', thing: 'watch', is: 'frank' });
+-  noteDown(S, 'day', 'watch', { line: 'watch.taken' });
++  put(X, { do: 'thing', thing: row.thing, is: 'frank' });
++  noteDown(S, 'day', row.thing, { line: ledgerLine(X.D, place, 'watch.taken'), fill: ledgerFill(X.D, place) });
+   if (!careful) {
+     S.frank.cut = true;
+     put(X, { do: 'thing', thing: 'hand', is: 'cut' });
+-    noteDown(S, 'day', 'cut', { line: 'cut' });
++    noteDown(S, 'day', 'cut', { line: ledgerLine(X.D, place, 'cut') });
+   }
+-  watched(X, 'reached');
+-  moment(X, 'took the watch' + (careful ? '' : ' and cut his hand'));
++  watched(X, 'reached', place);
++  moment(X, 'took the ' + row.thing + (careful ? '' : ' and cut his hand'));
+ }
+-// The watch changes hands or place. Whoever is given it holds that Frank had it.
+-export function watchGoes(X, to) {
+-  const S = X.S;
+-  S.things.watch = to;
+-  put(X, { do: 'thing', thing: 'watch', is: to });
+-  moment(X, 'the watch went to ' + to);
++// The watch, or whatever came out of the window at that place, changes hands or place. Whoever is given it holds that Frank had it.
++export function watchGoes(X, to, place) {
++  const S = X.S, from = place || usualPlace(X.D), thing = rowAt(X.D, from).thing;
++  siteAt(S, X.D, from).watch = to;
++  put(X, { do: 'thing', thing, is: to });
++  moment(X, 'the ' + thing + ' went to ' + to);
+ }
+ 
+ // ---------- words that are acts ----------
+@@ -184,8 +187,8 @@ export function begs(X, who) {
+ }
+ export function ownsUp(X, who) {
+   if (!X.S.did.broke) return ownsBlow(X, who);
+-  const S = X.S, deed = S.events.find((e) => e.id === S.things.deed), slots = { how: S.things.how || 'stone', took: (deed && deed.took) || 'nothing', when: S.things.brokeAt };
+-  const ev = happened(S, 'owned', { on: null, at: S.frank.at });
++  const S = X.S, deed = deedOf(S), T = siteAt(S, X.D, deed.at), slots = { how: T.how || 'stone', took: deed.took || 'nothing', when: T.brokeAt };
++  const ev = happened(S, 'owned', { on: null, at: S.frank.at, site: deed.at });
+   hold(S, who, ev, { how: 'party', by: 'frank', sure: X.N.sure.party, slots }, X.N);
+   for (const w of nearby(X, S.frank.at, who)) hold(S, w, ev, { how: 'heard', by: 'frank', sure: X.N.sure.heardSaid, slots }, X.N);
+   couldHear(X, nearby(X, S.frank.at, who));
+@@ -193,7 +196,7 @@ export function ownsUp(X, who) {
+   S.did['owned:' + who] = true;
+   S.did.owned = true;
+   noteDown(S, 'day', 'owned:' + who, { line: 'owned', fill: { who } });
+-  if (who === 'rita') keepsHisWord(X);
++  if (who === deed.on) keepsHisWord(X);
+   moment(X, 'owned up to ' + who);
+   return ev;
+ }
+@@ -211,20 +214,20 @@ export function ownsBlow(X, who, which) {
+ }
+ // He promised a witness he would tell Rita himself. Telling her, in any words that own it, keeps the promise.
+ export function keepsHisWord(X, to) {
+-  const S = X.S, told = to || 'rita';
++  const S = X.S, deed = deedOf(S), told = to || deed.on;
+   for (const who in S.resolve) {
+     const r = S.resolve[who];
+-    if (r.signs === 'if' && !r.kept && (r.promise || 'rita') === told) {
++    if (r.signs === 'if' && !r.kept && (r.promise || (deed && deed.on)) === told) {
+       r.kept = true;
+       r.signs = 'no';
+-      const ev = happened(S, 'promise', { on: who, kept: true, to: told === 'rita' ? 'rita' : S.events.find((e) => e.id === r.ev).on });
++      const ev = happened(S, 'promise', { on: who, kept: true, to: !to ? told : S.events.find((e) => e.id === r.ev).on });
+       if (canSee(X, who, S.frank.at) || who === 'peart') {
+         hold(S, who, ev, { how: 'saw', by: 'frank', sure: X.N.sure.known }, X.N);
+         // what the witness has to tell of now is that he went over and said it
+-        const said = S.events.filter((e) => e.kind === (told === 'rita' ? 'owned' : 'sorry')).pop(), hers = S.holds[who].find((h) => h.ev === r.ev);
++        const said = S.events.filter((e) => e.kind === (!to ? 'owned' : 'sorry')).pop(), hers = S.holds[who].find((h) => h.ev === r.ev);
+         if (said) hold(S, who, said, { how: 'saw', by: 'frank', sure: X.N.sure.known, slots: Object.assign({}, hers && hers.slots) }, X.N);
+       }
+-      noteDown(S, 'day', 'kept:' + who, told === 'rita' ? { line: 'promise.kept', fill: { who } } : { line: 'promise.keptblow', fill: { who, on: ev.to } });
++      noteDown(S, 'day', 'kept:' + who, !to ? { line: ledgerLine(X.D, deed.at, 'promise.kept'), fill: ledgerFill(X.D, deed.at, { who }) } : { line: 'promise.keptblow', fill: { who, on: ev.to } });
+       moment(X, 'kept his word to ' + who);
+     }
+   }
+@@ -278,6 +281,6 @@ export const serious = (X, who) => {
+   const N = X.N.report;
+   if (best(X.S, who, 'blow') || best(X.S, who, 'wire')) return N.assault;
+   const h = best(X.S, who, 'window');
+-  return h && h.slots.took === 'watch' ? N.theft : N.damage;
++  return h && h.slots.took === rowAt(X.D, X.S.events.find((e) => e.id === h.ev).at).thing ? N.theft : N.damage;
+ };
+ export const tellsPolice = (X, who, victim) => wouldReport(Object.assign({ serious: serious(X, who), ownStreet: true, victim: !!victim, menace: X.S.menace, afraid: person(X, who).afraid, regard: person(X, who).regard }, { law: X.N.people[who].law, nerve: X.N.people[who].nerve }), X.N);
+diff --git a/rules/evening.js b/rules/evening.js
+index 13a9d27..5104db4 100644
+--- a/rules/evening.js
++++ b/rules/evening.js
+@@ -7,7 +7,7 @@ import { happened, hold, best, heldBy } from './minds.js';
+ import { tell, meet } from './travel.js';
+ import { put, later, at, wed, whereIs, awake, atWindow, person, inStreet, canSee, say, sayFirst, moment, warm, indoorsOf, inOffice } from './stage.js';
+ import { breaks, takesWatch, watchGoes, watched, look, strikes, noise } from './deeds.js';
+-import { setsOff, atTheBox, turnsHome, rings, called, tellsAll, tellsSeen, rodeOff, live, inHisSight } from './walks.js';
++import { meansTo, setsOff, atTheBox, turnsHome, rings, called, tellsAll, tellsSeen, rodeOff, live, inHisSight } from './walks.js';
+ import { openTalk, menu, chosen, typed } from './talk.js';
+ import { hurt, struckToday } from './scenes_street.js';
+ import { hisPost, jobNow } from './scenes_firm.js';
+@@ -17,11 +17,13 @@ import { flow, owe } from './money.js';
+ import { suspects } from './suspect.js';
+ import { HAPPENS, quietOpener, quietMode, seenLate } from './scenes_quiet.js';
+ import { plain } from './hear.js';
++import { rowAt, siteAt, usualPlace, canBreakAt, brokenPlaces, brokenOf, carried, deedOf, ledgerLine, ledgerFill } from './breakins.js';
+ 
+ export const VERSION = 1;
+ 
+ // ---------- the beginning ----------
+ // how: { opening }, which of the ways it can begin (OPENINGS, by number, and round again); without it the first of them.
++//      { open }, the places where a window can be put in this evening (facts.breakins.rows); without it the usual one.
+ export const OPENINGS = ['counter', 'kerb', 'note'];
+ export function begin(D, seed, how) {
+   const N = D.numbers, C = N.day, opening = OPENINGS[((how && how.opening) || 0) % OPENINGS.length];
+@@ -34,6 +36,7 @@ export function begin(D, seed, how) {
+     officer: { calls: [], comesAt: null, at: null, named: false, described: false, done: false, asked: false, warned: false, missed: false, notes: [], rounds: [] },
+     due: [], flows: [], owed: [], ledger: [], post: [], said: {}, asked: {}, put: {}, heardof: {}, did: {}, moments: [], faults: [], talk: null, trip: null, count: null, danny: null, brenda: null, shown: {}
+   };
++  if (how && how.open) S.open = how.open;
+   for (const who in N.people) S.people[who] = { regard: N.people[who].regard, afraid: false, paid: 0, down: false, put: null, window: null, did: {} };
+   for (const who of ['sheila', 'ron', 'pauline', 'darren', 'jason', 'brenda']) S.knows[who] = true;
+   const X = { S, D, N, out: [] };
+@@ -195,7 +198,7 @@ function windows(X) {
+     if (!!S.shown[who] === there) continue;
+     S.shown[who] = there;
+     put(X, { do: 'person', who, what: there ? 'takes a place at the window' : 'leaves the window', lit: awake(X, who) });
+-    if (inStreet(X, S.frank.at) && ['ritas', 'lane', 'box'].includes(S.frank.at) && !S.did.broke && wed(X) && daylight(S.min, X.N) !== 'day') X.stops = true;
++    if (inStreet(X, S.frank.at) && Object.keys(X.D.facts.breakins.rows).some((p) => canBreakAt(S, X.D, p) && rowAt(X.D, p).waits.includes(S.frank.at)) && !S.did.broke && wed(X) && daylight(S.min, X.N) !== 'day') X.stops = true;
+   }
+ }
+ function clockOut(X) {
+@@ -235,7 +238,9 @@ function opener(X) {
+     }
+     return quietOpener(X, go);
+   }
+-  if (a === 'ritas' && m >= C.ritaUp && !S.did.ritaboards) return go('rita', 'boards');
++  // whoever stands at his own broken glass speaks first; Rita does whether hers is broken or not, unless it is somebody else's
++  const row = rowAt(X.D, a), owner = row && (row.usual ? !S.did.broke || brokenOf(S, X.D, row.owner) : brokenOf(S, X.D, row.owner)) ? row.owner : null;
++  if (owner && m >= C.ritaUp && !S.did[owner + 'boards'] && !live(S.resolve[owner])) return go(owner, 'boards');
+   if (!here) return false;
+   if (a === 'mickeys') hisPost(X, whereIs(X, 'sheila') === 'mickeys' ? 'sheila' : 'pauline');
+   if (S.did.dannywaits && !S.did.dannycame && whereIs(X, 'danny') === 'mickeys') return go('danny', 'counter');
+@@ -377,17 +382,18 @@ const WHAT = {
+   ritaBack(X) {
+     const S = X.S;
+     put(X, { do: 'person', who: 'rita', what: 'comes home and a light goes on over her shop' });
+-    if (S.things.window !== 'whole') ritaFinds(X);
++    if (S.things.window !== 'whole') finds(X, usualPlace(X.D));
+     else if (seenLate(X)) X.meets = { who: 'rita', mode: 'late' };
+   },
+   // He has a man for it, and her watch in an envelope as like as not: he puts a line through her door before he goes home.
+   constablesNote(X) {
+     const S = X.S, h = best(S, 'haigh', 'owned') || best(S, 'haigh', 'window', (x) => x.by === 'frank');
+     if (!S.did.nightin && !S.did.cautioned) return;
+-    if (!h || S.things.window === 'whole') return;
+-    if (!best(S, 'rita', 'window')) hold(S, 'rita', S.events.find((e) => e.id === S.things.deed), { how: 'found', by: null }, X.N);
+-    tellOwn(X, 'haigh', 'rita', h, 'a note through her door');
+-    S.did.ritanote = true;
++    const deed = deedOf(S);
++    if (!h || !deed) return;
++    if (!best(S, deed.on, 'window')) hold(S, deed.on, deed, { how: 'found', by: null }, X.N);
++    tellOwn(X, 'haigh', deed.on, h, 'a note through her door');
++    S.did[deed.on + 'note'] = true;
+   },
+   // Darren first, wherever he is at that hour; and at the lock-ups Danny is sat beside him.
+   haighAsks(X) {
+@@ -398,7 +404,7 @@ const WHAT = {
+     tellOwn(X, 'haigh', 'darren', h, up ? 'the lock-ups' : 'his mother\'s door');
+     if (!up) return;
+     tellOwn(X, 'haigh', 'danny', h, 'the lock-ups');
+-    if (S.things.brokeAt >= X.N.day.darrenAtDanny) {
++    if (siteAt(S, X.D, deedOf(S) ? deedOf(S).at : usualPlace(X.D)).brokeAt >= X.N.day.darrenAtDanny) {
+       const al = happened(S, 'darrenin', { by: 'darren', on: null }), his = hold(S, 'darren', al, { how: 'party', by: 'darren' }, X.N);
+       hold(S, 'haigh', al, { how: 'told', from: 'darren', fromHold: his.id, by: 'darren' }, X.N);
+     }
+@@ -421,7 +427,7 @@ const WHAT = {
+     if (h) tellOwn(X, 'rita', 'danny', h, 'the telephone');
+   },
+   ritaUp(X) {
+-    if (X.S.things.window !== 'whole' && !best(X.S, 'rita', 'window')) ritaFinds(X);
++    for (const p of brokenPlaces(X.S, X.D)) if (!best(X.S, rowAt(X.D, p).owner, 'window')) finds(X, p);
+   },
+   ritaRings(X) {
+     const S = X.S;
+@@ -443,9 +449,17 @@ const WHAT = {
+   },
+   boardsUp(X) {
+     const S = X.S;
+-    if (S.things.window !== 'broken') return;
+-    S.things.window = 'boarded';
+-    put(X, { do: 'thing', thing: 'ritaWindow', is: 'boarded' });
++    for (const p of brokenPlaces(S, X.D)) {
++      const row = rowAt(X.D, p);
++      siteAt(S, X.D, p).window = 'boarded';
++      put(X, { do: 'thing', thing: row.window, is: 'boarded' });
++      if (row.mendedAt) at(X, row.mendedAt, 'mended', p);
++    }
++  },
++  // the glazier has been, where the row says that he comes
++  mended(X, p) {
++    siteAt(X.S, X.D, p).window = 'mended';
++    put(X, { do: 'thing', thing: rowAt(X.D, p).window, is: 'mended' });
+   },
+   ritaTellsRon(X) {
+     const S = X.S, W = S.things.watch;
+@@ -473,10 +487,11 @@ const WHAT = {
+     if (P.down || P.put) return;
+     P.window = S.min + minutesIn(X.N.sound.looksOutSeconds, X.N);
+     put(X, { do: 'person', who: arg.who, what: 'comes to the window' });
+-    if (S.frank.at === 'ritas' && S.things.deed) watched(X, S.things.watch === 'frank' ? 'left' : 'broke');
+-    if (arg.who === 'rita' && S.things.deed) {
+-      if (!best(S, 'rita', 'window', (h) => h.how === 'found')) ritaFinds(X);
+-      if (S.frank.at === 'ritas') X.meets = { who: 'rita', mode: 'step' };
++    const here = brokenPlaces(S, X.D).find((p) => p === S.frank.at), own = brokenOf(S, X.D, arg.who);
++    if (here) watched(X, siteAt(S, X.D, here).watch === 'frank' ? 'left' : 'broke', here);
++    if (own) {
++      if (!best(S, arg.who, 'window', (h) => h.how === 'found')) finds(X, own);
++      if (S.frank.at === own) X.meets = { who: arg.who, mode: 'step' };
+     }
+     X.stops = true;
+   },
+@@ -539,7 +554,7 @@ const WHAT = {
+   round(X) {
+     const S = X.S, O = S.officer;
+     if (O.done && S.did.arrested) return;
+-    if (S.things.window === 'broken' && !O.done && O.comesAt === null) {
++    if (brokenPlaces(S, X.D).some((p) => siteAt(S, X.D, p).window === 'broken') && !O.done && O.comesAt === null) {
+       O.comesAt = S.min;
+       return void WHAT.officer(X, 'round');
+     }
+@@ -557,7 +572,7 @@ const WHAT = {
+     if (why === 'again') return WHAT.knocks(X); // he has seen the glass; it is the door he wants
+     // to the hole if there is one; else to whoever rang
+     const rang = O.calls.length ? O.calls[0].by : 'ada';
+-    O.at = S.did.broke ? 'ritas' : rang === 'peart' ? 'pearts' : 'adas';
++    O.at = S.did.broke ? deedOf(S).at : rang === 'peart' ? 'pearts' : 'adas';
+     if (S.did.broke) S.did.torch = true;
+     put(X, { do: 'person', who: 'haigh', what: S.did.broke ? 'shines his torch on the glass' : rang === 'peart' ? 'goes in at Mr Peart\'s' : 'goes in at Ada Vane\'s', at: O.at });
+     const near = S.frank.at === O.at || S.frank.at === 'box';
+@@ -633,11 +648,11 @@ const WHAT = {
+     if (h) tellOwn(X, 'darren', 'danny', h, 'the lock-ups');
+   },
+   dannyThinks(X) {
+-    const S = X.S, N = X.N, ev = S.events.find((e) => e.id === S.things.deed);
++    const S = X.S, N = X.N, ev = deedOf(S), brokeAt = ev && siteAt(S, X.D, ev.at).brokeAt;
+     if (person(X, 'jason').paid >= N.witness.jasonPrice) hold(S, 'danny', happened(S, 'fiver', { on: 'jason', by: null }), { how: 'saw', by: null, sure: N.sure.known }, N);
+     S.did.dannywaits = true;
+     const w = best(S, 'danny', 'window', (h) => h.how === 'told');
+-    if (!ev || !w || w.by || S.things.brokeAt >= N.day.ritaBack) return;
++    if (!ev || !w || w.by || brokeAt >= N.day.ritaBack) return;
+     const why = [w.id], out = best(S, 'danny', 'ritaout'), fare = best(S, 'danny', 'fare');
+     const F = [], Dn = [];
+     if (out) {
+@@ -648,7 +663,7 @@ const WHAT = {
+       why.push(fare.id);
+       F.push('knewSheWasOut');
+     }
+-    if (S.things.brokeAt >= N.day.darrenAtDanny && S.things.brokeAt < N.day.darrenLeaves) {
++    if (brokeAt >= N.day.darrenAtDanny && brokeAt < N.day.darrenLeaves) {
+       const al = happened(S, 'darrenin', { by: 'darren', on: null });
+       why.push(hold(S, 'danny', al, { how: 'party', by: 'darren' }, N).id);
+       Dn.push(-N.suspect.elsewhere);
+@@ -729,19 +744,21 @@ function tellOwn(X, a, b, h, where) {
+   S.told.push({ min: S.min, a, b, ev: ev.id, kind: ev.kind, where });
+   return hold(S, b, ev, { how: 'told', from: a, fromHold: h.id, by: h.by, sure: h.sure * X.N.tell.hopTimes, hop: h.hop + 1, slots: h.slots, lost: h.lost }, X.N);
+ }
+-function ritaFinds(X) {
+-  const S = X.S, ev = S.events.find((e) => e.id === S.things.deed);
+-  hold(S, 'rita', ev, { how: 'found', by: null, slots: { took: ev.took || 'nothing' } }, X.N);
+-  ritaThinks(X);
+-  put(X, { do: 'person', who: 'rita', what: 'stands at the broken glass' });
+-  if (S.things.watch === 'window' && !S.did.watchin) {
++// The owner comes on it: he holds that it is broken, thinks whom he thinks, takes in what is left lying, and tells somebody.
++function finds(X, place) {
++  const S = X.S, row = rowAt(X.D, place), who = row.owner, T = siteAt(S, X.D, place), ev = S.events.find((e) => e.id === T.deed);
++  const h = hold(S, who, ev, { how: 'found', by: null, slots: { took: ev.took || 'nothing' } }, X.N);
++  ritaThinks(X, who);
++  put(X, { do: 'person', who, what: 'stands at the broken glass' });
++  if (T.watch === 'window' && !S.did[row.thing + 'in']) {
+     // she is not going to leave it lying there
+-    S.did.watchin = true;
+-    put(X, { do: 'person', who: 'rita', what: 'takes the watch in' });
+-    noteDown(S, 'day', 'watchin', { line: 'watch.in', ink: S.frank.at === 'ritas' });
+-    moment(X, 'Rita took the watch in');
++    S.did[row.thing + 'in'] = true;
++    put(X, { do: 'person', who, what: 'takes the ' + row.thing + ' in' });
++    noteDown(S, 'day', row.thing + 'in', { line: ledgerLine(X.D, place, 'watch.in'), fill: ledgerFill(X.D, place), ink: S.frank.at === place });
++    moment(X, row.short + ' took the ' + row.thing + ' in');
+   }
+-  later(X, X.N.day.ritaRingsAfter, 'ritaRings', null);
++  if (row.rings) later(X, X.N.day.ritaRingsAfter, 'ritaRings', null); // she has a man for that
++  else meansTo(X, who, h); // the police, for whoever holds with them
+ }
+ 
+ // ---------- where Frank is ----------
+@@ -750,10 +767,10 @@ function frank(X, f) {
+   if (S.talk || S.trip) return;
+   if (f.how) S.frank.how = f.how;
+   if (f.at && f.at !== was && (X.D.street.places[f.at])) {
+-    if (was === 'ritas' && S.things.deed && wed(X)) watched(X, 'left');
++    if (brokenPlaces(S, X.D).includes(was) && wed(X)) watched(X, 'left', was);
+     S.frank.at = f.at;
+     S.frank.asleep = false;
+-    if (f.at === 'ritas') S.heardof.watch = true; // it is lying there with a light on it
++    if (canBreakAt(S, X.D, f.at)) S.heardof[rowAt(X.D, f.at).thing] = true; // it is lying there with a light on it
+   }
+ }
+ function crash(X, c) {
+@@ -821,20 +838,20 @@ function overheard(X, text) {
+ 
+ // ---------- what his hands can do here ----------
+ export function handsHere(X) {
+-  const S = X.S, a = S.frank.at, list = [], T = S.things, night = wed(X) && S.min >= X.N.clock.dusk;
++  const S = X.S, a = S.frank.at, list = [], row = rowAt(X.D, a), T = row && siteAt(S, X.D, a), night = wed(X) && S.min >= X.N.clock.dusk;
+   const can = (act, on, how) => list.push(how ? { act, on, how } : { act, on });
+   if (S.talk || S.trip || S.over || a === 'station') return list;
+   if (inStreet(X, a) && (night || daylight(S.min, X.N) !== 'day')) can('look', null);
+-  if (a === 'ritas' && night) {
++  if (canBreakAt(S, X.D, a) && night) {
+     if (T.window === 'whole') {
+       can('break', 'window', 'stone');
+       can('break', 'window', 'coat');
+-    } else if (T.watch === 'window' && !S.did.watchin) {
+-      can('take', 'watch', 'straight');
+-      can('take', 'watch', 'careful');
++    } else if (T.watch === 'window' && !S.did[row.thing + 'in']) {
++      can('take', row.thing, 'straight');
++      can('take', row.thing, 'careful');
+     }
+   }
+-  if (a === 'ritas' && T.window === 'broken' && T.watch === 'frank') can('putback', 'watch');
++  if (row && T.window === 'broken' && T.watch === 'frank') can('putback', row.thing);
+   for (const who in S.people) {
+     if (S.people[who].down) continue;
+     const again = S.people[who].spent && S.min - S.people[who].spent < X.N.talk.leaveAloneMinutes && !live(S.resolve[who]);
+@@ -850,13 +867,13 @@ export function handsHere(X) {
+   }
+   if (a === 'mickeys' && (S.did.sheilaGone || !wed(X)) && whereIs(X, 'danny') !== 'mickeys') for (const w of X.D.street.finds) if (!S.did['saw:' + w]) can('see', w);
+   if (a === 'mickeys') {
+-    if (T.watch === 'frank') can('hide', 'watch');
+-    if (T.watch === 'office' && !S.did.sheilafoundwatch) can('fetch', 'watch');
++    for (const p of carried(S, X.D)) can('hide', rowAt(X.D, p).thing);
++    for (const p of Object.keys(X.D.facts.breakins.rows)) if (siteAt(S, X.D, p).watch === 'office' && !S.did.sheilafoundwatch) can('fetch', rowAt(X.D, p).thing);
+     if (wed(X) && S.min >= X.N.clock.sleepFrom) can('sleep', null);
+   }
+-  if (a === 'quay' && T.watch === 'frank') can('throw', 'watch');
++  if (a === 'quay') for (const p of carried(S, X.D)) can('throw', rowAt(X.D, p).thing);
+   if (a === 'quay' && wed(X) && S.min >= X.N.clock.sleepFrom) can('sleepout', null);
+-  if (a === 'ritas' && T.window !== 'whole' && !wed(X) && T.watch === 'frank' && S.did.ritaboards) can('giveback', 'watch');
++  if (row && T.window !== 'whole' && !wed(X) && T.watch === 'frank' && S.did[row.owner + 'boards']) can('giveback', row.thing);
+   return list;
+ }
+ function offer(X) {
+@@ -864,7 +881,7 @@ function offer(X) {
+   put(X, { do: 'choices', talk: menu(X), hands: handsHere(X) });
+ }
+ function hands(X, h) {
+-  const S = X.S, N = X.N, H = N.hands;
++  const S = X.S, N = X.N, H = N.hands, here = S.frank.at, of = Object.keys(X.D.facts.breakins.rows).find((p) => rowAt(X.D, p).thing === h.on); // of: where the thing in his hand came from
+   if (S.talk || S.trip) return 0;
+   const ok = handsHere(X).some((c) => c.act === h.hands && (c.on || null) === (h.on || null) && (!c.how || c.how === h.how));
+   if (!ok) {
+@@ -891,29 +908,29 @@ function hands(X, h) {
+     case 'break': {
+       if (!spend(h.how === 'stone' ? H.stoneSeconds : H.coatSeconds)) return 0;
+       const near = officerNear(X);
+-      breaks(X, h.how);
++      breaks(X, h.how, here);
+       if (near && h.how === 'stone') caughtAtIt(X);
+       return 0;
+     }
+     case 'take': {
+       if (!spend(h.how === 'straight' ? H.reachStraightSeconds : H.pickOutSeconds) && (S.talk || X.meets)) return 0;
+-      takesWatch(X, h.how !== 'straight');
++      takesWatch(X, h.how !== 'straight', here);
+       return 0;
+     }
+     case 'putback':
+       spend(H.putBackSeconds);
+-      watchGoes(X, 'window');
++      watchGoes(X, 'window', here);
+       S.did.putback = true;
+-      S.events.find((e) => e.id === S.things.deed).took = null; // from here on nothing is gone; who saw him take it and no more still thinks it is
+-      for (const w of watched(X, 'putback')) if (['ada', 'peart'].includes(w.who) && best(S, w.who, 'window')) {
++      S.events.find((e) => e.id === siteAt(S, X.D, here).deed).took = null; // from here on nothing is gone; who saw him take it and no more still thinks it is
++      for (const w of watched(X, 'putback', here)) if (['ada', 'peart'].includes(w.who) && best(S, w.who, 'window')) {
+         // whoever sees him put it back has that to weigh as well
+         S.did['sawputback:' + w.who] = true;
+         warm(X, w.who, X.N.word.smallKindness);
+       }
+-      noteDown(S, 'day', 'putback', { line: 'watch.putback' });
++      noteDown(S, 'day', 'putback', { line: ledgerLine(X.D, here, 'watch.putback'), fill: ledgerFill(X.D, here) });
+       return 0;
+     case 'giveback':
+-      openTalk(X, 'rita', 'boards');
++      openTalk(X, rowAt(X.D, here).owner, 'boards');
+       return 0;
+     case 'knock':
+       spend(H.knockSeconds);
+@@ -926,16 +943,16 @@ function hands(X, h) {
+     case 'drive':
+       return reaches(X, h.on, h.hands);
+     case 'hide':
+-      watchGoes(X, 'office');
+-      noteDown(S, 'day', 'hid', { line: 'watch.hid' });
++      watchGoes(X, 'office', of);
++      noteDown(S, 'day', 'hid', { line: ledgerLine(X.D, of, 'watch.hid'), fill: ledgerFill(X.D, of) });
+       return 0;
+     case 'fetch':
+-      watchGoes(X, 'frank');
++      watchGoes(X, 'frank', of);
+       return 0;
+     case 'throw':
+-      watchGoes(X, 'dock');
++      watchGoes(X, 'dock', of);
+       put(X, { do: 'sound', what: 'splash', at: 'quay' });
+-      noteDown(S, 'day', 'dock', { line: 'watch.dock' });
++      noteDown(S, 'day', 'dock', { line: ledgerLine(X.D, of, 'watch.dock'), fill: ledgerFill(X.D, of) });
+       return 0;
+     case 'sleep':
+     case 'sleepout': {
+@@ -961,7 +978,7 @@ function caughtAtIt(X) {
+   O.named = true;
+   O.saw = true;
+   O.comesAt = X.S.min;
+-  const h = hold(X.S, 'haigh', X.S.events.find((e) => e.id === X.S.things.deed), { how: 'saw', by: 'frank', rung: X.N.sight.knownRung }, X.N);
++  const h = hold(X.S, 'haigh', deedOf(X.S), { how: 'saw', by: 'frank', rung: X.N.sight.knownRung }, X.N);
+   h.steps = (h.steps || []).concat('broke');
+   later(X, minutesIn(X.N.constable.tellsHimSeconds, X.N), 'officer', 'saw');
+   put(X, { do: 'sound', what: X.S.did.inhouse ? 'a door over the road' : 'a cough round the corner', at: 'box' });
+@@ -1003,10 +1020,11 @@ function knocks(X, who) {
+   } else if (who === 'jason') mode = r && live(r) ? 'saw' : 'box';
+   else if (who === 'ron') mode = isWed ? (S.want.kind || S.min < C.rank ? 'door' : 'want') : S.did.ritatoldron && !S.did.ronstold ? 'ticket' : 'idle';
+   else if (who === 'darren') mode = isWed ? (S.min >= C.darrenLeaves ? 'night' : S.did.debtdone || S.did.darrendone ? 'idle' : 'debt') : 'back';
+-  else if (who === 'rita') mode = isWed ? (S.things.window !== 'whole' && S.min >= C.ritaBack ? 'step' : 'idle') : 'boards';
++  else if (who === 'rita') mode = isWed ? (S.things.window !== 'whole' && S.min >= C.ritaBack ? 'step' : 'idle') : S.did.broke && S.things.window === 'whole' ? 'idle' : 'boards';
+   else if (who === 'pauline') mode = !isWed && S.min >= C.brenda && !S.did.lasttaken && !S.did.lastrefused && S.min < C.brendaWaitsUntil ? 'last' : isWed && S.min >= C.paulineSends && !S.did.faretaken && !S.did.farerefused && !S.did.ritabus ? 'fare' : 'idle';
+   else if (who === 'sheila') mode = isWed ? 'evening' : S.did.sheilamorning ? 'idle' : 'morning';
+   if (who === 'sheila' && mode === 'morning') S.did.sheilamorning = true;
++  if (mode === 'idle' && !isWed && brokenOf(S, X.D, who)) mode = 'boards';
+   openTalk(X, who, mode);
+ }
+ // Running after somebody who is on her way, or driving at him.
+diff --git a/rules/money.js b/rules/money.js
+index b822efc..e006ecb 100644
+--- a/rules/money.js
++++ b/rules/money.js
+@@ -33,4 +33,4 @@ export function sources(S) {
+   return pots.filter((p) => p.pence > 0);
+ }
+ // What is still to be paid for the glass: the pane, less what he has put on her counter for it.
+-export const glassLeft = (S, N) => S.flows.reduce((n, f) => (f.from === 'frank' && f.to === 'rita' && f.why === 'glass' ? n - f.pence : n), N.money.glass);
++export const glassLeft = (S, N, owner) => S.flows.reduce((n, f) => (f.from === 'frank' && f.to === (owner || 'rita') && f.why === 'glass' ? n - f.pence : n), N.money.glass);
+diff --git a/rules/scenes_firm.js b/rules/scenes_firm.js
+index bed757f..c8095da 100644
+--- a/rules/scenes_firm.js
++++ b/rules/scenes_firm.js
+@@ -6,6 +6,7 @@ import { happened, hold, best } from './minds.js';
+ import { noteDown, learns, lineOf, strikeOut } from './ledger.js';
+ import { flow, owe, counted, sources } from './money.js';
+ import { saysWhere } from './hear.js';
++import { brokenPlaces, siteAt } from './breakins.js';
+ 
+ // ---------- Sheila ----------
+ export const SHEILA = {
+@@ -22,7 +23,7 @@ export const SHEILA = {
+     if (mode === 'morning') {
+       if (S.frank.cut) hold(S, 'sheila', S.events.find((e) => e.kind === 'cut') || happened(S, 'cut', {}), { how: 'saw', by: 'frank' }, X.N);
+       if (S.things.car) hold(S, 'sheila', S.events.find((e) => e.kind === 'crash'), { how: 'found', by: 'frank' }, X.N);
+-      if (S.things.window === 'boarded') hold(S, 'sheila', S.events.find((e) => e.id === S.things.deed), { how: 'found', by: null, slots: {} }, X.N);
++      for (const p of brokenPlaces(S, X.D)) if (siteAt(S, X.D, p).window === 'boarded') hold(S, 'sheila', S.events.find((e) => e.id === siteAt(S, X.D, p).deed), { how: 'found', by: null, slots: {} }, X.N);
+       if (S.things.watch === 'office') {
+         hold(S, 'sheila', happened(S, 'found', { on: null, by: null, what: 'watch' }), { how: 'found', by: null }, X.N);
+         S.did.sheilafoundwatch = true;
+diff --git a/rules/scenes_street.js b/rules/scenes_street.js
+index 7f9aa74..291ffc4 100644
+--- a/rules/scenes_street.js
++++ b/rules/scenes_street.js
+@@ -10,6 +10,8 @@ import { noteDown, learns, lineOf } from './ledger.js';
+ import { minutesIn } from './clock.js';
+ import { officer, cause } from './constable.js';
+ import { flow } from './money.js';
++import { rowAt, siteAt, usualPlace, carried, brokenOf, deedOf, ledgerLine, ledgerFill } from './breakins.js';
++import { atHisGlass } from './scenes_trade.js';
+ 
+ const WEEK = { ada: 'weekAda', peart: 'weekPeart', jason: 'weekJason', haigh: 'weekHaigh', rita: 'weekRita' };
+ 
+@@ -64,10 +66,10 @@ export function press(X, who, A) {
+     if (A.about === 'watch') watchGoes(X, who);
+     if (res.signs === 'if') {
+       P.did.promised = true;
+-      r.promise = aboutBlow ? 'blow:' + deed.on : 'rita';
++      r.promise = aboutBlow ? 'blow:' + deed.on : deed.on;
+       const ev = happened(S, 'promise', { on: who, kept: false });
+       hold(S, who, ev, { how: 'party', by: 'frank' }, N);
+-      noteDown(S, 'open', 'promise:' + who, aboutBlow ? { line: deed.on === 'darren' ? 'promise.darren' : 'promise.blow', fill: { who, on: deed.on } } : { line: 'promise', fill: { who } });
++      noteDown(S, 'open', 'promise:' + who, aboutBlow ? { line: deed.on === 'darren' ? 'promise.darren' : 'promise.blow', fill: { who, on: deed.on } } : { line: ledgerLine(X.D, deed.at, 'promise'), fill: ledgerFill(X.D, deed.at, { who }) });
+     }
+   }
+   warm(X, who, res.regardBy);
+@@ -91,7 +93,7 @@ export function press(X, who, A) {
+   else sayFirst(X, who, [m + '.' + b + '.' + how, 'door.' + b + '.' + how, m + '.' + b, 'door.' + b, 'door.' + how, b, 'door.enough', 'enough']);
+   moment(X, who + ' answered ' + act + ': ' + how);
+   if (res.tonight !== 'goes' || res.signs === 'if') {
+-    noteDown(S, 'day', 'stopped:' + who + (morning ? ':am' : ''), { line: 'stopped.' + (morning && how === 'stops' ? 'nosigning' : told && !morning ? 'toldalready' : how === 'if' && aboutBlow ? 'ifblow' : how), fill: { who, on: deed.on } });
++    noteDown(S, 'day', 'stopped:' + who + (morning ? ':am' : ''), { line: how === 'if' && !aboutBlow && !(told && !morning) ? ledgerLine(X.D, deed.at, 'stopped.if') : 'stopped.' + (morning && how === 'stops' ? 'nosigning' : told && !morning ? 'toldalready' : how === 'if' && aboutBlow ? 'ifblow' : how), fill: { who, on: deed.on } });
+     endTalk(X);
+   }
+   return afraid;
+@@ -180,6 +182,7 @@ export const ADA = {
+       sayFirst(X, 'ada', ['door.wire']);
+       return void endTalk(X);
+     }
++    if (atHisGlass(X, 'ada', A)) return;
+     if (A.act === 'give') {
+       watchGoes(X, 'ada');
+       warm(X, 'ada', X.N.word.smallKindness);
+@@ -195,6 +198,7 @@ export const ADA = {
+   ended(X, mode) {
+     const S = X.S;
+     if (mode === 'ride') X.tripGoes = true;
++    if (mode === 'boards') S.did.adaboards = true;
+     if (mode === 'door' && S.resolve.ada && S.resolve.ada.stage === 'waits' && !person(X, 'ada').down) {
+       // she has heard him, and it was not good enough: she waits no longer
+       S.due = S.due.filter((d) => !(d.what === 'setsOff' && d.arg === 'ada'));
+@@ -266,13 +270,15 @@ export const PEART = {
+       return void sayFirst(X, 'peart', ['street.block']);
+     }
+     if (A.act === 'sorry' && person(X, 'peart').did.struck && !person(X, 'peart').did.madeup) return void generic(X, 'peart', A);
++    if (atHisGlass(X, 'peart', A)) return;
+     if (r && ['door', 'street', 'morning', 'toolate'].includes(m) && presses.includes(A.act)) return void press(X, 'peart', A);
+     generic(X, 'peart', A);
+     if (A.act === 'hit' || A.act === 'shove') hurt(X, 'peart');
+   },
+   ended(X, mode) {
+     const S = X.S, r = S.resolve.peart;
+-    if (mode === 'door' && r && r.stage === 'means' && !person(X, 'peart').down) {
++    if (mode === 'boards') S.did.peartboards = true;
++    if ((mode === 'door' || mode === 'step') && r && r.stage === 'means' && !person(X, 'peart').down) {
+       S.due = S.due.filter((d) => !(d.what === 'setsOff' && d.arg === 'peart'));
+       setsOff(X, 'peart');
+     }
+@@ -428,7 +434,7 @@ export const HAIGH = {
+       return void generic(X, 'haigh', A);
+     }
+     let act = A.act;
+-    if (act === 'mickeys') act = S.things.watch === 'frank' ? 'truth' : 'deny'; // the watch laid down as his uncle's: it is in his hand
++    if (act === 'mickeys') act = carried(S, X.D).length ? 'truth' : 'deny'; // the watch laid down as his uncle's: it is in his hand
+     if (act === 'blame') blames(X, 'haigh', A.about || 'darren');
+     if (act === 'deny') {
+       denies(X, 'haigh');
+@@ -437,7 +443,7 @@ export const HAIGH = {
+     }
+     if (act === 'truth' || act === 'right') ownsUp(X, 'haigh');
+     if (act === 'hit' || act === 'shove') strikes(X, 'haigh', act);
+-    const does = officer({ cause: O.cause, act, watchOn: S.things.watch === 'frank', cut: S.frank.cut, warned: !!O.warned, asked: !!O.asked || !S.did.broke });
++    const does = officer({ cause: O.cause, act, watchOn: carried(S, X.D).length > 0, cut: S.frank.cut, warned: !!O.warned, asked: !!O.asked || !S.did.broke });
+     O.notes.push(does.writes);
+     moment(X, 'the constable ' + does.does + ' on ' + act + ' (' + O.cause + ')');
+     if (act === 'pay') {
+@@ -482,14 +488,15 @@ export function taken(X, does) {
+   if (does.day) S.did.dayin = true;
+   else if (!does.owned || does.hard) S.did.nightin = true;
+   S.did[does.owned ? 'cautioned' : 'held'] = true;
+-  if (S.things.watch === 'frank') {
+-    S.things.watch = 'police';
++  const his = carried(S, X.D);
++  for (const p of his) {
++    siteAt(S, X.D, p).watch = 'police';
+     S.did.watchtaken = true;
+-    put(X, { do: 'thing', thing: 'watch', is: 'police' });
++    put(X, { do: 'thing', thing: rowAt(X.D, p).thing, is: 'police' });
+   }
+   S.officer.done = true;
+   noteDown(S, 'day', does.day ? 'taken:day' : 'taken', { line: does.fetched ? (S.did.fetchedthreat ? 'taken.threat' : 'taken.fetched') : does.day ? 'taken.day' : does.owned ? (tokens(X, 'haigh').aftermidnight ? 'taken.owned.late' : 'taken.owned') : does.hard ? 'taken.hard' : 'taken' });
+-  if (S.things.watch === 'police') noteDown(S, 'day', 'watchtaken', { line: 'taken.watch' });
++  for (const p of his.length ? his : S.things.watch === 'police' ? [usualPlace(X.D)] : []) noteDown(S, 'day', 'watchtaken', { line: ledgerLine(X.D, p, 'taken.watch'), fill: ledgerFill(X.D, p) });
+   put(X, { do: 'person', who: 'haigh', what: 'takes him to the station' });
+   moment(X, does.day ? 'spent the afternoon at the station' : 'spent the night at the station');
+   endTalk(X);
+diff --git a/rules/scenes_trade.js b/rules/scenes_trade.js
+index cc2d75b..d84c609 100644
+--- a/rules/scenes_trade.js
++++ b/rules/scenes_trade.js
+@@ -6,30 +6,32 @@ import { happened, hold, best, heldBy, named } from './minds.js';
+ import { noteDown, strikeOut, learns, lineOf } from './ledger.js';
+ import { flow, owe, glassLeft } from './money.js';
+ import { suspects } from './suspect.js';
++import { settles } from './walks.js';
+ import { takesTwenty } from './scenes_firm.js';
+ import { roll } from './base.js';
+ import { plain, saysWhere } from './hear.js';
++import { rowAt, siteAt, brokenOf, deedOf, elsewhere, ledgerLine, ledgerFill } from './breakins.js';
+ 
+ // ---------- Rita ----------
+ // Whom she suspects, from what she holds, and nothing else. The guess is a record of its own, with its reasons.
+-export function ritaThinks(X) {
+-  const S = X.S, ev = S.events.find((e) => e.id === S.things.deed);
++export function ritaThinks(X, who) {
++  const S = X.S, place = brokenOf(S, X.D, who), T = place && siteAt(S, X.D, place), ev = place && S.events.find((e) => e.id === T.deed);
+   const seen = (h) => h.how !== 'guess';
+-  if (!ev || !best(S, 'rita', 'window', seen)) return null;
+-  const sure = best(S, 'rita', 'window', (h) => h.by === 'frank' && h.how !== 'guess') || best(S, 'rita', 'owned');
++  if (!ev || !best(S, who, 'window', seen)) return null;
++  const sure = best(S, who, 'window', (h) => h.by === 'frank' && h.how !== 'guess') || best(S, who, 'owned');
+   if (sure) return null;
+   const F = [], Dn = [], why = [];
+   const use = (list, reason, h) => {
+     list.push(reason);
+     if (h && !why.includes(h.id)) why.push(h.id);
+   };
+-  why.push(best(S, 'rita', 'window', seen).id);
+-  const out = best(S, 'rita', 'ritaout'), fare = best(S, 'rita', 'fare'), home = S.things.brokeAt >= X.N.day.ritaBack;
++  why.push(best(S, who, 'window', seen).id);
++  const out = best(S, who, 'ritaout'), fare = best(S, who, 'fare'), home = !rowAt(X.D, place).usual || T.brokeAt >= X.N.day.ritaBack;
+   // who knew she was out is a reason only if it was done while she was out
+   if (fare && !home) use(F, 'knewSheWasOut', fare);
+   if (!home) use(Dn, 'knewSheWasOut', out);
+   if (!home || ev.took === 'watch') use(Dn, 'wantedWatchBefore', out);
+-  for (const h of heldBy(S, 'rita')) {
++  for (const h of heldBy(S, who)) {
+     if (h.kind === 'asked') use(F, 'askedAboutWatch', h);
+     if (h.kind === 'cut') use(F, 'cutHand', h);
+     if (h.kind === 'blame') use(h.slots.of === 'darren' ? Dn : F, h.slots.of === 'darren' ? 'named' : 'denied', h);
+@@ -39,26 +41,116 @@ export function ritaThinks(X) {
+   if (!F.length && !Dn.length) return null;
+   const s = suspects({ frank: F, darren: Dn }, X.N);
+   const by = s.who === 'either' ? null : s.who;
+-  const old = S.holds.rita.find((h) => h.kind === 'window' && h.how === 'guess');
+-  if (old) S.holds.rita = S.holds.rita.filter((h) => h !== old);
+-  const g = hold(S, 'rita', Object.assign({}, ev, { id: ev.id + '?' }), { how: 'guess', by, sure: X.N.sure.guess, because: why, slots: { took: ev.took || 'nothing' } }, X.N);
++  const old = S.holds[who].find((h) => h.kind === 'window' && h.how === 'guess');
++  if (old) S.holds[who] = S.holds[who].filter((h) => h !== old);
++  const g = hold(S, who, Object.assign({}, ev, { id: ev.id + '?' }), { how: 'guess', by, sure: X.N.sure.guess, because: why, slots: { took: ev.took || 'nothing' } }, X.N);
+   g.ev = ev.id;
+-  S.did['ritathinks:' + s.who] = true;
++  S.did[who + 'thinks:' + s.who] = true;
+   return g;
+ }
+-function ritaLearnt(X) {
+-  const S = X.S, g = ritaThinks(X);
++function ritaLearnt(X, who) {
++  const S = X.S, g = ritaThinks(X, who), place = brokenOf(S, X.D, who);
+   if (!g) return;
+-  const line = g.by === 'frank' ? 'rita.you' : g.by === 'darren' ? 'rita.darren' : 'rita.either';
+-  const old = S.ledger.find((l) => l.key.startsWith('rita?') && !l.struck);
++  const line = !rowAt(X.D, place).usual ? ledgerLine(X.D, place, 'thinks.' + g.by) : g.by === 'frank' ? 'rita.you' : g.by === 'darren' ? 'rita.darren' : 'rita.either';
++  const old = S.ledger.find((l) => l.key.startsWith(who + '?') && !l.struck);
+   if (old && old.line !== line) old.struck = { min: S.min, why: 'changed' };
+-  if (!old || old.line !== line) noteDown(S, 'day', 'rita?' + g.by, { line, ink: false, under: lineOf(S, 'nobody') ? 'nobody' : null });
++  if (!old || old.line !== line) noteDown(S, 'day', who + '?' + g.by, { line, fill: ledgerFill(X.D, place), ink: false, under: lineOf(S, 'nobody') ? 'nobody' : null });
++}
++// What he can say and do to somebody stood at his own broken glass, on the night or in the morning, whoever's it is. True when it is dealt with.
++const done = () => true;
++export function atHisGlass(X, who, given) {
++  const S = X.S, m = S.talk.mode, P = person(X, who), place = brokenOf(S, X.D, who);
++  if (!place || !['step', 'boards'].includes(m)) return false;
++  const row = rowAt(X.D, place), T = siteAt(S, X.D, place);
++  const beats = (b) => [m + '.' + b, 'boards.' + b].concat(row.usual ? [] : b); // nobody but Rita has words for it: what he would say to it anywhere
++  let A = given;
++  if (A.act === 'truth') {
++    S.did.saidwhere = saysWhere(X, A);
++    ownsUp(X, who);
++    strikeRita(X, who);
++    warm(X, who, X.N.word.smallKindness);
++    sayFirst(X, who, beats('truth'));
++    if (T.watch === 'ada') {
++      // Ada has been across with it, now that she has seen him do it
++      watchGoes(X, who, place);
++      S.did.watchback = true;
++      S.did.adaback = true;
++      put(X, { do: 'person', who: 'ada', what: 'comes over the road with something in a tea towel' });
++      sayFirst(X, who, ['adaback']);
++      noteDown(S, 'day', 'watchback', { line: 'watch.adaback' });
++    }
++    return true;
++  }
++  if (A.act === 'give') {
++    watchGoes(X, who, place);
++    S.did.watchback = true;
++    if (!P.did.owned) ownsUp(X, who);
++    strikeRita(X, who);
++    noteDown(S, 'day', 'watchback', { line: ledgerLine(X.D, place, 'watch.back'), fill: ledgerFill(X.D, place) });
++    sayFirst(X, who, [m + '.give', 'boards.give']);
++    return done(squares(X, who));
++  }
++  // that he will pay for it, said by a man who has not got it on him, is that he will owe it
++  if (A.act === 'glass' && !A.id && !A.pence && S.frank.pence < glassLeft(S, X.N, who) && !S.did.glasspaid) A = Object.assign({}, A, { act: 'oweglass' });
++  if (A.act === 'glass' || A.act === 'glasspart') {
++    // the sum he names, and never more than there is still to pay; without one, all of it, or four pounds of it
++    const left = glassLeft(S, X.N, who), first = left === X.N.money.glass, pence = Math.min(A.pence || (A.act === 'glass' ? left : X.N.money.glassPart), left), whole = pence >= left;
++    S.did.offeredglass = true;
++    if (left <= 0) return done(sayFirst(X, who, ['boards.again']));
++    if (S.frank.pence < pence) return done(sayFirst(X, who, ['boards.nomoney', 'nomoney']));
++    flow(S, pence, 'frank', who, 'glass');
++    S.talk.paid = pence;
++    put(X, { do: 'purse', pence: S.frank.pence });
++    const o = S.owed.find((x) => x.what === 'glass') || (whole ? null : owe(S, who, left - pence, 'glass'));
++    if (o) o.pence = left - pence;
++    if (o && whole) o.paid = true;
++    if (whole && lineOf(S, 'owed:' + who)) strikeOut(S, 'owed:' + who, 'paid');
++    if (whole) S.did.glasspaid = true;
++    else S.did.glasspart = true;
++    hold(S, who, happened(S, 'help', { on: who, what: 'glass' }), { how: 'party', by: 'frank' }, X.N);
++    noteDown(S, 'day', 'glass', { line: ledgerLine(X.D, place, whole ? (first ? 'glass.paid' : 'glass.rest') : first && pence === X.N.money.glassPart ? 'glass.part' : 'glass.some'), fill: ledgerFill(X.D, place) });
++    sayFirst(X, who, [whole ? (first ? 'boards.glass' : 'boards.glass.rest') : first && pence === X.N.money.glassPart ? 'boards.glasspart' : 'boards.glass.some']);
++    if (!P.did.owned) ritaLearnt(X, who);
++    moment(X, 'paid ' + row.short + ' for ' + (row.usual ? 'her' : 'the') + ' glass' + (whole ? '' : ', in part'));
++    return done(squares(X, who));
++  }
++  if (A.act === 'oweglass') {
++    if (!S.owed.some((x) => x.what === 'glass') && !S.did.glasspaid) {
++      owe(S, who, X.N.money.glass, 'glass');
++      S.did.glassowed = true;
++      noteDown(S, 'open', 'owed:' + who, { line: row.usual ? 'owed.rita' : ledgerLine(X.D, place, 'owed'), fill: ledgerFill(X.D, place) });
++    }
++    sayFirst(X, who, ['boards.oweglass']);
++    return done(squares(X, who));
++  }
++  if (A.act === 'deny') {
++    denies(X, who);
++    ritaLearnt(X, who);
++    return done(sayFirst(X, who, beats('deny')));
++  }
++  if (A.act === 'blame' && A.about === who) return done(generic(X, who, A));
++  if (A.act === 'blame') {
++    blames(X, who, A.about || 'darren');
++    ritaLearnt(X, who);
++    return done(sayFirst(X, who, [m + '.blame.' + (A.about || 'darren'), 'boards.blame.' + (A.about || 'darren'), 'boards.blame']));
++  }
++  if (A.act === 'help') {
++    kindTo(X, who, 'the boards');
++    ritaLearnt(X, who);
++    return done(sayFirst(X, who, beats('help')));
++  }
++  if (A.act === 'pay' || A.act === 'quiet' || A.act === 'sorry') {
++    if (A.act === 'pay') hold(S, who, happened(S, 'bribe', { on: who, sum: A.pence || 0 }), { how: 'party', by: 'frank', slots: { sum: A.pence || 0 } }, X.N);
++    ritaLearnt(X, who);
++    return done(sayFirst(X, who, [m + '.' + A.act, 'boards.' + A.act, A.act]));
++  }
++  return false;
+ }
+ export const RITA = {
+   opens(X, mode) {
+     const S = X.S;
+     if (S.frank.cut && mode !== 'ride') hold(S, 'rita', S.events.find((e) => e.kind === 'cut') || happened(S, 'cut', {}), { how: 'saw', by: 'frank' }, X.N);
+-    if (mode === 'boards' || mode === 'step') ritaLearnt(X);
++    if (mode === 'boards' || mode === 'step') ritaLearnt(X, 'rita');
+     const before = person(X, 'rita').did[mode + 'opened'];
+     person(X, 'rita').did[mode + 'opened'] = true;
+     sayFirst(X, 'rita', before && mode !== 'ride' && mode !== 'idle' ? [mode + '.again', 'boards.again', 'idle.open'] : [mode + '.open', 'idle.open']);
+@@ -73,7 +165,7 @@ export const RITA = {
+     }
+   },
+   answer(X, A) {
+-    const S = X.S, m = S.talk.mode, P = person(X, 'rita'), night = m === 'step' || m === 'boards';
++    const S = X.S, m = S.talk.mode, P = person(X, 'rita');
+     if (S.trip && (A.act === 'steady' || A.act === 'quick')) {
+       S.trip.how = A.act;
+       S.trip.set = true;
+@@ -98,88 +190,7 @@ export const RITA = {
+       moment(X, 'bought Mickey\'s watch back');
+       return void sayFirst(X, 'rita', ['buy']);
+     }
+-    if (night && S.did.broke) {
+-      if (A.act === 'truth') {
+-        S.did.saidwhere = saysWhere(X, A);
+-        ownsUp(X, 'rita');
+-        strikeRita(X);
+-        warm(X, 'rita', X.N.word.smallKindness);
+-        sayFirst(X, 'rita', [m + '.truth', 'boards.truth']);
+-        if (S.things.watch === 'ada') {
+-          // Ada has been across with it, now that she has seen him do it
+-          watchGoes(X, 'rita');
+-          S.did.watchback = true;
+-          S.did.adaback = true;
+-          put(X, { do: 'person', who: 'ada', what: 'comes over the road with something in a tea towel' });
+-          sayFirst(X, 'rita', ['adaback']);
+-          noteDown(S, 'day', 'watchback', { line: 'watch.adaback' });
+-        }
+-        return;
+-      }
+-      if (A.act === 'give') {
+-        watchGoes(X, 'rita');
+-        S.did.watchback = true;
+-        if (!P.did.owned) ownsUp(X, 'rita');
+-        strikeRita(X);
+-        noteDown(S, 'day', 'watchback', { line: 'watch.back' });
+-        sayFirst(X, 'rita', [m + '.give', 'boards.give']);
+-        return void squares(X);
+-      }
+-      // that he will pay for it, said by a man who has not got it on him, is that he will owe it
+-      if (A.act === 'glass' && !A.id && !A.pence && S.frank.pence < glassLeft(S, X.N) && !S.did.glasspaid) A = Object.assign({}, A, { act: 'oweglass' });
+-      if (A.act === 'glass' || A.act === 'glasspart') {
+-        // the sum he names, and never more than there is still to pay; without one, all of it, or four pounds of it
+-        const left = glassLeft(S, X.N), first = left === X.N.money.glass, pence = Math.min(A.pence || (A.act === 'glass' ? left : X.N.money.glassPart), left), whole = pence >= left;
+-        S.did.offeredglass = true;
+-        if (left <= 0) return void sayFirst(X, 'rita', ['boards.again']);
+-        if (S.frank.pence < pence) return void sayFirst(X, 'rita', ['boards.nomoney', 'nomoney']);
+-        flow(S, pence, 'frank', 'rita', 'glass');
+-        S.talk.paid = pence;
+-        put(X, { do: 'purse', pence: S.frank.pence });
+-        const o = S.owed.find((x) => x.what === 'glass') || (whole ? null : owe(S, 'rita', left - pence, 'glass'));
+-        if (o) o.pence = left - pence;
+-        if (o && whole) o.paid = true;
+-        if (whole && lineOf(S, 'owed:rita')) strikeOut(S, 'owed:rita', 'paid');
+-        if (whole) S.did.glasspaid = true;
+-        else S.did.glasspart = true;
+-        hold(S, 'rita', happened(S, 'help', { on: 'rita', what: 'glass' }), { how: 'party', by: 'frank' }, X.N);
+-        noteDown(S, 'day', 'glass', { line: whole ? (first ? 'glass.paid' : 'glass.rest') : first && pence === X.N.money.glassPart ? 'glass.part' : 'glass.some' });
+-        sayFirst(X, 'rita', [whole ? (first ? 'boards.glass' : 'boards.glass.rest') : first && pence === X.N.money.glassPart ? 'boards.glasspart' : 'boards.glass.some']);
+-        if (!P.did.owned) ritaLearnt(X);
+-        moment(X, 'paid Rita for her glass' + (whole ? '' : ', in part'));
+-        return void squares(X);
+-      }
+-      if (A.act === 'oweglass') {
+-        if (!S.owed.some((x) => x.what === 'glass') && !S.did.glasspaid) {
+-          owe(S, 'rita', X.N.money.glass, 'glass');
+-          S.did.glassowed = true;
+-          noteDown(S, 'open', 'owed:rita', { line: 'owed.rita' });
+-        }
+-        sayFirst(X, 'rita', ['boards.oweglass']);
+-        return void squares(X);
+-      }
+-      if (A.act === 'deny') {
+-        denies(X, 'rita');
+-        ritaLearnt(X);
+-        return void sayFirst(X, 'rita', [m + '.deny', 'boards.deny']);
+-      }
+-      if (A.act === 'blame' && A.about === 'rita') return void generic(X, 'rita', A);
+-      if (A.act === 'blame') {
+-        blames(X, 'rita', A.about || 'darren');
+-        ritaLearnt(X);
+-        return void sayFirst(X, 'rita', [m + '.blame.' + (A.about || 'darren'), 'boards.blame.' + (A.about || 'darren'), 'boards.blame']);
+-      }
+-      if (A.act === 'help') {
+-        kindTo(X, 'rita', 'the boards');
+-        ritaLearnt(X);
+-        return void sayFirst(X, 'rita', ['boards.help']);
+-      }
+-      if (A.act === 'pay' || A.act === 'quiet' || A.act === 'sorry') {
+-        if (A.act === 'pay') hold(S, 'rita', happened(S, 'bribe', { on: 'rita', sum: A.pence || 0 }), { how: 'party', by: 'frank', slots: { sum: A.pence || 0 } }, X.N);
+-        ritaLearnt(X);
+-        return void sayFirst(X, 'rita', [m + '.' + A.act, 'boards.' + A.act, A.act]);
+-      }
+-    }
++    if (atHisGlass(X, 'rita', A)) return;
+     if (A.act === 'pledge') {
+       const g = best(S, 'rita', 'window', (h) => h.by === 'frank') || best(S, 'rita', 'owned');
+       if (g || S.did.suitpledged) return void sayFirst(X, 'rita', ['pledge.no']);
+@@ -207,14 +218,15 @@ export const RITA = {
+     if (mode === 'boards') X.S.did.ritaboards = true;
+   }
+ };
+-function strikeRita(X) {
+-  for (const l of X.S.ledger) if (l.key.startsWith('rita?') && !l.struck) l.struck = { min: X.S.min, why: 'told' };
++function strikeRita(X, who) {
++  for (const l of X.S.ledger) if (l.key.startsWith(who + '?') && !l.struck) l.struck = { min: X.S.min, why: 'told' };
+ }
+-function squares(X) {
+-  const S = X.S;
+-  if ((S.did.glasspaid || S.did.glassowed || S.did.glasspart) && (S.things.watch === 'rita' || S.things.watch === 'window') && person(X, 'rita').did.owned) {
+-    if (!S.did.square) moment(X, 'square with Rita');
++function squares(X, who) {
++  const S = X.S, place = brokenOf(S, X.D, who), W = siteAt(S, X.D, place).watch;
++  if ((S.did.glasspaid || S.did.glassowed || S.did.glasspart) && (W === who || W === 'window') && person(X, who).did.owned) {
++    if (!S.did.square) moment(X, 'square with ' + rowAt(X.D, place).short);
+     S.did.square = true;
++    settles(X, who, { tonight: 'stops', signs: 'no', name: 'keeps' }); // one who would have rung, or signed, has no call to now
+   }
+ }
+ 
+@@ -330,7 +342,7 @@ export function dannyHolds(X, key) {
+     case 'ladpaid': return best(S, d, 'fiver');
+     case 'reasoned': return best(S, d, 'window', (h) => h.how === 'guess' && h.by === 'frank');
+     case 'told': return win && named(win, X.N) === 'frank' ? win : best(S, d, 'owned');
+-    case 'home': return win && S.things.brokeAt >= X.N.day.ritaBack ? win : null;
++    case 'home': return win && !elsewhere(S, X.D) && S.things.brokeAt >= X.N.day.ritaBack ? win : null;
+     case 'either': return win ? best(S, d, 'window', (h) => h.how === 'guess') || win : null;
+     case 'taken': return best(S, d, 'taken');
+     case 'blow': return best(S, d, 'blow');
+@@ -486,8 +498,8 @@ export const BRENDA = {
+       return void sayFirst(X, 'brenda', ['ride.putright']);
+     }
+     if (m === 'ride' && A.act === 'correct' && h) {
+-      const deed = S.events.find((e) => e.id === h.ev), slots = { how: S.things.how, took: deed.took || 'nothing', when: S.things.brokeAt };
+-      const ev = happened(S, 'owned', { on: null, slip: true });
++      const deed = S.events.find((e) => e.id === h.ev), W = siteAt(S, X.D, deedOf(S) ? deedOf(S).at : 'ritas'), slots = { how: W.how, took: deed.took || 'nothing', when: W.brokeAt };
++      const ev = happened(S, 'owned', { on: null, slip: true, site: deed.site || deed.at });
+       hold(S, 'brenda', ev, { how: 'party', by: 'frank', sure: X.N.sure.face, slots }, X.N);
+       S.did.slipped = true;
+       noteDown(S, 'day', 'slip', { line: 'slip' });
+diff --git a/rules/stage.js b/rules/stage.js
+index b9819f7..55edae3 100644
+--- a/rules/stage.js
++++ b/rules/stage.js
+@@ -8,6 +8,7 @@ import { plain } from './hear.js';
+ import { best, heldBy, hold, named, holdsAny } from './minds.js';
+ import { feels } from './witness.js';
+ import { shapeOf } from './shape.js';
++import { siteAt, usualPlace, elsewhere, thingSaid, rowAt, wrongPlace } from './breakins.js';
+ 
+ export const put = (X, o) => {
+   X.out.push(o);
+@@ -63,6 +64,7 @@ export function awake(X, who) {
+ export function atWindow(X, who) {
+   const S = X.S, m = S.min, W = X.N.windows, P = S.people[who];
+   if (P.put || P.down || (P.did.struck && wed(X))) return false;
++  if (S.sites && S.sites[indoorsOf[who]] && S.sites[indoorsOf[who]].window === 'boarded') return false; // nobody looks out through a sheet of ply
+   if (S.resolve[who] && ['going', 'calling'].includes(S.resolve[who].stage)) return false; // she has gone to her telephone
+   if (P.window !== undefined && P.window !== null && m < P.window) return true;
+   if (who === 'ada') {
+@@ -129,7 +131,7 @@ export function witnessed(X, ev, to, near) {
+ 
+ // ---------- the tokens a line or a choice may ask for ----------
+ export function tokens(X, who) {
+-  const S = X.S, T = {}, F = S.frank, W = S.things;
++  const S = X.S, T = {}, F = S.frank, W = S.things, other = elsewhere(S, X.D), B = other ? siteAt(S, X.D, other) : W; // B: the window broken tonight
+   const on = (k, v) => {
+     if (v) T[k] = true;
+   };
+@@ -150,13 +152,14 @@ export function tokens(X, who) {
+   on('justrang', S.events.some((x) => x.kind === 'called' && x.by === who && S.min - x.min < X.N.talk.justRang));
+   on('pm', !isWed && S.min >= X.N.clock.noon);
+   on('afternine', !isWed && S.min >= X.N.clock.nine);
+-  on('broken', W.window !== 'whole');
+-  on('ritain', W.window !== 'whole' && W.brokeAt >= X.N.day.ritaBack);
+-  on('boards', W.window === 'boarded');
+-  on('how:' + W.how, W.how);
+-  on('gone', W.watch !== 'window');
+-  on('w:' + W.watch, true);
+-  on('lampout', W.lamp === 'out');
++  on('broken', B.window !== 'whole');
++  on('ritain', B.window !== 'whole' && (!!other || W.brokeAt >= X.N.day.ritaBack)); // nobody but Rita goes out of an evening
++  on('boards', B.window === 'boarded');
++  on('how:' + B.how, B.how);
++  const gone = other && rowAt(X.D, other).owner !== who ? W : B; // the watch is still the watch to everybody but the one whose other thing is gone
++  on('gone', gone.watch !== 'window');
++  on('w:' + gone.watch, true);
++  on('lampout', B.lamp === 'out');
+   on('cut', F.cut);
+   on('carcrash', W.car > 0);
+   on('carbad', W.car > 1);
+@@ -174,7 +177,7 @@ export function tokens(X, who) {
+   on('glasscostit', S.did.glasspaid && S.frank.pence < X.N.money.rent && S.frank.pence + X.N.money.glass >= X.N.money.rent); // he had the rent, and he paid for her window
+   on('shortbyone', F.pence < X.N.money.rent && F.pence >= X.N.money.rent - X.N.money.pound);
+   on('canpay:four', F.pence >= X.N.money.glassPart);
+-  on('canpay:rest', F.pence >= glassLeft(S, X.N));
++  on('canpay:rest', F.pence >= glassLeft(S, X.N, other && rowAt(X.D, other).owner));
+   on('rich', heard(X, S.want.message).includes('rich'));
+   on('ritagone', S.did.ritaGone);
+   on('toldshort', S.things.toldConstable && firstOf(S.things.toldConstable).split(' ').length <= X.N.talk.retoldWords);
+@@ -189,7 +192,7 @@ export function tokens(X, who) {
+   on('thingfrom:' + (S.danny && (heldBy(S, 'danny').find((h) => h.id === S.danny.hold) || {}).from), S.danny && S.danny.hold);
+   on('told:tale', S.brenda && (heldBy(S, 'brenda').find((h) => h.id === S.brenda.hold) || {}).from);
+   // the pane went in quietly, and it has got to her as a brick
+-  on('wronghow', S.brenda && W.how === 'coat' && ((heldBy(S, 'brenda').find((h) => h.id === S.brenda.hold) || { slots: { how: 'coat' } }).slots || {}).how !== 'coat');
++  on('wronghow', S.brenda && B.how === 'coat' && ((heldBy(S, 'brenda').find((h) => h.id === S.brenda.hold) || { slots: { how: 'coat' } }).slots || {}).how !== 'coat');
+   if (S.talk) {
+     on('talk:' + S.talk.mode, true);
+     on('with:' + S.talk.who, true);
+@@ -249,7 +252,7 @@ export function tokens(X, who) {
+         if (n === 'a man') on('k:man', true);
+         if (h.how === 'guess' && h.by === 'darren') on('k:darren?', true);
+         if (h.how === 'guess' && h.by === null) on('k:either?', true);
+-        if (h.slots.took === 'watch' || h.slots.took === 'rings') on('k:gone', true);
++        if (h.slots.took && h.slots.took !== 'nothing') on('k:gone', true);
+         if (h.lost.length) on('k:blurred', true);
+       }
+     }
+@@ -320,7 +323,7 @@ const capital = (w) => w.slice(0, 1).toUpperCase() + w.slice(1);
+ // The marks in curly brackets a line may carry, filled from what the speaker holds.
+ export function filled(X, who, text) {
+   if (!text.includes('{')) return text;
+-  const S = X.S, D = X.D, P = D.words.phrases;
++  const S = X.S, D = X.D, P = D.words.phrases, broke = siteAt(S, D, elsewhere(S, D) || usualPlace(D));
+   const taleIsOwned = who === 'brenda' && S.brenda && S.brenda.kind === 'owned';
+   const win = (taleIsOwned && best(S, who, 'owned')) || best(S, who, 'window', (h) => h.how !== 'guess') || best(S, who, 'owned') || best(S, who, 'window');
+   // a line that names its source speaks of what was told; any other of the surest
+@@ -332,7 +335,7 @@ export function filled(X, who, text) {
+   const src = (h) => (h && h.from ? D.people[h.from].called : '');
+   const gist = (h) => (h && h.slots.words && h.slots.words !== 'gist' ? h.slots.words : S.want.own ? retold(S.want.words, D) : P.want[(h && h.slots.kind) || S.want.kind] || '');
+   const map = {
+-    how: P.how[slots.how] || P.how.stone, yourhow: P.yourhow[slots.how] || P.yourhow.stone, took: P.took[slots.took] || P.took.nothing,
++    how: P.how[slots.how] || P.how.stone, yourhow: P.yourhow[slots.how] || P.yourhow.stone, took: P.took[slots.took] || thingSaid(D, slots.took) || P.took.nothing,
+     when: slots.when === 'small hours' ? P.smallhours : slots.when ? P.about + ' ' + clockWords(slots.when, D) : P.smallhours,
+     whenexact: slots.when && slots.when !== 'small hours' ? clockWords(slots.when, D) : P.smallhours,
+     calledwhat: win ? P.man[named(win, X.N)] : P.man.nobody,
+@@ -345,7 +348,7 @@ export function filled(X, who, text) {
+     last: (S.talk && S.talk.last) || '', now: clockWords(S.min, D), purse: S.frank.pence ? sumWords(S.frank.pence, D) : P.none,
+     short: sumWords(Math.max(0, X.N.money.rent - S.frank.pence), D), over: S.frank.pence > X.N.money.rent ? sumWords(S.frank.pence - X.N.money.rent, D) : P.none,
+     glassgiven: sumWords(X.N.money.glass - glassLeft(S, X.N), D), glassleft: sumWords(glassLeft(S, X.N), D), paidnow: S.talk && S.talk.paid ? sumWords(S.talk.paid, D) : P.none,
+-    words: capital(S.want.words || ''), message: S.want.message || '', told: firstOf(S.things.toldConstable), slow: readBack(S.talk && S.talk.said, D), broke: S.things.brokeAt ? clockWords(S.things.brokeAt, D) : ''
++    words: capital(S.want.words || ''), message: S.want.message || '', told: firstOf(S.things.toldConstable), slow: readBack(S.talk && S.talk.said, D), broke: broke.brokeAt ? clockWords(broke.brokeAt, D) : ''
+   };
+   const done = text.replace(/\{([A-Za-z]+)\}/g, (_, k) => {
+     if (!map[k]) S.faults.push({ line: text, claims: 'nothing to put for ' + k, min: S.min });
+@@ -359,7 +362,7 @@ const SMALLTALK = ['feel', 'tail', 'tail.who', 'tail.when', 'tail.where', 'tail.
+ // Choose the line that fits best: every condition true, unsaid, the most particular first; the seed settles a tie.
+ export function choose(X, who, beat) {
+   const T = tokens(X, who), list = X.D.words.lines[who].filter((l) => l.b === beat && fits(l.if, T));
+-  const fresh = list.filter((l) => !X.S.said[l.id] || l.r);
++  const fresh = list.filter((l) => (!X.S.said[l.id] || l.r) && !wrongPlace(X, who, l));
+   let bestLine = null, score = 0;
+   for (const l of fresh) {
+     const s = (l.if ? l.if.split(' ').length : 0) + (l.p || 0) + (X.S.said[l.id] ? -1 - X.S.said[l.id] / X.N.clock.lastEnd : roll(X.S.seed, l.id, X.N)); // said before: the one longest ago
+@@ -368,8 +371,20 @@ export function choose(X, who, beat) {
+       bestLine = l;
+     }
+   }
++  if (!bestLine) bestLine = standsIn(X, who, beat, list);
+   return { line: bestLine, T };
+ }
++// Nobody has a line of his own that fits a window at this place: the row's stand-in for it, once, or nothing. What was
++// written and could not be said is kept count of.
++function standsIn(X, who, beat, list) {
++  const S = X.S, place = elsewhere(S, X.D), row = place && rowAt(X.D, place);
++  if (!place) return null;
++  const id = place + '.' + who + '.' + beat, t = (row.lines || {})[who + ' ' + beat] || X.D.facts.breakins.lines[who + ' ' + beat] || (who === row.owner && X.D.facts.breakins.lines['owner ' + beat]);
++  if (t && S.said[id] === undefined) return { id, b: beat, t };
++  if (!list.some((l) => wrongPlace(X, who, l)) && !(who === row.owner && X.D.facts.breakins.owners.includes(beat.split('.')[0]) && X.D.words.lines[rowAt(X.D, usualPlace(X.D)).owner].some((l) => l.b === beat))) return null;
++  S.unsaid = (S.unsaid || []).filter((u) => u !== who + ' ' + beat).concat(who + ' ' + beat);
++  return null;
++}
+ // The end of what somebody said, short enough to be said over again.
+ function lastOf(text, N) {
+   const parts = text.split(/(?<=[.?!])\s+/).filter((p) => /[a-z]/i.test(p));
+@@ -397,7 +412,7 @@ export function sayOneOf(X, who, beats, o) {
+   let got = null, most = 0;
+   for (const l of X.D.words.lines[who]) {
+     const at = beats.indexOf(l.b);
+-    if (at < 0 || !fits(l.if, T)) continue;
++    if (at < 0 || !fits(l.if, T) || wrongPlace(X, who, l)) continue;
+     const v = S.said[l.id] === undefined ? beats.length - at + roll(S.seed, l.id, X.N) + (l.p || 0) : l.id === last ? -1 - 1 : -S.said[l.id] / X.N.clock.lastEnd;
+     if (!got || v > most) {
+       most = v;
+diff --git a/rules/talk.js b/rules/talk.js
+index c15c3a0..1db5bdb 100644
+--- a/rules/talk.js
++++ b/rules/talk.js
+@@ -11,6 +11,7 @@ import { plain, read, agrees } from './hear.js';
+ import { made, plainly } from './sure.js';
+ import { shapeOf } from './shape.js';
+ import { roll, copy } from './base.js';
++import { elsewhere, rowAt, usualPlace, wrongPlace, brokenOf } from './breakins.js';
+ 
+ export function openTalk(X, who, mode, o) {
+   const S = X.S;
+@@ -51,7 +52,9 @@ export function menu(X) {
+   const S = X.S, t = S.talk;
+   if (!t) return [];
+   const T = tokens(X, t.who);
+-  const all = X.D.words.frank.filter((c) => (c.w === t.who || (c.w === '*' && !(c.not || '').split(' ').includes(t.who))) && c.m.split(' ').some((m) => m === t.mode || m === '*') && fits(c.if, T) && (!t.used[c.id] || c.r) && !(c.a === 'ask' && S.asked[c.id]));
++  // stood at somebody else's broken glass he has what he would say at Rita's, but for what names her or hers
++  const glass = elsewhere(S, X.D) && brokenOf(S, X.D, t.who) && X.D.facts.breakins.owners.includes(t.mode), hers = rowAt(X.D, usualPlace(X.D)).owner;
++  const all = X.D.words.frank.map((c) => fitted(X, c)).filter((c) => c && (c.w === t.who || (glass && c.w === hers && X.D.facts.breakins.ownersActs.includes(c.a) && X.D.facts.breakins.owners.some((m) => c.m.split(' ').includes(m))) || (c.w === '*' && !(c.not || '').split(' ').includes(t.who))) && c.m.split(' ').some((m) => m === t.mode || m === '*') && fits(c.if, T) && (!t.used[c.id] || c.r) && !(c.a === 'ask' && S.asked[c.id]));
+   const by = (a, b) => (b.k || 0) - (a.k || 0) || (a.n < b.n ? -1 : 1);
+   const said = (c) => ' ' + plain(c.s + ' ' + [].concat(c.t || '').join(' ')) + ' ', known = (c) => Object.keys(X.D.words.phrases.mustHear).every((k) => k === t.who || S.heardof[k] || !X.D.words.phrases.mustHear[k].some((w) => said(c).includes(' ' + w + ' ')));
+   // he does not ask after somebody he has never heard of
+@@ -62,14 +65,24 @@ export function menu(X) {
+   const leave = all.filter((c) => c.a === 'leave').sort(by).slice(0, 1);
+   return says.concat(leave, does).map((c) => ({ id: c.id, says: c.s, words: own(X, Array.isArray(c.t) ? c.t[0] : c.t || null), hands: !!c.hands, leave: c.a === 'leave' }));
+ }
++// One of his lines as he can say it tonight. Where its long form names another window than the one that is broken he says
++// the short one, or the other way about; where both do he has not got it.
++function fitted(X, c) {
++  if (!elsewhere(X.S, X.D) || !c.s) return c;
++  const as = (t) => !wrongPlace(X, X.S.talk.who, Object.assign({}, c, { t }));
++  const long = [].concat(c.t || c.s).filter(as), short = as(c.s);
++  if (!long.length && !short) return null;
++  return long.length && short ? c : Object.assign({}, c, { s: short ? c.s : long[0], t: long.length ? long : c.s });
++}
+ // What he is short of is said as it stands now.
+ const own = (X, t) => t && t.replace('{short}', sumWords(Math.max(0, X.N.money.rent - X.S.frank.pence), X.D));
+ // Taking one of them, or his own words read into the same shape (hear.js).
+ export function chosen(X, id) {
+-  const c = X.D.words.frank.find((x) => x.id === id);
++  let c = X.D.words.frank.find((x) => x.id === id);
+   if (!c) return false;
+   X.S.talk.used[c.id] = X.S.talk.pressed = true;
+   X.S.asked[c.id] = (X.S.asked[c.id] || 0) + 1;
++  c = fitted(X, c) || c;
+   const words = Array.isArray(c.t) ? c.t[Math.floor(roll(X.S.seed, c.id + X.S.asked[c.id], X.N) * c.t.length)] : own(X, c.t || null);
+   answer(X, { act: c.a, about: c.o || null, pence: c.p === 'all' ? X.S.frank.pence : c.p ? X.N.money[c.p] || X.N.witness[c.p] : null, words, hands: !!c.hands, id: c.id });
+   return true;
+diff --git a/rules/travel.js b/rules/travel.js
+index acbba4f..c0c85c0 100644
+--- a/rules/travel.js
++++ b/rules/travel.js
+@@ -3,6 +3,7 @@
+ // the hearer fills the hole with what most people would suppose. A name goes last.
+ import { roll } from './base.js';
+ import { hold, heldBy, eventOf } from './minds.js';
++import { fillsFor } from './breakins.js';
+ 
+ // Does he pass it on? s: { sure, tie (0..1, or null for a stranger), mouth }
+ export function passes(s, N) {
+@@ -41,7 +42,7 @@ export function tell(S, D, a, b, held, where) {
+   if (holdsTongue(S, a, h)) return null;
+   if (h.told.includes(b)) return null;
+   // whoever came on it himself knows what is gone, and says so right
+-  const t = h.how === 'found' ? { slots: Object.assign({}, h.slots), lost: [], sure: h.sure * N.tell.hopTimes, hop: h.hop + 1 } : thinned(h, K.thins || [], K.fills || {}, roll(S.seed, 'thin' + a + b + h.ev, N), N);
++  const t = h.how === 'found' ? { slots: Object.assign({}, h.slots), lost: [], sure: h.sure * N.tell.hopTimes, hop: h.hop + 1 } : thinned(h, K.thins || [], fillsFor(D, ev, K.fills), roll(S.seed, 'thin' + a + b + h.ev, N), N);
+   h.told.push(b);
+   const got = hold(S, b, ev, { how: 'told', from: a, fromHold: h.id, by: h.by, rung: h.rung, sure: t.sure, hop: t.hop, slots: t.slots, lost: t.lost }, N);
+   S.told.push({ min: S.min, a, b, ev: ev.id, kind: ev.kind, where: where || null });
+diff --git a/rules/walks.js b/rules/walks.js
+index ac4fede..e8e20c8 100644
+--- a/rules/walks.js
++++ b/rules/walks.js
+@@ -8,6 +8,7 @@ import { RUNGS } from './senses.js';
+ import { noteDown, learns, lineOf, strikeOut } from './ledger.js';
+ import { tellsPolice } from './deeds.js';
+ import { comes } from './constable.js';
++import { ownedBy } from './breakins.js';
+ 
+ const known = (h) => h.rung >= RUNGS.indexOf('known') || (h.how === 'party' && h.by === 'frank');
+ export const live = (r) => !!r && ['means', 'waits', 'going', 'calling'].includes(r.stage);
+@@ -31,7 +32,7 @@ export function meansTo(X, who, h) {
+   if (old && live(old)) return old;
+   if (old && person(X, who).afraid && old.stage === 'stopped') return old; // he was told what happens to people who talk
+   const start = (stage) => {
+-    S.resolve[who] = { who, ev: h.ev, rung: h.rung || RUNGS.indexOf('known'), name: known(h) ? 'keeps' : 'loses', stage, signs: 'yes', since: S.min, tries: 0, asked: 0, blocks: 0, kept: false, called: false };
++    S.resolve[who] = { who, ev: h.ev, rung: h.how === 'found' ? 0 : h.rung || RUNGS.indexOf('known'), name: known(h) ? 'keeps' : 'loses', stage, signs: 'yes', since: S.min, tries: 0, asked: 0, blocks: 0, kept: false, called: false };
+     return S.resolve[who];
+   };
+   if (who === 'ron') {
+@@ -42,7 +43,7 @@ export function meansTo(X, who, h) {
+     return null;
+   }
+   if (who === 'ada' || who === 'peart') {
+-    if (!tellsPolice(X, who, h.how === 'party')) return null;
++    if (!tellsPolice(X, who, h.how === 'party' || ownedBy(S, h, who))) return null;
+     const r = start('means');
+     put(X, { do: 'person', who, what: 'stands quite still and looks', at: whereIs(X, who) });
+     notices(X, who, 'saw.' + who);

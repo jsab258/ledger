@@ -1,0 +1,12 @@
+sample.txt holds 160 questions a player of a crime game might ask ("Can Frank ...", "What happens if ..."), each with what the design says today. The game (British port town, 1990) has: a town where people know only what they saw, heard or were told; things with owners; debts and favours; regard; a police case; routines; and live talk (whatever the player types is answered in character out of what that person holds).
+
+For each question give one line in OUT.csv: id,main,also,act,why
+main = the ONE thing that would answer the question best:
+ A = a general answer by position: somebody (the one it was done to, who saw, was told, is blamed, could gain, has a duty, is Frank's own man) reacts to one of eight kinds of deed: taken, broken, hurt, entered, frightened, lied to, left unpaid, helped. One set of rules and pieces would serve this and hundreds like it.
+ T = talk alone: a person answers in words out of what he holds; nothing else need change.
+ R = a rule or system of its own that A and T do not give (money, custody, fares, crew, travel, wear, time).
+ H = a movement or act of the hands or a handling of a thing that must be built first, and little more.
+ C = authored content of its own: a scene, a place, a character's secret, a document, a story turn.
+ X = should be politely impossible or is ruled out.
+also = any second letters needed, or empty. act = the kind of deed if A (one of the eight), else empty. why = at most eight words.
+Judge by the question, not by the design's words. Work straight through; no scripts that guess by keywords. Final message: the counts of main, the counts of act, and how many have A or T in main or also.
