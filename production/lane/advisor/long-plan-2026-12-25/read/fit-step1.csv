@@ -1,0 +1,35 @@
+list,id,line,owed,why
+blueprint,1.3.9,"He sees beaten Frank go down, the two men leave, and has control again within 60 seconds.",2.2b,"Waking elsewhere, poorer or later, needs what follows a beating."
+blueprint,4.8,"He sees drizzle start, the ground darken and shine, and people thin out.",2.6,Slippery footing is not among step 1's walking or street pieces.
+blueprint,2.1.1,"He sees Frank find a named man at his usual place and hour, and gone from it later.",2.9,No step 1 piece ties a lit home window to a man.
+blueprint,2.3.1,He hears a named person Frank struck on Wednesday bring it up when they meet on Friday.,2.8,Passers-by are plain crowd; only named people remember with words.
+blueprint,2.4.2,Fails when minor talk is still passed on after 7 game days in a rules-only run.,2.2c,Nobody can be killed in step 1.
+blueprint,5.4.3,"He sees one consistent colour across both streets by day, dusk and night.",8.1,Switching effects off needs menus; step 1 comfort lacks that.
+blueprint,5.5.7,He hears street noise drop when someone talks to Frank.,8.1,"A voice slider is a menu option, not in step 1."
+blueprint,7.2,"He sees Frank drive one fare on Thursday evening, then count the takings with Sheila.",3.4,Watched jobs come later; Thursday ends before any next morning.
+blueprint,7.13,Fails when a game day lasts other than 48 real minutes.,7.1,Step 1 has no seven-week story.
+blueprint,CLK-06,Fails when the calendar does not start on 15 October 1990.,7.2,The story's end on 1 December is not built.
+blueprint,9.10,Fails when a finished step has no guessed points and spent points set side by side.,out,The plan has no dates.
+blueprint,3.6.6,"He sees at most four suggested lines and Leave on the pad, and answers a head with them.",8.3,At most four choices per head; offline talk comes later.
+building list,7.13,Fails when a game day lasts other than 48 real minutes.,7.1,Step 1 has no seven-week story.
+building list,9.10,Fails when a finished step has no guessed points and spent points set side by side.,out,The plan has no dates.
+building list,3.6.6,"He sees at most four suggested lines and Leave on the pad, and answers a head with them.",8.3,At most four choices per head; offline talk comes later.
+building list,7.2,"He sees Frank drive one fare on Thursday evening, then count the takings with Sheila.",3.4,Watched jobs come later; Thursday ends before any next morning.
+building list,2.3.1,He hears a named person Frank struck on Wednesday bring it up when they meet on Friday.,2.8,Passers-by are plain crowd; only named people remember with words.
+building list,2.1.1,"He sees Frank find a named man at his usual place and hour, and gone from it later.",2.9,No step 1 piece ties a lit home window to a man.
+building list,data/crowd.json,"Fails when the people out on the night's street or Back Parade, by hour, miss the crowd table.",2.9,"Step 1 shows only two streets, not twelve zones."
+building list,R10,"He sees the notes Frank takes leave their place, and hears them counted short.",2.3c,Hiding things and finding the hoard is later.
+building list,R07,"He hears a fight at the rank retold vaguely by most, clearly only by the nearest.",2.8,No market day or market crowd in step 1.
+building list,R13,"He hears from the police only through the named constable, in their hours, by talk or visit.",2.2c,"No Infirmary, charges or letters in step 1."
+building list,4.8,"He sees drizzle start, the ground darken and shine, and people thin out.",2.6,Slippery footing is not among step 1's walking or street pieces.
+building list,5.4.3,"He sees one consistent colour across both streets by day, dusk and night.",8.1,Switching effects off needs menus; step 1 comfort lacks that.
+building list,5.5.7,He hears street noise drop when someone talks to Frank.,8.1,"A voice slider is a menu option, not in step 1."
+building list,1.3.9,"He sees beaten Frank go down, the two men leave, and has control again within 60 seconds.",2.2b,"Waking elsewhere, poorer or later, needs what follows a beating."
+building list,SM-05,"He hears two old men on the bench discuss last night's beating, and fall quiet within 4 metres.",2.2a,Kicking is not in the first fight's moves.
+building list,1.6.8+2,"He does a wipe of a door handle he touched, using the named prompt on it.",2.3a,"Nailing, cutting, crowbar and camera are not among the 36 movements."
+building list,CLK-06,Fails when the calendar does not start on 15 October 1990.,7.2,The story's end on 1 December is not built.
+building list,S06,He hears Darren bring the night's deed to Frank's face within a game day.,3.19,The wash at Sheila's count is a later piece.
+building list,2.4.2,Fails when minor talk is still passed on after 7 game days in a rules-only run.,2.2c,Nobody can be killed in step 1.
+building list,X4.6b,"He hears a voice down the telephone, radio hiss, a television through a wall and the ferry horn.",3.11,Step 1 plays Wednesday to Friday; no Sunday bells.
+building list,S09,He does Thursday evening and Friday with never five minutes passing without something new wanting him.,3.11,One fare only; the plan's pace limit is five minutes.
+building list,N14,"He hears why, within a game day, when something comes back to him, such as Ada turning cooler.",3.2,Fewer fares and shop refusals need the later money rules.
