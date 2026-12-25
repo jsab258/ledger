@@ -21,12 +21,10 @@
 
 **Why this way.** A small test town ran the same week of crimes in several ways; AI readers judged them blind. Where people only talked about the crimes, the wish for the next day was 3 to 7 of 10. Where they did something about them, 6 to 8. It beat, among others: joining demos at the end, building everything at once (November), writing every reaction by hand.
 
-**How each step is made.** Behaviour is written and tested as text first, because that is cheap. Then it goes into the game, two test players try it, you play it, it is mended once.
+**How each step is made.** Behaviour is written and tested as text first, because that is cheap. Then it goes into the game, two test players try it, you play it, it is mended once. If the text fails twice, everything stops and you choose.
 
-**Time.** Only step 1 has a date: mid-January if my guess of its cost holds, end of January if it costs double. "33 to 42 weeks" was a sum of guesses; in December looks and feel cost about five times the guess. The first part of step 1 gives a real number.
+**Time.** Only step 1 has a date: mid-January if my guess of its cost holds, mid-February if it costs double. "33 to 42 weeks" was a sum of guesses; in December looks and feel cost about five times the guess. The first part of step 1 gives a real number.
 
 **What nobody knows yet.** Whether two people handing something over can look right in our game: our weakest spot, so it comes first. Whether what grips as text grips on the pad. Whether the chase is fun.
 
-**Yours to decide**
-1. This way: yes or no.
-2. Guns on Monday, or in step 5? I recommend step 5, and next week for step 1.
+**Yours to decide:** guns on Monday, or in step 5 (spring at the earliest)? I recommend step 5.
