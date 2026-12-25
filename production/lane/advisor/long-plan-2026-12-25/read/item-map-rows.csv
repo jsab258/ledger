@@ -105,7 +105,7 @@ X2.6b,2.5b,had no work until 25 December; two shouting sets are never merged
 data/rooms.json,STANDS,exists and is used
 data/places.json,STANDS,exists and is used
 N01,3.2,had no work until 25 December; no piece launders money at count
-INV-06,6.4,
+INV-06,6.12,
 INV-12,6.4,
 INV-13,3.13,
 INV-18,3.2,
@@ -153,7 +153,7 @@ data/paper-map.svg,STANDS,exists and is used
 data/ledger-texts.json,STANDS,exists and is used
 data/ui-text.json,8.1,
 X2.12b,3.3,
-INV-29,1.3b,
+INV-29,6.13,
 data/sounds.json,STANDS,exists and is used
 data/light-weather.json,STANDS,exists and is used
 X2.14c,1.3b,
@@ -265,9 +265,9 @@ R16,2.8,
 X4.6a,3.14,
 X4.6b,1.3b,had no work until 25 December; heard-only town sounds are not named
 S09,1.1f,
-D32,6.5,had no work until 25 December; old gang's locked door is missing
+D32,3.20,had no work until 25 December; old gang's locked door is missing
 data/side-stories/,7.1,
-X4.7b,6.5,
+X4.7b,3.20,
 N02,8.1,
 N05,3.11,
 N06,2.3a,

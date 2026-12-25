@@ -113,12 +113,12 @@ for r in R: # proof: what can fail, or the moment in which a player meets it, fr
 for r in R:
     if r['id'] in PROOF1 and r['step']=='1': r['proof']=PROOF1[r['id']]
     if r['item']=='7.1' and r['id'].startswith('X5') and r['id'] not in('X5.12b','X5.18a','X5.18c'): r['picture']='7.2'
-PICT={'1.0':'1.1f','1.0b':'','1.1a':'1.1f','1.1b':'1.1f','1.1c':'1.1f','1.2c':'1.2e','1.2f':'1.2b','1.3a':'1.3d','1.3c':'1.3d','2.10':'2.1b','3.2':'3.19','3.12':'3.8','3.13':'1.1h','3.14':'3.19','3.15':'3.6','4.1':'4.5','4.7':'4.2','5.1':'5.11','5.1b':'5.11','5.9':'5.11','5.8':'5.2','6.10':'6.8','7.5':'7.2','8.2':'8.1','8.3':'8.1','stands':'the night'}
+PICT={'1.0':'1.1f','1.0b':'','1.1a':'1.1f','1.1b':'1.1f','1.1c':'1.1f','1.2c':'1.2e','1.2f':'1.2b','1.3a':'1.3d','1.3c':'1.3d','2.10':'2.1b','3.2':'3.19','3.12':'3.8','3.13':'1.1h','3.14':'3.19','3.15':'3.6','4.1':'4.5','4.7':'4.2','5.1':'5.11','5.1b':'5.11','5.9':'5.11','5.8':'5.2','6.10':'6.8','7.5':'7.2','8.2':'8.1','1.0':'1.1f','8.3':'8.1','stands':'the night'}
 OWED={m['id']:m['owed'] for m in csv.DictReader(open(H+'/read/proof-step1.csv',encoding='utf-8'))}
 nopic=[]
 for r in R: # what must be seen has a piece that makes the picture; a full line that needs a later piece names it
     r['owed']=OWED.get(r['id'],'') if r['step']=='1' else ''
-    if r['list']!='blueprint' or r['step'] in('9','out') or r['made'] not in('both','eye') or r['picture']: continue
+    if r['list']!='blueprint' or r['step'] in('9','out') or not(r['made'] in('both','eye') or re.match('he (sees|hears)',r['proof'],re.I)) or r['picture']: continue # must show
     if IT.get(r['item'],{}).get('judge')=='hand and eye': r['picture']='same'
     else:
         r['picture']=PICT.get(r['item'],'')
