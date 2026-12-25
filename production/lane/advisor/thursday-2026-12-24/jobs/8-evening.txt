@@ -1,28 +1,34 @@
+not before: 2026-12-25 04:00
 model: claude-opus-5-6
 effort: max
-not before: 2026-12-25 23:00
 
-/goal Make the first evening of LEDGER so good that the owner, who has just come from GTA VI, forgets the clock. Met only when twenty hours of work have passed (print the clock and the hours after every turn, waits not counted), every row of TARGETS.md is met or says why not, the last two fresh players share no complaint and PLAY.bat starts it; or after 30 hours. Nobody answers; you decide. If C:\Users\Jafar\ledger-work\STOP exists (look after every turn), save, note where things stand and end: the goal is then met.
+/goal Finish one night of LEDGER so well that a stranger plays it through without help and wants another. Met only when PLAY.bat starts a frozen build, the last two fresh players share no serious complaint (lost, stuck, bored, a line not understood, a deed without an answer), nothing was changed after the last of them, TARGETS.md says what is met and why not, and REPORT.md stands; or after 14 hours (print the clock every turn). Do not fill hours: when it is good, end. Nobody answers; you decide. If STOP exists here or one folder up (look every turn), save, note where things stand and end: the goal is then met. PRICE: 10 points.
 
 Save this as BRIEF.md, read it after every summary; keep NOTES.md.
 
-LEDGER, a third-person crime game in a British port town, October 1990: Frank has his dead uncle's minicab office since Monday. Whatever he does, somebody may see it, tell it, get it wrong, and remember it.
+LEDGER, a third-person crime game in a British port town, October 1990: Frank has his dead uncle's minicab office since Monday. He does something, somebody sees it, and the town makes something of it.
 
-YOU OWN THE WHOLE GAME: picture, movement, people, talk, car, sound. Nobody builds beside you. On 22 December one session with one page of order made the driving here in 21 hours; the owner: "easily the best piece of work we've ever produced". Since then many sessions made parts and nobody looked at the whole. You do.
+YOU OWN THE WHOLE GAME: picture, people, movement, rules, talk, car, sound. Nobody builds beside you.
 
-HIS WORDS on the last build (Thursday, ..\window\played): "a lot livelier and interesting"; but held in a talk before he could move, hit a man from inside the car, lines he "didn't get at all", "animations still suck", "probably a ton of other issues". Examples of a game not played enough, not the list.
+THE NIGHT, Wednesday seven to Thursday nine, is built: Mickey's watch in Rita's pawnshop window, Ada and Peart behind theirs, the lad, the constable, the morning after. The owner played an older copy for twelve minutes: "a lot livelier and interesting than what we had before". But a talk held him before he could move, he sent Darren away, never came near the window and missed the story. He hit a man from inside the car, "didn't get" some lines, "animations still suck". Examples, not the list.
 
-TAKE, change nothing there: the last frozen build of ..\window with its NOTES.md and LIST_FOR_EVENING.md; ready\ and JOIN.md in ..\people (all seven), ..\voices, ..\live (people answer live), ..\moves, ..\words2 (new lines), ..\hook (the quarter round the street). What does not fit in within an hour stays out. Read once your blocks in ..\SOLVED.md and ..\BLUEPRINT-PARTS.md, what the owner has decided; no other paper of ours.
+START: copy ..\window here, its newest frozen build if that is of tonight and starts, else the working copy. Read its NOTES.md and LIST_FOR_EVENING.md: what is wrong in rules and lines is yours to mend now. See what it has taken already, then TAKE, change nothing there: ..\people\ready, ..\moves (how they stand, talk, are struck, fall), ..\words2\ready, ..\live\ready\live, ..\voices\ready, ..\voices2. What does not fit in an hour stays out. Read once: block "evening" in ..\SOLVED.md and ..\BLUEPRINT-PARTS.md; ..\words\HOW-WE-WRITE.md. No other paper of ours.
 
-MEASURE, two hours at most: film of GTA VI on foot (walk, stop, turn, talk, a blow, a fall, in and out of a car, how a street reacts), a second helper blind. TARGETS.md before you build: theirs, ours, why.
+NOT YOURS: new story or places, polishing faces, clothes, hair.
 
-ORDER. First what exists, Wednesday five o'clock to Thursday nine: until two players share no complaint, ten hours at most, add nothing. Then the fares, Danny's offer, Sheila's count.
-It must hold: a short scene, then free within ninety seconds. He knows without a map or arrow what he could do next. What he picks up he can carry anywhere and put down, and somebody finds it. A blow staggers before it fells. Nobody in the game speaks of what never happened. It is plain when it is over: Sheila's last sentence, nothing after it. A button keeps the picture with the last lines. Each evening is kept, a new one starts by one button: friends play it on 3 January.
+TARGETS.md, in the first hour, tried by somebody told nothing:
+- free within 90 seconds; something new every two minutes, for an honest man too
+- within five minutes he knows of the watch and what he could do, without map, marker or order, even if he sends Darren away
+- from Rita's pavement he can tell whether somebody stands at either window
+- next morning he can say who saw him, who told whom
+- blows, falls, doors, hands and talk hold beside GTA VI (numbers: ..\moves\WORST.md); a blow staggers before it fells
+- it is plain when it is over
+- 60 pictures a second at 3440 x 1440, after a blow and in a crash too, none over a tenth of a second.
 
-PLAY AND MEND until the time is up. Every hour or so freeze a copy and hand the pad to a fresh helper, told only what the game wants to be, never what was wrong or mended, each with another habit out of ..\tinker\HABITS.md. He plays the whole of it, sees the film of his own play beside GTA VI's and says everything a demanding player would hate. Worst first, one cause at a time; trust his eyes over your checks. When a later build is worse, go back. Two rounds without gain: leave it.
+FIRST join and look at everything you took in; first player within four hours.
 
-SPEED: 60 pictures a second at 3440 x 1440, in the worst moment too, no picture over a tenth of a second.
+PLAY AND MEND. Freeze a copy; a fresh helper, told only what the game wants to be, never what was wrong or mended, plays the whole night by pad, each with another habit out of ..\tinker\HABITS.md, watches the film of it and says what a demanding player would hate, where he was lost, what felt dead. Replay the owner's pad (..\window\played) in every build. A new player only when a player can see a change. Worst first, one cause at a time; his eyes beat your checks. Worse than before: go back. Two rounds without gain: leave it.
 
-HOUSE. Helpers take whole parts with written briefs, four at most at once; two game windows. Keep 15 GB free on C:, 5 GB of memory; delete only files you made yourself in this folder, never through a link, never anything of the owner's. Never open a folder named keys. I allow in this folder: npm and pip packages, ffmpeg, yt-dlp, your own Blender and Chrome, free CC0 sounds and surfaces. Nothing paid, no accounts, no system installs. No children, drink, gambling, real makers; nothing of GTA VI's story. Push nothing.
+HOUSE. Three helpers at most, one game window. Never wait in steps: one script in the background, end the turn. Keep 15 GB free on C:, 5 GB of memory; delete only what you made here, never through a link. Never open a folder named keys. I allow here: npm and pip packages, ffmpeg, your own Blender and Chrome, CC0 sounds. Nothing paid, no accounts, no system installs. No children, drink, gambling, real makers; nothing of GTA VI's story. Push nothing.
 
-END: PLAY.bat, a line in ..\TEST-ME.md, TARGETS.md with our numbers, a one minute film, REPORT.md of one page: what is good, what gives it away.
+END: PLAY.bat, a one minute film, REPORT.md of one page: what is good, what gives it away.
