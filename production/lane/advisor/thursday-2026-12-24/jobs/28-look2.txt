@@ -1,0 +1,20 @@
+model: claude-opus-5-6
+effort: high
+
+/goal Give the test street its true size and the light of a whole day, so that the owner can walk it at any hour. Met only when PLAY.bat here starts that street, walkable by pad, L1 and R1 turning the hour back and on and R3 the weather; day.mp4 shows twenty-four hours in sixty seconds from one place and a second minute walking through dawn, grey noon, low sun and dusk; STILLS.jpg shows the hours beside his pictures; and REPORT.md (one page) says how close each came and what is weak; or at 13:00 on 26 December, or at 5 points (..\COST.md). Print the clock every turn. STOP here or one folder up: save, note, end. Two rounds without gain: stop that part. Nobody answers; you decide.
+
+WHERE IT STANDS. LEDGER, a British port town, October to December 1990, third person, three.js. The job "look" built one night street out of the owner's picture; he walked it tonight: "nice lighting, mood"; good: street texture, puddles, paint on shop fronts. Copy ..\look\app and tools here (leave ..\look as it is), read its REPORT.md, NOTES.md, look.json, his words and pictures in ..\look\owner, and block "look2" in ..\SOLVED.md with the sizes.
+
+FIRST, WHAT HE NAMED, worst first, each looked at close to beside a photograph:
+1. "the shop fronts seem very narrow". True: they were read off a drawn picture, 3.4 to 5.6 m. Our measured shop is 6.0 m wide, the street 10 m from wall to wall. Rebuild street and fronts to the sizes in SOLVED.md. True size beats likeness to the picture from here on: compare mood, light and material, no longer line for line.
+2. "curbs": they look like a string of beads.
+3. "fog/light in front of the car": grainy, a cloud stuck to the bonnet.
+4. "lighting on hair": fair hair glows like a lamp, no shade in it.
+
+THEN THE DAY. One light, driven by the height of the sun, not four settings: the hour, date and weather go in, everything comes out (sun, sky, clouds, lamps coming on and going out, windows, wet ground, shade, exposure). Our numbers for it are ready, hour by hour for 49 days: light-weather.json. His pictures are the marks on the way: C:\Users\Jafar\ledger-local\look-target sun.jpg (low sun), grey.jpg (grey noon), night.jpg. Dawn and dusk have no picture: take photographs of British streets as the measure. The sun moves. The night must stay as good as he found it. By day everything the dark hid can be seen: bricks, roofs, doors, windows with something behind them, far houses; mend what the day shows up first.
+
+HOW IT IS JUDGED, never by you. Fresh helpers get photographs or his picture and ours from the same hour, and for each KIND of thing in the view (sky, wall, roof, window, door, paint, road, pavement, kerb, puddle, shadow, car, coat, skin, hair, haze, far end) one line: would it pass in the best game of today, and if not, why. No marks for the whole before that list. At the end three fresh ones on six stills, one an hour, two of them close to something, and one who watches both films in motion for swimming light, shimmer and jumps between hours.
+
+SPEED: 60 pictures a second at 3440 x 1440, none over a twentieth of a second, at every hour, also while the hour turns. Light, ground, air, sky each in a file of its own, all numbers in look.json, nothing tied to this street: it goes into the game next (its running hour: ..\evening, world\hour.js; read it, change nothing).
+
+HOUSE. Two helpers at most. One game window on this PC: while ..\status.json shows outside3 as "runs", or a visible game window stands open (he may be playing), yours is closed. Never wait in steps: a script in the background, end the turn. 15 GB free on C:, 5 GB of memory. Delete only what you made, never through a link. Never open a folder named keys. npm and pip packages, free textures whose licence allows a sold game (CREDITS.md). Nothing paid, no installs. His pictures are targets, never textures. No children, drink, gambling, real makers. Push nothing.

@@ -169,6 +169,7 @@ THE LONG PLAN (his "Ok" of 25 December, 21:39, after he had asked what had chang
 - D 63 street scenes by hour, never by dice: BP/data/happenings.json; R pastimes: boxing club, snooker hall, quay fishing, pigeon loft (24 Nov); 12 to 20 people on the parade at busy hours (B02 FIT-G9). R "would feel livelier with more npcs" (23 Dec)
 - M 97 CC0 sounds, remade in minutes: CW/sound/make_sound.py; 38 rules: BP/SOUND-PLAN.md; echo, walls, ducking: [stage] src/sound_hook.js. R CC0 only; his ear decides
 - R One invented radio station, instrumentals first; music only from places, never in a fight; no score yet (2 Dec, B12 d45). Tool: PR/lane/MUSIC-TOOL-2026-12-08.md. His picked small details: B12 d48
+- R 25 Dec: the light of a full 24-hour day, the sun moving (> 7 Oct's four or five states); BP/data/light-weather.json. Shop bays 6.0 m, never read off a drawn picture
 - R Weather: grey base, drizzle, rain, bright spells more often, no fog, forecasts always right. BP/data/light-weather.json, B12 d46, d47
 - R THE LOOK, 22 Dec: four pictures (sun, grey, night, Mickey's inside), private repository ledger-reading, concept-look-2026-12-22. > the Hook sheet, retired; where the blueprint says Hook sheet, read these. Fargo and Peaky Blinders; "a game that needs to be fun, not dirty, boring and depressing". N OpenAI's own drawings; it only relights
 - M Light order: [stage] src/render/effects.js, bloom.js, contact.js; numbers B05 5.12.2; its look was judged 2 and 3 of 10. R Day half a stop brighter (15 Dec) > darker (B05 5.4.1)
