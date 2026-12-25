@@ -1,0 +1,365 @@
+id,item,note
+S38,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+S39,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+S40,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+INV-32,WHY,its dates have passed; the pieces and their order replace it
+INV-33,8.2,
+TP-01,STANDS,exists and is used
+TP-07,STANDS,exists and is used
+TP-09,WHY,replaced by the seam of 1.1c
+data/content-words.json,STANDS,exists and is used
+SM-02,1.1f,
+SM-03,1.1f,
+X1.1a,1.1f,
+X1.2a,1.1b,
+X1.2b,WHY,done on 25 December: he chose the eleven voices
+R20,1.1a,
+X1.3a,1.1f,
+X1.3c,1.1f,
+X1.4a,2.1b,
+X1.4b,2.1b,had no work until 25 December; no car goes into the dock
+X1.4c,2.1b,had no work until 25 December; town's reaction to dock car missing
+X1.4d,WHY,step 0: his friends on 3 January
+X1.5a,9,
+X1.7a,1.3b,had no work until 25 December; no twenty-person evening street is made
+TP-06.1,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+TP-06.3,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+TP-06.4,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+data/map.json,STANDS,exists and is used
+X2.1a,2.9,had no work until 25 December; streets loading while driving never built
+X2.1c,2.9,
+X2.1d,2.9,had no work until 25 December; no switch of town onto map
+TP-02.1,1.1a,
+TP-02.2,1.1a,
+TP-02.3,1.1a,
+TP-02.4,1.1a,
+TP-02.5,1.1c,
+TP-02.R,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+TP-03.1,STANDS,exists and is used
+TP-03.2,STANDS,exists and is used
+TP-03.3,STANDS,exists and is used
+TP-03.4,STANDS,exists and is used
+TP-03.5,STANDS,exists and is used
+TP-03.6,1.1a,
+TP-03.7,1.1c,
+TP-04,1.1c,
+TP-05,1.1c,
+data/schemas.json,STANDS,exists and is used
+data/tools/,STANDS,exists and is used
+L1,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+L2,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+L3,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+L4,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+L5,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+L6,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+L7,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+L8,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+TP-06.2,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+TP-06.5,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+TP-06.6,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+TP-08.1,1.1c,had no work until 25 December; no piece names the screen hook
+TP-08.2,1.1c,had no work until 25 December; no piece names the mix hook
+TP-08.3,1.1c,
+TP-08.4,1.1c,
+R02,1.1a,
+R03,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+R04,1.1a,had no work until 25 December; impossible knowledge is not source weighed
+R06,1.3a,
+R12,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+R15,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+R17,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+R18,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+R22,1.1a,
+R23,1.1c,had no work until 25 December; no carrying saves across build versions
+data/tune.json,1.1c,
+data/ties.json,STANDS,exists and is used
+X2.3d,1.1f,
+X2.3e,1.1c,had no work until 25 December; no converter keeps old saves opening
+X2.3f,8.3,had no work until 25 December; crash never returns to last deed
+D19,6.2,
+INV-22,6.2,
+INV-23,STANDS,exists and is used
+GV5,6.1,had no work until 25 December; cramped lanes are not in pieces
+data/map-topdown.svg,STANDS,exists and is used
+X2.4b,2.9,
+INV-02,2.5b,
+GV2,2.5d,
+data/cast.json,STANDS,exists and is used
+data/people/,STANDS,exists and is used
+data/routines.json,STANDS,exists and is used
+data/lines/own-*.json,2.5b,
+X2.5a,2.5b,
+X2.5b,2.5b,
+X2.5c,6.3,
+INV-03,3.16,
+INV-07,2.5d,had no work until 25 December; no piece makes distinct passer-by bodies
+INV-09,2.5b,
+INV-10,6.3,
+INV-11,2.5b,
+data/timetables.json,STANDS,exists and is used
+data/crowd.json,1.3a,
+data/lines/shared-street.json,2.5b,
+data/lines/directions.json,STANDS,exists and is used
+data/line-situations.json,STANDS,exists and is used
+X2.6b,2.5b,had no work until 25 December; two shouting sets are never merged
+data/rooms.json,STANDS,exists and is used
+data/places.json,STANDS,exists and is used
+N01,3.2,had no work until 25 December; no piece launders money at count
+INV-06,6.4,
+INV-12,6.4,
+INV-13,3.13,
+INV-18,3.2,
+R10,1.1a,had no work until 25 December; cash as a held thing unstated
+R14,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+data/fares.json,6.4,
+data-sweep/DATA-SWEEP-2026-11-25.md,STANDS,exists and is used
+data-sweep/DATA-SWEEP.csv,STANDS,exists and is used
+economy/ECONOMY-DESIGN-2026-11-26.md,STANDS,exists and is used
+economy/PRICES-WAGES-1990.md,STANDS,exists and is used
+S10,1.1f,
+D04,2.2d,had no work until 25 December; false rumour never leads to beating
+D37,2.8,
+INV-08,2.5d,had no work until 25 December; no piece makes or keeps extras
+INV-25,3.3,
+R05,1.1a,
+R07,1.1a,had no work until 25 December; no witness budget is set anywhere
+data/police.json,STANDS,exists and is used
+SM-08,2.3a,
+S11,4.2,
+N11,4.2,
+D14,4.5,
+D15,4.1,
+D24,4.1,
+R11,2.1c,
+R13,1.1a,had no work until 25 December; bodies as named people never stated
+X2.10a,4.5,
+INV-30,2.5c,
+TP-10.1,2.5c,
+TP-10.2,2.5c,
+R01,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+R21,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+data/lines/frank.json,STANDS,exists and is used
+ai-brain/BRAIN-SWITCH.md,STANDS,exists and is used
+"ai-brain/RESULTS.md, VARIANTS.md, SAMPLES.md, REVIEW.md, SUMMARY.md",STANDS,exists and is used
+ai-brain/brain_harness.py,STANDS,exists and is used
+ai-brain/inputs/,STANDS,exists and is used
+SM-10,2.5c,
+X2.11b,2.5c,
+X2.11c,2.5c,
+D26,8.1,
+INV-19,STANDS,exists and is used
+R08,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+data/paper-map.svg,STANDS,exists and is used
+data/ledger-texts.json,STANDS,exists and is used
+data/ui-text.json,8.1,
+X2.12b,3.3,
+INV-29,1.3b,
+data/sounds.json,STANDS,exists and is used
+data/light-weather.json,STANDS,exists and is used
+X2.14c,1.3b,
+INV-24,6.2,
+X2.16a,6.2,
+X2.17a,6.2,
+X2.18a,2.5b,had no work until 25 December; mouths fitting the voices are missing
+X2.18c,6.9,
+X2.19a,2.10,
+X2.19b,8.1,had no work until 25 December; small basics checklist is never run
+X2.20a,3.16,
+X2.20b,3.16,
+X2.15b,6.3,
+X2.21b,6.3,
+GV8,2.1a,had no work until 25 December; no car alarms or steering locks
+data/vehicles.json,STANDS,exists and is used
+X3.2a,2.1b,
+X3.2b,2.1b,had no work until 25 December; car stopping and van ride missing
+INV-26,2.1b,
+GV3,2.1d,had no work until 25 December; no car bump turning into row
+S20,2.1b,
+X3.4a,2.8,
+S19,2.1d,
+S37,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+CS-00,2.2a,
+CS-01,2.2a,
+CS-02,2.2a,
+CS-03,2.2a,
+CS-04,2.2a,
+CS-05,2.2a,
+CS-09,2.2a,
+CS-10,2.4,
+CS-14,2.2a,
+CS-15,2.2b,
+GV1,2.8,had no work until 25 December; no going to find a scuffle
+combat/COMBAT-SYSTEM.md,STANDS,exists and is used
+combat/SIM/combat_sim.py,STANDS,exists and is used
+"combat/CENSUS.md, CENSUS-BLIND.md, census-work/, RESEARCH.md, rev1-work/, tests-work/, TESTS.md, REVISION-1.md, METHOD.md, RULINGS-TO-REVISIT.md, SUMMARY.md",STANDS,exists and is used
+N04,2.2b,
+N07,2.2a,
+CS-06,2.2a,
+CS-07,2.2a,
+CS-11,5.2,
+SM-05,1.1f,
+S13,2.8,
+S16,2.2a,
+S17,2.2c,
+D06,2.2c,had no work until 25 December; drowning a senseless man is missing
+D07,2.2c,had no work until 25 December; cold never kills anyone in pieces
+CS-18,2.2c,
+S15,2.3d,
+S18,2.3a,
+S12,2.3a,
+S14,2.4,
+D12,2.4,had no work until 25 December; planting things on people is missing
+D25,4.1,had no work until 25 December; no listening devices in any piece
+GV6,2.3c,had no work until 25 December; no fast or slow safe forcing
+GV7,2.3c,had no work until 25 December; boot or van never limits haul
+SM-01,2.8,
+N08,4.4,had no work until 25 December; constable's kit and tunic never taken
+N09,5.5,
+N10,2.2b,
+D01,2.2b,
+D13,4.4,had no work until 25 December; wearing a police uniform is missing
+CS-HO,WHY,"a hand-over of papers, done"
+X3.11b,5.5,
+CS-23,5.3,
+INV-14,7.2,
+R09,3.15,
+data/lines/story.json,3.8,
+data/jobs/,3.14,
+X4.1a,3.8,
+X4.1b,2.5b,
+X4.1c,3.11,
+X4.1d,1.1c,had no work until 25 December; clashing names and numbers never fixed
+S01,3.7,
+S02,3.7,
+S04,3.14,
+S05,3.8,
+INV-28,6.7,
+X4.2a,3.7,
+S03,3.3,
+S06,1.3d,
+S07,3.1,
+S08,2.5b,
+N03,3.4,
+SM-04,1.3d,
+X4.3a,3.2,
+S21,3.15,had no work until 25 December; no piece stages two colliding lives
+INV-01,2.5b,
+X4.4a,3.16,
+X4.4c,3.9,
+X4.4b,3.8,
+S41,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+D17,3.8,
+D18,3.11,"had no work until 25 December; no dole, poll tax or bailiffs"
+INV-16,7.1,
+INV-20,3.3,
+INV-21,3.11,
+GV4,3.9,had no work until 25 December; no forecast to plan jobs around
+data/letters-and-print.json,STANDS,exists and is used
+data/happenings.json,3.8,
+X4.5a,3.8,
+X4.5b,3.8,
+X4.5c,3.9,
+S23,3.11,
+N12,1.2c,
+R16,2.8,
+X4.6a,3.14,
+X4.6b,1.3b,had no work until 25 December; heard-only town sounds are not named
+S09,1.1f,
+D32,6.5,had no work until 25 December; old gang's locked door is missing
+data/side-stories/,7.1,
+X4.7b,6.5,
+N02,8.1,
+N05,3.11,
+N06,2.3a,
+N14,1.1f,
+D35,8.2,
+X4.9b,3.9,
+X4.9a,3.12,
+X4.9c,WHY,measured every night from step 1 on (section 6)
+"data/jobs/, second group",7.1,
+economy/economy_run.py,STANDS,exists and is used
+X5.1a,7.1,
+X5.1b,7.1,
+X5.1c,7.1,
+S25,5.2,
+D02,5.2,
+D10,2.4,had no work until 25 December; affairs are never made into hooks
+GV9,5.2,had no work until 25 December; no crew member drives the getaway
+D21,3.13,
+R19,LAW,a rule every piece obeys; a nightly check or reader holds it (1.1c)
+INV-05,5.6,
+X5.4a,5.6,
+X5.4b,5.6,
+S27,5.1,
+D05,5.1,had no work until 25 December; no threats via family or solicitor
+X5.5c,5.6,
+X5.5a,6.9,
+X5.5d,7.4,
+N16,3.13,
+X5.6a,7.1,
+D27,7.1,
+X5.7a,7.1,
+X5.7b,7.1,
+X5.7c,7.1,
+S28,5.1,
+D33,5.1,had no work until 25 December; quiet way past Nowak never named
+INV-17,6.4,
+SM-09,5.1,
+S26,5.9,
+D16,5.9,
+X5.9a,7.4,
+S24,4.5,had no work until 25 December; Ellis's four stages are never named
+SM-07,2.8,
+S22,2.5b,
+N13,6.6,
+N17,6.6,
+D09,7.2,had no work until 25 December; Danby's own part is nowhere named
+D20,6.6,had no work until 25 December; no piece lets Frank get married
+D31,6.6,
+X5.11a,7.1,
+S29,5.3,
+X5.12a,7.1,
+X5.12b,7.1,
+S30,2.8,
+D08,5.1,
+SM-06,2.2c,
+X5.13a,7.1,
+X5.14a,7.1,
+X5.14b,7.4,
+S31,7.2,
+S32,5.6,
+D03,5.6,had no work until 25 December; no killing trap at peace talks
+D36,7.2,
+X5.15a,7.1,
+S33,7.2,
+X5.16a,7.1,
+S34,7.2,
+S35,7.2,
+S36,7.2,
+D28,7.2,
+D29,5.1b,had no work until 25 December; no piece lets Frank join rivals
+D30,2.2c,
+D38,7.2,
+X5.17a,7.1,
+X5.17b,WHY,measured every night from step 1 on (section 6)
+D23,7.4,had no work until 25 December; no switching on of Christmas lights
+X5.18a,7.1,
+X5.18b,7.1,
+X5.18c,7.1,
+INV-15,7.1,
+X5.19b,7.1,
+X5.19c,7.1,
+X5.20a,4.4,had no work until 25 December; no outside detectives in any piece
+N15,7.5,
+N18,7.5,
+N19,5.1b,had no work until 25 December; no paid woman or lure made
+N20,2.4,
+D34,7.5,
+X5.21b,7.3,
+X5.21a,7.5,
+INV-04,6.3,
+X5.22b,6.3,
+D22,WHY,left out by his ruling: no climbing (OUT-08)
+INV-31,6.3,had no work until 25 December; no piece makes two hundred residents
+TP-R,2.5c,had no work until 25 December; late live reply ruling still open
+C13,WHY,deferred by his ruling

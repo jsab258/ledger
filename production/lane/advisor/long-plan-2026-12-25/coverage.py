@@ -81,6 +81,12 @@ for r in R: # a part goes where the piece of work goes that makes it (sorted by 
     if k and r['step'] not in('out','9'):
         r['item']=k; r['step']='1' if k=='stands' else k.split('.')[0]
         if k=='out': r['reason']='a list of what is left out, or replaced since'
+ROW={m['id']:m for m in csv.DictReader(open(H+'/read/item-map-rows.csv',encoding='utf-8'))}
+for r in R:
+    m=ROW.get(r['id'])
+    if m and not r['item'] and r['step'] not in('out','9'):
+        if m['item'] in('LAW','STANDS','WHY'): r['reason']=r['reason'] or m['note']
+        else: r['item']=m['item']; r['step']=m['item'].split('.')[0]
 for r in R: r['begun']=BEGUN.get(r['id'].split('+')[0],'')
 # LANE: which line of the step's work makes it; PRICE: points that line has in that step (PLAN 9). A row in a line without points stops the program.
 LN=[('mending',r'^[YZ]\d'),('the whole',r'^(X2\.19b|7\.(?!8)|GD-|CLK|RT-04$|RT-18$|FIT-F1[356]|FIT-F32|RT2-2[01]$|G24$|G27$|G28$|G29$|G3|TP-07|INV-33|X5\.1[78]|X5\.2|C13)'),
@@ -115,3 +121,5 @@ for k,i in IT.items(): pts[k.split('.')[0]]+=float(i['points'])
 for st in '12345678': print(st,f'{pts[st]:.0f} points:',' '.join(f"{k}:{i['points']}/{N[k]}" for k,i in IT.items() if k.split('.')[0]==st))
 print('all',sum(pts.values()),'; stands',N['stands'],'; parts whose piece has no points:',[r['id'] for r in R if r['item'] and r['item'] not in('stands','out') and not float(IT[r['item']]['points'])])
 print('blueprint parts without a piece:',[r['id'] for r in R if r['list']=='blueprint' and not r['item'] and r['step'] not in('9','out')])
+
+print('rows of the building list with neither piece nor reason:',[r['id'] for r in R if not r['item'] and not r['reason'] and r['step'] not in('9','out')])

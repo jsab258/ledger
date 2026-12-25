@@ -157,9 +157,9 @@ FIT-P52,2.3c,
 FIT-P45,6.7,
 6.1.1,stands,
 6.1.2,stands,
-6.1.3,1.1e,had no work until 25 December 14:21; on-screen belief line with reason
+6.1.3,1.1f,had no work until 25 December 14:21; on-screen belief line with reason
 6.1.4,2.3a,
-6.1.5,1.1e,"had no work until 25 December 14:21; watch, clocks, bell for time"
+6.1.5,1.1f,"had no work until 25 December 14:21; watch, clocks, bell for time"
 6.2.1,3.3,
 6.2.2,3.3,
 6.2.3,3.3,
@@ -173,7 +173,7 @@ FIT-P45,6.7,
 6.5,3.11,
 6.6,8.1,
 6.7,stands,
-RT-14,2.5c,
+RT-14,1.1a,
 6.8,8.1,
 6.9,3.3,
 6.10,3.3,
@@ -352,7 +352,7 @@ GV-06,2.7,
 5.12.8,1.3b,
 5.12.9,out,a list of things left out
 7.1,3.7,
-7.2,1.1e,by hand
+7.2,1.1f,by hand
 7.3,3.8,
 7.4,7.2,
 GD-03,3.14,"had no work until 25 December 14:21; any job order, nothing stuck"
@@ -401,7 +401,7 @@ AX-06,8.1,
 AX-07,8.1,
 AX-08,8.1,store page; by hand
 AX-09,8.1,
-AX-10,1.3d,
+AX-10,1.3c,
 AX-11,8.1,
 8.6.1,8.3,
 8.7,8.3,
@@ -477,7 +477,7 @@ RT2-04,7.2,
 RT2-15,7.2,
 3.2.1,3.8,
 3.2.2,2.5b,
-3.2.3,6.3,
+3.2.3,2.5b,
 3.2.4,6.8,
 3.2.5,3.8,
 3.2.6,2.5a,

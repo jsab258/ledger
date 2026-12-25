@@ -1,6 +1,6 @@
 # From today to the finished prototype
 
-25 December 2026. Rests on FACTS.md, LEARN.md, UNDERSTAND.md, eight ways (ways/), twelve trials (TESTS.md), their comparison (COMPARE.md) and fresh critics (critics/). A point is one hundredth of a week's allowance at today's half price; from 4 January the same work costs two. Guesses are marked. No dates.
+25 December 2026. Rests on FACTS.md, LEARN.md, UNDERSTAND.md, eight ways (ways/), thirteen trials (TESTS.md), their comparison (COMPARE.md) and fresh critics (critics/). A point is one hundredth of a week's allowance at today's half price; from 4 January the same work costs two. Guesses are marked. No dates.
 
 ## 1. The way: every deed opens a matter
 
@@ -58,9 +58,9 @@ A demo is over when it is over. A game does something to you tomorrow. So this g
 2. **Catch.** By one map of sight and sound everybody holds only his own piece.
 3. **Reason.** It matters to him because of something from before. **Reasons stand in the rows.** Rita's watch carries an evening because somebody pawned it, somebody wants it and three people know it on sight; the lifeboat tin runs through the same rules and is dead (trial 3). No thing, person or place comes in without them.
 4. **Push.** Whoever it hurt, or whoever can gain, opens a matter with an hour on it and moves it by temper: strong nerve and a grudge strike back, greed names a price, the law-abiding sign a statement, the timid send somebody stronger. About twenty moves for the whole town (guess), the same acts Frank has: ask around, search, tell, sell silence, set an hour, refuse to serve, cut tyres, take something, wait with two men, blame, hire, lie for him, leave the firm, forgive. This is the ledger of favours, debts and due times which our foundation wrote on 30 November and nobody built.
-5. **Crossing.** Matters share his purse, his men, his evenings. At most three are hot at once, one comes to a head a day, two on a day like the rent day (guess), and never the same kind of head twice in a game week: the readers saw at once that two men had asked for the same public apology. What crossing means trial 11 showed: every sum he pays, forgives or loses is missing at the next head.
-6. **Head.** A place, an hour, a choice with a price on every side, in the player's hand: pay, give back, own up, lie, threaten, strike, run, ask somebody to stand in, or **stay away**, which is an answer too and costs what it costs. About a third of the heads come at him bodily (guess): two men at the rank, a car across the road, the shop dark and somebody in it. There he can lose something, and there "nobody hits back" ends. And at every head he has a move of his own, not only giving in or refusing: lie, lean on him, sell what he knows himself, bring the thing back, get there first. "Pay and apologise is a bailiff simulator", one reader wrote, and all three missed the police; so a constable who has a name comes to the counter within a day.
-7. **Small settlement.** The three gravest matters are hot; a graver fourth pushes the lightest out. That one is settled at once, within the hour or the next morning, by somebody's temper: five pounds now, a word before others, a line in the constable's book, a door that stays shut for a week. It costs him a little and leaves one line in the record. Ten deeds in one evening gave three heads, five small settlements and two that waited; none stayed without an answer (trial 11b, rules only, nobody has read that evening yet).
+5. **Crossing.** Matters share his purse, his men, his evenings. One matter comes to a head a day, two on a day like the rent day (guess); the others wait for the next evening and get dearer meanwhile. Never the same kind of head twice in a game week: the readers saw at once that two men had asked for the same public apology. Seven weeks have some fifty evenings: the story takes at most twenty heads of them (guess), his own deeds have the right of way. What crossing means trial 11 showed: every sum he pays, forgives or loses is missing at the next head.
+6. **Head.** A place, an hour, a choice with a price on every side, in the player's hand: pay, give back, own up, haggle, lie, threaten, strike, run, ask somebody to stand in, or **stay away**, which is an answer too and costs what it costs. About a third of the heads come at him bodily (guess): two men at the rank, a car across the road, the shop dark and somebody in it. There he can lose something, and there "nobody hits back" ends. And there is always a move of his own, not only giving in or refusing: lean on him, sell what he knows himself, bring the thing back, get there first. "Pay and apologise is a bailiff simulator", one reader wrote, and all three missed the police; so a constable who has a name comes to the counter within a day. *On the pad* these are at most four choices of his own kind of move (piece 1.1 d). *In typed words* one rule holds: a line is read as one act out of that list, **the rules settle it, and only then somebody speaks:** the written answer for that act, the live voice around it. A live "all right, Friday" while the record says noon cannot happen, because the voice gets the result and never makes it. Acts are pay, haggle ("thirty now, the rest Friday"), refuse, lie, threaten, strike, sell, give back, leave; what fits none is talk and settles nothing.
+7. **Small deeds and sprees.** A small deed (a look at a drawer, a rude word, a dented wing) is settled at once by somebody's temper: five pounds, a word before others, a line in the constable's book, a door shut for a week. Small settlements add up, with the man, his kin and the street; the third in a week opens a matter of its own. **A grave deed is never made cheap by the others that are open.** Our first rule did exactly that: one deed cost Frank about 115 pounds' worth, ten in one evening 200, the last six nothing. With waiting instead of cheap settlement ten cost 345, and every robot run must show that the tenth deed still costs at least a third of the first (trial 13).
 8. **Scar.** It heals or leaves one thing that is seen again: a board over a window, an empty driver's chair, a man who no longer greets. Memory shrinks to one line for whoever still cares.
 
 *The stolen car, as the trial's rules moved it and the writer told it.* Tuesday night it is gone, coin scales in it, and its owner wants no police. Wednesday he pushes notes across Frank's own counter: "You are out all hours. Find me who has it." Thursday Darren wants fifteen pounds or the owner hears it; Frank pays. Friday the owner's door opens as far as his face and shuts. Saturday: "Forty pounds. Tomorrow noon. Or somebody with bigger hands than mine buys what I know." Sunday Frank gives him the rent. At four a card stands in the office window. Had Frank given the car back on Wednesday, none of this may happen; the other Frank of trial 11 did, and could pay the rent.
@@ -79,11 +79,11 @@ These levels are built nowhere yet; they belong to the ground of step 1.
 
 ### Who writes the answers
 
-The model, in advance: for this person, this kind of deed and this move of his, not knowing the week; names, things, sums and hours are filled in by the program. **And his answer to what Frank does at the head:** gave in; refused or lied; used force; stayed away or got there first. It keeps his ruling of September (what the town says by itself is written ahead), needs no internet, and we can read it before anybody plays it.
+The model, in advance: for this person, this kind of deed and this move of his, not knowing the week; names, things, sums and hours are filled in by the program. **And his answer to what Frank does at the head:** gave in; haggled; refused or lied; used force; stayed away or got there first. It keeps his ruling of September (what the town says by itself is written ahead), needs no internet, and we can read it before anybody plays it.
 
-- **First the list of doings, then the answers.** Twenty for step 1, and they are the ones of trial 11: stand or sit or lean; walk to a spot or away; step in his way; turn the back; look and follow with the eyes; point; nod, shake, shrug; give and take; put down, push across, take back; hold and not let go; count money; write; door and gate; take hold and let go; strike; fall, lie, get up; wipe; telephone; turn a sign or draw a curtain; sit in a car, get in and out. A gap, a board, a card, an empty chair, a lamp need no doing. A program refuses an answer that asks for more; the writer notes beside it what he would have liked, and that list says which doing comes next.
-- **The stock is tried before it is trusted.** The writers of trials 9 and 11 knew which moves would be needed. So step 1 writes the stock for its people first, freezes it, runs days nobody has seen, each with **two different Franks** who choose differently at every head, and six fresh readers rank them blind beside the week of trial 11. It holds when 80 of 100 moments find an answer made for that person, three of the six put the new days level or better, four of six name a crossing by themselves, and the two Franks end in different places. If not, the stock grows once; if that fails too, nothing is built and the choice in section 11 is his.
-- **Size:** eight kinds of deed times the six to ten moves a temper allows, and four answers at each kind of head he can come to (two or three): about fifty for each of the 44 to begin with, up to 130; two or three for each of the 75. The two best other drafts are kept as second and third telling, so the same deed done twice is not answered in the same words. 2,400 to 5,900 at 15 to 25 cents with drafts and readers: 5 to 20 points over all steps, inside the pieces "stock", "lines" and "people".
+- **First the list of doings, then the answers.** Twenty, all made before his Thursday, and they are the ones of trial 11: stand or sit or lean; walk to a spot or away; step in his way; turn the back; look and follow with the eyes; point; nod, shake, shrug; give and take; put down, push across, take back; hold and not let go; count money; write; door and gate; take hold and let go; strike; fall, lie, get up; wipe; telephone; turn a sign or draw a curtain; sit in a car, get in and out. A gap, a board, a card, an empty chair, a lamp need no doing. A program refuses an answer that asks for more; the writer notes beside it what he would have liked, and that list says which doing comes next.
+- **The stock is tried before it is trusted.** The writers of trials 9 and 11 knew which moves would be needed. So step 1 writes the stock for its people first, freezes it, runs days nobody has seen, each with **two different Franks** who choose differently at every head, and six fresh readers rank them blind beside the week of trial 11. Fresh players also type sixty lines at the heads. It holds when 80 of 100 moments find an answer made for that person, three of the six put the new days level or better, four of six name a crossing by themselves, the two Franks end in different places, nine typed lines of ten are read as the right act, and the single moments, laid blind beside moments written by hand, reach 7 of 10 (today 6.3 in advance; by hand 8.3 to 8.9). If not, the heads get three drafts and a chooser and the stock grows, once; if that fails too, nothing of the picture is made and the choice in section 11 is his.
+- **Size:** eight kinds of deed times the six to ten moves a temper allows, and five answers at each kind of head he can come to (two or three): about fifty for each of the 44 to begin with, up to 130; two or three for each of the 75. The two best other drafts are kept as second and third telling, so the same deed done twice is not answered in the same words. 2,400 to 5,900 at 15 to 25 cents with drafts and readers: 5 to 20 points over all steps, inside the pieces "stock", "lines" and "people".
 - **Spoken** by the voices on his PC when the matter opens, hours of game time before it is heard; for Ron the voice took about one second a line after the words (live/REPORT.md, 25 December). What goes with the released game instead is open.
 - What the player types is answered live, as he ruled. What advance cannot say the **rules** show: what is not paid falls due in things and people (a card in the window, an empty chair, a shut door).
 
@@ -93,7 +93,7 @@ The model, in advance: for this person, this kind of deed and this move of his, 
 2. **With and without:** the same week with the deed and without it; one fact turned (lamp out, witness away, car returned). The week must change, and every difference must lead back to what was turned. Works in the small town (trial 2). Every rule, person and thing is also taken out once: what nobody would miss goes.
 3. **Does care pay:** careless, ordinary and careful robots at every place. Careless is caught more than half the time, careful gets away two times in three, no trick wins more than 70 in 100 (guesses, after the chase report).
 4. **The week read whole, ranked and not marked:** marks move with their neighbours (the same week got 7, 7, 6 and then 4, 5, 5). So three fresh readers get every new week blind among the same three kept ones: the week of gossip, the week of trial 11, and a dull one planted. It must beat the first, two of three must not put it behind the second, and who misses the dull one does not count. A few dollars, **before** anything is made in the picture.
-5. **Every choice taken:** at each head robots take every answer, staying away included; the weeks after must part from each other, and at least one answer in three must cost something he has.
+5. **Every choice taken:** at each head robots take every answer, staying away included; the weeks after must part from each other, and at least one answer in three must cost something he has. And one deed against two, five and ten: the loss must rise with each.
 6. **Without sound:** strangers see a moment as silent film and say what the person wants, 8 of 10 (guess).
 7. **Retelling:** a fresh player plays three days, told nothing, and tells them. Half of what came to him must come back with the right cause (guess); he says when he was afraid to lose something; and he must want the next day.
 
@@ -118,13 +118,13 @@ It comes to him, on somebody's own way: in the cab, over a counter, at his door,
 - **Checking.** Weeks run by program at night cost no allowance: 0.3 thousandths of a second a step. The hourly way spent 79 hours checking 81 of building.
 - **Reading themselves again** took 50 of 100 of the cost so far (COST.md). A long run ends after six to eight hours: eight of the twelve things he praised in the driving stood after six. A small job reads the form, one page on the record and two examples.
 - **Tidying belongs to every piece.** A rule file stays short enough to be written anew by a stranger (guess: 400 lines). Sessions solve 69 of 100 tasks on clean ground, 49 on their own old work.
-- **The save:** closed matters shrink to a line; budget 200,000 letters for seven weeks.
+- **The save:** build B's broke its 200,000 letters after four busy weeks. So closed matters shrink to a line from step 1 on, and a program plays seven busy weeks every night and measures the file.
 
 ## 7. AAA
 
 AAA.md goes through 22 aspects that must be AAA here and what waits for Unreal, against the best named games, with where each stands, how it is compared and how it crosses. In one sentence: what would be thrown away in Unreal is only made readable here, everything else is finished here. A browser street cannot be shown blind beside RDR2, everybody sees which is ours; so words, voices and sound are laid side by side blind, what hands and bodies do is measured from footage of the best game before the run begins, as on 24 December for standing, talking and falling, and the last word on feel is his hand on one minute.
 
-**When each stands** (AAA here, in what is built by then):
+**When each stands** (AAA here, in what is built by then). **A step is finished only when the aspects of its row pass their comparison in AAA.md;** an aspect that fails twice goes to him with its number, and he says whether it is good enough or gets a third try.
 
 | After step | These stand |
 |---|---|
@@ -137,13 +137,22 @@ AAA.md goes through 22 aspects that must be AAA here and what waits for Unreal, 
 | 7 | the story with its endings, money late in the game |
 | 8 | fairness and access whole, pace of the whole |
 
-After step 5 the big work of hand and eye is behind us. What is left of it: a crowd at work, some twenty doings, the camera in its last states, working vehicles and dogs (step 6), the difficulty of a fight (step 8), together about 25 points. The rest is rows, words, voices, scenes and menus, which cross as files.
+Four are below their bar today, and this lifts them:
+
+| | Today | Bar | What lifts it |
+|---|---|---|---|
+| Moments | 6.3, written in advance | 7 | three drafts and a chooser for every head (1.1 b), then the finer doings (2.7) |
+| Live talk | 3 wrong in 78 | 1 in 100 | the rules settle before the voice speaks; where the check doubts, the written line is said (1.1 a, 2.5 c) |
+| Words | speaker guessed 2 of 3; read 7.6, RDR2 9.0 | 8 of 10 | for each person a list of what he never says, three drafts, two fresh readers (1.1 b, 2.5 b, 3.8) |
+| Walking | "still weak in general" | his yes | a run of its own, a round after his verdict, a second run (1.2, 1.4, 2.6) |
+
+After step 5 what must be felt in the hand is made, except a crowd at work, some twenty doings, the camera in its last states, working vehicles and dogs (step 6) and the difficulty of a fight (step 8). Roads, rooms and scenes still need the eye, about 116 points of it; they are second and third copies of things that then stand.
 
 ## 8. Which demos we need
 
-A demo here is one long run on one thing a hand or an eye must judge, inside the town as it stands. It lasts six to eight hours, costs at most ten points, and ends with its matter coming to a head in the game he plays. There are about thirty of them, and they are the only demos there are:
+A demo here is one long run on one thing a hand or an eye must judge, inside the town as it stands. It costs at most ten points (six to fourteen hours; after six somebody fresh looks, because most of what he praised in the driving stood by then), and ends with its matter coming to a head in the game he plays. There are about forty of them, and they are the only demos there are:
 
-- *Step 1:* small doings between two people (two runs); walking, doors and handling; the first fight, two men at the rank; the street by day, dusk and rain.
+- *Step 1:* small doings between two people (two runs), with his answer on the pad; walking, doors and handling; the first fight, two men at the rank; the street by day, dusk and rain.
 - *Step 2:* taking a car; driving finished; the chase; the fight finished (two); holding and searching a body; the ambulance; paid back by force; getting in and staying unseen; a home with somebody asleep; carrying and hiding; robbery and fear; walking a second time; live talk; one whole person, then the one least like him.
 - *Step 3:* the fare; book, map and papers; **the long job that goes wrong,** then the job least like it; two scenes of the story; a trading room and the landing.
 - *Step 4:* the constable's questions; the chase on foot.
@@ -158,45 +167,46 @@ A demo here is one long run on one thing a hand or an eye must judge, inside the
 
 ## 9. The steps
 
-Each step is cut into **pieces of work, 88 in all, with their points: ITEMS.csv.** Every part of the blueprint names the one piece that makes it (COVERAGE.csv; sorted by a fresh session from the text of the pieces alone; 76 parts had none, among them everything he can own, the jobs' way to him, the Fixer, the calendar; they have one now).
+Each step is cut into **pieces of work, 97 in all, with their points: ITEMS.csv.** Every part of the blueprint and every row of the building list names the one piece that makes it, or why none does (COVERAGE.csv; sorted by fresh sessions from the text of the pieces alone; 76 parts and 63 rows had none, among them everything he can own, the jobs' way to him, the Fixer, the calendar; they have one now). A program refuses a blank, and each order carries its parts and rows word for word.
 
 Every piece has: a page of order naming its parts of the blueprint; what can be read as **text first**; then sums, picture and pad; moving in; two outside players told nothing; then he. What is not in the game he starts does not count.
 
 **0. The night** (runs). Finished, two outside players, mended once, then he plays. His friends get this night, frozen, whatever else happens.
 
-**1. The night gets three days: Wednesday to Friday, when the rent is due.** 99 parts, 92 points. One matter after the other, each finished in the game before the next is begun.
-- **1.1 Rita's window comes back on Thursday (33).** (a) The records and the pushing, without a picture: owners, purse, debts with due hours, causes: 8. The frame for days, about two thirds of the evening's rules moved into it, hours as rows for each person and weekday, marks as dated records; trial 12 did the raw form of it in 25 minutes and guesses five to ten times that work for the whole. (b) The stock for seventeen people with the twenty doings, and what fills an ordinary day between the matters (600 to 800 lines that can be used any day), then Wednesday to Friday as text with two different Franks, six readers: 7. **The gate: fails it, nothing of the picture is made.** (c) The picture takes orders by name: 6. (d) The first ten doings in one long run: 7; he sees one moment, a minute. (e) His Thursday in the picture: 5. **He plays his Thursday after his own Wednesday, twenty minutes.**
-- **1.2 Darren's debt and the two men at the rank (31).** The debt of 22 pounds stands in the evening already. Walking, doors and handling in a run of its own, his hand as judge: 10. The fight, sums first: 8. What each one thinks of Frank, and the constable who has a name and comes to the counter: 3. Voices: 3. The evening in the picture, and a drive through the whole Hook with twenty people and the traffic at his resolution: 7. Whether Ron stands beside him is a choice that can cost Ron. **He plays that evening, twenty minutes.**
-- **1.3 Back Parade, and the Friday (28).** Three levels of people, and a break-in against other people in another street with a careful way in that pays: 4. The street by day, dusk and rain with its sound: 10. The second ten doings: 6. Text size, keys, pause: 1. The Friday, four players for an hour: 7. At four the rent is due and all three meet. **He plays from Wednesday to Friday, about an hour.**
+**1. The night gets three days: Wednesday to Friday, when the rent is due.** 100 parts, 104 points. One matter after the other, each finished in the game before the next is begun.
+- **1.1 Rita's window comes back on Thursday (41).** (a) The records and the pushing, without a picture: owners, purse, debts with due hours, causes: 8. The frame for days, about two thirds of the evening's rules moved into it, hours as rows for each person and weekday, marks as dated records; trial 12 did the raw form of it in 25 minutes and guesses five to ten times that work for the whole. (b) The stock for seventeen people with the twenty doings, and what fills an ordinary day between the matters (600 to 800 lines that can be used any day), then Wednesday to Friday as text with two different Franks, six readers: 7. **The gate: fails it, nothing of the picture is made.** (c) The picture takes orders by name: 6. (d) The first ten doings in one long run, and his answers on the pad and in typed words: 9; **he plays one head, a minute.** (e) The second ten: 6. (f) His Thursday in the picture: 5. **He plays his Thursday after his own Wednesday, twenty minutes.**
+- **1.2 Darren's debt and the two men at the rank (33).** The debt of 22 pounds stands in the evening already. Walking, doors and handling in a run of its own, his hand as judge: 10. The fight, sums first: 8. What each one thinks of Frank, and the constable who has a name and comes to the counter: 3. Six new people out of the bodies we have, with voices: 5. The evening in the picture, and a drive through the whole Hook with twenty people and the traffic at his resolution: 7. Whether Ron stands beside him is a choice that can cost Ron. **He plays that evening, twenty minutes.**
+- **1.3 Back Parade, and the Friday (22).** Three levels of people, and a break-in against other people in another street with a careful way in that pays: 4. The street by day, dusk and rain with its sound: 10 (6 if the look test fails: then only readable, no puddles and soft shadows). Text size, keys, pause: 1. The Friday, four players for an hour: 7. At four the rent is due and all three meet. **He plays from Wednesday to Friday, about an hour.**
+- **1.4 One round of mending after his verdict (8).** Every later step has one too: four of his eight faults in the driving were seen by none of 14 players, so his no is the rule and not the accident.
 - *Needs:* step 0. *Judged:* the seven tests of section 4; three of four fresh players want the Saturday. *Stop when* that holds. *Think again when* strangers cannot read the moments after two rounds, or the drive stays under 60 pictures a second after two tries (section 10).
-- About 67 points of it are work on the picture, one session after the other: at the pace of today's evening run (0.73 points an hour) some 90 hours. From Monday 13:10 to the doubling on 4 January there are 156. 1.1 and 1.2 fit into that week; what spills over costs twice.
+- About 75 points of it are work on the picture, one session after the other: at the pace of today's evening run (0.73 points an hour) some 100 hours. From Monday 13:10 to the doubling on 4 January there are 156, and 87 points to spend. If it goes as guessed 1.1 and 1.2 fit into that week; what spills over costs twice.
 
-**2. Any harm, to anybody.** 135 parts, 162 points.
+**2. Any harm, to anybody.** 135 parts, 198 points.
 - *Delivers:* all eight kinds of deed (taken, broken, hurt, entered, frightened, lied to, left unpaid, helped) against anybody in three streets and the loop, and the days go on past Sunday; about 25 people. Caught means here: the night, what he carries and the takings are gone, out at six.
-- *Needs:* 1. *Made, each group with its matter before the next:* the car (taking 8, driving finished 8, the chase, sums first 10, traffic police 3); the hurt man (fight finished 12, holding and searching 5, ambulance, death and inquiry 6, paid back 4); the entered home (staying unseen 10, a home with a sleeper 6, carrying, hiding and selling it 7, following on foot 3); robbery and fear, lies, debts, help 9. Beside them, behind the seams: two whole people 9, lines, stock and voices for 25 people 11, live talk 8, 25 doings 10, what the town makes of deeds 10, the loop 5, walking a second time 8, players 10.
+- *Needs:* 1. *Made, each group with its matter before the next:* the car (taking 8, driving finished 8, the chase, sums first 10, traffic police 3); the hurt man (fight finished 12, holding and searching 5, ambulance, death and inquiry 6, paid back 4); the entered home (staying unseen 10, a home with a sleeper 6, carrying, hiding and selling it 7, following on foot 3); robbery and fear, lies, debts, help 9. Beside them, behind the seams: two whole people 9, fourteen more with a full part 21, the kit of bodies 8, live talk 8, 25 doings 10, what the town makes of deeds 10, the loop and the third street 8, walking a second time 8, players 10, the round after his verdict 15.
 - *Judged:* care pays in every contest, in the real street too; their numbers beside the best game's; **an evening of ten deeds,** half of them against people without answers of their own, read whole; **ten by strangers:** ten new rows by fresh sessions with only the form, eight work at first try.
 - *He plays:* each group; then dares: "Get away with one car." "Find somebody who does not answer." *Stop when* he finds none in half an hour.
 
-**3. A living, and act one.** 90 parts, 120 points.
+**3. A living, and act one.** 90 parts, 145 points.
 - *Delivers:* the reason for all of it: the cab office's week, fares, tin, debts, bank, drivers with lives of their own, telephone, book and map; somebody worth being honest for; what keeps a man going who harms nobody; the first game hour and the whole first week of the story (act one is week one), in the streets it needs.
-- *Needs:* 2. *Made:* a fare 5, his week of money out of build B and the C# core as rows 10, rank and radio 4; the long job 10, the other job 5, how jobs reach him 6; two scenes 10, the story engine 5; trading room, landing, streets 14; book, map, papers 8; words and people 10, voices, radio, music 7; 20 doings 8; pace of day and week 6; players 12.
+- *Needs:* 2. *Made:* a fare 5, his week of money out of build B and the C# core as rows 10, rank and radio 4; the long job 10, the other job 5, how jobs reach him 6; two scenes 10, the story engine 5; trading room, landing, streets 14; book, map, papers 8; words and people 10, voices, radio, music 7; 20 doings 8; pace of day and week 6; ten more people with a full part 15; players 12; his verdict 10.
 - *Judged:* the ten measures of the blueprint, for the first time: by program over whole weeks, and by eight kinds of player for an hour and a half each on chosen days; five want the next week; no way earns more than twice the middle one; readers put the long job beside two missions of the best games.
 - *He plays:* act one, a day a sitting, about five hours. *Stop when* it passes. If it does not after two rounds of mending, nothing new is begun: then the premise itself is on the table, with him. **Here the prototype's question is answered: is it fun. And here he decides how it goes on** (section 11).
 
-**4. The law.** 38 parts, 46 points.
-- *Delivers:* the case that holds only what people gave it, questions, search, custody in hours, station, court, the hunt after the worst deeds, the chase on foot. *Needs:* 3, something to lose. *Made:* cases as rules, tests first 8; questions and custody 8; the foot chase 7; the heavy side 9; the station's rooms and people 8; doings 2; players 4.
+**4. The law.** 38 parts, 50 points.
+- *Delivers:* the case that holds only what people gave it, questions, search, custody in hours, station, court, the hunt after the worst deeds, the chase on foot. *Needs:* 3, something to lose. *Made:* cases as rules, tests first 8; questions and custody 8; the foot chase 7; the heavy side 9; the station's rooms and people 8; doings 2; players 4; his verdict 4.
 - *Judged:* 200 drawn cases against 1990's powers; players can say why they were caught. *He plays:* get caught, get out of it, an hour. *Stop when* a clever man gets out one time in two and knows why (guess).
 
-**5. The firm and its rivals.** 64 parts, 80 points.
-- *Delivers:* his men, orders, loyalty; three rival firms that open matters by the same rules; what he owns; guns, fire, the weeks after. *Needs:* 4. *Made:* rivals as rules, run without Frank first 8; the Fixer, alliances, a firm that falls 6; men 10; the first shot 10, the gunfight 10; fire 8; what he owns 8; bases, people, voices 11; doings 4; players 5.
+**5. The firm and its rivals.** 64 parts, 97 points.
+- *Delivers:* his men, orders, loyalty; three rival firms that open matters by the same rules; what he owns; guns, fire, the weeks after. *Needs:* 4. *Made:* rivals as rules, run without Frank first 8; the Fixer, alliances, a firm that falls 6; men 10; the first shot 10, the gunfight 10; fire 8; what he owns 8; nine more people with a full part, bases, voices 20; doings 4; players 5; his verdict 8.
 - *Judged:* eight weeks without Frank neither die nor freeze; players say unasked that a lost man hurts. *He plays:* is robbed, and finds out through the town by whom, two hours. *Stop when* he does.
 
-**6. The whole Hook.** 30 parts but most of the rows, 125 points.
-- *Needs* the moulds of 1 to 5 and its own two. *Made* in batches of ten, wide, each into the running town: roads 22, rooms 20, the other 75 people 15, jobs from the two moulds 12, act one's side stories 17, courting and pastimes 4, vehicles, dogs, birds 5, crowd and doings 12, voices 8, players 10.
+**6. The whole Hook.** 29 parts but most of the rows, 155 points.
+- *Needs* the moulds of 1 to 5 and its own two. *Made* in batches of ten, wide, each into the running town: roads 22, rooms 20, the other 75 people 30, about forty jobs from the two moulds 22, act one's side stories 17, courting and pastimes 4, vehicles, dogs, birds 5, crowd and doings 12, voices 8, players 10, his verdict 5.
 - *Judged:* missed when taken out; the two most alike; three in ten by a fresh eye. He approves one sample of each kind and walks where he likes, an hour. *A kind stops* when new rows change nothing players meet.
 
-**7. Acts two and three.** 17 parts with 59 story cards, sixteen side stories, about 5,000 lines, the endings: weeks two to seven. 95 points.
-- *Needs:* 5, and of 6 what a scene needs. *Made:* the six weeks as text first, run by a program, with side stories and happenings 35; the scenes one by one from the two moulds 30; voices 12; places and doings 10; players 8. The story reads the record and never moves it.
+**7. Acts two and three.** 17 parts with 59 story cards, sixteen side stories, about 5,000 lines, the endings: weeks two to seven. 100 points.
+- *Needs:* 5, and of 6 what a scene needs. *Made:* the six weeks as text first, run by a program, game week by game week, with side stories and happenings 35; the scenes one by one from the two moulds 30; voices 12; places and doings 10; players 8; his verdict 5. The story reads the record and never moves it.
 - *Judged:* eight whole lives with different Franks by program, chosen days in the picture; the endings name their own deeds. *He plays* an act at a time, about eight hours. *Stop when* two Franks reach two Decembers and players can say why.
 
 **8. The whole.** 37 parts, 58 points. Seven weeks from the ferry to an ending.
@@ -207,21 +217,32 @@ Every piece has: a page of order naming its parts of the blueprint; what can be 
 
 *Why this order.* A few days before more deeds: a deed without a tomorrow is a demo. Deeds before the living: money needs people who remember how it was earned. The living before the law: arrest must cost something. The law before rivals: they fear it too. Filling only when the moulds are proven.
 
+### Who the 119 are
+
+| | Full part (44) | Light (75) | Everybody else |
+|---|---|---|---|
+| Has | fifty answers and more, own lines, own voice, matters and heads | his page in the blueprint (home, work, hours, ties, temper), two or three answers, one thing of his own, a shared voice | eyes, a mouth, fear |
+| Body | from the kit, looked at one by one | from the kit, looked at twelve by twelve | from the kit |
+| When | 11 stand, 17 after step 1, 25 after 2, 35 after 3, 44 after 5 | step 6, a few where a matter needs them earlier | with the street |
+| Price | 1.5 points each (guess; the second whole person took 2.75 hours in November) | 0.4 | nothing |
+
 ### The price, honestly
 
-All pieces together 785 points (guess). A January week buys 44.
+All pieces together 914 points (guess): 445 judged by programs and readers, 469 by hand and eye. A January week buys 44.
 
-| | as listed | × 1.4, as our rules overran | × 3.4, as our plans as a whole overran |
+| | as listed | × 1.4, as our rules overran | × 3.4, as our plans as a whole overran (rules 1.4, looks and feel 5.3) |
 |---|---|---|---|
-| steps 1 to 3 | next week and 6 to 7 January weeks | next week and 10 | next week and 27 |
-| all nine | 18 weeks | 25 | 60, more than 2027 has |
-| the smaller whole (below) | 14 to 15 | 20 | 49 |
+| step 1 | 104 points: next week and a bit | 146 | about 350 |
+| steps 1 to 3 | next week and 8 January weeks | next week and 12 | next week and 33 |
+| all nine | 21 weeks | 29 | 70, far more than 2027 has |
+| the smaller whole (below) | 17 weeks | 24 | 58 |
 
-Unreal is not in it. So:
+Whether one long run on one thing cures the 5.3 is not known; it was made up of hourly steps. The first run with a price, today's night, stands at 7.5 of 10 points and is not yet finished. Unreal is not in the table. So:
 - **The factor is measured on finished pieces only:** what each accepted piece really cost against its guess, rules and feel apart. Cutting a piece does not make the plan look cheap. He sees the new table after 1.1, after step 1 and after every step.
-- **A step may spend 1.4 times its figure.** There work stops and he chooses between cutting and paying.
-- **The smaller whole,** ready if the factor stays above 1.4, only with his word: the same seven weeks, contests, law and talk, but the three streets and the loop with fourteen rooms, 55 people with something of their own, one big rival and two small ones, a shot and its weeks but no gunfight, no fire, half the side stories, acts two and three in twenty scenes less. It saves 144 points as listed. Never cut: the days, the contests, the talk.
-- **After step 3 he decides how it goes on,** with three things in front of him: the measured factor, whether it is fun, and a rough figure for Unreal made from what July to November cost there. Then steps 4 to 8 whole, or smaller, or some of them after Unreal has begun.
+- **A step may spend 1.4 times its figure.** There work stops and he chooses: pay, or cut from the list.
+- **What goes first when steps 1 to 3 run over,** in this order, each only with his word: *1:* dusk and rain in the second street (4), Friday's third matter told in words only (3). *2:* traffic police (3), following on foot (3), the ambulance as a scene (3), the home with a sleeper (6), the second whole person (3), the third street (3). *3:* the second story scene (4), the trading room (4), radio and music beyond what stands (3), five of the ten new people (7), the job least like the first (5). Together about 50 points. Never cut: the days, the push, the stock, the doings, the chase, the long job.
+- **The smaller whole,** ready if the factor stays above 1.4, only with his word: the same seven weeks, contests, law and talk, but the three streets and the loop with fourteen rooms, some sixty people, one big rival and two small ones, a shot and its weeks but no gunfight, no fire, half the side stories, acts two and three in twenty scenes less. It saves about 166 points as listed.
+- **After step 3 he decides how it goes on,** with three things in front of him: the measured factor, whether it is fun, and a rough figure for Unreal (July to November was never summed; the figure comes from writing down what one matter and one street would need there). Then steps 4 to 8 whole, or smaller, or some of them after Unreal has begun.
 - His own time over all of it: about forty hours of playing, half of them in step 8.
 
 ## 10. Seeing within days that it goes wrong
@@ -230,7 +251,7 @@ Every evening a program writes these numbers; two alarms at once stop new work.
 
 | Sign | Alarm (guesses) | What we do |
 |---|---|---|
-| Points in pieces that are begun and not yet in the game he starts | older than three working days, or more than 25 points (24 December: 86 to 90 of 100) | nothing new until it is in or thrown away |
+| Points in pieces that are begun and not yet in the game he starts | older than three working days, or more than 20 points of hand and eye at once (24 December: 86 to 90 of 100 points); a piece that is only rules or text counts as in when the kept weeks run with it | nothing new until it is in or thrown away |
 | Matters that came to a head before a player, and heads where he could lose something | no growth in the three days after a piece that should bring one | no new act; mend the pushing |
 | Places in play where care does not pay | more than one in five | mend the place, not the police |
 | Answers whose writer had to do without the doing he wanted | more than 20 of 100 of the step's | doings before answers |
@@ -244,7 +265,7 @@ And by people: a retelling with fewer than two returns, twice; a week that does 
 
 *If bodies cannot carry it* (1.1 d; his decision, because it lowers the bar here): the same matters told by things, hands, voices and distance (the shut door, the envelope, the board), bodies only from afar, and the finer doings wait for Unreal. The town, the matters, the answers and the voices stay valid.
 
-*If the whole Hook does not run fast enough with its people* (1.2): fewer people near him, the far ones as simple figures, streets loaded as he drives; if that fails too, the quarter is played in two halves with the loop between them, and Unreal joins them.
+*If the whole Hook does not run fast enough with its people* (1.2): fewer people near him, the far ones as simple figures, streets loaded as he drives (never tried in any build of ours); if that fails too, the quarter is played in two halves with the loop between them, and Unreal joins them.
 
 ## 11. Decisions that are his
 
@@ -258,7 +279,7 @@ And by people: a retelling with fewer than two returns, twice; a week that does 
 
 1. Whether small doings look right on any body with any small thing in the browser. The largest hole; 1.1 d answers it for seven points.
 2. Whether days that grip as text grip in the hand. All marks for weeks and moments come from readers of one family of models. 1.1 answers it with him.
-3. Whether a stock of answers meets days nobody has seen, whether what people do after Frank's choice is as good as what they do before it (no reader has seen that yet), and whether thousands of them still feel different: the gate of 1.1 asks the first two, the two most alike and a reader of whole weeks watch the third in every step.
+3. Whether a stock of answers meets days nobody has seen, whether what people do after Frank's choice is as good as what they do before it (no reader has seen that, no player has stood at a head), and whether thousands of them still feel different: the gate of 1.1 asks the first two, the two most alike and a reader of whole weeks watch the third in every step.
 4. Whether a day without a matter is worth playing. Trial 12's Thursday was empty between the matters; the fare, the rank, meals, errands and small talk must fill it, and nobody has read such a day yet. The gate of 1.1 reads one.
 5. Whether the car chase can be made to pay skill, and whether it is fun. Today the good driver is caught more often than the ordinary one in one street and hardly less in the quarter, and no hand has driven it. If its sums do not mend in two tries, the loop gets another road before the police get other rules.
 6. Whether the whole Hook runs at 60 pictures a second with its people. Empty it does (24 December); 1.2 asks.
