@@ -255,3 +255,14 @@ Blueprint: ..\BLUEPRINT-PARTS.md, your block, binds you.
 3. Known to have been overtaken this week: the look (his four pictures of 22 December win over the Hook sheet and over "darker" in BLUEPRINT-05 5.4.1); live talk after stage 3 (now); a page or film at the evening's end (nothing after the last scene); guns before the town (a yard of their own); the camera and the buttons as in KNOWN.md.
 4. Blocks of ..\SOLVED.md that name no part of the blueprint yet: people, frank, voices, voices2, kiln, hook2.
 
+## look (job 24, 25 December)
+
+The owner's idea of 12:49 today: from his picture first a film in 3D code, then the same street as a game. What we already know:
+1. His words on looks. For: "yes fargo and peaky blinders is perfect" (22 December), Gemini's first street relit. Against: grit and over-sharp texture, rust and scratches everywhere, a soaked black road, orange over everything, cartoon colours, "dirty, boring and depressing". No visible grain (15 December).
+2. Our lamps, curve and glow at night stand in ..\evening (render files) and in branch stage-1-build of jsab258/ledger: src/render/effects.js, bloom.js, contact.js. Take the method; judges gave that look 2 and 3 of 10. True brightness to the last pass, then glow, then the film curve: ..\sheets\LIGHT.md has order and prices.
+3. Lamp light in the air: branch look-1-exp, src/render/airlight.js.
+4. Night: near black on 45 per cent of the picture at most; pools of light, never one orange wash.
+5. A single picture hides shimmer, repeating brick and the side nobody drew. That is why the film turns round and the game may look anywhere.
+6. Looks took 5.3 times the planned time in this project. Biggest difference first, stop after two rounds without gain.
+7. Night in numbers: the ground under a lamp is 10 to 25 times brighter than the night between; Frank and five metres round him can always be made out.
+Blueprint: 5.4.2 (night), 5.3.3 (wet street), 5.12.2, 5.12.3, 5.12.8 (how the browser does exposure, puddles, lamp light in the air), all in lane-2026-11, production/lane/blueprint/BLUEPRINT-05-looks-sound.md; read them once, their numbers are first values. Where they and the picture differ, the picture wins and the difference stands in the report.

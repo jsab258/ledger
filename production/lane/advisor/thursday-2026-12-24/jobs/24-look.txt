@@ -1,0 +1,25 @@
+model: claude-opus-5-6
+effort: max
+
+/goal Answer one question with something the owner can see and walk through: can the browser reach the look of night.jpg while the camera moves freely? Met only when film.mp4 (20 to 30 seconds) and PLAY.bat (the same street, walkable with a pad) stand, fresh judges have compared both with the picture as written below, and REPORT.md says plainly how close each came and what holds the game back; or after 9 hours (print the clock every turn). When two rounds bring nothing, end. Nobody answers; you decide. If STOP exists here or one folder up (look every turn), save, note where things stand and end: the goal is then met. PRICE: 3 points.
+
+Save this as BRIEF.md, read it after every summary; keep NOTES.md.
+
+THE PICTURE: C:\Users\Jafar\ledger-local\look-target\night.jpg, the owner's own choice (sun.jpg and grey.jpg beside it show what the night hides). Look at it full size first and every hour. A British port town, October 1990: deep blue night, amber lamps far apart, wet ground that mirrors, chimney smoke, warm window of MICKEY'S, a man from behind, a car with its lights on, a man smoking in a doorway. Beautiful, never filthy or drab. Leave out the glowing outline round the man. More views of the same street may arrive in this folder under more\ : look each hour.
+
+FIRST THE FILM. All in code, in three.js as our game uses it (..\evening, newest frozen build). While filming, a picture may take as long as it needs. Three moves in one take: behind the man up the street; sideways past the shop fronts two metres away; then round, back down the street the picture never shows, which must be as good. Everything moves that would: smoke, people, car, light on the wet road.
+THEN THE GAME, from the same files: he walks (take Frank, his movements and camera from ..\evening, change nothing there), may go anywhere on the 48 metres, up to every wall and window, and look anywhere. 60 pictures a second at 3440 x 1440, none over a twentieth of a second. What costs too much gets a cheaper trick, not a lower aim.
+
+HOW IT IS JUDGED, never by you. Every round a fresh helper sees, unlabelled, the picture and yours from the same place and lens, and names the biggest difference; that is mended first. At the end three fresh ones each see six unlabelled stills: two of the film, four of the game taken while walking, one of them close to a wall and one looking back. Marks out of 10 for light, ground, brick and glass, people, and "would you believe this is a new big game?". Look at your own films for shimmer, repeating brick, swimming light: stills hide them.
+
+LAST, only with a quarter of the price left: a copy of our game's street (..\evening, newest frozen build) with this light, ground and air put on it, before and after from the same two places. That says what the test is worth to us.
+
+EVERYTHING MOVES: light, ground, air, brick and glass each in a file of its own, all numbers in look.json, nothing tied to this street, with the cost of each in thousandths of a second.
+
+READ ONCE: block "look" in ..\SOLVED.md, ..\sheets\LIGHT.md. No other paper of ours.
+
+THE EVENING GOES FIRST. It uses this graphics card until about 18:00, then outside1 and outside2 play it. While ..\status.json shows one of the three as "runs": one small window of yours, closed after each look; long film pictures one at a time; note that measured speed is not clean.
+
+HOUSE. Two helpers at most at a time. Never wait in steps: one script in the background, end the turn. Keep 15 GB free on C:, 5 GB of memory; delete only what you made here, never through a link. Never open a folder named keys. I allow here: npm and pip packages, ffmpeg, your own Blender and Chrome, free textures whose licence allows a sold game (CREDITS.md). Nothing paid, no accounts, no system installs. The pictures are targets, never textures. No children, drink, gambling, real makers. Push nothing.
+
+END: film.mp4, PLAY.bat, REPORT.md of one page with the marks, picture and stills side by side in one image.
