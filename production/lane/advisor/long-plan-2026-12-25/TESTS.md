@@ -1,4 +1,4 @@
-# Step 5: what must be true for each way, and what the tests said (25 December, 12:41 to 13:15)
+# Step 5: what must be true for each way, and what the tests said (25 December, 12:41 to 13:32)
 
 All trials ran in a scratch copy outside the game. Marks are blind: the readers knew neither who wrote what nor what we hoped for. One reader family (Claude), small numbers: they show large differences, not small ones.
 
@@ -34,6 +34,29 @@ And that is where we are weakest. Last night's own list (his PC, moves/WORST.md)
 
 **6. What do players try?** (trial-questions/) 160 of our 1,346 collected questions, drawn by lot, sorted by one reader: a rule or system of its own answers 57 best (money, custody, crew, time), somebody's reaction to a deed 30, a piece of story or a place 30, talk alone 21, a new act of the hands 12, politely no 10. Reaction or talk has a share in 83.
 
+**7. Does a place give a contest of its own, or only where somebody made one by hand?** (trial-contest/, and thursday-2026-12-24/chase/REPORT.md)
+- All 201 doors of the blueprint's map, four evenings, every quarter of an hour, a careless and a careful man against the routines, eyes and lamps in the data: at 63 doors care decides; at 41 there is no risk even for the careless; at 30 no chance even for the careful; 67 lie between. 16 seconds of computing. So a program can say of every place whether there is something to play, and which row to change.
+- The car chases of 24 December (947 runs, three programs at the wheel) said the same of streets: in today's street a good driver is caught 62 times in 100 and an ordinary one 58, skill hardly pays; "the street needs a second way out, not other police". These chases are whole, know only what the police saw, and hand their facts to the town. Nobody has played them.
+
+**8. Does a week made by rules grip?** (trial-week/) After two critics had asked for it. The small town ran a week with five overlapping deeds of Frank's; a program listed who came to hold what; 23 moments were chosen; Sonnet wrote them; three blind readers marked whole weeks.
+
+| The week's moments chosen by | mean of all marks | want the next day | their words |
+|---|---|---|---|
+| lot | 4.0 | 3, 4, 4 | "a queue of strangers reciting rumours" |
+| a writer (Opus) | 5.9 | 6, 6, 6 | one chain: the window he pays for |
+| a simple rule | 6.3 | 7, 7, 6 | "Nobody does anything ... **I got gossip about a crime story, not the story**" |
+
+Then the fourth kind. Every deed opens a **matter**; somebody pushes it, by his temper, with acts and not with talk: he looks for his car at the very cab office that has it, sells his silence, names a price and an hour, calls Frank out before his own drivers, lies to the police for him; it comes to a head where Frank must choose, and leaves something. About twenty long lines of general rules, no name in them. Three other readers, blind, beside the two best of before:
+
+| | mean of all marks | want the next day | because of me |
+|---|---|---|---|
+| **the week of matters** | **7.3** | 8, 8, 8 | 8, 8, 9 |
+| the week by rule | 4.9 | 4, 5, 5 | 4, 6, 5 |
+| the week by a writer | 4.3 | 4, 5, 5 | 5, 5, 6 |
+
+"One need causes the next: rent drives me to Les, Les to the apology, Henry's forty eats the rent, and the office is to let." Nobody wrote that chain; it came out of three matters and a rent day. What it still lacks, all three: the choice in the player's own hands, danger ("nobody chases, robs or hits back"), somebody to love, all matters in one room on one night. And 8 to 11 slips of place, hour and logic a reader (two people at 12:30 in two places), which a program can find.
+Honest limits: text, not play; one town, one week; I wrote the rules after reading what the first three readers had missed; readers and writer are one family of models.
+
 ## B. The ways, and what the tests do to them
 
 | Way | Stands on | Verdict of the tests |
@@ -46,9 +69,12 @@ And that is where we are weakest. Last night's own list (his PC, moves/WORST.md)
 | 6 Five hundred written pieces | a piece for a position feels made for this man; most deeds fall in few cells; the stage can play a piece it has never seen | first fails (5.3, person 3.8), second fails (57 of 160 need a system), third is the real question for every way |
 | 0 My draft of noon (demos, rules, fill) | that demos can be plugged into a town later | it says how to make things and not how they answer each other; nothing in it makes a demo come back on Friday |
 
+The two critics of the seven ways (critics/) ranked way 7 first, both without knowing whose it was, and broke it at the same place: "they plan the aftermath, not the play", "they design the talking part of a game that is mostly hands". Trials 7 and 8 come from there, and way 8 from them.
+
 ## C. What nobody had seen before the tests
 
 1. Facts are cheap, and so are words, now also good ones. **What is dear is letting bodies show them.** No way had that at its centre, mine only half.
 2. The evening is the better base than a new start or build B: its rules are freed in minutes and stay alive.
 3. What makes a deed matter is in the rows, not in the rules: who wants the thing, who knows it, who misses it, who is out when. A row without reasons runs and is dead.
-4. A program finds what is broken; only reading finds what is false in small ways. So every new row is read once, whole, by somebody fresh.
+4. **Knowing is not depth. Somebody must do something about it.** With the same town, the same deeds and the same writer the wish for the next day went from 4 or 5 to 8 when people pushed their matters instead of talking about them. That is his own sentence of autumn: "we don't want a gossip simulator".
+5. A program finds what is broken; only reading finds what is false in small ways. So every new row is read once, whole, by somebody fresh.

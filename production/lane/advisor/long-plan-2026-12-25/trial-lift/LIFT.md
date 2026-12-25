@@ -7,11 +7,14 @@ Measured on 25 December 2026, in this scratch copy only. Rita's evening is uncha
 | Check | Before |
 |---|---|
 | other.py | holds (171 cases, 0 wrong) |
-| pure, answers, words, live, never, changes, clear, voices, hunt, bots | see the last table |
+| pure, answers, words, live, never, clear, voices | hold |
+| changes.mjs | fails: 12 answers that change nothing and should |
+| hunt.mjs | fails: 1,119 of 3,791 lines never happen |
+| bots.mjs | fails: 18 faults in 2,200 evenings |
 | **cases.mjs** | **fails: 2,075 cases, 228 wrong** (208 typed sentences, and all 20 whole evenings) |
 | **door.mjs** | **fails: 7 things on the list never said** (0 said that are not on it) |
 | mends.mjs | fails in 7 of 61 |
-| gate.mjs | GATEBEFORE |
+| gate.mjs | fails: false answers let through and true ones refused (its first 40 are in `after/lift/checks-before.txt`) |
 
 So 1,847 cases held, and those were the measure. The 20 whole evenings in `cases/evenings.json` were wrong before I began, so they could not guard anything. I made a stricter guard: 250 evenings by the ten kinds of player and the 20 recorded ones, everything the rules say and the whole state at the end, hashed (`after/lift/same.mjs`). It caught a fault the cases did not: Rita got a line in the Ledger she should not have, in 30 of the 270.
 
@@ -21,7 +24,7 @@ The place of a break-in is now a row in `data/facts.json` (`breakins.rows`): own
 
 | | Data | Rules |
 |---|---|---|
-| Second crime (Peart, the lifeboat tin) | 37 lines in 1 file, of which 7 are his row, 22 are Ledger lines for any place, the rest shared | 373 added, 245 removed, in 11 files (1 new, 59 lines). About 90 of each are Rita's scene at her boards, moved out so that any owner can stand in it |
+| Second crime (Peart, the lifeboat tin) | 37 lines in 1 file, of which 2 are his row, 22 are Ledger lines for any place, the rest shared | 373 added, 245 removed, in 11 files (1 new, 59 lines). About 90 of each are Rita's scene at her boards, moved out so that any owner can stand in it |
 | Third crime (Ada, her brass clock) | 3 lines | **0 to make it run.** Then 10 added and 8 removed in 4 files, for what reading it showed |
 
 What the third still wanted in code, once read:
@@ -31,7 +34,7 @@ What the third still wanted in code, once read:
 3. She went on watching the street through a boarded window (1 line).
 4. The marks "the watch is on Frank" and "the watch is gone" were being set for the clock and the tin, so the constable said "that's Mickey Suddaby's" over a lifeboat tin and Ron was handed the clock as his pawned watch. This was wrong in the second crime too and I had not seen it (5 lines).
 
-The honest reading: a new row runs at once, and is wrong in small ways until somebody has read every line that comes out of it. I found those four by reading about 1,150 distinct lines, not by a check.
+The honest reading: a new row runs at once, and is wrong in small ways until somebody has read every line that comes out of it. I found those four by reading some four hundred of the lines that came out of 150 random evenings each, not by a check, and I did not read all of them.
 
 Two or three windows in the same evening run without a fault (`after/lift/two.mjs`), and each is held apart by everybody. But people speak only of the last one, and "paid for the glass" and "owned up" are one mark for the whole evening.
 
@@ -96,9 +99,9 @@ What holds without a new word: Ada's and Peart's talk at the door, the constable
 
 ## 7. After
 
-ALLTABLE
+Every check was run on the changed rules and compared with what it printed before (`after/lift/checks-before.txt`): seven of the fourteen failed before and the same seven fail now, with the same output, as far as `all.mjs` prints it (40 lines each; cases, hunt and the 270 evenings compared in full). None got worse and none got better. The whole run takes about 25 minutes here, not four.
 
-The 1,847 cases that held still hold and the same 228 are wrong, word for word the same list. All 270 evenings come out identical.
+The 1,847 cases that held still hold and the same 228 are wrong, the same list. All 270 evenings come out identical.
 
 ## The evenings at large (150 random evenings for each place, a man who answers anything)
 
@@ -114,3 +117,5 @@ The 1,847 cases that held still hold and the same 228 are wrong, word for word t
 ## To look again
 
 `node after/lift/play.mjs pearts 3` prints `after/second.txt`, `adas 3` prints `after/third.txt`. `same.mjs` is the guard (its answer before is `same-before.txt`), `many.mjs` the random evenings, `careful.mjs` the careful man, `missing.mjs` the lines, `count.mjs` the names, `two.mjs` three windows in one evening.
+
+**Time:** about 40 minutes, of which some 15 were waiting for the checks.
