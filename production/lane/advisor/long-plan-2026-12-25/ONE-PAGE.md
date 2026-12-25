@@ -2,11 +2,11 @@
 
 25 December 2026, second version. The long plan behind it: PLAN.md.
 
-**In one sentence:** we stop making separate demos and grow the one night you already play, day by day, until it is the whole game.
+**In one sentence:** we keep making demos, one long run on one thing, but each is built inside the one game you already play and ends in something that comes back to you the next day.
 
 **Depth.** Today you break a window, people talk about it, and it is over. In the plan, whoever you wrong does something about it in the following days: looks for you, wants money, hits back, goes to the police. In the end you face each other and you decide. That changes your money and your friends for the next problem.
 
-**One game.** Every new thing is built straight into that one game and counts as finished only when it works there.
+**One game.** Every demo counts as finished only when it works in that one game. Step 1 holds five of them, about forty come in all.
 
 **What you can do after each step**
 1. Play Wednesday evening to Friday, when the rent is due: Rita's window, Darren's debt with the first real fight, a break-in on Back Parade. About an hour.
