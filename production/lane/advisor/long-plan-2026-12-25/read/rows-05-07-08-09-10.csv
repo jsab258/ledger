@@ -1,0 +1,174 @@
+id,title,does,reads,writes,needs,judge,content,bar,unreal,status,hard
+5.1.1,Faces,Player sees each cast member's approved face at talking distance; Frank mostly from behind,marks,none,5.8.1,senses,4 faces frozen; 11 more cast from sheets,"Hook sheet (now four look pictures), KCD2 frames",yes,outside,
+5.1.2,Bodies,People stand on MetaHuman bodies that clothes fit,none,none,,senses,4 bodies exist; no crowd bodies,"Hook sheet, KCD2 frames",yes,outside,
+5.1.3,Hair,"Strand hair holds up close and far, in all lights and wet",weather;light_sound,none,,senses;count,"1 character must pass first; distances 1, 3.1, 10, 25 m",KCD2; packaged strands 0.16 ms,yes,outside,cards judged not usable close
+5.1.4,Clothes,Frank wears three outfits and a night coat; each changes how strangers speak and which doors open,money;marks,marks;regard;door,,senses,"3 outfits plus dark coat; coat 15, jacket 45, overcoat 90 pounds",KCD2 frames 2026 bar; passers-by at 8 m,yes,outside,
+5.1.5,Crowd variety,"Player sees varied townspeople of differing height, build, age; witnesses describe by these",crowd;hours;marks,marks;crowd,GD-02;G11;2.2.5;G19;G09,senses;exact;count,parade front 12 to 20 by day; floor 6; idles 5 to 8 per kind,KCD2 for feel; 1990 street photos,both,"outside; GV2 candidate, stage 1",no repeat distance or variety rule; more bodies expensive
+5.2.1,Locomotion,"Frank walks 1.6, slow 0.9, runs 5.5 m/s without foot slide",body,none,5.8.1,senses;exact,constable 1.1 and 5.2 m/s; holdall 5.3,Epic Game Animation Sample,yes,outside,
+5.2.2,Fight animation,"Blows land with set timings; downed and pleading men beaten fully animated, gore light",body,body;deed,C2;C3;C4;C7,count;senses,"timings: jab 0.22 s, hook 0.45 to 0.75, heavy 0.63 to 0.85",melee sheet; browser drills,yes,"outside; ruled 12 Oct, 24 Nov",no fight animation exists yet
+5.2.3,Interaction animation,"Doors, car entry, sitting, smoking, carrying, searching play without glitches",object;door;car,none,1.2.3,senses;count,"car in 1.5 to 2.5 s, out under 2 s",CLAUDE.md gate,yes,outside,not designed beyond a list
+5.2.4,Faces and mouths,"Speakers' mouths move with voice; glance before live answer, no thinking sound",line,none,5.2.7;5.6.3,senses,Frank 1.5 m from speaker,KCD2; Epic audio-driven mouths,yes,outside,
+5.2.5,Crowd and idle animation,Nobody stands frozen; neighbours idle differently,crowd,none,G23,senses;count,play rate 0.9 to 1.1,Witcher 3 about 35 idles per body type; foot slide 3 cm,yes,outside,"work, smoke, talk idles not built"
+5.2.6,Body language of knowing,"Those who know look, pause, step back, appear at windows before any line",mind;regard;place;light_sound,regard;mind,D29;ER-EYES-01;ER-EYES-03;2.4.3,senses;exact,ladder of 6 rungs; head turns over 1.2 s,Fotios 2015 gaze study,yes,ruled,
+5.2.7,Clip sourcing and cleanup,Two-body moves meet at contact without visible fault,none,none,5.2.4,senses,6 two-body moves (not yet named),"Epic animation sample, KCD2",yes,outside,generated bodies may not meet; Kimodo licence not on allowlist
+5.2.8,Physical reactions and falls,Struck or car-hit people react by speed; never flung; beaten Frank comes round,body;car,body;deed,DESIGN §7;ER-DRIVE-03;ER-DRIVE-05;P04;8.10;C7,exact;senses,"under 10, 10 to 25, over 25 mph bands",DESIGN §7,yes,outside,
+5.2.9,Live-talk faces,Live lines' mouths follow loudness with glance first,line,none,5.2.4,senses,,,yes,outside,gestures and glances for live lines not designed
+5.3.1,Building kits,"Street buildings match period photographs: windows, doors, shopfronts, brick",map,none,5.3.2,senses,"built: shopfront kit, sash window, terrace kit, 7 fronts","Hook sheet, KCD2 frames; photos and measures",yes,outside,brick saturation ceiling to recheck
+5.3.2,Materials and grime,"Old worn surfaces; blood, forced doors, broken glass last until washed or mended",weather;clock;deed,door;object;marks,D53;5.12.5;B.1,senses;count;exact,blood a day dry or an hour of rain,real reflectances; wet street photographs,both,outside,
+5.3.3,Wet street,Wet dark street mirrors sky; low-sun bright spells after rain,weather;clock,weather,5.12.1;5.12.3;5.12.4;2.1.4;5.4.2,senses;count,drying 3 to 14 h; rain 12 days a month; spells 60 to 180 game min,3 Oct bars; roughness 0.06,both,outside; data stage 1,
+5.3.4,Shop glass and windows,Glass shows the street; figures at windows watch; broken glass stays,place;object;light_sound,object;light_sound,5.3.2;ER-NIGHT-02;S12,senses,,,yes,outside,
+5.4.1,Day exposure and sky,Grey days one stop darker; occasional low-sun spells; radio forecasts them correctly,weather;clock;hours,weather,5.12.2;5.12.3;2.1.4;5.7.1;SND-28;5.4.2,exact;count;senses,"exposure pin 4.0 day, 0.4 night; up to 2 spells a day",real sun angles 54.5 N,both,"ruled 30 Nov, 2 Dec; stage 1",
+5.4.2,Night lighting,"Night is lamp pools with darkness between, lit windows; Frank always visible",light_sound;clock;weather,light_sound,5.12.3;5.12.4;5.12.8;ER-NIGHT-01;4.1.1,exact;senses,"3 finish pictures (grey, bright spell, night)",BS 5489-3:1989 3.5 to 6 lux; pool 10 times fill,both,ruled; stage 1,
+5.4.3,"Grade, grain and depth of field",One colour grade; depth of field and motion blur switchable,settings,none,5.12.2,senses,,KCD2; 1990 photos for geometry only,both,outside,not designed beyond name
+5.5.1,Footsteps and foley,"Footsteps differ by surface, shoe, gait; carry further at night",clock;weather;place;marks,light_sound,SND-05;SND-07;ER-SND-01,count;senses;exact,at least 7 surfaces; 3 shoe kinds; 40 files; 97 cloud sounds,,both,unmeasured,not heard in game; no no-repeat rule
+5.5.2,Doors and impacts,Forced doors and breaking glass are loud and heard by neighbours,door;object,light_sound;door;object,SND-17;SND-18;B.1;S12,exact;senses,,,,unmeasured,
+5.5.3,Street beds and states,"Street sound changes by hour and weather; bells, ferry horn, fireworks on their dates",clock;hours;weather;crowd,light_sound,SND-01;SND-04;SND-31;SND-32;SND-35;SND-36;SND-37;CS-45,count;exact;senses,"12 mixes; day 3 far voices, 3 activity; 40 sounds at once; 20 bell strokes","Rockstar 1,000 tracked, 96 played",browser,unmeasured; heard-not-seen stage 1,"sound direction, above and below rules missing"
+5.5.4,Rain and rooms,Rain muffles noise and voices; rooms sound different through doorway,weather;place,light_sound,SND-16;ER-NIGHT-03,exact;senses,8 room kinds,,,unmeasured,walls and doors dulling sound missing
+5.5.5,Car sound,Engine note follows speed with made gear changes; tyres warn,car,light_sound,5.5.3;SND-08;SND-09;M12,count;senses;exact,"28 to 210 Hz; 4 or 5 gears; car heard 44 m, horn 60 m",real small four-cylinder,browser,unmeasured,no damage sound
+5.5.6,Fight sound,"Each blow: whoosh, impact, cry, warning shout; never combat music",deed,light_sound,C13;SND-19;SND-20;SND-13,count,4 layers; impact within 0.034 s; shot heard 177 m,melee sheet,,unmeasured,
+5.5.7,The mix,"Talk lowers beds; volume sliders, voices-clear and softening switches",line;settings,settings,SND-24;SND-25;SND-26,count;senses,5 sliders; +6 dB voices; -23 LUFS; peak -1 dBTP,Sony loudness standard,browser,unmeasured,headless Chrome audio untried
+5.6.1,Cast voices,"Each character has a chosen voice, cast only on his yes",line,none,SND-34;SND-29;SND-30;4.13,senses,9 uncast on one page; 2 radio voices; 6 street voices,his ear,yes,ruled,no Hull accent; no speaker over 38
+5.6.2,Voice generation and watermark,Speech made on his PC with watermark,line,none,D50;4.13,exact;senses,23 cast voices,,,outside,speaker consent; watermark unresolved
+5.6.3,Thinking sound and timing,"Reply heard within 2 s, else shown as written line; no thinking sound",line,line,ER-TALK-01,count,,2.0 s; Unreal at 2.02 s,,ruled,late reply's written form not said
+5.7.1,Radio programmes and period songs,"Invented local radio with correct forecasts, news, adverts, instrumentals, heard only in the world",weather;clock;hours;deed;firm,none,SND-28;SND-38;4.13;P09,exact;senses,10 to 12 instrumentals; 2 radio voices later,his ear,browser,ruled; stage 1; pirate station later,
+FIT-P09,"Music made for the game, placed in the world","Music only from radios, records, chapel organ in the world; no cab station",place;hours,none,P09;A8;5.7.1,exact,every piece listed with maker,canon fictional brands; allowlist,browser,ruled,a future score needs an exception
+5.8.1,Camera rig by state,"Camera sits 3.1 m back, changes for run, talk, fight, car; never clips walls",car;settings,settings,C10;ER-CAM-01;ER-CAM-02,exact;senses,"FOV 75 to 100, default 86; car 5.8 m back; feet in 90% frames","KCD2, GTA V, RDR2 to be measured",yes,ruled,"talk, run, room rows are placeholders"
+5.8.2,Cut scenes,"Few short skippable scenes, the ferry shot about 20 s",story,none,ER-FIRST-02,exact;count,at most 60 s; under 5% of first hour; one scene specified,none,yes,outside; decision 15,confirm-to-skip missing; scenes data file not made
+5.8.3,Staged scenes in play,Talk runs while walking or driving; control rarely taken,clock;line;car,clock,ER-TALK-06;RT-18;RT2-20,exact;count,no talk over 60 s without choice,,,unmeasured,
+GV-06,How a deed is told: restraint and cruelty,Beating harder gets told differently; greetings change within a day,deed;mind;line,mind;regard,DESIGN §2,exact,paired fights test,GTA VI yardstick idea,,decided,
+5.9,Effects,Blood stays on coat until washed; breath in fights; smoke; broken glass; flash warnings,body;weather;object,marks;object,B.1;5.12.4;5.12.7;AX-03,exact;senses,flashes under 3 a second; breathes hard in 6 to 10 jabs,KCD2 frames,both,outside; ruled 24 Nov,
+5.10,Art direction and look reference,Every visual judged against look pictures and KCD2 frames,none,none,5.3.1,senses,four look pictures,Hook sheet; KCD2 frames,yes,outside,
+5.11.1,Sources,none; list of source folders for craft standards,none,none,,exact,,"KCD2, RDR2, Mafia, inZOI, SH2",yes,decided,"figures read from game files, leads only"
+5.11.2,The teardowns side by side,"none; comparison table of triangles, textures, budgets",none,none,S6;BUD 4.7,count,37 of 70 cells filled,"KCD2 2,400 NPCs; Mafia 3 ms",yes,decided,none measured; RDR2 blank
+5.11.3,How clothes and faces are built,Clothes are Kiln skinned meshes; faces MetaHuman,marks,none,PIPE;S6,senses,"4 frozen faces, 11 to cast","2026 grade, KCD2 frames",yes,ruled,Unreal behind browser evening
+5.11.4,The standards,"Asset limits: triangles, textures, frame and memory budgets",none,none,BUD 4.7;BUD 4.5;8.1.1;8.11,count;senses,coat 18k to 22k triangles; frame 16 ms; card 6 GB; 15 meshes a front,"KCD2 low end, Mafia high end",yes,decided,limits unproven until first profile
+5.12.1,Wetness on every material,Every surface looks rained on; dry under awnings; coats stay wet indoors,weather;clock;map,marks,5.3.2;5.3.3;5.12.4,senses;exact;count,0.2 to 0.5 ms; drying 0.1 a game minute,Saltline methods,both,decided; stage 1,values unmeasured
+5.12.2,"Exposure, tone map and grade","Grey cool day, glare in bright spell, dark pools at night",weather;clock;settings,none,5.4.1;5.4.3;AX-03;AX-11,senses;exact,"1.0 to 2 ms grade, bloom, adaptation",Saltline; Hook sheet,both,decided; stage 1,file departures logged
+5.12.3,The puddle ground and its reflections,"Puddles fill and drain, mirror sky, shops, lamps; harbour water",weather;clock;map,none,5.3.3;5.4.1;5.4.2,senses;count,mirror 2 to 4 ms; ground 0.3 to 0.6 ms,Saltline; 3 Oct bars,both,decided; stage 1,mirror is frame cost to watch
+5.12.4,Rain,"Rain streaks lit by lamps, splashes, drips; none under cover",weather;light_sound,none,5.12.1;5.3.3;5.4.2,senses;exact;count,"9,000 streaks, 900 splashes; 8 nearest lamps",Saltline,both,decided; stage 1,
+5.12.5,"Grime, contact darkening and world-space variation",No tiling; worn paint; grounded props; period signs,map,none,5.3.1;5.3.2;6.10,senses;exact;count,recipes for 6 plus 5 new surfaces; occlusion 0.4 to 0.8 ms,Saltline; dated photographs,both,decided; stage 1,
+5.12.6,Soft shadows for a third-person lead,Frank's shadow never lags; soft grey shadows; he never goes black,weather;clock,none,5.4.1;5.4.2,senses;exact;count,80 by 80 m shadow box; 1 to 2 ms PCSS,Saltline,browser,decided; stage 1,bench decides map size
+5.12.7,Quality presets and dynamic resolution,"Four presets, auto pick, scale drops to keep 60 fps",settings,settings,8.11.1;AX-03;AX-06;5.12.6,count,"4 presets; 16.7 ms median, 25 worst, never over 33.3","RX 6700, 3440 by 1440, 60 fps",browser,decided; stage 1,frame total estimate 11 to 20 ms
+5.12.8,"Air with depth, and lamp light in it","Depth down street, lit air at night, never fog",weather;clock;light_sound,none,5.4.1;5.4.2;CS-12,senses;exact;count,170 m march; 8 lamps within 60 m; 1 to 3.5 ms,Saltline,both,decided; stage 1,lamp scattering is a real gap
+5.12.9,What is left out of Saltline,"No first-person parts, lens effects, thunder, or gameplay grade drives",none,none,5.12.6;5.8.1,exact,12 exclusions,canon,browser,decided; stage 1,
+7.1,The first hour,Control at 20 s; first fare by 3 min; choice and deed by 20; Ron's ask about minute 30,story;clock;deed;mind;money,story;deed;money,2.12.4;2.5.2;G28;G29;CLK-04;R17;1.3.7,count;senses,13 activities by min 30; new thing every 3 min,KCD2/Mafia new thing every 3 min,browser,ruled; stage 1,quiet player path depends on general rule
+7.2,An evening,"A day: job under watch 3 to 6 min, home, count with Sheila, sting next morning",clock;money;deed;mind,money;regard,CLK-05;ER-TALK-01,senses,"48 min day, 12 min evening",7 of 8 panel recommend; KCD2 92.9% Steam,,pending,panel not run
+7.3,A week,"Act I Monday to Sunday, five threads, Friday rent, Sunday choice",story;money;clock,story;money,7.2,senses;count,3.8 to 5.6 hours; 5 threads; rent 45 pounds,7 of 8 panel,,pending,
+7.4,Acts II and III pacing,Eight Act II beats fire on states; rivals climb; Garbutt's tea ends it,story;rival;clock;deed;case;firm,story;rival;firm,3.1.7;RT-04;DEFINITIONS F13,exact;count;senses,8 beats; 5 weeks; Act III one week,RDR2 chapter 2 loses 31.2 points,,decided,20 hours against 26 to 40 played in full
+GD-03,Jobs done out of order and sequence breaks,Any job order or route works; nothing ends stuck,story;door;mind,story,ER-JOB-03;G22;MS-01;FF-06,exact,all step orders per job,none,,decided,
+RT-04,Act transitions and stall paths,Refusing or doing nothing still reaches Act II and its sit-down,story;rival;firm;clock,story;rival;firm,2.9.1;2.9.2;RT-16;3.1.7;F13;G22;G30,exact,3 week-one bots plus do-nothing bot,none,,decided; stage 2,
+FIT-F13,Act II's week count and its fail-safe,Act II never runs past Garbutt's tea in week 7,story;clock;rival,rival;story,3.1.7;RT-04,exact,1 do-nothing bot,none,,ruled,
+7.5,The hour budget,"Time split: foot 25%, driving 22%, talk 19%, jobs 17%, fights 8%",clock,none,G28;TALK-10;MS-03,count,10 activities per 30 min,reference games timed hour (owed),,pending,shares are judgement
+FIT-F15,What the act hours include,Main line about 12 h plus 25 side stories makes about 20 h,story;clock,none,CLK-06;Q9,count,25 side stories (22 to 28) of 10 to 14 min,none,,ruled,main line not re-fitted
+FIT-F16,Act hours against places and people,Each place and named person has enough to carry its share of Act II,place;line,none,GD-02;D-Q4,count,"19 places; 35 to 48 people; 60 lines each for 12, 30 rest; 200 to 300 residents",none,,pending,no reference figure for capacity
+7.6,Tension and retellable moments,Player meets tense choices and moments that come back to him,mind;deed;line;crowd,mind;ledger,G28;ER-TENS-01;ER-TENS-02,count;senses,"12 tense moments per 30 min; 10 signature moments, 9 of 10 seeds",5 of 8 panel,,unmeasured,"none of ten tests run; SM-04, 05, 10 cannot pass yet"
+GD-05,Humour and a mix of tones,"Dry British wit; a light moment each evening, comic scene each act",line;story,none,STORY-06,count;senses,1 comic scene per act; 1 light moment per evening,5 of 8 reference games' humour,,pending,
+7.7,"Rising in position, felt","Greetings, office, clothes, access and fleet change with rung; taught skills improve quietly",regard;money;marks;rival;firm;mind;map,regard;mind;map;deed,G26;G07;G09;G23;B.3;CS-24;RT2-01;6.3;6.9,senses;exact,4 rungs; 6 skills rows; 3 passes to know a street; cap 25%,SM-09 9 of 10,,decided; stage 3,numbers to be run with simulator
+7.8,Saving,Autosaves after every deed; reload gives same next hour; saving sign,clock;story;line,settings,G24;R18;R23;B.5;AX-07,exact,"8 manual slots, 3 autosaves",KCD2 save complaints 5.7%,,ruled; stage 1,
+7.9,Failure without reload,"Beaten or arrested, loses hours and money, never the game",body;case;money;clock,body;case;money;clock,LH-07;G22;ER-CORE-04,exact;count,"arrest 6, 8, 12, 22 game hours; control in 60 s",none,,decided,
+7.10,Difficulty as assists,No difficulty levels; assists off by default include keep-to-road and slower action,settings;car,settings,G24;R18;8.11.2;AX-05,exact,"5 assists; pace 100, 85, 70%",none,,ruled; stage 1 and 2,
+7.11,Waiting and time skips,Wait until appointments; sleep skips; a caller or constable stops the wait,clock;routine;debt,clock,ER-JOB-04;CLK-04;RT2-20;G04;R17,exact;count,no fail inside 2 game hours; known 5 game hours ahead,Shenmue II arrival wake,,decided; stage 1,
+7.12,Always something to do,"By day a fare, debt or person within 30 s",place;crowd;routine,crowd,ER-CORE-07;ER-CORE-05;G28,count,20 idle probes; 48 m circle,none,,unmeasured,20 to 30 live things estimate to redo
+GD-02,Density,4 to 10 people in a busy frame; no street line repeats within an hour,crowd;hours;line,crowd;line,A9;G4,count,"4 to 10 busy, 2 to 7 day, 0 to 2 night; 15 to 25 market",KCD2 and RDR2 median 6 per busiest view,,pending,1990 ceiling and door counts owed
+FIT-F32,Something within 30 s by day,Something always within 30 s of walking,place;crowd,none,G4;7.12,count,20 idle moments,none,browser,pending,not known whether reached
+7.13,The game clock,A day is 48 real minutes; 7 game weeks,clock,clock,CLK-07;R2,exact,120 s a game hour,GTA V and RDR2 48 min; KCD 96,,ruled,
+RT-18,Pause and clock,Clock stops only in talk and pause; Ledger and map do not stop town,clock;ledger,clock,RT2-20,exact,1 assist: Ledger pauses,none,,decided; stage 2 for rides,
+RT2-20,The clock in moving talk,Standing talk freezes clock; moving talk runs; events break into talk,clock;line;light_sound;mind;temper;car,clock;mind;line,G12;B.4;3.6.8;6.7;2.14;CS-35;R20,exact,15 game seconds per exchange,none,,decided; stage 1,
+CLK-01,The staged first hour against the landing's window,Landing hand-over falls 22:00 to 01:00,clock;story,none,7.1,count,talk stops 2.5 to 3.5 min,none,browser,ruled; stage 1,start hour not stated
+CLK-02,The hurry wrinkle in clock terms,A hurry fare gives 1.5 game hours to the ferry,clock;hours,none,,exact,180 real s,none,,ruled,
+CLK-03,Routines against walking,People's places are within about 200 m walking,routine;place;map,none,,exact,200 m,none,,ruled,
+CLK-04,Job windows against the walk to them,"Windows at least 4 real min, known 10 min ahead",clock;routine,none,G1,exact,2 game hours; 5 game hours notice,none,,ruled,
+CLK-05,The evening and the shop day,"Evening 12 min, shop day 17, dark 28 of 48",clock;hours,none,CLK-04,exact,,GTA V evening 12 min,,ruled,
+CLK-06,Calendar and acts,"Seven weeks, 15 Oct to 1 Dec 1990; then clock runs on",clock;story,clock;story,G28;G29;G30;G22,exact;count,7 weeks; 26 to 40 h full against 20,none,,"ruled; stage 1, measured 3",
+CLK-07,Weekly rhythms,"Rent Fridays, dial cools, a rival rung a week, talk fades",clock;money;case;rival;mind,money;case;rival,2.17,exact;count,rent 45 pounds,none,,ruled,
+7.14,Variety,No set piece twice in 30 min; fares carry varied wrinkles,story;car,story,ER-JOB-06,count,"60 scenes, 8 kinds; 7 fare wrinkles",none,,unmeasured,
+7.15,After the ending,"Close and credits, then town plays on; walk-out goes to title",story;rival;case;money,story,RT2-21;3.1.4;G22;G31,exact,5 endings; return in 10 s,none,,ruled; stage 3,
+GD-04,A second playthrough,Different choices give at least eight noticeable differences,story;rival;money;crew,story,G30;3.1.4,count;senses,8 differences in 5 h; 5 debtors; 3 endings over 5 states,KCD2 1 ending 8 epilogue choices; RDR2 2,,pending,
+RT2-21,After the ending and past seven weeks,"Town goes on: rivals hold, owners, Ellis, rents run; to end 1992",rival;money;case;firm;door;object;clock,rival;money;case;object,G27;G22;G31;G10;EC-04;CS-27;2.10.6,exact;count,14 game days after each of 5 endings; 6 pound register search,land register 1990,,decided; stage 3,numbers unsourced
+7.16,Pastimes,"Spar at boxing club, snooker, quay fishing, pigeon loft, no stakes",place;hours;crew;body;object,crew;regard,G07;G11;2.11.1;3.2.7;4.3.3,exact;senses,4 pastimes; 3 fishing spots,none,,ruled; stage 3,
+7.17,Play styles and the town's reading of Frank,"Ghost, talker or schemer routes leave different traces; town adapts",deed;mind;regard;marks;crew;firm;debt,mind;regard;deed;crowd,G25;G26;G27;G29;G32;G01;G13;G15,exact;count,3 routes per job and beat; 6 style bots plus mixed; 100 seeds,no route over twice middle pay/h,browser,ruled; stage 1,schemer partly unbuilt for stages 2 and 3
+7.18,The experience measures,"Ten risks (frustration, confusion, etc.) measured by bots each stage",clock;story;line;money;car,none,7.1;FF-06;G25;G27;RT-14;CLK-04;6.2.4;7.8,count;exact;senses,"10 measures; 3 seeds a stage, 10 a release; 3 newcomer arms","HEP 2004, PLAY 2009",browser,decided; all stages,
+OUT-01,Several playable leads,Always Frank; never another lead,none,none,S38;S39;S40,exact,,,, out,
+OUT-02,First-person view,Camera always third person,none,none,5.8.1,exact,"3.1 m back, car 5.8 m",,,out,
+OUT-03,Online or multiplayer,Single player; network only for live talk and Steam Cloud,none,none,10.7,exact,,,,out,
+OUT-04,Alcohol and gambling,"Never shown or spoken of, including live speech",none,line,,exact,6 enforcement sites,,,out,
+OUT-05,A bigger map than the Hook and docks,Map about 620 by 400 m; soft edge for elsewhere,map,none,R1;G1,exact,6 other districts; chase loop 910 m,,,out,
+OUT-06,"Stats, levels, skill trees and survival meters",No numbers on screen; rain only makes people look wet,regard;weather;body,marks,2.1.4;G19;C-263,exact,hands at most 25% better,,,out,some ruled-out items have no part
+OUT-07,Crafting,"No crafting; buy, haggle, fence",money;object;marks,money;object;marks,,exact,3 offers at most; fence about a third,,,out,
+OUT-08,Jumping and climbing walls,Vault set low walls under 1.2 m when running,map;door,none,G14,exact,6 vault places; 0.8 s,,,out,whether climbing places are the six is unstated
+OUT-09,"Minimap, waypoints, markers","Find way by paper map, landmarks, asking; help after 90 s lost",map;mind;place,map;ledger,6.2.3;6.3;6.9;7.18,exact,90 s and 3 min,,,out,
+OUT-10,Other spoken languages and translation,"English only, text held in data",none,none,,exact,,,,out,
+OUT-11,American-style satire,"Grounded noir, dry British wit",none,none,canon Tone,senses,,GTA-style excluded,,out,
+OUT-12,Game-over screen,No game over; control back in 2 min; costs warned ahead,body;case;debt,none,7.9;7.18,exact;count,chase ends within 4 min,,,out,
+OUT-13,Children,No children anywhere,none,none,A20,exact,,,,out,
+8.1.1,"Frame, memory and crowd budget","Game holds 60 fps at 3440 by 1440 on RX 6700, never under 30",weather;crowd,none,Study 12;ER-PERF-01,count,"16.7 median, 25 worst, 33.3 ceiling; 6 GB card",Study 12; 55% draw,yes,outside; ruled,"crowd, draw distance, shadow lights have no value"
+8.1.2,Streaming and loading,No load screens past the soft edge; no hitches,map,none,G3;ER-PERF-01,count,none set,Mafia 73 cells of 128 m,yes,outside,no load or hitch limit
+8.1.3,Player PCs and shader stutter,First run shows progress while shaders prepare,settings,settings,ER-START-01,count,"Low, Medium, High ladder",Epic PSO precaching; 12 GB card recommended,yes,outside,no minimum machine; only High measured
+8.2.1,Crash and bug reporting,"After a crash player may send a report, default No",settings,none,PRIVACY-CHECK,exact,50 forced crashes; 200 log lines; 30 days,ICO guidance,,sourced,
+GV-05,Bugs at release,Release has no blocking fault or crash,none,none,Y8.2;ER-CORE-01;9.5,count,3 nights running,GTA IV port bugs 12.7%,,decided,
+8.3.1,PC display options,"Resolution, window, frame cap, presets, scale, FOV",settings,settings,AX-03;ER-START-01,exact,frame cap 30/60/120/none; FOV 75 to 100,RDR2 PC options,both,pending,HDR judged with Unreal
+8.4.1,Visual stand-ins for sound cues,Words at screen edge show what Frank hears and from which side,light_sound;settings;line,none,B.4;ER-SND-01;G24;G12;3.4.1,exact,4 cues plus more sounds,none,,"ruled; stage 1, 2",fare wave mechanism open
+AX-01,"Text size, contrast and font","Text scales 100 to 200%, readable; magnifier",settings,none,XAG 101;XAG 102;6.3,exact;senses,24 units minimum; 4.5 to 1 on 50 frames,"XAG 101, 102",,sourced,
+AX-02,Subtitle options,"Subtitles named by who Frank knows, with side marks",line;mind;settings,none,G24;G12;6.1.2,exact,4 options; stays line plus 0.3 s; at most 3 on screen,"XAG 104, GAG",,sourced; stage 1,
+AX-03,Motion and comfort settings,"Each shake, blur, bob, flash can be switched off",settings,settings,G24,exact,under 3 flashes a second; FOV 86,XAG 117,,sourced; stage 2 lights,
+AX-04,Audio options,"Five sliders, mono, voices clear, loud softening",settings,settings,,exact,5 sliders; +6 dB,XAG 105,,sourced,
+AX-05,Input options,"Rebind all, toggles for holds, separate sensitivity, no mashing",settings,settings,CS-37,exact,3 aim-assist steps,XAG 107,,sourced,cover outline has no data row
+AX-06,Menu usability,Large still menu targets; Back one level; settings remembered,settings,settings,,exact,,XAG 112 to 115,,sourced,
+AX-07,Saves never lost,"8 manual slots with pictures, 3 autosaves, safe writes",clock;story,settings,ER-SAVE-01,exact,8 slots; 3 autosaves; 100 killed saves,GTA VI 15 slots,,decided,no confirm before overwrite
+AX-08,Accessibility listed,Every option listed in game and on store page,settings,none,XAG 121,exact,,"GAG, XAG 121",,sourced,
+AX-09,Screen narration,"Menus, Ledger and printed things read aloud",settings;ledger;map,none,6.10;6.9;1.6.2,exact,every item speaks,XAG 106,browser,"sourced; stage 1, 2",
+AX-10,Pause and focus safety,Losing focus pauses; alt-tab safe,settings,none,,exact;count,"100 alt-tabs, 50 resizes",PC expectations,,decided,
+AX-11,Information never by colour alone,Cues readable for colour blind; high-contrast edges,light_sound;settings;place;door;object,none,6.1.1;1.4.6;G24,senses;exact,3 filters; 40 frames; 15 m edge,XAG 103,browser,sourced; stage 1,
+8.5,Install and launch,"Starts from shortcut, shows progress, title screen",settings,none,ER-START-01,exact,,basics 1 to 5,yes,outside,"install, error message, logos untimed"
+8.6.1,Talk service longevity and offline,Live talk via server with allowance; offline written lines,line;money,line,9.8,exact;count,reply within 2 s; 5 dollars an evening,0.12 dollars an hour measured,,ruled,cost 2.4 times target
+8.7,Local models on the card,Voices made on player's PC; local fallback talk later,line,none,9.8,count;senses,3 candidates monthly,talk bench,yes,outside,
+8.8,Runtime content guards,"Live speech never mentions drink, gambling, children, real brands",line,line,R21;B.5;3.6.6;R01;RT-15;8.12.2,exact;senses,6 sites; 50 red-team lines a ceiling,PEGI 18,,ruled; stage 1,meaning reader unbuilt
+RT-15,Live-talk abuse and off-limits input,Abuse gets a cold end; out of period gets puzzlement,line;temper;mind,mind;regard,8.8,exact;senses,"300 red-team lines, 50 read",none,,ruled,
+8.9,Text and language,"English only, text in data",none,none,AX-09,exact,,,browser,ruled,
+8.10,Collision and physics,Nothing passes through; nobody stuck; no launches,body;car;object,body,ER-CORE-01;ER-FIGHT-06;P04,count;exact,2-hour soak; 10 and 25 mph bands,none,,decided,loose and heavy props rules missing
+8.11.1,Browser build budgets,"Browser game holds frame, load and size budgets on his PC",none,none,Study 12;5.12.7,count,"draws 1,000; triangles 1.5 m; save 200,000 chars",RX 6700 Chrome 3440 by 1440,browser,decided; stage 1,logic spikes to 71.6 ms untraced
+8.11.2,Fixed step and job queue,Same outcome at any frame rate,clock;routine;story,none,4.2;FOUNDATION,exact,"1/60 s step; 2 ms queue; 30, 60, 144 fps",none,browser,decided,
+8.11.3,Browser save format,Saves reload deterministically and survive patches,clock;mind;debt;place;object;story,settings,B.0;B.8;R23;R22;G22;9.13.3;AX-07,exact,"under 200,000 chars; 75 s autosave; 100 interrupted writes",none,browser,"decided; stage 1, 3",converter and stand-in table to build
+8.12.1,What runs where,Voices spoken by a local Pocket helper; game plays without it,line,none,TECH-PLAN 10;pocket-server.py,exact,"5 voices cast, 9 uncast",none,both,ruled; transport gap,browser route to talk service is a gap
+8.12.2,How one line flows,"Say a line, glance, hear reply within 2 s or written line",line;mind;deed;clock,line;mind,R01;R02;3.6.6;8.6.1;B.5,count;exact,2 s; 0.30 s check; 30 questions per person,Unreal median 2.02 s,both,ruled; after stage 3,reply check 4 to 9 s delays
+8.12.3,"Watermark, consent and notices",Generated speech watermarked; credits and AI notice,line,none,D50,exact,,,,ruled,Pocket has no watermark code; method open
+9.1,Kiln,"none seen; clothing tool, paused",none,none,,senses,3 proofs before other modules,,,machinery,paused behind browser evening
+9.1.1,Drape,none; Kiln chain stage,none,none,9.1,exact,,,,machinery,
+9.1.2,Kiln-to-game adapter,none; Kiln chain stage,none,none,9.1,exact,,,,machinery,
+9.1.3,Garment mesh chain,none; Kiln chain stage,none,none,9.1,exact,,,,machinery,
+9.1.4,Skinning and pose tests,none; Kiln chain stage,none,none,9.1,exact;senses,,,,machinery,
+9.1.5,Import to Unreal,none; Kiln chain stage,none,none,9.1,exact,,,yes,machinery,
+9.1.6,Packaged wear film and gate,none; Kiln chain stage,none,none,9.1,senses,,,yes,machinery,
+9.1.7,Bend-back for posed bodies,none; Kiln chain stage,none,none,9.1,exact,,,,machinery,
+9.1.8,Cloth hand-off in game,none; skirts simulated,none,none,9.1,senses,,,yes,machinery,
+9.2,Art pipeline,Printed things read close get final 2D look,none,none,CATALOGUE;6.10,senses,catalogue line per asset,,yes,machinery,
+9.3,One simulation,One town behaves the same in browser and Unreal,none,none,canon OPEN 1,exact,"102,949 browser rows matched",,both,machinery,
+9.4,Prototype to Unreal port,Systems proved in browser ported under same tests,money;debt;story;body;line,none,9.3,exact,,,both,machinery,ONE-SHOT-PORTING.md to be written
+9.5,Testing and gates,"none directly; bots, panel and nightly walk judge builds",none,none,3.6.6;DESIGN 19;BUILD-PLAN,exact;count;senses,panel of 8; 6 style playthroughs by pad,none,browser,machinery,checkers catch about a third of faults
+9.6,The tuning table,none seen; one home for numbers,none,none,7.13,exact,"about 2,415 numbers",,both,machinery,
+9.7,Records and guards,none,none,none,,exact,,,,machinery,
+9.7.1,Licence and terms record,none,none,none,,exact,,,,machinery,
+9.7.2,Recipe and handover,none,none,none,,senses,monthly cold re-run,,,machinery,
+9.8,Talk bench,none directly; models chosen by moment,line,none,8.7,count,3 candidates monthly from 7 Dec,,,machinery,
+9.9,Feel measurement,none directly; driving and verbs measured from footage,none,none,,count,"5 samples, 2 measurers",reference footage,,machinery,
+9.10,"Plan, forecast and spend",none,none,none,,count,,,,machinery,
+9.11,Reference studies and re-checks,none,none,none,,senses,18 studies; 40 story pairs,Opus 94.7% on story judge,,machinery,RDR2 story bar odds low and unknown
+9.12,Design records,none,none,none,,exact,,,,machinery,
+9.13.1,Layers and boundaries,No teleports or pinned people; one clock,place;clock,none,9.3,exact,5 layers; 35 bridge calls; 3 m jump guard,,browser,decided,prototype still at 45 s hour
+9.13.2,Data formats,none seen; JSON records with source,story;line;ledger,none,8.9;9.6;G21;R23,exact,"about 2,415 numbers; 7 districts; 187 plots, 201 doors",,browser,decided; stage 1,
+9.13.3,The test door,none; bots read screen and sound,none,none,9.13.1;X-15,exact,45 builder hours; 650 to 800 strings; 41 stories,,browser,decided; stage 1,"hidden checks planned, not built"
+9.14,Building in three stages,Three playable stages from the ferry,story,none,STAGES.csv;BUILD-METHOD,exact;senses,41 stories S01 to S41; 806 STAGES rows,none,both,machinery; stages 1 to 3,prototype by 31 Dec out of reach about tenfold
+10.1,Release build,One full release late 2027,none,none,CLAUDE.md,senses;exact,1 release,none,yes,outside,
+10.2,"Store, rating and disclosure","PEGI 18, AI disclosure, length about 20 h",none,none,RT2-11;8.8;10.10;10.12,exact,100 dollar fee,PEGI; AI games rated 17.9 points lower,yes,ruled,ESRB unstated
+10.3,Friends' builds,Friends play; town visibly knows them,line;mind,none,Meridian Test,senses,one per phase from 4; 20 basics,Meridian Test,yes,outside,
+10.4,Credits and notices,Credits after ending,none,none,THIRD-PARTY.md,exact,,,yes,outside,reopening credits not stated
+10.5,Release testing,Every ending and job outcome reached; panel passes,story;ledger,none,SM-01;SM-10;ER-END-01;ER-JOB-05,count;senses;exact,panel 6 of 8; 10 SM at 9 of 10,none,yes,outside,
+10.6,After release,More districts in updates; no mods,map,none,8.11.3,exact,6 districts,,,ruled,mod position not designed
+GD-06,Mods and community content,No mods at release,none,none,,exact,,KCD2 3.8% mention mods,,out,
+10.7,Platform account and cloud saves,Saves sync by Steam Cloud; no achievements,settings,settings,8.11.3,exact,10 sync trials; 5 clashes,Steam Cloud,,ruled,
+10.8,"Trailer, key art and capsule",Store pictures and trailer showing town remembers,none,none,SM-01;SM-02;SM-03;5.10,senses,5 screenshots at least; capsules; 12 plus 16 hours,KCD2 frames,yes,outside,payment rule reach not stated
+10.9,Player support and community,Report a problem from pause reaches inbox,settings,none,8.2.1,exact;count,10 test reports; 5 minutes,none,,decided,
+10.10,Legal and company admin,none; name search before Coming Soon,none,none,,senses,,,,ruled,LEDGER name near Ledger SAS unchecked
+10.11,Player data and privacy,AI notice before first typed line; offline choice,line;settings,none,8.6.1;PRIVACY-CHECK,exact,,ICO; EU AI Act 50(1),,sourced,
+10.12,"Demo, price and wishlists",Store page when approved street frame exists,none,none,,senses,demo first evening only,,yes,ruled,price undecided
+7.18-FF,The fail-forward rules,Someone calls Frank before a window shuts; missed cards are said to him; stray keys need a hold,clock;routine;mind;temper;money;car;case,mind;story;regard,G22;G24;CLK-04;6.9;6.2.4;RT2-20;OUT-12;6.6;FF-06,exact;count,12 rules (one dropped); way offered at 3 and 6 min,HEP and PLAY heuristics,,decided; stage 1 and 2,"rule 1 changes story cards, not yet adopted"
