@@ -1,0 +1,39 @@
+ALL 2513
+job                       all   new again   out  calls  ctx_k  max_k cmpct   sv120   sv200
+-home-claude helpers     2370   534  1567   269  10850    297    784    24    1118     870
+-home-claude               23     4    16     3     82    399    709     1      13      10
+ef58-scratchpad-fp-two     20     2    16     2    259     62    110     0       1       0
+ef58-scratchpad-fp-one      9     1     7     1    258     57    100     0       0       0
+e-town-work-helper-two      6     3     2     1     19    206    290     0       1       1
+laude-town-work-helper      5     2     1     1     15    189    272     0       1       0
+atchpad-nl-work-helper      4     2     1     1     10    143    245     0       0       0
+town-work-helper-three      2     1     0     0      7    126    183     0       0       0
+eef58-scratchpad-rd-r5      1     0     0     0      7     30     41     0       0       0
+eef58-scratchpad-rd-r4      1     0     0     0      7     30     40     0       0       0
+eef58-scratchpad-rd-r6      1     0     0     0      7     29     40     0       0       0
+eef58-scratchpad-rd-r3      1     0     0     0      5     24     30     0       0       0
+eef58-scratchpad-rd-r1      1     0     0     0      5     24     30     0       0       0
+eef58-scratchpad-rd-r2      0     0     0     0      5     24     30     0       0       0
+new 580
+again 1613
+out 320
+save120 1134
+save200 882
+h1 4585466
+m5 85381310
+by time [(0, 1351), (1, 254), (2, 53), (4, 171), (5, 416), (6, 209), (7, 38), (8, 21)]
+by tool
+  2185  10558 Bash
+   100    404 only words
+    65    242 Bash+Read
+    34    147 Read
+    19     62 mcp__claude-in-chrome__browser_batch
+    15     27 Bash+Write
+     9     28 Bash+SendMessage
+     9     28 Bash+ToolSearch
+     9     31 Bash+mcp__remote-devices__device_stage_f
+     8     26 Write
+     6     25 Bash+mcp__remote-devices__device_list_di
+     5     21 WebFetch+mcp__claude-in-chrome__browser_
+     5     19 Bash+mcp__claude-in-chrome__browser_batc
+     4     17 WebSearch+mcp__claude-in-chrome__browser

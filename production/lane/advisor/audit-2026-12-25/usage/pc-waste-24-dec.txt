@@ -1,0 +1,35 @@
+   2458   11047  all
+   1824    8350  main session on Opus
+    571    2340  helper on Opus
+    301    1686  looks at a picture
+    252    1867  says or does very little (under 400 tokens out)
+    215    1097  step that only or also waits
+    128     169  first step after tidying memory
+    109     722  small look (under 200 signs)
+     50     256  messages to other sessions
+     29      11  memory written anew, pause 5 to 55 min
+     27      26  memory written anew, no pause
+      2       2  memory written anew, pause over 55 min
+job                                  all      p>55     p5-55   nopause      tidy     waits     small      msgs
+window                               433         0         0         0        34        30        25        10
+people                               339         0         0         0        21        27        18         7
+kiln                                 269         0         0         0        16        19        22         5
+ear helpers                          203         0        29        23         1         0         0         0
+voices                               196         0         0         0        10        44         5         5
+hook                                 161         0         0         0        11        22         8         9
+window helpers                       138         0         0         0         4         9         3         0
+ear                                  120         0         0         0         5        20         5         5
+moves                                113         0         0         0         9         5         4         4
+people helpers                        80         0         0         0         1         9         2         0
+live                                  74         0         0         0         5        10         5         0
+hook helpers                          44         1         0         1         1         5         0         0
+words-read-room                       35         0         0         0         0         0         0         0
+moves helpers                         28         0         0         0         1         0         0         0
+blueprint helpers                     25         0         0         2         2         1         0         0
+kiln helpers                          24         0         0         0         1         1         1         0
+tinker helpers                        23         0         0         0         0         0         8         0
+words2-desk-room                      23         0         0         0         0         0         0         0
+tinker                                23         0         0         0         2         3         0         0
+words-read-judge                      22         0         0         0         0         0         0         0
+blueprint                             16         0         0         0         2         2         0         1
+words2                                14         0         0         0         1         2         1         0

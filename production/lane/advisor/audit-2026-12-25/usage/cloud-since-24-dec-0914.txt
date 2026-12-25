@@ -1,0 +1,32 @@
+ALL 1300
+job                       all   new again   out  calls  ctx_k  max_k cmpct   sv120   sv200
+-home-claude helpers     1185   248   812   126   6751    246    784    12     532     387
+-home-claude               23     4    16     3     82    399    709     1      13      10
+ef58-scratchpad-fp-two     20     2    16     2    259     62    110     0       1       0
+ef58-scratchpad-fp-one      9     1     7     1    258     57    100     0       0       0
+e-town-work-helper-two      6     3     2     1     19    206    290     0       1       1
+laude-town-work-helper      5     2     1     1     15    189    272     0       1       0
+town-work-helper-three      2     1     0     0      7    126    183     0       0       0
+new 281
+again 856
+out 164
+save120 547
+save200 398
+h1 3038319
+m5 39595334
+by time [(0, 138), (1, 254), (2, 53), (4, 171), (5, 416), (6, 209), (7, 38), (8, 21)]
+by tool
+  1125   6943 Bash
+    63    227 only words
+    28     87 Bash+Read
+    20     84 Read
+    11     19 Bash+Write
+     9     26 Bash+SendMessage
+     7     23 mcp__claude-in-chrome__browser_batch
+     6     23 Write
+     6     20 Bash+mcp__remote-devices__device_stage_f
+     4     11 Bash+ToolSearch
+     3     12 Bash+mcp__claude-in-chrome__browser_batc
+     3      9 Bash+mcp__remote-devices__device_commit_
+     2      5 Bash+mcp__remote-devices__device_list_di
+     2      4 Bash+mcp__Claude_Docs__update

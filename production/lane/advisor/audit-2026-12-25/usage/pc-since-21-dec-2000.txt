@@ -1,0 +1,59 @@
+ALL 7387
+job                       all   new again   out  calls  ctx_k  max_k cmpct   sv120   sv200
+-Jafar-driving helpers   1554   343   845   367   7770    225    376   130     526     334
+Jafar-movement helpers    797   212   442   144   4492    204    372    70     260     159
+--Users-Jafar-movement    564   152   321    91   2594    253    380    48     213     142
+C--Users-Jafar-driving    558   146   314    98   2514    256    376    46     209     141
+window                    435   132   234    69   1925    250    367    39     154     103
+people                    341    93   194    54   1640    242    371    27     126      83
+kiln                      272    73   146    53   1228    243    367    21      95      62
+C--Users-Jafar-place      270    69   161    40   1318    249    370    21     106      70
+C--Users-Jafar-man        267    74   153    40   1252    251    376    23     101      67
+C--Users-Jafar-clothes    247    73   131    43   1075    251    375    23      87      57
+ear helpers               203    54    21   127    298    169    361     3      11       6
+voices                    198    46   114    39    962    241    368    13      74      48
+hook                      161    46    89    26    746    244    367    13      58      38
+C--Users-Jafar-night      154    37    96    21    789    247    371    11      63      41
+rs-Jafar-tests helpers    150    70    62    18    588    230    366     6      39      25
+window helpers            138    33    81    24    824    203    367    10      48      30
+moves                     123    38    64    20    555    238    369    11      41      26
+ear                       122    28    70    24    577    249    367     8      47      31
+C--Users-Jafar-tests       90    20    57    13    445    258    372     6      38      26
+live                       81    25    40    16    339    243    367     7      26      17
+people helpers             80    20    26    34    340    164    370     2      15       9
+words                      78    20     6    52    195     68    359     0       4       2
+C--Users-Jafar-harrow      75    20    45    11    372    245    389     6      29      19
+words2                     55    28     9    19    239     88    362     1       5       3
+hook helpers               44    15    15    14    184    179    366     3       8       5
+-Jafar-clothes helpers     32    21     5     7    155     85    317     0       2       1
+sers-Jafar-man helpers     31    11    14     5    155    197    344     0       9       6
+rs-Jafar-place helpers     30    13    12     5    229    110    301     0       3       1
+moves helpers              28     9    14     6    150    193    360     3       8       5
+rs-Jafar-night helpers     25    18     4     3    109    107    357     1       2       1
+blueprint helpers          25    13     9     3    106    183    367     5       5       3
+kiln helpers               24     5    13     6    119    228    367     2       8       6
+tinker helpers             23     3    17     3    306    113    247     0       6       2
+tinker                     23    10    10     3     89    229    356     2       6       4
+new 2003
+again 3872
+out 1513
+save120 2449
+save200 1586
+h1 117907849
+m5 137131919
+by time [(0, 4900), (1, 239), (2, 162), (3, 134), (4, 298), (5, 333), (6, 402), (7, 663), (8, 257)]
+by tool
+  4502  21605 Bash
+  1446   7853 Bash+Read
+   391   2516 Read
+   159    479 only words
+    99    485 Bash+SendMessage
+    97    253 Bash+ToolSearch
+    91    431 Bash+PowerShell
+    91    323 SubagentHandback
+    81    110 Write
+    69    146 Bash+mcp__ccd_turn__update_plan
+    54    157 Bash+Write
+    37    183 PowerShell
+    29    131 Agent+Bash
+    25     39 Bash+Read+mcp__ccd_turn__update_plan
