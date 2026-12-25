@@ -1,19 +1,21 @@
 model: claude-sonnet-5-6
 effort: high
 
-/goal Draw, on this PC and with free models only, the same night street the owner likes from three other sides, so that he can put them beside Gemini's. Met only when SIDE-BY-SIDE.jpg and the single pictures stand in ready\ and REPORT.md says in half a page what each model can and cannot do; or after 6 hours (print the clock every turn). Nobody answers; you decide. If STOP exists here or one folder up (look every turn), save and end: the goal is then met. PRICE: 0.5 points.
+/goal Draw, on this PC and with free models only, the same night street the owner likes from three other sides, so that he can put them beside Gemini's. Met only when SIDE-BY-SIDE.jpg and the single pictures stand in ready\ and REPORT.md says in half a page what each model can and cannot do; or after 6 hours (print the clock every turn). Nobody answers; you decide. If STOP exists here or one folder up (look every turn), save and end: the goal is then met. PRICE: 0.7 points.
 
 Save this as BRIEF.md, read it after every summary; keep NOTES.md.
 
 THE PICTURE: C:\Users\Jafar\ledger-local\look-target\night.jpg (never change it). THE THREE VIEWS, same street, same moment, same houses, shop, lamps, wet ground, light, colours and lens; only the camera has moved: (1) at the far end of the street, looking back; (2) in front of the window of MICKEY'S, three metres away; (3) inside a parked car, looking out through the windscreen. Nothing in them that is not in the first picture; nobody nearer than ten metres; no writing but the shop sign.
 
-TWO MODELS.
-A. What we have: Z-Image Turbo through stable-diffusion.cpp (Vulkan), set up on this PC in September in %USERPROFILE%\ledger-imagegen; tool and lessons in branch evening-2 of github.com/jsab258/ledger, tools/imagegen (README.md, imagegen.py). It starts from words, or from words and a picture; it cannot turn a camera, so write the views out in full. It spells badly: one sign only. It drew the September pictures.
-B. One that edits a picture and can turn the camera: Qwen-Image-Edit 2511 with the add-on "Multiple Angles" by fal (huggingface.co/fal/Qwen-Image-Edit-2511-Multiple-Angles-LoRA), as compressed files that fit this card (Radeon RX 6700, 10 GB, 62 GB memory) through the same program. Check first that model, add-on and files are Apache 2.0 or MIT and need no login; if not, or if it will not run after two honest tries, take the next best free one or say so. You may download up to 30 GB into this folder, nothing else.
+THE MODELS, looked up today; all run through stable-diffusion.cpp on Vulkan (github.com/leejet/stable-diffusion.cpp, newest release: its README lists them), which is the way on this card (Radeon RX 6700, 10 GB; 62 GB memory; no PyTorch on Windows).
+A. FLUX 3 Image Klein (Black Forest Labs, 15 October 2026, 5.6 billion numbers, compressed for 8 GB): takes up to ten pictures as reference, free below 5 million dollars a year. Give it night.jpg, and grey.jpg beside it for what the night hides.
+B. Qwen-Image-Edit 2511 with the add-on "Multiple Angles" by fal (huggingface.co/fal/Qwen-Image-Edit-2511-Multiple-Angles-LoRA), Apache 2.0: made to turn the camera on a picture.
+C. Only as a yardstick, one try a view: Z-Image Turbo, which drew September's pictures here (%USERPROFILE%\ledger-imagegen; lessons in branch evening-2 of github.com/jsab258/ledger, tools/imagegen).
+First look, half an hour at most, whether something newer or better for exactly this (same place, other camera, photographic, 10 GB) has come out; if so it takes B's or C's place. Before a download: the licence allows use for a game, no login needed. If a model will not run after two honest tries, say so and go on. You may download up to 45 GB into this folder, nothing else.
 
 For each view and model four tries at most, keep the best by eye beside night.jpg. Look at each at full size: same street? light the same? nonsense? his words against: gritty, over-sharp, rust everywhere, a soaked black road, "what year is it".
 
-READY: night-far-A.jpg, night-shop-A.jpg, night-car-A.jpg, the same with B, 2000 pixels wide or more. Copy B's or A's best of each view, only where the street is truly the same, to C:\Users\Jafar\ledger-local\look-target\more\ (make it; the job look reads it).
+READY: night-far-A.jpg, night-shop-A.jpg, night-car-A.jpg, the same with B and C, 2000 pixels wide or more. Copy the best of each view, only where the street is truly the same, to C:\Users\Jafar\ledger-local\look-target\more\ (make it; the job look reads it).
 
 THE EVENING GOES FIRST, then the look test: both use this graphics card. Prepare everything without it. Draw one picture at a time and only while less than 3 GB of the card's memory is in use by others (typeperf "\GPU Adapter Memory(*)\Dedicated Usage"); otherwise look again every five minutes with one script in the background, and end the turn. Never while ..\status.json shows outside1 or outside2 as "runs". Never close a window that is not yours.
 

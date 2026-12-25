@@ -270,6 +270,8 @@ Blueprint: 5.4.2 (night), 5.3.3 (wet street), 5.12.2, 5.12.3, 5.12.8 (how the br
 ## pictures (job 25, 25 December)
 
 His idea of 12:56 today: the new views of the night street drawn on this PC as well, "just to compare".
+**THE ORDER CHANGED at 13:03, while you were starting: read pictures\ORDER-CHANGED.txt; its model list replaces the one in your brief, everything else stands.**
+0. His word of 12:58: "check if there are better models available for my hw, september is a long time ago". Read on 25 December: gpuwerk.com and pinggy.io (both updated this month): the best open ones overall (Ming-Image 0.2, MiniMax H3) need 24 GB or more; for 8 to 12 GB both name FLUX 3 Image Klein. Qwen-Image 2.1 is better at people but only for research, so not for us.
 1. September's pictures came from Z-Image Turbo (Apache 2.0) through stable-diffusion.cpp on Vulkan, tools/imagegen in branch evening-2 of jsab258/ledger. What it did wrong then: every sign garbled but one, a cab office drawn as a delicatessen, words like "no pilasters" in the prompt brought pilasters. Say what should be there; name the subject first.
 2. Above a certain size its last step writes an empty picture on Vulkan and still reports success: see VULKAN_VAE_DIRECT_MAX_PX in imagegen.py. Look at every picture.
 3. His verdicts of 22 December: Gemini draws well, ChatGPT's own drawings are "ugly" (grit, rust, soaked road), ChatGPT relights well.
