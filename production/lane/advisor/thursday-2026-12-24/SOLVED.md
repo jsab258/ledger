@@ -266,3 +266,12 @@ The owner's idea of 12:49 today: from his picture first a film in 3D code, then 
 6. Looks took 5.3 times the planned time in this project. Biggest difference first, stop after two rounds without gain.
 7. Night in numbers: the ground under a lamp is 10 to 25 times brighter than the night between; Frank and five metres round him can always be made out.
 Blueprint: 5.4.2 (night), 5.3.3 (wet street), 5.12.2, 5.12.3, 5.12.8 (how the browser does exposure, puddles, lamp light in the air), all in lane-2026-11, production/lane/blueprint/BLUEPRINT-05-looks-sound.md; read them once, their numbers are first values. Where they and the picture differ, the picture wins and the difference stands in the report.
+
+## pictures (job 25, 25 December)
+
+His idea of 12:56 today: the new views of the night street drawn on this PC as well, "just to compare".
+1. September's pictures came from Z-Image Turbo (Apache 2.0) through stable-diffusion.cpp on Vulkan, tools/imagegen in branch evening-2 of jsab258/ledger. What it did wrong then: every sign garbled but one, a cab office drawn as a delicatessen, words like "no pilasters" in the prompt brought pilasters. Say what should be there; name the subject first.
+2. Above a certain size its last step writes an empty picture on Vulkan and still reports success: see VULKAN_VAE_DIRECT_MAX_PX in imagegen.py. Look at every picture.
+3. His verdicts of 22 December: Gemini draws well, ChatGPT's own drawings are "ugly" (grit, rust, soaked road), ChatGPT relights well.
+4. No PyTorch for this card's family on Windows (9 November): the Vulkan program is the way.
+Blueprint: 5.10 (art direction; its Hook sheet is replaced by his four pictures of 22 December), 5.4.2 (night), in lane-2026-11, production/lane/blueprint/BLUEPRINT-05-looks-sound.md.
