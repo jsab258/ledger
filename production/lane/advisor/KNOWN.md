@@ -10,7 +10,7 @@ Branch lane-2026-11 unless marked [stage] stage-1-build, [look] look-1-exp, [wip
 2. Looks of named people come from production/casting, never from BP/data/people: Ada was made with the wrong hair.
 3. How anything he knows is shown: REGIST/D12 and B06 6.1.3, 6.2 first. A table and a film at the end were refused on 24 Dec.
 4. An ending ends on its last scene; nothing after it (7 Dec).
-5. Typed talk was measured in September, with a 300-line test since 21 Nov.
+5. Live talk is his ruling since September. A substitute (typed sentences on written lines) ate 13 of 48 points on 24 Dec; live talk cost 1. Before every order: does it serve his ruling or a way round it? What does it cost in points (75 units a point, starter/tokens2.py), what does he see for it (his word 25 Dec 01:13: "properly analyze and mitigate")? The week counts half until 4 January 01:00: after that every point is worth two.
 6. Voices: the clip is the performance; our volunteers are 18 to 38 years old.
 7. A choice shows Frank's exact words, never a summary (1 Oct). 247 of 303 did not.
 8. Street sizes were measured in October, down to doors and kerbs.

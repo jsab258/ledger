@@ -1,0 +1,21 @@
+model: claude-sonnet-5-6
+effort: high
+
+/goal The starter counts what every job costs and stops a job that has used up its price. Met when the points below work on the real files of this PC, a dry test proves it, and REPORT.md stands; or after 1 hour of work. Print the clock after every turn. You decide alone. If C:\Users\Jafar\ledger-work\STOP exists (look after every turn), save, note where things stand and end: the goal is then met.
+
+Save this as BRIEF.md. First of all read ..\HOUSE-RULES.md and your block in ..\SOLVED.md. PRICE: 0.5 points of the week. HE SEES: in every summary a table, what each job has cost and what he got for it.
+
+WHY. On 24 December 48 points of the owner's weekly allowance went in fifteen hours and nobody saw where until he asked.
+
+THERE IS ..\starter\starter.mjs: a small program without Claude that Windows runs every minute; it starts the orders in ..\inbox and writes ..\status.json. And ..\starter\tokens2.py: reads the sessions' own records in C:\Users\Jafar\.claude\projects (one folder a job, helpers in subfolders) and adds up the token numbers, one record a message, the last one counting; prices per million as in its table, memory written for an hour costs double, for five minutes 1.25 times, read again a tenth.
+
+MAKE a second small program, starter\meter.mjs, called by starter.mjs every ten minutes in a process of its own, so that a fault in it can never keep the starter from its work:
+1. Count per job since its start, main session and helpers together, reading only what is new since last time (remember place and size of each file; the files are large). Only numbers, times, model names; no text of a session is ever stored or shown.
+2. Turn it into points: 75 units of that price list are one point of the week (config.json, `unitsPerPoint`, so that it can be corrected).
+3. Read `PRICE: N points` from the job's order. Write ..\COST.json and ..\COST.md: job, since when, points, price, share of helpers, share of re-reading, points in the last two hours. Total at the top.
+4. At 100 per cent of the price write the file STOP into that job's own folder with one line why, and a line into ..\log.txt. Never touch ..\STOP itself. Orders without a price are only counted. Rule 15 and new orders tell sessions to look for STOP in their own folder.
+5. Test on a copy of the folder layout with made-up records, and compare one real job with tokens2.py: less than two per cent apart. Run time under five seconds, memory under 300 MB. Keep starter.mjs as it was beside the new one (starter.before-meter.mjs); change it in one place only, and watch two starts of a minute go through before you end.
+
+HOUSE RULES. No helpers. Never open a folder named keys; never print the text of other sessions. Nothing paid, no accounts, no system installs. Push nothing.
+
+REPORT.md: half a page.

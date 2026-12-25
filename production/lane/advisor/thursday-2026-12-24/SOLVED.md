@@ -209,6 +209,12 @@ Branch lane-2026-11 unless named; BP = production/lane/blueprint.
 6. The scenes of November (production/lane/writing/stage1, scenes 01 to 04) are the owner's record: word for word. "By Christmas. He never said which." is one of them.
 7. Money in talk in words, "four pounds" (BLUEPRINT-06 6.2.4); a price card may show figures.
 
+## meter (job 23)
+
+1. The starter and why it is built as it is: ..\starter, ..\cleanup and ..\tidy hold its first days; it works without Claude, once a minute, and must never be held up.
+2. Blueprint: production/lane/blueprint/BLUEPRINT-09-machinery.md on branch lane-2026-11 (what checks run by themselves, what they may stop). A counter counts and stops; it judges nothing.
+3. Calibration of 24 December: 3,540 units between 09:14 and 00:13 were 48 points, so about 75 units a point; between readings it lay from 55 to 87. The advisor's own chat is not in it, under a tenth.
+
 ## live (job 19)
 
 Branch evening-2 for the evening, wip for the November papers (production/research/voice-latency, invented-claims, talk-providers), lane-2026-11 for the rest.
