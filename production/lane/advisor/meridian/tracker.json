@@ -1,12 +1,12 @@
 {
  "shape": 2,
  "updated": "2026-12-25T19:31+01:00",
- "headline": "The line stands at the first of six stations, the evening. The night at the window is built; two players from outside are playing it now, then it is mended once and comes to you.",
+ "headline": "The line stands at the first of six stations, the evening. The night at the window is mended; when the last player from outside is through, it comes to you.",
  "jobs": [
   {
    "where": "pc",
-   "state": "running",
-   "at": "2026-12-25T18:46",
+   "state": "done",
+   "at": "2026-12-25T21:09",
    "steps": [
     "1.1",
     "1.2",
@@ -14,7 +14,7 @@
     "1.6"
    ],
    "name": "Two players from outside",
-   "what": "One after the other they play the finished night, told nothing. The first is through: he would start another night at once, and found nothing in the town can be picked up. After the second it is mended once, then you play."
+   "what": "Both played the finished night, told nothing. Both would go on; both still found serious things: a pair of legs that stood wrong, voices without a body, doors that are only painted."
   },
   {
    "where": "pc",
@@ -25,15 +25,42 @@
     "1.3"
    ],
    "name": "The night at the window, mended once",
-   "what": "By the lists of the last three players, worst first: your own sentences misheard, things in the street that cannot be picked up, deeds nobody mentions. Then one more player from outside, with people answering live, and then you."
+   "what": "By the lists of the last three players, worst first. Nearly everything on them is mended; the second mended build is being tried on your two recorded pads. When it is through, one more player from outside starts by himself, then you play."
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "wait": "for the mended night",
+   "steps": [
+    "1.1",
+    "1.3"
+   ],
+   "name": "The last player from outside",
+   "what": "He sets people on each other and types a lot in his own words; people answer live."
   },
   {
    "where": "pc",
    "state": "running",
-   "at": "2026-12-25T12:55",
+   "at": "2026-12-25T23:01",
+   "steps": [],
+   "name": "The same street, true to size and through a whole day",
+   "what": "Shops six metres wide as we measured them, your three faults mended, and one light that follows the sun through 24 hours. You can turn the hour yourself. By tomorrow at one."
+  },
+  {
+   "where": "pc",
+   "state": "running",
+   "at": "2026-12-25T22:57",
+   "steps": [],
+   "name": "The exam of our testers",
+   "what": "Do our testers find the faults you found yourself? Four ways of testing on old builds, where we know your words. Only a way that finds about seven of ten may pass anything from then on."
+  },
+  {
+   "where": "pc",
+   "state": "done",
+   "at": "2026-12-25T21:47",
    "steps": [],
    "name": "Your night picture as a street",
-   "what": "A film in 3D code out of your picture, then the same street to walk in. The street stands; the film is made once more tonight because a shelf stood across the pavement."
+   "what": "Film and street stand, and you have walked it: nice light and mood, good street, puddles and paint; bad kerbs, the haze before the car, the light on hair."
   },
   {
    "where": "pc",
@@ -41,7 +68,7 @@
    "at": "2026-12-25T12:59",
    "steps": [],
    "name": "Pictures drawn on your PC",
-   "what": "Three of nine are drawn and sent to you. The other six come in the night, when the graphics card is free."
+   "what": "Three of nine are drawn and sit on your picture page. The other six come in the night, when the graphics card is free."
   },
   {
    "where": "pc",
@@ -355,7 +382,7 @@
       16,
       1
      ],
-     "note": "The game part has been running on your PC since 10:04; the words are being mended in the cloud."
+     "note": "Built and mended; one more player from outside, then you."
     },
     {
      "id": "1.2",
@@ -370,7 +397,7 @@
       1
      ],
      "yes": true,
-     "note": "People and voices run side by side on your PC."
+     "note": "All eleven speak with the voices you chose. Brenda does not look like her sheet yet."
     },
     {
      "id": "1.5",
@@ -426,7 +453,7 @@
       0,
       1
      ],
-     "note": "Its job waits for the night at the window."
+     "note": "Goes with the night at the window."
     },
     {
      "id": "1.4",
@@ -748,7 +775,7 @@
       11,
       2
      ],
-     "note": "Moved to the front on your word: its own job, beside the evening. It waits on your PC."
+     "note": "In a yard of its own, on your word of tonight. Starts on Monday after one."
     },
     {
      "id": "3.1",
@@ -1440,12 +1467,12 @@
  ],
  "needs": [
   {
-   "text": "The plan to the finished prototype: is this the way, yes or no? And do guns wait for step 5? Both questions are in our chat.",
-   "url": "https://claude.ai/",
-   "link_text": "Open the chat"
+   "text": "On Monday before one: the first step of the plan on one screen, with everything still open beside it. You say go or no. Until then nothing of the plan is built.",
+   "url": "https://claude.ai/artifact/De1LJDkuYpYt1ChKCVezM7",
+   "link_text": "Open the plan"
   }
  ],
- "coming": "The night at the window comes to you when it is mended, tomorrow morning if the night goes well. On Sunday 3 January your friends play the whole evening.",
+ "coming": "The night at the window tomorrow, when the last player is through. The street by day tomorrow at one. Guns start on Monday after one. On Sunday 3 January your friends play the whole evening.",
  "play": {
   "name": "The joined game, with the evening street",
   "text": "Drive and walk the block from five in the afternoon to the next morning. Break the glass at Rita's and take the watch, walk into Mickey's office, crash, listen to the street. Frank, Sheila, Ron, Darren and Constable Haigh are in it.",
