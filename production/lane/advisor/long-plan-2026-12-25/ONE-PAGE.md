@@ -4,7 +4,7 @@
 
 **Why this one.** A small test town ran the same week of five crimes in several ways, each read blind, 1 to 10 for "I want the next day". People who only know things and say so: 3 to 7. People who do something about it: 6 to 8. The best one came from rules alone: you let one man's debt go, paid a glazier and a blackmailer, and on Sunday the rent was short. All readers put it first.
 
-**What it beat.** Seven other ways. Demos joined later don't know each other. Everything at once ends like November. Rules first is the gossip simulator you refused. Writing all by hand can't cover every crime against anybody.
+**What it beat.** Seven ways. Demos joined later don't know each other. Everything at once ends like November. Rules first is the gossip simulator you refused. Writing all by hand can't cover every crime against anybody.
 
 **How it's made.** Rules by many small sessions, a program checks them. What eye and hand must judge: one long run each, like the driving. What people say is written for each person. Every week is read as text before it is built.
 
@@ -21,11 +21,11 @@
 
 **AAA.** 22 things must be AAA here, from driving to jobs, voices and consequences. Faces, clothes and houses wait for Unreal.
 
-**If it goes wrong.** A few numbers every evening. Two bad ones: nothing new until it's mended. Each step has a price; at its limit you decide.
+**If it goes wrong.** A few numbers every evening. Two bad ones: nothing new until mended. Each step has a price; at its limit you decide.
 
-**The price (guess).** Steps 1 to 3: next week and 8 to 12 full weeks from January. All nine: 21 to 29 weeks; at our worst overrun far more than 2027 has. A smaller version, same depth, takes 17 to 24. After the first part of step 1 I know better.
+**The price (guess).** Steps 1 to 3: next week and 8 to 13 full weeks from January. All nine: 22 to 30 weeks; if we overrun as we used to, 73, far more than 2027 has. Two smaller shapes lie ready. After the first part of step 1 I know better.
 
-**What I don't know.** Whether our people can push an envelope across a table so that it looks right: our weakest spot, so it comes first. Whether what grips as text grips in the hand. Whether the chase is fun; so far only programs have driven it.
+**What I don't know.** Whether our people can push an envelope across a table so that it looks right: our weakest spot, so it comes first. Whether what grips as text grips in the hand. Whether the chase is fun; only programs have driven it so far.
 
 **Yours to decide**
 1. The way: yes or no.

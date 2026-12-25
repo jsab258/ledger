@@ -87,6 +87,8 @@ for r in R:
     if m and not r['item'] and r['step'] not in('out','9'):
         if m['item'] in('LAW','STANDS','WHY'): r['reason']=r['reason'] or m['note']
         else: r['item']=m['item']; r['step']=m['item'].split('.')[0]
+for r in R:
+    if r['step']=='9' and not r['reason']: r['reason']="Unreal's own or feeds it (see the part of the same name)"
 for r in R: r['begun']=BEGUN.get(r['id'].split('+')[0],'')
 # LANE: which line of the step's work makes it; PRICE: points that line has in that step (PLAN 9). A row in a line without points stops the program.
 LN=[('mending',r'^[YZ]\d'),('the whole',r'^(X2\.19b|7\.(?!8)|GD-|CLK|RT-04$|RT-18$|FIT-F1[356]|FIT-F32|RT2-2[01]$|G24$|G27$|G28$|G29$|G3|TP-07|INV-33|X5\.1[78]|X5\.2|C13)'),

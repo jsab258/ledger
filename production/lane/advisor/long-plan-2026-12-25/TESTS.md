@@ -1,4 +1,4 @@
-# Step 5: what must be true for each way, and what the tests said (25 December, 12:41 to 14:46)
+# Step 5: what must be true for each way, and what the tests said (25 December, 12:41 to 14:58)
 
 All trials ran in a scratch copy outside the game. Marks are blind: the readers knew neither who wrote what nor what we hoped for. One reader family (Claude), small numbers: they show large differences, not small ones.
 
@@ -84,6 +84,18 @@ Asked where two or more of their deeds had met, all three named it unprompted by
 **12. Can the evening he plays have a next day?** (trial-lift/day/DAY.md, day.txt, asked by critics C1, D1 and D2.) In a scratch copy, 25 minutes. 66 lines carry the whole record over midnight, 214 let people push a matter by temper (no person named), 91 lines of data, 77 lines changed in ten old files. All 270 guarded Wednesdays stay the same to the letter. 60 pairs of evenings: a window led to a matter in 22 of 31, in the other nine nobody could name him or it was squared; without window and blow never; nobody in two places, no line twice, 6,476 things held and each with a way back to eyes or ears; a lie held on Thursday and came undone on Friday, unwritten. A third evening ran 59 times of 60. What it runs into is silence: 27 written lines instead of 82, 328 of 345 minutes in pauses of over half an hour; 97 hours read at 242 places, 158 once-only marks (97 must be forgotten), 881 lines that know the window only as tonight's. **Its judgement: move the rules into a frame for days, keep Wednesday as the first of them** (five to ten times this work, guess), and write 600 to 800 lines for ordinary days. Beyond that carrying the evening on by hand costs the same again for every day.
 
 **13. Does the tenth deed still cost?** (trial-week/one-ten*.mjs, asked by critic E2.) Trial 11b's evening, played with one to ten deeds; the loss counted as money, men, matters sold and the rent (my weights, a guess). With the rule "three hot, the rest settled small": one deed 115, four 200, ten 200: a spree is free after the fourth. With small settlements that add up: 245. With no cheap way out, only waiting: six 260, seven 320, ten 345. So the first rule was wrong and is gone from the plan.
+
+**14. Seven weeks as sums** (trial-week/weeks7.mjs, asked by critics F1 and F2). No places, no words: 44 tempers, one purse, his men, two heads a day, two evenings a week for the story; 300 runs each, weights mine. Old rule: a fixed forty pounds, each waits alone. New rule: who has waited more than two days or lives in the same street comes together with the others; the demand is measured by what Frank is worth.
+
+| | Longest wait, days | Never answered | Story evenings lost | Heads another matter changed | in week 7, earning well |
+|---|---|---|---|---|---|
+| 3 deeds a week, old / new | 2.4 / 2.8 | 0.8 / 0.8 | 2.5 / 0 | 25 / 28 of 100 | 30 / 31 |
+| 10 | 5.0 / 3.8 | 4.2 / 3.4 | 8.6 / 0 | 58 / 59 | 60 / 57 |
+| 20 | 20.2 / 4.0 | 48.3 / 8.2 | 13.3 / 0 | 66 / 82 | 69 / 81 |
+
+A spree of twelve deeds on one evening, what each one adds under the new rule: 30 29 36 35 31 25 23 19 19 17 12 16. In trial 13's small town the tenth had added nothing. So the queue empties, a spree stays dear, and matters still cross when he earns well. A model of a model: 1.1 a must show the same on the real rules.
+
+*To trial 11, two Franks:* the same week with a Frank who brings the car back, leans on the blackmailer and goes to the others first differs from the paying one in 28 of 46 entries, and he can pay the rent; refusing and staying away part too little from each other (12 of 50), a fault to mend.
 
 ## B. The ways, and what the tests do to them
 

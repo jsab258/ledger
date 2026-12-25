@@ -133,7 +133,7 @@ blueprint,4.2.1,Ferry landing and quay,3,3.7,places and things,,both,
 blueprint,4.2.2,"Old Basin, fish dock, cold stores",6,6.8,places and things,,both,
 blueprint,4.2.3,"Dock gate, customs, Harbour Board",6,6.2,places and things,,both,
 blueprint,4.2.4,The water's edge,3,3.7,places and things,,rule,
-blueprint,4.3.1,Mickey's office and yard,3,3.2,places and things,,both,
+blueprint,4.3.1,Mickey's office and yard,3,3.7,places and things,,both,
 blueprint,4.3.2,The flat above,3,3.7,places and things,,both,
 blueprint,4.3.3,Shops and workplaces,3,3.7,places and things,3,both,
 blueprint,4.3.4,Homes,6,6.2,places and things,2,both,
@@ -450,7 +450,7 @@ blueprint,8.11.2,Fixed step and job queue,1,1.1c,screens and comfort,,rule,
 blueprint,8.11.3,Browser save format,1,1.1c,screens and comfort,,rule,
 blueprint,8.12.1,What runs where,1,1.2d,screens and comfort,,rule,
 blueprint,8.12.2,How one line flows,2,2.5c,screens and comfort,,rule,
-blueprint,8.12.3,"Watermark, consent and notices",9,9,,,rule,
+blueprint,8.12.3,"Watermark, consent and notices",9,9,,,rule,Unreal's own or feeds it (see the part of the same name)
 blueprint,9.1,Kiln,9,,,,,clothes tool and art pipeline: feeds Unreal
 blueprint,9.1.1,Drape,9,,,,,clothes tool and art pipeline: feeds Unreal
 blueprint,9.1.2,Kiln-to-game adapter,9,,,,,clothes tool and art pipeline: feeds Unreal
@@ -585,14 +585,14 @@ building list,1.4.5,Reaching the witness,2,2.4,contests,,,
 building list,1.6.8,Using the world,1,1.2a,contests,,,
 building list,1.6.14,Damage by hand,2,2.4,contests,,,
 building list,3.6.8,How the player speaks,1,stands,talk and sound,,,
-building list,4.3.1,Mickey's office and yard,3,3.2,places and things,,,
+building list,4.3.1,Mickey's office and yard,3,3.7,places and things,,,
 building list,5.4.2,Night lighting,1,1.3b,places and things,,,
 building list,5.5.5,Car sound,2,2.1a,talk and sound,,,
-building list,5.10,Art direction and look reference,9,,,,,
-building list,5.11.1,Sources,9,,,,,
-building list,5.11.2,The teardowns side by side,9,,,,,
-building list,5.11.3,How clothes and faces are built,9,,,,,
-building list,5.11.4,The standards,9,,,,,
+building list,5.10,Art direction and look reference,9,,,,,Unreal's own or feeds it (see the part of the same name)
+building list,5.11.1,Sources,9,,,,,Unreal's own or feeds it (see the part of the same name)
+building list,5.11.2,The teardowns side by side,9,,,,,Unreal's own or feeds it (see the part of the same name)
+building list,5.11.3,How clothes and faces are built,9,,,,,Unreal's own or feeds it (see the part of the same name)
+building list,5.11.4,The standards,9,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,6.1.1,The prompt,1,stands,screens and comfort,,,
 building list,6.7,Talk screen,1,stands,talk and sound,,,
 building list,7.13,The game clock,1,1.1c,the whole,,,
@@ -616,10 +616,10 @@ building list,5.12.9,"What is left out of Saltline, and why",out,out,,,,"a list 
 building list,X1.1a,"joining rules and picture for the night: nine places, clock, eleven choices on the pad, talk, sleep, morning. ",1,1.1f,rules,,,
 building list,Y1.1,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",1,,mending,,,trying it and mending: part of every step
 building list,3.2.6,One complete person,2,2.5a,people and words,,,
-building list,5.1.1,Faces,9,,,1,,
-building list,5.1.2,Bodies,9,,,1,,
-building list,5.1.3,Hair,9,,,,,
-building list,5.1.4,Clothes,9,,,,,
+building list,5.1.1,Faces,9,,,1,,Unreal's own or feeds it (see the part of the same name)
+building list,5.1.2,Bodies,9,,,1,,Unreal's own or feeds it (see the part of the same name)
+building list,5.1.3,Hair,9,,,,,Unreal's own or feeds it (see the part of the same name)
+building list,5.1.4,Clothes,9,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,5.6.1,Cast voices,7,7.3,talk and sound,1,,
 building list,5.6.2,Voice generation and watermark,1,1.2d,talk and sound,,,
 building list,X1.2a,"Ada, Peart, Rita, Jason, Danny, Brenda, Pauline",1,1.1b,talk and sound,,,
@@ -649,11 +649,11 @@ building list,X1.4c,"what Danny, Ron and the town make of it, three ways (scene 
 building list,Z1.4,trying it with fresh players and mending what they name,1,,mending,,,trying it and mending: part of every step
 building list,X1.4d,his friends play the evening on his PC; what they say is mended,1,,contests,,,step 0: his friends on 3 January
 building list,Y1.4,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",1,,mending,,,trying it and mending: part of every step
-building list,X1.5a,"Frank from half a metre to three: skin, eyes, a living face, hands, shoes, stubble",9,9,,,,
+building list,X1.5a,"Frank from half a metre to three: skin, eyes, a living face, hands, shoes, stubble",9,9,,,,Unreal's own or feeds it (see the part of the same name)
 building list,Y1.5,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",1,,mending,,,trying it and mending: part of every step
-building list,X1.6a,"Kiln: Frank's jacket, the constable's tunic, Ada's cardigan, Rita's blouse and skirt, Danny's leather jacket, ",9,,,,,
+building list,X1.6a,"Kiln: Frank's jacket, the constable's tunic, Ada's cardigan, Rita's blouse and skirt, Danny's leather jacket, ",9,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,Y1.6,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",1,,mending,,,trying it and mending: part of every step
-building list,5.2.1,Locomotion,9,,,1,,
+building list,5.2.1,Locomotion,9,,,1,,Unreal's own or feeds it (see the part of the same name)
 building list,X1.7a,"twenty people on the evening street, livelier movement, the sound of a street at night",1,1.3b,screens and comfort,,,
 building list,Y1.7,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",1,,mending,,,trying it and mending: part of every step
 building list,4.1.4,The soft edge,2,2.9,places and things,,,
@@ -663,7 +663,7 @@ building list,TP-06.3,Budget: draw calls and triangles,1,,screens and comfort,,,
 building list,TP-06.4,Budget: load times,1,,screens and comfort,,,a rule every piece obeys; a nightly check or reader holds it (1.1c)
 building list,data/map.json,"Roads (15), plots (187), doors (201), name plates (20), lamp columns (93), quay edges, ladders, phone boxes, c",1,,places and things,,,exists and is used
 building list,5.12.7,Quality presets and dynamic resolution,8,8.1,bodies,,,
-building list,8.1.2,Streaming and loading,9,,,,,
+building list,8.1.2,Streaming and loading,9,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,X2.1a,streets that load as he drives: never tried in any build of ours,2,2.9,contests,,,
 building list,X2.1c,"the six roads of the 1,528 metre loop in plain houses",2,2.9,contests,,,
 building list,X2.1d,the joined game takes its town from our map and no longer from its own block,2,2.9,contests,,,
@@ -790,7 +790,7 @@ building list,3.6.4,Crowd lines by situation,2,2.5b,talk and sound,,,
 building list,FIT-F19,Enough shared-line situations live each hour,2,2.5b,talk and sound,,,
 building list,FIT-L01,"60 street lines for the 12 people seen most, 30 for the rest",2,2.5b,talk and sound,,,
 building list,5.1.5,Crowd variety,6,6.8,bodies,,,
-building list,5.2.5,Crowd and idle animation,9,,,1,,
+building list,5.2.5,Crowd and idle animation,9,,,1,,Unreal's own or feeds it (see the part of the same name)
 building list,5.2.6,Body language of knowing,1,1.1d,bodies,,,
 building list,6.9,Finding the way,3,3.3,screens and comfort,,,
 building list,INV-03,Regulars (the thirty),3,3.16,people and words,,,
@@ -815,7 +815,7 @@ building list,2.2.6,Ground rules and trespass,2,2.3a,rules,,,
 building list,2.7.5,"Purses, tills and shops",3,3.2,rules,,,
 building list,FIT-G8,Prices of what money buys,3,3.2,rules,,,
 building list,4.3.3,Shops and workplaces,3,3.7,places and things,3,,
-building list,5.2.3,Interaction animation,9,,,1,,
+building list,5.2.3,Interaction animation,9,,,1,,Unreal's own or feeds it (see the part of the same name)
 building list,data/rooms.json,"63 rooms (24 in named places, 17 break-in, 5 rival-base) with locks, prompts, reverb; Complete; six rooms lack",2,,places and things,,,exists and is used
 building list,data/places.json,"77 places with hours, 3 fronts, 3 ranks, 3 accounts, 10 hold-ups, bank courier; Complete; no early-closing day",1,,places and things,,,exists and is used
 building list,Z2.7,trying it with fresh players and mending what they name,3,,mending,,,trying it and mending: part of every step
@@ -904,9 +904,9 @@ building list,8.8,Runtime content guards,2,2.5c,talk and sound,,,
 building list,RT-15,Live-talk abuse and off-limits input,2,2.5c,talk and sound,,,
 building list,8.12.1,What runs where,1,1.2d,screens and comfort,,,
 building list,8.12.2,How one line flows,2,2.5c,screens and comfort,,,
-building list,8.12.3,"Watermark, consent and notices",9,9,,,,
+building list,8.12.3,"Watermark, consent and notices",9,9,,,,Unreal's own or feeds it (see the part of the same name)
 building list,9.8,Talk bench,8,8.3,talk and sound,,,
-building list,10.11,Player data and privacy,9,,,,,
+building list,10.11,Player data and privacy,9,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,INV-30,Live talk sheets,2,2.5c,people and words,,,
 building list,TP-10.1,Live voices hookup,2,2.5c,screens and comfort,,,
 building list,TP-10.2,Live voices delay budget,2,2.5c,screens and comfort,,,
@@ -952,7 +952,7 @@ building list,4.1.1,Quay Street,1,stands,places and things,,,
 building list,4.4,Props and street furniture,6,6.1,places and things,,,
 building list,4.9,1990 detail,6,6.1,places and things,,,
 building list,5.3.2,Materials and grime,1,1.3b,places and things,,,
-building list,5.3.4,Shop glass and windows,9,,,,,
+building list,5.3.4,Shop glass and windows,9,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,5.5.3,Street beds and states,1,1.3b,talk and sound,,,
 building list,INV-29,Sounds,1,1.3b,people and words,,,
 building list,data/sounds.json,"97 manifest files and 16 step files (117 sounds), mixes, footsteps, reverb for eight room kinds, Cutter FM rad",1,,rules,,,exists and is used
@@ -977,7 +977,7 @@ building list,X2.14c,"the bright spell after rain, and the three pictures the lo
 building list,1.2.1+2,"wet roads that slip, a cold start, an engine that ticks as it cools",2,2.1b,contests,,,
 building list,Y2.14,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,trying it and mending: part of every step
 building list,4.10,Pubs without drink and the closed school,6,6.2,places and things,,,
-building list,5.3.1,Building kits,9,,,,,
+building list,5.3.1,Building kits,9,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,5.12.5,"Grime, contact darkening and world-space variation",1,1.3b,bodies,,,
 building list,Z2.15,trying it with fresh players and mending what they name,3,,mending,,,trying it and mending: part of every step
 building list,Y2.15,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,trying it and mending: part of every step
@@ -994,15 +994,15 @@ building list,4.2.3,"Dock gate, customs, Harbour Board",6,6.2,places and things,
 building list,X2.17a,"garage, net loft, Harbour Board, cold store, warehouse offices",6,6.2,places and things,,,
 building list,Z2.17,trying it with fresh players and mending what they name,3,,mending,,,trying it and mending: part of every step
 building list,Y2.17,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,trying it and mending: part of every step
-building list,5.2.4,Faces and mouths,9,,,1,,
-building list,5.2.9,Live-talk faces,9,,,2,,
+building list,5.2.4,Faces and mouths,9,,,1,,Unreal's own or feeds it (see the part of the same name)
+building list,5.2.9,Live-talk faces,9,,,2,,Unreal's own or feeds it (see the part of the same name)
 building list,5.5.7,The mix,1,1.3b,talk and sound,,,
 building list,X2.18a,"a voice for each of the twenty-five, and mouths that fit",2,2.5b,places and things,,,
 building list,X2.18c,the fares speak,6,6.9,places and things,,,
 building list,Z2.18,trying it with fresh players and mending what they name,3,,mending,,,trying it and mending: part of every step
 building list,Y2.18,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,trying it and mending: part of every step
 building list,8.10,Collision and physics,1,1.1c,screens and comfort,,,
-building list,8.1.1,"Frame, memory and crowd budget",9,,,,,
+building list,8.1.1,"Frame, memory and crowd budget",9,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,X2.19a,"four strangers play a free day, what two of them name is mended; 60 pictures a second everywhere",2,2.10,places and things,,,
 building list,X2.19b,"the 126 small basics of the checklist, run once: camera in narrow rooms, a pad pulled out, a save that cannot ",8,8.1,the whole,,,
 building list,Y2.19,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,trying it and mending: part of every step
@@ -1013,7 +1013,7 @@ building list,X2.15b,thirteen more who live there,6,6.3,places and things,,,
 building list,X2.21b,"their routines, homes and names on the doors",6,6.3,places and things,,,
 building list,Y2.21,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,trying it and mending: part of every step
 building list,CS-08,"Grabs, holds and the ground",2,2.2b,contests,,,
-building list,5.2.7,Clip sourcing and cleanup,9,,,,,
+building list,5.2.7,Clip sourcing and cleanup,9,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,9.9,Feel measurement,1,stands,rules,,,
 building list,CS-08,"Grabs, holds and the ground",2,2.2b,contests,,,
 building list,Z3.1,trying it with fresh players and mending what they name,5,,mending,,,trying it and mending: part of every step
@@ -1078,8 +1078,8 @@ building list,RT-11,Hidden damage and injury states,2,2.2a,contests,,,
 building list,2.5.3,Crowd reaction to a deed,2,2.8,rules,,,
 building list,RT2-02,Attacking the police,4,4.4,rules,,,
 building list,4.3.8,Where a beaten Frank wakes,3,3.11,places and things,,,
-building list,5.2.2,Fight animation,9,,,,,
-building list,5.2.8,Physical reactions and falls,9,,,1,,
+building list,5.2.2,Fight animation,9,,,,,Unreal's own or feeds it (see the part of the same name)
+building list,5.2.8,Physical reactions and falls,9,,,1,,Unreal's own or feeds it (see the part of the same name)
 building list,5.5.6,Fight sound,2,2.2a,talk and sound,,,
 building list,GV-06,How a deed is told: restraint and cruelty,2,2.7,bodies,,,
 building list,5.9,Effects,1,1.3b,places and things,,,
@@ -1464,7 +1464,7 @@ building list,7.7,"Rising in position, felt",6,6.6,the whole,,,
 building list,7.16,Pastimes,6,6.6,the whole,,,
 building list,D33,A quiet Frank past Nowak,5,5.1,people and words,,,
 building list,INV-17,Jobs,6,6.4,people and words,,,
-building list,INV-27,Clothes,9,,,,,
+building list,INV-27,Clothes,9,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,SM-09,SM-09 The street reads your rise,5,5.1,rules,,,
 building list,Z5.8,trying it with fresh players and mending what they name,8,,mending,,,trying it and mending: part of every step
 building list,Y5.8,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",8,,mending,,,trying it and mending: part of every step
@@ -1611,37 +1611,37 @@ building list,Y5.21,"what he names after playing it is mended; the step is joine
 building list,INV-04,Minor named people,6,6.3,people and words,,,
 building list,X5.22b,"their places, hours and lines",6,6.3,the whole,,,
 building list,Y5.22,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",8,,mending,,,trying it and mending: part of every step
-building list,X6.1a,"Rita's window, the street before it and Frank, by night, in Unreal 5.9",9,,,,,
-building list,9.4,Prototype to Unreal port,9,,,,,
+building list,X6.1a,"Rita's window, the street before it and Frank, by night, in Unreal 5.9",9,,,,,Unreal's own or feeds it (see the part of the same name)
+building list,9.4,Prototype to Unreal port,9,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,4.5.2,Parked cars,2,2.1a,places and things,,,
-building list,9.1,Kiln,9,,,,,
-building list,9.1.1,Drape,9,,,,,
-building list,9.1.2,Kiln-to-game adapter,9,,,,,
-building list,9.1.3,"Garment mesh chain (weld, retopology, layout, bake)",9,,,,,
-building list,9.1.4,Skinning and pose tests,9,,,,,
-building list,9.1.5,Import to Unreal,9,,,,,
-building list,9.1.6,Packaged wear film and gate,9,,,,,
-building list,9.1.7,Bend-back for posed bodies,9,,,,,
-building list,9.1.8,"Cloth hand-off in game (Chaos, for skirts)",9,,,,,
-building list,9.2,Art pipeline,9,,,,,
+building list,9.1,Kiln,9,,,,,Unreal's own or feeds it (see the part of the same name)
+building list,9.1.1,Drape,9,,,,,Unreal's own or feeds it (see the part of the same name)
+building list,9.1.2,Kiln-to-game adapter,9,,,,,Unreal's own or feeds it (see the part of the same name)
+building list,9.1.3,"Garment mesh chain (weld, retopology, layout, bake)",9,,,,,Unreal's own or feeds it (see the part of the same name)
+building list,9.1.4,Skinning and pose tests,9,,,,,Unreal's own or feeds it (see the part of the same name)
+building list,9.1.5,Import to Unreal,9,,,,,Unreal's own or feeds it (see the part of the same name)
+building list,9.1.6,Packaged wear film and gate,9,,,,,Unreal's own or feeds it (see the part of the same name)
+building list,9.1.7,Bend-back for posed bodies,9,,,,,Unreal's own or feeds it (see the part of the same name)
+building list,9.1.8,"Cloth hand-off in game (Chaos, for skirts)",9,,,,,Unreal's own or feeds it (see the part of the same name)
+building list,9.2,Art pipeline,9,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,6.8,Photo mode,8,8.1,screens and comfort,,,
 building list,GV-05,Bugs at release,8,8.3,screens and comfort,,,
 building list,AX-08,Accessibility features listed in game and on the store page,8,8.1,screens and comfort,,,
-building list,10.4,Credits and notices,9,,,,,
-building list,10.5,Release testing,9,,,,,
-building list,8.1.3,Player PCs and shader stutter,9,,,,,
+building list,10.4,Credits and notices,9,,,,,Unreal's own or feeds it (see the part of the same name)
+building list,10.5,Release testing,9,,,,,Unreal's own or feeds it (see the part of the same name)
+building list,8.1.3,Player PCs and shader stutter,9,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,8.2.1,Crash and bug reporting,8,8.3,screens and comfort,,,
 building list,8.3.1,PC display options,8,8.1,screens and comfort,,,
-building list,8.5,Install and launch,9,,,,,
+building list,8.5,Install and launch,9,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,8.7,Local models on the card,8,8.3,screens and comfort,,,
-building list,10.1,Release build,9,,,,,
-building list,10.2,"Store, rating and disclosure",9,,,,,
+building list,10.1,Release build,9,,,,,Unreal's own or feeds it (see the part of the same name)
+building list,10.2,"Store, rating and disclosure",9,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,10.3,Friends' builds,8,8.3,screens and comfort,,,
-building list,10.7,"Platform account, cloud saves and achievements",9,,,,,
-building list,10.8,"Trailer, key art and store capsule",9,,,,,
-building list,10.9,Player support and community,9,,,,,
-building list,10.10,Legal and company admin,9,,,,,
-building list,10.12,"Demo, price and wishlists",9,,,,,
+building list,10.7,"Platform account, cloud saves and achievements",9,,,,,Unreal's own or feeds it (see the part of the same name)
+building list,10.8,"Trailer, key art and store capsule",9,,,,,Unreal's own or feeds it (see the part of the same name)
+building list,10.9,Player support and community,9,,,,,Unreal's own or feeds it (see the part of the same name)
+building list,10.10,Legal and company admin,9,,,,,Unreal's own or feeds it (see the part of the same name)
+building list,10.12,"Demo, price and wishlists",9,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,OUT-01,Several playable leads,out,,,,,left out by canon or his ruling; kept as a rule that a check holds
 building list,OUT-02,First-person view,out,,,,,"left out by canon, but the view from the seat stands in the joined game and he praised it: his word is owed"
 building list,OUT-03,Online or multiplayer,out,,,,,left out by canon or his ruling; kept as a rule that a check holds
@@ -1665,5 +1665,5 @@ building list,6.11.1,"The Labs menu, drills, reset and notes",2,2.10,screens and
 building list,6.11.2,Walking and camera,2,2.10,screens and comfort,,,
 building list,6.11.3,The driving yard,2,2.10,screens and comfort,,,
 building list,RT-09,"Frank's line against women, over-sixties and the priest",2,2.2a,contests,,,
-building list,10.6,After release,9,,,,,
-building list,GD-06,Mods and community content,9,,,,,
+building list,10.6,After release,9,,,,,Unreal's own or feeds it (see the part of the same name)
+building list,GD-06,Mods and community content,9,,,,,Unreal's own or feeds it (see the part of the same name)
