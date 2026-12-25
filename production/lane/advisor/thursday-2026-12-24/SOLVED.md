@@ -289,3 +289,14 @@ Takes over the night at the window from "evening". Block "evening" above binds y
 6. Not to be touched, because players loved it: the list "Not to be touched" in NOTES.md, and from outside1: the constable's notebook and the blood on the cuff, the three faces after the crash, handing over the watch, Rita's boards, Ron's flowers, Ada getting up when he knocks, the last pages and the paper.
 7. Buttons: BP/data/verbs.json and controls/CHANGE-2026-12-25.md; L3 runs only while it is held.
 Blueprint: 1.6.8, 2.4.4, 3.6.5, 3.6.6, 6.5, 7.12, in lane-2026-11, production/lane/blueprint.
+
+## exam (job 27, 25 December)
+
+His word of 22:52 today: a one-shot "means nothing if playtesting is bad and passes slop". What we already know:
+1. Two different failures (after-play-2026-12-22/TESTERS-WHY-2026-12-22.md): half of his faults were reported and overruled or left as "known"; the other half can only be felt in the hand or seen in motion, and our players looked at stills and typed whole seconds of stick.
+2. Proposed that day and never done: this exam; hands apart from the head (a small program steers like a thumb, late and with noise, the AI decides where to go and watches running film); two laws checked in every second (nothing changes that the player did not ask for; what is drawn agrees with what happens); the builder may not close a complaint.
+3. Never ask a lab "would you play an hour": ten minutes looking for faults, how bad is each, would you accept it in the best game on the market.
+4. Judges of pictures differ by about three marks in a hundred on the same picture; asked for a mark they talk about the whole and pass over single things. Tonight's judges named the walker, fish, doors and the cafe, not the kerbs and not the light on the hair.
+5. Papers of ours: production/research, AI-PLAYTESTING-METHODS-2026-11-20.md and EXPERIENCE-BOTS-v2 (find them by name); others found agents name 6.6 to 42.3 of 100 planted oddities in 3D worlds, people 83.4.
+6. Readers of text show large differences and not small ones (long-plan-2026-12-25/TESTS.md, top).
+Blueprint: 9.5 (testers), in lane-2026-11, production/lane/blueprint/BLUEPRINT-09-machinery.md.

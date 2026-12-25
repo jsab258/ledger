@@ -1,0 +1,20 @@
+model: claude-opus-5-6
+effort: high
+
+/goal Find a way of testing our games that sees what the owner sees. Met only when METHOD.md (one page: who looks, at what, how, with each order word for word), SCORES.md and REPORT.md (half a page, plain words) stand and the final exam below has been sat once by the best way and its result written down, good or bad; or at 09:00, or at 3 points (..\COST.md). Print the clock every turn. STOP here or one folder up: save, note, end. Nobody answers; you decide.
+
+WHY. LEDGER is a third-person crime game made by AI for one man. AI players and judges tried every build before he did, and in ten minutes he found what they had not: 22 December, 14 players, four of his eight faults seen by none, others reported and waved through; today ten rounds of judges on the look test and not one word about two of the three things he named first. "It means nothing if playtesting is bad and passes slop." This exam was proposed on 22 December and never held.
+
+You are the examiner. Read block "exam" in ..\SOLVED.md and ..\PLAYERS.md, then github.com/jsab258/ledger, branch lane-2026-11: production/lane/advisor/after-play-2026-12-22 (PLAY-NOTES.md, TESTERS-WHY), and our papers on AI playtesting that block "exam" in ..\SOLVED.md names. Make KEY.md: every fault and every praise of his, with build, words and kind (seen in a still, seen in motion, felt in the hand, understood). KEY never reaches anybody who sits the exam: they get a folder of their own with the build or its film, nothing else, and are told only what the game wants to be.
+
+THE MATERIAL
+- To learn on: the driving he played (..\old\driving\builds\played-22-dec, films in ..\old\driving) and the look test (..\look; his words and six pictures of his in ..\look\owner).
+- Sealed until the end, for the final only: the night of 24 December (..\window\builds, the one with tonight3 in its name; his words in PLAYERS.md, row 24 December 21:37) and what he said on 23 December about movement and street (..\old\movement, ..\old\place).
+
+TRY several ways that differ in kind, cheapest first, films and stills before new playing. Count for each: his faults found unasked, how high they stood in the list, things he praised called bad, price. What found a fault, what could never have found it? Keep what works, join it, drop the rest. A way may use programs, crops, comparison with photographs or the best games, several fresh eyes, a hand that steers like a thumb: your choice, and look up how others do it (web), an hour at most.
+
+PASS: seven of ten of his faults over everything, at least half in each kind, in the final. If no way gets there, say so plainly: then nobody of ours may write "passed" any more, only "tried, these faults known", and METHOD.md says what our testers are blind to.
+
+SECOND EXAM, for readers of text: the same repository, production/lane/advisor/long-plan-2026-12-25/trial-week, holds weeks of a town told as text and what readers said. Plant ten faults in a copy of the best week (somebody in two places, somebody who knows what he cannot, a threat nobody carries out, the same scene twice, a dead day, a deed nobody answers and the like), fresh readers told nothing, same counting, same pass line: seven of ten, and the dull week last.
+
+HOUSE. Three helpers at most, fresh ones for every sitting. One game window on this PC: none while ..\status.json shows mend, outside3 or light as "runs" or a visible game window stands open; between 01:00 and 07:00 is a good time. Change nothing outside this folder. 15 GB free on C:, 5 GB of memory. Stop only your own programs, by number. Never open a folder named keys. Nothing paid, no installs but npm and pip packages. Push nothing.
