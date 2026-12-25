@@ -613,7 +613,7 @@ building list,data/content-words.json,"88 gate patterns, prototype-banned words,
 building list,SM-02,SM-02 The walk to the phone box,1,1.1f,rules,,,,"He sees the witness walk 60 metres to the Quay Street phone box at night, stops her with ""Oi!"", then talks, pays or threatens.",,,,
 building list,SM-03,"SM-03 ""Nobody saw."" then ""Ada knows.""",1,1.1f,rules,,,,"He sees the Ledger write ""Nobody saw."", then strike it through for ""Ada knows."" within 3 seconds of Ada seeing him.",,,,
 building list,5.12.9,"What is left out of Saltline, and why",out,out,,,,,,,,,"a list of what is left out, or replaced since"
-building list,X1.1a,"joining rules and picture for the night: nine places, clock, eleven choices on the pad, talk, sleep, morning. ",1,1.1f,rules,,,,"He does the whole night by pad, from Wednesday 17:00 to Thursday morning: nine places, eleven choices, talk and sleep, without a break.",,,,
+building list,X1.1a,"joining rules and picture for the night: nine places, clock, eleven choices on the pad, talk, sleep, morning. ",1,1.1f,rules,,,,"He does the whole night by pad, from Wednesday seven in the evening to Thursday nine: nine places, talk and sleep, without a break.",,,,
 building list,Y1.1,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",1,,mending,,,,,,,,trying it and mending: part of every step
 building list,3.2.6,One complete person,2,2.5a,people and words,,,Hook sheet and KCD2 frames,,,,,
 building list,5.1.1,Faces,9,,,1,,,,,,,Unreal's own or feeds it (see the part of the same name)
@@ -639,7 +639,7 @@ building list,7.2,An evening,1,1.1f,the whole,,,,"He sees Frank do a watched job
 building list,7.11,Waiting and time skips,3,3.11,the whole,,,Shenmue II arrival wake,,,,,
 building list,RT2-20,The clock in moving talk,1,1.1c,the whole,,,,"He sees a passing event break in while Frank talks on the move, though standing talk holds the clock still.",,,,
 building list,R20,Every typed line is read as at most one act (changes stages 1),1,1.1a,talk and sound,,,,"Fails when any typed line, repeated, very long, foreign or nonsense, counts as more than one act or gets no answer in character.",,,,
-building list,X1.3a,"two fares, Darren on the rank, Danny at the counter, the last fare, Sheila's count, Pauline on the radio in pl",1,1.1f,bodies,,,,"He does Rita's fare at 17:45 and Brenda's at 16:00, hears Pauline on the radio, meets Darren and Danny, and watches Sheila count.",,,,
+building list,X1.3a,"two fares, Darren on the rank, Danny at the counter, the last fare, Sheila's count, Pauline on the radio in pl",1,1.1f,bodies,,,,"He does a fare on Thursday evening with somebody in the back who talks, hears Pauline on the radio, meets Darren and Danny, and watches Sheila count.",,,,
 building list,X1.3c,"the evening's words once more, two new first players",1,1.1f,bodies,,,,"Fails when either of two new first players, told nothing, meets a line they cannot understand or cannot say who knows what.",,,,
 building list,Y1.3,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",1,,mending,,,,,,,,trying it and mending: part of every step
 building list,1.1.4,Carrying,2,2.3c,bodies,,,"Carries holdall, box, envelope or under-coat thing; loads slow him slightly and raise what a witness catches.",,,,,
@@ -1330,7 +1330,7 @@ building list,X4.6a,"the asks of nights five and seven, match day, chapel, Sheil
 building list,Z4.6,trying it with fresh players and mending what they name,7,,mending,,,,,,,,trying it and mending: part of every step
 building list,X4.6b,"heard, not seen: the voice down a telephone, the cab radio's hiss, a television through a wall, the ferry's ho",1,1.3b,places and things,,,,"He hears a voice down the telephone, cab radio hiss, a television through a wall, the ferry horn and Sunday bells.",,,,
 building list,Y4.6,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",7,,mending,,,,,,,,trying it and mending: part of every step
-building list,S09,An evening that holds,1,1.1f,people and words,,,,"He does a whole Wednesday and at any idle daytime moment finds a fare, debt or person wanting him within 30 seconds.",,,,
+building list,S09,An evening that holds,1,1.1f,people and words,,,,"He plays Thursday evening and Friday and at any idle moment finds a fare, debt or person wanting him within 30 seconds.",,,,
 building list,D32,An old gang's locked door,3,3.20,people and words,,,,,,,,
 building list,data/side-stories/,"Step graphs with title, giver, opens_when, ends. Act I 9, I-II 12, II 8, II-III 1, any 2; Structure only; word",7,7.1,rules,,,,,,,7.7,
 building list,X4.7b,"the nine side stories of act one, three to five steps each",3,3.20,places and things,,,,,,,,
