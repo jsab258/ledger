@@ -104,9 +104,16 @@ def lane(i,w):
 for r in R:
     r['line']=lane(r['id'],r['what']) if r['step'] not in('out','9','?') else ''
 BAR={x['id']:x for x in P}
+PROOF1={m['id']:m['proof'] for m in csv.DictReader(open(H+'/read/proof-step1.csv',encoding='utf-8'))} if os.path.exists(H+'/read/proof-step1.csv') else {} # rewritten as "fails when ..." or "he sees ...", step by step before each step begins
+class _P(dict):
+    def get(self,k,d=''): return '7.7'
+PIC=_P()
 for r in R: # proof: what can fail, or the moment in which a player meets it, from the blueprint's own bar; seen: the build in which a stranger met it. No step closes with an empty cell.
-    x=BAR.get(r['id']); r['proof']='' if not x or r['step'] in('9','out') else ({'rule':'check','eye':'moment','both':'check and moment'}[way(x)]+': '+(x['bar'] if x['bar'].strip().lower() not in('','none','-') else x['does'])[:140]); r['seen']='the night' if r['item']=='stands' else ''
-w=csv.DictWriter(open(H+'/COVERAGE.csv','w',encoding='utf-8',newline=''),['list','id','what','step','item','line','begun','made','proof','seen','reason']); w.writeheader(); w.writerows(R)
+    x=BAR.get(r['id']); r['proof']='' if not x or r['step'] in('9','out') else ({'rule':'check','eye':'moment','both':'check and moment'}[way(x)]+': '+(x['bar'] if x['bar'].strip().lower() not in('','none','-') else x['does'])[:140]); r['seen']=''; r['picture']=PIC.get(r['id'],'') if r['item']=='7.1' else ''
+for r in R:
+    if r['id'] in PROOF1 and r['step']=='1': r['proof']=PROOF1[r['id']]
+    if r['item']=='7.1' and r['id'].startswith('X5') and r['id'] not in('X5.12b','X5.18a','X5.18c'): r['picture']='7.2'
+w=csv.DictWriter(open(H+'/COVERAGE.csv','w',encoding='utf-8',newline=''),['list','id','what','step','item','line','begun','made','proof','seen','picture','reason']); w.writeheader(); w.writerows(R)
 print('blueprint parts',len(P),'; building list rows',len(R)-len(P),'; without a place:',miss)
 for l in('blueprint','building list'): print(l,dict(sorted(collections.Counter(r['step'] for r in R if r['list']==l).items())))
 c=collections.defaultdict(collections.Counter)
@@ -128,3 +135,6 @@ print('all',sum(pts.values()),'; stands',N['stands'],'; parts whose piece has no
 print('blueprint parts without a piece:',[r['id'] for r in R if r['list']=='blueprint' and not r['item'] and r['step'] not in('9','out')])
 
 print('rows of the building list with neither piece nor reason:',[r['id'] for r in R if not r['item'] and not r['reason'] and r['step'] not in('9','out')])
+
+bare=[r['id'] for r in R if r['list']=='blueprint' and r['step']=='1' and not re.match(r'(fails when|he sees|he hears)',r['proof'],re.I)]
+print('step 1: parts whose proof is not yet a sentence that can fail:',len(bare),bare[:12])

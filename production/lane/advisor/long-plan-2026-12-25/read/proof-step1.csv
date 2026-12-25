@@ -1,0 +1,101 @@
+id,proof
+1.1.1,"He sees Frank walk, run and crouch with weight in his boots, each press answering within 100 ms."
+1.1.2,"He sees Frank walk the street feet in frame, camera 3.1 m back, closing indoors without ever entering a wall."
+1.1.3,"He sees Frank press use at a door, pass through within 2 seconds, and never stay stuck beyond 5."
+1.3.1,"He sees Frank's jab land within a quarter second, the screen catch for an instant, and the man reel with a thud."
+1.3.3,"He sees Frank strike in a doorway and hit exactly the man he faces, with no marker or lock-on."
+1.3.9,"He sees beaten Frank wake elsewhere, poorer or later in the day, and has control again within 60 seconds."
+1.4.7,"He sees Frank shout 'Oi!' at a passer-by, who answers within 1 second."
+1.6.8,"He sees a named prompt on any needed object, presses one key, and Frank uses it."
+4.1.1,"He sees Frank walk 48 metres of Quay Street past a six-bay parade, west shops, terraces and two lamps."
+4.7,He sees dusk fall on the street as lamps switch on into pools and windows light up.
+4.8,"He sees drizzle start, the ground darken and shine, people thin out and Frank's footing turn slippier."
+6.1.1,"He sees one prompt naming the person ahead of Frank, and fight controls only once blows can come."
+6.1.2,"He sees large subtitles with the speaker's name under every spoken line, and as text where no voice exists."
+6.1.3,"He sees a low line, within 3 seconds of Frank learning something, saying what he now believes and why."
+6.1.5,"He sees Frank raise his wrist and read the time off the watch, with no clock on screen."
+6.7,He sees Frank stall too long over a line until the other person loses patience and ends the talk.
+RT-14,"Fails when fewer than 95 of 100 plain typed lines, or 90 of 100 hard ones, are read as the intended act."
+2.1.1,"He sees Frank find a named man out at his usual hour, and home later behind a lit window."
+2.1.3,"He sees a man Frank wronged yesterday cross the road to avoid him, after a day Frank never watched."
+2.1.4,"He sees rain empty the street as Frank walks, the few still out crowding under shelter."
+2.2.1,"He hears a late arrival say something happened outside, but unable to tell Frank who did it or how."
+2.2.2,"He hears a stranger describe only a shape or a coat, while someone who knows Frank names him."
+2.2.3,"Fails when a watcher by daylight catches a face beyond 8 m, a mark beyond 18 or a shape beyond 35."
+2.2.4,He sees heads turn and someone go to look after Frank breaks a window out of their sight.
+2.2.5,He sees more people catch Frank running with blood on his coat than walking past them clean.
+RT2-03,"He hears someone use Frank's name after a second sighting at his office, having not known it before."
+2.3.1,He hears a passer-by Frank shoved days ago bring it up when they next meet.
+2.3.2,"He hears a witness who saw little sound unsure, and whoever had it second-hand sound less sure still."
+2.4.1,Fails when a weekday deed is known by Sunday to under 30 or over 70 in every 100 townspeople.
+2.4.2,"Fails when minor talk is still passed on after 7 game days, or talk of a killing ever stops."
+2.4.3,"He sees people stare, step aside or turn their backs as Frank approaches, before anyone speaks."
+2.4.4,"He hears someone remark to Frank's face, within a game day, on what he was seen doing."
+2.5.1,"He sees a witness hurry off towards the phone box, and Frank catches them up before they get there."
+GV-02,"He sees Frank change coat and cap, then pass a witness who no longer connects him with the deed."
+2.6.1,"He sees the constable on his beat call out to Frank, and stop for a word when Frank hails him."
+WI-P08,He sees Frank threaten an honest constable and get arrested for it.
+FIT-G5,Fails when more than 4 real minutes pass at night without the constable seeing Mickey's door.
+2.12.4,He sees Frank walk the street and get a nod from one person and sudden silence from another.
+2.14,"He sees Frank do the same thing to two people, and one shrug it off while the other takes offence."
+2.14.1,"He hears the first word of an answer within 2 seconds of Frank speaking, never outside what that person may do."
+5.2.6,"He sees someone who knows pause, look at Frank and step back before saying a word."
+5.3.2,"He sees the glass Frank broke still lying there later, until somebody sweeps or mends it."
+5.3.3,He sees the wet dark road mirror the sky and brighten when a low sun breaks through after rain.
+5.4.1,"He hears the radio forecast a bright spell, then sees low sun break a dull grey day."
+5.4.2,"He sees Frank cross from lamp pool into darkness and back, staying visible the whole way."
+5.4.3,"He sees one consistent colour across the game, and Frank turns off depth of field and motion blur."
+5.5.1,"He hears Frank's steps change as he goes from wet pavement to floorboards, and break into a run."
+5.5.3,"He hears the street grow quieter as night comes, with the church bell and the ferry horn carrying."
+5.5.4,"He hears rain muffle the voices outside, and the sound change as Frank steps through a doorway."
+5.5.7,"He hears street noise drop when someone talks to Frank, and a voice slider makes the change at once."
+5.6.2,Fails when any spoken line lacks a watermark or a record that it was made on his PC.
+5.9,He sees blood from a fight stay on Frank's coat until he has it washed.
+5.12.1,"He sees ground under an awning stay dry in rain, and Frank's coat still wet after stepping indoors."
+5.12.2,"He sees a cool grey day, glare when the sun breaks, and at night dark between the lamps."
+5.12.3,"He sees puddles fill in rain, mirror shopfronts and lamps as Frank passes, then drain away."
+5.12.4,"He sees rain streak through the lamplight and splash and drip around Frank, none falling under cover."
+5.12.5,"He sees worn paint, grime at wall feet and grounded objects along the street, with no obvious repeating pattern."
+5.12.6,"He sees Frank's soft shadow move with him without lag, and his figure never turn solid black."
+5.12.8,"He sees the far end of the street fade gently and lamps light the air, never a fog bank."
+7.2,"He sees Frank do a watched job of 3 to 6 minutes, count with Sheila, and face the sting next morning."
+7.8,"He sees the saving sign after a deed, reloads, and the next game hour plays out the same."
+7.13,"Fails when a game day lasts other than 48 real minutes, or the story other than 7 game weeks."
+RT-18,"He sees the town carry on while Frank reads his map, and the clock stop only for talk or pause."
+RT2-20,"He sees a passing event break in while Frank talks on the move, though standing talk holds the clock still."
+CLK-03,Fails when a person's next routine place is more than about 200 m walk from the last.
+CLK-05,"Fails when the evening is not 12 real minutes, the shop day not 17, or dark not 28 of 48."
+CLK-06,"Fails when the calendar does not start 15 October 1990, or the clock stops after 1 December."
+AX-10,He sees the game paused and intact after switching to another window in mid-walk and back.
+8.10,"He sees Frank shove through a crowded doorway with nothing passing through anything, nobody stuck and nobody launched."
+8.11.1,"Fails when the browser game on his PC exceeds its set frame time, load time or size limit."
+8.11.2,Fails when the same inputs at 30 and 144 frames a second give different outcomes.
+8.11.3,"Fails when a save reloads to a different state, or will not load after a patch."
+8.12.1,Fails when the game will not start or play with the local voice helper switched off.
+9.3,Fails when the same start and inputs give any different outcome in browser and Unreal.
+9.5,"Fails when a build reaches him without bot runs, panel verdicts and a nightly walk recorded against it."
+9.6,"Fails when changing a number in the tuning table changes nothing in play, or the same number lives elsewhere."
+9.7,"Fails when a known fault returns and no guard stops it, or a decision has no dated record."
+9.7.1,Fails when any asset or tool in the build has no licence line with its terms.
+9.7.2,Fails when a fresh session cannot rebuild an item from its written recipe and handover alone.
+9.9,"Fails when walking, driving or a verb is changed without a measurement from footage beside its target."
+9.10,Fails when a finished step has no planned date and spend set against the actual ones.
+9.11,Fails when a study a choice rests on passes its re-check date without being looked at again.
+9.12,Fails when something built differs from the design record and nothing says why.
+9.13.1,"Fails when any person jumps position, is held pinned in place, or runs on a second clock."
+9.13.2,"Fails when a data file will not load as its format states, or a record has no source."
+9.13.3,Fails when a bot cannot finish a walk using only what is on screen and audible.
+9.14,"Fails when any of the three stages cannot be played through by itself, starting from the ferry."
+G01,"He hears someone repeat back what Frank claimed about himself, believing or doubting it by how they regard him."
+G02,"He hears two people discussing something they really saw, and they fall silent when Frank is named."
+G03,"He sees Frank bluff with a false order, and one person obey it while another refuses as unlikely."
+G04,He hears a person refuse Frank a second favour because he broke his word over the first.
+G07,He sees someone who avoided Frank stop to greet him after he has made amends.
+G09,He hears a person mention a small fact of their own past that nobody else in the street would say.
+G12,He sees Frank cut a light and slip the man tailing him in the dark.
+G13,"He sees Frank drop something, and the finder later keeps it or brings it back to him."
+G23,He sees someone who has learnt Frank's habit come to find him at his usual table.
+G26,"He hears one person call Frank kind and another call him cruel, each from what they know."
+3.6.5,"He sees Frank answer vaguely to a deal and nothing happen until a plain yes, with Leave always offered."
+3.6.6,"He sees four suggested lines and Leave on the pad, and can reach every act through them while offline."
+3.6.8,"He sees every timer hold while Frank, on foot, types a line, and Frank never speaks aloud."

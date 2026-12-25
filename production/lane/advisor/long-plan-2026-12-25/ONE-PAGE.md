@@ -23,7 +23,7 @@
 
 **If it goes wrong.** A few numbers every evening. Two bad ones: nothing new until mended. Each step has a price; at its limit you decide.
 
-**The price (guess).** Steps 1 to 3: next week and 9 to 13 full weeks from January. All nine: 21 to 30; if we overrun as we used to, 76, far more than 2027 has. Two smaller shapes lie ready. After the first part of step 1 I know better.
+**The price (guess).** Steps 1 to 3: next week and 9 to 13 full weeks from January. All nine: 21 to 30. If we overrun as in December, even the smallest shape fills all of 2027. After the first part of step 1 I know better; two smaller shapes lie ready.
 
 **What I don't know.** Whether our people can push an envelope across a table so that it looks right: our weakest spot, so it comes first. Whether what grips as text grips in the hand. Whether the chase is fun; only programs have driven it so far.
 
