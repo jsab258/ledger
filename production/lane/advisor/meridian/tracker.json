@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-25T19:31+01:00",
+ "updated": "2026-12-25T23:19+01:00",
  "headline": "The line stands at the first of six stations, the evening. The night at the window is mended; when the last player from outside is through, it comes to you.",
  "jobs": [
   {
@@ -387,7 +387,7 @@
     {
      "id": "1.2",
      "order": 2,
-     "state": "running",
+     "state": "next",
      "name": "Seven faces, eleven voices",
      "plays": "Ada, Peart, Rita, Jason, Danny, Brenda and Pauline from near and far, and one page with three voices for each of eleven people.",
      "parts": [
@@ -397,7 +397,7 @@
       1
      ],
      "yes": true,
-     "note": "All eleven speak with the voices you chose. Brenda does not look like her sheet yet."
+     "note": "All eleven speak with the voices you chose. Brenda still has to be made anew. Nobody works on it tonight."
     },
     {
      "id": "1.5",
@@ -430,7 +430,7 @@
     {
      "id": "1.6",
      "order": 5,
-     "state": "running",
+     "state": "next",
      "name": "Clothes that move",
      "plays": "Frank's jacket with folds that change as he walks; then the constable's tunic and clothes for Ada, Rita and Danny.",
      "parts": [
@@ -439,7 +439,7 @@
       0,
       1
      ],
-     "note": "Runs on your PC, Frank's jacket first."
+     "note": "Frank's jacket stands in the game; nobody has judged it blind yet. Nobody works on it tonight."
     },
     {
      "id": "1.3",
