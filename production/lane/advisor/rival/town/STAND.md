@@ -2,24 +2,27 @@
 
 Branch `pc2/rival-1`, folder `production/lane/advisor/rival/town`. Node only, nothing to install.
 
-**Stands (26 December, 21:50):** the first draft and its checks but one. The frame (record, clock, map, people at three levels, bonds,
+**Stands (26 December, 23:30):** the first draft, its checks, and a dry telling of every day. The frame (record, clock, map, people at three levels, bonds,
 purse, memory, body, contests, his day); things and tills; law, with a 999 call and a lamp at the window; deeds from rows; matters and
 the hour they come to a head; feuds between others, who take his cab to have it out; people who come and ask him who it was; the beaten
 and the dead; crew; what he owns; three rival firms; the county squad; the story's 65 cards; the street (63 happenings, 32 side stories,
 letters, the evening paper with a likeness in it); 54 jobs; ambulance and fire, the telephone, clothes and tools thrown away, a person
-held a night, an empty shop, cars and paint, the pages he reads; a save that is small and exact.
+held a night, an empty shop, cars and paint, the pages he reads; a save that is small and exact. New since the last push: a threat has an hour and is kept; fear runs out, and what was swallowed
+comes back; a lie that was believed can come out through somebody else; whoever is asked about a deed can point to the one who is always about there.
 
 | Condition | Checked by | Last result |
 |---|---|---|
 | 1 | `lives.mjs` | 100 lives of 49 days, five unlike Franks, no crash; one life about a second |
-| 2 | `check/wednesday.mjs` | 270 of 270 old evenings the same to the letter with the town's rules off; on, 5,188 differences, each with the name of its rule |
-| 3 | `check/rules.mjs` | 418 rows; an ordinary Frank meets 348; of forty by lot 35 |
+| 2 | `check/wednesday.mjs` | 270 of 270 old evenings the same to the letter with the town's rules off; on, over 5,000 differences, each with the name of its rule |
+| 3 | `check/rules.mjs` | 418 rows; an ordinary Frank meets 339; of forty by lot 34 |
 | 4 | `check/truth.mjs`, `check/planted.mjs` | 100 lives without a fault; twelve planted lies of twelve found |
-| 5 | `check/without.mjs`, `check/tenth.mjs`, `check/care.mjs` | 40 of 40 without a loose end; the tenth deed costs more than the first; careless caught 53 in 100, careful gets away 83 |
-| 6 | `check/names.mjs`, `check/writers.mjs`, `check/save.mjs` | no name; one writer for each field; 100 saves exact, the biggest 1.7 MB |
+| 5 | `check/without.mjs`, `check/tenth.mjs`, `check/care.mjs` | 40 of 40 without a loose end; the tenth deed costs more than the first; careless caught 54 in 100, careful gets away 82 |
+| 6 | `check/names.mjs`, `check/writers.mjs`, `check/save.mjs` | no name; one writer for each field; 100 saves exact, the biggest 1.6 MB |
 | 7, 8 | fresh helpers | still to do |
 
-**Next:** a dry line for every kind of entry; ADD.md and a fresh helper; three readers; a critic; a second pass; REPORT.md.
+**Not met of what I ask myself:** the honest Frank has one stretch of 16 waking hours without anybody coming to him in the middle life (`check/pace.mjs` asks 15.5).
+
+**Next:** ADD.md and a fresh helper; three readers; a critic; a second pass; REPORT.md.
 
 **Commands** (from this folder)
 
@@ -31,6 +34,7 @@ held a night, an empty shop, cars and paint, the pages he reads; a save that is 
 - one deed taken out: `node check/without.mjs [lives = 40] [workers = 5]`
 - one to ten deeds: `node check/tenth.mjs [seeds = 60] [workers = 6]`; careless, plain and careful: `node check/care.mjs [seeds = 40] [workers = 6]`
 - saves stopped and taken up again: `node check/save.mjs [seeds = 20] [workers = 6]`; is there always something: `node check/pace.mjs`
+- every kind of entry has a dry line: `node check/told.mjs [seeds per Frank = 4] [workers = 5]`
 - names in rule files: `node check/names.mjs`; one writer for each field: `node check/writers.mjs [seeds = 2]`
 - the old evening, unchanged: `cd ../ground/after/lift && node same.mjs | cmp - same-before.txt`
 - the old Wednesday with the town beside it, off and on: `node check/wednesday.mjs [seeds = 25] [workers = 5]` (every difference in out/wednesday.txt)

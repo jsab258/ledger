@@ -226,6 +226,11 @@
    "why": "chosen: how often the car that comes to a call meets the man who has just gone; a careless one drives off fast by the straight road"
   },
   {
+   "key": "gone_to",
+   "value": "the_exchange_march",
+   "why": "chosen: whoever leaves the Hook for good is in March, twelve miles off, and does not come back in these weeks"
+  },
+  {
    "key": "asks_him",
    "value": 0.7,
    "why": "chosen: how often somebody who was wronged and has no name comes to ask the man who drives everybody"

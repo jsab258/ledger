@@ -24,7 +24,7 @@ export function where(W, D, p, m = W.now) {
 }
 // every named person lives the coming day by a routine of his own
 export const daily = (W, D) => { use(W, 'people.day', D.ids.filter((p) => alive(W, p) && !where(W, D, p, W.now + 1).kept).length); };
-export const alive = (W, p) => !(W.kept[p] ?? []).some((k) => k.why === 'dead' && k.from <= W.now);
+export const alive = (W, p) => !(W.kept[p] ?? []).some((k) => k.why === 'dead');
 const away = (W, p, a) => W.lent && a < W.lent.until && W.lent.at[p] !== undefined;
 export const free = (W, p, a = W.now, b = a) => { if (away(W, p, a)) return false; for (const k of W.kept[p] ?? []) if (k.from < b + 1 && k.to > a) return false; for (const e of W.errands[p] ?? []) if (e.leave < b + 1 && e.to > a) return false; return true; };
 const clear = (W, p, a, b) => { if (away(W, p, a)) return false; for (const k of W.kept[p] ?? []) if (k.from < b && k.to > a) return false; for (const e of W.errands[p] ?? []) if (e.leave < b + 120 && e.to > a) return false; return true; };
