@@ -19,12 +19,12 @@
 8. Play all seven weeks; we mend what you find.
 9. Hand everything over to Unreal.
 
-**Why this way.** A small test town ran the same crimes in several ways; AI readers judged them blind. Where people only talked, the wish for the next day was 3 to 7 of 10; where they acted, 6 to 8.
+**Why this way.** A test town ran the same crimes in several ways, judged blind. Where people only talked, the wish for the next day was 3 to 7 of 10; where they acted, 6 to 8.
 
 **How each step is made.** First as text, because that is cheap. Then in the game, two test players, you, one round of mending. If the text fails twice, you choose.
 
 **New since yesterday**
-- Your one shot: all rules at once, as a rival to our own first piece. Same judges, the better one stays.
+- Your one shot: all rules at once, as a rival to our own first piece. The better one stays.
 - Our testers sit an exam on faults you found.
 - One light for all 24 hours.
 - Kiln gets a second try with two garments.
