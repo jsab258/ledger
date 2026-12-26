@@ -164,6 +164,78 @@
    "why": "tune witness.never_report_list, with its roles turned into people"
   },
   {
+   "key": "no_crime",
+   "value": [
+    "mercy",
+    "named",
+    "spending",
+    "nominee",
+    "watching",
+    "case",
+    "drops"
+   ],
+   "why": "chosen: people talk of these, but nobody can be taken in for them: a debt let go, money shown, a name lent, a long look at a door, something thrown away"
+  },
+  {
+   "key": "left_known",
+   "value": {
+    "a glove": 0.4,
+    "a button": 0.3,
+    "a boot in the wet": 0.2,
+    "a print on the glass": 0
+   },
+   "why": "chosen: how surely somebody who knows the man knows the thing he left; a print says nothing to anybody but the police"
+  },
+  {
+   "key": "cab_at_door",
+   "value": {
+    "careless": 0.7,
+    "plain": 0.2,
+    "careful": 0
+   },
+   "why": "chosen: how often whoever is woken or stopped by the noise sees his cab at the kerb and knows it; a careful man leaves it round the corner"
+  },
+  {
+   "key": "face_again",
+   "value": 0.45,
+   "why": "chosen: how surely somebody who saw his face at the deed knows him when he stands before him again, once a day"
+  },
+  {
+   "key": "shown_round",
+   "value": [["snooker", 1110], ["wash_house", 720], ["gate", 560], ["caff", 780], ["fence_shop", 750]],
+   "why": "chosen: the rooms a constable takes a found thing to, and the minute of the day when they are fullest"
+  },
+  {
+   "key": "appeal_from",
+   "value": 0.7,
+   "why": "blueprint 2.6.10, an appeal in the paper: for a deed of 0.7 or more whose case holds a description but no name"
+  },
+  {
+   "key": "appeal_seen",
+   "value": 0.25,
+   "why": "chosen: the share of the town that looks at the likeness in one evening's paper"
+  },
+  {
+   "key": "rings",
+   "value": 0.65,
+   "why": "chosen: how surely somebody rings for the police when a noise carries a hundred metres after dark"
+  },
+  {
+   "key": "met_leaving",
+   "value": { "careless": 0.6, "plain": 0.25, "careful": 0.05 },
+   "why": "chosen: how often the car that comes to a call meets the man who has just gone; a careless one drives off fast by the straight road"
+  },
+  {
+   "key": "asks_him",
+   "value": 0.7,
+   "why": "chosen: how often somebody who was wronged and has no name comes to ask the man who drives everybody"
+  },
+  {
+   "key": "takes_a_cab",
+   "value": 0.8,
+   "why": "chosen: how often somebody who goes to have it out with somebody takes a cab of the firm, if one is out"
+  },
+  {
    "key": "sixteen_points",
    "value": 0.55,
    "why": "CS-16: a print named a man in 1990 only with sixteen matching points; chosen: a little more than every second one left on glass is good enough"

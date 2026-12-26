@@ -1,0 +1,22 @@
+// Is there always something? node check/pace.mjs [seeds = 10] [workers = 6]. Frank's waking hours are cut into pieces of ninety minutes (three minutes of
+// play). Counted: in how many of them something came to him that was not the same as yesterday; the longest stretch without a word, a face or a
+// summons after the first week; and how much of his day he only waits. Asked: something in two of three pieces (in more than half for a man who
+// does nothing wrong), no stretch over fifteen hours of waking in the middle life, waiting for people under about one hour in ten.
+import path from 'node:path'; import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads'; import { fileURLToPath } from 'node:url';
+import { loadTown } from '../load.mjs'; import { live } from '../run.mjs'; import { STYLES } from '../play/franks.mjs';
+const DAY = 1440, PIECE = 90, OUT = /asleep|sleeps|in custody|laid up/, WAIT = /^(waits|stands about|finds nobody|is there before)/;
+export function pace(D, seed, style) { const me = D.roles.me, W = live(D, seed, style), sleep = W.me.segs.filter((s) => OUT.test(s.why ?? '')), away = (m) => sleep.some((s) => m >= s.a && m < s.b), last = {}, news = [];
+  for (const c of W.choices) if (!['free', 'scene', 'fare'].includes(c[1])) news.push(c[0]);
+  for (const e of W.log) { if (e.v < 1 || (e.who !== me && e.to !== me && !(e.here ?? []).includes(me))) continue; if (e.k === 'fare') { if (e.n.w && !(e.m - last['w|' + e.n.w] < DAY)) news.push(e.m); if (e.n.w) last['w|' + e.n.w] = e.m; continue; } const own = e.who === me && ['fares', 'life', 'me', 'purse', 'choice'].includes(e.r.split('.')[0]), key = `${e.k}|${e.who === me ? e.to ?? '' : e.who}`, old = last[key] !== undefined && e.m - last[key] < DAY; last[key] = e.m; if (!own && !old) news.push(e.m); else if (own && !old && e.k !== 'works') news.push(e.m); }
+  let pieces = 0, full = 0, longest = 0, at = 0, awake = 0, waits = 0, rank = 0; const first = 550, end = 49 * DAY; for (let m = first; m < end; m += PIECE) { if (away(m + 45)) continue; pieces++; if (news.some((x) => x >= m && x < m + PIECE)) full++; }
+  // somebody comes to him: a word, a face at the counter, a thing in the street that asks for an answer (his own business and his fares do not count)
+  const calls = [...W.log.filter((e) => (e.to === me && e.who && e.who !== me && e.v >= 1) || e.k === 'hears').map((e) => e.m), ...W.choices.filter((c) => !['free', 'scene', 'fare'].includes(c[1])).map((c) => c[0])].sort((a, b) => a - b); let prev = 7 * DAY; for (const m of [...calls.filter((x) => x > prev), end]) { let w = 0; for (let t = prev; t < m; t += 15) if (!away(t)) w += 15; if (w > longest) { longest = w; at = prev; } prev = m; }
+  for (const s of W.me.segs) { if (OUT.test(s.why ?? '')) continue; awake += s.b - s.a; if (/on the rank|on the radio|the rider/.test(s.why ?? '')) rank += s.b - s.a; else if (WAIT.test(s.why ?? '')) waits += s.b - s.a; } return { style, seed, share: full / pieces, longest: longest / 60, at: Math.floor(at / DAY) + 1, waits: waits / awake, rank: rank / awake }; }
+const self = fileURLToPath(import.meta.url);
+if (!isMainThread && workerData?.pace) { const D = loadTown(); for (const [s, y] of workerData.pace) parentPort.postMessage(pace(D, s, y)); }
+else if (process.argv[1] && path.resolve(process.argv[1]) === self) {
+  const S = Number(process.argv[2] ?? 10), k = Number(process.argv[3] ?? 6), jobs = [], out = []; for (let s = 1; s <= S; s++) for (const y in STYLES) jobs.push([s, y]);
+  await Promise.all(Array.from({ length: k }, (_, i) => new Promise((ok, no) => { const w = new Worker(self, { workerData: { pace: jobs.filter((_, j) => j % k === i) } }); w.on('message', (r) => out.push(r)); w.on('error', no); w.on('exit', ok); })));
+  let ok = true; for (const y in STYLES) { const l = out.filter((r) => r.style === y), avg = (f) => l.reduce((a, r) => a + r[f], 0) / l.length, w = l.slice().sort((a, b) => b.longest - a.longest), mid = w[Math.floor(l.length / 2)]; if (avg('share') < (y === 'honest' ? 1 / 2 : 2 / 3) || mid.longest > 15.5 || avg('waits') > 0.11) ok = false; console.log(`${y}: something new in ${(100 * avg('share')).toFixed(0)} of 100 pieces of ninety minutes; longest without anybody coming to him ${mid.longest.toFixed(0)} waking hours in the middle life, ${w[0].longest.toFixed(0)} in the worst (seed ${w[0].seed}, from day ${w[0].at}); waits ${(100 * avg('waits')).toFixed(1)} of 100 waking hours for people, ${(100 * avg('rank')).toFixed(1)} for fares`); }
+  process.exit(ok ? 0 : 1);
+}

@@ -1,0 +1,47 @@
+// One deed taken out: what of the week changes, and does every change lead back to it? node check/without.mjs [lives = 40] [workers = 5]
+// The same life is run twice. The second time he comes to the same door at the same minute and lets it be; from there he gives the
+// answers he gave the first time wherever the town puts the same question at the same minute. Whatever then differs must lead back:
+// by the causes the record itself names, or through somebody, a purse, a place or his own hours that an earlier difference had already moved.
+import path from 'node:path'; import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads'; import { fileURLToPath } from 'node:url';
+import { loadTown } from '../load.mjs'; import { live } from '../run.mjs'; import { STYLES, decide } from '../play/franks.mjs'; import { rnd } from '../rules/time.js'; import { note } from '../rules/record.js';
+const DAY = 1440;
+export const follow = (A) => { const q = {}; for (const [m, k, id] of A.choices) (q[`${m}|${k}`] ??= []).push(id); return (style, ask, W, D) => { const own = decide(style, ask, W, D), l = q[`${Math.round(W.now)}|${ask.kind}`], i = l ? l.findIndex((id) => ask.opts.some((o) => o.id === id)) : -1; return i < 0 ? own : l.splice(i, 1)[0]; }; };
+export const his = (W, D) => Object.keys(W.deeds).filter((d) => W.deeds[d].by === D.roles.me && W.log[W.index[W.deeds[d].e]]?.r === 'deeds.act' && W.deeds[d].m < 38 * DAY);
+const both = (f, g) => (W) => { f(W); g(W); };
+const face = (e) => `${Math.round(e.m)}|${e.r}|${e.k}|${e.who ?? ''}|${e.to ?? ''}|${e.at ?? ''}|${JSON.stringify(e.n ?? '')}`;
+export function without(D, seed, style, o = {}) {
+  // what each comes to know is laid beside the record: who, of what, how, from whom
+  const hears = (l) => (W, p, h) => { if (p !== D.roles.me) l.push({ id: `${Math.round(W.now)}.learns.${p}.${h.d}.${h.how}.${h.from}`, m: W.now, r: 'memory.learn', k: 'learns', who: p, to: h.from === p ? undefined : h.from, n: { d: h.d, how: h.how, who: h.who }, b: [h.e, W.deeds[h.d]?.e].filter(Boolean), c: ['p:' + p, ...(D.people[h.from] && h.from !== p ? ['p:' + h.from] : []), ...(['saw', 'heard'].includes(h.how) ? ['p:' + W.deeds[h.d]?.by] : [])], v: 0 }); };
+  // and how each warms to him or cools, with the entry that did it
+  const feels = (l, seen = {}) => (W) => { for (const p in W.close) { const c = W.close[p]; if (seen[p] === c.at(-1)) continue; for (let i = c.length - 1; i >= 0 && c[i] !== seen[p]; i--) l.push({ id: `${Math.round(c[i][0])}.feels.${p}.${c[i][2]}`, m: c[i][0], r: 'bonds.like', k: 'feels', who: p, n: { by: c[i][1] }, b: [c[i][2]].flat().filter(Boolean), c: ['p:' + p], v: 0 }); seen[p] = c.at(-1); } };
+  const fears = (l) => (W, p, by) => { const e = W.log.at(-1); l.push({ id: `${Math.round(W.now)}.fears.${p}.${e?.id}`, m: W.now, r: 'bonds.scare', k: 'fears', who: p, n: { by }, b: [e?.id].filter(Boolean), c: ['p:' + p], v: 0 }); };
+  const ka = [], A = live(D, seed, style, { watch: feels(ka), learned: hears(ka), scared: fears(ka) }), l = his(A, D); if (!l.length) return null; const id = l[Math.floor(rnd(`${seed}|${style}|taken out`) * l.length)], m0 = A.deeds[id].m, kb = [], B = live(D, seed, style, { without: id, decide: follow(A), watch: both(feels(kb), (W) => o.leak?.(W, D, m0)), learned: hears(kb), scared: fears(kb) }), end = m0 + 7 * DAY;
+  // the two records side by side, minute by minute
+  const bag = new Map(), of = (W, w) => W.log.concat(w ? kb : ka).filter((e) => e.m >= m0 && e.m < end).map((e) => ({ e, w, f: face(e) })), a = of(A, 0), b = of(B, 1); for (const x of b) bag.set(x.f, (bag.get(x.f) ?? 0) + 1); const onlyA = a.filter((x) => { const n = bag.get(x.f) ?? 0; if (n) { bag.set(x.f, n - 1); return false; } return true; }); const left = new Map(bag), onlyB = b.reverse().filter((x) => { const n = left.get(x.f) ?? 0; if (n) { left.set(x.f, n - 1); return true; } return false; }).reverse();
+  const pa = new Set(A.choices.map((c) => c.join('|'))), pb = new Set(B.choices.map((c) => c.join('|'))), otherChoice = (w, c) => { const x = /^choice:(\d+)\.([a-z]+)\.(.*)$/.exec(c); return x && !(w ? pa : pb).has(`${x[1]}|${x[2]}|${x[3]}`); };
+  const all = [...onlyA, ...onlyB].sort((x, y) => x.e.m - y.e.m || x.w - y.w || x.e.id.localeCompare(y.e.id)), led = [new Map(), new Map()], cells = new Map(), out = [], how = { root: 0, cause: 0, cell: 0 }, days = new Set(), who = new Set();
+  // the same thing happened in the other life at the same minute to somebody else: he stands there instead of the one who was moved
+  const instead = (w, e) => { const o = all.find((y) => y.w !== w && y.e.m === e.m && ((y.e.r === e.r && y.e.k === e.k && y.e.n?.deed === e.n?.deed) || (e.mt && y.e.mt === e.mt)) && led[y.w].has(y.e.id)); return o ? moves(o.e).find((q) => cells.has(q)) : null; };
+  const moves = (e) => [...(e.c ?? []), ...(e.at ? ['at:' + e.at] : []), ...(e.n?.pay ? ['purse', ...e.n.pay.flatMap((p) => p.slice(0, 2)).filter((x) => x.startsWith('p:'))] : [])];
+  // several rounds: what happens in one and the same minute may stand in any order
+  let rest = all; for (let r = 0; r < 6 && rest.length; r++) { const still = []; for (const x of rest) { const { e, w } = x; let from = null, by = null;
+    if (e.r === 'deeds.act' && Math.abs(e.m - m0) < 0.5 && (e.n?.deed === id || e.k === 'lets.it.be')) { by = 'root'; } else { const c = e.b.find((k) => led[w].has(k)) ?? e.b.find((k) => otherChoice(w, k)); if (c) { by = 'cause'; from = c; } else { const k = moves(e).find((q) => cells.has(q) && cells.get(q).m <= e.m); if (k) { by = 'cell'; from = k; } else { const o = instead(w, e); if (o) { by = 'cell'; from = o; } } } }
+    if (!by) { still.push(x); continue; } how[by]++; led[w].set(e.id, { by, from, via: by === 'cell' ? cells.get(from) : null, hop: by === 'root' ? 0 : by === 'cause' ? (led[w].get(from)?.hop ?? cells.get('p:' + D.roles.me)?.hop ?? 0) + 1 : cells.get(from).hop + 1 }); days.add(Math.floor((e.m - m0) / DAY)); for (const p of [e.who, e.to]) if (D.people[p]) who.add(p); for (const k of moves(e)) if (!cells.has(k) || cells.get(k).m > e.m) cells.set(k, { m: e.m, e: e.id, w, hop: led[w].get(e.id).hop }); } if (still.length === rest.length) { rest = still; break; } rest = still; }
+  for (const x of rest) out.push(`${x.w ? 'without' : 'with'}: ${x.e.id} (${x.e.r}) <- ${x.e.b.slice(0, 2).join(', ')}`);
+  const loud = all.filter((x) => (x.e.v ?? 1) >= 2).length; return { life: `${style} ${seed}`, id, day: Math.floor(m0 / DAY) + 1, diff: all.length, loud, days: days.size, who: who.size, how, out, chain: chain([ka, kb].map((l, w) => Object.fromEntries([...(w ? B : A).log, ...l].map((e) => [e.id, e]))), led, all.filter((x) => !x.w && x.e.v >= 2 && x.e.m > m0 + DAY && led[0].get(x.e.id)?.by === 'cause' && x.e.who !== D.roles.me).sort((x, y) => led[0].get(y.e.id).hop - led[0].get(x.e.id).hop)[0]?.e) };
+}
+// one change told backwards to the deed
+function chain(by, led, e) { const l = []; let g = 0, w = 0; while (e && g++ < 30) { const x = led[w].get(e.id); l.push(`day ${Math.floor(e.m / DAY) + 1} ${e.k}${e.who ? ' ' + e.who : ''}`); if (!x || x.by === 'root') break; if (x.by === 'cause') { if (x.from.startsWith('choice:')) { l.push('his answer'); break; } e = by[w][x.from]; } else { l.push(`(${x.from})`); w = x.via.w; e = by[w][x.via.e]; } } return l.join(' <- '); }
+// a leak on purpose: on the third day somebody nobody has moved does something for no reason that leads back
+const LEAK = (done) => (W, D, m0) => { if (done.v || W.now < m0 + 30) return; done.v = true; const p = D.ids.filter((q) => q !== D.roles.me).at(-7); note(W, { r: 'plant', k: 'plant', who: p, b: ['row:number:meal'] }); };
+const self = fileURLToPath(import.meta.url);
+if (!isMainThread && workerData?.without) { const D = loadTown(); for (const [s, y] of workerData.without) parentPort.postMessage(without(D, s, y)); }
+else if (process.argv[1] && path.resolve(process.argv[1]) === self) {
+  const n = Number(process.argv[2] ?? 40), k = Number(process.argv[3] ?? 5), ys = Object.keys(STYLES).filter((y) => y !== 'honest'), jobs = Array.from({ length: n }, (_, i) => [101 + i, ys[i % ys.length]]), l = [];
+  await Promise.all(Array.from({ length: k }, (_, i) => new Promise((ok, no) => { const w = new Worker(self, { workerData: { without: jobs.filter((_, j) => j % k === i) } }); w.on('message', (r) => r && l.push(r)); w.on('error', no); w.on('exit', ok); })));
+  l.sort((a, b) => a.life.localeCompare(b.life)); const changed = l.filter((r) => r.days >= 2 && r.loud >= 3), lost = l.filter((r) => r.out.length);
+  for (const r of l.slice(0, 100)) console.log(`${r.life}: day ${r.day}, ${r.id.split('.')[0]}: ${r.diff} entries differ (${r.loud} that matter) on ${r.days} days, ${r.who} people; ${r.how.cause} by a cause, ${r.how.cell} through what was moved, ${r.out.length} by nothing`);
+  for (const r of lost.slice(0, 12)) console.log(`  ${r.life}: ${r.out.slice(0, 4).join('\n     ')}`); for (const r of l.filter((x) => x.chain).slice(0, 5)) console.log(`  chain, ${r.life}: ${r.chain}`);
+  const D = loadTown(), planted = without(D, 101, ys[0], { leak: LEAK({}) }), saw = planted.out.some((x) => x.includes('plant'));
+  console.log(`${l.length} deeds taken out: ${changed.length} change the week, ${l.length - lost.length} without one loose end. A leak on purpose: ${saw ? 'found' : 'MISSED'}.`); process.exit(lost.length || !saw || changed.length < l.length / 2 ? 1 : 0);
+}

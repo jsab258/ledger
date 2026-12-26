@@ -1,6 +1,7 @@
 { "why": "What a person who pushes a matter can do next. w: how each trait of his temper pulls him towards it; stage: how far the matter must have gone; hours: how long before he moves again.",
   "rows": [
     { "id": "ask round", "op": "ask", "for": "unknown", "base": 1.2, "w": { "mouth": 0.6 }, "hours": [6, 16] },
+    { "id": "show what was left", "op": "show", "for": "unknown", "needs": "left", "base": 1.7, "w": { "mouth": 0.5 }, "hours": [6, 14], "once": true },
     { "id": "look for the goods", "op": "goods", "for": "unknown", "needs": "thing", "base": 1, "w": { "grudge": 0.6 }, "hours": [10, 24] },
     { "id": "sit up and watch", "op": "guard", "for": "unknown", "base": 0.5, "w": { "nerve": 0.8 }, "hours": [20, 30] },
     { "id": "blame somebody", "op": "blame", "for": "unknown", "base": 0.45, "w": { "grudge": 0.9, "mouth": 0.6 }, "stage": [0, 9], "once": true, "hours": [12, 30] },

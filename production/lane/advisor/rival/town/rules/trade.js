@@ -1,14 +1,14 @@
 // A business of his own: an empty shop, a rent, a week of fitting out, stock that comes by van, somebody behind the counter,
 // and one officer at the council who answers every application by letter. It starts at half its trade's week and climbs.
 // Owns: trade.
-import { DAY, dayOf, minOf, clamp } from './time.js';
+import { DAY, dayOf, minOf, pick, clamp } from './time.js';
 import { note, use, chance, plan, promise } from './record.js';
 import { where, alive, send } from './people.js';
 import { move, spend, worth, out } from './purse.js';
 import { like } from './bonds.js';
 import * as Me from './me.js';
 export const start = (W) => { W.trade = null; };
-export const OFFERS = [(W, D) => { const r = D.world.trade, x = minOf(W.now); if (W.trade || dayOf(W.now) < r.from_day || W.name.rung < r.rung || x < 570 || x > 1020 || W.nextWord(W) - W.now < 60 || worth(W) < r.fit + r.stock + r.rent + 6000) return []; const l = r.kinds.map((k) => ({ ...k, p: k.man.find((p) => alive(W, p) && !W.crew.men[p] && W.regard[p] >= 0.25) })).filter((k) => k.p); if (!l.length) return []; const k = l[Math.floor(chance(W, 'trade') * l.length)]; return [{ id: `takes the empty shop for ${k.id}`, do: 'trade.take', a: { k: k.id, p: k.p }, f: { mins: 40, gain: 1500, risk: 0.04, warm: 0.03, tag: 'own' } }]; }];
+export const OFFERS = [(W, D) => { const r = D.world.trade, x = minOf(W.now); if (W.trade || dayOf(W.now) < r.from_day || W.name.rung < r.rung || x < 570 || x > 1020 || W.nextWord(W) - W.now < 60 || worth(W) < r.fit + r.stock + r.rent + 6000) return []; const l = r.kinds.map((k) => ({ ...k, p: k.man.find((p) => alive(W, p) && !W.crew.men[p] && W.regard[p] >= 0.25) })).filter((k) => k.p); if (!l.length) return []; const k = pick(l, `${W.seed}|trade`); return [{ id: `takes the empty shop for ${k.id}`, do: 'trade.take', a: { k: k.id, p: k.p }, f: { mins: 40, gain: 1500, risk: 0.04, warm: 0.03, tag: 'own' } }]; }];
 export const DO = { 'trade.take': (W, D, a, b) => Me.steps(W, [{ go: D.roles.agent }, { run: 'trade.lease', a: { ...a, b } }]) };
 export const RUN = {
   'trade.lease': (W, D, a) => { const r = D.world.trade, e = spend(W, { r: 'trade.lease', k: 'takes.shop', who: D.roles.me, to: D.roles.rent_agent, at: W.me.where.at, n: { pence: r.rent + r.fit, what: a.k, place: r.at }, b: [a.b], v: 2 }, r.rent + r.fit, 'town', { office: true, clean: false }); if (!e) { Me.stay(W, 10, 'does the sums'); return; } W.trade = { k: a.k, p: a.p, e, m: W.now, open: null, share: 0.5, weeks: 0, stock: 0, owed: 0 }; use(W, 'trade.lease'); Me.stay(W, 20, 'signs a lease'); promise(W, { at: W.now + 7 * DAY, what: 'opens', who: D.roles.me, place: r.at, from: e, run: 'trade.opens', a: {} }); promise(W, { at: (dayOf(W.now) + 4) * DAY + 600, what: 'council', who: D.roles.licensing_officer, to: D.roles.me, from: e, run: 'trade.letter', a: {} }); },

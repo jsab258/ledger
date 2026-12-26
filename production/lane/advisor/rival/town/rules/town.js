@@ -50,7 +50,7 @@ export function next(W, D) {
     if (WAITS.some((f) => f(W, D))) continue;
     // somebody who keeps choosing what takes no time stands about for five minutes
     const c = W.choices, k = c.length; if (k > 9 && c[k - 9][0] === Math.round(W.now) && c[k - 9][1] === 'free') { Me.stay(W, 5, 'stands about'); continue; }
-    R.put(W, { kind: 'free', at: W.me.where.at, opts: offers(W, D) });
+    Mem.faceAgain(W, D); settleFresh(W, D); R.put(W, { kind: 'free', at: W.me.where.at, opts: offers(W, D) });
   }
   throw new Error(`the loop turns without end at ${dayOf(W.now)} ${W.now}`);
 }

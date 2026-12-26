@@ -1,7 +1,7 @@
 // The town's calendar: what each date does to the day. Market, match, Sunday, and the dated ones: a sale, a march that takes
 // the constables with it, a bonfire, two minutes at eleven, a wash-house that runs its last wash.
 // Owns: today.
-import { DAY, dayOf, minOf } from './time.js';
+import { DAY, dayOf, minOf, pick } from './time.js';
 import { outdoors } from './map.js';
 import { note, use, chance, plan, put } from './record.js';
 import { where, alive, send, asleep } from './people.js';
@@ -21,9 +21,9 @@ export const RUN = {
       if (r.police_away) plan(W, d * DAY + r.police_away[0] - 60, 'days.away', { key: k, k, from: d * DAY + r.police_away[0], mins: r.police_away[1] - r.police_away[0], e }); if (r.silence) plan(W, d * DAY + r.silence, 'days.silence', { key: k, e }); if (r.sparks) plan(W, d * DAY + 1240, 'days.sparks', { key: k, e, p: r.sparks }); if (r.ends) plan(W, d * DAY + 1380, 'days.ends', { key: k, at: r.ends, e }); if (r.chain) { const h = W.hold?.posts?.[r.chain]; if (h?.man) W.lostPost?.(W, D, r.chain, e); use(W, 'days.chain'); } if (r.coat && !W.me.coats.includes('dark')) t.sale = { until: W.now + 11 * 60, pence: r.coat, e }; }
   },
   'days.gather': (W, D, a) => { let n = 0; for (const p of a.l) if (p !== D.roles.me && alive(W, p) && send(W, D, p, a.at, a.m, a.mins, 'at the gathering', 20) != null) n++; if (n) use(W, 'days.gather'); },
-  'days.away': (W, D, a) => { let n = 0; for (const o of D.roles.officers.filter((p) => p !== D.roles.detective)) if (alive(W, o) && send(W, D, o, D.roles.old_ring, a.from, a.mins, 'with the march', 30) != null) n++; if (n) { note(W, { r: 'days.away', k: 'no.constable', who: null, n: { until: a.from + a.mins, count: n }, b: [a.e], v: 1 }); use(W, 'days.away'); } },
+  'days.away': (W, D, a) => { let n = 0; for (const o of D.roles.officers.filter((p) => p !== D.roles.detective)) if (alive(W, o) && send(W, D, o, D.roles.old_ring, a.from, a.mins, 'with the march', 30) != null) n++; if (n) { note(W, { r: 'days.away', k: 'no.constable', who: null, n: { until: a.from + a.mins, count: n }, c: D.roles.officers.map((o) => 'p:' + o), b: [a.e], v: 1 }); use(W, 'days.away'); } },
   'days.silence': (W, D, a) => { const w = W.me.where; if (!w.at || W.ask || Me.held(W) || w.act === 'asleep' || D.place[w.at].off) return; put(W, { kind: 'silence', at: w.at, a: { e: a.e }, opts: [{ id: 'stands still', f: { mins: 2, warm: 0.02, tag: 'kind' } }, { id: 'walks on', f: { warm: -0.03, tag: 'cold' } }] }); },
-  'days.sparks': (W, D, a) => { if (chance(W, 'sparks') > a.p) return; const l = D.world.sparks_at.filter((q) => D.place[q] && !W.broken[q]); const at = l[Math.floor(chance(W, 'where') * l.length)]; if (at) W.burning?.(W, D, at, a.e, null, 'plain'); use(W, 'days.sparks'); },
+  'days.sparks': (W, D, a) => { if (chance(W, 'sparks') > a.p) return; const l = D.world.sparks_at.filter((q) => D.place[q] && !W.broken[q]); const at = pick(l, `${W.seed}|where`); if (at) W.burning?.(W, D, at, a.e, null, 'plain'); use(W, 'days.sparks'); },
   'days.ends': (W, D, a) => { T.breakIt(W, a.at, 'shut for good', 60); W.today.ended.push(a.at); note(W, { r: 'days.ends', k: 'shuts.for.good', who: alive(W, D.place[a.at].owner) ? D.place[a.at].owner : null, at: alive(W, D.place[a.at].owner) ? where(W, D, D.place[a.at].owner).at : a.at, n: { place: a.at }, b: [a.e], v: 1 }); use(W, 'days.ends'); },
 };
 export const OFFERS = [(W, D) => { const s = W.today.sale; if (!s || s.until < W.now || minOf(W.now) < 600 || W.money.pocket < s.pence || W.nextWord(W) - W.now < 40) return []; return [{ id: 'the jumble sale', do: 'days.sale', a: {}, f: { mins: 25, gain: -s.pence, risk: -0.06, warm: 0.02, tag: 'sly' } }]; }];

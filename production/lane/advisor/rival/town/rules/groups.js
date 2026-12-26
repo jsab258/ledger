@@ -23,4 +23,6 @@ import * as Trade from './trade.js';
 import * as Cars from './cars.js';
 import * as Squad from './squad.js';
 import * as Beat from './beat.js';
-export const EXTRA = [Things, Law, Beat, Squad, Deeds, Matters, Heads, Fate, Firm, Crew, Hold, Rivals, Jobs, Story, Street, Days, Seen, Gear, Hands, Aid, Phone, Kept, Trade, Cars];
+import * as Call from './call.js';
+import * as Asked from './asked.js';
+export const EXTRA = [Things, Law, Beat, Call, Squad, Deeds, Matters, Asked, Heads, Fate, Firm, Crew, Hold, Rivals, Jobs, Story, Street, Days, Seen, Gear, Hands, Aid, Phone, Kept, Trade, Cars];

@@ -6,7 +6,8 @@ export const NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'S
 export const hhmm = (m) => { const x = Math.round(minOf(m)); return `${String(Math.floor(x / 60) % 24).padStart(2, '0')}:${String(x % 60).padStart(2, '0')}`; };
 // chance from a seed and a content key only: the same question always gets the same answer, however much happened before it
 export const rnd = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); h ^= h >>> 13; h = Math.imul(h, 1540483477); return ((h ^ (h >>> 15)) >>> 0) / 4294967296; };
-export const pick = (l, s) => l[Math.floor(rnd(s) * l.length)];
+// one out of a list: each draws a lot of his own, so that one name more or less in the list changes nothing for the others
+export const pick = (l, s) => { let b, v = -1; for (const x of l) { const r = rnd(`${s}|${x && typeof x === 'object' ? x.id ?? JSON.stringify(x) : x}`); if (r > v) { v = r; b = x; } } return b; };
 export const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 
 export function weather(D, seed, m) {

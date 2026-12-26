@@ -11,7 +11,7 @@ const rows = [], out = { met: 0, unordinary: [], never: [], honest: 0, check: 0,
 for (const [id, name] of parts) {
   const r = map[id]; if (!r) { out.never.push(id); rows.push([id, name, '', '', 0, 0, 0, 'forgotten']); continue; }
   if (r.startsWith('- ')) { out.honest++; rows.push([id, name, 'no', '', 0, 0, 0, r.slice(2)]); continue; }
-  if (r.startsWith('check:')) { const f = `check/${r.slice(6)}.mjs`; out.check++; const there = fs.existsSync(path.join(HOME, f)); if (!there) out.nowhere.push(id + ':' + f); rows.push([id, name, 'by program', f, N, N, O, 'held over every one of the lives by that program']); continue; }
+  if (r.startsWith("check:")) { const f = r === "check:lives" ? "lives.mjs" : `check/${r.slice(6)}.mjs`; out.check++; const there = fs.existsSync(path.join(HOME, f)); if (!there) out.nowhere.push(id + ':' + f); rows.push([id, name, 'by program', f, N, N, O, 'held over every one of the lives by that program']); continue; }
   const l = r.split(' ').flatMap((x) => (x.endsWith('*') ? keys.filter((k) => k.startsWith(x.slice(0, -1))) : [x])), main = l.find((k) => uses[k]?.ordinary) ?? l.find((k) => uses[k]) ?? l[0], at = main && spot(main); if (!at) out.nowhere.push(id + ':' + main);
   const n = l.reduce((s, k) => s + (uses[k]?.n ?? 0), 0), bits = Array.from({ length: N }, (_, i) => l.some((k) => uses[k]?.in[i] === '1')), li = bits.filter(Boolean).length, o = bits.slice(0, O).filter(Boolean).length; if (o) out.met++; else (li ? out.unordinary : out.never).push(`${id}:${r}`);
   rows.push([id, name, o ? 'yes' : li ? 'not by an ordinary Frank' : 'no', at ?? '', n, li, o, o ? `${main}, first in ${uses[main].ex}` : li ? `${main}: only Franks of another kind come to it` : `${r}: in the code, and nobody came to it`]);
