@@ -1,0 +1,19 @@
+/goal Make one man for the browser (three.js) who looks as real from half a metre as a MetaHuman does in Unreal. Met only when, in two separate rounds, two fresh helpers each, told nothing, (1) put him at least ten points of a hundred ahead of "our-ron-near.jpg", (2) put him level with or ahead of the two "metahuman-in-unreal" pictures, and (3) find nothing wrong in strips of him turning his head, blinking, looking about and speaking one sentence; and the page and the branch below stand. Or after 14 hours of work, or when nothing gains any more after three different ways: then show the best and say what still gives him away. Print the clock every turn. Nobody answers; you decide.
+
+REPO: github.com/jsab258/ledger, branch lane-2026-11, fetched blob-filtered and sparse (the whole is 2.5 GB). Read production/lane/advisor/human-1 (four pictures: the bar) and nothing else unless you need it. LEDGER: a crime game in a British port town, October 1990, third person, played on a PC with an AMD RX 6700.
+
+THE MAN. Invented, nobody's likeness: a docker of 58, bald on top, short grey hair at the sides, heavy grey moustache, stubble by the evening, weathered skin, pale eyes. The same kind of man as in the pictures, not the same face. Head, neck and shoulders in a plain dark wool jumper with a round neck.
+
+THE WAY IS YOURS. One start worth looking at: github.com/google/GNM (Apache 2.0), a head with eyes, teeth, tongue and many movements of the face that runs without a graphics card; it brings no hair and no finished skin. Think of three ways that differ in kind, give each one hour on the same half face, look, then choose. Known walls: faces drawn by a model alone came out "cursed"; hair as flat cards failed, single strands and locks passed; hair turns to carpet when every hair is equally sharp; eyes go dull at dusk; skin without light passing through it is wax; a face that does not move is a mask, one that moves evenly on both sides as well.
+
+LIGHT. Three settings, one button: low sun, grey shade, a street lamp at night.
+
+HOW GOOD WORK IS MADE HERE. "Finished" is the first draft: then a fresh critic, then once more over everything. Say what is in the picture before you say whether it is good. What is still wrong after three tweaks is thrown out and built anew. Compare part by part beside photographs of real men of his age (free ones, for you only, never in the page or the branch): eye, lid, lip, ear, pore, wrinkle, hairline, moustache, neck. Judges get unlabelled pictures of the same size and light, his mixed with the others; first what gives each away, then the points.
+
+THIS MACHINE has no graphics card: the picture comes slowly but right. Keep him light enough for a game: under 150,000 triangles without the hair, textures of 4096 at most, 30 MB in all; the page shows how many milliseconds a picture takes, so that the owner can read it on his PC.
+
+SAVE. This account is small: two helpers at a time at most, no long waiting turns. After every part commit and push to a new branch exp/human-1: code, STAND.md (what stands, what is next, the exact commands), pictures under 500 KB. No large files in git: everything is built again by one command. If the limit stops you, go on from STAND.md as soon as it opens.
+
+HOUSE. Nothing paid, no accounts, no keys. Only material a sold game may use (CREDITS.md). No real person, no child, no alcohol, no gambling. Do not touch any other branch.
+
+END. An artifact page, private, that starts by itself: drag to turn the camera, a slider from three metres to half a metre, the button for the light, one for "speak" (sound: production/casting/voices-2026-09-26/ron-kirby/speaking-line.wav, only as a stand-in). REPORT.md, half a page in plain words: what won, what still gives him away, what the next person would cost in hours, whether this way should replace our MetaHumans. Last message: the link of the page and the points of both rounds.
