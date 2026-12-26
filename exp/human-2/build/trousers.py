@@ -1,5 +1,5 @@
 """Heavy work trousers: four pieces, sewn, laid round his legs and boots, held at the waistband."""
-import numpy as np, os
+import os, numpy as np
 import pattern as pt, garment, body
 from body import WORK
 from garment import unit, sm
@@ -30,6 +30,10 @@ class Trousers:
         for d in 'LR': g.sew(('front' + d, 'out'), ('back' + d, 'out'), True); g.sew(('front' + d, 'in'), ('back' + d, 'in'), True)
         g.sew(('frontL', 'crotch'), ('frontR', 'crotch'), True); g.sew(('backL', 'crotch'), ('backR', 'crotch'), True)
         m = g.close(); s.flat, s.tri, s.piece, s.w, s.n, s.vp = (m[k] for k in ('flat', 'tri', 'piece', 'w', 'n', 'vp')); s.names = g.names; s.T = s.w[s.tri]; ok = (s.T[:, 0] != s.T[:, 1]) & (s.T[:, 1] != s.T[:, 2]) & (s.T[:, 0] != s.T[:, 2]); s.tri, s.piece, s.T = s.tri[ok], s.piece[ok], s.T[ok]; s.mould = np.zeros((len(s.flat), 3)); s.curves = dict(fo=fo, fi=fi, fc=fc, bo=bo, bi=bi, bc=bc)
+    UP, OUT = float(os.environ.get('UP', .045)), .06                         # legs taken up below the knee, metres ; let out at the hem
+    def cut(s):
+        """the flat pieces as they are sewn up: shorter below the knee and a little wider at the hem, so that they break once on the boot and do not pile up over it"""
+        u, v = s.flat.T; nm = np.array(s.names)[s.vp]; k = np.clip(1 - v / s.KNEE, 0, 1); c = np.where(np.char.startswith(nm, 'front'), s.cf, s.cb) * np.where(np.isin(nm, s.TURNED), -1, 1); return np.stack([c + (u - c) * (1 + s.OUT * k), v + s.UP * k], 1)
     def zones(s):
         u, v = s.flat.T; nm = np.array(s.names)[s.vp]; no = np.zeros(len(u), bool); return dict(yoke=no, hem=v < .030, cuff=no, facing=v > s.VC + s.TOP - .045, collar=no, pocket=no, name=nm)
     def layers(s): return np.zeros((0, 2), int), np.zeros(len(s.T), int)

@@ -174,7 +174,7 @@ def pressed_in(g, E, fa, fb, much=float(os.environ.get('FOLD', 1.35))):
     return out
 def job(path, g, X, wear, bx, first, sub=20, warm=0, buttons=(1, 2, 3, 4), th0=None, creep=0., cloth=MELTON, gravity=9.81, mu=float(os.environ.get('MU', .28)), idamp=float(os.environ.get('IDAMP', .03)), bendk=1., extra=None, write_every=1, calm=6., compress=6., rest0=None, grip=.35, yield_=.10, held=None, box=(), cling=float(os.environ.get('CLING', 5)), swing=float(os.environ.get('SWING', 9))):
     """everything the machine needs to know about jacket, body and movement"""
-    z = g.zones(); T = g.T; f = g.flat[g.tri]; e1, e2 = f[:, 1] - f[:, 0], f[:, 2] - f[:, 0]; tz = {k: a[g.tri].mean(1) > .5 for k, a in z.items() if k != 'name'}
+    z = g.zones(); T = g.T; f = (g.cut() if hasattr(g, 'cut') else g.flat)[g.tri]; e1, e2 = f[:, 1] - f[:, 0], f[:, 2] - f[:, 0]; tz = {k: a[g.tri].mean(1) > .5 for k, a in z.items() if k != 'name'}
     # the collar was pressed into its shape with steam: its rest is that shape, not the flat piece
     c = tz['collar']; c = c if c.any() else np.zeros(len(T), bool); m0, m1, m2 = (g.mould[g.tri[c][:, k]] for k in range(3)); a1, a2 = m1 - m0, m2 - m0; E0 = np.stack([e1[c], e2[c]], 2); F0 = np.einsum('nij,njk->nik', np.stack([a1, a2], 2), np.linalg.inv(E0)); C = np.einsum('nji,njk->nik', F0, F0); w_, V_ = np.linalg.eigh(C); U = np.einsum('nij,nj,nkj->nik', V_, np.sqrt(np.maximum(w_, 1e-6)), V_); e1, e2 = e1.copy(), e2.copy(); e1[c] = np.einsum('nij,nj->ni', U, e1[c]); e2[c] = np.einsum('nij,nj->ni', U, e2[c])
     det = e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]; A = np.abs(det) / 2; Dm = np.stack([e2[:, 1], -e2[:, 0], -e1[:, 1], e1[:, 0]], 1) / det[:, None]        # inverse of [e1 e2]
