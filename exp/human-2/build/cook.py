@@ -184,6 +184,31 @@ def button(r=.0142, seg=14):
         for i in range(seg if j else 0): a0, b0, i1 = (j - 1) * seg + i, j * seg + i, (i + 1) % seg; T += [(a0, b0, j * seg + i1)] + ([(a0, j * seg + i1, (j - 1) * seg + i1)] if j > 1 else [])
     return np.array(V), unit(np.array(N)), np.array(T), np.array(UV)
 
+def crease(whole, X, B, go, fr, gap=.005, deep=.030, rounds=10):
+    """in the crook of a bent elbow the cloth of upper and lower sleeve meets: where one has slipped through the other both go back to the middle"""
+    J = fr.F.B.J; T0 = fr.F.T0; nm = np.array(whole.names)[whole.vp]; X = X.copy(); Q, T = B; most = 0; n4 = [np.r_[whole.T[:, [0, 1]], whole.T[:, [1, 2]], whole.T[:, [2, 0]]]][0]; n4 = np.r_[n4, n4[:, ::-1]]; o4 = np.argsort(n4[:, 0], kind='stable'); deg = np.maximum(np.bincount(n4[:, 0], minlength=whole.n), 1)[:, None]
+    for d, pc in (('l', 'sleeveL'), ('r', 'sleeveR')):
+        p = np.unique(whole.w[nm == pc]); f0 = np.zeros((whole.n, 2)); f0[whole.w[nm == pc]] = whole.flat[nm == pc]; at = lambda b, o: qrot(Q[:, BONES.index(f'{d}_{b}')], np.broadcast_to(T0[J[f'{d}_{o}']], (len(X), 3))) + T[:, BONES.index(f'{d}_{b}')]; S, E, W = at('uparm', 'uparm'), at('lowarm', 'lowarm'), at('lowarm', 'wrist'); on = np.zeros(whole.n, bool); on[p] = True; tr = whole.T[on[whole.T].all(1)]
+        for f in range(len(X)):
+            a, b = unit(S[f] - E[f]), unit(W[f] - E[f])
+            if (a * b).sum() < -.72: continue                                         # nearly straight
+            H = home(X[f][None, p], go[f][None])[0].astype(float); q = H - E[f]; up = (q * a).sum(1) > (q * b).sum(1); x = np.zeros((whole.n, 3)); x[p] = H
+            near_ = np.zeros(whole.n)
+            for r in range(rounds + 8):
+                if r == rounds and near_.any():                                    # the seam where they meet runs smooth, not in teeth
+                    for _ in range(3): near_ = np.maximum(near_, .8 * np.maximum.reduceat(np.r_[near_[n4[o4, 1]], 0], np.searchsorted(n4[o4, 0], np.arange(whole.n))) * (deg[:, 0] > 1))
+                    for _ in range(4): x += (.5 * near_)[:, None] * (np.stack([np.bincount(n4[:, 0], x[n4[:, 1], c], whole.n) for c in range(3)], 1) / deg - x)
+                N = vnormals(x, tr)[p]; H = x[p]; A = np.where(up & ((N * b).sum(1) > .05) & ((H - E[f]) @ unit(a + b) > .02))[0]; C = np.where(~up & ((N * a).sum(1) > .05) & ((H - E[f]) @ unit(a + b) > .02))[0]
+                if not len(A) or not len(C): break
+                D = np.zeros((whole.n, 3)); hit = 0
+                for I, K in ((A, C), (C, A)):
+                    dd, k = cKDTree(H[K]).query(H[I], k=min(8, len(K)), distance_upper_bound=deep + .012); ok = np.isfinite(dd); kk = K[np.where(ok, k, 0)]; v = H[I][:, None] - H[kk]; h = (v * N[kk]).sum(2); side = np.linalg.norm(v - N[kk] * h[..., None], axis=2); ok &= (side < .013) & ((N[I][:, None] * N[kk]).sum(2) < -.1) & (h > -deep); pen = np.where(ok, gap - h, 0).clip(0); m = pen.argmax(1); g_ = pen[np.arange(len(I)), m]; D[p[I]] += N[kk[np.arange(len(I)), m]] * (g_ * .5)[:, None]; hit = max(hit, g_.max())
+                most = max(most, hit if r == 0 else 0)
+                near_[p] = np.maximum(near_[p], (np.abs(D[p]).sum(1) > 0) * 1.)
+                if hit < .0015 and (r > rounds or not near_.any()): break
+                D += .6 * (np.stack([np.bincount(n4[:, 0], D[n4[:, 1], c], whole.n) for c in range(3)], 1) / deg - D) * (np.abs(D).sum(1, keepdims=True) == 0); x += D
+            X[f, p] = _turn(x[p], go[f, 0]) + [go[f, 1], 0, go[f, 2]]
+    print('elbow crooks: slipped through by at most', round(most * 1000, 1), 'mm', flush=True); return X
 KP, KN, KS, SHEET = 64, 40, 36, 384
 def skies(whole, draw, names, cnt, Xh, Nh, occ, rays, say):
     """how much sky each point sees: the middle, its shapes in bytes, their amounts"""
@@ -242,7 +267,7 @@ def encode(what, fr, whole, net, draw, off, side, clips, fine, sleeve, arms, occ
 def jacket(names, tag='', h=.0143, rays=64):
     F = moves.Fit(); fr = Frame(F); M = np.load(os.path.join(WORK, 'moves.npz')); gr = garment.Jacket(h); d0 = {k: np.load(os.path.join(WORK, f'jacket-{k}.npz')) for k in names}; gf = garment.Jacket(float(d0[names[0]]['net'])); whole = Whole(gr, h, [Patch(gr, 'frontL', 1, h), Patch(gr, 'frontR', -1, h)]); net = Net(whole); off, side = atlas(whole)
     clips, fineY = {}, {}
-    for k in names: Y = d0[k]['Y'][::2]; go = d0[k]['go'][::2]; clips[k] = (M[k + '_th'][::2], go, place(gf, gr, whole, Y)); fineY[k] = Y
+    for k in names: Y = d0[k]['Y'][::2]; go = d0[k]['go'][::2]; th = M[k + '_th'][::2]; clips[k] = (th, go, crease(whole, place(gf, gr, whole, Y), fr.bones(th), go, fr)); fineY[k] = Y
     # how near the open edges
     u, v = whole.flat.T; nm = np.array(whole.names)[whole.vp]; x = np.where(nm == 'frontL', u, -u); fr_ = np.char.startswith(nm, 'front'); bd = (nm == 'back') | fr_; dist = np.full(len(u), 9.); dist[bd] = np.minimum(dist[bd], v[bd] + np.where(fr_[bd], .014, 0)); dist[fr_] = np.minimum(dist[fr_], x[fr_] + gr.LAP); sl = np.char.startswith(nm, 'sleeve'); dist[sl] = v[sl] + gr.Lu; col = nm == 'collar'; cv = np.zeros(len(u)); cv[:len(gr.flat)] = np.hypot(gr.flat[:, 0], gr.flat[:, 1] + gr.R) - gr.R; dist[col] = np.minimum(gr.COLLAR - cv[col], .5 * gr.Ln - np.abs((np.arctan2(u[col], v[col] + gr.R)) / gr.A) * gr.Ln + .01); poc = np.char.startswith(nm, 'pocket'); dist[poc] = gr.POCKET[3] - v[poc]
     q = np.clip((dist - .018) / .010, 0, 1); thick = .0032 + .0030 * (1 - q * q * (3 - 2 * q)); thick[poc] = .0045; strips = np.where(bd, (dist < .055), np.where(sl, dist < .085, np.where(col, 1, np.where(poc, dist < .03, 0)))).astype(int)

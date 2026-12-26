@@ -21,7 +21,11 @@ if __name__ == '__main__':
     # from a few metres a hair is far thinner than a dot of the picture: then it takes the colour and gloss of the hairs about it, or the head sparkles like sand
     p = os.path.join(OUT, 'hair.js'); s = open(p).read()
     for a, b in (("uniform vec4 uHk,uDbg; layout", "uniform vec4 uHk,uDbg; uniform vec3 uMean; layout"), ("vec3 C=vC*mix(.86,1.04,vX.z); float rg=uHk.x;", "float fa=smoothstep(.40,.07,vX.y); vec3 C=mix(vC,uMean,fa*.9)*mix(.86,1.04,vX.z); float rg=mix(uHk.x,.55,fa*.7);"), ("float a=hairDepth(vP,rnd);", "float a=hairDepth(vP,rnd); a=mix(a,.35+.45*min(a,2.),fa*.75);"),
-                 ("uHk: m.uHk }; const few", "uHk: m.uHk, uMean: u(new THREE.Vector3(...[0, 1, 2].map(c => { let q = 0; for (let i = 0; i < g.n; i++) q += (b.raw.col[(g.first + i) * 3 + c] / 255) ** 2; return q / Math.max(g.n, 1); }))) }; const few")): assert s.count(a) == 1, a; s = s.replace(a, b)
+                 ("vec3 fn=normalize(V-T*dot(V,T));", "vec3 fn=V-T*dot(V,T); fn=normalize(fn+F*1e-3);"), ("c=uDbg.x<2.5?vC:vec3(vis); o=vec4(c*cov,cov);", "c=uDbg.x<2.5?vC:vec3(vis); if(any(isnan(c))||any(isinf(c))) c=vC*LH[0]*.15; o=vec4(clamp(c,vec3(0.),vec3(40.))*cov,cov);"),
+                 ("h.renderOrder = 2; m.hairs.push(h);", "h.renderOrder = 2; h.near = h.material; h.far = few ? h.material : m.mat(HAIR_V, '#define SOFT\\n' + HAIR_F, G, SOFT); m.hairs.push(h);"),
+                 ("uHk: m.uHk }; const few", "uHk: m.uHk, uMean: u(new THREE.Vector3(...[0, 1, 2].map(c => { let q = 0; for (let i = 0; i < g.n; i++) q += (b.raw.col[(g.first + i) * 3 + c] / 255) ** 2; return q / Math.max(g.n, 1); }))) }; const few")):
+        if a.startswith(("vec3 fn=", "c=uDbg")) and s.count(a) == 0 and "isnan" in s: continue        # the head session cures broken numbers itself by now
+        assert s.count(a) == 1, a; s = s.replace(a, b)
     open(p, 'w').write(s)
     m, _ = read(os.path.join(SRC, 'man.bin')); e = np.mean(m['eye']['centres'], 0); up, fore = EYES[0] - e[1], EYES[1] - e[2]
     # the jumper: a round of it about the neck, the rest is under our jacket and would only come through

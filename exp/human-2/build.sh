@@ -13,7 +13,7 @@ say sources
 for f in common lod1; do [ -f src/$f.done ] || { curl -fsSL -o src/$f.zip https://github.com/facebookresearch/MHR/releases/latest/download/mhr-assets-v1-$f.zip; python3 -m zipfile -e src/$f.zip src/mhr; touch src/$f.done; }; done
 for f in $(python "$here/build/moves.py" list); do [ -f src/bvh/$f ] || curl -fsSL -o src/bvh/$f https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/$(printf %03d "$((10#${f%%_*}))")/$f; done
 say "the head of the other session"
-[ -d head-src ] || { git clone -q --filter=blob:none --no-checkout --single-branch -b exp/human-1 https://github.com/jsab258/ledger head-src; (cd head-src && git sparse-checkout set exp/human-1 && git checkout -q 9370473); }
+[ -d head-src ] || { git clone -q --filter=blob:none --no-checkout --single-branch -b exp/human-1 https://github.com/jsab258/ledger head-src; (cd head-src && git sparse-checkout set exp/human-1 && git checkout -q c254a2d3); }
 [ -f head-out/man.bin ] || { mkdir -p head-work head-out; ln -sfn "$HUMAN_WORK/venv" head-work/venv; (cd head-src/exp/human-1 && python3 - <<'P'
 s = open('build.sh').read(); a = s.index('for k in low-sun grey-shade'); b = s.index('cp ../page/*.js'); open('build-nolight.sh', 'w').write(s[:a] + s[b:])
 P

@@ -7,7 +7,7 @@ export class Stage {
     const black = dataTex(new Float32Array([.02, .02, .02, 1]), 1, 1, THREE.RGBAFormat, THREE.FloatType);
     this.U = { uVP: u(new THREE.Matrix4()), uEye: u(new V3()), uLw: u(Array.from({ length: 9 }, () => new V3())), uKeyC: u(new THREE.Vector4()), uKeyP: u(new V3()), uKeyD: u(new V3(0, -1, 0)), uKeyX: u(new V3()), uKeyY: u(new V3()), uShM: u(new THREE.Matrix4()), uShK: u(new THREE.Vector4()), tSh: u(this.shadow.texture), uEnv: u(black), uEnvK: u(new THREE.Vector4(0, 1, 0, 0)), uSeed: u(new THREE.Vector4()) };
     this.final = new Pass(G.FINAL_F, { tIm: u(null), uTone: u(new THREE.Vector4(1, 1, 1, .012)), uWhite: u(new V3(1, 1, 1)), uSeed: this.U.uSeed }); this.scene = new THREE.Scene(); this.cast = new THREE.Scene(); this.cam0 = new THREE.Camera(); this.scene.matrixWorldAutoUpdate = this.cast.matrixWorldAutoUpdate = false; this.centre = new V3(0, .92, 0);
-    this.copy = new Pass(G.HEAD + `in vec2 q; uniform sampler2D tIm; out vec4 o; void main(){ o=vec4(texture(tIm,q).rgb,1.); }`, { tIm: u(null) }, { blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor });
+    this.copy = new Pass(G.HEAD + `in vec2 q; uniform sampler2D tIm; out vec4 o; bool bad(vec3 c){return any(isnan(c))||any(isinf(c));} void main(){ ivec2 p=ivec2(gl_FragCoord.xy); vec3 c=texelFetch(tIm,p,0).rgb; if(bad(c)){ c=texelFetch(tIm,ivec2(max(p.x-1,0),p.y),0).rgb; if(bad(c)) c=vec3(0.); } o=vec4(clamp(c,vec3(0.),vec3(60.)),1.); }`, { tIm: u(null) }, { blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor });
   }
   add(part, frag, uniforms = {}) {
     const U = { ...this.U, ...part.u, ...uniforms }, m = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: G.VERT, fragmentShader: frag, uniforms: U, side: THREE.DoubleSide, blending: THREE.NoBlending }), me = new THREE.Mesh(part.geo, m); me.frustumCulled = false; this.scene.add(me);
@@ -16,7 +16,7 @@ export class Stage {
   size(w, h, samples = 0) { if (this.w === w && this.h === h) return; this.w = w; this.h = h; this.one?.dispose(); this.sum?.dispose(); this.one = target(w, h, { depthBuffer: true, samples }); this.sum = target(w, h, { type: THREE.FloatType }); }
   // light: {sh: 27 numbers, key: {pos, dir, colour, width, kind}, exposure, contrast, saturation}
   light(L) {
-    this.L = L; const U = this.U; for (let i = 0; i < 9; i++) U.uLw.value[i].set(L.sh[i * 3], L.sh[i * 3 + 1], L.sh[i * 3 + 2]); const k = L.key; if (!k) { U.uKeyC.value.set(0, 0, 0, 0); return; }
+    const fill = L.fill || 1; if (fill !== 1) L = { ...L, sh: Array.from(L.sh, x => x * fill) }; this.L = L; const U = this.U; U.uEnvK.value.y = fill; for (let i = 0; i < 9; i++) U.uLw.value[i].set(L.sh[i * 3], L.sh[i * 3 + 1], L.sh[i * 3 + 2]); const k = L.key; if (!k) { U.uKeyC.value.set(0, 0, 0, 0); return; }
     U.uKeyC.value.set(...k.colour, k.kind === 'lamp' ? 2 : 1); this.aim();
   }
   aim() {

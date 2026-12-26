@@ -4,11 +4,16 @@ import pattern as pt, garment, body
 from body import WORK
 from garment import unit, sm
 from scipy.spatial import cKDTree
-DRILL = dict(mass=.46, stretch=2600., shear=150., bend=4.2e-5)
+DRILL = dict(mass=.46, stretch=2600., shear=120., bend=float(os.environ.get('BEND', 2.3e-5)))
 
 class Trousers:
     VC, TOP, WF, WB, EF, EB = .772, .250, .268, .292, .048, .098          # crotch level above the hem, waistband above that, half widths of front and back at the hip, crotch points
     KNEE, KF, KB, HF, HB = .392, .121, .137, .112, .127                   # knee height, half widths at the knee and hem, front and back
+    TURNED = ('frontR', 'backL')                                          # pieces cut the other way round ; the folds of years: hip, knee, hollow of the knee, ankle (see garment.FOLDS)
+    FOLDS = dict(front=[(-.030, .772, .140, .850, .007, .011, .008, 0), (-.030, .760, .155, .792, .006, .010, -.006, 0), (-.025, .745, .135, .722, .007, .011, .006, 0), (-.015, .715, .105, .655, .005, .011, -.006, 0), (.232, .800, .100, .500, .007, .018, .012, 0), (.110, .480, .110, .320, .009, .036, 0, 0),
+                        (.000, .335, .205, .292, .006, .011, .007, 0), (.212, .262, .025, .212, .006, .011, -.007, 0), (.005, .190, .205, .150, .007, .011, .006, 0), (.000, .118, .218, .100, .009, .010, .005, 0), (.215, .070, .005, .054, .009, .009, -.005, 0)],
+                 back=[(-.030, .428, .222, .396, .009, .011, .007, 0), (.225, .448, .000, .474, .007, .012, -.006, 0), (-.030, .382, .215, .345, .009, .011, -.007, 0), (.222, .320, -.010, .294, .007, .011, .006, 0), (-.020, .524, .160, .496, .005, .012, .006, 0), (-.080, .766, .145, .700, .008, .012, .010, 0), (-.070, .735, .105, .652, .007, .012, -.008, 0),
+                       (-.080, .800, .165, .776, .006, .012, .008, 0), (-.030, .690, .205, .716, .007, .014, -.010, 0), (.225, .970, .060, .860, .005, .015, .008, 0), (.180, .640, .150, .470, .006, .018, .006, 0), (.212, .252, .000, .210, .007, .012, -.007, 0), (-.010, .172, .205, .134, .007, .011, .006, 0), (.222, .090, -.020, .075, .010, .010, .005, 0), (-.010, .046, .205, .034, .008, .009, -.004, 0)])
     BUTTONS = []; ROWS = [('frontL', 'backL', 'backR', 'frontR')]
     def __init__(s, h=.008):
         s.h = h; N = lambda c: max(int(round(pt.length(c) / h)), 2); seg = lambda *p: np.array(p, float); mir = lambda c: (np.asarray(c) * [-1, 1])[::-1]; V, T = s.VC, s.VC + s.TOP

@@ -19,8 +19,10 @@ export class Head {
   }
   sky() { const m = this.m, sh = this.st.L.sh, go = (M, out) => { const e = new V3(), v = DIRS.map(d => { e.copy(d).transformDirection(M); const y = basis(e), q = [0, 0, 0]; for (let i = 0; i < 9; i++) for (let j = 0; j < 3; j++) q[j] += sh[i * 3 + j] * y[i]; return q; }); for (let i = 0; i < 9; i++) { const q = [0, 0, 0]; for (let d = 0; d < 24; d++) for (let j = 0; j < 3; j++) q[j] += FIT[i][d] * v[d][j]; out[i].set(...q); } }; go(this.Mb, m.U.uLb.value); go(this.Mw, m.U.uLh.value); }
   prepare() {
-    const m = this.m, U = m.U, S = this.st.U, I = this.In, key = S.uKeyC.value; m.L = { key: key.w > 0 ? { pos: [0, 0, 0] } : null, turn: 0, sky: 1 }; U.uEnv.value = S.uEnv.value; U.uEnvK.value.set(-Math.atan2(this.Mb.elements[8], this.Mb.elements[10]), 1, 0, 0);
+    const m = this.m, U = m.U, S = this.st.U, I = this.In, key = S.uKeyC.value; m.L = { key: key.w > 0 ? { pos: [0, 0, 0] } : null, turn: 0, sky: 1 }; U.uEnv.value = S.uEnv.value; U.uEnvK.value.set(-Math.atan2(this.Mb.elements[8], this.Mb.elements[10]), S.uEnvK.value.y, 0, 0);
     if (key.w > 0) { U.uKeyP.value.copy(S.uKeyP.value).applyMatrix4(I); for (const k of ['uKeyD', 'uKeyX', 'uKeyY']) U[k].value.copy(S[k].value).transformDirection(I); U.uShM.value.multiplyMatrices(S.uShM.value, this.Mb); const K = S.uShK.value; U.uShK.value.set(K.x, K.y, K.z, m.hairReady ? 1 : 0); let f = 1; if (key.w > 1.5) f = K.w / S.uKeyP.value.distanceToSquared(this.centre); U.uKeyC.value.set(key.x * f, key.y * f, key.z * f, key.w); } else U.uKeyC.value.set(0, 0, 0, 0);
+    // from a step away the hairs lie softly over each other: thrown dice would make sand of them
+    const far = S.uEye.value.distanceTo(this.centre) > 1.3; for (const h of m.hairs) if (h.far) h.material = far ? h.far : h.near;
     m.bend(); }
   cast() { this.r.render(this.m.dark, this.st.cam0); }                  // his shadow is thrown with the clothes'
   // light in the hair and under the skin, once for each still

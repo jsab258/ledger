@@ -201,6 +201,23 @@ class Fit:
             th[:, act] = gf(th[:, act], 1., axis=0)
         return th
 
+    def lap(s, th, along=(.56, .60)):
+        """a man who has sat down lays his hands on his thighs: from the moment he is nearly down, wrist and knuckles are led to the top of the thigh, palm down"""
+        J = s.B.J; act = s.act; th = th.copy(); n = len(th); t, _ = s.R.fk(th); hip = (t[:, J['l_upleg'], 1] + t[:, J['r_upleg'], 1]) / 2; k = np.clip((hip.max() - hip) / (hip.max() - hip.min()), 0, 1); w = np.clip((k - .80) / .20, 0, 1); w = gf(w * w * (3 - 2 * w), 9.); w = np.maximum(w - .002, 0) / max(w.max() - .002, 1e-6)
+        x0 = s.v0; thigh = {d: np.where((x0[:, 0] * sg > .02) & (x0[:, 1] > .52) & (x0[:, 1] < .86) & (np.abs(x0[:, 0]) < .30))[0] for d, sg in (('l', 1), ('r', -1))}; out = th.copy(); last_ = {}; size = np.linalg.norm(s.T0[J['l_middle1']] - s.T0[J['l_wrist']])
+        for f in range(n):
+            if w[f] < .003: continue
+            v = s.B.pose(s.rest, th[f])[0]
+            for (d, sg), al in zip((('l', 1), ('r', -1)), along):
+                H, K = t[f, J[f'{d}_upleg']] / 100, t[f, J[f'{d}_lowleg']] / 100; L = np.linalg.norm(K - H); a = (K - H) / L; u = np.array([0, 1., 0]) - a * a[1]; u /= np.linalg.norm(u); l = np.cross(a, u); l *= np.sign(l @ (t[f, J[f'{d}_upleg']] - t[f, J['l_upleg' if d == 'r' else 'r_upleg']])); q = v[thigh[d]] - H; sa = q @ a; sl = q @ l; su = q @ u
+                top = lambda x, y: np.max(su[(np.abs(sa - x) < .025) & (np.abs(sl - y) < .02)], initial=.05) + .012                 # the trousers over the skin
+                at = lambda x, y, h: (H + a * x + l * y + u * (top(x, y) + h)) * 100; x = al * L; arm = [i for i, q_ in enumerate(ACT) if q_.startswith(d + '_') and any(c in q_ for c in ('uparm', 'elbow', 'lowarm', 'wrist', 'clavicle'))]; reg = np.full(len(act), 1e4); reg[arm] = 2e-3; c = [i for i in arm if 'clavicle' in ACT[i]]; reg[c] = .3
+                h = th[f].copy(); h[act[arm]] = last_[d] if d in last_ else h[act[arm]]
+                r = s.solve(h, None, [(J[f'{d}_wrist'], np.zeros(3), at(x, .004, .030), 1.), (J[f'{d}_index1'], np.zeros(3), at(x + size * .98, -.020, .017), .9), (J[f'{d}_pinky1'], np.zeros(3), at(x + size * .80, .036, .013), .9)], it=10 if d not in last_ else 3, reg=(th[f][act], reg), most=.25); last_[d] = r[act[arm]]; out[f][act[arm]] = th[f][act[arm]] * (1 - w[f]) + r[act[arm]] * w[f]
+                if f % 60 == 0: t2, _ = s.R.fk(r[None]); print('lap', f, d, 'off by mm', [round(float(np.linalg.norm(t2[0, J[f'{d}_{b}']] - p_)) * 10, 1) for b, p_ in (('wrist', at(x, .004, .030)), ('index1', at(x + size * .98, -.020, .017)), ('pinky1', at(x + size * .80, .036, .013)))], flush=True)
+        for i in act: out[:, i] = gf(out[:, i], 1.5) if w.max() > 0 else out[:, i]
+        return out
+
     def hang(s, th, palm=None):
         """the recording's wrists are not to be trusted: the hand goes on from the forearm, the palm towards the thigh and a little back. palm: other directions wanted, {side: (n, 3)}"""
         J = s.B.J; P = s.B.P; th = th.copy()
@@ -242,7 +259,7 @@ def again(name):
     r = np.load(os.path.join(WORK, f'raw-{name}.npz')); return name, last(Fit(), r['T'], r['G'], name), r['G']
 def last(F, T, G, name):
     """feet on the ground; and for the sitting man, whose arms lie close, room for the jacket"""
-    T = F.ground(T, G, name=name); return F.room(np.concatenate([T[-20:], T, T[:20]]))[20:-20] if name == 'sit' else T
+    T = F.ground(T, G, name=name); return F.room(np.concatenate([T[-20:], T, T[:20]]) if name != 'sit' else np.concatenate([(L := F.lap(T))[-20:], L, L[:20]]))[20:-20] if name == 'sit' else T
 def make(name):
     f, a, b, w = CLIPS[name]; F = Fit(); F.calm = name == 'sit'; k = int(w * 60); a0 = max(a - w, 0); th, go = F.clip(f, a0, b + w + .05); lead = int(round((a - a0) * 60)); n = int(round((b - a) * 60)); th, go = th[lead - k if lead >= k else 0:], go[lead - k if lead >= k else 0:]; th, go = th[:n + 2 * k + 1], go[:n + 2 * k + 1]
     if name in ('walk', 'stand'): th = F.level(th)

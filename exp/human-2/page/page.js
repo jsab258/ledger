@@ -1,11 +1,14 @@
 // The page: he starts walking by himself; drag turns the view, the slider brings it closer, buttons change the light and what he does.
 import * as THREE from './three.module.min.js'; import { Docker } from './man.js';
 const $ = i => document.getElementById(i), canvas = $('c'), say = t => { $('say').textContent = t; };
+// standing, reaching and sitting go there and back without a break: from the first good moment to the last, slowing at both ends
+const SPAN = { stand: [.1, 6.5], reach: [1.42, 2.8, 4.4], sit: [.15, 6.6] };
+function swing(t, [a, b, round], e = .55) { if (round) return b + (a - b) * (.5 - .5 * Math.cos(2 * Math.PI * t / round)); const L = b - a, T = L + e; let u = t % (2 * T); if (u > T) u = 2 * T - u; return a + (u < e ? u * u / (2 * e) : u > T - e ? L - (T - u) ** 2 / (2 * e) : u - e / 2); }
 const hot = self.claude?.hot, start = d => run(d || {}).catch(e => { console.error(e); say('This device could not show him: ' + (e.message || e)); $('wait').classList.remove('gone'); });
 hot?.ready ? hot.ready(start) : start(hot?.data);
 async function run(old) {
   const r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); if (!r.capabilities.isWebGL2 || !r.getContext().getExtension('EXT_color_buffer_float')) throw new Error('it needs a newer graphics chip or browser'); r.setPixelRatio(1);
-  const V = { does: old.does || 'walk', light: old.light || 'low-sun', dist: old.dist || 2.9, yaw: old.yaw ?? 205, pitch: old.pitch ?? 5 }; hot?.snapshot(() => ({ ...V }));
+  const V = { does: old.does || 'walk', light: old.light || 'low-sun', dist: old.dist || 3.2, yaw: old.yaw ?? 205, pitch: old.pitch ?? 5 }; hot?.snapshot(() => ({ ...V }));
   for (const n of ['does', 'light']) for (const e of $('f').elements[n]) e.checked = e.value === V[n]; $('dist').value = V.dist; const far = () => { $('far').textContent = V.dist.toFixed(1) + ' m'; }; far();
   // what has to come first, with real progress
   let sizes = {}; try { sizes = await (await fetch('sizes.json')).json(); } catch { } const first = Object.entries(sizes).filter(([n]) => /^(limbs|distance|seat|boot|knit|detail|wool|yoke|drill|jacket-[cs]|trousers-[cs]|head\/)/.test(n) || n.includes('-' + V.does + '.') || n.startsWith(V.light)).reduce((s, [, b]) => s + b, 0) || 4e7; let got = 0; const tick = n => { got += n; document.querySelector('#bar i').style.width = Math.min(100, 100 * got / first) + '%'; };
@@ -21,11 +24,11 @@ async function run(old) {
   const g = r.getContext(), Q = g.getExtension('EXT_disjoint_timer_query_webgl2'); const asked = []; let chip = 0, beat = 16, cpu = 0, n = 2, scale = 1, wait = 0, shown = 0; const size = () => { const k = Math.min(devicePixelRatio || 1, 2) * scale, w = Math.max(2, Math.round(canvas.clientWidth * k)), h = Math.max(2, Math.round(canvas.clientHeight * k)); if (canvas.width !== w || canvas.height !== h) { r.setSize(w, h, false); man.st.size(w, h); } return [w, h]; };
   const step = async (dt) => {
     if (goal && !busy) { dark = Math.max(0, dark - dt / .22); if (dark === 0) { busy = true; const q = goal; goal = null; if (q.light && q.light !== lit) { await man.light(q.light); lit = q.light; } if (q.does && q.does !== now) { await man.wear(q.does); now = q.does; t = 0; head = null; } busy = false; } } else if (!busy) dark = Math.min(1, dark + dt / .3);
-    t += dt; life += dt; const c = man.now[0].clips[now], L = c ? c.n / 30 : 9; if (c && now !== 'walk' && !goal && t > L - .25) { dark = Math.max(0, dark - dt / .22 * 2); if (t > L - .02) t = 0; }
+    t += dt; life += dt;
   };
   let last = performance.now(); const loop = async () => {
-    const a = performance.now(), dt = Math.min((a - last) / 1000, .1); beat += (Math.min(a - last, 2000) - beat) * .08; last = a; await step(dt); const [w, h] = size(); const c0 = performance.now(); await man.pose(now, t, life); const pl = man.at; let d = head === null ? 0 : ((pl.h - head + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; head = head === null ? pl.h : head + d * Math.min(1, dt * 1.8);
-    const k = (4 - V.dist) / 3, cam = man.camera({ yaw: V.yaw + (head - pl.h) * 180 / Math.PI, pitch: V.pitch, dist: V.dist, fov: 33 * Math.min(1.6, Math.max(1, .8 * h / w + .45)), look: (now === 'sit' ? .82 : .94) + k * (now === 'sit' ? .2 : .30) }, w, h); const ask = Q && asked.length < 4 ? g.createQuery() : null; if (ask) g.beginQuery(Q.TIME_ELAPSED_EXT, ask);
+    const a = performance.now(), dt = Math.min((a - last) / 1000, .1); beat += (Math.min(a - last, 2000) - beat) * .08; last = a; await step(dt); const [w, h] = size(); const c0 = performance.now(); await man.pose(now, SPAN[now] ? swing(t, SPAN[now]) : t, life); const pl = man.at; let d = head === null ? 0 : ((pl.h - head + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; head = head === null ? pl.h : head + d * Math.min(1, dt * 1.8);
+    const k = (4 - V.dist) / 3, cam = man.camera({ yaw: V.yaw + (head - pl.h) * 180 / Math.PI, pitch: V.pitch, dist: V.dist, fov: 33 * Math.min(1.6, Math.max(1, .8 * h / w + .45)), look: (now === 'sit' ? .80 : .91) + k * (now === 'sit' ? .2 : .30) }, w, h); const ask = Q && asked.length < 4 ? g.createQuery() : null; if (ask) g.beginQuery(Q.TIME_ELAPSED_EXT, ask);
     man.st.begin(); for (let i = 0; i < n; i++) man.st.sample(cam); const E = man.st.L.exposure; man.st.L.exposure = E * dark * dark; man.st.show(null); man.st.L.exposure = E; if (ask) { g.endQuery(Q.TIME_ELAPSED_EXT); asked.push(ask); } cpu += (performance.now() - c0 - cpu) * .08;
     while (asked.length && g.getQueryParameter(asked[0], g.QUERY_RESULT_AVAILABLE)) { const q = asked.shift(); if (!g.getParameter(Q.GPU_DISJOINT_EXT)) { const ms = g.getQueryParameter(q, g.QUERY_RESULT) / 1e6; chip += (ms - chip) * (chip ? .1 : 1); } g.deleteQuery(q); }
     // as many looks a picture as the chip has time for
