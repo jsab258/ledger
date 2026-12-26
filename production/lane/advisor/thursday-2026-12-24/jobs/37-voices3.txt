@@ -1,0 +1,12 @@
+model: claude-opus-5-6
+effort: high
+after: mend4
+
+/goal Let the owner hear whether our people can sound alive. He said today of the voices he chose himself: "voices have no life in them". Met only when VOICES.html here plays for Ron, Constable Haigh, Ada and Peart the same six lines out of the evening three ways (as in the game now, and two unlike ways of getting life into them), unnamed and mixed, with a button to keep his pick; every file checked against its text by a listening program and brought to one loudness; REPORT.md (ten lines, plain words) says how each way was made and what all lines of the evening would cost that way; or at 10:00 on 27 December, or at PRICE: 1 point. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, note, end. Nobody answers; you decide.
+
+START. Block "voices3" in ..\SOLVED.md, then ..\voices\REPORT.md, ..\voices2\REPORT.md. The voices stay the ones he chose (..\voices); what changes is how they act.
+THE SIX LINES of each: one calm, one afraid, one angry, one that jokes, one that lies, one said low to somebody close; out of the evening's own words, 3 to 12 seconds. Write first, for each, what the person wants with this sentence and which word carries it.
+TWO WAYS that differ in kind, for example: a short example clip of the same speaker already in that mood for every mood; the line spoken in thoughts with breath, pauses and one word leaned on, several takes, the best chosen by ear programs and by the words; pace and pitch led by hand after an acted example. No filter that only makes it louder.
+SCREEN before he hears it: speaking pace, spread of pitch and loudness against real British actors reading (free recordings, for measuring only); a voice that swings more is not yet alive: look where it swings. Nobody of ours can hear; say so on the page.
+
+HOUSE. No game window. The graphics card only while ..\WINDOW.txt is free. One helper at most. 15 GB free on C:. Free tools only, nothing paid, no accounts, no real person's voice copied. Delete only what you made. Never open a folder named keys. Push nothing.

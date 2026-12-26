@@ -387,3 +387,19 @@ What months of trying left (all of it: production/lane/advisor/what-we-have/A-pe
 7. People act by the rules, the picture obeys: a movement gets who, whom, what thing, where, how sure, and gives back "done" or "broken off". Name the four that way, so that thirty-six can follow.
 Blueprint: 5.2 and 1.x (body language is part of the game's heart, REGIST/D29), in lane-2026-11, production/lane/blueprint.
 
+## mend4 (job 36, 26 December, 12:45)
+
+Blocks "mend" to "mend3" bind you too. What his recording shows (14 minutes, one night and the start of a second):
+1. 12:17:56 begins; 12:21:25 window, 12:21:44 watch; lies to Peart, stopped by Haigh, "Have you a warrant for my pockets?"; 12:24:42 lamp post at 24 mph, 12:24:45 Haigh struck, up again after three seconds (he liked how he gets up); 12:25:31 says yes to Brenda's boxes and is taken in the same second; 12:27:56 over. The second night he only drove: 45 mph, four crashes, three people struck.
+2. Pictures: 49 to 73 a second in the evening of the first night (other jobs were at work), 95 to 99 the next morning, 80 to 91 in the second; 161 late pictures (up to 100 ms), 61 of them with a line on the screen.
+3. The street's echo is made in sound.js (convolver "the street answers"); night\voices.js hangs the voice on S.bus.foley. The voices carry a hidden mark of made speech: level and place may be changed, no filter that destroys it.
+4. The jerk: the exam's program measured it and kept silent, because its limit was guessed (..\exam\SCORES.md, F1). 22 December: his "easily the best piece of work"; KNOWN: the eye turning with the wheels, production/lane/advisor/pad-23-dec-evening/GTA6-CLIP.md; the night of 23 December had it at a third.
+5. An arrest: BLUEPRINT-02 2.6.3 (a signed statement, an officer who saw, or a find); nothing ends the game; the played interview comes with step 4 of the long plan, not now.
+6. The approved buttons stay (blueprint/controls/CHANGE-2026-12-25.md).
+Blueprint: 1.5, 2.6.3, 5.12, in lane-2026-11, production/lane/blueprint.
+
+## voices3 (job 37, 26 December, 12:45)
+
+Blocks "voices" and "voices2" bind you. Besides: he chose the middle take, not the liveliest (24 December), and in September the calm Sheila four times out of four; so "life" is not "loud". New today, after hearing them in the game: "voices have no life in them". Part of that is mended elsewhere (late start, cut ends, echo, level: job mend4).
+Blueprint: 5.13 and 3.6, in lane-2026-11, production/lane/blueprint.
+
