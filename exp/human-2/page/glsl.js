@@ -56,8 +56,8 @@ void main(){ bool inner=vM>7.5&&vM<15.5,over=vF>.5&&!inner&&!gl_FrontFacing; vec
  else { // wool and other matted or woven cloth: rough underneath, a thin mist of loose fibre on top
   float worn=ss.w,fz=uK.y*(1.-.75*worn)*(M<.5||M>3.5?1.:.35); float dep=t.w; float micro=mix(1.,smoothstep(-.35,.55,dep-.62+1.5*max(dot(N,L),0.)),fine*.8);
   float sg=.55,s2=sg*sg,A=1.-.5*s2/(s2+.33),Bq=.45*s2/(s2+.09); float nlc=max(nl,0.); vec3 lp=normalize(L-n*nl+1e-4),vp=normalize(V-n*dot(n,V)+1e-4); float cg=max(dot(lp,vp),0.); float al=max(acos(clamp(nlc,0.,1.)),acos(nv)),be=min(acos(clamp(nlc,0.,1.)),acos(nv)); float on=A+Bq*cg*sin(al)*tan(min(be,1.4));
-  float tau=fz*(.35+1.1*dep),Tv=1.-exp(-tau/max(nv,.06)); vec3 fib=mix(alb*2.0+vec3(.007,.0085,.012),vec3(dot(alb,vec3(.33))*2.2+.010),.3); float hol=mix(1.,.35+.65*dep,fine*.8)*mix(.45,1.,cav);
-  c=alb/PI*(E*hol+key*nlc*on*sh*micro*mix(.6,1.,cav))*(1.-Tv*.8); float cth=dot(-L,V)*-1.; float ph=(.75+.55*max(-cth,0.)*max(-cth,0.)+.25*cth*cth)/(4.*PI); float tl=exp(-tau*.5/max(ng+.10,.05)); c+=fib*Tv*(E*.32/PI*hol+key*sh*smoothstep(-.12,.10,ng)*tl*ph*3.2); }
+  float tau=fz*(.35+1.1*dep),Tv=1.-exp(-tau/max(nv,.06)); vec3 fib=mix(alb*1.8+vec3(.0035,.0050,.0095),vec3(dot(alb,vec3(.33))*2.+.006),.18); float hol=mix(1.,.35+.65*dep,fine*.8)*mix(.45,1.,cav);
+  c=alb/PI*(E*hol+key*nlc*on*sh*micro*mix(.6,1.,cav))*(1.-Tv*.8); float cth=dot(-L,V)*-1.; float ph=(.75+.55*max(-cth,0.)*max(-cth,0.)+.25*cth*cth)/(4.*PI); float tl=exp(-tau*.5/max(ng+.10,.05)); c+=fib*Tv*(E*.32/PI*hol+key*sh*smoothstep(-.12,.10,ng)*tl*ph*2.3); }
  if(inner) c*=.42*vO+.12; o=vec4(c,1.); }`;
 // ---- trial: plain navy wool, nothing painted, so that only the folds speak
 export const TRIAL_F = HEAD + LIGHT + `in vec3 vP,vN,vT,vE; in vec2 vU; flat in float vM; in float vO,vS; uniform sampler2D tSlope; uniform vec4 uK; layout(location=0) out vec4 o;

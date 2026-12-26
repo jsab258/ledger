@@ -2,8 +2,8 @@
 import * as THREE from './three.module.min.js'; import { Docker } from './man.js';
 const $ = i => document.getElementById(i), canvas = $('c'), say = t => { $('say').textContent = t; };
 // standing, reaching and sitting go there and back without a break: from the first good moment to the last, slowing at both ends
-const SPAN = { stand: [.1, 6.5], reach: [1.42, 2.8, 4.4], sit: [.15, 6.6] };
-function swing(t, [a, b, round], e = .55) { if (round) return b + (a - b) * (.5 - .5 * Math.cos(2 * Math.PI * t / round)); const L = b - a, T = L + e; let u = t % (2 * T); if (u > T) u = 2 * T - u; return a + (u < e ? u * u / (2 * e) : u > T - e ? L - (T - u) ** 2 / (2 * e) : u - e / 2); }
+const SPAN = { stand: [.1, 6.5], reach: [.1, 3.0], sit: [.15, 6.6] };
+function swing(t, [a, b], e = .55) { const L = b - a, T = L + e; let u = t % (2 * T); if (u > T) u = 2 * T - u; return a + (u < e ? u * u / (2 * e) : u > T - e ? L - (T - u) ** 2 / (2 * e) : u - e / 2); }
 const hot = self.claude?.hot, start = d => run(d || {}).catch(e => { console.error(e); say('This device could not show him: ' + (e.message || e)); $('wait').classList.remove('gone'); });
 hot?.ready ? hot.ready(start) : start(hot?.data);
 async function run(old) {
@@ -13,7 +13,7 @@ async function run(old) {
   // what has to come first, with real progress
   let sizes = {}; try { sizes = await (await fetch('sizes.json')).json(); } catch { } const first = Object.entries(sizes).filter(([n]) => /^(limbs|distance|seat|boot|knit|detail|wool|yoke|drill|jacket-[cs]|trousers-[cs]|head\/)/.test(n) || n.includes('-' + V.does + '.') || n.startsWith(V.light)).reduce((s, [, b]) => s + b, 0) || 4e7; let got = 0; const tick = n => { got += n; document.querySelector('#bar i').style.width = Math.min(100, 100 * got / first) + '%'; };
   const man = new Docker(r, { shadow: 2048 }); await man.start(tick); await Promise.all([man.light(V.light), man.wear(V.does, undefined, tick), man.wearHead({ tick })]); say('Dressing him'); await new Promise(q => setTimeout(q, 30));
-  let now = V.does, t = 0, life = 0, dark = 1, goal = null, head = null, lit = V.light, busy = false; await man.pose(now, 0, 0);
+  let now = V.does, t = now === 'walk' ? 5.3 : 0, life = 0, dark = 1, goal = null, head = null, lit = V.light, busy = false; await man.pose(now, t, 0);
   // the rest while he already walks
   (async () => { for (const c of ['stand', 'sit', 'reach', 'walk']) { const l = $('d-' + c).parentNode; l.dataset.wait = 1; await man.wear(c).catch(() => { }); delete l.dataset.wait; } })();
   // hands on
