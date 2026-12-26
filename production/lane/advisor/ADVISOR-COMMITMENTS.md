@@ -619,3 +619,4 @@ His words, 19:26: "This is like the 4th time this week you've ignored/ forgotten
 - 26 Dec 18:38: HIS four finds on X, read; two useful (structure before surface with the grey test; COSMI later), office-1/NOTES.md. HIS 'code vs UE is probably still the way to go ... more resource efficient but idk': answered with what is measured and what is not.
 - 26 Dec 18:51: HIS 'Agree on AI vs UE' and performance one-shots after an accepted look: into version 2 of the plan (WHAT-THE-RESULTS-CHANGE.md).
 - 26 Dec 18:53: HIS 'First maximize look ... then we optimize. Or also for a large number of npcs': taken as the rule for all look runs (floor 20 pictures a second); movement and clothes2 on the PC changed, lips too.
+- 26 Dec 18:55: HIS general principle: quality first in everything, then performance (KNOWN.md, WHAT-THE-RESULTS-CHANGE.md); livevoice turned into two halves.

@@ -57,3 +57,10 @@ His word, 26 December 18:51: "once we're happy with the look we can run performa
 3. People on the screen the same way: first the full street with the best bodies, then fine ones near, simple ones far.
 4. A floor is needed because such a run wins perhaps two to four times (my guess; not measured), not twenty: what stands below 20 would need another way and not a faster one.
 Already changed: orders movement, clothes2 (on hold) and lips; office, cab and the light two ways are written so. The two sessions on the third account keep their limits, they are too far on.
+
+**His general principle, 18:55:** "as a general principle we should maximize quality (to see what is even possible, maybe more than UE) and then optimize performance"; look and crowd "were just examples". Version 2 of the plan is built that way: every piece has two runs, the best that can be done, then the same made fast. Where it bites beyond pictures:
+- voices: first one voice like an actor, however slow; then the wait (livevoice: order of its two halves);
+- live talk: the strongest model and a full check first, then the seconds;
+- the town: rules as deep as they can be, then the size of the save and the time of a day;
+- loading, sounds, rooms: the same.
+Exception: what the hand steers is judged at 60 pictures a second, because there speed is part of the quality.
