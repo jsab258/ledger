@@ -198,7 +198,7 @@
   "words": {
     "ways": {"back":"by the back","bar":"with a crowbar","glass":"through a pane of glass","roof":"over the roof","pick":"with a pick in the lock"},
     "care": {"careful":"He takes his time over it.","careless":"He does not trouble to be quiet.","plain":""},
-    "ends": {"lost":"he loses them in the lanes","hidden indoors":"he stands behind a door until it is quiet","over a wall":"over a wall","over the edge":"out past the last houses","caught":"they have him by the collar","boxed in":"they box him in","wrecked":"the car ends against a wall"},
+    "ends": {"lost":"he loses them in the lanes","hidden indoors":"he stands behind a door until it is quiet","found where he hid":"they look behind every door, and he is behind the third","over a wall":"over a wall","over the edge":"out past the last houses","caught":"they have him by the collar","boxed in":"they box him in","wrecked":"the car ends against a wall"},
     "hurt": {"1":"is hurt","2":"is hurt badly enough for the Infirmary","3":"is badly wounded","4":"is dead"},
     "burns": {"one room":"One room is gone.","a door and a floor":"A door and a floor are gone.","the whole of it":"Nothing is left of it."},
     "seat": {"set":"it was set","an accident":"they call it an accident"},
@@ -536,7 +536,7 @@
     "warns.off": "{who} tells Frank that he has no business at {place:pl}.",
     "squad.asks": "The squad from town ask {who} what {who.he} saw. {how~squad}",
     "case.opens": "Detectives come from town over {place:pl}: {pairs} pairs of them.",
-    "charged": "Frank is charged with it.",
+    "charged": "[?of: Frank is charged over {of:deed}. {pieces:count|One thing lies|things lie} against him.][!of: Frank is charged with it.]",
     "cleared": "The squad is done with {to}.",
     "squad.comes": "Detectives come from town in {pairs} cars and take rooms.",
     "heard": "Before the magistrates[?free:: there is not enough, and he walks out][!free:: he is sent for trial].",
@@ -630,4 +630,5 @@
     "asked": "{who} sits down across the counter with {who.his} questions about {deed:deed}. {how~asked}",
     "account": "The two from town ask Frank where he was. {how~account}[!holds: It does not hold.]",
     "nobody.waits": "Frank waits at {at} for {to}, who does not come.",
+    "sits.with.him": "{who} sits across from Frank at the police station. [?how=the business: They speak about the cars.][?how=talk them round: Frank asks {who.him} to go and talk to {of:nm}.][?how=pay them: Frank wants {of:nm} paid to have seen nothing.][?how=frighten them: Frank wants {of:nm} frightened.][?how=the exhibits man: The man who keeps the exhibits has a price: half now, half when it is gone.][?how=somebody to say where he was: Somebody will say that he was elsewhere that night.][?how=look for who saw it: Frank asks {who.him} to find out who really saw it.][?car: {car} goes for it.][?pence: It costs {pence:gbp}.][!ok: Nothing comes of it.]",
     "points.to": "{who} says that {about:nm} [?why=lives there: lives across from there and was up][?why=was about: is always about there at that hour]." } }

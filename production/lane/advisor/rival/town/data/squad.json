@@ -7,6 +7,6 @@
   "armed_after": 95, "armed_after_war": 12, "closed_mins": 120, "nearest_after": 7,
   "checkpoints": ["dock_gate", "rank_north"], "check_from": 1080, "check_to": 1560, "check_chance": 0.4,
   "cornered_nerve": 0.6, "cornered_grudge": 0.45, "cornered_fires": 0.8, "cornered_kills": 0.6,
-  "challenge_from": 1380, "challenge_to": 1740, "challenge_chance": 0.1,
+  "challenge_from": 1380, "challenge_to": 1740, "challenge_chance": 0.1, "road_chance": 0.6,
   "scaled": "exhibit: fifteen hundred in LH-08, four hundred here, because a firm of six cars has six hundred in all after seven weeks",
-  "chosen": "points_chance, plants_chance, afraid and wavers are chosen here: whoever knows that a man with a gun did it thinks twice before he says so; when nobody has a name, somebody who gains by it gives the wrong one, and half of such men waver when they are asked in a full room; hold_hours, cornered_* and challenge_chance are chosen here: fourteen hours is a night in the cells and half a morning; a man with a gun and no way out fires two times in three if he is the kind who would; a constable on his round stops one lone man in ten after eleven" }
+  "chosen": "points_chance, plants_chance, afraid and wavers are chosen here: whoever knows that a man with a gun did it thinks twice before he says so; when nobody has a name, somebody who gains by it gives the wrong one, and half of such men waver when they are asked in a full room; hold_hours, cornered_*, challenge_chance and road_chance are chosen here: fourteen hours is a night in the cells and half a morning; a man with a gun and no way out fires two times in three if he is the kind who would; a constable on his round stops one lone man in ten after eleven" }

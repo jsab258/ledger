@@ -27,7 +27,7 @@ export function go(W, D, place, how) { const at = ends(W); if (at === place) ret
 
 // taken somewhere by others: a cell, a bed
 // (his hours are cut off at this minute, whatever he had begun; half way along a street he is at whichever end is nearer)
-export function carried(W, D, place, mins, why) { clearSteps(W); const a = W.now, l = W.me.segs; while (l.length > 1 && l.at(-1).a >= a) l.pop(); const z = l.at(-1), half = (z.a + z.b) / 2; if (z.b > a) { z.b = a; if (!z.at) z.cut = 1; } const at = z.at ?? (z.cut && a < half ? z.from : z.to), t = at === place ? 0 : Math.max(1, minutes(D, at, place, 'car')); if (t) l.push({ a, b: a + t, from: at, to: place, by: 'car', why }); l.push({ a: a + t, b: a + t + mins, at: place, why }); W.me.until = a + t + mins; arrive(W); return a + t; }
+export function carried(W, D, place, mins, why) { clearSteps(W); const a = W.now, l = W.me.segs; while (l.length > 1 && l.at(-1).a >= a) l.pop(); const z = l.at(-1), half = (z.a + z.b) / 2, zb = z.b; if (z.b > a) { z.b = a; if (!z.at) z.cut = 1; } const at = z.at ?? (z.cut && a < half ? z.from : z.to), rest = z.cut && zb > a ? Math.ceil(a < half ? a - z.a : zb - a) : 0, t = rest + (at === place ? 0 : Math.max(1, minutes(D, at, place, 'car'))); if (t) l.push({ a, b: a + t, from: at, to: place, by: 'car', why }); l.push({ a: a + t, b: a + t + mins, at: place, why }); W.me.until = a + t + mins; arrive(W); return a + t; }
 export const cut = (W) => { const z = W.me.segs.at(-1); if (z.a > W.now) return; if (z.at && z.b > W.now) { z.b = W.now; W.me.until = W.now; if (z.a === z.b && W.me.segs.length > 1) W.me.segs.pop(); arrive(W); } };
 // out of everybody's reach for some hours, and back again
 const LENT = 'an evening of his own';

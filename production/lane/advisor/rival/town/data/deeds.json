@@ -8,7 +8,7 @@
     { "id": "till", "aim": "shop", "when": "shut", "how": "break", "ways": ["back", "bar", "glass"], "mins": 12, "sev": 0.5, "lvl": 2, "quiet": 0.8, "gain": { "till": 0.4 }, "want": "money", "every": 4 },
     { "id": "house", "aim": "home", "when": "empty", "how": "break", "ways": ["back", "glass", "pick"], "mins": 14, "sev": 0.55, "lvl": 2, "quiet": 0.78, "gain": { "purse": [300, 4000], "thing": "a clock and a wireless", "worth": [1500, 9000] }, "want": "thing", "every": 5 },
     { "id": "store", "aim": "store", "when": "night", "how": "break", "ways": ["bar", "roof", "back"], "mins": 25, "sev": 0.55, "lvl": 2, "quiet": 0.76, "gain": { "thing": "cases of stock", "worth": [12000, 36000] }, "want": "thing", "every": 7, "load": true },
-    { "id": "crate", "aim": "store", "only": ["gate", "dock"], "when": "dawn", "how": "slip", "mins": 8, "sev": 0.4, "lvl": 1, "quiet": 0.55, "gain": { "thing": "a crate off the lorry", "worth": [5000, 14000] }, "want": "thing", "every": 6, "load": true },
+    { "id": "crate", "aim": "store", "only": ["gate", "dock"], "when": "dawn", "how": "slip", "mins": 8, "sev": 0.4, "lvl": 1, "quiet": 0.55, "gain": { "thing": "a crate off the lorry", "worth": [5000, 14000] }, "want": "thing", "every": 6, "load": true, "keeps": true },
     { "id": "holdup", "aim": "shop", "when": "open", "how": "front", "mins": 4, "sev": 0.8, "lvl": 3, "open": true, "mask": true, "arm": true, "gain": { "till": 0.9 }, "want": "law", "every": 7, "fear": 0.5 },
     { "id": "mug", "aim": "person", "when": "alone", "how": "front", "mins": 3, "sev": 0.7, "lvl": 3, "quiet": 0.35, "gain": { "purse": [800, 6000] }, "want": "blood", "every": 6, "fear": 0.4 },
     { "id": "carlift", "aim": "car", "when": "dark", "how": "drive", "mins": 6, "sev": 0.5, "lvl": 2, "quiet": 0.7, "noise": 20, "gain": { "thing": "a car", "worth": [18000, 42000] }, "want": "thing", "rung": 2, "every": 10 },
@@ -24,7 +24,7 @@
     { "id": "lead", "aim": "store", "only": ["chapel", "ruin"], "when": "night", "how": "break", "ways": ["roof"], "mins": 45, "sev": 0.5, "lvl": 2, "quiet": 0.7, "gain": { "thing": "sheet lead", "worth": [4000, 9000] }, "want": "thing", "every": 14, "load": true },
     { "id": "plant", "aim": "person", "when": "crowd", "how": "slip", "mins": 5, "sev": 0.4, "lvl": 2, "quiet": 0.75, "uses": "hot", "want": "blood", "spite": true, "rung": 2, "every": 9 },
     { "id": "shooting", "aim": "person", "when": "any", "how": "shoot", "mins": 2, "sev": 0.95, "lvl": 3, "open": true, "arm": "gun", "want": "blood", "spite": true, "rung": 3, "every": 20, "fear": 0.7 },
-    { "id": "runover", "aim": "person", "when": "never", "how": "drive", "mins": 1, "sev": 0.6, "lvl": 3, "open": true, "want": "money", "every": 1 },
+    { "id": "runover", "aim": "person", "when": "never", "how": "drive", "mins": 1, "sev": 0.6, "lvl": 3, "open": true, "named_by_car": true, "want": "money", "every": 1 },
     { "id": "killing", "aim": "person", "when": "never", "how": "fight", "mins": 1, "sev": 1, "lvl": 3, "open": true, "want": "blood", "every": 1, "fear": 0.6 },
     { "id": "struckofficer", "aim": "person", "when": "never", "how": "fight", "mins": 2, "sev": 0.85, "lvl": 3, "open": true, "want": "law", "every": 1 }
   ] }

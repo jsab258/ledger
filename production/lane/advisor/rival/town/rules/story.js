@@ -44,7 +44,7 @@ function cast(W, D, c, m) {
 }
 const spot = (W, D, at, who) => { const [a, r] = at.split(':'); return a === 'home' ? D.people[role(W, D, r) ?? who[0]]?.home : a === 'base' ? D.rivals.firms[r].base : D.roles[at] ?? (D.place[at] ? at : undefined); };
 // ---- what must be so ----
-const mineDone = (W, D) => Object.keys(W.deeds).filter((d) => (W.deeds[d].by === D.roles.me || (W.deeds[d].sent === D.roles.me && M.has(W, D.roles.me, d))) && W.deeds[d].sev >= 0.2);
+const mineDone = (W, D) => Object.keys(W.deeds).filter((d) => (W.deeds[d].by === D.roles.me || (W.deeds[d].sent === D.roles.me && M.has(W, D.roles.me, d)?.who === 4)) && W.deeds[d].sev >= 0.2);
 const theirs = (W, D) => (W.holds[D.roles.me] ?? []).filter((h) => h.who === 4 && W.deeds[h.d].sev >= 0.25 && R.firmOf(W, D, W.deeds[h.d].by));
 const IF = {
   no: (W, D, k) => !flag(W, k), flag: (W, D, k) => !!flag(W, k), flagis: (W, D, k, ...v) => v.includes(flag(W, k)), flagnot: (W, D, k, v) => !!flag(W, k) && flag(W, k) !== v, count: (W, D, k, n) => (flag(W, k) ?? 0) >= n, played: (W, D, id) => done(W, id), alive: (W, D, r) => able(W, D, role(W, D, r), W.now),

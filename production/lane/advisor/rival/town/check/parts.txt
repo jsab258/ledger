@@ -132,7 +132,7 @@ FIT-G1 me.drive
 FIT-P52 contest.search
 4.5.1 me.traffic
 4.5.2 deeds.is.radio deeds.is.tyres deeds.is.carlift
-4.6.1 cars.stranger
+4.6.1 cars.stranger memory.cabatdoor cars.paint
 4.7 deeds.dark fares.night
 4.8 people.weather
 6.1.1 record.ask
