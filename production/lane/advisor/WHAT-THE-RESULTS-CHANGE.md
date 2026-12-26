@@ -42,3 +42,11 @@ Three skeletons are being worked on at once: today's MetaHumans (game, clothes, 
 - Sunday 3 January, by noon: plan version 2, one page: what came out, what changed, then his decision on Unreal. Before the friends' evening and before everything costs double on 4 January.
 
 His word, 26 December 14:08: "off UE is the long term viable solution, since AI models like opus 5.6 will just keep improving."
+
+## A fixed kind of run for version 2 of the plan: same picture, faster
+
+His word, 26 December 18:51: "once we're happy with the look we can run performance optimization one shot goals". Agreed ("Agree on AI vs UE" in the same message).
+- Goal in numbers: the twenty fixed views and kept pad runs of the ruler (1.0) look the same (a program and two fresh pairs of eyes), the slowest pictures and memory better by a named amount. Tricks that change the picture are out.
+- When: after each look he has accepted (light in the game, new people, rooms), and again with every new model.
+- Proof that it works here: the new light was too slow to play on 25 December and ran at 66 to 103 pictures a second on 26 December (look2, 1 point).
+- What such a run cannot mend later and so needs a limit from the start: how many bodies and joints, how the town loads, how much memory a person and a street take. Limits come out of the stress test (29 December).

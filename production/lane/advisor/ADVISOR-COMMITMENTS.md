@@ -617,3 +617,4 @@ His words, 19:26: "This is like the 4th time this week you've ignored/ forgotten
 - 26 Dec 18:30: HIS find nvidia/simready-assets: useful for small things in rooms (office one-shot, later 24 rooms), not for street, cars, people. office-1/NOTES.md.
 - 26 Dec 18:32: HIS find Backyard (Opus 5.6, Unreal, 15 hours, day street like a photograph; wants a 15 GB card, no people): written into without-unreal/X-GAPS.md for the big session; the lesson for us: scans near the eye, and a target film first. The light trial (two ways) should stand on scans.
 - 26 Dec 18:38: HIS four finds on X, read; two useful (structure before surface with the grey test; COSMI later), office-1/NOTES.md. HIS 'code vs UE is probably still the way to go ... more resource efficient but idk': answered with what is measured and what is not.
+- 26 Dec 18:51: HIS 'Agree on AI vs UE' and performance one-shots after an accepted look: into version 2 of the plan (WHAT-THE-RESULTS-CHANGE.md).
