@@ -50,3 +50,10 @@ His word, 26 December 18:51: "once we're happy with the look we can run performa
 - When: after each look he has accepted (light in the game, new people, rooms), and again with every new model.
 - Proof that it works here: the new light was too slow to play on 25 December and ran at 66 to 103 pictures a second on 26 December (look2, 1 point).
 - What such a run cannot mend later and so needs a limit from the start: how many bodies and joints, how the town loads, how much memory a person and a street take. Limits come out of the stress test (29 December).
+
+**Order turned round, his word of 18:53:** "First maximize look, even if it runs slowly but as long as it looks better, then we optimize. Or also for a large number of npcs on screen". So:
+1. A run for looks has no speed limit any more, only a floor: 20 pictures a second on his card and inside its 10 GB, so that he can walk it and judge it moving. It writes down what it costs.
+2. Then the run "same picture, faster", down to 60.
+3. People on the screen the same way: first the full street with the best bodies, then fine ones near, simple ones far.
+4. A floor is needed because such a run wins perhaps two to four times (my guess; not measured), not twenty: what stands below 20 would need another way and not a faster one.
+Already changed: orders movement, clothes2 (on hold) and lips; office, cab and the light two ways are written so. The two sessions on the third account keep their limits, they are too far on.
