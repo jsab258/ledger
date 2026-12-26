@@ -205,3 +205,7 @@ THE LONG PLAN (his "Ok" of 25 December, 21:39, after he had asked what had chang
 - R The advisor advises; sessions build (22 Dec). Never ask for what he already gave. Prompts, if any, in full in the chat, no links (21 Dec)
 - R Never the fault finder: AI players before him. No options before the evidence (22 Dec 12:50). Small story and detail calls are not his
 - R "i dont need an update on every step" (24 Dec 19:53): only what he can play, hear, see or must decide, what changes the plan, and 07:28 and 19:28. With the time; silent at night. The Meridian page is always current (12 Dec)
+
+## The one list of everything (his word, 26 December 2026, 22:32)
+
+The Meridian page (production/lane/advisor/meridian/tracker.json) is his list of all jobs, plans and dates. A new idea he agrees to goes there as well as into its order; nothing is planned in chat alone.

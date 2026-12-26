@@ -11,7 +11,7 @@ import datetime, json, os, re, sys, zoneinfo
 
 here = os.path.dirname(os.path.abspath(__file__))
 src, page = os.path.join(here, "tracker.json"), os.path.join(here, "index.html")
-STEP, JOB = ("done", "running", "next", "ahead"), ("running", "waiting", "done", "stopped")
+STEP, JOB = ("done", "running", "next", "ahead"), ("running", "paused", "waiting", "done", "stopped")
 
 
 def faults(t):
@@ -28,13 +28,18 @@ def faults(t):
         f.append("the parts add up to %d, not %d: a part was lost or counted twice (or change parts_total)" % (counted, t["parts_total"]))
     running = {i for j in t["jobs"] if j["state"] == "running" for i in j["steps"]}
     for j in t["jobs"]:
-        if j["state"] not in JOB or j["where"] not in ("pc", "cloud"):
+        if j["state"] not in JOB or j["where"] not in ("pc", "mac", "cloud", "later"):
             f.append("job %s: state or place unknown" % j["name"])
-        if j["state"] == "waiting" and not j.get("wait") or j["state"] in ("running", "done") and not j.get("at"):
+        if j["state"] in ("waiting", "paused") and not j.get("wait") or j["state"] in ("running", "done") and not j.get("at"):
             f.append("job %s: say what it waits for (wait) or since when (at)" % j["name"])
         f += ["job %s names step %s, which does not exist" % (j["name"], i) for i in j["steps"] if i not in by]
     if sum(j["state"] == "running" and j["where"] == "pc" for j in t["jobs"]) > 13:
         f.append("more than thirteen jobs run on his PC; the starter allows thirteen")
+    if sum(j["state"] == "running" and j["where"] == "cloud" for j in t["jobs"]) > 2:
+        f.append("more than two sessions on the third account; his limit is two")
+    for x in t.get("dates", []):
+        if not re.fullmatch(r"20\d\d-\d\d-\d\d(T\d\d:\d\d)?", x.get("at", "")) or not x.get("what"):
+            f.append("date %r: at is a day, or a day and a time, and what says what happens" % x)
     for s in steps:
         if s["state"] not in STEP:
             f.append("step %s: state %s unknown" % (s["id"], s["state"]))

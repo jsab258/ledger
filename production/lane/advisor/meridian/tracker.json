@@ -1,8 +1,217 @@
 {
  "shape": 2,
- "updated": "2026-12-26T22:21+01:00",
+ "updated": "2026-12-26T22:34+01:00",
  "headline": "The line stands at the first of six stations, the evening. The night you played this morning has been mended and can be played again. Beside it runs the question whether the whole game can be made without Unreal.",
  "jobs": [
+  {
+   "where": "cloud",
+   "state": "running",
+   "steps": [],
+   "name": "A man without MetaHuman",
+   "what": "Head, skin, hair and wool made in code; he breathes, looks about and speaks one line. Then fresh judges hold him against our Ron and the MetaHuman.",
+   "at": "2026-12-26T10:50",
+   "news": "22:09: mouth, blink and side hair made again after the third round of judges."
+  },
+  {
+   "where": "cloud",
+   "state": "running",
+   "steps": [],
+   "name": "The man's clothes",
+   "what": "The docker's jacket, trousers and boots on the same man, with recorded folds.",
+   "at": "2026-12-26T12:51",
+   "news": "21:40: nothing pokes through any more, and the jumper has a hem at the waist."
+  },
+  {
+   "where": "mac",
+   "state": "running",
+   "steps": [],
+   "name": "The whole town as rules",
+   "what": "Seven weeks run from start to finish without a picture: deeds, police, crew, three rival firms, the story's cards.",
+   "at": "2026-12-26T17:56",
+   "news": "22:03: the finished Wednesday now lives inside the town."
+  },
+  {
+   "where": "pc",
+   "state": "running",
+   "steps": [],
+   "name": "Voices with more life",
+   "what": "Four people, six lines, three ways, for your ear.",
+   "at": "2026-12-26T13:04",
+   "news": "Page comes Sunday morning."
+  },
+  {
+   "where": "pc",
+   "state": "running",
+   "steps": [
+    "1.1",
+    "1.3"
+   ],
+   "name": "The liar, a player from outside",
+   "what": "He tells everybody another story in his own words; people answer live.",
+   "at": "2026-12-26T22:05",
+   "news": "Result comes Sunday morning."
+  },
+  {
+   "where": "pc",
+   "state": "paused",
+   "steps": [],
+   "name": "Clothes that hang like cloth",
+   "what": "Frank's coat first lost its trial against Kiln's; the second version is not judged. Rita's blouse and skirt beat today's by far.",
+   "at": "2026-12-26T18:20",
+   "wait": "your word",
+   "news": "When it goes on, NeDO is tried first: the same coat, moving and standing still."
+  },
+  {
+   "where": "cloud",
+   "state": "waiting",
+   "steps": [],
+   "name": "Without Unreal",
+   "what": "Can we match Unreal without it, and what is missing. Up to two days of work.",
+   "slot": "1",
+   "wait": "as soon as the man or his clothes are finished; you have the prompt"
+  },
+  {
+   "where": "cloud",
+   "state": "waiting",
+   "steps": [],
+   "name": "Lips that move with speech",
+   "what": "For recorded and live voices, on the new man.",
+   "slot": "2",
+   "wait": "when both are finished; the prompt is ready"
+  },
+  {
+   "where": "cloud",
+   "state": "waiting",
+   "steps": [],
+   "name": "Rita",
+   "what": "A second, very different person made the same way, to learn what each further person costs.",
+   "slot": "3",
+   "wait": "if the man wins his blind comparison"
+  },
+  {
+   "where": "cloud",
+   "state": "waiting",
+   "steps": [],
+   "name": "Mickey's office",
+   "what": "One room at the best quality we can reach.",
+   "slot": "4",
+   "wait": "from Thursday 31 December"
+  },
+  {
+   "where": "cloud",
+   "state": "waiting",
+   "steps": [],
+   "name": "The cab",
+   "what": "One car at the best quality we can reach.",
+   "slot": "5",
+   "wait": "from Thursday 31 December"
+  },
+  {
+   "where": "mac",
+   "state": "waiting",
+   "steps": [],
+   "name": "Ordinary days",
+   "what": "600 to 800 everyday lines for 17 people.",
+   "slot": "1",
+   "wait": "after the town as rules"
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "Guns, from A to Z",
+   "what": "Range, menace, a fight with cover, one shot in the street.",
+   "slot": "Mon",
+   "wait": "after 13:10"
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "Live voices",
+   "what": "First the best voice your PC can make, then fast. A two minute page for your ear every evening.",
+   "slot": "Mon",
+   "wait": "after 13:10"
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "Hands",
+   "what": "Two people hand something over so that nobody laughs.",
+   "slot": "Mon",
+   "wait": "after 13:10"
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "Stress test",
+   "what": "The whole Hook with sixty people for an hour, by day and in rain.",
+   "slot": "Mon",
+   "wait": "after 13:10"
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "Exact test runs",
+   "what": "Kept drives and views that every change is held against, so that nothing old breaks unseen.",
+   "slot": "Mon",
+   "wait": "after 13:10"
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "Small things made from pictures",
+   "what": "A picture goes in, an object for the game comes out.",
+   "slot": "Mon",
+   "wait": "after 13:10"
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "Light, two ways compared",
+   "what": "The same street lit in two ways, looks first.",
+   "slot": "Mon",
+   "wait": "its order is still to be written"
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "Movement",
+   "what": "Frank starts, walks, runs, turns, stops and goes through doors like a real man.",
+   "slot": "Tue",
+   "wait": "from 07:00"
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "Our own Windows program",
+   "what": "The test street without a browser, with AMD's newest picture enlarger.",
+   "slot": "Wed",
+   "wait": "after 13:30"
+  },
+  {
+   "where": "later",
+   "state": "waiting",
+   "steps": [],
+   "name": "The winners go into the game",
+   "what": "The best people, clothes and light, once blind judges and you have chosen.",
+   "wait": "after the results"
+  },
+  {
+   "where": "later",
+   "state": "waiting",
+   "steps": [],
+   "name": "Same picture, faster",
+   "what": "Runs that make the game quicker and leave the picture as it is.",
+   "wait": "once you like a look"
+  },
   {
    "where": "pc",
    "state": "done",
@@ -16,75 +225,68 @@
   },
   {
    "where": "pc",
-   "state": "running",
-   "at": "2026-12-26T13:04",
+   "state": "done",
+   "at": "2026-12-26T12:58",
    "steps": [],
-   "name": "Voices with more life",
-   "what": "Four people, six lines, three ways, for your ear. Measured against real British readers ours are too slow and too full of holes."
+   "name": "The same street, true to size and through a whole day",
+   "what": "The test street runs through a whole day of light at 66 to 103 pictures a second on your screen. Three judges: night 6.5 of 10, day 5 to 6, people close up 3.5. You walked it: pretty good, but it lagged while another job was drawing."
+  },
+  {
+   "where": "pc",
+   "state": "done",
+   "at": "2026-12-26T12:47",
+   "steps": [
+    "1.1",
+    "1.3"
+   ],
+   "name": "The book and the leave button",
+   "what": "The book now holds every sentence you type, and circle no longer makes Frank speak. Two fresh players would both hand the night to a friend, with a warning: they still found wrong lines. Those are mended; nobody has played that last build."
+  },
+  {
+   "where": "pc",
+   "state": "done",
+   "at": "2026-12-26T09:00",
+   "steps": [],
+   "name": "The exam of our testers",
+   "what": "Not passed. The best way of testing found 7 of your 11 faults, but only 1 of the 3 you feel in your hand. So a game never counts as passed before you have played it. Readers of text did pass."
+  },
+  {
+   "where": "pc",
+   "state": "done",
+   "at": "2026-12-26T06:45",
+   "steps": [
+    "1.1",
+    "1.3"
+   ],
+   "name": "What you say in your own words",
+   "what": "A Yes counts, people answer what you said, and you can take something back. Our 132 cases went from 88 wrong to none. But six fresh players still found faults; one of them would hand it to a friend."
   },
   {
    "where": "pc",
    "state": "stopped",
-   "at": "2026-12-26T18:20",
+   "at": "2026-12-26T09:00",
    "steps": [],
-   "name": "Clothes that hang like cloth",
-   "what": "Paused at your word. The first version of Frank's coat lost its trial against Kiln's; the second is not judged. Rita's blouse and skirt beat today's by far."
-  },
-  {
-   "where": "cloud",
-   "state": "running",
-   "at": "2026-12-26T10:50",
-   "steps": [],
-   "name": "A man without MetaHuman",
-   "what": "Head, skin, hair and wool made in code; he breathes, looks about and speaks one line."
-  },
-  {
-   "where": "cloud",
-   "state": "running",
-   "at": "2026-12-26T12:51",
-   "steps": [],
-   "name": "The man's clothes",
-   "what": "The docker's jacket, trousers and boots, on the same man."
-  },
-  {
-   "where": "cloud",
-   "state": "running",
-   "at": "2026-12-26T17:56",
-   "steps": [],
-   "name": "The whole town as rules, in one go",
-   "what": "On your Mac. Seven weeks run from start to finish without a picture: deeds, police, crew, three rival firms, the story's cards. It competes with the slower way."
+   "name": "Pictures drawn on your PC",
+   "what": "Three of nine are drawn and sit on your picture page. The other six are not drawn yet."
   },
   {
    "where": "pc",
-   "state": "waiting",
-   "steps": [],
-   "name": "Voices that answer live",
-   "what": "First the best voice your PC can make, then fast. A two minute page for your ear every evening.",
-   "wait": "for Monday 28 December after one"
+   "state": "done",
+   "at": "2026-12-25T23:00",
+   "steps": [
+    "1.1",
+    "1.3"
+   ],
+   "name": "The night at the window, mended once",
+   "what": "By the lists of the last three players. Then one more player from outside: never stuck, never bored, but people answered beside the point when he typed his own words."
   },
   {
    "where": "pc",
-   "state": "waiting",
+   "state": "done",
+   "at": "2026-12-25T21:47",
    "steps": [],
-   "name": "Exact test runs, hands, stress test",
-   "what": "Kept drives and views that every change is held against; two people handing something over; the whole Hook full of people for an hour.",
-   "wait": "for Monday 28 December after one"
-  },
-  {
-   "where": "pc",
-   "state": "waiting",
-   "steps": [],
-   "name": "Movement, in one go",
-   "what": "Frank starts, walks, turns, stops and opens doors without a join you can point at.",
-   "wait": "for Tuesday 29 December, seven in the morning"
-  },
-  {
-   "where": "pc",
-   "state": "waiting",
-   "steps": [],
-   "name": "A program of our own",
-   "what": "The test street without a browser, with AMD's newest picture enlarger.",
-   "wait": "for Wednesday 30 December after one"
+   "name": "Your night picture as a street",
+   "what": "Film and street stand, and you have walked it: nice light and mood, good street, puddles and paint; bad kerbs, the haze before the car, the light on hair."
   },
   {
    "where": "pc",
@@ -102,377 +304,38 @@
   {
    "where": "pc",
    "state": "done",
-   "at": "2026-12-26T12:47",
-   "steps": [
-    "1.1",
-    "1.3"
-   ],
-   "name": "The book and the leave button",
-   "what": "The book now holds every sentence you type, and circle no longer makes Frank speak. Two fresh players would both hand the night to a friend, with a warning: they still found wrong lines. Those are mended; nobody has played that last build."
-  },
-  {
-   "where": "pc",
-   "state": "done",
-   "at": "2026-12-26T06:45",
-   "steps": [
-    "1.1",
-    "1.3"
-   ],
-   "name": "What you say in your own words",
-   "what": "A Yes counts, people answer what you said, and you can take something back. Our 132 cases went from 88 wrong to none. But six fresh players still found faults; one of them would hand it to a friend."
-  },
-  {
-   "where": "pc",
-   "state": "done",
-   "at": "2026-12-25T23:00",
-   "steps": [
-    "1.1",
-    "1.3"
-   ],
-   "name": "The night at the window, mended once",
-   "what": "By the lists of the last three players. Then one more player from outside: never stuck, never bored, but people answered beside the point when he typed his own words."
-  },
-  {
-   "where": "pc",
-   "state": "running",
-   "steps": [
-    "1.1",
-    "1.3"
-   ],
-   "name": "The last player from outside",
-   "what": "A liar: he tells everybody another story in his own words; people answer live.",
-   "at": "2026-12-26T22:05"
-  },
-  {
-   "where": "pc",
-   "state": "done",
-   "at": "2026-12-26T12:58",
-   "steps": [],
-   "name": "The same street, true to size and through a whole day",
-   "what": "The test street runs through a whole day of light at 66 to 103 pictures a second on your screen. Three judges: night 6.5 of 10, day 5 to 6, people close up 3.5. You walked it: pretty good, but it lagged while another job was drawing."
-  },
-  {
-   "where": "pc",
-   "state": "done",
-   "at": "2026-12-26T09:00",
-   "steps": [],
-   "name": "The exam of our testers",
-   "what": "Not passed. The best way of testing found 7 of your 11 faults, but only 1 of the 3 you feel in your hand. So a game never counts as passed before you have played it. Readers of text did pass."
-  },
-  {
-   "where": "pc",
-   "state": "done",
-   "at": "2026-12-25T21:47",
-   "steps": [],
-   "name": "Your night picture as a street",
-   "what": "Film and street stand, and you have walked it: nice light and mood, good street, puddles and paint; bad kerbs, the haze before the car, the light on hair."
-  },
-  {
-   "where": "pc",
-   "state": "stopped",
-   "at": "2026-12-26T09:00",
-   "steps": [],
-   "name": "Pictures drawn on your PC",
-   "what": "Three of nine are drawn and sit on your picture page. The other six come in the night, when the graphics card is free."
-  },
-  {
-   "where": "pc",
-   "state": "done",
-   "at": "2026-12-24T22:35",
-   "steps": [],
-   "name": "Every order against the blueprint",
-   "what": "All nineteen sessions have their parts of the blueprint. Thirty contradictions found; the waiting orders are corrected."
-  },
-  {
-   "where": "pc",
-   "state": "done",
-   "at": "2026-12-25T04:22",
-   "steps": [],
-   "name": "People answer live",
-   "what": "Whoever you talk to answers out of what this person knows, feels and has just heard, in about two seconds. 3 of 78 statements were untrue. It is in the build of the one run."
-  },
-  {
-   "where": "pc",
-   "state": "stopped",
-   "steps": [],
-   "name": "The testers",
-   "what": "The run lets fresh players play every hour itself. At the end two players from outside play the finished build before you get it.",
-   "at": "2026-12-25T01:45"
-  },
-  {
-   "where": "pc",
-   "state": "stopped",
-   "at": "2026-12-25T04:22",
-   "steps": [],
-   "name": "Movement",
-   "what": "Handed over to the one run: walking, blows and falls, in and out of the car. Nobody has judged it yet."
-  },
-  {
-   "where": "pc",
-   "state": "done",
-   "at": "2026-12-24T23:43",
-   "steps": [],
-   "name": "Who writes best",
-   "what": "Opus 5.6, once it has a sheet of what you have seen so far and twelve rules: 98 of 100 lines understood at first sight, Thursday's lines 66. You read three moments without names on Friday."
-  },
-  {
-   "where": "pc",
-   "state": "done",
-   "steps": [],
-   "name": "What real players try",
-   "what": "Sixty real attempts seen, 31 answered by their games. In our evening nobody can yet do anything with a thing they pick up: the commonest habit there is.",
-   "at": "2026-12-24T23:00"
-  },
-  {
-   "where": "cloud",
-   "state": "done",
-   "at": "2026-12-24T20:40",
-   "steps": [],
-   "name": "The street book",
-   "what": "All our town research in five pages: what holds for any street of Meridian, what for the Hook, and a paragraph on each of the seven districts. 49 points held against the new Hook: 22 were right, 13 are mended, 14 open."
-  },
-  {
-   "where": "pc",
-   "state": "stopped",
-   "steps": [
-    "2.1"
-   ],
-   "name": "The Hook by our own street research",
-   "what": "Held. The one run that owns the game mends light, street and movement where its players name them; what is left gets a run of its own later.",
-   "at": "2026-12-25T01:45"
-  },
-  {
-   "where": "pc",
-   "state": "stopped",
-   "at": "2026-12-25T04:22",
-   "steps": [],
-   "name": "The evening's own lines, written anew",
-   "what": "What was ready is in the build of the one run: openings, the radio, talk nobody asked for."
-  },
-  {
-   "where": "pc",
-   "state": "done",
-   "steps": [],
-   "name": "Voices, second round",
-   "what": "All eleven people speak with the voices you chose.",
-   "at": "2026-12-25T13:51"
-  },
-  {
-   "where": "cloud",
-   "state": "done",
-   "at": "2026-12-24T19:02",
-   "steps": [],
-   "name": "What we had solved before",
-   "what": "40 matters since July compared with every job: 10 are in, 14 half in, 9 were missing, 7 were being done the other way round. Every job now has its points."
-  },
-  {
-   "where": "pc",
-   "state": "stopped",
-   "at": "2026-12-25T01:45",
-   "steps": [],
-   "name": "A better ear for typed talk",
-   "what": "Stopped: people answer live now."
-  },
-  {
-   "where": "cloud",
-   "state": "done",
-   "at": "2026-12-24T23:53",
-   "steps": [],
-   "name": "Police chases that catch",
-   "what": "Counted over 947 chases with computer drivers: 54 of 100 who flee are caught, before 45, and one who loses his head 80. Whoever leaves by the edge of the quarter is out, but they know his number when he comes back. Nobody with a pad has driven against them yet. Goes into the game after Monday."
-  },
-  {
-   "where": "cloud",
-   "state": "done",
-   "at": "2026-12-24T18:41",
-   "steps": [],
-   "name": "What comes back to you",
-   "what": "Counted over 400 evenings: your deed is usually said to your face by six people, but wrong versions only come from Brenda at four, and nothing you answer changes anything. That is being changed now."
-  },
-  {
-   "where": "cloud",
-   "state": "done",
-   "at": "2026-12-24T22:15",
-   "steps": [],
-   "name": "Typed talk, and the quiet evening",
-   "what": "Of 629 typed sentences in three whole evenings 75 in 100 were answered fittingly, before 58. 827 new lines, all faults of the new players mended. Live answers come on top of it."
-  },
-  {
-   "where": "pc",
-   "state": "done",
-   "steps": [
-    "2.1"
-   ],
-   "name": "The Hook in the real game",
-   "what": "The whole harbour quarter can be driven, no standstill in a lap by day or at dusk. Back Parade is finished as the pattern for the other roads; its pictures come to you in the morning. The testers play it before you do.",
-   "at": "2026-12-24T22:15"
-  },
-  {
-   "where": "pc",
-   "state": "done",
-   "at": "2026-12-24T10:31",
-   "steps": [],
-   "name": "One folder instead of nine",
-   "what": "Everything lies in ledger-work, nothing was lost, and the old leftovers are cleared out."
-  },
-  {
-   "where": "pc",
-   "state": "done",
-   "steps": [],
-   "name": "The night at the window",
-   "what": "Handed over at four with everything it had built. The one run goes on from there.",
-   "at": "2026-12-25T04:22"
-  },
-  {
-   "where": "pc",
-   "state": "stopped",
-   "steps": [],
-   "name": "Clothes with Kiln",
-   "what": "Stopped at four in the morning of 25 December. Frank's jacket lost its first blind test narrowly; the constable's tunic is sewn and not judged. Nothing of it is in the game yet.",
-   "at": "2026-12-25T04:22"
-  },
-  {
-   "where": "pc",
-   "state": "stopped",
-   "steps": [],
-   "name": "Seven people",
-   "what": "Seven bodies handed over to the one run. Brenda does not look like her sheet yet and is still to be made anew.",
-   "at": "2026-12-25T04:22"
-  },
-  {
-   "where": "pc",
-   "state": "done",
-   "steps": [],
-   "name": "Voices",
-   "what": "Eight people have a file for every written line, about three thousand. Nobody has listened to them yet.",
-   "at": "2026-12-25T06:25"
-  },
-  {
-   "where": "pc",
-   "state": "waiting",
-   "wait": "for Monday 28 December after one",
-   "steps": [
-    "3.12"
-   ],
-   "name": "Guns, in one go",
-   "what": "The next run of the same kind: range, menace, a fight with cover, one shot in the street."
-  },
-  {
-   "where": "pc",
-   "state": "done",
    "steps": [],
    "name": "The night at the window, one run",
    "what": "Built, and played through by six strangers in turn, mended after each. The last two would each play one more night. Still weak: typed sentences are often misheard, and little happens for somebody who does no harm.",
    "at": "2026-12-25T18:01"
+  }
+ ],
+ "dates": [
+  {
+   "at": "2026-12-27T10:00",
+   "by": true,
+   "what": "Voices for you to hear"
   },
   {
-   "where": "pc",
-   "state": "stopped",
-   "steps": [
-    "1.7"
-   ],
-   "name": "The street",
-   "what": "Held. The one run that owns the game mends light, street and movement where its players name them; what is left gets a run of its own later.",
-   "at": "2026-12-25T01:45"
+   "at": "2026-12-28T13:10",
+   "what": "A new week: guns, live voices, hands and the tests start on your PC"
   },
   {
-   "where": "pc",
-   "state": "stopped",
-   "steps": [
-    "1.5"
-   ],
-   "name": "Frank, close to",
-   "what": "Held. The one run that owns the game mends light, street and movement where its players name them; what is left gets a run of its own later.",
-   "at": "2026-12-25T01:45"
+   "at": "2026-12-31T04:00",
+   "what": "A new week on the third account: Mickey's office and the cab can start"
   },
   {
-   "where": "pc",
-   "state": "stopped",
-   "steps": [],
-   "name": "Light",
-   "what": "Held. The one run that owns the game mends light, street and movement where its players name them; what is left gets a run of its own later.",
-   "at": "2026-12-25T01:45"
+   "at": "2027-01-02",
+   "what": "You play"
   },
   {
-   "where": "pc",
-   "state": "stopped",
-   "steps": [],
-   "name": "Water and the look of driving",
-   "what": "Held. The one run that owns the game mends light, street and movement where its players name them; what is left gets a run of its own later.",
-   "at": "2026-12-25T01:45"
+   "at": "2027-01-03T12:00",
+   "by": true,
+   "what": "The new plan on one page, then your decision on Unreal"
   },
   {
-   "where": "cloud",
-   "state": "done",
-   "at": "2026-12-24T13:29",
-   "steps": [
-    "1.1"
-   ],
-   "name": "The evening's words",
-   "what": "Typed talk is understood four times in five, before two in five; the aim was nine in ten. 3,208 lines are ready for the voices."
-  },
-  {
-   "where": "cloud",
-   "state": "done",
-   "at": "2026-12-24T12:33",
-   "steps": [
-    "2.2"
-   ],
-   "name": "The town's own rules",
-   "what": "Our town now carries the evening's rules, and people must meet before they can tell. Joining it to the game is a job of its own after Monday."
-  },
-  {
-   "where": "cloud",
-   "state": "done",
-   "at": "2026-12-24T12:30",
-   "steps": [
-    "3.2",
-    "3.3"
-   ],
-   "name": "Stolen cars and police",
-   "what": "Police stop you, chase you, call a second car and search, on the real driving, without a picture yet. They still catch too few: 10 of 87 who fled. Next, after Monday: a stronger chase, then into the game."
-  },
-  {
-   "where": "cloud",
-   "state": "done",
-   "at": "2026-12-24T12:53",
-   "steps": [
-    "2.1"
-   ],
-   "name": "The whole Hook",
-   "what": "All 187 plots stand as streets and houses, one road is finished. Brick and paving are still stand-ins."
-  },
-  {
-   "where": "cloud",
-   "state": "done",
-   "at": "2026-12-24T09:43",
-   "steps": [],
-   "name": "Recipe and notebook",
-   "what": "One recipe instead of three, with the lessons of the week of the long runs."
-  },
-  {
-   "where": "cloud",
-   "state": "done",
-   "at": "2026-12-24T09:03",
-   "steps": [],
-   "name": "The new building list",
-   "what": "Checked against the whole blueprint: six pieces, 78 steps."
-  },
-  {
-   "where": "pc",
-   "state": "done",
-   "at": "2026-12-24T08:52",
-   "steps": [],
-   "name": "The starter",
-   "what": "Jobs now start by themselves on your PC, up to seven at a time, never more than three with a game window. No more pasting."
-  },
-  {
-   "where": "pc",
-   "state": "waiting",
-   "wait": "for Monday 28 December after one",
-   "steps": [],
-   "name": "Things made from a picture",
-   "what": "TRELLIS turns a drawn picture of an object into the object. A test with a few things from our street."
+   "at": "2027-01-03",
+   "what": "Your friends in the evening"
   }
  ],
  "parts_total": 1040,
@@ -1579,7 +1442,7 @@
   }
  ],
  "needs": [],
- "coming": "The liar plays tonight. By tomorrow morning at ten the voices for your ear, and the man without MetaHuman, if he gets finished. From Monday after one: guns, live voices, hands, the stress test. On Sunday 3 January the plan on one new page, your word on Unreal, and your friends in the evening.",
+ "coming": "",
  "play": {
   "name": "The night at the window",
   "text": "Wednesday seven in the evening to Thursday nine. Do something at the pawnshop window, then talk your way out of it in your own words; people answer live.",
