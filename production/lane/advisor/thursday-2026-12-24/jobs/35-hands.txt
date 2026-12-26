@@ -1,0 +1,23 @@
+model: claude-opus-5-6
+effort: max
+not before: 2026-12-28 13:10
+
+/goal Find out whether two people in our game can hand something over so that nobody laughs. Met only when four movements between two people stand in the game's street and pass the test below, for two pairs as unlike as possible, HANDS.bat lets the owner play them in one minute, METHOD.md says how each was made and what the next one costs, REPORT.md stands (half a page, plain words); or it is shown after three ways that differ in kind why not. Or at Thursday 31 December, 13:00; or at PRICE: 4 points. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, note, end. Nobody answers; you decide.
+
+WHY. In the days to come whoever Frank wronged comes to his face: wants money, pushes a watch across the table, takes him by the sleeve, sits down opposite. This is our weakest spot ("still weak in general", the owner on movement; nothing solved for hands so far). If it cannot be done, the plan changes; so it comes first.
+
+THE FOUR, in one small scene each, ten to twenty seconds, no words, no sound:
+1. HAND OVER: two pound notes from one hand into the other; the taker looks at them, puts them away.
+2. PUSH ACROSS: a watch over a table; the other lets it lie, then covers it with his hand.
+3. HOLD ON: one takes the other by the forearm as he turns to go, and does not let go until he turns back; he pulls once.
+4. SIT DOWN: on a chair at a table where somebody already sits; both take notice of each other.
+THE PAIRS: Frank (32, lean) with Ron (58, heavy); Rita (56) with Darren (25, thin). The same movement must fit both without being made twice.
+
+START. Read block "hands" in ..\SOLVED.md. Copy the game that ..\evening\PLAY.bat starts. Try first github.com/kevintngo/handcraft: 64 hand movements with weight, contact and give in the fingers, made for the browser; it has hands and forearms only, so shoulder, trunk, eyes and the other man are yours. Read its licence and instructions, copy its code only if a sold game may use it (CREDITS.md). Then a way of your own that differs in kind. Watch how real people do it first: films of people paying, taking, holding back; note when the eye goes, when the body leans, who moves first, how long a hand waits.
+
+THE TEST. Four fresh helpers, each alone, get strips and film without a word about what is meant. Three of four say what happens and who wants what. Three of four find nothing that would look wrong in the best game they know (Red Dead 2, Kingdom Come II). By program: hands never through the thing or the body, the thing never hangs in the air, no foot slides more than 2 centimetres, no joint bends past what a person can.
+"Finished" is the first draft: then a fresh critic, then once more over everything. What is still wrong after three tweaks is thrown out and built anew.
+
+WINDOW. The guns yard has it on Monday, the stress test at night (23:00 to 7:00); yours comes on Tuesday from 7:00, before "clothes". ..\WINDOW.txt says whose turn it is; a visible game window of the owner comes before all.
+
+HOUSE. Three helpers at most. Long work runs in the background; end the turn. 15 GB free on C:, 5 GB of memory. npm and pip packages, your own Blender and Chrome, ffmpeg, yt-dlp (300 MB, deleted at the end). Nothing paid, no accounts, no installs. Stop only your own programs, by number; delete only what you made, never through a link. Never open a folder named keys. No children, drink, gambling. Change nobody else's folder. Push nothing.

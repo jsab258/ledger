@@ -366,3 +366,24 @@ What is measured already, so that you begin behind it:
 6. three-virtual-geometry (npm, 0.1.3): draws hugely fine still things in the browser's WebGPU; nothing that bends; the maker's own numbers, from a Mac.
 Blueprint: 8.x (TECH-PLAN.md) and 2 FIT-G9, in lane-2026-11, production/lane/blueprint.
 
+## ruler (job 34, 28 December)
+
+1. The order of step 1: production/lane/advisor/long-plan-2026-12-25/PLAN.md, section 3 (how it stays one game), 9 (step 1, piece 1.0) and 10 (the alarms), branch lane-2026-11. What is asked of you is only 1.0; 1.0 c (the exams) comes after it.
+2. The rules can be held to the letter: 270 evenings of trial 12 were the same with the new rules off (TESTS.md there). The picture cannot: say what repeats and what is held to bounds.
+3. The exam of 26 December (..\exam: METHOD.md, tools): HANDS, CLOCK, WALK are programs that measure car, man and time of every picture; take them over. Lesson: a limit comes from the last build he did not complain of, never from a guess.
+4. A look, a shadow, a voice made for the first time while he plays is a standstill: the kept runs must start cold and warm.
+5. The starter (..\starter): starter.mjs, meter.mjs (COST.md, STOP at the price), config.json. A mistake there stops everything: old one beside it, new one tried on a copy of the folder.
+Blueprint: 9.x (BLUEPRINT-09-machinery.md), in lane-2026-11, production/lane/blueprint.
+
+## hands (job 35, 28 December)
+
+What months of trying left (all of it: production/lane/advisor/what-we-have/A-people.md, 1d to 2d, branch lane-2026-11):
+1. Two men grappling, 22 December: arms nowhere near the neck. Never judge a joined movement by one body.
+2. Whole-body moves out of AI film failed (faded, never stood up); small gestures of arm and head came out usable. Hands ended 12 to 18 cm short.
+3. Sitting: land backwards with the stand-up played in reverse was within 0.5 cm; never start a clip part-way; judge the film, not the end pose. Chairs were never tried, in the browser one seated pose only.
+4. We hold clips allowed in the game: Mixamo (sit, stand up, pick up, lean, push and pushed, handshake), CMU sitting, Motionsmith's sit and lean. Kimodo ran on this card in November (one body, licence unread: do not use what it makes).
+5. The seven new people have living hands and joints that turn in the right place (..\people\HANDOVER.md); everybody else still walks on bent knees.
+6. The thing must be held by the hand, not stuck to a bone: weight shows in wrist and shoulder.
+7. People act by the rules, the picture obeys: a movement gets who, whom, what thing, where, how sure, and gives back "done" or "broken off". Name the four that way, so that thirty-six can follow.
+Blueprint: 5.2 and 1.x (body language is part of the game's heart, REGIST/D29), in lane-2026-11, production/lane/blueprint.
+

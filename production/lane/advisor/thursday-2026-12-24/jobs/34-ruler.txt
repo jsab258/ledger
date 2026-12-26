@@ -1,0 +1,21 @@
+model: claude-opus-5-6
+effort: high
+not before: 2026-12-28 13:10
+
+/goal Make the ruler by which everything after today is measured, before anything touches the picture again. Met only when the five parts below run by one command each, have been tried with faults planted by somebody else, and REPORT.md (half a page, plain words) stands; or at Wednesday 30 December, 13:00; or at PRICE: 4 points. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, note, end. Nobody answers; you decide.
+
+WHY. Step 1 of the long plan begins now (the owner's go, 26 December): the night runs on to Friday. For weeks ten and more runs will change one game. In December a new part broke an old one again and again and it was seen days later, by him.
+
+START. Read block "ruler" in ..\SOLVED.md. The game is the one ..\evening\PLAY.bat starts; its source is the working copy ..\evening\.claude\worktrees\night (branch worktree-night, NOTES.md). Work in a branch of your own in this folder; only part 2 goes back into it.
+
+1. THE GATEKEEPER, first of all, today. A small program the starter asks before it starts any job (..\starter\starter.mjs; keep the old one beside it, test on a copy, never while a job is being started): no new job for hand or eye while more than 20 points of such work are begun and not in the game he starts, while two pieces lie that he has not played, while a job is over its price, while a text gate is open that the job depends on. It reads one short table, GATE.json, that says for every job: kind, price, what it waits for, in the game or not, played by him or not. It writes one line why. Named exceptions stand in the table (guns, stress, clothes, hands). His word lifts everything: a file OPEN.txt.
+2. THE FIXED STEP. The night reckons in steps of the same length whatever the picture does, so that the same pad gives the same night. Nothing he feels may change: car, walk and blows are measured before and after.
+3. KEPT RUNS. Recordings of a pad: a drive, a walk, the window at Rita's, a fight, a talk with typed words (written answers), each played twice; where both plays part, the cause is found or the bound is written down. The whole night of rules without a picture: 270 evenings, the same to the letter.
+4. TWENTY FIXED VIEWS of the night, two of them of the same passers-by ten minutes apart; laid over the old ones, what differs is marked. Small shimmer is not a fault, a missing lamp is.
+5. THE EVENING SHEET. Every evening at 19:00 one page, SHEET.md, by a program: points begun and not in the game, days since he last had something new on the pad, price of the next one of a kind, longest stretch without anything new in the last player's film, pictures a second in the worst corner, points beside the work. Alarms in red, two at once: nothing new starts.
+
+PROOF. A fresh helper plants, without telling you: a door that opens the other way, a lamp gone, a witness who forgets, a brake ten per cent weaker, a line said twice, and one clean copy. The ruler must find five of five and leave the clean one alone; and the gatekeeper must refuse three jobs that should wait and start two that should not.
+
+WINDOW. The guns yard has it on Monday, the stress test at night (23:00 to 7:00). Parts 1, 2 and the rules of 3 need none. ..\WINDOW.txt says whose turn it is; a visible game window of the owner comes before all.
+
+HOUSE. Two helpers at most. Long work runs in the background; end the turn. 15 GB free on C:. Stop only your own programs, by number; delete only what you made, never through a link. Never open a folder named keys. Nothing paid, no installs. Push nothing; commit in the working copy.
