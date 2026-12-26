@@ -16,7 +16,7 @@
 5. Run your own men against three rival firms, with guns and fire.
 6. Explore the whole Hook and its 119 people.
 7. Play the rest of the story, weeks two to seven.
-8. Play all seven weeks; we mend what you find.
+8. Play all seven weeks.
 9. Hand everything over to Unreal.
 
 **Why this way.** A test town ran the same crimes in several ways, judged blind. Where people only talked, the wish for the next day was 3 to 7 of 10; where they acted, 6 to 8.
