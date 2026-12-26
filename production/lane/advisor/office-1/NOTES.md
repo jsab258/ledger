@@ -1,0 +1,5 @@
+# Mickey's office at half a metre: what the prompt must hold (not written yet)
+
+- 26 December, 18:30, his find: huggingface.co/datasets/nvidia/simready-assets. 3,285 single objects (CC-BY-4.0, OpenUSD, 506 GB in all, made for robot training): industry, hospital, household. Read: page and the first part of the folder list; no object opened, no number of triangles or size of textures found. Fitting by name: radio_old, phone_wallOld, kettle_electric, scale_vintage, fan_vintage, tvCabinet_vintage, decor books, crates, paint tins, tools; several are Taiwanese, none is marked British or 1990. No houses, street furniture, cars or people seen.
+- Use: one of the places to look for desk things, single files only, never the whole set; each held against a photograph of the British thing of 1990 and against our own at half a metre; credit in CREDITS.md. If the cloud cannot reach huggingface.co, the PC fetches the ten that were chosen.
+- Others already known: Poly Haven scans, Megascans (what-we-have/B, 4).
