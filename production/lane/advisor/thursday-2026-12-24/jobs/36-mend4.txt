@@ -1,6 +1,5 @@
 model: claude-opus-5-6
 effort: high
-after: mend3
 
 /goal Mend what the owner named after playing build 1226-1000_book3 today from 12:17 to 12:31. Met only when the four parts below are measured right by the numbers given, a fresh helper who was told nothing has played twenty minutes on the pad (talk, drive fast, run two people over) and named none of them, a new frozen build stands in ..\evening\builds, ..\evening\PLAY.bat starts it, BUILD.txt here holds its name, quick.sh is clean, REPORT.md stands (half a page, plain words). Or at 22:00 today, or at PRICE: 1.5 points: then the last build that is better than the one PLAY.bat starts now, else that one stays. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, note, end. Nobody answers; you decide.
 

@@ -1,7 +1,6 @@
 model: claude-opus-5-6
 effort: max
 not before: 2026-12-29 07:00
-after: guns
 
 /goal Make Frank move like a man, by a way you find yourself. Met only when (1) in the game he starts, walks, walks slowly, runs, stops, turns standing and walking, steps up a kerb and goes through a door without a join anybody can point at; (2) in two separate rounds two fresh helpers each, told nothing, shown strips and film from behind and from the side, put him ahead of today's movement by ten points of a hundred, and two who watch only for faults find none in twenty minutes of play; (3) the pad is obeyed no later than today: first movement within a tenth of a second, he stops where he should, by program; (4) feet slide under 1 cm while planted, knees straight in the walk, no limb through body or thing, by program; (5) it costs no more picture time than today's; (6) MOVE.bat (one button changes between today's and yours), FILM.mp4, METHOD.md, REPORT.md stand. Or at Friday 1 January, 18:00, or at PRICE: 10 points. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, write STAND.md (what stands, what is next, exact commands), end. Nobody answers; you decide.
 

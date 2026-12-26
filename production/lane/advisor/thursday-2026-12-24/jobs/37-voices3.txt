@@ -1,6 +1,5 @@
 model: claude-opus-5-6
 effort: high
-after: mend4
 
 /goal Let the owner hear whether our people can sound alive. He said today of the voices he chose himself: "voices have no life in them". Met only when VOICES.html here plays for Ron, Constable Haigh, Ada and Peart the same six lines out of the evening three ways (as in the game now, and two unlike ways of getting life into them), unnamed and mixed, with a button to keep his pick; every file checked against its text by a listening program and brought to one loudness; REPORT.md (ten lines, plain words) says how each way was made and what all lines of the evening would cost that way; or at 10:00 on 27 December, or at PRICE: 1 point. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, note, end. Nobody answers; you decide.
 

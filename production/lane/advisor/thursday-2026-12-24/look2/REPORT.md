@@ -21,16 +21,25 @@ Start `PLAY.bat`. L1 and R1 held turn the hour back and on, R3 changes the weath
 | The cab, close | **4.8** | glass and driver grainy, bonnet dull |
 | The man at the wall, close | **3.5** | hands, skin, clumped hair |
 
-Dusk was not marked by the three; to me it is the nearest to its photograph.
+Dusk has a photograph beside it in `STILLS.jpg`, but was not among the six stills, so it has no mark.
 **Would pass in a big game of today** (two or all of the three): pavement, kerb, brick close by, sky at night, puddles at noon and at night. **Would not:** roofs, house curtains, doors, road close to (cracks like embossing), puddles at dawn and low sun, cab, coat, skin, hair, the far houses.
 
-One of the three still had a bright jagged line in Mickey's window; it was mended before the other two looked. Three judges before them, on slightly older stills, gave nearly the same marks. After the last stills the clouds began to travel and sunlit haze got a softer edge; nobody has marked that.
+One of the three still had a bright jagged line in Mickey's window; it was mended before the other two looked. Three judges before them, on slightly older stills, gave nearly the same marks. The stills are from before the clouds travelled and the haze got its softer edge.
 
 ## The film
-@@FILM@@
+2:00 minutes, 2560 x 1440. One fresh judge watched the version before last; I mended what they named: clouds that stood still (in the game too) and haze that went dark at one stroke. Two passers-by I only moved out of the way. A second fresh judge then looked at the final pictures, in seven minutes, so by samples: **the light glides from hour to hour, no jump but the four intended cuts, no boiling or shimmer where they looked, clouds at a believable pace.**
+- Would pass: **the day** (but for the lettering on the cab, which breaks into copies when it moves), **grey noon** (checked lightly).
+- Nearly: **low sun** (at 1:43 a man walks so close to the cab that they touch), **dusk** (Mickey's reflection on the ground too bright and flat).
+- Not: **dawn**, because of the smoker's hand close by at 1:12; the rest of it passes.
 
 ## Speed at 3440 x 1440
-@@SPEED@@
+| | pictures a second | slowest picture |
+|---|---|---|
+| eight hours and weathers | 66 (20:00, grey) to 103 (16:20) | 34.8 ms |
+| while the hour turns | 84 | 33.4 ms |
+| `PLAY.bat`, walked by a simulated pad, not by a hand, hour and weather turned | 85 | 30.1 ms |
+
+None over a twentieth of a second (50 ms). `PLAY.bat` was ready after 19 seconds. After any change to the shaders the first start takes far longer; this morning it was four and a half minutes.
 
 ## Weak, worst first
 1. **People.** They are our evening's own figures. Hair, hands and coats need new models; light alone does not save them.

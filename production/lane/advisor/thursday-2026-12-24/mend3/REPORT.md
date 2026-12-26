@@ -1,6 +1,6 @@
 # mend3: the book and the leave button
 
-26 December. New build: `1226-1000_book3`; `..\evening\PLAY.bat` starts it (tried twice). **The goal is not fully met:** both fresh players still found lines in the book or the paper that were wrong. Those are mended in book3, but nobody has played book3.
+26 December. New build: `1226-1009_book4`; `..\evening\PLAY.bat` starts it (tried twice). **The goal is not fully met:** both fresh players still found lines in the book or the paper that were wrong. Those are mended in book4, but no fresh player has played it: the point was used up (1.02) when the window came free.
 
 ## What is better
 
@@ -15,13 +15,13 @@
 
 1. **Brenda's boxes:** he says yes, gets two pounds and the book says he drove them, but he never left the pavement. Not touched.
 2. **Wrong answers.** People sometimes answer something he did not say; the constable turned a plain "Yes" into something else and ended the talk.
-3. **Left out on purpose.** Greetings and plain questions stand in the book as "...". Both players would rather see every word.
+3. **Left out on purpose.** Greetings and plain questions stand in the book as "...". Both players would rather see every word; short answers like "Nothing." are in it since book4.
 4. **Promises** stand on the day pages, not under "Open". Things thrown at Mr Peart's shop are not in the book.
 5. **The arrest:** the line carries the hour of the arrest but already names the hour he was let go. The card says "I said I did"; he never said it.
 6. **Not looked at:** the constable folding in half, and keyboard keys on the writing screen (probably only our test tool, which types on a keyboard).
-7. **The long check `gate.mjs`** (does the filter catch false live lines) ends with a fault: 11 of 326 planted false lines got through, 57 of 184 true ones were refused. I do not know whether that was so before me.
+7. **The long check `gate.mjs`** (does the filter catch false live lines) ends with a fault: 11 of 326 planted false lines got through, 57 of 184 true ones were refused. lies8 gives the same numbers, so it was there before.
 
-Mended in book3 after the second player: a message he called off (tried in the rules). Changed, but not tried one by one: "ten pounds off" written as five, the hour he was let go on the paper, his owning up missing from the paper, a guess about Ada as a witness.
+Mended after the second player, each tried in the rules, not in the picture: a message he called off, "ten pounds off" written as five, the hour he was let go on the paper, his owning up missing from the paper. The guess about Ada as a witness is no longer written at all.
 
 ## What the helpers said, word for word
 
