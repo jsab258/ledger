@@ -1,0 +1,61 @@
+"""What shows of him besides the head: hands, a finger's breadth of jumper sleeve at the wrists, and his boots. Moved by the bones alone.
+usage: limbs.py ; writes dist/limbs.bin, dist/boot-*.webp"""
+import numpy as np, os, sys
+import moves, garment, cook, pack, body
+from body import WORK, normals, qinv
+from cook import BONES, DIST, unit
+from scipy.spatial import cKDTree
+from embreex import rtcore_scene as rts
+from embreex.mesh_construction import TriangleMesh
+
+def back(fr, th, v, W):
+    """a posed skin taken back to the first shape by the bones that carry it"""
+    Q, T = fr.bones(th[None]); M = cook.mats(Q, T)[0]; A = np.einsum('nk,kij->nij', W, M); return np.linalg.solve(A[..., :3], (v - A[..., 3])[..., None])[..., 0]
+def open_sky(P, N, parts, n=96, far=1.2):
+    sc = rts.EmbreeScene()
+    for v, t in parts: TriangleMesh(sc, v.astype(np.float32), t.astype(np.int32))
+    D = cook.cosdirs(n); s = np.where(N[:, 2] >= 0, 1., -1.); a = -1 / (s + N[:, 2]); b = N[:, 0] * N[:, 1] * a; t1 = np.stack([1 + s * N[:, 0] ** 2 * a, s * b, -s * N[:, 0]], 1); t2 = np.stack([b, s + N[:, 1] ** 2 * a, -N[:, 1]], 1); d = t1[:, None] * D[None, :, :1] + t2[:, None] * D[None, :, 1:2] + N[:, None] * D[None, :, 2:3]; o = np.broadcast_to((P + N * .0015)[:, None], d.shape); return 1 - (sc.run(o.reshape(-1, 3).astype(np.float32), d.reshape(-1, 3).astype(np.float32), dists=np.full(o.size // 3, far, np.float32)) >= 0).reshape(len(P), n).mean(1)
+def cut(tri, keep):
+    t = tri[keep]; u, inv = np.unique(t, return_inverse=True); return u, inv.reshape(-1, 3)
+
+if __name__ == '__main__':
+    F = moves.Fit(); B = F.B; fr = cook.Frame(F); W_ = garment.Wearer(F); M = np.load(os.path.join(WORK, 'moves.npz')); th = M['stand_th'][0]; v = B.pose(F.rest, th)[0]; N = normals(v, B.tri); out = []
+    # hands: as he holds them, with colour from where joints, nails and veins are
+    t_, q_ = F.R.fk(th[None]); J = t_[0] / 100
+    for d in 'lr':
+        w = J[B.J[f'{d}_wrist']]; e = J[B.J[f'{d}_lowarm']]; ax = unit(e - w); on = W_.arm > .5; side = (v[:, 0] > 0) == (d == 'l'); al = ((v - w) * ax).sum(1); keep = (on & side & (al < .075))[B.tri].all(1); u, t = cut(B.tri, keep); p, n = v[u], N[u]; al = al[u]
+        tips = [k for k in B.J if k.startswith(d + '_') and any(k[2:].startswith(f) for f in ('thumb', 'index', 'middle', 'ring', 'pinky'))]; P = np.array([J[B.J[k]] for k in tips]); knuckle = np.zeros(len(u)); 
+        for k, x in zip(tips, P):
+            if k.endswith(('1', '2', '3')): knuckle = np.maximum(knuckle, np.exp(-(np.linalg.norm(p - x, axis=1) / .0125) ** 2))
+        # the back of the hand looks away from the palm
+        mid = J[B.J[f'{d}_middle1']]; ix, pk = J[B.J[f'{d}_index1']], J[B.J[f'{d}_pinky1']]; bk = unit(np.cross(mid - w, pk - ix)) * (1 if d == 'l' else -1); bk = bk * np.sign((bk * (N[u] * np.exp(-al[:, None] ** 2 / .002)).sum(0)).sum() * 0 + (bk[0] if d == 'l' else -bk[0]) + 1e-9); backness = np.clip((n * bk).sum(1), -1, 1)
+        nail = np.zeros(len(u))
+        for f in ('thumb', 'index', 'middle', 'ring', 'pinky'):
+            ks = sorted([k for k in tips if k[2:].startswith(f)]); a, b = J[B.J[ks[-2]]], J[B.J[ks[-1]]]; dr = unit(b - a); g = p[(np.linalg.norm(p - b, axis=1) < .045)]; reach = ((g - b) @ dr).max(); s = (p - b) @ dr; r = p - b - s[:, None] * dr; up = bk if f != 'thumb' else unit(bk + .9 * unit(ix - pk)); upn = unit(up - dr * (up @ dr)); lat = np.cross(dr, upn); nail = np.maximum(nail, np.exp(-(((s - reach + .0085) / .0068) ** 4)) * np.exp(-((r @ lat) / .0062) ** 4) * ((n @ upn) > .35))
+        out.append(dict(p=back(fr, th, p, fr.W[u]), n=None, t=t, W=fr.W[u], kind=np.full(len(u), 6), uv=np.stack([knuckle, nail], 1), extra=np.stack([backness * .5 + .5, np.clip(al / .08, 0, 1)], 1), posed=p, pn=n))
+        # the jumper's cuff under the jacket sleeve: a ribbed band round the wrist
+        a_ = np.linspace(0, 2 * np.pi, 41)[:-1]; e1 = unit(np.cross(ax, [0, 0, 1.])); e2 = np.cross(ax, e1); m = on & side & (al_ := ((v - w) * ax).sum(1)) .__gt__(-.02) if False else None; aa = ((v - w) * ax).sum(1); sk = on & side & (aa > -.03) & (aa < .16); rel = v[sk] - w - aa[sk][:, None] * ax; ang = np.arctan2(rel @ e2, rel @ e1); rad = np.linalg.norm(rel, axis=1); rows = np.r_[-.004, 0, .004, .014, .026, .040, .055, .07, .09, .11]; ps, us = [], []
+        for y in rows:
+            k = np.abs(aa[sk] - max(y, .004)) < .011; A = ang[k]; o = np.argsort(A); r = np.interp(a_, np.r_[A[o] - 2 * np.pi, A[o], A[o] + 2 * np.pi], np.tile(rad[k][o], 3)); f = np.exp(-np.minimum((a_[:, None] - a_[None]) % (2 * np.pi), (a_[None] - a_[:, None]) % (2 * np.pi)) ** 2 / .18); r = (f @ r) / f.sum(1); r = r + (.0062 if y > 0 else .0035) + .0010 * np.sin(a_ * 3 + y * 60); ps.append(w + y * ax + (np.cos(a_)[:, None] * e1 + np.sin(a_)[:, None] * e2) * r[:, None]); us.append(np.stack([a_ / (2 * np.pi) * .21, np.full(40, y)], 1))
+        ps = np.concatenate(ps); us = np.concatenate(us); q = []
+        for i in range(len(rows) - 1):
+            for j in range(40): a, b, c, e_ = i * 40 + j, i * 40 + (j + 1) % 40, (i + 1) * 40 + (j + 1) % 40, (i + 1) * 40 + j; q += [(a, b, c), (a, c, e_)]
+        q = np.array(q); pn = normals(ps, q); q = q if ((pn * (ps - w - ((ps - w) @ ax)[:, None] * ax)).sum(1) > 0).mean() > .5 else q[:, ::-1]; pn = normals(ps, q); _, k = cKDTree(v[on & side]).query(ps); Wc = fr.W[np.where(on & side)[0][k]]; out.append(dict(p=back(fr, th, ps, Wc), t=q, W=Wc, kind=np.full(len(ps), 4), uv=us, extra=np.zeros((len(ps), 2)), posed=ps, pn=pn))
+    # boots
+    b = np.load(os.path.join(WORK, 'boots.npz')); Wb = np.zeros((len(b['P']), len(BONES))); left = b['side'] > 0 if b['side'].min() < 0 else b['side'] == 0
+    for k, nm in enumerate(('lowleg', 'foot', 'ball')):
+        for m, d in ((left, 'l'), (~left, 'r')): Wb[m, BONES.index(f'{d}_{nm}')] = b['W'][m, k]
+    for m in (left, ~left):
+        k = m[b['T']].all(1); u, t = cut(b['T'], k); out.append(dict(p=b['P'][u], t=t, W=Wb[u], kind=np.full(len(u), 5), uv=b['UV'][u], extra=np.zeros((len(u), 2)), posed=b['P'][u], pn=b['N'][u], tg=b['TG'][u]))
+    # one list ; open sky from what is near: the hand itself, the sleeve and trunk in several moments
+    pos, nor, tan, uv, ex, kind, wi, ww, ao, tri = [], [], [], [], [], [], [], [], [], []; k = 0; clip = 'walk'; jk = os.path.join(WORK, f'jacket-{clip}.npz'); J_ = np.load(jk) if os.path.exists(jk) else None; gj = garment.Jacket(float(J_['net'])) if J_ is not None else None
+    for i, o in enumerate(out):
+        n = normals(o['p'], o['t']) if o['kind'][0] != 5 else o['pn']; w4, i4 = None, None; i4, w4 = cook.top(o['W']); a = open_sky(o['p'] if o['kind'][0] == 5 else o['posed'], n if o['kind'][0] == 5 else o['pn'], [(o['p'] if o['kind'][0] == 5 else o['posed'], o['t'])]); acc = 0; c = 0
+        if o['kind'][0] != 5 and gj is not None:
+            for f in range(0, len(J_['Y']), 60):
+                Q, T = fr.bones(M[clip + '_th'][f][None]); A = np.einsum('nk,kij->nij', o['W'], cook.mats(Q, T)[0]); x = np.einsum('nij,nj->ni', A[..., :3], o['p']) + A[..., 3]; y = cook.home(J_['Y'][f][None], J_['go'][f][None])[0]; bv = B.pose(F.rest, M[clip + '_th'][f])[0]; leg = W_.arm[B.tri].max(1) < .5; acc = acc + open_sky(x, normals(x, o['t']), [(x, o['t']), (y, gj.T), (bv, B.tri[leg])]); c += 1
+            a = acc / c
+        pos.append(o['p']); nor.append(n); tan.append(o.get('tg', np.zeros_like(o['p']))); uv.append(o['uv']); ex.append(o['extra']); kind.append(o['kind']); wi.append(i4); ww.append(w4); ao.append(a); tri.append(o['t'] + k); k += len(o['p']); print(i, o['kind'][0], len(o['t']), 'triangles, open', a.mean().round(2), flush=True)
+    b_ = pack.Box(); C = np.concatenate; b_.meta = dict(bones=BONES, clothes=int(sum(len(t) for t, o in zip(tri, out) if o['kind'][0] != 6))); b_.add('pos', C(pos), 'f32'); b_.add('nor', np.round(C(nor) * 127).astype(np.int8)); b_.add('tan', np.round(C(tan) * 127).astype(np.int8)); b_.add('uv', C(uv), 'f32'); b_.add('ex', np.round(C(ex) * 255), 'u8'); b_.add('kind', C(kind), 'u8'); b_.add('wi', C(wi), 'u8'); b_.add('ww', np.round(C(ww) * 255), 'u8'); b_.add('ao', np.round(C(ao) * 255), 'u8'); b_.add('tri', C(tri), 'u16'); print(b_.save(os.path.join(DIST, 'limbs.bin')) // 1000, 'kB')
+    from PIL import Image
+    for q in ('albedo', 'normal', 'rough'): Image.open(os.path.join(WORK, 'boots', q + '.png')).save(os.path.join(DIST, f'boot-{q}.webp'), quality=90, method=5)

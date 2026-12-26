@@ -163,6 +163,11 @@ def circle(th, go, k, w, fps=60):
     n = len(th) - 2 * k - 1; a, b = k, k + n; tau = 2 * np.pi; dh = go[b, 0] - go[a, 0]; dh -= tau * np.round(dh / tau); d = np.array([dh, go[b, 1] - go[a, 1], go[b, 2] - go[a, 2]]); go = go - (np.arange(len(go)) - a)[:, None] / n * d; w = int(w * fps); w = min(w, k); T, G = th[a:b].copy(), go[a:b].copy()
     for i in range(w): u = (i + 1) / (w + 1); u = u * u * (3 - 2 * u); j = b - w + i; T[j - a] = (1 - u) * th[j] + u * th[j - n]; g = go[j - n].copy(); g[0] += tau * np.round((go[j, 0] - g[0]) / tau); G[j - a] = (1 - u) * go[j] + u * g
     return T, G, d
+def worn_in(F, M, n=270, low=.35, high=1.72):
+    """years of lifting in a few seconds: the arms of the sitting man on the standing man, elbows bent and stretched twice; used only to set creases"""
+    st, si = M['stand_th'], M['sit_th']; base = np.repeat(st[:1], n, 0); mid = int(np.argmax(si[:, 46] + si[:, 36])); arms = [i for i in range(30, 50) if i not in (47, 48, 49, 37, 38, 39)]; t = np.arange(n) / n; w = np.clip(np.minimum(t, 1 - t) / .14, 0, 1); w = w * w * (3 - 2 * w); k = np.clip(mid + ((t - .5) * 160).astype(int), 0, len(si) - 1); base[:, arms] = base[:, arms] * (1 - w[:, None]) + si[k][:, arms] * w[:, None]
+    for i, ph in ((46, 0.), (36, .5)): bend = low + (high - low) * (.5 - .5 * np.cos(2 * np.pi * 2.5 * t + ph)); base[:, i] = st[0, i] * (1 - w) + bend * w
+    return F.clear(base), np.repeat(M['stand_go'][:1], n, 0)
 def make(name):
     f, a, b, w = CLIPS[name]; F = Fit(); k = int(w * 60); a0 = max(a - w, 0); th, go = F.clip(f, a0, b + w + .05); lead = int(round((a - a0) * 60)); n = int(round((b - a) * 60)); th, go = th[lead - k if lead >= k else 0:], go[lead - k if lead >= k else 0:]; th, go = th[:n + 2 * k + 1], go[:n + 2 * k + 1]
     if name in ('walk', 'stand'): th = F.level(th)

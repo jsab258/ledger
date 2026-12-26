@@ -37,6 +37,27 @@ float ggx(float nh,float a){float a2=a*a,d=nh*nh*(a2-1.)+1.;return a2/(PI*d*d);}
 float vis(float nv,float nl,float a){float a2=a*a;return .5/(nl*sqrt(nv*nv*(1.-a2)+a2)+nv*sqrt(nl*nl*(1.-a2)+a2)+1e-5);}
 vec2 envB(float nv,float r){vec4 c0=vec4(-1.,-.0275,-.572,.022),c1=vec4(1.,.0425,1.04,-.04);vec4 q=r*c0+c1;float a=min(q.x*q.x,exp2(-9.28*nv))*q.x+q.y;return vec2(-1.04,1.04)*a+q.zw;}
 `;
+// ---- the stuffs. vM: 0 wool, 1 leather-cloth, 2 button, 3 drill, 4 knitting, 5 boot, 6 skin ; +8 the inside
+export const STUFF = `in vec3 vP,vN,vT,vE; in vec2 vU; in float vM,vO,vS; uniform sampler2D tSlope,tSheetC,tSheetS,tA,tB; uniform vec4 uK,uW; layout(location=0) out vec4 o;
+float h12(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h12(i),h12(i+vec2(1.,0.)),f.x),mix(h12(i+vec2(0.,1.)),h12(i+vec2(1.,1.)),f.x),f.y);}
+// a tile twice over, turned, so that it does not repeat to the eye: xy slope, z tone, w height
+vec4 tile(sampler2D t,vec2 m,float size,float bias){ vec2 a=m/size,b=vec2(a.x*.78+a.y*.626,-a.x*.626+a.y*.78)*.93+.37; vec4 p=texture(t,a,bias),q=texture(t,b,bias); p.xy=p.xy*2.-1.; q.xy=q.xy*2.-1.; q.xy=vec2(q.x*.78-q.y*.626,q.x*.626+q.y*.78); float k=smoothstep(.35,.65,vn(m*22.)+.35*(p.w-q.w)); return mix(p,q,k); }
+// light through and off loose fibres lying on the cloth
+float wrapd(float x,float w){return max((x+w)/(1.+w),0.)/(1.+w);}
+void main(){ vec3 N=normalize(vN),V=normalize(uEye-vP); bool inner=vM>7.5; float M=inner?vM-8.:vM; vec3 T=normalize(vT-N*dot(vT,N)),B=cross(N,T)*vS; vec2 m=vU*uK.x; float nv0=dot(N,V);
+ vec4 sc=texture(tSheetC,vU),ss=texture(tSheetS,vU); bool button=M>1.5&&M<2.5,yoke=M>.5&&M<1.5; vec2 fold=(button||inner)?vec2(0.):texture(tSlope,vU).xy; vec2 seam=button?vec2(0.):(ss.xy*2.-1.)*uK.z; vec4 t=yoke?tile(tB,m,uW.y,-.4):tile(tA,m,uW.x,-.4); if(button){ t=vec4(0.,0.,.33,.5); ss=vec4(.5,.5,1.,.5); }
+ float fine=clamp(1.-length(fwidth(m))/.0035,0.,1.); vec2 nap=t.xy*(yoke?uW.w:uW.z); vec2 s=fold-seam-nap; vec3 n=normalize(N*sqrt(max(1.-dot(fold,fold),.05))+T*s.x+B*s.y); vec3 nf=normalize(N*sqrt(max(1.-dot(fold,fold),.05))+T*(fold.x-seam.x)+B*(fold.y-seam.y));
+ float cav=ss.z; vec3 alb=sc.rgb*sc.rgb*.25*(button?0.:1.); alb*=mix(1.,t.z/.33,.85); vec3 L=toKey(vP); float ng=dot(N,L); float sh=ng>-.25?solid(vP,N,ign(gl_FragCoord.xy),.0012):0.; vec3 key=keyAt(vP); vec3 E=vE*clamp(irr(n)/irr(N),vec3(.25),vec3(2.6)); float nl=dot(n,L),nv=max(dot(n,V),.04); vec3 c=vec3(0.);
+ if(yoke||button){ float r,occ=vO*mix(1.,cav,.7); vec3 F0=vec3(.045); if(button){ vec2 q=vU-vec2(0.); float rr=length(q); vec2 h=abs(vec2(q.x*.7071+q.y*.7071,-q.x*.7071+q.y*.7071)); float hole=1.-smoothstep(.095,.125,length(h-vec2(.19,.19)*1.05)); float thr=(1.-smoothstep(.05,.085,h.x*step(h.y,.24)+step(.24,h.y)))*.0; alb=mix(vec3(.0085,.0085,.0105)*(1.+.5*vn(q*3.+vP.y*40.)),vec3(.0035),hole); r=.30+.22*vn(q*5.+3.+vP.y*9.)+.12*smoothstep(.8,1.,rr); occ*=(1.-.85*hole)*mix(.55,.8,smoothstep(.55,.8,rr)); F0=vec3(.036); }
+  else { r=clamp(ss.w+.05,.28,.85); float rough=mix(.16,.0,fine)+.10*(1.-t.w); r=sqrt(r*r+rough*rough); }
+  vec3 H=normalize(L+V); float a=r*r; float nlc=max(nl,0.); c=alb/PI*(E+key*nlc*sh); float vh=max(dot(V,H),0.); vec3 F=F0+(1.-F0)*pow(1.-vh,5.); c+=key*sh*nlc*F*ggx(max(dot(n,H),0.),a)*vis(nv,max(nlc,.02),a); vec2 eb=envB(nv,r); vec3 R=reflect(-V,n); float so=clamp(pow(nv+occ,exp2(-16.*r-1.))-1.+occ,0.,1.); so*=smoothstep(-.35,.25,dot(R,N)); c+=env(R,r)*(F0*eb.x+eb.y)*so; }
+ else { // wool and other matted or woven cloth: rough underneath, a thin mist of loose fibre on top
+  float worn=ss.w,fz=uK.y*(1.-.75*worn)*(M<.5||M>3.5?1.:.35); float dep=t.w; float micro=mix(1.,smoothstep(-.35,.55,dep-.62+1.5*max(dot(N,L),0.)),fine*.8);
+  float sg=.55,s2=sg*sg,A=1.-.5*s2/(s2+.33),Bq=.45*s2/(s2+.09); float nlc=max(nl,0.); vec3 lp=normalize(L-n*nl+1e-4),vp=normalize(V-n*dot(n,V)+1e-4); float cg=max(dot(lp,vp),0.); float al=max(acos(clamp(nlc,0.,1.)),acos(nv)),be=min(acos(clamp(nlc,0.,1.)),acos(nv)); float on=A+Bq*cg*sin(al)*tan(min(be,1.4));
+  float tau=fz*(.35+1.1*dep),Tv=1.-exp(-tau/max(nv,.06)); vec3 fib=mix(alb*2.0+vec3(.007,.0085,.012),vec3(dot(alb,vec3(.33))*2.2+.010),.3); float hol=mix(1.,.35+.65*dep,fine*.8)*mix(.45,1.,cav);
+  c=alb/PI*(E*hol+key*nlc*on*sh*micro*mix(.6,1.,cav))*(1.-Tv*.8); float cth=dot(-L,V)*-1.; float ph=(.75+.55*max(-cth,0.)*max(-cth,0.)+.25*cth*cth)/(4.*PI); float tl=exp(-tau*.5/max(ng+.10,.05)); c+=fib*Tv*(E*.32/PI*hol+key*sh*smoothstep(-.12,.10,ng)*tl*ph*3.2); }
+ if(inner) c*=.42*vO+.12; o=vec4(c,1.); }`;
 // ---- trial: plain navy wool, nothing painted, so that only the folds speak
 export const TRIAL_F = HEAD + LIGHT + `in vec3 vP,vN,vT,vE; in vec2 vU; in float vM,vO,vS; uniform sampler2D tSlope; uniform vec4 uK; layout(location=0) out vec4 o;
 void main(){ vec3 N=normalize(vN),V=normalize(uEye-vP); if(dot(N,V)<0.&&vM>7.5) N=N; vec3 T=normalize(vT-N*dot(vT,N)),B=cross(N,T)*vS; vec2 s=vM<1.5?texture(tSlope,vU).xy*uK.x:vec2(0.); vec3 n=normalize(N*sqrt(max(1.-dot(s,s),.05))+T*s.x+B*s.y);
@@ -44,5 +65,9 @@ void main(){ vec3 N=normalize(vN),V=normalize(uEye-vP); if(dot(N,V)<0.&&vM>7.5) 
  float nv=max(dot(n,V),.05); float tau=yoke?0.:.22,Tv=1.-exp(-tau/nv); vec3 fib=vec3(.055,.062,.085); vec3 c=alb/PI*(E+key*max(nl,0.)*sh)*(1.-Tv); c+=fib*Tv*(E*.35/PI+key*sh*smoothstep(-.2,.15,nl)*exp(-tau/max(nl,.12))/(4.*PI)*1.6);
  if(yoke){ vec3 H=normalize(L+V); float a=.22; c+=key*sh*max(nl,0.)*ggx(max(dot(n,H),0.),a)*vis(nv,max(nl,.01),a)*(.04+.96*pow(1.-max(dot(V,H),0.),5.)); }
  if(vM>7.5) c*=.55; o=vec4(c,1.); }`;
+export const CLOTH_F = HEAD + LIGHT + STUFF;
 export const FINAL_F = HEAD + `in vec2 q; uniform sampler2D tIm; uniform vec4 uTone; uniform vec4 uSeed; out vec4 o; float h21(vec2 p){vec3 q3=fract(vec3(p.xyx)*.1031);q3+=dot(q3,q3.yzx+33.33);return fract((q3.x+q3.y)*q3.z);}
-void main(){ vec4 t=texture(tIm,q); vec3 c=t.rgb/max(t.a,1e-6)*uTone.x; c=max(c,0.); vec3 l=log2(c/.18+1e-5); l=l*uTone.y; c=.18*exp2(l); c=c*(1.+c*.12)/(1.+c*.72); c=mix(vec3(dot(c,vec3(.2126,.7152,.0722))),c,uTone.z); c=clamp(c,0.,1.); vec3 s=mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(vec3(.0031308),c)); float g=h21(gl_FragCoord.xy+uSeed.zw*91.)-.5+h21(gl_FragCoord.yx*1.7+uSeed.wz*57.)-.5; s+=g*uTone.w; o=vec4(s,1.); }`;
+// film-like curve after AgX (Troy Sobotka), the fitted form by Benjamin Wrensch (MIT)
+vec3 agx(vec3 v){ const mat3 A=mat3(.842479062253094,.0423282422610123,.0423756549057051,.0784335999999992,.878468636469772,.0784336,.0792237451477643,.0791661274605434,.879142973793104); v=A*v; v=clamp((log2(max(v,1e-10))+12.47393)/(4.026069+12.47393),0.,1.); vec3 x=v,x2=x*x,x4=x2*x2; return 15.5*x4*x2-40.14*x4*x+31.96*x4-6.868*x2*x+.4298*x2+.1191*x-.00232; }
+vec3 agxo(vec3 v){ const mat3 A=mat3(1.19687900512017,-.0528968517574562,-.0529716355144438,-.0980208811401368,1.15190312990417,-.0980434501171241,-.0990297440797205,-.0989611768448433,1.15107367264116); return A*v; }
+void main(){ vec4 t=texture(tIm,q); vec3 c=max(t.rgb/max(t.a,1e-6),0.)*uTone.x; vec2 d=q-.5; c*=1.-.28*dot(d,d); c=agx(c); c=pow(max(c,vec3(0.)),vec3(uTone.y)); c=mix(vec3(dot(c,vec3(.2126,.7152,.0722))),c,uTone.z); c=clamp(agxo(c),0.,1.); float l=dot(c,vec3(.333)); float g=h21(gl_FragCoord.xy+uSeed.zw*91.)-.5+h21(gl_FragCoord.yx*1.7+uSeed.wz*57.)-.5; vec3 gc=vec3(h21(gl_FragCoord.xy*1.13+7.),h21(gl_FragCoord.yx*1.29+3.),h21(gl_FragCoord.xy*.91+17.))-.5; c+=(g+gc*.8)*uTone.w*(1.3-.8*l); o=vec4(c,1.); }`;
