@@ -172,6 +172,8 @@ THE LONG PLAN (his "Ok" of 25 December, 21:39, after he had asked what had chang
 - R 25 Dec: the light of a full 24-hour day, the sun moving (> 7 Oct's four or five states); BP/data/light-weather.json. Shop bays 6.0 m, never read off a drawn picture
 - R Weather: grey base, drizzle, rain, bright spells more often, no fog, forecasts always right. BP/data/light-weather.json, B12 d46, d47
 - R THE LOOK, 22 Dec: four pictures (sun, grey, night, Mickey's inside), private repository ledger-reading, concept-look-2026-12-22. > the Hook sheet, retired; where the blueprint says Hook sheet, read these. Fargo and Peaky Blinders; "a game that needs to be fun, not dirty, boring and depressing". N OpenAI's own drawings; it only relights
+- N 26 Dec: light baked in Blender onto one picture a surface (Sanki '90, Opus 5.6, three hours) looks near a photograph; one hour of the day only. ADV/BAKED-LIGHT-2026-12-26.md. Trial against our 25 cm cells before 1.3 b
+- D 26 Dec, in every order for eye or hand: "finished" is the first draft, a fresh critic, then once more over all; what is still wrong after a few tweaks is thrown out and rebuilt (from a prompt he found on X)
 - M Light order: [stage] src/render/effects.js, bloom.js, contact.js; numbers B05 5.12.2; its look was judged 2 and 3 of 10. R Day half a stop brighter (15 Dec) > darker (B05 5.4.1)
 - D Dark corners tell how well Frank is seen (B06 6.1.4). R Night: pools of lamp light, never one orange wash. M Near black at most 45 per cent (B05 5.4.2)
 - M Wet ground is two layers; one film looks like milk. PR/street-wear/WET-GROUND-METHOD-2026-10-29.md; built: [look] src/render/grime.js
