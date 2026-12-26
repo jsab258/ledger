@@ -214,6 +214,7 @@ def relief(s, seed=5, log=print):
     side = sstep(.80, .74, np.abs(s.u - .5) + .5)                                      # fade out behind the ears
     force = np.clip(np.clip(mag / .42, 0, 1.3) * (1 - .55 * bald) + .30 * neck, 0, 1.2) * ok * side
     nose = s.grp('nose_region', 3); force *= (1 - .75 * nose) * (1 - .62 * s.bump(.5, .660, .022, .024)) * (1 - .86 * s.bump(.5, .437, .046, .024)) * (1 - .62 * B(.560, .440, .022, .032))
+    force *= 1 - .92 * np.exp(-((s.Pf[..., 1] - 220.5) / 5.0) ** 2) * sstep(27, 19, np.abs(s.Pf[..., 0])) * (s.Pf[..., 2] > 90)      # no second mouth under the first
     def spread(cell_mm, k, Lm, Am, Wm, lip, wob, sd, pw=1.0):
         pts = _scatter(np.clip(force ** pw * k, 0, 1).astype(np.float64), cell_mm / md, sd, R); n = len(pts); r = np.random.default_rng(sd)
         f = force[pts[:, 1].astype(int), pts[:, 0].astype(int)]
@@ -247,7 +248,8 @@ def relief(s, seed=5, log=print):
     import ear; eh, ek, eg = ear.shape(s); hole = np.maximum(hole, ek); col = col + .55 * eg + .60 * kr; log('ears', round(time.time() - t0, 1))
     keep = m.astype(np.float32); wr = np.clip(wr, -2.6, 1.6)
     # deep creases stay deep, fine ones soften at the eyelid's edge
-    out = dict(big=(big * (1 - sock) * (1 - .85 * lips) * (1 - .8 * ears) + eh).astype(np.float32) * keep, wr=wr.astype(np.float32) * keep, fine=((fine + pore) * (1 - .8 * sock) + grain + lf).astype(np.float32) * keep,
+    red = border(s); big = big + .20 * np.clip(blur(red, 1.0, md) - red, 0, 1) * (s.Pf[..., 1] < 233)                    # the pale roll along the edge of the lower lip
+    out = dict(red=red, big=(big * (1 - sock) * (1 - .85 * lips) * (1 - .8 * ears) + eh).astype(np.float32) * keep, wr=wr.astype(np.float32) * keep, fine=((fine + pore) * (1 - .8 * sock) + grain + lf).astype(np.float32) * keep,
                col=np.clip(col, 0, 2).astype(np.float32), pore=np.clip(pc, 0, 1).astype(np.float32), lipc=np.clip(lc, 0, 1).astype(np.float32))
     out.update(ear_h=eh, hole=hole.astype(np.float32), edge=edge, face=face, lips=lips, ears=ears, lids=lids, sock=sock, nose=nose, neck=neck, wide=wide.astype(np.float32), force=force.astype(np.float32), bald=bald); return out
 
@@ -272,6 +274,9 @@ def hair_zones(s):
     dry = 1 - np.clip(blur((s.grp('mouth_sock', .3) + s.grp('inner_upper_lip', .3) + s.grp('inner_lower_lip', .3)).astype(np.float32), .8, s.md) * 4, 0, 1); beard = beard * dry; m = m * dry          # nothing grows inside the mouth
     return dict(wreath=wreath.astype(np.float32) * s.m, beard=beard.astype(np.float32) * s.m, tash=np.clip(m, 0, 1).astype(np.float32) * s.m)
 
+def border(s):
+    """the red of the lips, with a real edge that wavers a little"""
+    a = s.grp('full_lips', .45) + .13 * noise(s.P, s.m, 2.6, 121, 2) + .07 * noise(s.P, s.m, .9, 122, 2); return (sstep(.34, .62, a) * (s.grp('full_lips', 1.5) > .02)).astype(np.float32)
 def colour(s, o, Z, seed=9, log=print):
     R, m, md = s.R, s.m, s.md; N = lambda mm, sd, oc=3: noise(s.P, m, mm, sd, oc); B = lambda *a, **k: s.both(s.bump, *a, **k); rng = np.random.default_rng(seed); t0 = time.time()
     y = s.Pf[..., 1]; lips, ears, nose, lids = o['lips'], o['ears'], o['nose'], o['lids']
@@ -291,15 +296,15 @@ def colour(s, o, Z, seed=9, log=print):
     # creases hold blood and shade, pores hold dirt
     cr = np.clip(o['col'], 0, 1.2); h += .13 * cr; me += .07 * cr; me += .26 * o['pore'] * (.4 + .6 * o['wide']); h += .10 * o['pore']
     # lips: thin skin, much blood, a little brown
-    part = np.exp(-((y - (233.6 - .0008 * s.Pf[..., 0] ** 2)) / 1.5) ** 2) * lips; h = h * (1 - lips) + lips * (.47 + .55 * part + .13 * N(2.4, 97, 2) + .08 * N(.9, 101, 2) + .09 * o['lipc']); me = me * (1 - .5 * lips) + lips * (.35 + .55 * part + .06 * N(3.1, 102, 2) + .05 * o['lipc'])
+    part = np.exp(-((y - (233.6 - .0008 * s.Pf[..., 0] ** 2)) / 1.5) ** 2) * lips; lips = o['red']; roll = np.clip(blur(lips, 1.1, md) - lips, 0, 1) * (y < 233); h -= .16 * roll; me -= .14 * roll; h = h * (1 - lips) + lips * (.62 + .50 * part + .13 * N(2.4, 97, 2) + .08 * N(.9, 101, 2) + .09 * o['lipc']); me = me * (1 - .5 * lips) + lips * (.33 + .50 * part + .06 * N(3.1, 102, 2) + .05 * o['lipc'])
     rim = np.exp(-(o['edge'] / 1.15) ** 4) * m; h = h * (1 - .8 * rim) + .8 * rim * .74; me = me * (1 - .85 * rim) + .85 * rim * .13; h += .5 * o['hole']; me += 1.9 * o['hole']
     h = h + .55 * o['sock']; h = np.clip(h, .05, 2.4); me = np.clip(me, .04, 3.2)
     base = np.array([.815, .690, .600], np.float32); c = base * np.exp(-(me[..., None] * MEL + h[..., None] * HEM))
     # the shadow of shaved hair under the skin, and shaved ends as dots: grey ones pale, dark ones dark
-    be = np.clip(Z['beard'] + .8 * Z['tash'], 0, 1); wr = Z['wreath']; c *= 1 - be[..., None] * np.array([.295, .225, .165], np.float32) * (.8 + .40 * N(7, 98)[..., None]); c *= 1 - wr[..., None] * np.array([.34, .32, .29], np.float32)
+    be = np.clip(Z['beard'] + .8 * Z['tash'], 0, 1); wr = Z['wreath']; c *= 1 - be[..., None] * np.array([.265, .210, .160], np.float32) * (.85 + .22 * N(7, 98)[..., None]); c *= 1 - wr[..., None] * np.array([.34, .32, .29], np.float32)
     dots = _scatter(np.clip(be * .75 + wr * .8, 0, 1).astype(np.float64), .62 / md, 501, R); n = len(dots); r = np.random.default_rng(501); dk = np.zeros((R, R)); lt = np.zeros((R, R)); d0 = np.zeros((R, R)); one = np.ones((R, R)); k = r.random(n) < .42
     _pores(d0, dk, dots[k], np.full(k.sum(), .115), np.full(k.sum(), .06), 1.2, s.dy.astype(np.float64), -s.dx.astype(np.float64), s.scale.astype(np.float64), R); _pores(d0, lt, dots[~k], np.full((~k).sum(), .10), np.full((~k).sum(), .06), 1.2, s.dy.astype(np.float64), -s.dx.astype(np.float64), s.scale.astype(np.float64), R)
-    c *= 1 - .54 * dk[..., None].astype(np.float32); c += .05 * lt[..., None].astype(np.float32); c = np.clip(c, .004, .9)
+    c *= 1 - .46 * dk[..., None].astype(np.float32); c += .05 * lt[..., None].astype(np.float32); c = np.clip(c, .004, .9)
     # oil and roughness
     oil = np.clip(.9 * s.bump(.5, .70, .10, .06) + 1.0 * s.bump(.5, .57, .025, .07) + .55 * B(.565, .555, .03, .03) + .85 * s.bump(.5, .80, .20, .09) + .35 * s.bump(.5, .40, .04, .03), 0, 1)
     ro = .545 - .150 * oil - .05 * ears - .13 * lips - .03 * lids + .03 * o['neck'] + .030 * N(6, 99) + .035 * N(1.4, 100, 2); ro += .06 * np.clip(o['pore'], 0, 1); ro = ro * (1 - rim) + .24 * rim - .05 * lips; ro = np.clip(ro, .22, .80)

@@ -16,7 +16,7 @@ export class Man {
   mat(v, f, extra = {}, opt = {}) { return new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: v, fragmentShader: f, uniforms: { ...this.U, ...extra }, blending: THREE.NoBlending, side: THREE.DoubleSide, ...opt }); }
   async load(base, tick) {
     const b = this.box = await readBox(base + 'man.bin', tick), g = b.get, m = b.meta, nv = m.nv, u = v => ({ value: v }), r = this.r; this.meta = m;
-    const rest = g('rest'), hw = g('headw'), a4 = new Float32Array(nv * 4), h = g('disp'), lid = g('lid'), kind = b.raw.kind, q4 = new Float32Array(nv * 4); for (let i = 0; i < nv; i++) { for (let k = 0; k < 3; k++) a4[i * 4 + k] = rest[i * 3 + k]; a4[i * 4 + 3] = hw[i]; q4[i * 4] = h[i]; q4[i * 4 + 1] = lid[i]; q4[i * 4 + 2] = kind[i]; }
+    const rest = g('rest'), hw = g('headw'), bare = g('bare'), a4 = new Float32Array(nv * 4), h = g('disp'), lid = g('lid'), kind = b.raw.kind, q4 = new Float32Array(nv * 4); for (let i = 0; i < nv; i++) { for (let k = 0; k < 3; k++) a4[i * 4 + k] = rest[i * 3 + k]; a4[i * 4 + 3] = hw[i]; q4[i * 4] = h[i]; q4[i * 4 + 1] = lid[i]; q4[i * 4 + 2] = kind[i]; q4[i * 4 + 3] = bare[i]; }
     this.U.tRest.value = table(a4, 4, nv); const H = Math.ceil(nv / W);
     // movements: stored for the coarse points, spread to the fine ones here
     const nm = m.morphs.length, tex = new Uint16Array(W * H * 4 * Math.max(nm, 1)); this.names = m.morphs;

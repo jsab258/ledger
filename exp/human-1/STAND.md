@@ -19,3 +19,16 @@ Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 1
     ./build.sh                                     # everything, from nothing, into dist/ (about ten minutes)
     HUMAN_OUT=dist node tools/shot.mjs jobs.json   # pictures without a graphics card; jobs as in page/test.html
     HUMAN_OUT=dist STEADY=1 node tools/page.mjs out 900 560   # opens the finished page as a visitor would
+
+**Judges, round one (18:10), two fresh helpers, seven unlabelled stills and four strips**
+
+| picture | first | second |
+|---|---|---|
+| him, low sun | 77 | 71 |
+| him, hard light, front | 71 | 65 |
+| him, grey light, near | 64 | 61 |
+| him, hard light, side | 58 | 56 |
+| MetaHuman in Unreal, side / front | 41 / 36 | 37 / 33 |
+| our Ron near | 13 | 17 |
+
+Stills passed. Strips did not: open mouth a black hole with a ragged edge and no tongue, a greenish strip when nearly shut; shut lids crumpled, the eye shows in patches when half shut; a pale seam at his temple when he turns. All three are being built anew.

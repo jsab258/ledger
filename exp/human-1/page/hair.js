@@ -22,7 +22,8 @@ export const HAIR_V = HEAD + SH + RIBBON + `uniform vec3 uEye; uniform float uPi
 void main(){ vec4 c; float t,sd; int s; float a=ribbon(uEye,uPix,vP,vT,vS,t,c,sd,s); vC=c.rgb*c.rgb; vX=vec4(sd,a,t,c.a); vR=float(s&4095); int j=t<.5?0:1; float f=t<.5?t*2.:t*2.-1.; ivec2 q=ivec2((s&255)*3,s>>8); vA=mix(texelFetch(tHk,q+ivec2(j,0),0),texelFetch(tHk,q+ivec2(j+1,0),0),f); }`;
 export const HAIR_F = HEAD + NOISE + SH + ENV + `in vec3 vP,vT,vS; in vec4 vX,vA; flat in vec3 vC; flat in float vR; uniform vec3 uEye; uniform vec4 uHk,uDbg; layout(location=0) out vec4 o;
 float ga(float b,float x){return exp(-.5*x*x/(b*b))/(2.506628*b);} float fr(float c){return .0465+.9535*pow(1.-c,5.);}
-void main(){ float n=fract(h11(vR+uSeed.w*17.31)+ign(gl_FragCoord.xy)); 
+const float ST[8]=float[8](.6180340,.7548777,.5698403,.8191725,.6710436,.5497005,.8566749,.7338919);
+void main(){ float n=fract(h11(vR)+ign(gl_FragCoord.xy)-uSeed.x+fract(uSeed.w*ST[int(vR)&7])); 
 #ifdef SOFT
  float cov=clamp(vX.y,0.,1.); if(cov<.004) discard;                       // few and far between: laid over what is behind them
 #else

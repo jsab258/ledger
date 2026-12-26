@@ -33,8 +33,8 @@ FOLD = [
     ('neck cord',      's', [(-2, 228), (10, 205), (26, 184), (42, 164), (52, 150)], 2.4, 8.0, 0, 1, 1),
     ('skin cord',      'n', [(6.5, 192), (9.0, 180), (11.5, 166), (15.0, 152), (19, 138)], 1.5, 3.2, 0, 1, 1),
     ('temple rim',     's', [(86, 316), (85, 332), (78, 349), (64, 364)], .7, 7.0, 0, 1, 1),
-    ('temple vein',    's', [(70, 312), (65, 321), (69, 330), (63, 340), (66, 349), (58, 357)], .40, 1.0, 0, 1, 1),
-    ('temple vein 2',  's', [(69, 330), (75, 337), (74, 346)], .32, .9, 0, 1, 1)]
+    ('temple vein',    's', [(70, 312), (65, 321), (69, 330), (63, 340), (66, 349), (58, 357)], .13, 1.8, 0, 1, 1),
+    ('temple vein 2',  's', [(69, 330), (75, 337), (74, 346)], .08, 1.6, 0, 1, 1)]
 def shape(s, only=None, log=lambda *a: None):
     """the whole of it on the sheet, and where its creases run"""
     m = s.m & (np.abs(s.N).sum(2) > .5); jy, jx = np.where(m); P = s.Pf[jy, jx].astype(np.float32); N = s.N[jy, jx].astype(np.float32); inside = s.grp('mouth_sock', .3)[jy, jx] > .3; H = np.zeros(len(P), np.float32); Kr = np.zeros(len(P), np.float32); st = max(1, s.R // 512); pick = np.where((jy % st == 0) & (jx % st == 0) & ~inside)[0]; Pp, Np = P[pick], N[pick]; tree = cKDTree(P[pick])

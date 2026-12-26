@@ -1,6 +1,6 @@
 """How he moves: every movement is solved in the face model's own space of expressions. We say where lids, lips and teeth should go;
 the model's experience of real faces fills in cheeks, nose and chin. writes work/moves.npz"""
-import numpy as np, os, man
+import numpy as np, os, man, lids
 def solver(g):
     X = np.concatenate([g.edec(np.random.default_rng(900 + c).normal(size=(250, g.edec.latent)), np.eye(g.edec.cond)[np.full(250, c)]) for c in range(20)]); X = np.concatenate([X, X[:, np.r_[100:200, 0:100, 200:383]] * 0 + X]); M = X.T @ X / len(X); M += np.eye(383) * np.trace(M) / 383 * .004; L = np.linalg.cholesky(M); B = g.expression_basis.astype(np.float64) * 1000
     def solve(targets, lam=1.0):
@@ -17,20 +17,19 @@ def build(g, I, log=print):
     still = lambda *n: [(G[k], 0, w) for k, w in n]; brow = still(('forehead_region', .8), ('left_brow_region', .6), ('right_brow_region', .6)); low = still(('chin_region', .8), ('upper_lip_region', .8), ('lower_lip_region', .8), ('left_cheek_region', .4), ('right_cheek_region', .4), ('tongue', 3), ('lower_teeth', 3)); nose = still(('nose_region', .6),); eyes = still(('left_upper_eyelid', 1.5), ('left_lower_eyelid', 1.5), ('right_upper_eyelid', 1.5), ('right_lower_eyelid', 1.5))
     tn0 = G['tongue']; side = {'L': ('left', 2), 'R': ('right', 3)}
     # ---- lids
+    skin = g.groups['skin'] > 0; web = lids.web(P, g.quads, skin); bare = np.zeros(len(P)); rim = np.zeros(len(P))
     for s, (n, j) in side.items():
         U, D = G[n + '_upper_eyelid'], G[n + '_lower_eyelid']; oth = {'left': 'right', 'right': 'left'}[n]; c = J[j]; rest = still((oth + '_upper_eyelid', 1.5), (oth + '_lower_eyelid', 1.5)) + low
         od = np.argsort(P[D, 0]); ou = np.argsort(P[U, 0]); ly = lambda x: np.interp(x, P[D[od], 0], P[D[od], 1]); uy = lambda x: np.interp(x, P[U[ou], 0], P[U[ou], 1])
         def to(idx, y, inn=0.0):
             p = P[idx] - c; r = np.linalg.norm(p, axis=1); q = p.copy(); q[:, 1] = y - c[1]; q[:, 0] -= inn * np.sign(c[0]); q[:, 2] = np.sqrt(np.maximum(r ** 2 - q[:, 0] ** 2 - q[:, 1] ** 2, 1)); return q - p
-        mid = lambda x, k: ly(x) * (1 - k) + uy(x) * k
-        wu, wd = to(U, mid(P[U, 0], .16) - .25), to(D, mid(P[D, 0], .16), .5); e = solve([(U, wu, 6), (D, wd, 5)] + [(G[n + '_brow_region'], [0, -.35, 0], .7), (G['forehead_region'], 0, .8)] + rest + nose, .30); out['blink' + s] = e
-        # what the model leaves open along the edge is closed there and only there, so that both lids meet along their whole length and the brow stays quiet
-        add = np.zeros_like(P); skin = g.groups['skin'] > 0; my = .5 * (ly(P[:, 0]) + uy(P[:, 0]))
-        for idx, w, sel in ((U, wu, P[:, 1] >= my), (D, wd, P[:, 1] < my)):
-            o = idx[np.argsort(P[idx, 0])]; miss = (w - np.tensordot(e, B[:, idx], 1))[np.argsort(P[idx, 0])]; t = np.linspace(0, 1, 90); q = np.linspace(0, 1, len(o)); line = np.stack([np.interp(t, q, P[o, a]) for a in range(3)], 1); ms = np.stack([np.interp(t, q, miss[:, a]) for a in range(3)], 1); d2 = ((P[:, None] - line[None]) ** 2).sum(2); k = np.exp(-d2 / 6.0); add += (np.einsum('vk,ka->va', k, ms) / (k.sum(1, keepdims=True) + 1e-9)) * (np.exp(-d2.min(1) / 5.5 ** 2) * skin * sel)[:, None]
-        more['blink' + s] = add; print('blink', s, 'the model leaves mm', np.round((np.tensordot(e, B[:, U], 1) - wu)[ou][:, 1], 1))
-        d = np.tensordot(e, B[:, U], 1); log('blink', s, 'gap left mm', np.round((P[U, 1] + d[:, 1] - ly(P[U, 0]) - np.interp(P[U, 0], P[D[od], 0], np.tensordot(e, B[:, D[od]], 1)[:, 1]))[ou][3:-3].mean(), 2), 'opening', np.round((uy(P[U, 0]) - ly(P[U, 0])).max(), 2))
+        mid = lambda x, k: ly(x) * (1 - k) + uy(x) * k; lid = lids.Lid(P, c, U, D, web); wu, wd = lid.margins()
+        e = solve([(lid.U, wu, 6), (lid.D, wd, 5)] + [(G[n + '_brow_region'], [0, -.35, 0], .7), (G['forehead_region'], 0, .8)] + rest + nose, .30); out['blink' + s] = e; own = np.tensordot(e, B, 1)
+        # the lower edge goes exactly to the shutting line; the upper lid is laid over the ball
+        k = np.exp(-((P[:, None] - P[lid.D][None]) ** 2).sum(2) / 5.0); k *= (lid.dD < lid.dU)[:, None]; own = own + (k @ (wd - own[lid.D])) / (k.sum(1, keepdims=True) + 1e-9) * (np.exp(-(lid.dD / 5.0) ** 2) * skin * (lid.dD < lid.dU))[:, None]; laid, b_ = lid.lay(own); more['blink' + s] = laid - np.tensordot(e, B, 1); bare = np.maximum(bare, b_); rim = np.maximum(rim, lid.rim)
+        log('blink', s, 'gap left mm', np.round((P[U, 1] + laid[U, 1] - np.interp(P[U, 0], P[D[od], 0], (P[D, 1] + laid[D, 1])[od]))[ou], 1), 'opening', np.round((uy(P[U, 0]) - ly(P[U, 0])).max(), 2))
         out['down' + s] = solve([(U, to(U, mid(P[U, 0], .45)), 6), (D, to(D, P[D, 1] - 1.0), 4)] + [(G[n + '_brow_region'], [0, -.6, 0], .5)] + rest + nose, .35)
+        dn = np.tensordot(out['down' + s], B, 1); z = np.clip(np.abs(laid - own).sum(1) / .4, 0, 1)[:, None]; more['down' + s] = (.50 * laid - dn) * z * (lid.dU < lid.dD)[:, None]        # looking down, the lid comes half way along the same path
         out['wide' + s] = solve([(U, to(U, P[U, 1] + 1.7 * np.sin(np.pi * np.clip((P[U, 0] - P[U, 0].min()) / np.ptp(P[U, 0]), 0, 1))), 6), (D, 0, 2)] + [(G[n + '_brow_region'], [0, .9, 0], .4)] + rest + nose, .35)
         out['squint' + s] = solve([(D, to(D, mid(P[D, 0], .30)), 5), (U, to(U, mid(P[U, 0], .80)), 5), (G[n + '_infraorbital_region'], [0, 1.8, .5], 1.2), (G[n + '_zygomatic_region'], [0, 1.3, .3], .8)] + rest, .5)
         out['brow' + s] = solve([(G[n + '_brow_region'], [0, 5.0, 0], 2.5), (G['middle_brow_region'], [0, 1.8, 0], 1.0), (U, to(U, P[U, 1] + .6), 3), (D, 0, 3)] + rest + nose, .5)
@@ -51,8 +50,8 @@ def build(g, I, log=print):
         if tongue is not None: T.append((G['tongue_tip'], tongue[0], 1.5)); T.append((G['tongue_middle'], tongue[1], 1.2))
         else: T.append((tn, jaw(tn, a), 1.0))
         return solve(T + brow + eyes + [(G['left_ear'], 0, .3), (G['right_ear'], 0, .3)], lam)
-    V = dict(AA=mouth(9.5, -.8, .2, 1.2, 2.2), EH=mouth(6.0, 1.6, -.2, 1.4, 2.6), EE=mouth(2.6, 3.4, -.8, 1.4, 2.7), OH=mouth(6.0, -4.2, 3.2, .9, 1.4), OO=mouth(2.8, -7.0, 5.6, .5, .6), MB=mouth(1.0, .2, -.4, 0, 0, press=1.6, roll=.9), FV=mouth(1.8, .6, -.2, 1.6, -3.0, roll=1.2), SS=mouth(1.4, 1.4, -.1, 1.2, 2.8, tongue=([0, 2, 0], [0, 1, 0])), SH=mouth(2.2, -3.4, 3.8, 1.8, 2.6), TH=mouth(3.6, .6, .2, 1.2, 2.2, tongue=([0, 4, 6], [0, 2, 3])), RR=mouth(3.0, -3.0, 2.2, .8, 1.5), press=mouth(-.2, .8, -.9, -.4, -.4, press=2.4, roll=1.8))
-    out.update(V); names = list(out); E = np.stack([out[n] for n in names]); D = np.einsum('mk,kva->mva', E, B); [D.__setitem__(names.index(k), D[names.index(k)] + v) for k, v in more.items()]; cs = cords(g, full); names += list(cs); D = np.concatenate([D, np.stack(list(cs.values()))]); log('largest shift mm', {n: float(np.round(np.linalg.norm(D[i], axis=1).max(), 1)) for i, n in enumerate(names)}); return names, E, D / 1000
+    V = dict(AA=mouth(9.5, -.8, .2, 2.0, .9, tongue=([0, -5.0, 1.5], [0, -3.0, 1.5])), EH=mouth(6.0, 1.6, -.2, 2.3, 1.0, tongue=([0, -2.2, 1.5], [0, -.6, 1.5])), EE=mouth(2.0, 3.4, -.8, 2.1, 1.1), OH=mouth(6.0, -4.2, 3.2, 1.4, .8, tongue=([0, -3.0, -1.0], [0, -1.0, 0])), OO=mouth(2.8, -7.0, 5.6, .5, .6), MB=mouth(1.0, .2, -.4, 0, 0, press=1.6, roll=.9), FV=mouth(1.8, .6, -.2, 1.6, -3.0, roll=1.2), SS=mouth(1.0, 1.4, -.1, 1.7, 1.2, tongue=([0, 2, 0], [0, 1, 0])), SH=mouth(2.2, -3.4, 3.8, 2.0, 1.8), TH=mouth(3.6, .6, .2, 1.8, 1.1, tongue=([0, 4, 6], [0, 2, 3])), RR=mouth(3.0, -3.0, 2.2, 1.2, .9), press=mouth(-.2, .8, -.9, -.4, -.4, press=2.4, roll=1.8))
+    out.update(V); names = list(out); E = np.stack([out[n] for n in names]); D = np.einsum('mk,kva->mva', E, B); [D.__setitem__(names.index(k), D[names.index(k)] + v) for k, v in more.items()]; cs = cords(g, full); names += list(cs); D = np.concatenate([D, np.stack(list(cs.values()))]); log('largest shift mm', {n: float(np.round(np.linalg.norm(D[i], axis=1).max(), 1)) for i, n in enumerate(names)}); return names, E, D / 1000, bare, rim
 def cords(g, P):
     """from the bone behind the ear to the pit of the throat: the muscle that turns the head, and the hollow it leaves behind it"""
     import form, mesh; ids = np.where(g.groups['skin'] > 0)[0]; re = np.full(g.V, -1); re[ids] = np.arange(len(ids)); q = re[g.quads[(g.groups['skin'] > 0)[g.quads].all(1)]]; N = np.zeros_like(P); N[ids] = mesh.normals(P[ids], q); out = {}; ear = np.maximum(g.groups['left_ear'], g.groups['right_ear'])
@@ -61,4 +60,4 @@ def cords(g, P):
         out[n] = N * ((4.2 * np.exp(-(dd / 6.5) ** 2) - 1.8 * np.exp(-((dd - 14) / 8) ** 2) - 1.4 * np.exp(-((dd + 14) / 8) ** 2)) * w)[:, None]
     return out
 if __name__ == '__main__':
-    g = man.load(); I = man.identity(g); names, E, D = build(g, I); np.savez_compressed(os.path.join(man.WORK, 'moves.npz'), names=names, E=E, D=D.astype(np.float32))
+    g = man.load(); I = man.identity(g); names, E, D, bare, rim = build(g, I); np.savez_compressed(os.path.join(man.WORK, 'moves.npz'), names=names, E=E, D=D.astype(np.float32), bare=bare.astype(np.float32), rim=rim.astype(np.float32))
