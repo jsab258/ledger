@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-27T00:21+01:00",
+ "updated": "2026-12-27T00:55+01:00",
  "headline": "The experiments come first. When they are done, the plan is thought through again with what they have shown. The night can be played meanwhile.",
  "jobs": [
   {
@@ -167,6 +167,19 @@
    "slot": "Tue",
    "wait": "in the night, after the small things",
    "fit": "Before Mickey's office, which takes the better light."
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [
+    "1.1",
+    "1.3"
+   ],
+   "name": "The night, mended for your friends",
+   "what": "What the liar found: answers that miss the point, Ron's repeated sentence, talks the constable never holds, and an ending that says what became of everybody.",
+   "slot": "Wed",
+   "wait": "07:00 to Thursday evening",
+   "fit": "Before you play on Saturday and your friends on Sunday."
   },
   {
    "where": "pc",

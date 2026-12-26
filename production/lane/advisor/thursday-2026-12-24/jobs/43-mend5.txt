@@ -1,0 +1,22 @@
+model: claude-opus-5-6
+effort: high
+not before: 2026-12-30 07:00
+
+/goal Mend the night so that a stranger would hand it to a friend: the owner's friends play it on Sunday evening. Met only when parts 1 to 5 are measured right by the numbers given, two fresh helpers who were told nothing have each played one whole night from 19:00 to 9:00, one of them lying to everybody in his own words, both say yes to "Would you hand it to a friend tonight?" and name none of the faults below, a new frozen build stands in ..\evening\builds, ..\evening\PLAY.bat starts it, BUILD.txt here holds its name, quick.sh is clean, REPORT.md stands (half a page, plain words). Or at Thursday 31 December, 20:00, or at PRICE: 2 points: then the last build that is better than the one PLAY.bat starts now, else that one stays. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, note, end. Nobody answers; you decide.
+
+SOURCE. A player from outside lied his way through build 1226-1910_mend4d: ..\outside4\VERDICT.txt and REPORT.txt, read both whole; the numbers are seconds of his film. He would play another night at once, for Rita, Mr Peart and his own lie that came back to him. What he praises stays as it is.
+
+START. Working copy ..\evening\.claude\worktrees\night (branch worktree-night, end of NOTES.md), block "mend5" in ..\SOLVED.md.
+
+1. SAID TWICE. Ron greets him after twelve hours with the same sentence about a watch he has long given back. Nobody says a complaint again whose cause is settled; nobody says the same line twice in a night. A program reads twenty dry nights: none.
+2. BESIDE THE POINT. Six typed sentences got an answer to something else; one question was taken for a confession, "Yes." already chosen. The live answers fitted, the written ones failed. Take his typed sentences and sixty new ones by two fresh helpers (lies, questions, half sentences) as cases: at most 3 in 100 beside the point, no question ever counted as a confession, nothing chosen beforehand. Where the rules are not sure, the live voice answers; without a line to it, the person says that he has not understood. Lines nobody understands (his list) are written anew.
+3. ANNOUNCED AND NEVER DONE. The constable says twice that he will speak to somebody and never does. What is announced happens, seen or told, or is not announced. A program holds every announcement of twenty nights against what came of it.
+4. THE END. It breaks off a few steps before Ada, and nobody says what became of the two witnesses and of him. The night ends with it: who gave evidence, who took it back, what the police now hold against him. The front page names whom he blamed most and nobody he never named.
+5. THE STREET ANSWERS. A brick through a window beside a man, a woman accused to her face, a constable who wants him and walks past: each a look, a word or a deed. Hearing goes by distance: three steps yes, sixty metres no. Four contradictions between people, captions and picture (914, 1270, 1547, 1959). Run over at 12 to 25 miles an hour: somebody goes to him, the book holds every hit, he does not chat on as if nothing had happened (..\mend4\REPORT.md, point 1).
+6. ONLY IF POINTS ARE LEFT: Ada talks with her back to him, legs through the wall, the receiver without a hand, circle does not leave the telephone box, the eleven silent recordings.
+
+NOT YOURS: voices, movement, clothes, light, new places, new stories.
+
+WINDOW. One game window on this PC: ..\WINDOW.txt says whose turn it is (older than 40 minutes or "free": yours; write name and clock, "free" after). "hands" and "movement" work too, by turns; do all that needs no window first. A visible game window of the owner comes before all. Never touch the build he has open.
+
+HOUSE. Two helpers at most. Long work runs in the background; end the turn. 15 GB free on C:, 5 GB of memory. Stop only your own programs, by number. Delete only what you made. Never open a folder named keys. No children, drink, gambling, real makers. Nothing paid, no installs. Push nothing; commit in the working copy.

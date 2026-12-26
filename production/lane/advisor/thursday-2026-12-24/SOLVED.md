@@ -453,3 +453,14 @@ The trial with NeDO (the owner's find of 26 December, 21:25; nothing of ours has
 - To be held against LOOM with the same pieces, the same wool, the same movements: standing, walk, run, turn, sitting down, and a fall if one is there. Looks first; write down card and page time beside it. Count points of cloth inside the body and of jumper through the coat for both.
 - If it wins only near the camera, say so: near one, far the other is a good answer.
 Blueprint: 5.1.4 and 5.11.3, in lane-2026-11, production/lane/blueprint.
+
+## mend5 (job 43, 30 December)
+
+The owner, 27 December, 0:54: yes, the liar's faults are mended before his friends come on 3 January. Blocks "mend" to "mend4" bind you too.
+1. A question somebody was asked is a record like a debt: it names its deed, stands open, and is closed by yes, no, silence or walking away (long plan, section 2, point 7). Read block "mend3" first (build 1226-1000_book3): there a Yes was made to count.
+2. The live answer takes 2.8 s to its first sound, one in ten 4.8 (measured 25 December). It gets the result of the rules and never makes one.
+3. gate.mjs let 11 of 326 planted false live sentences through: nothing false about deeds, sums and hours may be said; a "not understood" is better.
+4. mend4 tried to report a man who is still hurt from before: 4 or 5 of 7 instead of 0, not good enough, not in the build.
+5. The ruler (block "ruler") has recorded the night on Monday: hold your build against it at the end, name beforehand what you change.
+6. The approved buttons stay (blueprint/controls/CHANGE-2026-12-25.md).
+Blueprint: 1.5, 2.6.3, 5.12, in lane-2026-11, production/lane/blueprint.
