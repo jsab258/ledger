@@ -200,3 +200,5 @@ RezAIT00, https://x.com/RezAIT00/status/2136837820169773061 (26 Dec), code https
 2. **Zombie game in Japan, Unreal 5** (zun_ai_research, https://x.com/zun_ai_research/status/2136769446769479909 , 26 Dec): Opus 5.6 with UltraCode, 71 hours, about 20,000 yen by his word; a town from above at sunset, smoke, helicopter, a street with a man and a gun. Films of 28 seconds; a try-out in the browser is named, not opened. For the Unreal column: what an open town costs there.
 3. Real street from a 360 degree camera with a car built in Blender over it (merlindotcom_): a film, nothing to walk in, light fixed, 2026 and not 1990. Not for us.
 4. A shooter with local voices by Qwen3-TTS (Mike_McHodl): cartoon look; the engine is known to us (voices3 tried its invented voices: American).
+
+**The owner tried Cota 900 on his PC (RX 6700), 26 December, 20:37:** "not impressed by cota, wasnt smooth at all but maybe something was running on the gpu here. graphic wise meh". A voice job of ours was loading the processor at that time, so the speed is no fair reading. The advisor had called it excellent from the film alone: films flatter; it is no longer the bar for our cab.
