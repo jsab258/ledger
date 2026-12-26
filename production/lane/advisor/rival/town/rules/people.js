@@ -36,13 +36,18 @@ export function send(W, D, p, place, at, stay, why, latest = 90) {
     for (let L = arr; L >= W.now; L -= 5) { const w = where(W, D, p, L); if (!w.at) continue; if (L + legs(D, w.at, place) <= arr) { if (!clear(W, p, L, arr + stay)) break; put(W, p, { leave: L, from: arr, to: arr + stay, at: place, why }); use(W, 'people.errand'); return arr; } } }
   return null;
 }
+// an errand that has him there already is made longer; one that came to nothing is taken back, and only that one
+export function stretch(W, p, place, m, until) { for (const e of W.errands[p] ?? []) if (e.at === place && e.from <= m && e.to > m) { if (e.to >= until) return true; if (!clear(W, p, e.to + 1, until)) return false; e.to = until; use(W, 'people.longer'); return true; } return false; }
+export const withdraw = (W, p, place, arr) => { W.errands[p] = (W.errands[p] ?? []).filter((e) => !(e.at === place && e.from === arr)); };
 const put = (W, p, e) => { (W.errands[p] ??= []).push(e); W.errands[p].sort((a, b) => a.leave - b.leave || a.to - b.to); };
-export const recall = (W, p, m = W.now) => { W.errands[p] = (W.errands[p] ?? []).filter((e) => e.leave <= m || e.leave === e.from && e.from === e.to); };
+
 // hold a person who is on an errand now: he stays where he is until then
 export const hold = (W, D, p, until, why) => { const w = where(W, D, p); if (!w.at || w.kept) return false; for (const e of W.errands[p] ?? []) if (e.from <= W.now && e.to > W.now) { e.to = Math.max(e.to, until); return true; } put(W, p, { leave: W.now, from: W.now, to: until, at: w.at, why }); return true; };
 // kept somewhere whether he will or not: a cell, a hospital bed, away. It begins when he can have got there.
-export function keep(W, D, p, at, mins, why) { const w = where(W, D, p), from = W.now + (w.at ? minutes(D, w.at, at, 'car') : 20), e = W.errands[p] = (W.errands[p] ?? []).filter((x) => x.leave <= W.now); for (const x of e) if (x.to > W.now) { x.to = W.now; if (x.from > W.now) x.from = W.now; }
-  for (const k of W.kept[p] ?? []) if (k.to > W.now) k.to = W.now; (W.kept[p] ??= []).push({ from, to: from + mins, at, why }); put(W, p, { leave: W.now, from, to: from, at, why }); put(W, p, { leave: from + mins, from: from + mins, to: from + mins, at, why }); return from; }
+export function keep(W, D, p, at, mins, why) { const w = where(W, D, p), from = W.now + (w.at ? minutes(D, w.at, at, 'car') : 20), later = why === 'dead' ? [] : (W.errands[p] ?? []).filter((x) => x.leave > W.now && x.from > from + mins + 20 && x.to > x.from), e = W.errands[p] = (W.errands[p] ?? []).filter((x) => x.leave <= W.now); for (const x of e) if (x.to > W.now) { x.to = W.now; if (x.from > W.now) x.from = W.now; }
+  for (const k of W.kept[p] ?? []) if (k.to > W.now) k.to = W.now; (W.kept[p] ??= []).push({ from, to: from + mins, at, why }); put(W, p, { leave: W.now, from, to: from, at, why }); put(W, p, { leave: from + mins, from: from + mins, to: from + mins, at, why });
+  // what he had promised for after that still stands, if he can get there from where they let him go
+  for (const x of later) send(W, D, p, x.at, x.from, x.to - x.from, x.why, 5); return from; }
 // he stands there at this minute, and goes on from there to wherever his day has him
 export const stood = (W, p, at, why) => put(W, p, { leave: W.now, from: W.now, to: W.now, at, why });
 export function release(W, p) { for (const k of W.kept[p] ?? []) if (k.to > W.now && k.from <= W.now) { W.errands[p] = W.errands[p].filter((e) => !(e.leave === k.to && e.at === k.at)); k.to = W.now; put(W, p, { leave: W.now, from: W.now, to: W.now, at: k.at, why: 'let go' }); } }
@@ -55,7 +60,7 @@ export { DAY, dayOf, pick, clamp, outdoors };
 export function ride(W, D, p, leave, arr, place, stay, why) { if (!clear(W, p, leave, arr + stay)) return false; put(W, p, { leave, from: arr, to: arr + stay, at: place, why }); use(W, 'people.ride'); return true; }
 export function until(D, p, place, m) { const l = D.day[p][wday(m)], x = minOf(m); for (const r of l) if (r.m >= x - 30 && r.m <= x + 100 && r.at === place) return Math.max(5, r.m - x + 5); return 40; }
 // at his side: from the place they are both in, for some hours; then he goes his own way from wherever they stand
-export function join(W, D, p, until) { const w = where(W, D, p); if (w.at !== W.me.where.at || !w.at || w.kept || !clear(W, p, W.now, until)) return false; recall(W, p); W.along[p] = { from: W.now, to: until }; use(W, 'people.beside'); return true; }
+export function join(W, D, p, until) { const w = where(W, D, p); if (w.at !== W.me.where.at || !w.at || w.kept || !clear(W, p, W.now, until)) return false; W.along[p] = { from: W.now, to: until }; use(W, 'people.beside'); return true; }
 export function part(W, D, p, at = W.me.where.at) { const s = W.along[p]; if (!s) return; delete W.along[p]; if (at) put(W, p, { leave: W.now, from: W.now, to: W.now, at, why: 'parts from him' }); }
-export const longer = (W, p, m) => { const x = W.along[p]; if (x) x.to = Math.max(x.to, m); };
+export const longer = (W, p, m) => { const x = W.along[p]; if (x && clear(W, p, W.now, m)) x.to = Math.max(x.to, m); };
 export const sided = (W) => Object.keys(W.along).filter((p) => W.along[p].to > W.now);

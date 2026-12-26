@@ -40,7 +40,7 @@ function errandsFor(W, D) {
   const f = W.warring?.(W, D); if (f) add('hit', strong, { at: f.base, on: f.head });
   if (W.law.stage >= 1 && W.law.reports.some((r) => r.by === me)) add('vouch', quiet, { on: D.roles.detective, gain: 300 });
   if (W.name.rung >= 2 && W.hold) { const post = D.roles.posts.find((q) => !W.hold.posts[q]?.man); if (post) add('stand at', tough, { at: post, gain: 900 }); }
-  const deb = D.roles.debts.map(([p]) => p).find((p) => owed(W, p, me, 'money').length && free(W, D, p) && !his(W, D, p)); if (deb) add('collect from', strong, { on: deb, gain: 1200 });
+  const deb = !F.bookOpen(W) ? null : D.roles.debts.map(([p]) => p).find((p) => owed(W, p, me, 'money').length && free(W, D, p) && !his(W, D, p)); if (deb) add('collect from', strong, { on: deb, gain: 1200 });
   return out;
 }
 const rivalMan = (W, D, day) => { if (!D.rivals) return null; const l = Object.values(D.rivals.firms).flatMap((f) => f.men).filter((p) => free(W, D, p)); return l.length ? pick(l, `${W.seed}|frame|${day}`) : null; };

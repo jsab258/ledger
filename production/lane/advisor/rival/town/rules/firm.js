@@ -15,6 +15,8 @@ export function start(W, D) {
   W.firm = { cars: [{ id: 'car one', day: r.day_driver, night: r.night_driver, rank: r.rank_home, off: 0, worth: 70000, thin: 0 }, { id: 'car two', his: true, rank: r.rank_home, off: 0, worth: 80000, thin: 0 }], missed: 0, quit: 0, let: false, since: { own: 0, drivers: 0, m: W.now }, over: [], weeks: [], from: 0, ranks: { [r.rank_home]: 99 }, tax: 0, quiet: {}, desk: false, terms: 0 };
   W.name = { rung: 1, m: W.now, seen: 0 }; W.dial = { step: 0, m: W.now, shots: [] };
 }
+// the book of old debts lies in the inner office until somebody lays it before him, or until he has looked through every drawer
+export const bookOpen = (W) => !!W.flags?.book_his || W.now > 3 * DAY + 720;
 export function first(W, D) {
   for (const [who, pence] of D.roles.debts) owe(W, { who, to: D.roles.me, what: 'money', pence, why: 'the debt book', from: 'row:number:debts' });
   rentDue(W, D, 4); plan(W, 4 * DAY + 1050, 'firm.week', { key: 'week' });

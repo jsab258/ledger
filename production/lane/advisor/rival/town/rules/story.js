@@ -6,7 +6,7 @@
 import { DAY, dayOf, minOf, wday, clamp, pick, isDark } from './time.js';
 import { metres } from './map.js';
 import { note, use, chance, plan, promise, openDue, put } from './record.js';
-import { where, send, recall, alive, keep, keptAt } from './people.js';
+import { where, send, stretch, withdraw, alive, keep, keptAt } from './people.js';
 import { move, out, onHim, worth, owed, strike } from './purse.js';
 import { like, scare } from './bonds.js';
 import * as M from './memory.js';
@@ -38,8 +38,8 @@ const waitsAt = (W, D, c, p, at) => { const w = where(W, D, p); return alive(W, 
 function jailed(W, D, p, days, b) { const k = keptAt(W, p); if (!alive(W, p)) return; if (k && k.why !== 'on remand' && k.to < W.now + 5 * DAY) { plan(W, k.to + 1, 'story.jails', { key: p, p, days, b }); return; } keep(W, D, p, D.roles.station, days * DAY, 'on remand'); note(W, { r: 'story.jail', k: 'on.remand', who: p, n: { days }, b: [b], v: 2 }); use(W, 'story.jail'); }
 // each part is given to the first who is alive, free and can be there at that hour; those who cannot come leave it to the next
 function cast(W, D, c, m) {
-  const l = [], sent = [], back = () => { for (const q of sent) recall(W, q, m); return null; }; let at = c.at.includes(':') ? null : spot(W, D, c.at, l);
-  for (const r of c.who) { let got = null; for (const [i, q] of [r, ...(D.cards.heirs[r] ?? [])].entries()) { const p = role(W, D, q); if (!able(W, D, p, m, c.kept) || l.includes(p)) continue; const at2 = at ?? spot(W, D, c.at, [p]); if (!at2) continue; if (!c.kept) { if (where(W, D, p, m).at === at2 && where(W, D, p, m + 45).at === at2) keep(W, D, p, at2, 0, 'stays'); const arr = send(W, D, p, at2, m - 4, (c.stay ?? 20) + 55, 'has something to settle here', 6); if (arr == null || arr > m) continue; sent.push(p); } at = at2; got = p; if (i) use(W, 'story.heir'); break; } if (!got) return back(); l.push(got); }
+  const l = [], sent = [], back = () => { for (const [q, z, arr] of sent) withdraw(W, q, z, arr); return null; }; let at = c.at.includes(':') ? null : spot(W, D, c.at, l);
+  for (const r of c.who) { let got = null; for (const [i, q] of [r, ...(D.cards.heirs[r] ?? [])].entries()) { const p = role(W, D, q); if (!able(W, D, p, m, c.kept) || l.includes(p)) continue; const at2 = at ?? spot(W, D, c.at, [p]); if (!at2) continue; if (!c.kept) { const stay = (c.stay ?? 20) + 55; if (!stretch(W, p, at2, m - 4, m - 4 + stay)) { const arr = send(W, D, p, at2, m - 4, stay, 'has something to settle here', 6); if (arr == null) continue; if (arr > m) { withdraw(W, p, at2, arr); continue; } sent.push([p, at2, arr]); } } at = at2; got = p; if (i) use(W, 'story.heir'); break; } if (!got) return back(); l.push(got); }
   return l;
 }
 const spot = (W, D, at, who) => { const [a, r] = at.split(':'); return a === 'home' ? D.people[role(W, D, r) ?? who[0]]?.home : a === 'base' ? D.rivals.firms[r].base : D.roles[at] ?? (D.place[at] ? at : undefined); };
@@ -75,17 +75,17 @@ function sign(W, D, a) {
 
 function due(W, D, c, m, who, b, known) {
   const me = D.roles.me, at = spot(W, D, c.at, who), p = (c.giver && [c.giver, ...(D.cards.heirs[c.giver] ?? [])].map((r) => role(W, D, r)).find((q) => q && alive(W, q))) ?? who[0] ?? me; const e = note(W, { r: c.job ? 'jobs.offer' : 'story.sign', k: c.wakes ? 'brews' : 'word', who: p, to: p === me ? null : me, at: c.wakes ? null : where(W, D, p).at, n: { head: c.n, place: at, hour: m, card: c.id, job: c.job }, b: b.length ? b : ['row:card:' + c.id], v: 0 }); J.mark(W, c, 'offered', e);
-  const id = promise(W, { at: m, what: 'card', who: p, to: me, place: at, from: e, asks: !c.wakes, run: 'story.comes', a: { c: c.id, who, at } }); W.story.due[c.id] = id; use(W, 'story.sign'); if (known || p === me) Me.keepWord(W, id, true); else if (!c.wakes) W.wordTo?.(W, D, { e, due: id, p, hour: m });
+  const id = promise(W, { at: m, what: 'card', who: p, to: me, place: at, from: e, asks: !c.wakes, run: 'story.comes', a: { c: c.id, who, at } }); W.story.due[c.id] = id; use(W, 'story.sign'); if (known || p === me) Me.keepWord(W, id, true); else if (!c.wakes) W.wordTo?.(W, D, { e, due: id, p, hour: m, quiet: c.k === 'breakin' || minOf(m) < 330 });
 }
 // ---- the hour ----
 const out1 = ['in custody', 'laid up'], here = (W, D, at) => { const w = W.me.where; return w.at && w.act !== 'asleep' && !out1.includes(w.act) && (w.at === at || (metres(D, w.at, at) <= 32 && !D.place[at].off)); };
 export const RUN = {
   'story.day': (W, D) => { const x = minOf(W.now), n = TURNS.find((t) => t > x); plan(W, n ? dayOf(W.now) * DAY + n : (dayOf(W.now) + 1) * DAY + TURNS[0], 'story.day', { key: 'day' }); direct(W, D); }, 'story.sign': sign,
   'story.comes': (W, D, a) => {
-    const c = card(D, a.c), b = [W.dues[a.due].from], me = D.roles.me, w = W.me.where; if (a.man && c.job && alive(W, a.man)) { const [ok, e] = J.byMan(W, D, c, a.man, { at: a.at, due: a.due, b }); W.story.played[c.id] = { m: W.now, how: 'a man', e }; act(W, D, c, (ok ? c.man?.ok : c.man?.no) ?? [], { e, who: a.who, at: a.at, by: a.man }); W.tellHim?.(W, D, e, a.man); return; } const there = a.who.filter((p) => waitsAt(W, D, c, p, a.at)); if (there.length < a.who.length) { const p = a.who.find((q) => !there.includes(q)); note(W, { r: 'story.lapse', k: 'lapses', who: alive(W, p) ? p : null, n: { why: alive(W, p) ? 'did not get there' : 'dead', of: p, card: c.id }, settles: a.due, b: [...b, W.hurt[p]?.by], v: 1 }); W.story.tries[c.id] = (W.story.tries[c.id] ?? 0) + 1; use(W, 'story.lapse'); if (dayOf(W.now) >= c.d[1]) miss(W, D, c, a, b, true); return; }
+    const c = card(D, a.c), b = [W.dues[a.due].from], me = D.roles.me, w = W.me.where; if (a.man && c.job && alive(W, a.man)) { const [ok, e] = J.byMan(W, D, c, a.man, { at: a.at, due: a.due, b }); W.story.played[c.id] = { m: W.now, how: 'a man', e }; act(W, D, c, (ok ? c.man?.ok : c.man?.no) ?? [], { e, who: a.who, at: a.at, by: a.man }); W.tellHim?.(W, D, e, a.man); return; } const there = a.who.filter((p) => waitsAt(W, D, c, p, a.at)); if (there.length < a.who.length) { const p = a.who.find((q) => !there.includes(q)); note(W, { r: 'story.lapse', k: 'lapses', who: alive(W, p) ? p : null, to: w.at === a.at ? me : undefined, n: { why: alive(W, p) ? 'did not get there' : 'dead', of: p, card: c.id }, settles: a.due, b: [...b, W.hurt[p]?.by], v: 1 }); W.story.tries[c.id] = (W.story.tries[c.id] ?? 0) + 1; use(W, 'story.lapse'); if (dayOf(W.now) >= c.d[1]) miss(W, D, c, a, b, true); return; }
     if (here(W, D, a.at)) { show(W, D, c, { ...a, b }); return; } const p = a.who[0] ?? me;
     if (c.wakes && !out1.includes(w.act)) { const e = note(W, { r: 'story.wakes', k: 'is.fetched', who: a.who[0] ?? D.roles.right_hand, to: me, at: null, n: { card: c.id }, settles: a.due, b, v: 2 }), t = Me.carried(W, D, a.at, 4, 'is fetched'); use(W, 'story.wakes'); plan(W, t + 2, 'story.still', { ...a, key: c.id, due: null, e, from: W.now }); return; }
-    const e = note(W, { r: 'story.wait', k: 'stands.waiting', who: a.who[0] ?? null, to: me, at: a.at, n: { head: c.n, card: c.id }, settles: a.due, b, v: 0 }); const heard = !a.due || W.me.keeps[a.due] !== undefined; W.story.waiting = { ...a, due: null, e, from: W.now }; plan(W, W.now + 8, 'story.still', { ...a, key: c.id, due: null, e, from: W.now, heard });
+    const e = note(W, { r: 'story.wait', k: 'stands.waiting', who: a.who[0] ?? null, to: me, at: a.at, n: { head: c.n, card: c.id }, settles: a.due, b, v: 0 }); const heard = !a.due || W.me.keeps[a.due] !== undefined; W.story.waiting = { ...a, due: null, e, from: W.now }; plan(W, W.now + 8, 'story.still', { ...a, key: c.id, due: null, e, from: W.now, heard, kept: W.me.keeps[a.due] === true, until: W.now + (c.win ?? Math.max(35, Math.min(60, c.h[1] - c.h[0]))) });
   },
   'story.still': (W, D, a) => { const c = card(D, a.c); if (done(W, c.id)) return; const there = a.who.every((p) => waitsAt(W, D, c, p, a.at)); if (there && here(W, D, a.at)) { show(W, D, c, { ...a, b: [a.e] }); return; } if (there && W.now - a.from < (c.win ?? Math.max(35, Math.min(60, a.c && c.h[1] - c.h[0])))) { plan(W, W.now + 8, 'story.still', a); return; }
     // the word never reached him: whoever waited goes home, and tries again another day while there is one
@@ -126,7 +126,7 @@ const OP = {
   // a job goes on: the next step, where it is
   step: (W, D, x, n) => { const c = card(D, x.c), s = c.steps[n], at = s.at ? spot(W, D, s.at, x.who) : null; Me.steps(W, [...(at ? [{ go: at }] : []), { run: 'story.step', a: { c: x.c, n, who: x.who, e: x.e } }]); }, fearless: () => {},
   // a real deed at this very place, with everything that hangs on one: who saw, what is left, whose it was
-  break: (W, D, x, row, care) => { const at = x.by ? x.at : W.me.where.at ?? x.at; Dd.act(W, D, { row, by: x.by ?? D.roles.me, on: D.place[at]?.owner ?? D.n.cars.find((q) => q[1] === at)?.[0] ?? null, at, care, b: x.e }); },
+  break: (W, D, x, row, care, thing, worth) => { const at = x.by ? x.at : W.me.where.at ?? x.at; Dd.act(W, D, { row, by: x.by ?? D.roles.me, on: D.place[at]?.owner ?? D.n.cars.find((q) => q[1] === at)?.[0] ?? null, at, care, thing, worth, b: x.e }); },
   // a tenth of a shop, by whatever road
   front: (W, D, x, at, by) => H.giveShare(W, D, D.roles[at] ?? at, by, x.e),
   get: () => {}, pay: () => {}, like: (W, D, x, r, by) => { const p = G(W, D, x, r); if (p) like(W, p, by, x.e); }, likeall: (W, D, x, g, by) => { for (const p of D.roles[g]) if (alive(W, p)) like(W, p, by, x.e); }, likecrew: (W, D, x, by) => { for (const p in W.crew.men) like(W, p, by, x.e); }, likefirm: (W, D, x, by) => { for (const p of D.roles.firm) if (alive(W, p)) like(W, p, by, x.e); },

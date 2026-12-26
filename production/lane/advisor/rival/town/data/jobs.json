@@ -1,7 +1,7 @@
 { "why": "Jobs that a person offers him on a state (3.5.6, 3.5.7, G25), out of blueprint/data/jobs; the ones the cards, debts, posts and sent men already carry are not repeated here. A row reads like a card (see cards.json): giver: who offers it; win: how many minutes the window stays open (never under two hours, CLK-04); job: the blueprint's id. g names the way: ghost (unseen), talker (words), schemer (a set-up), force. steps: what comes after the first answer, with the place he goes on to. man: how a man sent for him would do it.",
   "jobs": [
     { "id": "J01", "job": "ritas_back_room", "giver": "fence_hand", "n": "Rita's back shelf", "d": [3, 20], "h": [240, 255], "win": 120, "p": 3, "w": "light", "k": "breakin", "at": "fence_shop", "who": [], "if": [["owes", "fence_hand"], ["alive", "fence_hand"]],
-      "t": "A clock stands on the back shelf that is not written down. The side door is on the latch till six.",
+      "t": "{g} said that a clock stands on the back shelf that is not written down, and that the side door is on the latch till six. {g.he} is not there himself.",
       "man": { "ok": [["loot", "a carriage clock", 4500]], "no": [["like", "fence", -0.1]] },
       "o": [
         { "id": "by the side door, on his toes", "g": "ghost", "f": { "risk": 0.14, "gain": 900, "tag": "careful" }, "try": { "what": "creep", "win": { "t": "The third board talks. He goes round it.", "do": [["step", 0]] }, "lose": { "t": "Something of brass goes over in the dark. A lamp comes on overhead.", "do": [["break", "store", "careless"]] } } },
@@ -9,8 +9,8 @@
         { "id": "puts his shoulder to the front", "g": "force", "f": { "risk": 0.5, "gain": 1200, "tag": "careless" }, "t": "The whole of Quay Street has a door like that and knows the sound.", "do": [["break", "till", "careless"]] },
         { "id": "stands there and goes home", "g": "ghost", "f": { "tag": "mild" }, "t": "The latch clicks behind him.", "do": [["like", "fence_hand", -0.05]] } ],
       "steps": [ { "t": "The clock, and beside it a tray of rings with little tickets.", "o": [
-        { "id": "the clock", "g": "ghost", "f": { "gain": 1500, "risk": 0.05, "tag": "deed" }, "t": "It goes on ticking under his coat all the way up the parade.", "do": [["break", "case", "careful"], ["like", "fence_hand", 0.08]] },
-        { "id": "the clock and the tray", "g": "force", "f": { "gain": 3200, "risk": 0.2, "heat": 0.1, "tag": "bold" }, "t": "The tickets have names on them.", "do": [["break", "case", "plain"], ["loot", "a tray of rings", 9000], ["like", "fence_hand", -0.05]] },
+        { "id": "the clock", "g": "ghost", "f": { "gain": 1500, "risk": 0.05, "tag": "deed" }, "t": "It goes on ticking under his coat all the way up the parade.", "do": [["break", "case", "careful", "a carriage clock", 6500], ["like", "fence_hand", 0.08]] },
+        { "id": "the clock and the tray", "g": "force", "f": { "gain": 3200, "risk": 0.2, "heat": 0.1, "tag": "bold" }, "t": "The tickets have names on them.", "do": [["break", "case", "plain", "a carriage clock and a tray of rings", 14500], ["like", "fence_hand", -0.05]] },
         { "id": "neither", "g": "schemer", "f": { "warm": 0.02, "know": 0.6, "tag": "lawful" }, "t": "He turns one ticket over and reads who is behind with what.", "do": [["news", "fence"], ["like", "fence_hand", -0.08]] } ] } ],
       "miss": [["like", "fence_hand", -0.05]] },
     { "id": "J02", "job": "lift_medals", "giver": "fence_hand", "n": "The tray in the window", "d": [8, 34], "h": [1385, 1400], "win": 150, "p": 3, "w": "light", "k": "lift", "at": "metcalfes", "who": [], "if": [["rung", 2], ["alive", "fence_hand"]],
