@@ -2,7 +2,7 @@
 from one smooth shutting line up into the hollow below the brow. Everything in mm; P are the points of the resting head."""
 import numpy as np, scipy.sparse as sp, scipy.sparse.csgraph as cg
 step = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
-SAG, TOP = 1.7, 11.6                                       # how far the shutting line hangs below the corners; how much lid is seen above it
+SAG, TOP = 1.5, 10.0                                       # how far the shutting line hangs below the corners; how much lid is seen above it
 def web(P, quads, skin):
     q = quads[skin[quads].all(1)]; e = np.concatenate([q[:, [0, 1]], q[:, [1, 2]], q[:, [2, 3]], q[:, [3, 0]]]); a = sp.coo_matrix((np.linalg.norm(P[e[:, 0]] - P[e[:, 1]], axis=1), (e[:, 0], e[:, 1])), (len(P),) * 2).tocsr(); return a.maximum(a.T)
 class Lid:

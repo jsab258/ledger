@@ -1,6 +1,6 @@
 # Where it stands
 
-Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 19:25 (the account's limit stopped the work from 13:30 to 16:34).
+Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 21:12 (the account's limit stopped the work from 13:30 to 16:34).
 
 **The three ways, on the same half face.** (1) Skin grown by code along the folding directions of the model's own expressions, lit live. (2) A free scan of a real head (Lee Perry-Smith) wrapped on: looked young, painted and coarse, and it would have been somebody's likeness; it was plain after a quarter of an hour. (3) Light computed offline (Cycles) and baked: truer shadows, but dead as soon as he turns; it is kept as the measure for the live light. **Chosen: way 1**, with the live light corrected until it matched way 3.
 
@@ -13,7 +13,10 @@ Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 1
 - The page: starts by itself, drag, distance, light, speech, milliseconds a picture. About 26 MB in all, 140,000 triangles without the hair.
 - First critic heard (12:52): his ten points are worked off.
 
-**Next:** round two and three of judges, the page brought up to date, the build tried once from nothing, the report.
+- Built anew after round three: mouth shapes with pointed corners, the upper teeth higher and the lower ones showing as at 58, the moustache hanging unevenly over the lip, the tongue lying in the jaw; a blink that leaves the brow alone; side hair in locks that thins out at its edge.
+- `./build.sh` tried once from nothing in an empty folder (20:40 to 21:04): went through.
+
+**Next:** rounds four and five of judges, the page brought up to date, the report.
 
 **Commands**
 
@@ -46,3 +49,16 @@ Stills passed. Strips did not: open mouth a black hole with a ragged edge and no
 | our Ron near | 12 | 12 |
 
 Stills passed. Looking about: "nothing wrong" twice. Not passed: speech (lower teeth like a saw, upper teeth one flat strip, a grey patch in the corner of the mouth, stiff moustache), turn (collar and shoulders dead still), blink (ragged slit as the eye opens again; shut lids puffy, few lashes; "not at film speed").
+
+**Round three (20:41), two fresh helpers, new pictures, other order**
+
+| picture | first | second |
+|---|---|---|
+| him, hard light, front | 74 | 72 |
+| him, grey light, near | 70 | 61 |
+| him, low sun | 62 | 66 |
+| him, hard light, side | 57 | 56 |
+| MetaHuman in Unreal, side / front | 38 / 34 | 30 / 26 |
+| our Ron near | 13 | 11 |
+
+Stills passed. Looking about: "nothing wrong" twice; turn: "nothing wrong" once, once "nothing breaks". Not passed: speech (stiff upper lip, one even bar of upper teeth, square corner of the mouth), blink (the ends of the brows jump up as the lids shut). Both built anew after that.

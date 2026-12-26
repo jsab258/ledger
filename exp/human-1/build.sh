@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"; ROOT=$PWD; export HUMAN_WORK=${HUMAN_WORK:-$ROOT/.work} HUMAN_OUT=${HUMAN_OUT:-$ROOT/dist}; mkdir -p "$HUMAN_WORK/src/mh" "$HUMAN_OUT"
 R=${1:-2048}; say() { printf '\n== %s  %s\n' "$(date -u +%H:%M:%S)" "$*"; }
-if [ ! -d "$HUMAN_WORK/venv" ]; then say tools; python3.13 -m venv "$HUMAN_WORK/venv" 2>/dev/null || python3 -m venv "$HUMAN_WORK/venv"; "$HUMAN_WORK/venv/bin/pip" install -q numpy==2.5.3 scipy==1.18.1 pillow==13.0.0.post1 numba==0.68.1 embreex==4.4.0.post1 opencv-python-headless==5.1.0.95 bpy==5.3.1; fi
+if [ ! -d "$HUMAN_WORK/venv" ]; then say tools; python3.13 -m venv "$HUMAN_WORK/venv" 2>/dev/null || python3 -m venv "$HUMAN_WORK/venv"; "$HUMAN_WORK/venv/bin/pip" install -q numpy==2.5.3 scipy==1.18.1 pillow==13.0.0 numba==0.68.1 embreex==4.4.0.post1 opencv-python-headless==5.1.0.95 bpy==5.3.1; fi
 PY=$HUMAN_WORK/venv/bin/python
 # the head model (google/GNM, Apache 2.0): its version 3.0 numbers sit in the project's own history
 if [ ! -f "$HUMAN_WORK/src/expression_decoder_model.npz" ]; then
