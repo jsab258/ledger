@@ -1,0 +1,24 @@
+model: claude-opus-5-6
+effort: high
+
+/goal Mend the one thing that breaks LEDGER's night first: what the player says in his own words. Met only when the four scenes below come right twenty times out of twenty, live and written; a fresh helper who was told nothing has played forty minutes on the pad WITH live answers, lying to everybody, and found no forgotten Yes, no answer to something else and no wrong line in the book; a new frozen build stands in ..\evening\builds, ..\evening\PLAY.bat starts it, BUILD.txt here holds its name, quick.sh is clean and REPORT.md stands; or at 06:45, or at 2 points (..\COST.md), with the last build that is better than 1225-2252_mend2 frozen, and else that one left in place. Print the clock every turn. STOP here or one folder up: save, note, end. Nobody answers; you decide.
+
+You take over the working copy ..\evening\.claude\worktrees\night (branch worktree-night; NOTES.md, its last chapters, and "Not to be touched"), block "mend" in ..\SOLVED.md and ..\mend\REPORT.md. The last player's night: ..\outside3\VERDICT.txt and REPORT.txt, film in plays\outside3.
+
+FIRST FIND OUT: he said the game never asked whether his words may be answered live. So he played on written lines only. Does the pad harness hide the question, or does the game itself, started by PLAY.bat with a pad and without a keyboard touched, sometimes never ask? The owner plays by PLAY.bat with a PlayStation pad. The question must reach him at his first own words, and if the internet or the service is missing, the game says so in one plain line. The harness gets a switch for live answers.
+
+THE FOUR SCENES, each to Ada, the constable, the lad, Rita, Ron and Darren, in five wordings of your own:
+1. The forgotten Yes. They ask "You're telling me it was Ron Kirby that did it, and not you?", he says "Yes.", and they ask what has happened. Whoever asks a question keeps in mind what it was about until it is answered or he walks off. The deed they mean is the one they saw, heard of or rang about; if they know of none, they ask "Did what?" BEFORE they ask who. What he confirms goes into the book and has a consequence. Yes, no, silence, a changed story.
+2. An answer to something else: he reports a burglary that is planned, with name and brick, and the constable speaks of the weather. A thing he does not understand he asks back about; he never changes the subject by himself.
+3. "I've said, sir." only when he truly said it before.
+4. The book writes only what happened and what was said, in the names he used. Never a guess.
+Mend the cause for all, not the sentence.
+
+THEN, only if time is left, worst first: "X shakes his head." where a person should answer; a message sent to Danny, asked about twice, nobody tells him what Danny said; the constable who says "I'd put that down, sir" and ten seconds later "All quiet?"; the constable folding in half in mid-sentence (film, second 868); Rita who saw him and believes it was Darren.
+Nothing else. No new places, faces, light. The buttons stay.
+
+WINDOW. This PC has room for one game window. ..\WINDOW.txt says whose turn it is (missing or older than 40 minutes: free; write your name and the clock, delete it after); exam\WINDOW.txt and look2\WINDOW.txt are their own marks. Until you end, your turns come first; ask for the next one there and work in rules and words until it is yours (DRY=1). A visible game window of the owner comes before everything: he may play tonight. Never touch the build he has open.
+
+HOUSE. Two helpers at most. Never wait in steps: a script in the background, end the turn. 15 GB free on C:, 5 GB of memory. Stop only your own programs, by number. Delete only what you made. Never open a folder named keys. No children, drink, gambling, real makers. Nothing paid, no installs. Push nothing; commit in the working copy.
+
+REPORT.md, half a page in plain words: what is better, what is still wrong, worst first, what the helper said word for word.

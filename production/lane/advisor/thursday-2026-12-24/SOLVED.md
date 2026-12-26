@@ -311,3 +311,11 @@ His words tonight: 22:52 on the night street (..\look\owner\HIS-WORDS.md); 22:59
 5. The picture judges of today were asked for marks and never named kerbs or the light on hair. That is why the order asks for a list by kind of thing.
 6. Light worked out beforehand took three minutes for ten lamps in cells of 25 cm; doorways came out slightly wrong. A moving sun needs either several such tables or another way.
 Blueprint: 4.7, 4.8, 5.3.3, 5.4.1 to 5.4.3, 5.12.2, 5.12.3, 5.12.8, in lane-2026-11, production/lane/blueprint.
+
+## mend2 (job 29, 26 December, 01:55)
+
+Block "mend" binds you too. Besides:
+1. The owner on 25 December, 22:52: a build "means nothing if playtesting is bad and passes slop". So no "mended" without the scene seen or run.
+2. The rules decide what happened, the live voice only says it (canon). So the Yes belongs into the rules: who asked, about which deed, against whom, how sure; the live voice gets it as a fact.
+3. Blame and doubt: BLUEPRINT-02 2.3.x and 2.4.4; a man who has seen Frank himself does not believe another name; a threat stops the report, never the talk.
+4. Blueprint: 2.4.4, 3.6.5, 3.6.6, in lane-2026-11, production/lane/blueprint.
