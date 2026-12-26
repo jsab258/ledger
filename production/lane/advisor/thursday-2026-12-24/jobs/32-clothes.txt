@@ -1,0 +1,20 @@
+model: claude-opus-5-6
+effort: max
+
+/goal Make clothes that look real on a man in our game, by a way you find yourself. Met only when (1) Frank's blue donkey jacket of your making hangs on him in the game, standing, walking, running, turning, sitting, with folds that come and go with every step; (2) in two separate rounds two fresh helpers each, told nothing, put it ahead of BOTH other jackets, today's and Kiln's, by four points of a hundred or more, from behind too, also in motion; (3) a second garment as unlike it as possible, Rita's blouse and skirt, came out of the same way in a third of the time and beat hers; (4) it costs no more picture time than today's; (5) PLAY.bat, FILM.mp4, SIDE.jpg, METHOD.md, REPORT.md stand. Or at PRICE: 10 points. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, write STAND.md (what stands, what is next, exact commands), end; you will be sent on from there on Monday. Nobody answers; you decide.
+
+WHY. Every judge names the jacket first when asked why Frank (60 of 100) is not GTA VI's man (83): creases painted on, no broad folds with a light and a dark side, nothing moves as he walks. Kiln, the owner's own tool, sews from patterns; its jacket had the better cloth and lost 45 to 50 for its outline from behind, "like a cape".
+
+FREE: the way. Sewn and simulated, sculpted, built from scans or photographs, grown from a picture, worked out beforehand or live on the card, or something unnamed. Think of three ways that differ in kind, give each one hour on the same back and sleeve, look at them on him walking under one lamp, then choose. Do not open ..\kiln or F:\LedgerTools\tool-dev before your last round: only the finished Kiln jacket is a rival (..\kiln\game2\assets\kiln, sheets in ..\kiln\work\rounds\1). Its hard lessons are in ..\SOLVED.md, block "clothes": read it first.
+
+START. Copy the game that ..\evening\PLAY.bat starts into this folder; body, joints, walk, jeans, boots and light are there. A donkey jacket of 1990: heavy wool, shoulder yoke, big buttons, patch pockets, worn for years. Photographs of real ones, worn, from behind, are the measure.
+
+HOW GOOD WORK IS MADE HERE. "Finished" is the first draft: then a fresh critic, then once more over everything. Say what is in the picture before you say whether it is good. What is still wrong after three tweaks is thrown out and built anew. Judge moving, at the owner's distance (3 metres behind him) and at half a metre, in sun, shade, dusk and lamp light. After six hours somebody fresh looks at the whole. Two rounds without gain: change the way.
+
+JUDGING. Unlabelled sheets and strips: yours, today's, Kiln's, and men in GTA VI, Red Dead 2, Kingdom Come II (public footage by yt-dlp, 500 MB at most, walking about only, no story scenes, deleted at the end, never in any sheet that leaves this folder). First what gives each away, then the points.
+
+THIS PC. 32 GB, several sessions. No game window before 13:10 today; after that ..\WINDOW.txt says whose turn it is (older than 40 minutes: free; write name and clock, delete it after, close yours for the others). A visible game window of the owner comes before all. From Monday 13:10 the guns yard has the window first. Heavy sums on six threads at the lowest priority, never under 5 GB of free memory. 15 GB free on C:.
+
+HOUSE. Four helpers at most. Long work runs in the background; end the turn. npm and pip packages, your own Blender and Chrome, ffmpeg, free tools and material that a sold game may use (CREDITS.md). Nothing paid, no accounts, no system installs. Stop only your own programs, by number; delete only what you made, never through a link. Never open a folder named keys. Change nobody else's folder. Push nothing.
+
+END. SIDE.jpg: the three jackets from behind, side, near, walking. PLAY.bat: the owner walks him; one button changes the jacket. REPORT.md, half a page, plain words: what won, what still gives it away, what one more garment costs in hours and points, and whether Kiln should go on.

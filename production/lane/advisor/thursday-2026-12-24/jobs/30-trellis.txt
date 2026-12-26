@@ -1,8 +1,8 @@
 model: claude-opus-5-6
 effort: high
-not before: 2026-12-26 13:10
+not before: 2026-12-28 13:10
 
-/goal Find out whether TRELLIS 2 can make the small things of LEDGER on this PC: a picture goes in, a thing for the game comes out, nobody clicks. Met only when three things have gone the whole way or it is shown where the way ends, SIDE.jpg shows them beside ours and a photograph, METHOD.md says how to do the next one, REPORT.md (half a page, plain words) says yes, no or for what; or at 18:00 on 26 December, or at 1 point (..\COST.md). Print the clock every turn. STOP here or one folder up: save, note, end. Nobody answers; you decide.
+/goal Find out whether TRELLIS 2 can make the small things of LEDGER on this PC: a picture goes in, a thing for the game comes out, nobody clicks. Met only when three things have gone the whole way or it is shown where the way ends, SIDE.jpg shows them beside ours and a photograph, METHOD.md says how to do the next one, REPORT.md (half a page, plain words) says yes, no or for what; or at 22:00 on 28 December, or at 1 point (..\COST.md). Print the clock every turn. STOP here or one folder up: save, note, end. Nobody answers; you decide.
 
 LEDGER: British port town, October 1990, third person, three.js, 60 pictures a second at 3440 x 1440 on this card (AMD RX 6700, 10 GB). Things seen from an arm's length got 4 of 10 last night. The owner, today: "we can generate images of objects we need and trellis does the rest".
 

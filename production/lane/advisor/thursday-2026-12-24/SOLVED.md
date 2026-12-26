@@ -340,3 +340,17 @@ Blocks "mend" and "mend2" bind you too. Besides:
 2. The rules decide what happened and what was said, the live voice only says it (canon). One record; book, last page and paper read it.
 3. The approved buttons stay (blueprint/controls/CHANGE-2026-12-25.md): circle leaves. Only what Frank says with it is wrong.
 4. Blueprint: 2.4.4, 3.6.5, 3.6.6, in lane-2026-11, production/lane/blueprint.
+
+## clothes (job 32, 26 December, 10:40)
+
+His words, 26 December, 10:23: "Realistic clothing, not kiln but let opus figure it out via goal", as an experiment. So the way is yours; these are only the walls others ran into.
+1. A garment passed every count and broke in the game: arms up, stride and sitting, seen in the game beside the last good one, before you call it won (production/research/playbook/CLOTHES-2026-11-08.md).
+2. A standing collar follows the trunk or the neck, never both with one set of weights. Kiln fits the collar last, on the garment as it hangs.
+3. Cuffs and bands sewn in the cloth sum failed three times; clothes swollen from the skin failed; hems before shoes failed.
+4. Sleeves: drape with straight elbows, then bend back. Fine nets stretch unless weight and stiffness are scaled to them.
+5. What is seen at talking distance: outline, shoulder, lapel, length, sheen; stitches hardly (production/art/clothing/RUBRIC.md). From behind: sleeves that melt into open fronts read as a cape.
+6. Folds of real relief beat drawn ones only if they change with the step; five of six judges called still, darker folds "blotches or soot" (24 December).
+7. The wind of the live cloth in the game stands at 0, 0, 0; a rival's lace glove in the browser (github.com/Qwinty/lace-glove-webgpu) took 38 rounds: read its method, take no code.
+8. Epic's own clothes may be used in Unreal only. Plain, 1990, no trainers, no holes, nobody stiff. Sheets of the named people: production/casting.
+9. A new cut makes every worked-out movement worthless: judge on standing and walking first.
+Blueprint: 5.1.4 and 5.11.3, in lane-2026-11, production/lane/blueprint.
