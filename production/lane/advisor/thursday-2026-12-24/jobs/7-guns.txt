@@ -1,6 +1,6 @@
 model: claude-opus-5-6
 effort: ultracode
-not before: 2026-12-28 13:10
+not before: 2027-01-01 07:00
 
 /goal Make the guns of LEDGER from A to Z, as the driving was made: measure the best, set targets, build, play, measure, fix, repeat. Met only when five hours of work have passed (print clock and hours after every turn), every row of TARGETS.md is met or says why not, the last two fresh players share no complaint and PLAY.bat starts it; or after 9 hours or 14 points (..\COST.md). Nobody answers; you decide. If C:\Users\Jafar\ledger-work\STOP exists (look after every turn), save, note where things stand and end: the goal is then met.
 
@@ -8,7 +8,7 @@ Save this as BRIEF.md, read it after every summary; keep NOTES.md. First of all 
 
 LEDGER, a third-person crime game in a British port town, October 1990. Guns are rare here and heavy: two in the whole game, a worn six-shot revolver and a sawn-off shotgun, invented makes. One shot frightens a street and brings the police. Few rounds.
 
-START from the newest game (..\evening if it starts, else ..\window): copy assets, docs, evening, game, mocap, tools. Frank, his movement, the people, the light and the sound are there: nothing is built twice. Read, github.com/jsab258/ledger: branch lane-2026-11, production/lane/blueprint/combat; branch wip, production/research/feel-footage-2026-12/ROWS-GUNS.md. Where play proves a rule wrong, change it, say so.
+START from the newest game (..\evening if it starts, else ..\window): copy assets, docs, evening, game, mocap, tools. Take Frank's walk from ..\movement if its REPORT.md says it is better. Nothing is built twice. Read, github.com/jsab258/ledger: branch lane-2026-11, production/lane/blueprint/combat; branch wip, production/research/feel-footage-2026-12/ROWS-GUNS.md. Where play proves a rule wrong, change it, say so.
 
 MEASURE, an hour at most, from footage of GTA VI and Red Dead Redemption 2 (yt-dlp, 1 GB at most, deleted at the end): draw, raise, camera in and out, sway, kick and return, pace of fire, reload, the walk while aiming, how a man hit in arm, leg or body moves, falls, crawls, how far a room or street reacts. A second helper measures the same clips blind. TARGETS.md is fixed before you build: theirs, ours, why.
 

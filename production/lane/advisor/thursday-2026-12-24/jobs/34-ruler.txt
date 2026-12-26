@@ -16,6 +16,6 @@ START. Read block "ruler" in ..\SOLVED.md. The game is the one ..\evening\PLAY.b
 
 PROOF. A fresh helper plants, without telling you: a door that opens the other way, a lamp gone, a witness who forgets, a brake ten per cent weaker, a line said twice, and one clean copy. The ruler must find five of five and leave the clean one alone; and the gatekeeper must refuse three jobs that should wait and start two that should not.
 
-WINDOW. The guns yard has it on Monday, the stress test at night (23:00 to 7:00). Parts 1, 2 and the rules of 3 need none. ..\WINDOW.txt says whose turn it is; a visible game window of the owner comes before all.
+WINDOW. It is yours first, Monday 13:10 to 18:00: make all recordings then. "hands" follows; the stress test has the nights (23:00 to 7:00). Parts 1, 2 and the rules of 3 need none. ..\WINDOW.txt says whose turn it is; a visible game window of the owner comes before all.
 
 HOUSE. Two helpers at most. Long work runs in the background; end the turn. 15 GB free on C:. Stop only your own programs, by number; delete only what you made, never through a link. Never open a folder named keys. Nothing paid, no installs. Push nothing; commit in the working copy.

@@ -209,3 +209,7 @@ THE LONG PLAN (his "Ok" of 25 December, 21:39, after he had asked what had chang
 ## The one list of everything (his word, 26 December 2026, 22:32)
 
 The Meridian page (production/lane/advisor/meridian/tracker.json) is his list of all jobs, plans and dates. A new idea he agrees to goes there as well as into its order; nothing is planned in chat alone.
+
+## The experiments come before the plan (his word, 27 December 2026, 00:19)
+
+"The one shots and experiments etc we defined today take precedence over the old Plan. But among them, they should be planned properly. When theyre done we can reassess whats still pending in the Plan and rethink and replan it." So until they are done nothing of the old plan is started or put on a list beside them; the advisor orders them among each other by what stands on what, and changes nothing he has decided when he only asks a question.

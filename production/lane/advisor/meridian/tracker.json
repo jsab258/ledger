@@ -1,7 +1,7 @@
 {
  "shape": 2,
- "updated": "2026-12-27T00:14+01:00",
- "headline": "The line stands at the first of six stations, the evening. The night can be played, and its next mending comes from the liar. From Monday the heart of the plan begins: what you do comes back the next day.",
+ "updated": "2026-12-27T00:21+01:00",
+ "headline": "The experiments come first. When they are done, the plan is thought through again with what they have shown. The night can be played meanwhile.",
  "jobs": [
   {
    "where": "cloud",
@@ -10,8 +10,7 @@
    "name": "A man without MetaHuman",
    "what": "Head, skin, hair and wool made in code; he breathes, looks about and speaks one line. Then fresh judges hold him against our Ron and the MetaHuman.",
    "at": "2026-12-26T10:50",
-   "news": "00:08: the open mouth, cheeks and back teeth done anew after the sixth round of judges.",
-   "fit": "plan step 2, pulled forward"
+   "news": "00:08: the open mouth, cheeks and back teeth done anew after the sixth round of judges."
   },
   {
    "where": "cloud",
@@ -20,8 +19,7 @@
    "name": "The man's clothes",
    "what": "The docker's jacket, trousers and boots on the same man, with recorded folds.",
    "at": "2026-12-26T12:51",
-   "news": "23:45: calmer reach, black boots, truer navy.",
-   "fit": "plan step 2, pulled forward"
+   "news": "23:45: calmer reach, black boots, truer navy."
   },
   {
    "where": "mac",
@@ -30,8 +28,7 @@
    "name": "The whole town as rules",
    "what": "Seven weeks run from start to finish without a picture: deeds, police, crew, three rival firms, the story's cards.",
    "at": "2026-12-26T17:56",
-   "news": "23:48: a checker for deeds, and the constable stops you at night.",
-   "fit": "plan step 1"
+   "news": "23:48: a checker for deeds, and the constable stops you at night."
   },
   {
    "where": "pc",
@@ -40,19 +37,7 @@
    "name": "Voices with more life",
    "what": "Four people, six lines, three ways, for your ear.",
    "at": "2026-12-26T13:04",
-   "news": "Page comes Sunday morning.",
-   "fit": "every step"
-  },
-  {
-   "where": "pc",
-   "state": "paused",
-   "steps": [],
-   "name": "Clothes that hang like cloth",
-   "what": "Frank's coat first lost its trial against Kiln's; the second version is not judged. Rita's blouse and skirt beat today's by far.",
-   "at": "2026-12-26T18:20",
-   "wait": "your word",
-   "news": "When it goes on, NeDO is tried first: the same coat, moving and standing still.",
-   "fit": "plan step 1"
+   "news": "Page comes Sunday morning."
   },
   {
    "where": "cloud",
@@ -61,8 +46,8 @@
    "name": "Without Unreal",
    "what": "Can we match Unreal without it, and what is missing. Up to two days of work.",
    "slot": "1",
-   "wait": "as soon as the man or his clothes are finished; you have the prompt",
-   "fit": "your decision on 3 January"
+   "wait": "Sunday, as soon as you paste it; alone, because it needs most of what is left of the week",
+   "fit": "Before office and cab: it may change how rooms and light are made."
   },
   {
    "where": "cloud",
@@ -71,8 +56,8 @@
    "name": "Lips that move with speech",
    "what": "For recorded and live voices, on the new man.",
    "slot": "2",
-   "wait": "when both are finished; the prompt is ready",
-   "fit": "plan step 2, pulled forward"
+   "wait": "Thursday 31 December, 04:00",
+   "fit": "After the man, before Rita, so that she gets them too."
   },
   {
    "where": "cloud",
@@ -81,8 +66,8 @@
    "name": "Rita",
    "what": "A second, very different person made the same way, to learn what each further person costs.",
    "slot": "3",
-   "wait": "if the man wins his blind comparison",
-   "fit": "plan step 2, pulled forward"
+   "wait": "Thursday, if the man wins his blind comparison",
+   "fit": "The man is judged on Monday, against our Ron and the MetaHuman."
   },
   {
    "where": "cloud",
@@ -91,8 +76,8 @@
    "name": "Mickey's office",
    "what": "One room at the best quality we can reach.",
    "slot": "4",
-   "wait": "from Thursday 31 December",
-   "fit": "plan step 1: the rent is due there on Friday"
+   "wait": "Friday 1 January",
+   "fit": "After the light and the small things."
   },
   {
    "where": "cloud",
@@ -101,78 +86,17 @@
    "name": "The cab",
    "what": "One car at the best quality we can reach.",
    "slot": "5",
-   "wait": "from Thursday 31 December",
-   "fit": "plan step 1: the ordinary evening"
+   "wait": "Friday 1 January",
+   "fit": "Last: nothing else waits for it."
   },
   {
-   "where": "pc",
+   "where": "mac",
    "state": "waiting",
    "steps": [],
-   "name": "What you do comes back",
-   "what": "The heart of the plan: Rita's window comes back on Thursday, because whoever you wrong does something about it. If the town from your Mac is better, it becomes the ground.",
-   "slot": "Mon",
-   "wait": "after 13:10",
-   "fit": "plan step 1"
-  },
-  {
-   "where": "pc",
-   "state": "waiting",
-   "steps": [],
-   "name": "Answers and ordinary days",
-   "what": "What the first 17 people say and do about your deeds, and 600 to 800 everyday lines, first as text for blind readers.",
-   "slot": "Mon",
-   "wait": "after 13:10",
-   "fit": "plan step 1"
-  },
-  {
-   "where": "pc",
-   "state": "waiting",
-   "steps": [],
-   "name": "Guns, from A to Z",
-   "what": "Range, menace, a fight with cover, one shot in the street.",
-   "slot": "Mon",
-   "wait": "after 13:10",
-   "fit": "plan step 5, pulled forward"
-  },
-  {
-   "where": "pc",
-   "state": "waiting",
-   "steps": [],
-   "name": "The night, mended for your friends",
-   "what": "The liar's list: answers that miss the point, Ron's repeated sentence, the talks the constable never holds.",
-   "slot": "Mon",
-   "wait": "its order is still to be written",
-   "fit": "plan step 1"
-  },
-  {
-   "where": "pc",
-   "state": "waiting",
-   "steps": [],
-   "name": "Live voices",
-   "what": "First the best voice your PC can make, then fast. A two minute page for your ear every evening.",
-   "slot": "Mon",
-   "wait": "after 13:10",
-   "fit": "plan step 2, pulled forward"
-  },
-  {
-   "where": "pc",
-   "state": "waiting",
-   "steps": [],
-   "name": "Hands",
-   "what": "Two people hand something over so that nobody laughs.",
-   "slot": "Mon",
-   "wait": "after 13:10",
-   "fit": "plan step 1"
-  },
-  {
-   "where": "pc",
-   "state": "waiting",
-   "steps": [],
-   "name": "Stress test",
-   "what": "The whole Hook with sixty people for an hour, by day and in rain.",
-   "slot": "Mon",
-   "wait": "after 13:10",
-   "fit": "your decision on 3 January"
+   "name": "Ordinary days",
+   "what": "600 to 800 everyday lines for 17 people.",
+   "slot": "1",
+   "wait": "after the town as rules, which ends on Friday at the latest"
   },
   {
    "where": "pc",
@@ -181,28 +105,38 @@
    "name": "Exact test runs",
    "what": "Kept drives and views that every change is held against, so that nothing old breaks unseen.",
    "slot": "Mon",
-   "wait": "after 13:10",
-   "fit": "plan step 1"
+   "wait": "13:10",
+   "fit": "First: everything after it is held against these runs."
   },
   {
    "where": "pc",
    "state": "waiting",
    "steps": [],
-   "name": "Small things made from pictures",
-   "what": "A picture goes in, an object for the game comes out.",
+   "name": "Live voices",
+   "what": "First the best voice your PC can make, then fast. A two minute page for your ear every evening.",
    "slot": "Mon",
-   "wait": "after 13:10",
-   "fit": "plan step 6, pulled forward"
+   "wait": "13:10 to Friday evening",
+   "fit": "Runs beside the others, because it needs no game window."
   },
   {
    "where": "pc",
    "state": "waiting",
    "steps": [],
-   "name": "Light, two ways compared",
-   "what": "The same street lit in two ways, looks first.",
+   "name": "Hands",
+   "what": "Two people hand something over so that nobody laughs.",
    "slot": "Mon",
-   "wait": "its order is still to be written",
-   "fit": "plan step 1"
+   "wait": "18:00, until Thursday",
+   "fit": "The hardest one, so it comes early."
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "Stress test",
+   "what": "The whole Hook with sixty people for an hour, by day and in rain.",
+   "slot": "Mon",
+   "wait": "23:00, alone in the night",
+   "fit": "Its numbers say how fine people, clothes and rooms may be."
   },
   {
    "where": "pc",
@@ -211,8 +145,28 @@
    "name": "Movement",
    "what": "Frank starts, walks, runs, turns, stops and goes through doors like a real man.",
    "slot": "Tue",
-   "wait": "from 07:00",
-   "fit": "plan step 1"
+   "wait": "07:00 to Thursday evening, by turns with Hands",
+   "fit": "Before the guns, so that Frank with a gun is made only once."
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "Small things made from pictures",
+   "what": "A picture goes in, an object for the game comes out.",
+   "slot": "Tue",
+   "wait": "23:00, in the night",
+   "fit": "Before Mickey's office, which can use them."
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "Light, two ways compared",
+   "what": "The same street lit in two ways, looks first.",
+   "slot": "Tue",
+   "wait": "in the night, after the small things",
+   "fit": "Before Mickey's office, which takes the better light."
   },
   {
    "where": "pc",
@@ -221,8 +175,37 @@
    "name": "Our own Windows program",
    "what": "The test street without a browser, with AMD's newest picture enlarger.",
    "slot": "Wed",
-   "wait": "after 13:30",
-   "fit": "your decision on 3 January"
+   "wait": "13:30 to Friday morning, window at night",
+   "fit": "Before your decision on 3 January."
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "Guns, from A to Z",
+   "what": "Range, menace, a fight with cover, one shot in the street.",
+   "slot": "Fri",
+   "wait": "07:00, nine hours at most",
+   "fit": "After movement, and before everything costs double on 4 January."
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "Clothes that hang like cloth",
+   "what": "Frank's coat first lost its trial against Kiln's; the second version is not judged. Rita's blouse and skirt beat today's by far.",
+   "wait": "evening, to Sunday morning; needs your word",
+   "news": "When it goes on, NeDO is tried first: the same coat, moving and standing still.",
+   "slot": "Fri",
+   "fit": "After the man's clothes and the stress test."
+  },
+  {
+   "where": "later",
+   "state": "waiting",
+   "steps": [],
+   "name": "The old plan, thought through again",
+   "what": "What of it is still open, what these experiments have changed, and in what order it goes on.",
+   "wait": "when the experiments are done"
   },
   {
    "where": "later",
@@ -230,17 +213,7 @@
    "steps": [],
    "name": "The winners go into the game",
    "what": "The best people, clothes and light, once blind judges and you have chosen.",
-   "wait": "from 4 January",
-   "fit": "every step"
-  },
-  {
-   "where": "later",
-   "state": "waiting",
-   "steps": [],
-   "name": "Your Thursday, then your Friday",
-   "what": "First you play what came of Wednesday, then the first real fight at the rank, the break-in on Back Parade and the rent.",
-   "wait": "after your decision on the plan",
-   "fit": "plan step 1"
+   "wait": "after the new plan"
   },
   {
    "where": "later",
@@ -248,8 +221,7 @@
    "steps": [],
    "name": "Same picture, faster",
    "what": "Runs that make the game quicker and leave the picture as it is.",
-   "wait": "once you like a look",
-   "fit": "every step"
+   "wait": "once you like a look"
   },
   {
    "where": "pc",
@@ -368,11 +340,15 @@
   },
   {
    "at": "2026-12-28T13:10",
-   "what": "A new week: guns, live voices, hands and the tests start on your PC"
+   "what": "A new week: the test runs start on your PC, then live voices, hands and the stress test"
   },
   {
    "at": "2026-12-31T04:00",
-   "what": "A new week on the third account: Mickey's office and the cab can start"
+   "what": "A new week on the third account: lips and Rita, then the office and the cab"
+  },
+  {
+   "at": "2027-01-01T07:00",
+   "what": "Guns"
   },
   {
    "at": "2027-01-02",
@@ -381,7 +357,7 @@
   {
    "at": "2027-01-03T12:00",
    "by": true,
-   "what": "The new plan on one page, then your decision on Unreal"
+   "what": "All results on one page, the plan thought through again, then your decision on Unreal"
   },
   {
    "at": "2027-01-03",

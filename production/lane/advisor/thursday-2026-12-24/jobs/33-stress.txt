@@ -18,7 +18,7 @@ HOLDS means: 60 pictures a second as the game is set, no picture over 33 thousan
 
 IF IT DOES NOT HOLD, show what is full first, then three levers that differ in kind, an hour each on the worst spot: far people drawn by the card in one go; work taken off the page's main thread; the browser's newer way to the card (WebGPU) with github: three-virtual-geometry or your own, on one road. Say what each brought, and what no page in a browser can do but a program of our own could.
 
-WINDOW. Everything without a window first (DRY). The guns yard has the window on Monday; yours is the night, 23:00 to 7:00, nothing else on the card while you measure, else say so. ..\WINDOW.txt says whose turn it is; a visible game window of the owner comes before all.
+WINDOW. Everything without a window first (DRY). The ruler and "hands" have the window on Monday; yours is the night, 23:00 to 7:00, nothing else on the card while you measure, else say so. ..\WINDOW.txt says whose turn it is; a visible game window of the owner comes before all.
 
 HOUSE. Two helpers at most. Long work runs in the background; end the turn. 15 GB free on C:, 5 GB of memory. Stop only your own programs, by number; delete only what you made, never through a link. Never open a folder named keys. npm packages; nothing paid, no accounts, no installs. Change nobody else's folder. Push nothing.
 
