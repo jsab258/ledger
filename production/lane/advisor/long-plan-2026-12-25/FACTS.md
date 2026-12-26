@@ -87,3 +87,11 @@ By yesterday's list, of 1,096 rows 317 stand in build B, 58 in the evening's rul
 - He plays 10 to 40 minutes at a time, evenings and weekends; plays nothing untested; will not read long texts; wants one short thing to hear or see.
 - Friends play on 3 January the whole evening. Release wanted by the end of 2027; the prototype was wanted by the end of 2026.
 - AI models lose the thread: one model solved 69 of 100 tasks on clean ground and 49 on top of its own earlier work (survey of December 2026).
+
+## 7. Added on 26 December, 02:10
+
+- He walked the look test at 22:52: "nice lighting, mood"; good: street texture, puddles, paint; bad: "curbs, fog/light in front of car, lighting on hair". Its shops stood 3.4 to 5.6 m wide, our map says 6.0. Judges before him had named neither kerbs nor hair (look/REPORT.md on his PC).
+- 22:59: "the game runs full 24h days so it should have the light of a full 24h cycle". The blueprint's numbers had it (light-weather.json), a line of 7 October had not; replaced.
+- 22:52: "A rules only one shot but it means nothing if playtesting is bad and passes slop."
+- The mended night took 9.7 and 1.5 points. Its last outside player (outside3): never stuck, never five minutes without something new, would play one more night; SERIOUS: a Yes to their own question forgotten four times, five answers beside the point, two wrong lines in the book; "Would I hand this to a friend tonight? No." He played on written lines only.
+- Kiln (24 to 25 December, 18.2 hours, 4.15 points): Frank's jacket lost its first blind round 45 to 50 and 44 to 49, cloth judged better, shape from behind worse; the tunic took about 5 hours where the jacket had taken 16.7 with the building of the tool in it; nothing of Kiln is in the game (kiln/STATE.md on his PC).

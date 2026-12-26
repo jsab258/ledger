@@ -1,0 +1,241 @@
+id,line
+INV-33,"Fails when no hour budget states how many hours acts, side stories and jobs each give, or a player's run is never measured against it."
+X1.4a,"He sees a second car by the kerb, gets in, and feels it pull away, brake and turn differently from the first."
+X1.4b,"He sees his car leave the quay's edge, drop into the dock and go under."
+X1.4c,"He hears Danny, Ron and the street each take it their own way in the days after he puts a car in the dock."
+X2.1a,"He sees the next street already standing, with no gap, pop-in or freeze, as he drives fast into it."
+X2.1c,"He sees plain houses lining all six roads as he drives the whole 1,528 metre loop."
+X2.1d,"Fails when the joined game still loads its own block, or any street differs from our map."
+X2.3f,"Fails when a forced crash, closed tab or lost picture card resumes before or after the last deed, or writes no fault report."
+D19,He sees each new place asked for standing where the map marks it when he walks there.
+INV-22,"He sees a named place from the list, such as Iveson's yard, under its name where the map puts it."
+GV5,He sees a lane in the Hook so cramped that two people meeting must turn sideways to pass (guess).
+X2.4b,"Fails when fewer than 91 street lamps stand on the loop, or any stays dark after nightfall."
+INV-02,"Fails when fewer than 25 people have a full part, each with answers, street lines, a voice and a kit body."
+GV2,"He sees townspeople ten metres off who plainly differ in height, build and age."
+data/lines/own-*.json,"Fails when any of the 51 people lacks own lines, or the 1,800 unwritten lines are still marked TO WRITE."
+X2.5a,"He sees Lee, Julie and Wayne on the street and hears each speak lines of their own."
+X2.5b,Fails when the twenty-five together have fewer than about 750 own lines.
+X2.5c,Fails when any person has no home or no workplace placed on our map.
+INV-03,"Fails when fewer than thirty regulars have a full part, a daily routine and own lines."
+INV-07,"Fails when the kit yields fewer than twelve distinct bodies, or two passers-by side by side are identical."
+INV-09,Fails when any of the twelve most-seen people has fewer than 60 own street lines.
+INV-10,Fails when any named person outside the twelve most seen has no own street line.
+INV-11,"He hears a passing stranger say a line that fits the moment: the rain, the late hour or a fresh fight."
+data/lines/shared-street.json,"Fails when any shared street record is still TO WRITE, or a speaker kind lacks greetings by regard or remarks."
+X2.6b,"Fails when two separate sets of shouting still exist, or one event sets off both."
+N01,He sees Sheila count his dirty takings and put them in the books as clean money.
+INV-06,Fails when any of the other thirty fare people has no ride or no written words.
+INV-12,"He hears the fare in the back talk, and on a second ride say something new."
+INV-13,He hears Pauline call a job over the radio while he is out on shift in the cab.
+INV-18,"He hears a debtor asked for money in the book, and sees the figure change when some is paid."
+data/fares.json,"Fails when fewer than 40 fare people and 80 rides load, or any words remain TO WRITE."
+D04,"He hears a false rumour about a man, and days later sees that man beaten because of it."
+D37,"He sees people who greeted him now cross the road, the day after he has hurt several."
+INV-08,"Fails when a kept extra changes face, clothes or build between one sighting and the next day."
+INV-25,"He sees a phone box, steps inside, dials and hears somebody answer."
+SM-08,"He sees the constable pass the same corner at the same time on a second night, and slips by behind."
+S11,"He sees an officer at the spot take a witness's statement, then walk up and arrest him."
+N11,"He hears the constable ask where he was, naming what witnesses saw, and sees his answer change what follows."
+D14,"He sees the station's front desk, interview room and cells, each furnished, when he is brought in."
+D15,He sees himself stood in the magistrates' court and hears the decision on bail or sentence.
+D24,He hears that another man has been charged for the deed he did himself.
+R11,"Fails when any search has no stated scope of places, people or things, and finds everything or nothing."
+X2.10a,He sees a second constable and the sergeant at work inside the station.
+INV-30,Fails when any person who can be talked to live has no talk sheet.
+TP-10.1,He hears a live spoken answer when he speaks to somebody in the street.
+TP-10.2,Fails when the time from the end of his words to the first spoken reply exceeds three seconds (guess).
+SM-10,"He hears a person, a minute later, hold to what they told him earlier in the same conversation."
+X2.11b,"Fails when any kind of deed has no plain-words description for talk, or voice and picture cannot run together on one machine."
+X2.11c,Fails when any of the twenty-three living there has no talk card.
+D26,"He sees a settings screen and changes display, input, narration and access options there."
+data/ui-text.json,"Fails when any of the 23 open points remains, or the FOV slider named in the text is missing."
+X2.12b,"He sees the map in its finished 1990 look, and the fare book, letters, paper and signs match it."
+INV-29,"He hears the street's sound change with the hour, the weather and the ground under his feet."
+1.2.1+2,"He sees the car slide on a wet road, and hears a cold start and the engine ticking as it cools."
+INV-24,"He sees a room counted as open, turns the handle and walks into a furnished space."
+X2.16a,"He sees inside the doctor's, the barber's, the chapel and Wayne's pawn, each fitted out for its use."
+X2.17a,"He sees inside the garage, net loft, Harbour Board, cold store and warehouse offices as he walks in."
+X2.18a,"He hears each of the twenty-five speak in a voice, and sees the mouth move with the words."
+X2.18c,He hears the fare in the back speak aloud as the words are shown.
+X2.19a,"Fails when four strangers have not played a free day, a fault two name remains, or any place drops below 60 frames a second."
+X2.19b,"Fails when any of the 126 basics is unrun, such as a pulled-out pad or a door blocked by a body."
+X2.20a,He sees seven new regulars about Quay Street.
+X2.20b,He sees a new regular of Quay Street walk a daily routine and reads their own line as text.
+X2.15b,He sees thirteen more residents come and go from their own homes.
+X2.21b,"He sees a resident's name on a door, and later watches that resident let themselves in there."
+GV8,"He sees a car with an alarm or steering lock hold him up longer, or sound off, as he takes it."
+X3.2a,"Fails when any of the five parked makes cannot be entered, started and driven."
+X3.2b,"He sees a moving car pull up as he stands in its way, and later rides hidden in a van's back."
+INV-26,He sees several different makes of car parked and passing on the roads.
+GV3,He sees the other driver get out after a gentle bump and start a row at the roadside.
+1.2.2+2,He sees the road behind when he presses the look-behind control at the wheel.
+S20,"He sees somebody struck by his car fall hurt, and later sees them alive and marked by it."
+X3.4a,"He hears people mention it, and sees them wary of him, the day after he runs somebody down."
+S19,He sees a police car give chase when he drives past it in a taken car.
+CS-00,"Fails when the same blow, seed and situation give different results, or a chance outcome ignores the rule he picked (A)."
+CS-01,Fails when Frank and any other fighter are resolved by different rules.
+CS-02,He sees Frank carry out each listed fight action when he presses its button.
+CS-03,He sees the other man flinch and hears a thud as his punch lands.
+CS-04,"He sees Frank slow, breathe hard and stagger after swinging without pause."
+CS-05,"He sees a downed man's body stay lying whole on the ground, against the wall where it fell."
+CS-09,"He sees a hot-tempered man swing first and fight on, where a timid one backs off."
+CS-10,"He sees a man ready to fight, speaks to him, and the words cool him or set him off."
+CS-14,"He sees the street go quiet after a fight, people stare, and somebody help the loser up."
+CS-15,"He sees Frank come round after losing, something taken from him, and later hears people speak of it."
+GV1,He hears a shout or scuffle round the corner and sees people walk over to find it.
+N04,"He sees himself kneel by a downed man, go through his pockets and take what is there."
+N07,"Fails when a blow to the head and one to the body have the same effect, or replaying a seed changes the result."
+CS-06,Fails when a weapon's reach and damage cannot be changed in a data table without changing code.
+CS-07,"He sees the other man driven into a wall, kerb or parked car and hurt by it."
+CS-11,He sees several men spread out round him and come at him together as a crew.
+S13,"He hears that a deed nobody saw him do, such as a forced door, has been found."
+S16,"He sees himself go from fists to a picked-up weapon, or use the street against his man."
+S17,"He sees his face marked the morning after a beating, and the mark fade over the days."
+D06,"He sees an unconscious man he puts in the dock drown, and later hears of the death."
+D07,He hears that the man he left unconscious on a freezing night was found dead of cold.
+CS-18,He sees a man whose arm he broke still nursing it two days later.
+S15,"He sees a man he follows too closely, on foot or by car, look back and try to lose him."
+S18,"He sees a passer-by miss him crouched in shadow, then spot him at once under a lamp."
+S12,Fails when a building offers fewer than three ways to break in.
+S14,He sees a fence take a lifted item off him and pay for it.
+D12,"He sees his hand go into a man's pocket and take something out, or slip something in."
+D25,"Fails when no 1990 listening device can be placed, or what it records never enters a case as evidence."
+GV6,"He sees a safe forced fast make a din that turns heads, while opening it slowly stays quiet."
+GV7,"He sees a full boot or van refuse one more item, and must leave the rest behind."
+SM-01,He sees people who were told of a man in his old coat pass him by once he changes it.
+N08,"He sees the constable in tunic and helmet with kit, and takes pieces of it from a downed one."
+N09,"He sees a fire he set spread, and next day sees the burnt place still there."
+N10,"He sees the man he locked in overnight still there in the morning, the worse for it."
+D01,"He sees onlookers stare as he walks a held man past, and later hears it talked about."
+D13,He sees people react to him as a policeman while he walks the street in the uniform.
+X3.11b,"He sees the fire engine and crew come to a fire, and afterwards a burnt and boarded house."
+1.6.14+2,"He sees somebody stop at his chalk mark, fastened door or pulled-down sign and take its meaning."
+CS-23,"He sees a gun come into his hands only late, fires once, and the weeks after turn on it."
+INV-14,Fails when any of the about thirty-three scenes has no written lines.
+R09,Fails when any story thread has no lead the player can find to start or follow it.
+data/lines/story.json,Fails when any of the 12 banks or 33 story records is still sample or TO WRITE.
+data/jobs/,"Fails when any of the nine job files, such as debt_lee or envelope_landing, has words still TO WRITE."
+X4.1a,Fails when any other weekday of week one cannot be played through on the page.
+X4.1b,He hears a fitting written answer from a first-week person when live talk is away or late.
+X4.1c,"He sees a named person show him an act the first time he needs it, saying how."
+S01,He sees himself step off the ferry onto the landing as the game begins.
+S02,He sees the first fare get into the cab and hears where to go.
+S04,"He hears the outfit make its first ask, and gets time to get ready before the job."
+S05,He sees the constable look over as he carries the parcel past.
+INV-28,He sees dogs and birds about the Hook as he walks.
+X4.2a,"He sees arrival, Sheila's round, the first fare, Ron's ask and the landing play in the opening."
+S03,He sees Darren's £22 written in the debt book and goes to collect it.
+S07,"He sees a day-shift fare turn into something: an event on the way, not just door to door."
+S08,"He sees Lee stand up to him over the debt, and the first fight starts."
+N03,"He sees three different ways to get Lee's £15, and each gets a result."
+X4.3a,"He sees the line in the book, then knocks at Lee's, Julie's, Wayne's and Iveson's doors."
+S21,He sees two things fall on the same night and must choose which one to go to.
+INV-01,"Fails when any principal lacks a full part: answers, street lines, a voice and a body."
+X4.4a,"He sees Craig Fewson come to him, and meets the old firm's man acting as the landlord's agent."
+X4.4c,Fails when any of the first week's eight new people lacks a voice or a talk card.
+X4.4b,"He sees Ada's tea, Alison's fare to the warehouses and Friday's rent each come up in week one."
+D17,He sees himself taken on for a day's casual work and paid for it at the end.
+D18,"He sees the dole paid, a poll tax demand arrive, and bailiffs come when he does not pay."
+INV-16,Fails when a game week of the six has no street happenings.
+INV-20,He sees a letter or note in Frank's hand and reads it on screen.
+INV-21,He sees his public deed reported in a later issue of the paper.
+GV4,He hears the shipping forecast warn of weather and picks the night for a job by it.
+data/happenings.json,Fails when any of the 63 happenings or 9 rival moves has words still TO WRITE.
+X4.5a,He sees twenty different happenings on the street over the first week.
+X4.5b,"He sees the pen, the picking, the load and the pay at the dock gate one morning."
+X4.5c,He hears ten to twelve pieces of music and two radio voices on the wireless.
+S23,"He sees the week's end arrive with its reckoning, and something new asked of him."
+R16,"Fails when any town-wide state, such as a street on edge, lists no effects on people or police."
+X4.6a,"He hears the asks on nights five and seven, and Sheila's question, and sees match day and chapel."
+D32,"He sees the old gang's locked door, finds a way to open it and sees what lies behind."
+data/side-stories/,"Fails when any side story in any act has no written words, or its steps never reach an end."
+X4.7b,Fails when any of the nine act one side stories has fewer than three steps or cannot be finished.
+N02,He sees each act in the game done on screen using the pad alone.
+N05,"He sees a failed job lead to a new ask or way forward, with no reload."
+N06,Fails when the opening span cannot be finished with no witness recording anything about him.
+D35,He sees a shorter opening when he starts a later new game.
+X4.9b,"He hears every line of week one spoken clearly, in the right voice."
+X4.9a,"Fails when eight strangers have not played the week, or a fault two of them name remains."
+"data/jobs/, second group",Fails when any of the 24 act two job files has words still TO WRITE.
+X5.1a,Fails when any of weeks two to seven cannot be run by the program and read on a page.
+X5.1b,Fails when a last-week job file or letter still predates story round three.
+X5.1c,"Fails when the last week's figures and grading are not rules, so the books show no total or grade."
+S25,He sees a man of his take an order and go off to carry it out.
+D02,He sees a crew man hold somebody fast while he puts questions to them.
+D10,He hears of an affair and uses it to make one of the pair do as he says.
+GV9,He sees a crew man waiting at the wheel drive him away from a job.
+D21,He sees the other cab firm hit back after days of being undercut.
+INV-05,"Fails when fewer than 44 people have full parts, or the rival men among the nine new lack one."
+X5.4a,"He sees Geoffrey Agar, Maureen Jensen and Keith Garbutt in person and hears them speak."
+X5.4b,"He sees each of the three rival bases, furnished and with their people in it."
+S27,"Fails when the three rivals climb one identical ladder, or never move by the rules that bind him."
+D05,"He hears a threat reach a household, or a solicitor deliver one, after he angers a rival."
+X5.5c,Fails when any rival or rival's man lacks a voice or a talk card.
+X5.5a,Fails when any of the sixteen lacks a voice or a talk card.
+X5.5d,He sees the licensing committee room and the council counter when the story goes there.
+N16,He sees three different ways to win the ferry rank.
+X5.6a,"Fails when any of cards S11, S12, S12b, S13, S14, F2, S15, S16 or S17 cannot be reached in play."
+D27,He sees what Mickey left come into his hands.
+X5.7a,"Fails when any of cards S18, S19, S19b, S20, F3, S21, S21b or S22 cannot be reached in play."
+X5.7b,"He sees Customs and Harbour Board officers at work with the daybook, bonded store and hiring pen."
+X5.7c,"He hears the one question in the book, sees the pencilled name, then Kevin's Monday and Terry's four o'clock."
+S28,"He hears new names called after him as he rises, and sees doors open or shut because of them."
+D33,He sees the story carry on past Nowak although he has stayed quiet and unknown.
+INV-17,"Fails when fewer than 54 jobs are priced, or any has not been played by an outside player."
+SM-09,"He sees people greet, avoid or name him differently after he has risen."
+S26,"He sees the firm grow: a second premises, more cars and more men under him."
+D16,"He sees a tenant take a room he lets, and collects the rent."
+X5.9a,He sees the bank manager's room and the solicitor's room when the story goes there.
+S24,He sees DS Ellis press harder through four distinct stages as police attention on him grows.
+SM-07,"He sees the morning after a public deed bring talk, police or changed greetings."
+S22,He sees a resident answer his knock at a likely hour and let him talk.
+N13,"He sees Alison accept an outing, and hears her warmer after several meetings."
+N17,"He sees Ellis accept his approach, and a sign that shows where he stands."
+D09,He sees Philip Danby in a scene and hears him speak.
+D20,He sees his courting end in a marriage.
+D31,He sees Ellis accept him as friend or partner after he works at it.
+X5.11a,"He hears the calls on Alison, Danby and June play out when he goes to them."
+S29,"He sees a body on the quay after gunfire, then police and talk all over town."
+X5.12a,"Fails when any of cards S23, S24, F4, S25, S26 or S26b cannot be reached in play."
+X5.12b,"He sees fireworks over the quay, the fire on the waste ground and a grown crowd, and hears bangers."
+S30,"He sees shutters come down and people hurry by, warier, the day after a hold-up."
+D08,He sees Ron or Sheila hurt or killed by a rival when a feud runs high.
+SM-06,"He hears people ask after a man who has gone missing, and sees somebody searching."
+X5.13a,"Fails when any of cards S27, S28, S29, S30, S30b, S31 or S32 cannot be reached in play."
+X5.14a,"Fails when any of cards S33, S33b, S34, S34b, S35, S36, S37, S38, F5 or S39 cannot be reached."
+X5.14b,"He sees the magistrates' court, the visiting room and the Custom House when the story goes there."
+S31,"He sees a person, place or later scene changed because of an act two beat."
+S32,He sees what follows the sit-down differ according to the answer he gives.
+D03,"He sees a rival come to the peace talk he called, and die in the trap."
+D36,He hears different words in a big scene when his name is feared than when unknown.
+X5.15a,"Fails when any of cards S40, S43, S44, F6, S45, S45b, F7 or S46 cannot be reached."
+S33,He sees the inspection week play through although he has no stall.
+X5.16a,"Fails when any of cards S47, S48, S49, S50, S53, S56, S57 or S58 cannot be reached."
+S34,He sees the Kingdom ending play after a run that leads to it.
+S35,He sees the Straight Life ending play after a run that leads to it.
+S36,"He sees himself hunted after choosing Burn Both, through to that ending."
+D28,Fails when any ending cannot be reached by a run that is honest or uses no violence.
+D29,He sees himself go over to a rival and take jobs from them.
+D30,"He sees Danny Cammack die early, and the story carries on without Danny."
+D38,He sees a close of its own after finishing as a Frank nobody saw.
+X5.17a,"Fails when cards S59, S60, S61 or the walk-out by the boat cannot be reached."
+D23,He sees a crowd of grown people watch the Christmas lights switched on.
+X5.18a,Fails when fewer than the other forty-three happenings can occur on the street.
+X5.18b,He hears a written answer from anybody in weeks two to seven when live talk is off.
+X5.18c,"He sees Quay Street shut for the gas main, the march, and the town stop silent on Remembrance Sunday."
+INV-15,"Fails when any side story in any act has no written words, or its steps never reach an end."
+X5.19b,Fails when any person still lacks some of their planned own lines from the last thousand or so.
+X5.19c,Fails when fewer than sixteen side stories in weeks two to seven can be finished.
+X5.20a,He sees detectives from outside town arrive after a constable is killed.
+N15,Fails when a run using talk as its main way cannot be finished with the pad alone.
+N18,"He sees lies and planted things turn people against each other, with the town answering the scheme."
+N19,"He sees the paid woman approach him, and pays a price after following her."
+N20,"He sees a lone passer-by hand over money when robbed, and later hears it told."
+D34,He sees the story reach its end although he never recruits a crew.
+X5.21b,"He hears every line of weeks two to seven spoken clearly, in the right voice."
+X5.21a,"Fails when six whole playthroughs, one per way of playing, are not finished, or money and rival faults remain."
+INV-04,"Fails when any minor named person lacks a home, work, hours, a body or a voice."
+X5.22b,"Fails when any of these people has no place, no hours or no line of their own."
+INV-31,Fails when the 200 to 300 residents are neither present nor cut by his ruling.
+TP-R,"He hears a late live answer covered by the person's holding words, so nobody stands mute (guess)."

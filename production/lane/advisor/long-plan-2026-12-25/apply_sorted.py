@@ -17,4 +17,14 @@ for r in R:
         b=B[r['id']]
         if b['kind']=='thing': assert b['item'] in I,(r['id'],b['item'])
         r['reason']='exists; a tool or a paper, nothing for a player' if b['kind']=='tool' else 'exists; comes before a player with '+b['item']; n[2]+=1
+# 26 December: lines held against step 1's hours, people and movements; lines for the later rows; Kiln is a piece of step 1 and not only Unreal's
+FIT={(x['list'],x['id']):x for x in csv.DictReader(open(H+'/read/fit-step1.csv',encoding='utf-8'))}
+LATE={x['id']:x['line'] for x in csv.DictReader(open(H+'/read/lines-later-rows.csv',encoding='utf-8'))}
+KILN={'9.1':"He sees Frank's jacket hang, pull and swing as he walks, and nobody can say it was made by a machine from behind.",'9.1.1':"Fails when a garment needs a hand's click between its pattern and the folds of a walking man.",'9.1.2':"Fails when a garment that passed Kiln's own checks shows a crossing or a nick in the game.",'9.1.3':'Fails when a garment comes without its lighter versions or costs the picture more than the one it replaces.','9.1.4':'Fails when cloth breaks with arms up, in a stride, sitting or striking.','9.1.7':'Fails when a sleeve is draped on a bent arm.','X1.6a':"He sees the constable's tunic lie on him like cloth, not like a shell, while he walks and writes."}
+for r in R:
+    f=FIT.get((r['list'],r['id']))
+    if f: r['proof'],r['owed']=f['line'],f['owed']
+    if r['id'] in LATE and r['list']=='building list' and not r['proof'] and not r['bar'] and not r['reason']: r['proof']=LATE[r['id']]
+    if r['id'] in KILN: r.update(step='1',item='1.2g',line='bodies',proof=KILN[r['id']],reason='',picture='same',owed='2.5d' if r['id'] in('9.1','X1.6a') else '')
+    if r['id']=='4.7': r['proof'],r['owed']='He sees dusk fall as lamps and windows come on by themselves, and on Friday the shadows move between noon and four.','6.1'
 w=csv.DictWriter(open(H+'/COVERAGE.csv','w',encoding='utf-8',newline=''),F); w.writeheader(); w.writerows(R); print(n)

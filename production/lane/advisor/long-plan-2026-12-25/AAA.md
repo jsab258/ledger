@@ -29,7 +29,7 @@ The dividing line is not taste but one question: **would the work be thrown away
 | The Ledger, map, letters, menus | RDR2 catalogue, KCD2 codex | paper he likes to open; nothing on the screen in play | book of one night | texts and layout; drawn again |
 | Reading people | no game does it well | from 15 metres he sees that somebody knows, is afraid, is angry | windows and heads | the list of doings with distance and timing |
 | Fairness, saving, speed, comfort | Forza Motorsport, TLOU2 for access | 60 pictures a second, a save after every deed, nothing told by colour alone | 71 to 90 a second in one street | rules and settings |
-| Light of the hour and weather as information | RDR2 | he knows the hour and how well he is seen without a clock | one night | numbers (shared grade) |
+| Light of the hour and weather as information | RDR2 | he knows the hour and how well he is seen without a clock; a full day of 24 hours led by the height of the sun, no jump between two hours, two weathers told apart at a glance | one night in the game; the whole day is being built in the look test | numbers (sun, lamps, weather, exposure for 49 days) |
 
 **How each is compared.** Nobody can be shown a browser street and RDR2 without seeing which is ours, so "blind beside the best game" works only for some:
 - *Side by side, blind:* words, story, talk, moments as text, voices, the sound of a street, letters and book pages.
@@ -41,11 +41,13 @@ The dividing line is not taste but one question: **would the work be thrown away
 
 Faces, eyes and mouths (Naughty Dog, RDR2), bodies and hair, clothes and cloth, final movement of bodies, houses, rooms and props at final quality, the lighting engine with soft shadow, rain and fog as effects, film scenes at final quality, crowds of more than about twenty near him (guess).
 
-**What the prototype owes there (the floor):** who is it, what does he hold, what does he feel, readable at ten metres; nobody walks through glass, slides, floats, changes clothes or stands in a wall; light he would like to play in (his four pictures decide the mood). Beyond that no point is spent, with one exception: **the look test that started today.** If the browser holds his night picture while the camera moves, at 60 pictures a second, then light, ground and air move from B to A, because they cost little and are the first thing anybody sees. If not, they stay in B and we know it.
+**What the prototype owes there (the floor):** who is it, what does he hold, what does he feel, readable at ten metres; nobody walks through glass, slides, floats, changes clothes or stands in a wall; light he would like to play in (his four pictures decide the mood). Beyond that no point is spent, with one exception: **the look test.** On 25 December he walked its night street: light, mood, street, puddles and paint good, kerbs, haze and light on hair bad. Its judges gave the walked street 6 of 10 for light and ground, 4 for things at arm's length and for people, where his picture has 9. So light, ground and air move from B to A if the rebuilt street holds 60 pictures a second at every hour; close surfaces and people stay in B, and Unreal is not replaced by it.
+
+**Clothes** stay in B with a second exception: Kiln. What it makes (pattern, folds, mesh) crosses as files, so its work is not lost there; it gets two garments in step 1 to win against today's (PLAN 1.2 g).
 
 ## C. How it crosses without being built twice
 
 1. The rules hold nothing of the browser: a record in, a record out, a list of orders to the picture. Translated by machine once, at the end; accepted when recorded weeks reach the same midnight in both. We did this once: C# to C++, 102,949 rows equal.
 2. The picture only obeys orders from the list of doings. Unreal obeys the same orders with better bodies.
-3. Feel crosses as numbers and as recorded pad runs: same input, same path, same stopping distance. It is tuned again. What bodies, places, light and clothes look like is made again. Together about a quarter of the points of the whole plan (ITEMS.csv, column "again", guesses): 281 of 1,090. That is the double work there is, and the reason why whatever is mostly made again is only made readable here.
+3. Feel crosses as numbers and as recorded pad runs: same input, same path, same stopping distance. It is tuned again. What bodies, places, light and clothes look like is made again. Together about a quarter of the points of the whole plan (ITEMS.csv, column "again", guesses): 283 of 1,117. That is the double work there is, and the reason why whatever is mostly made again is only made readable here.
 4. Words, voices, sounds, map, tables: files.

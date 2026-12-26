@@ -149,7 +149,7 @@ blueprint,4.5.1,Traffic drivers,2,2.1b,places and things,,rule,Intelligent Drive
 blueprint,4.5.2,Parked cars,2,2.1a,places and things,,both,Blind reviewer 1985 to 1991,,,,same,
 blueprint,4.6.1,Car designs,2,2.1b,places and things,,both,Makes-free silhouette check,,,,same,
 blueprint,4.6.2,Working vehicles,6,6.7,places and things,,both,"Hook sheet, KCD2",,,,same,
-blueprint,4.7,Day and night,1,1.3b,places and things,,both,,He sees dusk fall on the street as lamps switch on into pools and windows light up.,,,same,
+blueprint,4.7,Day and night,1,1.3b,places and things,,both,,"He sees dusk fall as lamps and windows come on by themselves, and on Friday the shadows move between noon and four.",6.1,,same,
 blueprint,4.8,Weather,1,1.3b,places and things,,both,,"He sees drizzle start, the ground darken and shine, and people thin out.",2.6,,same,
 blueprint,4.9,1990 detail,6,6.1,places and things,,both,Dated 1975 to 1995 photographs,,,,same,
 blueprint,4.10,Pubs without drink and the closed school,6,6.2,places and things,,both,Sees pubs without drink and a closed school; no gambling or children.,,,,same,
@@ -451,14 +451,14 @@ blueprint,8.11.3,Browser save format,1,1.1c,screens and comfort,,rule,,"Fails wh
 blueprint,8.12.1,What runs where,1,1.2d,screens and comfort,,rule,,Fails when the game will not start or play with the local voice helper switched off.,,,none needed: Where code runs; player never sees it,
 blueprint,8.12.2,How one line flows,2,2.5c,screens and comfort,,rule,Unreal median 2.02 s,,,,same,
 blueprint,8.12.3,"Watermark, consent and notices",9,9,,,rule,,,,,,Unreal's own or feeds it (see the part of the same name)
-blueprint,9.1,Kiln,9,,,,,,,,,,clothes tool and art pipeline: feeds Unreal
-blueprint,9.1.1,Drape,9,,,,,,,,,,clothes tool and art pipeline: feeds Unreal
-blueprint,9.1.2,Kiln-to-game adapter,9,,,,,,,,,,clothes tool and art pipeline: feeds Unreal
-blueprint,9.1.3,Garment mesh chain,9,,,,,,,,,,clothes tool and art pipeline: feeds Unreal
-blueprint,9.1.4,Skinning and pose tests,9,,,,,,,,,,clothes tool and art pipeline: feeds Unreal
+blueprint,9.1,Kiln,1,1.2g,bodies,,,,"He sees Frank's jacket hang, pull and swing as he walks, and nobody can say it was made by a machine from behind.",2.5d,,same,
+blueprint,9.1.1,Drape,1,1.2g,bodies,,,,Fails when a garment needs a hand's click between its pattern and the folds of a walking man.,,,same,
+blueprint,9.1.2,Kiln-to-game adapter,1,1.2g,bodies,,,,Fails when a garment that passed Kiln's own checks shows a crossing or a nick in the game.,,,same,
+blueprint,9.1.3,Garment mesh chain,1,1.2g,bodies,,,,Fails when a garment comes without its lighter versions or costs the picture more than the one it replaces.,,,same,
+blueprint,9.1.4,Skinning and pose tests,1,1.2g,bodies,,,,"Fails when cloth breaks with arms up, in a stride, sitting or striking.",,,same,
 blueprint,9.1.5,Import to Unreal,9,,,,,,,,,,clothes tool and art pipeline: feeds Unreal
 blueprint,9.1.6,Packaged wear film and gate,9,,,,,,,,,,clothes tool and art pipeline: feeds Unreal
-blueprint,9.1.7,Bend-back for posed bodies,9,,,,,,,,,,clothes tool and art pipeline: feeds Unreal
+blueprint,9.1.7,Bend-back for posed bodies,1,1.2g,bodies,,,,Fails when a sleeve is draped on a bent arm.,,,same,
 blueprint,9.1.8,Cloth hand-off in game,9,,,,,,,,,,clothes tool and art pipeline: feeds Unreal
 blueprint,9.2,Art pipeline,9,,,,,,,,,,clothes tool and art pipeline: feeds Unreal
 blueprint,9.3,One simulation,1,1.1c,rules,,rule,,"Fails when the picture changes a fact of the record, or the same start and inputs give another day on a second run.",9,,,
@@ -605,7 +605,7 @@ building list,9.10,"Plan, forecast and spend",1,stands,rules,,,,Fails when a fin
 building list,9.11,Reference studies and re-checks,1,stands,rules,,,,Fails when a study a choice rests on passes its re-check date without being looked at again.,,,,
 building list,9.12,Design records,1,stands,rules,,,,Fails when something built differs from the design record and nothing says why.,,,,
 building list,INV-32,What to make ahead (before 7 Dec),1,,people and words,,,,,,,,its dates have passed; the pieces and their order replace it
-building list,INV-33,Hours budget,8,8.2,the whole,,,,,,,,
+building list,INV-33,Hours budget,8,8.2,the whole,,,,"Fails when no hour budget states how many hours acts, side stories and jobs each give, or a player's run is never measured against it.",,,,
 building list,TP-01,Measured baseline on the prototype (23 Nov),1,,screens and comfort,,,,,,,,"exists; a tool or a paper, nothing for a player"
 building list,TP-07,Lessons: where the first one-shot lost time,1,,the whole,,,,,,,,"exists; a tool or a paper, nothing for a player"
 building list,TP-09,Plumbing hour before any story,1,,screens and comfort,,,,,,,,replaced by the seam of 1.1c
@@ -643,15 +643,15 @@ building list,X1.3a,"two fares, Darren on the rank, Danny at the counter, the la
 building list,X1.3c,"the evening's words once more, two new first players",1,1.1f,bodies,,,,"Fails when either of two new first players, told nothing, meets a line they cannot understand or cannot say who knows what.",,,,
 building list,Y1.3,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",1,,mending,,,,,,,,trying it and mending: part of every step
 building list,1.1.4,Carrying,2,2.3c,bodies,,,"Carries holdall, box, envelope or under-coat thing; loads slow him slightly and raise what a witness catches.",,,,,
-building list,X1.4a,a second car he can drive: the driving sums know one car,2,2.1b,contests,,,,,,,,
-building list,X1.4b,a car over the quay's edge and into the dock,2,2.1b,contests,,,,,,,,
-building list,X1.4c,"what Danny, Ron and the town make of it, three ways (scene 05 is written)",2,2.1b,contests,,,,,,,,
+building list,X1.4a,a second car he can drive: the driving sums know one car,2,2.1b,contests,,,,"He sees a second car by the kerb, gets in, and feels it pull away, brake and turn differently from the first.",,,,
+building list,X1.4b,a car over the quay's edge and into the dock,2,2.1b,contests,,,,"He sees his car leave the quay's edge, drop into the dock and go under.",,,,
+building list,X1.4c,"what Danny, Ron and the town make of it, three ways (scene 05 is written)",2,2.1b,contests,,,,"He hears Danny, Ron and the street each take it their own way in the days after he puts a car in the dock.",,,,
 building list,Z1.4,trying it with fresh players and mending what they name,1,,mending,,,,,,,,trying it and mending: part of every step
 building list,X1.4d,his friends play the evening on his PC; what they say is mended,1,,contests,,,,,,,,step 0: his friends on 3 January
 building list,Y1.4,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",1,,mending,,,,,,,,trying it and mending: part of every step
 building list,X1.5a,"Frank from half a metre to three: skin, eyes, a living face, hands, shoes, stubble",9,9,,,,,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,Y1.5,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",1,,mending,,,,,,,,trying it and mending: part of every step
-building list,X1.6a,"Kiln: Frank's jacket, the constable's tunic, Ada's cardigan, Rita's blouse and skirt, Danny's leather jacket, ",9,,,,,,,,,,Unreal's own or feeds it (see the part of the same name)
+building list,X1.6a,"Kiln: Frank's jacket, the constable's tunic, Ada's cardigan, Rita's blouse and skirt, Danny's leather jacket, ",1,1.2g,bodies,,,,"He sees the constable's tunic lie on him like cloth, not like a shell, while he walks and writes.",2.5d,,same,
 building list,Y1.6,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",1,,mending,,,,,,,,trying it and mending: part of every step
 building list,5.2.1,Locomotion,9,,,1,,,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,X1.7a,"twenty people on the evening street, livelier movement, the sound of a street at night",1,1.3b,screens and comfort,,,,"He sees twenty people on the evening street, walking and turning without sliding or jumping, and hears a street at night.",,,,
@@ -664,9 +664,9 @@ building list,TP-06.4,Budget: load times,1,,screens and comfort,,,,,,,,a rule ev
 building list,data/map.json,"Roads (15), plots (187), doors (201), name plates (20), lamp columns (93), quay edges, ladders, phone boxes, c",1,,places and things,,,,,,,,exists; comes before a player with 2.9
 building list,5.12.7,Quality presets and dynamic resolution,8,8.1,bodies,,,"RX 6700, 3440 by 1440, 60 fps",,,,,
 building list,8.1.2,Streaming and loading,9,,,,,,,,,,Unreal's own or feeds it (see the part of the same name)
-building list,X2.1a,streets that load as he drives: never tried in any build of ours,2,2.9,contests,,,,,,,,
-building list,X2.1c,"the six roads of the 1,528 metre loop in plain houses",2,2.9,contests,,,,,,,,
-building list,X2.1d,the joined game takes its town from our map and no longer from its own block,2,2.9,contests,,,,,,,,
+building list,X2.1a,streets that load as he drives: never tried in any build of ours,2,2.9,contests,,,,"He sees the next street already standing, with no gap, pop-in or freeze, as he drives fast into it.",,,,
+building list,X2.1c,"the six roads of the 1,528 metre loop in plain houses",2,2.9,contests,,,,"He sees plain houses lining all six roads as he drives the whole 1,528 metre loop.",,,,
+building list,X2.1d,the joined game takes its town from our map and no longer from its own block,2,2.9,contests,,,,"Fails when the joined game still loads its own block, or any street differs from our map.",,,,
 building list,Z2.1,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y2.1,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,,,,,,trying it and mending: part of every step
 building list,2.3.1,Per-person memory store,1,1.3a,rules,,,,He hears a named person Frank struck on Wednesday bring it up when they meet on Friday.,2.8,,,
@@ -745,7 +745,7 @@ building list,2.14.2,"Each person's condition, stand-in and heir (R12)",2,2.2c,r
 building list,X2.3d,"who told it, and how he knew",1,1.1f,rules,,,,"He hears Darren say who told him or that he only guesses, never giving more than Sheila, who only heard a bang, could tell.",,,,
 building list,Z2.3,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
 building list,X2.3e,"every save of his opens in the next build: converter, stand-ins for what was removed, a reported fault played ",1,1.1c,rules,,,,"He does a load of last week's save in today's build and carries on, with what people hold and owe unchanged.",,,,
-building list,X2.3f,"a crash, a closed tab, a lost picture card: back at the last deed, and the fault written down for us",8,8.3,rules,,,,,,,,
+building list,X2.3f,"a crash, a closed tab, a lost picture card: back at the last deed, and the fault written down for us",8,8.3,rules,,,,"Fails when a forced crash, closed tab or lost picture card resumes before or after the last deed, or writes no fault report.",,,,
 building list,Y2.3,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,,,,,,trying it and mending: part of every step
 building list,4.1.2,The rest of the Hook,6,6.1,places and things,1,,"Hook sheet, KCD2 frames",,,,,
 building list,4.1.3,Landmarks and signs,6,6.1,places and things,,,DENSE-07; reach any place in 3 minutes,,,,,
@@ -753,26 +753,26 @@ building list,4.1.5,Street build rules,6,6.1,places and things,,,KCD2 median wid
 building list,GD-01,Travel time across the playable map,6,6.1,the whole,,,"KCD2 Kuttenberg, RDR2 Saint Denis, GTA V, GTA VI",,,,,
 building list,FIT-G1,"The Hook's road plan in metres, the chase loop",2,2.9,places and things,,,Lap 76 to 96 s,,,,,
 building list,4.5.1,Traffic drivers,2,2.1b,places and things,,,Intelligent Driver Model; 1988-93 law,,,,,
-building list,D19,New places asked for,6,6.2,places and things,,,,,,,,
-building list,INV-22,Named places,6,6.2,places and things,,,,,,,,
+building list,D19,New places asked for,6,6.2,places and things,,,,He sees each new place asked for standing where the map marks it when he walks there.,,,,
+building list,INV-22,Named places,6,6.2,places and things,,,,"He sees a named place from the list, such as Iveson's yard, under its name where the map puts it.",,,,
 building list,INV-23,The road plan,6,,places and things,,,,,,,,exists; comes before a player with 2.9
-building list,GV5,"cramped lanes (candidate for its owning pass, DESIGN-QUEUE item 3)",6,6.1,places and things,,,,,,,,
+building list,GV5,"cramped lanes (candidate for its owning pass, DESIGN-QUEUE item 3)",6,6.1,places and things,,,,He sees a lane in the Hook so cramped that two people meeting must turn sideways to pass (guess).,,,,
 building list,data/map-topdown.svg,Drawing made from map.json; Complete (generated by tools/render_map.py),1,,places and things,,,,,,,,"exists; a tool or a paper, nothing for a player"
-building list,X2.4b,91 street lamps and the light for all of it,2,2.9,rules,,,,,,,,
+building list,X2.4b,91 street lamps and the light for all of it,2,2.9,rules,,,,"Fails when fewer than 91 street lamps stand on the loop, or any stays dark after nightfall.",,,,
 building list,Z2.4,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y2.4,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,,,,,,trying it and mending: part of every step
 building list,2.1.1,Schedules of named people,1,1.1a,rules,,,,"He sees Frank find a named man at his usual place and hour, and gone from it later.",2.9,,,
 building list,3.2.2,The firm's people,2,2.5b,people and words,,,"Pauline calls fares, Kevin and Terry drive days and nights, Ron is on the door, Sheila keeps the book.",,,,,
-building list,INV-02,Firm's people,2,2.5b,people and words,,,,,,,,
+building list,INV-02,Firm's people,2,2.5b,people and words,,,,"Fails when fewer than 25 people have a full part, each with answers, street lines, a voice and a kit body.",,,,
 building list,G09,Everyone holds a past and a routine of their own; stage-1 touch: S01 first talk with Sheila and Ron,1,1.1a,rules,,,,He hears a person mention a small fact of their own past that nobody else in the street would say.,,,,
-building list,GV2,"townspeople visibly differing in height, build and age (candidate for its owning pass, DESIGN-QUEUE item 3)",2,2.5d,bodies,,,,,,,,
+building list,GV2,"townspeople visibly differing in height, build and age (candidate for its owning pass, DESIGN-QUEUE item 3)",2,2.5d,bodies,,,,"He sees townspeople ten metres off who plainly differ in height, build and age.",,,,
 building list,data/cast.json,"Index of 119 people, 7 fighter kinds, residents rule, the name ladder (new owner, Nowak, Frank, Frankie); Comp",1,,rules,,,,,,,,exists; comes before a player with 6.3
 building list,data/people/,"Looks, cards, five-dial temper, regard, keepsQuiet, can_die and fallback_role; 63 invented, 11 the frame's; Co",1,,people and words,,,,,,,,exists; comes before a player with 6.3
 building list,data/routines.json,"118 weekly routines (all but Frank) on map doors, checked at foot cap 250 m; Complete; Tangs' takeaway has no ",1,,rules,,,,,,,,exists; comes before a player with 6.3
-building list,data/lines/own-*.json,"Own lines per person: 384 written (Ron, Darren, Father Walsh, June), 1,800 TO WRITE over 51 people; Partial: a",2,2.5b,people and words,,,,,,,,
-building list,X2.5a,"three regulars first: Lee, Julie and Wayne",2,2.5b,contests,,,,,,,,
-building list,X2.5b,"own lines of the twenty-five, about 750",2,2.5b,contests,,,,,,,,
-building list,X2.5c,everybody's home and work seated on our map,6,6.3,contests,,,,,,,,
+building list,data/lines/own-*.json,"Own lines per person: 384 written (Ron, Darren, Father Walsh, June), 1,800 TO WRITE over 51 people; Partial: a",2,2.5b,people and words,,,,"Fails when any of the 51 people lacks own lines, or the 1,800 unwritten lines are still marked TO WRITE.",,,,
+building list,X2.5a,"three regulars first: Lee, Julie and Wayne",2,2.5b,contests,,,,"He sees Lee, Julie and Wayne on the street and hears each speak lines of their own.",,,,
+building list,X2.5b,"own lines of the twenty-five, about 750",2,2.5b,contests,,,,Fails when the twenty-five together have fewer than about 750 own lines.,,,,
+building list,X2.5c,everybody's home and work seated on our map,6,6.3,contests,,,,Fails when any person has no home or no workplace placed on our map.,,,,
 building list,Z2.5,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y2.5,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,,,,,,trying it and mending: part of every step
 building list,1.4.7,Street manners,1,1.1d,contests,,,,"He sees Frank shout 'Oi!' at a passer-by, who answers within 1 second.",,,,
@@ -793,20 +793,20 @@ building list,5.1.5,Crowd variety,6,6.8,bodies,,,KCD2 for feel; 1990 street phot
 building list,5.2.5,Crowd and idle animation,9,,,1,,,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,5.2.6,Body language of knowing,1,1.1d,bodies,,,,"He sees someone who knows pause, look at Frank and step back before saying a word.",,,,
 building list,6.9,Finding the way,3,3.3,screens and comfort,,,10 places unaided in 3 minutes each,,,,,
-building list,INV-03,Regulars (the thirty),3,3.16,people and words,,,,,,,,
-building list,INV-07,Passers-by (distinct bodies),2,2.5d,people and words,,,,,,,,
-building list,INV-09,"Own street lines, 12 most-seen",2,2.5b,people and words,,,,,,,,
-building list,INV-10,"Own street lines, everyone else named",6,6.3,people and words,,,,,,,,
-building list,INV-11,Shared street lines by situation,2,2.5b,people and words,,,,,,,,
+building list,INV-03,Regulars (the thirty),3,3.16,people and words,,,,"Fails when fewer than thirty regulars have a full part, a daily routine and own lines.",,,,
+building list,INV-07,Passers-by (distinct bodies),2,2.5d,people and words,,,,"Fails when the kit yields fewer than twelve distinct bodies, or two passers-by side by side are identical.",,,,
+building list,INV-09,"Own street lines, 12 most-seen",2,2.5b,people and words,,,,Fails when any of the twelve most-seen people has fewer than 60 own street lines.,,,,
+building list,INV-10,"Own street lines, everyone else named",6,6.3,people and words,,,,Fails when any named person outside the twelve most seen has no own street line.,,,,
+building list,INV-11,Shared street lines by situation,2,2.5b,people and words,,,,"He hears a passing stranger say a line that fits the moment: the rain, the late hour or a fresh fight.",,,,
 building list,G02,Overheard talk comes from what people hold; stage-1 touch: S01 schedules; S06/S09 bench and crowd talk (SM-05),1,1.1a,rules,,,,"He hears two people discussing something they really saw, and they fall silent when Frank is named.",,,,
 building list,G23,The street keeps real routines with real ends; stage-1 touch: S01 schedules; S09 crowd,1,1.1a,rules,,,,"He sees Sheila, Ron and Pauline where they are at that hour, whether he comes or not.",3.11,,,
 building list,G26,"Reputation is the town's reading of Frank, per person; stage-1 touch: S06 the deed comes back (2.4.4); 7.7 ris",1,1.2c,rules,,,,"He hears one person call Frank kind and another call him cruel, each from what they know.",,,,
 building list,data/timetables.json,"49 calendar days, 24 dated events, 11 shifts, beat, ferry (two boats), market, match; Complete; open points on",1,,rules,,,,,,,,exists; comes before a player with 3.11
 building list,data/crowd.json,"12 zones by hour band, 20 events, adult look tables, spawn rule; Partial: every band provisional (24 Nov count",1,1.3a,people and words,,,,"Fails when the people out on the night's street or Back Parade, by hour, miss the crowd table.",2.9,,,
-building list,data/lines/shared-street.json,"1,322 shared street lines by speaker kind, converted from the cloud week's bank, plus TO WRITE records; Partia",2,2.5b,people and words,,,,,,,,
+building list,data/lines/shared-street.json,"1,322 shared street lines by speaker kind, converted from the cloud week's bank, plus TO WRITE records; Partia",2,2.5b,people and words,,,,"Fails when any shared street record is still TO WRITE, or a speaker kind lacks greetings by regard or remarks.",,,,
 building list,data/lines/directions.json,163 landmark direction lines; Complete; old way lines to read once against map.json,3,,people and words,,,,,,,,exists; comes before a player with 3.3
 building list,data/line-situations.json,"The fixed line table: 60 situations, 5 regards, 5 standings, 10 speaker kinds; Complete",1,,rules,,,,,,,,exists; comes before a player with 2.5b
-building list,X2.6b,two sets of shouting become one,2,2.5b,contests,,,,,,,,
+building list,X2.6b,two sets of shouting become one,2,2.5b,contests,,,,"Fails when two separate sets of shouting still exist, or one event sets off both.",,,,
 building list,Z2.6,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
 building list,6.6,Controls,8,8.1,screens and comfort,,,"Plays fully by keyboard and mouse, pad or keyboard alone, with rebinding.",,,,,
 building list,Y2.6,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,,,,,,trying it and mending: part of every step
@@ -820,7 +820,7 @@ building list,data/rooms.json,"63 rooms (24 in named places, 17 break-in, 5 riva
 building list,data/places.json,"77 places with hours, 3 fronts, 3 ranks, 3 accounts, 10 hold-ups, bank courier; Complete; no early-closing day",1,,places and things,,,,,,,,exists; comes before a player with 6.2
 building list,Z2.7,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y2.7,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,,,,,,trying it and mending: part of every step
-building list,N01,The wash at Sheila's count,3,3.2,people and words,,,,,,,,
+building list,N01,The wash at Sheila's count,3,3.2,people and words,,,,He sees Sheila count his dirty takings and put them in the books as clean money.,,,,
 building list,1.2.4,"Crashes, damage and unsticking",2,2.1b,contests,,,The Getaway fragility: over 30 to 35 mph may not drive,,,,,
 building list,1.6.9,"Coat, pockets and office storage",2,2.3c,contests,,,"Carries two coat things, one hand thing, few pocket things; rest stored in drawer, shed, tin, boot.",,,,,
 building list,2.7.1,Clean money and the fare book,3,3.2,rules,,,GD-07; 1990 cab office research,,,,,
@@ -837,15 +837,15 @@ building list,3.4.3,Pauline and the radio,3,3.13,people and words,,,ER-DRIVE-09 
 building list,FIT-G7,How many fare people are written,6,6.12,people and words,,,No fare person repeats the same lines in a playthrough of about 40 to 80 fares.,,,,,
 building list,FIT-F20,Which fares carry a wrinkle (every one after the first),3,3.1,people and words,,,"Every offered fare after the first has a wrinkle, none twice running.",,,,,
 building list,3.5.6,Job template and step states,3,3.4,people and words,,,No set piece twice in 30 minutes; window at least 2 game hours,,,,,
-building list,INV-06,Fare people,6,6.12,people and words,,,,,,,,
-building list,INV-12,Fare talk,6,6.4,people and words,,,,,,,,
-building list,INV-13,Pauline's radio calls,3,3.13,people and words,,,,,,,,
-building list,INV-18,Debts,3,3.2,people and words,,,,,,,,
+building list,INV-06,Fare people,6,6.12,people and words,,,,Fails when any of the other thirty fare people has no ride or no written words.,,,,
+building list,INV-12,Fare talk,6,6.4,people and words,,,,"He hears the fare in the back talk, and on a second ride say something new.",,,,
+building list,INV-13,Pauline's radio calls,3,3.13,people and words,,,,He hears Pauline call a job over the radio while he is out on shift in the cab.,,,,
+building list,INV-18,Debts,3,3.2,people and words,,,,"He hears a debtor asked for money in the book, and sees the figure change when some is paid.",,,,
 building list,G04,"Favours, debts, payments and bribes as one ledger; stage-1 touch: S02 fare book and tin; S03 debt book and Dar",1,1.1a,rules,1,,,He hears somebody he let down on Wednesday answer him shorter on Friday than somebody he paid.,2.4c,,,
 building list,G20,"The firm and every business by their name, week and people; stage-1 touch: S01 firm; S02 first fare; S07 day s",3,3.2,rules,,,Fare demand and shop takings follow what the town says; fares judge the cab; rivals notice undercutting; buildings change hands.,,,,,
 building list,R10,Cash is a thing as well as a sum (changes stages 1),1,1.1a,rules,,,,"He sees the notes Frank takes leave their place, and hears them counted short.",2.3c,,,
 building list,R14,Obligations change hands only by a stated act or a party's condition (changes stages 1),1,,rules,,,,,,,,a rule every piece obeys; a nightly check or reader holds it (1.1c)
-building list,data/fares.json,"40 fare people with 80 rides, wrinkle and Pauline's way; Complete structure; most words TO WRITE",6,6.4,people and words,,,,,,,,
+building list,data/fares.json,"40 fare people with 80 rides, wrinkle and Pauline's way; Complete structure; most words TO WRITE",6,6.4,people and words,,,,"Fails when fewer than 40 fare people and 80 rides load, or any words remain TO WRITE.",,,,
 building list,data-sweep/DATA-SWEEP-2026-11-25.md,"The sweep: 437 blueprint parts classed A 162, B 84, C 84, D 107; the 19 data files in priority order with hour",1,,rules,,,,,,,,"exists; a tool or a paper, nothing for a player"
 building list,data-sweep/DATA-SWEEP.csv,"One row per part: class, data file, fields, size, source, maker, effort, stale clock, depends_on; Complete",1,,rules,,,,,,,,"exists; a tool or a paper, nothing for a player"
 building list,economy/ECONOMY-DESIGN-2026-11-26.md,"Cab fare 80p plus £1.10 a mile, drivers keep half, protection £5 to £15, smuggled tobacco £60 a case, loans a ",3,,rules,,,,,,,,"exists; a tool or a paper, nothing for a player"
@@ -863,18 +863,18 @@ building list,2.6.1,The beat constable,1,1.1a,rules,,,,"He sees the constable on
 building list,WI-P07,A witness after she has signed,4,4.1,rules,,,MEM-09; CJA 1988 s.23,,,,,
 building list,2.6.10,Police after a deed,4,4.1,rules,,,Reference mechanics M2.8; Home Office and 1990 powers,,,,,
 building list,FIT-G5,The beat constable's round,1,1.1a,rules,,,,Fails when more than 4 real minutes pass at night without the constable seeing Mickey's door.,,,,
-building list,D04,False rumour that gets a man beaten,2,2.2d,people and words,,,,,,,,
-building list,D37,The town answers a brute,2,2.8,people and words,,,,,,,,
-building list,INV-08,Kept extras,2,2.5d,people and words,,,,,,,,
-building list,INV-25,Phone boxes,3,3.3,places and things,,,,,,,,
+building list,D04,False rumour that gets a man beaten,2,2.2d,people and words,,,,"He hears a false rumour about a man, and days later sees that man beaten because of it.",,,,
+building list,D37,The town answers a brute,2,2.8,people and words,,,,"He sees people who greeted him now cross the road, the day after he has hurt several.",,,,
+building list,INV-08,Kept extras,2,2.5d,people and words,,,,"Fails when a kept extra changes face, clothes or build between one sighting and the next day.",,,,
+building list,INV-25,Phone boxes,3,3.3,places and things,,,,"He sees a phone box, steps inside, dials and hears somebody answer.",,,,
 building list,R05,A record is a holder (changes stages 1),1,1.1a,rules,,,,"He hears Sheila or a constable read back what was written in a book, lies included, though memory says otherwise.",,,,
 building list,R07,"A witness budget (changes stages 1, 2)",1,1.1a,rules,,,,"He hears a fight at the rank retold vaguely by most, clearly only by the nearest.",2.8,,,
 building list,data/police.json,"Night beat 418.5 s cycle, patrol loop 1,531.7 m, chase, search rules, custody, Ellis, bought officers; Complet",4,,rules,,,,,,,,exists; comes before a player with 4.2
-building list,SM-08,"SM-08 The beat, learned",2,2.3a,rules,,,,,,,,
+building list,SM-08,"SM-08 The beat, learned",2,2.3a,rules,,,,"He sees the constable pass the same corner at the same time on a second night, and slips by behind.",,,,
 building list,Z2.9,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y2.9,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,,,,,,trying it and mending: part of every step
-building list,S11,"Statement, arrest and the officer at the spot",4,4.2,contests,,,,,,,,
-building list,N11,The interview,4,4.2,people and words,,,,,,,,
+building list,S11,"Statement, arrest and the officer at the spot",4,4.2,contests,,,,"He sees an officer at the spot take a witness's statement, then walk up and arrest him.",,,,
+building list,N11,The interview,4,4.2,people and words,,,,"He hears the constable ask where he was, naming what witnesses saw, and sees his answer change what follows.",,,,
 building list,CS-19,"Police, charges and the heat after a fight",4,4.4,contests,,,1861 Act; CJA 1988 s.39; Police Act 1964 s.51,,,,,
 building list,2.6.2,Challenge and search,4,4.2,rules,,,PACE 1984 s.1,,,,,
 building list,2.6.3,Statements and the arrest rule,4,4.1,rules,,,"PACE 1984 s.24, s.25; FF-05",,,,,
@@ -883,15 +883,15 @@ building list,WI-P03,"What is taken at an arrest, and the solicitor",4,4.5,rules
 building list,WI-P08,"Talking to a constable: threats, lies, a second bribe",1,1.2c,rules,,,,"He sees Frank threaten the constable, who writes it down and comes back with it.",4.2,,,
 building list,2.6.11,The arrest interview,4,4.2,rules,,,"Played interview in live talk: lie, stay silent, ask solicitor or blame; records catch lies",,,,,
 building list,4.3.7,The police station,4,4.5,places and things,,,1990 custody,,,,,
-building list,D14,The police station inside,4,4.5,places and things,,,,,,,,
-building list,D15,Court,4,4.1,people and words,,,,,,,,
-building list,D24,An innocent man charged for Frank's deed,4,4.1,people and words,,,,,,,,
+building list,D14,The police station inside,4,4.5,places and things,,,,"He sees the station's front desk, interview room and cells, each furnished, when he is brought in.",,,,
+building list,D15,Court,4,4.1,people and words,,,,He sees himself stood in the magistrates' court and hears the decision on bail or sentence.,,,,
+building list,D24,An innocent man charged for Frank's deed,4,4.1,people and words,,,,He hears that another man has been charged for the deed he did himself.,,,,
 building list,CS-19,"Police, charges and the heat after a fight",4,4.4,contests,,,1861 Act; CJA 1988 s.39; Police Act 1964 s.51,,,,,
 building list,G15,The police case as one visible ladder; stage-1 touch: S05 constable challenge; full ladder S11,4,4.1,rules,,,PACE 1984; Bail Act 1976 s.7; CJPOA 1994 s.29 (in force 1995),,,,,
 building list,G16,Officers are townspeople under one rule set; stage-1 touch: S05 beat constable,4,4.5,rules,,,PACE s.1,,,,,
-building list,R11,"Every search has a scope (changes stages 1, 2)",2,2.1c,rules,,,,,,,,
+building list,R11,"Every search has a scope (changes stages 1, 2)",2,2.1c,rules,,,,"Fails when any search has no stated scope of places, people or things, and finds everything or nothing.",,,,
 building list,R13,"Every body is a few named people (changes stages 1, 2)",1,1.1a,rules,,,,"He hears from the police only through the named constable, in their hours, by talk or visit.",2.2c,,,
-building list,X2.10a,a second constable and the sergeant,4,4.5,rules,,,,,,,,
+building list,X2.10a,a second constable and the sergeant,4,4.5,rules,,,,He sees a second constable and the sergeant at work inside the station.,,,,
 building list,Z2.10,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y2.10,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,,,,,,trying it and mending: part of every step
 building list,2.14.1,The brain level: rules or AI proposes (pending his decision),1,1.1a,rules,,,,"He hears the first word of an answer within 2 seconds of Frank speaking, never outside what that person may do.",,,,
@@ -907,9 +907,9 @@ building list,8.12.2,How one line flows,2,2.5c,screens and comfort,,,Unreal medi
 building list,8.12.3,"Watermark, consent and notices",9,9,,,,,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,9.8,Talk bench,8,8.3,talk and sound,,,none directly; models chosen by moment,,,,,
 building list,10.11,Player data and privacy,9,,,,,,,,,,Unreal's own or feeds it (see the part of the same name)
-building list,INV-30,Live talk sheets,2,2.5c,people and words,,,,,,,,
-building list,TP-10.1,Live voices hookup,2,2.5c,screens and comfort,,,,,,,,
-building list,TP-10.2,Live voices delay budget,2,2.5c,screens and comfort,,,,,,,,
+building list,INV-30,Live talk sheets,2,2.5c,people and words,,,,Fails when any person who can be talked to live has no talk sheet.,,,,
+building list,TP-10.1,Live voices hookup,2,2.5c,screens and comfort,,,,He hears a live spoken answer when he speaks to somebody in the street.,,,,
+building list,TP-10.2,Live voices delay budget,2,2.5c,screens and comfort,,,,Fails when the time from the end of his words to the first spoken reply exceeds three seconds (guess).,,,,
 building list,R01,Talk voices the store and never writes it (changes stages 1),1,,rules,,,,,,,,a rule every piece obeys; a nightly check or reader holds it (1.1c)
 building list,R21,Content is held by meaning (changes stages 1),1,,rules,,,,,,,,a rule every piece obeys; a nightly check or reader holds it (1.1c)
 building list,data/lines/frank.json,58 approved suggested lines and fixed lines of Frank; Complete,1,,people and words,,,,,,,,exists; comes before a player with 1.1d
@@ -917,11 +917,11 @@ building list,ai-brain/BRAIN-SWITCH.md,"Design for two brains behind a switch (A
 building list,"ai-brain/RESULTS.md, VARIANTS.md, SAMPLES.md, REVIEW.md, SUMMARY.md","Five brains over three evenings (15 meetings, 4 player kinds), judged blind: rules-decide 1.8 memorable moment",1,,talk and sound,,,,,,,,"exists; a tool or a paper, nothing for a player"
 building list,ai-brain/brain_harness.py,The test harness that ran the five variants; Complete,1,,talk and sound,,,,,,,,"exists; a tool or a paper, nothing for a player"
 building list,ai-brain/inputs/,"The 20 people and their moments, every call's response, metrics; Complete record",1,,talk and sound,,,,,,,,"exists; a tool or a paper, nothing for a player"
-building list,SM-10,SM-10 Talk that holds,2,2.5c,talk and sound,,,,,,,,
-building list,X2.11b,every kind of deed in plain words for the talk; voice and picture share one machine,2,2.5c,rules,,,,,,,,
+building list,SM-10,SM-10 Talk that holds,2,2.5c,talk and sound,,,,"He hears a person, a minute later, hold to what they told him earlier in the same conversation.",,,,
+building list,X2.11b,every kind of deed in plain words for the talk; voice and picture share one machine,2,2.5c,rules,,,,"Fails when any kind of deed has no plain-words description for talk, or voice and picture cannot run together on one machine.",,,,
 building list,Z2.11,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
 building list,6.7+2,"hear it again, the talks of the day, a man's patience, a line nobody understood",1,stands,talk and sound,,,,"He does a replay of the last line, rereads the day's talks, sees patience run out, and gets ""You what?"" to muddle.",,,,
-building list,X2.11c,a talk card for each of the twenty-three who live there by then,2,2.5c,rules,,,,,,,,
+building list,X2.11c,a talk card for each of the twenty-three who live there by then,2,2.5c,rules,,,,Fails when any of the twenty-three living there has no talk card.,,,,
 building list,Y2.11,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,,,,,,trying it and mending: part of every step
 building list,G21,"Places beyond the map stay off it, by letters and addresses; stage-1 touch: S20 via cited part; stage 1 only t",5,5.9,places and things,,,"Stamps 22p and 17p, November 1990 (unverified)",,,,,
 building list,6.1.3,The belief line,1,1.1f,screens and comfort,,,,"He sees a low line, within 3 seconds of Frank learning something, saying what he now believes and why.",,,,
@@ -938,15 +938,15 @@ building list,AX-06,"Menu usability (large stationary targets, back goes one lev
 building list,AX-07,"Save thumbnails, rotating autosaves and never losing the only save (slots and autosave are already in the desc",8,8.1,screens and comfort,,,GTA VI 15 slots,,,,,
 building list,AX-09,Screen narration of menus,8,8.1,screens and comfort,,,XAG 106,,,,,
 building list,AX-10,"Pause and focus safety (pause on losing focus, alt-tab safe)",1,1.3c,screens and comfort,,,,He sees the game paused and intact after switching to another window in mid-walk and back.,,,,
-building list,D26,Play settings,8,8.1,people and words,,,,,,,,
+building list,D26,Play settings,8,8.1,people and words,,,,"He sees a settings screen and changes display, input, narration and access options there.",,,,
 building list,INV-19,Ledger texts,1,,people and words,,,,,,,,exists; comes before a player with 3.3
 building list,R08,"The cause is said for the whole game (changes stages 1, 2, 3)",1,,rules,,,,,,,,a rule every piece obeys; a nightly check or reader holds it (1.1c)
 building list,data/paper-map.svg,"The lead's folded paper map, places hidden until known; Complete; marks crowd on Quay Street when all known",3,,rules,,,,,,,,exists; comes before a player with 3.3
 building list,data/ledger-texts.json,"116 act kinds with truth and the lead's wording, 7 slots, signs, Day book, 31 belief lines, job steps; Complet",1,,rules,,,,,,,,exists; comes before a player with 3.3
-building list,data/ui-text.json,"About 200 prompts with applies_to, 50 key and pad actions, menus, save slots, hints, AI notice, privacy, acces",8,8.1,rules,,,,,,,,
+building list,data/ui-text.json,"About 200 prompts with applies_to, 50 key and pad actions, menus, save slots, hints, AI notice, privacy, acces",8,8.1,rules,,,,"Fails when any of the 23 open points remains, or the FOV slider named in the text is missing.",,,,
 building list,6.2.8,Claims about secrets (Ledger L7),3,3.3,screens and comfort,,,"Claims about secrets succeed or fail by fit, source and hearer's nerve.",,,,,
 building list,Z2.12,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
-building list,X2.12b,"map, fare book, letters, the paper and signs in their finished look, the map first",3,3.3,rules,,,,,,,,
+building list,X2.12b,"map, fare book, letters, the paper and signs in their finished look, the map first",3,3.3,rules,,,,"He sees the map in its finished 1990 look, and the fare book, letters, paper and signs match it.",,,,
 building list,Y2.12,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,,,,,,trying it and mending: part of every step
 building list,4.1.1,Quay Street,1,stands,places and things,,,,"He sees Frank walk 48 metres of Quay Street past a six-bay parade, west shops, terraces and two lamps.",,,,
 building list,4.4,Props and street furniture,6,6.1,places and things,,,Dated 1988 to 1992 photographs,,,,,
@@ -954,12 +954,12 @@ building list,4.9,1990 detail,6,6.1,places and things,,,Dated 1975 to 1995 photo
 building list,5.3.2,Materials and grime,1,1.3b,places and things,,,,"He sees the glass Frank broke still lying there later, until somebody sweeps or mends it.",,,,
 building list,5.3.4,Shop glass and windows,9,,,,,,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,5.5.3,Street beds and states,1,1.3b,talk and sound,,,,"He hears the street grow quieter as night comes, with the church bell and the ferry horn carrying.",,,,
-building list,INV-29,Sounds,6,6.13,people and words,,,,,,,,
+building list,INV-29,Sounds,6,6.13,people and words,,,,"He hears the street's sound change with the hour, the weather and the ground under his feet.",,,,
 building list,data/sounds.json,"97 manifest files and 16 step files (117 sounds), mixes, footsteps, reverb for eight room kinds, Cutter FM rad",1,,rules,,,,,,,,exists; comes before a player with 1.3b
 building list,Z2.13,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y2.13,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,,,,,,trying it and mending: part of every step
 building list,2.1.4,Weather and hour change who is out,1,1.3b,rules,,,,"He sees rain empty the street as Frank walks, the few still out crowding under shelter.",,,,
-building list,4.7,Day and night,1,1.3b,places and things,,,,He sees dusk fall on the street as lamps switch on into pools and windows light up.,,,,
+building list,4.7,Day and night,1,1.3b,places and things,,,,"He sees dusk fall as lamps and windows come on by themselves, and on Friday the shadows move between noon and four.",6.1,,,
 building list,4.8,Weather,1,1.3b,places and things,,,,"He sees drizzle start, the ground darken and shine, and people thin out.",2.6,,,
 building list,5.3.3,Wet street,1,1.3b,places and things,,,,He sees the wet dark road mirror the sky and brighten when a low sun breaks through after rain.,,,,
 building list,5.4.1,Day exposure and sky,1,1.3b,places and things,,,,"He hears the radio forecast a bright spell, then sees low sun break a dull grey day.",,,,
@@ -974,7 +974,7 @@ building list,5.12.6,Soft shadows for a third-person lead,1,1.3b,bodies,,,,He se
 building list,5.12.8,"Air with depth, and lamp light in it at night",1,1.3b,bodies,,,,"He sees the far end of the street fade gently and lamps light the air, never a fog bank.",,,,
 building list,Z2.14,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
 building list,X2.14c,"the bright spell after rain, and the three pictures the look is judged by: grey day, bright spell, night",1,1.3b,rules,,,,"He sees a grey day, a bright spell after rain and a night on Quay Street, each plainly different, the wet road shining.",,,,
-building list,1.2.1+2,"wet roads that slip, a cold start, an engine that ticks as it cools",2,2.1b,contests,,,,,,,,
+building list,1.2.1+2,"wet roads that slip, a cold start, an engine that ticks as it cools",2,2.1b,contests,,,,"He sees the car slide on a wet road, and hears a cold start and the engine ticking as it cools.",,,,
 building list,Y2.14,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,,,,,,trying it and mending: part of every step
 building list,4.10,Pubs without drink and the closed school,6,6.2,places and things,,,Sees pubs without drink and a closed school; no gambling or children.,,,,,
 building list,5.3.1,Building kits,9,,,,,,,,,,Unreal's own or feeds it (see the part of the same name)
@@ -985,32 +985,32 @@ building list,4.3.2,The flat above,3,3.7,places and things,,,"Hook sheet, KCD2",
 building list,4.3.4,Homes,6,6.2,places and things,2,,"Hook sheet, KCD2",,,,,
 building list,4.3.5,Iveson's yard and hut,6,6.2,places and things,,,"Hook sheet, KCD2",,,,,
 building list,4.3.6,The chapel and hall,6,6.3,places and things,,,"Hook sheet, KCD2",,,,,
-building list,INV-24,Enterable rooms,6,6.2,places and things,,,,,,,,
-building list,X2.16a,"homes, flat, chapel, hall, doctor, barber, clubs, Wayne's pawn, second-hand shop",6,6.2,places and things,,,,,,,,
+building list,INV-24,Enterable rooms,6,6.2,places and things,,,,"He sees a room counted as open, turns the handle and walks into a furnished space.",,,,
+building list,X2.16a,"homes, flat, chapel, hall, doctor, barber, clubs, Wayne's pawn, second-hand shop",6,6.2,places and things,,,,"He sees inside the doctor's, the barber's, the chapel and Wayne's pawn, each fitted out for its use.",,,,
 building list,Z2.16,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y2.16,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,,,,,,trying it and mending: part of every step
 building list,4.2.2,"Old Basin, fish dock, cold stores",6,6.8,places and things,,,"Hook sheet, KCD2",,,,,
 building list,4.2.3,"Dock gate, customs, Harbour Board",6,6.2,places and things,,,CEMA 1979; Dock Work Act 1989,,,,,
-building list,X2.17a,"garage, net loft, Harbour Board, cold store, warehouse offices",6,6.2,places and things,,,,,,,,
+building list,X2.17a,"garage, net loft, Harbour Board, cold store, warehouse offices",6,6.2,places and things,,,,"He sees inside the garage, net loft, Harbour Board, cold store and warehouse offices as he walks in.",,,,
 building list,Z2.17,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y2.17,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,,,,,,trying it and mending: part of every step
 building list,5.2.4,Faces and mouths,9,,,1,,,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,5.2.9,Live-talk faces,9,,,2,,,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,5.5.7,The mix,1,1.3b,talk and sound,,,,He hears street noise drop when someone talks to Frank.,8.1,,,
-building list,X2.18a,"a voice for each of the twenty-five, and mouths that fit",2,2.5b,places and things,,,,,,,,
-building list,X2.18c,the fares speak,6,6.9,places and things,,,,,,,,
+building list,X2.18a,"a voice for each of the twenty-five, and mouths that fit",2,2.5b,places and things,,,,"He hears each of the twenty-five speak in a voice, and sees the mouth move with the words.",,,,
+building list,X2.18c,the fares speak,6,6.9,places and things,,,,He hears the fare in the back speak aloud as the words are shown.,,,,
 building list,Z2.18,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y2.18,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,,,,,,trying it and mending: part of every step
 building list,8.10,Collision and physics,1,1.1c,screens and comfort,,,,"He sees Frank shove through a crowded doorway with nothing passing through anything, nobody stuck and nobody launched.",,,,
 building list,8.1.1,"Frame, memory and crowd budget",9,,,,,,,,,,Unreal's own or feeds it (see the part of the same name)
-building list,X2.19a,"four strangers play a free day, what two of them name is mended; 60 pictures a second everywhere",2,2.10,places and things,,,,,,,,
-building list,X2.19b,"the 126 small basics of the checklist, run once: camera in narrow rooms, a pad pulled out, a save that cannot ",8,8.1,the whole,,,,,,,,
+building list,X2.19a,"four strangers play a free day, what two of them name is mended; 60 pictures a second everywhere",2,2.10,places and things,,,,"Fails when four strangers have not played a free day, a fault two name remains, or any place drops below 60 frames a second.",,,,
+building list,X2.19b,"the 126 small basics of the checklist, run once: camera in narrow rooms, a pad pulled out, a save that cannot ",8,8.1,the whole,,,,"Fails when any of the 126 basics is unrun, such as a pulled-out pad or a door blocked by a body.",,,,
 building list,Y2.19,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,,,,,,trying it and mending: part of every step
-building list,X2.20a,seven more regulars of Quay Street,3,3.16,places and things,,,,,,,,
-building list,X2.20b,their routines walked and their own lines spoken as text,3,3.16,places and things,,,,,,,,
+building list,X2.20a,seven more regulars of Quay Street,3,3.16,places and things,,,,He sees seven new regulars about Quay Street.,,,,
+building list,X2.20b,their routines walked and their own lines spoken as text,3,3.16,places and things,,,,He sees a new regular of Quay Street walk a daily routine and reads their own line as text.,,,,
 building list,Y2.20,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,,,,,,trying it and mending: part of every step
-building list,X2.15b,thirteen more who live there,6,6.3,places and things,,,,,,,,
-building list,X2.21b,"their routines, homes and names on the doors",6,6.3,places and things,,,,,,,,
+building list,X2.15b,thirteen more who live there,6,6.3,places and things,,,,He sees thirteen more residents come and go from their own homes.,,,,
+building list,X2.21b,"their routines, homes and names on the doors",6,6.3,places and things,,,,"He sees a resident's name on a door, and later watches that resident let themselves in there.",,,,
 building list,Y2.21,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,,,,,,trying it and mending: part of every step
 building list,CS-08,"Grabs, holds and the ground",2,2.2b,contests,,,"KCD2 clinch, Sleeping Dogs grapples",,,,,
 building list,5.2.7,Clip sourcing and cleanup,9,,,,,,,,,,Unreal's own or feeds it (see the part of the same name)
@@ -1022,11 +1022,11 @@ building list,1.2.9,"Repairs, plates and paint",2,2.1b,contests,,,1990 Police Na
 building list,1.2.10,Taking a parked car,2,2.1a,contests,,,GTA VI two ways in (lead),,,,,
 building list,GV-01,"The boot, seen",2,2.3c,contests,,,GTA VI yardstick,,,,,
 building list,4.6.1,Car designs,2,2.1b,places and things,,,Makes-free silhouette check,,,,,
-building list,GV8,"cars with alarms or steering locks harder to take (candidate for its owning pass, DESIGN-QUEUE item 3)",2,2.1a,contests,,,,,,,,
+building list,GV8,"cars with alarms or steering locks harder to take (candidate for its owning pass, DESIGN-QUEUE item 3)",2,2.1a,contests,,,,"He sees a car with an alarm or steering lock hold him up longer, or sound off, as he takes it.",,,,
 building list,data/vehicles.json,"5 fictional makes, 11 models, 8 colours, firm fleet (18), other firm (10), patrol cars, special vehicles; Comp",2,,rules,,,,,,,,exists; comes before a player with 2.1b
-building list,X3.2a,five parked makes can be driven (their owners' walk to report is 2.5.1's),2,2.1b,people and words,,,,,,,,
+building list,X3.2a,five parked makes can be driven (their owners' walk to report is 2.5.1's),2,2.1b,people and words,,,,"Fails when any of the five parked makes cannot be entered, started and driven.",,,,
 building list,Z3.2,trying it with fresh players and mending what they name,5,,mending,,,,,,,,trying it and mending: part of every step
-building list,X3.2b,a moving car stopped by standing in its way; a ride hidden in the back of a van,2,2.1b,people and words,,,,,,,,
+building list,X3.2b,a moving car stopped by standing in its way; a ride hidden in the back of a van,2,2.1b,people and words,,,,"He sees a moving car pull up as he stands in its way, and later rides hidden in a van's back.",,,,
 building list,Y3.2,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",5,,mending,,,,,,,,trying it and mending: part of every step
 building list,GV-03,The passenger who knows the way,3,3.3,contests,,,GTA VI yardstick; 1 line per 20 s of chase,,,,,
 building list,FIT-G2,Car speeds and the stop band,2,2.1d,contests,,,1990 30 mph limit; 420 m straights,,,,,
@@ -1039,20 +1039,20 @@ building list,DP5-C02,Chase length on the Hook's loops,2,2.1c,contests,,,Sheet's
 building list,DP5-C03,The search after a chase is lost,2,2.1c,contests,,,GTA VI heat median 47 s; RDR2 70.5 s,,,,,
 building list,2.6.7,Traffic police and stops,2,2.1d,rules,,,30 mph town,,,,,
 building list,RT2-16,Police memory and arrest hours for road deeds,4,4.1,rules,,,Officers remember plates and descriptions; hot cars stopped; set arrest hours,,,,,
-building list,INV-26,Cars,2,2.1b,places and things,,,,,,,,
-building list,GV3,"a small bump between cars turning into a row at the roadside (candidate for its owning pass, DESIGN-QUEUE item",2,2.1d,contests,,,,,,,,
+building list,INV-26,Cars,2,2.1b,places and things,,,,He sees several different makes of car parked and passing on the roads.,,,,
+building list,GV3,"a small bump between cars turning into a row at the roadside (candidate for its owning pass, DESIGN-QUEUE item",2,2.1d,contests,,,,He sees the other driver get out after a gentle bump and start a row at the roadside.,,,,
 building list,Z3.3,trying it with fresh players and mending what they name,5,,mending,,,,,,,,trying it and mending: part of every step
-building list,1.2.2+2,the look behind from the wheel,2,2.1b,contests,,,,,,,,
+building list,1.2.2+2,the look behind from the wheel,2,2.1b,contests,,,,He sees the road behind when he presses the look-behind control at the wheel.,,,,
 building list,Y3.3,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",5,,mending,,,,,,,,trying it and mending: part of every step
-building list,S20,"A car hurts, never kills",2,2.1b,contests,,,,,,,,
+building list,S20,"A car hurts, never kills",2,2.1b,contests,,,,"He sees somebody struck by his car fall hurt, and later sees them alive and marked by it.",,,,
 building list,1.2.5,Cars and people,2,2.1b,contests,,,"Road Traffic Act 1988 ss.2, 3, 170",,,,,
 building list,FIT-F05,How often the one-hit wreck happens in ordinary driving,2,2.1b,contests,,,Nothing seen directly: bots check ordinary driving under 30 mph wrecks the car under once an hour.,,,,,
 building list,FIT-P04,The struck person's fall,2,2.1b,contests,,,"A struck person staggers, sits up or lies still up to 20 s then moves; never flung or dead.",,,,,
 building list,2.18,Ambulance and the hospital,2,2.2c,rules,,,real 1990 ambulance (10 game minutes),,,,,
-building list,X3.4a,running somebody down becomes a deed that people remember,2,2.8,people and words,,,,,,,,
+building list,X3.4a,running somebody down becomes a deed that people remember,2,2.8,people and words,,,,"He hears people mention it, and sees them wary of him, the day after he runs somebody down.",,,,
 building list,Z3.4,trying it with fresh players and mending what they name,5,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y3.4,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",5,,mending,,,,,,,,trying it and mending: part of every step
-building list,S19,"A taken car, a police car and a chase",2,2.1d,contests,,,,,,,,
+building list,S19,"A taken car, a police car and a chase",2,2.1d,contests,,,,He sees a police car give chase when he drives past it in a taken car.,,,,
 building list,1.1.8,Vaulting low walls and fences,2,2.3d,bodies,,,Sleeping Dogs run key also vaults,,,,,
 building list,FIT-G4,"Frank's, the constables' and the runner's speeds",2,2.2e,contests,,,Sleeping Dogs sprint 5.5 m/s (one game),,,,,
 building list,CS-28,Edges a player will try,2,2.2a,contests,,,Saves keep chases and heat; no fighting on moving things; no animal harmed; cars never kill.,,,,,
@@ -1085,27 +1085,27 @@ building list,GV-06,How a deed is told: restraint and cruelty,2,2.7,bodies,,,GTA
 building list,5.9,Effects,1,1.3b,places and things,,,,He sees blood from a fight stay on Frank's coat for the rest of the evening.,2.8,,,
 building list,7.9,Failure without reload,3,3.11,the whole,,,"Beaten or arrested, loses hours and money, never the game",,,,,
 building list,AX-03,"Motion and comfort settings (shake, bob, blur, field of view, background movement)",8,8.1,screens and comfort,,,XAG 117,,,,,
-building list,CS-00,The chance rule (his pick A),2,2.2a,contests,,,,,,,,
-building list,CS-01,One fight model for everyone,2,2.2a,contests,,,,,,,,
-building list,CS-02,Actions,2,2.2a,contests,,,,,,,,
-building list,CS-03,Feel,2,2.2a,contests,,,,,,,,
-building list,CS-04,Wind and states,2,2.2a,contests,,,,,,,,
-building list,CS-05,The body rule,2,2.2a,contests,,,,,,,,
-building list,CS-09,The temper in a fight,2,2.2a,contests,,,,,,,,
-building list,CS-10,Talk in a confrontation,2,2.4b,contests,,,,,,,,
-building list,CS-14,"How a confrontation ends, and the quiet after",2,2.2a,contests,,,,,,,,
-building list,CS-15,Frank losing,2,2.2b,contests,,,,,,,,
+building list,CS-00,The chance rule (his pick A),2,2.2a,contests,,,,"Fails when the same blow, seed and situation give different results, or a chance outcome ignores the rule he picked (A).",,,,
+building list,CS-01,One fight model for everyone,2,2.2a,contests,,,,Fails when Frank and any other fighter are resolved by different rules.,,,,
+building list,CS-02,Actions,2,2.2a,contests,,,,He sees Frank carry out each listed fight action when he presses its button.,,,,
+building list,CS-03,Feel,2,2.2a,contests,,,,He sees the other man flinch and hears a thud as his punch lands.,,,,
+building list,CS-04,Wind and states,2,2.2a,contests,,,,"He sees Frank slow, breathe hard and stagger after swinging without pause.",,,,
+building list,CS-05,The body rule,2,2.2a,contests,,,,"He sees a downed man's body stay lying whole on the ground, against the wall where it fell.",,,,
+building list,CS-09,The temper in a fight,2,2.2a,contests,,,,"He sees a hot-tempered man swing first and fight on, where a timid one backs off.",,,,
+building list,CS-10,Talk in a confrontation,2,2.4b,contests,,,,"He sees a man ready to fight, speaks to him, and the words cool him or set him off.",,,,
+building list,CS-14,"How a confrontation ends, and the quiet after",2,2.2a,contests,,,,"He sees the street go quiet after a fight, people stare, and somebody help the loser up.",,,,
+building list,CS-15,Frank losing,2,2.2b,contests,,,,"He sees Frank come round after losing, something taken from him, and later hears people speak of it.",,,,
 building list,CS-17,How the street reads a fight,2,2.7,contests,,,"Hears how he fought come back in talk; manner changes reading, service, fear and the paper.",,,,,
 building list,G19,"One body and deed table for every harm, to people and things; stage-1 touch: S08 first fight (cited parts S05/",2,2.8,rules,,,"Every blow, takedown, drowning, vehicle strike and damaged thing shows its effect and is remembered until healed or mended.",,,,,
-building list,GV1,"hearing a shout or scuffle and going to find it (candidate for its owning pass, DESIGN-QUEUE item 3)",2,2.8,places and things,,,,,,,,
+building list,GV1,"hearing a shout or scuffle and going to find it (candidate for its owning pass, DESIGN-QUEUE item 3)",2,2.8,places and things,,,,He hears a shout or scuffle round the corner and sees people walk over to find it.,,,,
 building list,combat/COMBAT-SYSTEM.md,"CS-01 to CS-30, body zones, weapons, stealth, consequences; replaces named blueprint parts; Complete on paper;",1,,contests,,,,,,,,"exists; a tool or a paper, nothing for a player"
 building list,combat/SIM/combat_sim.py,Seeded Python fight and stealth simulator; reproduces results.json byte for byte (about 25 s); carefully-playe,1,,contests,,,,,,,,"exists; a tool or a paper, nothing for a player"
 building list,"combat/CENSUS.md, CENSUS-BLIND.md, census-work/, RESEARCH.md, rev1-work/, tests-work/, TESTS.md, REVISION-1.md, METHOD.md, RULINGS-TO-REVISIT.md, SUMMARY.md","The 30 question census against GTA, RDR2 and KCD2 (miss rate 19%, target 5% missed), research on law and wound",1,,contests,,,,,,,,"exists; a tool or a paper, nothing for a player"
 building list,6.11.4,The fight ring,2,2.10,screens and comfort,,,"Simulator results.json, within 5 points",,,,,
 building list,Z3.6,trying it with fresh players and mending what they name,5,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y3.6,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",5,,mending,,,,,,,,trying it and mending: part of every step
-building list,N04,Searching a downed man,2,2.2b,contests,,,,,,,,
-building list,N07,"Where the blow lands, and the seed",2,2.2a,contests,,,,,,,,
+building list,N04,Searching a downed man,2,2.2b,contests,,,,"He sees himself kneel by a downed man, go through his pockets and take what is there.",,,,
+building list,N07,"Where the blow lands, and the seed",2,2.2a,contests,,,,"Fails when a blow to the head and one to the body have the same effect, or replaying a seed changes the result.",,,,
 building list,1.3.5,The street as a weapon,2,2.2a,contests,,,Sleeping Dogs environment moves,,,,,
 building list,1.3.6,Things to hand and carried weapons,2,2.2a,contests,,,Simulator: knife wins 99% against unarmed man,,,,,
 building list,1.3.12,Fighter types,2,2.2a,contests,,,"Meets different fighter kinds (boxer, brawler, big man, knife, wiry) with outfit habits.",,,,,
@@ -1118,9 +1118,9 @@ building list,CS-34,Can-yous beyond the big three,2,2.2a,contests,,,"KCD2, RDR2,
 building list,CS-35,Lines the outside questions asked for,2,2.2a,contests,,,"Thrown things, falls, car doors and collar grabs have set effects.",,,,,
 building list,FIT-P17,At least five kinds of fighter,2,2.2a,contests,,,"Meets at least five fighter kinds, mix never repeated back to back.",,,,,
 building list,FIT-P18,Two against one stays deadly,2,2.2a,contests,,,"Simulator 44,000 fights: 29%",,,,,
-building list,CS-06,Weapons as data,2,2.2a,contests,,,,,,,,
-building list,CS-07,The street as a weapon,2,2.2a,contests,,,,,,,,
-building list,CS-11,"Several men, crews and tactics",5,5.2,contests,,,,,,,,
+building list,CS-06,Weapons as data,2,2.2a,contests,,,,Fails when a weapon's reach and damage cannot be changed in a data table without changing code.,,,,
+building list,CS-07,The street as a weapon,2,2.2a,contests,,,,"He sees the other man driven into a wall, kerb or parked car and hurt by it.",,,,
+building list,CS-11,"Several men, crews and tactics",5,5.2,contests,,,,He sees several men spread out round him and come at him together as a crew.,,,,
 building list,CS-29,Smaller fight rules the census asked for,2,2.2a,contests,,,"One-line rules: cover, buying weapons, worn tunic, pocket lifting, one camera, gossip cooling.",,,,,
 building list,CS-30,Rules the second blind check asked for,2,2.2a,contests,,,"One-line rules: no action queue, grit and groin kicks, held men talk, orders, funerals, waiting deeds.",,,,,
 building list,CS-31,What each part of the body does,2,2.2a,contests,,,Two Swedish gunshot series,,,,,
@@ -1132,9 +1132,9 @@ building list,G32,"Difficulty rises by stakes and circumstance, never by levels;
 building list,SM-05,SM-05 The bench talks,1,1.1f,rules,,,,"He hears two old men on the bench discuss last night's beating, and fall quiet within 4 metres.",2.2a,,,
 building list,Z3.7,trying it with fresh players and mending what they name,5,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y3.7,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",5,,mending,,,,,,,,trying it and mending: part of every step
-building list,S13,An unseen deed is found,2,2.8,contests,,,,,,,,
-building list,S16,"Fists, the ladder and the street as a weapon",2,2.2a,contests,,,,,,,,
-building list,S17,"Beaten, marked and mended",2,2.2c,contests,,,,,,,,
+building list,S13,An unseen deed is found,2,2.8,contests,,,,"He hears that a deed nobody saw him do, such as a forced door, has been found.",,,,
+building list,S16,"Fists, the ladder and the street as a weapon",2,2.2a,contests,,,,"He sees himself go from fists to a picked-up weapon, or use the street against his man.",,,,
+building list,S17,"Beaten, marked and mended",2,2.2c,contests,,,,"He sees his face marked the morning after a beating, and the mark fade over the days.",,,,
 building list,CS-20,Revenge and the man who comes back,2,2.2d,contests,,,"Simulator: 3 in 10 revenge, 1 in 12 report",,,,,
 building list,1.3.11,Marks that last,2,2.2a,contests,,,MEM-04,,,,,
 building list,CS-27,The inquiry into a death that is not a constable's,2,2.2c,contests,,,"A death or missing man opens a CID inquiry with statements, post-mortem and linked cases; unsolved without proof.",,,,,
@@ -1145,15 +1145,15 @@ building list,WI-P15,Beaten again and again,2,2.2a,contests,,,A third beating in
 building list,2.16,"Death, bodies and the missing",2,2.2c,rules,,,Killings are permanent; missing people are asked after and the streets empty,,,,,
 building list,WI-P11,The hospital as a scene,2,2.2c,rules,,,Visit a patient in a short talk scene; violence there is witnessed,,,,,
 building list,4.2.4,The water's edge,3,3.7,places and things,,,Cannot walk or drive into water; men put in climb out; unconscious drown.,,,,,
-building list,D06,Drowning an unconscious man in the dock,2,2.2c,people and words,,,,,,,,
-building list,D07,Cold as a killing,2,2.2c,people and words,,,,,,,,
-building list,CS-18,Injuries and their days,2,2.2c,contests,,,,,,,,
+building list,D06,Drowning an unconscious man in the dock,2,2.2c,people and words,,,,"He sees an unconscious man he puts in the dock drown, and later hears of the death.",,,,
+building list,D07,Cold as a killing,2,2.2c,people and words,,,,He hears that the man he left unconscious on a freezing night was found dead of cold.,,,,
+building list,CS-18,Injuries and their days,2,2.2c,contests,,,,He sees a man whose arm he broke still nursing it two days later.,,,,
 building list,CS-20,Revenge and the man who comes back,2,2.2d,contests,,,"Simulator: 3 in 10 revenge, 1 in 12 report",,,,,
 building list,CS-27,The inquiry into a death that is not a constable's,2,2.2c,contests,,,"A death or missing man opens a CID inquiry with statements, post-mortem and linked cases; unsolved without proof.",,,,,
 building list,Z3.8,trying it with fresh players and mending what they name,5,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y3.8,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",5,,mending,,,,,,,,trying it and mending: part of every step
-building list,S15,Tails on foot and by car,2,2.3d,contests,,,,,,,,
-building list,S18,"Moving, hiding and being seen",2,2.3a,contests,,,,,,,,
+building list,S15,Tails on foot and by car,2,2.3d,contests,,,,"He sees a man he follows too closely, on foot or by car, look back and try to lose him.",,,,
+building list,S18,"Moving, hiding and being seen",2,2.3a,contests,,,,"He sees a passer-by miss him crouched in shadow, then spot him at once under a lamp.",,,,
 building list,1.1.5,Hiding and keeping out of sight,2,2.3a,bodies,,,"Simulator: dark doorway approach 58% put out, 13% spotted",,,,,
 building list,1.1.6,Tailing on foot,2,2.3d,bodies,,,Tails a target who looks back every 20 to 40 s; doubt shows before being made; losing sight is not failure.,,,,,
 building list,1.1.7,Stopping and blending in,2,2.3d,bodies,,,Catalogue: seen in 3 games,,,,,
@@ -1171,8 +1171,8 @@ building list,6.11.5,The stealth yard,2,2.10,screens and comfort,,,Simulator fig
 building list,Z3.9,trying it with fresh players and mending what they name,5,,mending,,,,,,,,trying it and mending: part of every step
 building list,1.1.1+2,"crouch, the slow walk, backing away",1,1.2a,bodies,,,,"He does a crouch, a slow walk and a backing step on the pad, and sees Frank's feet move without sliding.",,,,
 building list,Y3.9,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",5,,mending,,,,,,,,trying it and mending: part of every step
-building list,S12,Break-ins three ways,2,2.3a,contests,,,,,,,,
-building list,S14,Lifts and the fence,2,2.4a,contests,,,,,,,,
+building list,S12,Break-ins three ways,2,2.3a,contests,,,,Fails when a building offers fewer than three ways to break in.,,,,
+building list,S14,Lifts and the fence,2,2.4a,contests,,,,He sees a fence take a lifted item off him and pay for it.,,,,
 building list,1.4.4,Give-aways and the coat,2,2.8,contests,,,RDR2 recognises coat not face,,,,,
 building list,1.6.1,Getting in,2,2.3a,contests,1,,1982 alarm code of practice,,,,,
 building list,1.6.2,Searching and taking,2,2.3c,contests,,,"Searches drawers, desks, safes and downed people in set seconds, noisily; takes things that can be found on him.",,,,,
@@ -1191,33 +1191,33 @@ building list,GV-04,Places stay open,6,6.2,places and things,,,GTA VI yardstick,
 building list,FIT-P34,At least 24 rooms open,6,6.2,places and things,,,DENSE-02: no 40 m without a door to a person,,,,,
 building list,FIT-P52,What an ordinary drawer holds,2,2.3c,places and things,,,"Finds small ordinary things in drawers, nothing over 2 pounds.",,,,,
 building list,4.11.1,Yard dogs,6,6.7,places and things,,,A yard dog barks and draws the owner; food quiets it; no harm possible.,,,,,
-building list,D12,Lifting from a pocket and planting,2,2.4b,people and words,,,,,,,,
-building list,D25,Listening devices,4,4.1,people and words,,,,,,,,
+building list,D12,Lifting from a pocket and planting,2,2.4b,people and words,,,,"He sees his hand go into a man's pocket and take something out, or slip something in.",,,,
+building list,D25,Listening devices,4,4.1,people and words,,,,"Fails when no 1990 listening device can be placed, or what it records never enters a case as evidence.",,,,
 building list,G13,"Objects carry owners and facts, and are found; stage-1 touch: S02-S05 carried parcel and fare book; S06 it com",1,1.1a,places and things,,,,"He sees Frank drop something, and the finder later keeps it or brings it back to him.",,,,
 building list,G14,"Doors, locks, hiding places and set routes as one system; stage-1 touch: S01 map; S05 dark route and yard door",2,2.3a,places and things,1,,"Frank opens, locks, fastens and forces doors and safes, hides things or himself, climbs marked places; others replan and search.",,,,,
-building list,GV6,"forcing a safe fast and loud against opening it slowly (candidate for its owning pass, DESIGN-QUEUE item 3)",2,2.3c,contests,,,,,,,,
-building list,GV7,"a haul limited by what a boot or van holds (candidate for its owning pass, DESIGN-QUEUE item 3)",2,2.3c,rules,,,,,,,,
-building list,SM-01,SM-01 The coat,2,2.8,rules,,,,,,,,
+building list,GV6,"forcing a safe fast and loud against opening it slowly (candidate for its owning pass, DESIGN-QUEUE item 3)",2,2.3c,contests,,,,"He sees a safe forced fast make a din that turns heads, while opening it slowly stays quiet.",,,,
+building list,GV7,"a haul limited by what a boot or van holds (candidate for its owning pass, DESIGN-QUEUE item 3)",2,2.3c,rules,,,,"He sees a full boot or van refuse one more item, and must leave the rest behind.",,,,
+building list,SM-01,SM-01 The coat,2,2.8,rules,,,,He sees people who were told of a man in his old coat pass him by once he changes it.,,,,
 building list,Z3.10,trying it with fresh players and mending what they name,5,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y3.10,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",5,,mending,,,,,,,,trying it and mending: part of every step
-building list,N08,The constable's kit and the tunic,4,4.4,people and words,,,,,,,,
-building list,N09,Fire,5,5.5,people and words,,,,,,,,
-building list,N10,Holding a man overnight,2,2.2b,people and words,,,,,,,,
+building list,N08,The constable's kit and the tunic,4,4.4,people and words,,,,"He sees the constable in tunic and helmet with kit, and takes pieces of it from a downed one.",,,,
+building list,N09,Fire,5,5.5,people and words,,,,"He sees a fire he set spread, and next day sees the burnt place still there.",,,,
+building list,N10,Holding a man overnight,2,2.2b,people and words,,,,"He sees the man he locked in overnight still there in the morning, the worse for it.",,,,
 building list,CS-22,Fire,5,5.5,contests,,,"Sets fire that spreads, draws crowd and brigade and can kill; arson read as grave.",,,,,
-building list,D01,Held man walked past watchers,2,2.2b,people and words,,,,,,,,
-building list,D13,Wearing a police uniform,4,4.4,people and words,,,,,,,,
+building list,D01,Held man walked past watchers,2,2.2b,people and words,,,,"He sees onlookers stare as he walks a held man past, and later hears it talked about.",,,,
+building list,D13,Wearing a police uniform,4,4.4,people and words,,,,He sees people react to him as a policeman while he walks the street in the uniform.,,,,
 building list,CS-22,Fire,5,5.5,contests,,,"Sets fire that spreads, draws crowd and brigade and can kill; arson read as grave.",,,,,
 building list,CS-HO,Hand-over to the people pass,2,,contests,,,,,,,,"a hand-over of papers, done"
 building list,G17,"Holding a person as one state; stage-1 touch: none in stage 1 (cited only by CS-19, GV-01; first S10 to S12 ju",2,2.2b,rules,,,Taking of Hostages Act 1982 s.1,,,,,
 building list,G18,"Fire as one spreading, witnessed, investigated deed; stage-1 touch: none in stage 1; first S10 and S13",5,5.5,rules,,,"1958 fire cover standards (B: one appliance in 5 min, second in 8); F.R. Notes 694, 866, 882",,,,,
 building list,Z3.11,trying it with fresh players and mending what they name,5,,mending,,,,,,,,trying it and mending: part of every step
-building list,X3.11b,"what a fire brings to look at: the engine, its crew, a burnt and a boarded house",5,5.5,people and words,,,,,,,,
+building list,X3.11b,"what a fire brings to look at: the engine, its crew, a burnt and a boarded house",5,5.5,people and words,,,,"He sees the fire engine and crew come to a fire, and afterwards a burnt and boarded house.",,,,
 building list,1.6.8+2,"what each thing can do: nail shut, cut a tyre, a rope or a wire, wipe a handle, a crowbar, a camera",1,1.2a,contests,,,,"He does a wipe of a door handle he touched, using the named prompt on it.",2.3a,,,
-building list,1.6.14+2,"chalk and paint, a door fastened, a sign pulled down, and what it says to whom",2,2.4c,contests,,,,,,,,
+building list,1.6.14+2,"chalk and paint, a door fastened, a sign pulled down, and what it says to whom",2,2.4c,contests,,,,"He sees somebody stop at his chalk mark, fastened door or pulled-down sign and take its meaning.",,,,
 building list,Y3.11,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",5,,mending,,,,,,,,trying it and mending: part of every step
 building list,1.3.10,Firearms,5,5.3,contests,,,"GTA V, RDR2, RDR Online rate 2.0/s, reload 2.7 s",,,,,
 building list,RT-10,Firearms as a verb,5,5.3,contests,,,Footage-measured draw and aim timings,,,,,
-building list,CS-23,"Guns, when they come",5,5.3,contests,,,,,,,,
+building list,CS-23,"Guns, when they come",5,5.3,contests,,,,"He sees a gun come into his hands only late, fires once, and the weeks after turn on it.",,,,
 building list,6.11.6,The gun range,5,5.4,contests,,,Simulator gun table,,,,,
 building list,CS-36,The armed man's choice,5,5.4,contests,,,RAND 2008 NYPD hit rates,,,,,
 building list,CS-37,"Cover, by what it is made of",5,5.4,contests,,,Ballistics sources 2005 to 2022,,,,,
@@ -1239,20 +1239,20 @@ building list,CLK-04,Job windows against the walk to them,3,3.11,the whole,,,"Wi
 building list,CLK-05,The evening and the shop day,1,1.1c,the whole,,,,"Fails when the evening is not 12 real minutes, the shop day not 17, or dark not 28 of 48.",,,,
 building list,CLK-06,Calendar and acts,1,1.1c,the whole,,,,Fails when the calendar does not start on 15 October 1990.,7.2,,,
 building list,CLK-07,"Weekly rhythms (rent, cooling, rival rungs)",3,3.11,the whole,,,"Rent Fridays, dial cools, a rival rung a week, talk fades",,,,,
-building list,INV-14,Scene lines,7,7.2,people and words,,,,,,,,
+building list,INV-14,Scene lines,7,7.2,people and words,,,,Fails when any of the about thirty-three scenes has no written lines.,,,,
 building list,G22,"Story beats read what already happened, with fallbacks; stage-1 touch: S04 the ask (Ron and Sheila cannot be d",3,3.15,people and words,,,"Story beats follow what play has done; if a person or thing is gone, another carries it, so there is always a way on.",,,,,
-building list,R09,Leads for every thread (changes stages 1),3,3.15,rules,,,,,,,,
-building list,data/lines/story.json,"33 story-carrying records: 21 sample lines, 12 banks TO WRITE; Partial",3,3.8,people and words,,,,,,,,
-building list,data/jobs/,"car_three, debt_darren, debt_iveson, debt_julie, debt_lee, debt_wayne, envelope_landing, mind_julie, ritas_bac",3,3.14,rules,,,,,,,,
-building list,X4.1a,"the other days of the week as rules and words, played on a page",3,3.8,places and things,,,,,,,,
-building list,X4.1b,written answers for when live talk is away or late: the first week's people,2,2.5b,places and things,,,,,,,,
-building list,X4.1c,"who shows him each act the first time he needs it, and what they say",3,3.11,places and things,,,,,,,,
+building list,R09,Leads for every thread (changes stages 1),3,3.15,rules,,,,Fails when any story thread has no lead the player can find to start or follow it.,,,,
+building list,data/lines/story.json,"33 story-carrying records: 21 sample lines, 12 banks TO WRITE; Partial",3,3.8,people and words,,,,Fails when any of the 12 banks or 33 story records is still sample or TO WRITE.,,,,
+building list,data/jobs/,"car_three, debt_darren, debt_iveson, debt_julie, debt_lee, debt_wayne, envelope_landing, mind_julie, ritas_bac",3,3.14,rules,,,,"Fails when any of the nine job files, such as debt_lee or envelope_landing, has words still TO WRITE.",,,,
+building list,X4.1a,"the other days of the week as rules and words, played on a page",3,3.8,places and things,,,,Fails when any other weekday of week one cannot be played through on the page.,,,,
+building list,X4.1b,written answers for when live talk is away or late: the first week's people,2,2.5b,places and things,,,,He hears a fitting written answer from a first-week person when live talk is away or late.,,,,
+building list,X4.1c,"who shows him each act the first time he needs it, and what they say",3,3.11,places and things,,,,"He sees a named person show him an act the first time he needs it, saying how.",,,,
 building list,X4.1d,"names and numbers that clash: two men called Frank, two telephone numbers for Mickey's, six owed names",1,1.1c,places and things,,,,"Fails when Mickey's shows any number but 960 418, Stathers is taken for Frank Nowak, or an owed brand name is blank.",,,,
 building list,Y4.1,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",7,,mending,,,,,,,,trying it and mending: part of every step
-building list,S01,Off the ferry,3,3.7,people and words,,,,,,,,
-building list,S02,The first fare,3,3.7,people and words,,,,,,,,
-building list,S04,The outfit's first ask and getting ready,3,3.14,people and words,,,,,,,,
-building list,S05,The carry past the constable,3,3.8,people and words,,,,,,,,
+building list,S01,Off the ferry,3,3.7,people and words,,,,He sees himself step off the ferry onto the landing as the game begins.,,,,
+building list,S02,The first fare,3,3.7,people and words,,,,He sees the first fare get into the cab and hears where to go.,,,,
+building list,S04,The outfit's first ask and getting ready,3,3.14,people and words,,,,"He hears the outfit make its first ask, and gets time to get ready before the job.",,,,
+building list,S05,The carry past the constable,3,3.8,people and words,,,,He sees the constable look over as he carries the parcel past.,,,,
 building list,1.6.6,Getting ready,3,3.14,contests,,,"At dusk dons dark coat, picks two coat things, hand thing, car and company.",,,,,
 building list,2.9.1,The asks,3,3.8,rules,,,TALK-02,,,,,
 building list,3.5.1,Carries,3,3.8,people and words,,,"Constable 1.1 m/s, 7 minute night cycle; holdall slows run to 5.3 m/s",,,,,
@@ -1262,33 +1262,33 @@ building list,FIT-P45,Birds and animals,6,6.7,places and things,,,"Sees gulls, p
 building list,5.8.2,Cut scenes,3,3.6,bodies,,,"Few short skippable scenes, the ferry shot about 20 s",,,,,
 building list,6.5,Teaching the player,3,3.11,screens and comfort,,,KCD2 prompts on hesitation,,,,,
 building list,7.1,The first hour,3,3.7,the whole,,,KCD2/Mafia new thing every 3 min,,,,,
-building list,INV-28,Animals,6,6.7,people and words,,,,,,,,
-building list,X4.2a,"arrival and Sheila's round, the first fare, Ron's ask, the landing",3,3.7,places and things,,,,,,,,
+building list,INV-28,Animals,6,6.7,people and words,,,,He sees dogs and birds about the Hook as he walks.,,,,
+building list,X4.2a,"arrival and Sheila's round, the first fare, Ron's ask, the landing",3,3.7,places and things,,,,"He sees arrival, Sheila's round, the first fare, Ron's ask and the landing play in the opening.",,,,
 building list,Z4.2,trying it with fresh players and mending what they name,7,,mending,,,,,,,,trying it and mending: part of every step
 building list,1.7.1,Orders in the field,5,5.2,contests,,,"Gives two-input orders; crew answer within 1 s or say why, never block doors.",,,,,
 building list,1.7.4,Men at his side,5,5.2,contests,,,"A man at his side follows, fights, witnesses and may refuse an ask; comes unasked if set.",,,,,
 building list,Y4.2,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",7,,mending,,,,,,,,trying it and mending: part of every step
-building list,S03,The debt book and Darren's £22,3,3.3,people and words,,,,,,,,
+building list,S03,The debt book and Darren's £22,3,3.3,people and words,,,,He sees Darren's £22 written in the debt book and goes to collect it.,,,,
 building list,S06,"It comes back, and the count",1,1.3d,people and words,,,,He hears Darren bring the night's deed to Frank's face within a game day.,3.19,,,
-building list,S07,The day shift: fares with something going on,3,3.1,people and words,,,,,,,,
-building list,S08,Lee stands: the first fight,2,2.5b,people and words,,,,,,,,
-building list,N03,Lee's £15 three ways,3,3.4,people and words,,,,,,,,
+building list,S07,The day shift: fares with something going on,3,3.1,people and words,,,,"He sees a day-shift fare turn into something: an event on the way, not just door to door.",,,,
+building list,S08,Lee stands: the first fight,2,2.5b,people and words,,,,"He sees Lee stand up to him over the debt, and the first fight starts.",,,,
+building list,N03,Lee's £15 three ways,3,3.4,people and words,,,,"He sees three different ways to get Lee's £15, and each gets a result.",,,,
 building list,1.6.4,Fronting up,2,2.4b,contests,1,,Collects five debts from named debtors by pressure; every one has three answers.,,,,,
 building list,2.4.4,It comes back,1,1.1a,rules,,,,"He hears someone remark to Frank's face, within a game day, on what he was seen doing.",,,,
 building list,3.5.2,Collections,3,3.8,people and words,,,"Collect five debts by force, talk, held facts or third parties; mercy and squeezing are both talked of.",,,,,
 building list,SM-04,SM-04 It comes back to his face,1,1.3d,rules,,,,"He hears a person Frank has met bring up his night deed to his face within 48 real minutes, matching what was seen.",,,,
-building list,X4.3a,"the line in the book, and four more doors: Lee, Julie, Wayne, Iveson",3,3.2,places and things,,,,,,,,
+building list,X4.3a,"the line in the book, and four more doors: Lee, Julie, Wayne, Iveson",3,3.2,places and things,,,,"He sees the line in the book, then knocks at Lee's, Julie's, Wayne's and Iveson's doors.",,,,
 building list,Z4.3,trying it with fresh players and mending what they name,7,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y4.3,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",7,,mending,,,,,,,,trying it and mending: part of every step
-building list,S21,Two lives on one night,3,3.15,rules,,,,,,,,
+building list,S21,Two lives on one night,3,3.15,rules,,,,He sees two things fall on the same night and must choose which one to go to.,,,,
 building list,2.12.1,The name ladder,5,5.1,rules,,,"People call him the new owner, Nowak, Frank, then Frankie",,,,,
 building list,3.1.6,Mickey's past,7,7.1,people and words,,,"Regulars give two approved lines about Mickey; Sheila's trust opens his office, the real book and the revolver.",,,,7.7,
 building list,3.2.1,Principals,3,3.8,people and words,,,"Named main cast each with routine, memory and live talk; what the town calls Frank changes as he rises.",,,,,
 building list,5.8.3,Staged scenes in play,3,3.6,bodies,,,Talk runs while walking or driving; control rarely taken,,,,,
-building list,INV-01,Principals,2,2.5b,people and words,,,,,,,,
-building list,X4.4a,"Craig Fewson, the old firm's man, the landlord's agent",3,3.16,places and things,,,,,,,,
-building list,X4.4c,a voice and a talk card for each of the first week's eight new people,3,3.9,places and things,,,,,,,,
-building list,X4.4b,"Ada's tea, Alison's fare to the warehouses, Friday's rent",3,3.8,places and things,,,,,,,,
+building list,INV-01,Principals,2,2.5b,people and words,,,,"Fails when any principal lacks a full part: answers, street lines, a voice and a body.",,,,
+building list,X4.4a,"Craig Fewson, the old firm's man, the landlord's agent",3,3.16,places and things,,,,"He sees Craig Fewson come to him, and meets the old firm's man acting as the landlord's agent.",,,,
+building list,X4.4c,a voice and a talk card for each of the first week's eight new people,3,3.9,places and things,,,,Fails when any of the first week's eight new people lacks a voice or a talk card.,,,,
+building list,X4.4b,"Ada's tea, Alison's fare to the warehouses, Friday's rent",3,3.8,places and things,,,,"He sees Ada's tea, Alison's fare to the warehouses and Friday's rent each come up in week one.",,,,
 building list,Z4.4,trying it with fresh players and mending what they name,7,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y4.4,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",7,,mending,,,,,,,,trying it and mending: part of every step
 building list,S41,"Never five minutes with nothing new; guard, checked in every stage",3,,rules,,,,,,,,a rule every piece obeys; a nightly check or reader holds it (1.1c)
@@ -1305,40 +1305,40 @@ building list,GD-02,Density: something to meet every so many metres or seconds o
 building list,FIT-F32,Something within 30 s by day,3,3.11,the whole,,,Something always within 30 s of walking,,,,,
 building list,7.14,Variety,6,6.4,the whole,,,No set piece twice in 30 min; fares carry varied wrinkles,,,,,
 building list,D11,Confused elderly people as pawns,out,,,,,,,,,,"left out on purpose, by his rulings; a check that it stays out runs from step 1"
-building list,D17,An honest day's casual work,3,3.8,people and words,,,,,,,,
-building list,D18,"The dole, poll tax, bailiffs",3,3.11,people and words,,,,,,,,
-building list,INV-16,Street happenings,7,7.1,people and words,,,,,,,7.7,
-building list,INV-20,Letters and notes,3,3.3,people and words,,,,,,,,
-building list,INV-21,The paper,3,3.11,people and words,,,,,,,,
-building list,GV4,"a weather or shipping forecast to plan a job around (candidate for its owning pass, DESIGN-QUEUE item 3)",3,3.9,rules,,,,,,,,
+building list,D17,An honest day's casual work,3,3.8,people and words,,,,He sees himself taken on for a day's casual work and paid for it at the end.,,,,
+building list,D18,"The dole, poll tax, bailiffs",3,3.11,people and words,,,,"He sees the dole paid, a poll tax demand arrive, and bailiffs come when he does not pay.",,,,
+building list,INV-16,Street happenings,7,7.1,people and words,,,,Fails when a game week of the six has no street happenings.,,,7.7,
+building list,INV-20,Letters and notes,3,3.3,people and words,,,,He sees a letter or note in Frank's hand and reads it on screen.,,,,
+building list,INV-21,The paper,3,3.11,people and words,,,,He sees his public deed reported in a later issue of the paper.,,,,
+building list,GV4,"a weather or shipping forecast to plan a job around (candidate for its owning pass, DESIGN-QUEUE item 3)",3,3.9,rules,,,,He hears the shipping forecast warn of weather and picks the night for a job by it.,,,,
 building list,data/letters-and-print.json,"6 brands, 14 issues of the paper, 35 letters, 60 fascias and posters; Complete; beat-dependent letters carry s",3,,rules,,,,,,,,exists; comes before a player with 3.3
-building list,data/happenings.json,"63 street happenings (8 kinds) and 9 rival moves, with beats; Complete structure; words TO WRITE",3,3.8,rules,,,,,,,,
-building list,X4.5a,twenty happenings of the first week on the street,3,3.8,places and things,,,,,,,,
+building list,data/happenings.json,"63 street happenings (8 kinds) and 9 rival moves, with beats; Complete structure; words TO WRITE",3,3.8,rules,,,,Fails when any of the 63 happenings or 9 rival moves has words still TO WRITE.,,,,
+building list,X4.5a,twenty happenings of the first week on the street,3,3.8,places and things,,,,He sees twenty different happenings on the street over the first week.,,,,
 building list,Z4.5,trying it with fresh players and mending what they name,7,,mending,,,,,,,,trying it and mending: part of every step
-building list,X4.5b,"one honest morning at the dock gate: the pen, the picking, the load, the pay",3,3.8,places and things,,,,,,,,
-building list,X4.5c,"ten to twelve pieces of music made on his PC, two radio voices for his ear",3,3.9,places and things,,,,,,,,
+building list,X4.5b,"one honest morning at the dock gate: the pen, the picking, the load, the pay",3,3.8,places and things,,,,"He sees the pen, the picking, the load and the pay at the dock gate one morning.",,,,
+building list,X4.5c,"ten to twelve pieces of music made on his PC, two radio voices for his ear",3,3.9,places and things,,,,He hears ten to twelve pieces of music and two radio voices on the wireless.,,,,
 building list,Y4.5,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",7,,mending,,,,,,,,trying it and mending: part of every step
-building list,S23,The week's end,3,3.11,rules,,,,,,,,
+building list,S23,The week's end,3,3.11,rules,,,,"He sees the week's end arrive with its reckoning, and something new asked of him.",,,,
 building list,N12,Two readings of one deed,1,1.2c,people and words,,,,"He hears a neighbour call Frank kind and Wayne take him for soft over the same struck-out £9, each acting on it.",,,,
 building list,2.1.6,The town's calendar,3,3.11,rules,,,"Thursday market, Saturday match, quiet Sunday, Remembrance gathering, bangers, date talk, horns and bells",,,,,
 building list,2.4.2,Cooling by kind,1,1.1a,rules,,,,Fails when minor talk is still passed on after 7 game days in a rules-only run.,2.2c,,,
 building list,RT-16,Missed rent,3,3.2,rules,,,Protection from Eviction Act 1977,,,,,
 building list,2.9.2,Keeping or ending the arrangement,3,3.8,rules,,,Kept gives landing runs and cover; ended opens ground and starts rivals a rung up,,,,,
 building list,RT-04,Act transitions and stall paths,7,7.2,the whole,,,Refusing or doing nothing still reaches Act II and its sit-down,,,,,
-building list,R16,Town-wide states state their effects (changes stages 2),2,2.8,rules,,,,,,,,
-building list,X4.6a,"the asks of nights five and seven, match day, chapel, Sheila's question",3,3.14,places and things,,,,,,,,
+building list,R16,Town-wide states state their effects (changes stages 2),2,2.8,rules,,,,"Fails when any town-wide state, such as a street on edge, lists no effects on people or police.",,,,
+building list,X4.6a,"the asks of nights five and seven, match day, chapel, Sheila's question",3,3.14,places and things,,,,"He hears the asks on nights five and seven, and Sheila's question, and sees match day and chapel.",,,,
 building list,Z4.6,trying it with fresh players and mending what they name,7,,mending,,,,,,,,trying it and mending: part of every step
 building list,X4.6b,"heard, not seen: the voice down a telephone, the cab radio's hiss, a television through a wall, the ferry's ho",1,1.3b,places and things,,,,"He hears a voice down the telephone, radio hiss, a television through a wall and the ferry horn.",3.11,,,
 building list,Y4.6,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",7,,mending,,,,,,,,trying it and mending: part of every step
 building list,S09,An evening that holds,1,1.1f,people and words,,,,He does Thursday evening and Friday with never five minutes passing without something new wanting him.,3.11,,,
-building list,D32,An old gang's locked door,3,3.20,people and words,,,,,,,,
-building list,data/side-stories/,"Step graphs with title, giver, opens_when, ends. Act I 9, I-II 12, II 8, II-III 1, any 2; Structure only; word",7,7.1,rules,,,,,,,7.7,
-building list,X4.7b,"the nine side stories of act one, three to five steps each",3,3.20,places and things,,,,,,,,
+building list,D32,An old gang's locked door,3,3.20,people and words,,,,"He sees the old gang's locked door, finds a way to open it and sees what lies behind.",,,,
+building list,data/side-stories/,"Step graphs with title, giver, opens_when, ends. Act I 9, I-II 12, II 8, II-III 1, any 2; Structure only; word",7,7.1,rules,,,,"Fails when any side story in any act has no written words, or its steps never reach an end.",,,7.7,
+building list,X4.7b,"the nine side stories of act one, three to five steps each",3,3.20,places and things,,,,Fails when any of the nine act one side stories has fewer than three steps or cannot be finished.,,,,
 building list,Z4.7,trying it with fresh players and mending what they name,7,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y4.7,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",7,,mending,,,,,,,,trying it and mending: part of every step
-building list,N02,Every act by pad alone,8,8.1,people and words,,,,,,,,
-building list,N05,Every failure opens something,3,3.11,people and words,,,,,,,,
-building list,N06,The ghost: the opening span unseen,2,2.3a,people and words,,,,,,,,
+building list,N02,Every act by pad alone,8,8.1,people and words,,,,He sees each act in the game done on screen using the pad alone.,,,,
+building list,N05,Every failure opens something,3,3.11,people and words,,,,"He sees a failed job lead to a new ask or way forward, with no reload.",,,,
+building list,N06,The ghost: the opening span unseen,2,2.3a,people and words,,,,Fails when the opening span cannot be finished with no witness recording anything about him.,,,,
 building list,CS-25,"Fight difficulty, assists and accessibility",8,8.2,contests,,,"Turns on assists (longer wind-ups, auto-resolve, outlines, sound words); no difficulty levels.",,,,,
 building list,1.4.6,Seeing assist,8,8.2,contests,,,Optional outline of visible people facing him.,,,,,
 building list,7.10,Difficulty as assists,8,8.2,the whole,,,No difficulty levels; assists off by default include keep-to-road and slower action,,,,,
@@ -1357,10 +1357,10 @@ building list,N14,The cause is said,1,1.1f,people and words,,,,"He hears why, wi
 building list,7.3,A week,3,3.8,the whole,,,7 of 8 panel,,,,,
 building list,7.6,Tension and retellable moments,3,3.15,the whole,,,5 of 8 panel,,,,,
 building list,GD-05,Humour and a mix of tones,8,8.2,the whole,,,5 of 8 reference games' humour,,,,,
-building list,D35,A short opening on later new games,8,8.2,people and words,,,,,,,,
+building list,D35,A short opening on later new games,8,8.2,people and words,,,,He sees a shorter opening when he starts a later new game.,,,,
 building list,G30,A second run is the same people in a freshly drawn week; stage-1 touch: S10/S23 via cited parts; stage 1 only ,8,8.2,the whole,,,Two week-six runs differ in at least 20 street things; four bots' Decembers in at least 5,,,,,
-building list,X4.9b,"every line of the week spoken, the bad ones made again",3,3.9,places and things,,,,,,,,
-building list,X4.9a,"eight strangers play the week, what two of them name is mended",3,3.12,places and things,,,,,,,,
+building list,X4.9b,"every line of the week spoken, the bad ones made again",3,3.9,places and things,,,,"He hears every line of week one spoken clearly, in the right voice.",,,,
+building list,X4.9a,"eight strangers play the week, what two of them name is mended",3,3.12,places and things,,,,"Fails when eight strangers have not played the week, or a fault two of them name remains.",,,,
 building list,X4.9c,"speed, loading, memory and the size of the save, measured with the whole town after a week",3,,places and things,,,,,,,,measured every night from step 1 on (section 6)
 building list,Y4.9,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",7,,mending,,,,,,,,trying it and mending: part of every step
 building list,GD-07,Economy over weeks: what money buys and how it rises across about 20 hours,3,3.2,the whole,,,GTA V and RDR2 late-game money complaint; 1990 man 227 a week,,,,,
@@ -1373,14 +1373,14 @@ building list,FIT-F13,Act II's week count and its fail-safe,7,7.2,the whole,,,Ac
 building list,7.5,The hour budget,8,8.2,the whole,,,reference games timed hour (owed),,,,,
 building list,FIT-F15,What the act hours include (side stories inside the main story's about 20 h),8,8.2,the whole,,,Main line about 12 h plus 25 side stories makes about 20 h,,,,,
 building list,FIT-F16,Act hours against places and people,8,8.2,the whole,,,Each place and named person has enough to carry its share of Act II,,,,,
-building list,"data/jobs/, second group","24 files at act 2 rung 2 (ferry_rank, ron_lessons, danny_visit, five_mornings, garbutt_meeting, protection_rou",7,7.1,rules,,,,,,,6.4,
+building list,"data/jobs/, second group","24 files at act 2 rung 2 (ferry_rank, ron_lessons, danny_visit, five_mornings, garbutt_meeting, protection_rou",7,7.1,rules,,,,Fails when any of the 24 act two job files has words still TO WRITE.,,,6.4,
 building list,economy/economy_run.py,"Python simulation: four play styles, 13 game weeks, 300 runs each (nobody rich by week 3, no shop shuts withou",3,,rules,,,,,,,,"exists; a tool or a paper, nothing for a player"
 building list,3.1.7,"The story engine: cards, chairs, lapses and signs",3,3.15,people and words,,,The director picks ready story cards; missing people get stand-ins; lapses and role changes are told within a game day.,,,,,
-building list,X5.1a,"weeks two to seven as rules and words, run by a program and read on a page",7,7.1,people and words,,,,,,,7.2,
-building list,X5.1b,the last week's old job files and letters written anew after story round three,7,7.1,people and words,,,,,,,7.2,
-building list,X5.1c,the numbers and grading of the last week as rules: what the books hold,7,7.1,people and words,,,,,,,7.2,
+building list,X5.1a,"weeks two to seven as rules and words, run by a program and read on a page",7,7.1,people and words,,,,Fails when any of weeks two to seven cannot be run by the program and read on a page.,,,7.2,
+building list,X5.1b,the last week's old job files and letters written anew after story round three,7,7.1,people and words,,,,Fails when a last-week job file or letter still predates story round three.,,,7.2,
+building list,X5.1c,the numbers and grading of the last week as rules: what the books hold,7,7.1,people and words,,,,"Fails when the last week's figures and grading are not rules, so the books show no total or grade.",,,7.2,
 building list,Y5.1,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",8,,mending,,,,,,,,trying it and mending: part of every step
-building list,S25,Crew and orders,5,5.2,rules,,,,,,,,
+building list,S25,Crew and orders,5,5.2,rules,,,,He sees a man of his take an order and go off to carry it out.,,,,
 building list,CS-21,Sending men to do violence,5,5.2,contests,,,"Orders a man hurt through a crewman who may overdo, refuse or betray.",,,,,
 building list,CS-24,Frank's growth in the hands,2,2.2a,contests,,,"Improves a little through lessons and practice, at most a quarter; no skill tree or numbers.",,,,,
 building list,1.7.2,Sending (the eight verbs),5,5.2,contests,,,"Sends named men to do eight verbs or any act; they weigh money, fear and ties; morning report.",,,,,
@@ -1392,12 +1392,12 @@ building list,WI-P01,Frank strikes his own people,5,5.2,rules,,,"Frank can hit h
 building list,WI-P14,A dismissed man's grudge,5,5.2,rules,,,MEM-09,,,,,
 building list,2.11.4,Crew pay and the cut,5,5.2,rules,,,227 a week manual wage,,,,,
 building list,RT-07,Hooks and knowledge as leverage,2,2.4b,rules,,,EC-09 (50 to 300 pounds),,,,,
-building list,D02,Crew hold a man while Frank questions him,5,5.2,people and words,,,,,,,,
-building list,D10,Affairs as hooks,2,2.4b,people and words,,,,,,,,
+building list,D02,Crew hold a man while Frank questions him,5,5.2,people and words,,,,He sees a crew man hold somebody fast while he puts questions to them.,,,,
+building list,D10,Affairs as hooks,2,2.4b,people and words,,,,He hears of an affair and uses it to make one of the pair do as he says.,,,,
 building list,CS-21,Sending men to do violence,5,5.2,contests,,,"Orders a man hurt through a crewman who may overdo, refuse or betray.",,,,,
 building list,CS-24,Frank's growth in the hands,2,2.2a,contests,,,"Improves a little through lessons and practice, at most a quarter; no skill tree or numbers.",,,,,
 building list,G05,Hooks and leverage from held facts and papers; stage-1 touch: S02 book (2.7.1) only as record; real hooks from,2,2.4b,rules,,,"Frank uses a secret or paper for one ask; the hooked comply, confess, hit back or steal it; others may squeeze him.",,,,,
-building list,GV9,"one of the crew driving the getaway (candidate for its owning pass, DESIGN-QUEUE item 3)",5,5.2,rules,,,,,,,,
+building list,GV9,"one of the crew driving the getaway (candidate for its owning pass, DESIGN-QUEUE item 3)",5,5.2,rules,,,,He sees a crew man waiting at the wheel drive him away from a job.,,,,
 building list,Z5.2,trying it with fresh players and mending what they name,8,,mending,,,,,,,,trying it and mending: part of every step
 building list,6.2.7,Arrangements,3,3.3,screens and comfort,,,"Reads standing arrangements, next due and what breaks each.",,,,,
 building list,Y5.2,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",8,,mending,,,,,,,,trying it and mending: part of every step
@@ -1410,19 +1410,19 @@ building list,2.15.3,Other firms on the ranks,3,3.13,rules,,,DESIGN 5 drive-off,
 building list,RT2-06,The firm failing for good,3,3.2,rules,,,"The firm always has a place, phone and car next morning",,,,,
 building list,WI-P04,The firm while Frank is held,4,4.5,rules,,,Pauline and drivers carry on; missed appointments settle by the clock,,,,,
 building list,4.6.2,Working vehicles,6,6.7,places and things,,,"Hook sheet, KCD2",,,,,
-building list,D21,The other cab firm reacts to being undercut,3,3.13,people and words,,,,,,,,
+building list,D21,The other cab firm reacts to being undercut,3,3.13,people and words,,,,He sees the other cab firm hit back after days of being undercut.,,,,
 building list,R19,Every holding has a floor and a way back (changes stages 1),5,,rules,,,,,,,,a rule every piece obeys; a nightly check or reader holds it (1.1c)
 building list,DRV-REP,Driving reactions and the firm's driving name,2,2.1d,contests,,,3 points in 7 game days starts talk; 6 level 2,,,,,
 building list,Z5.3,trying it with fresh players and mending what they name,8,,mending,,,,,,,,trying it and mending: part of every step
 building list,6.2.6,Holdings,3,3.3,screens and comfort,,,"Reads everything he owns, where, last seen state and losses.",,,,,
 building list,Y5.3,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",8,,mending,,,,,,,,trying it and mending: part of every step
 building list,RT2-08,Rivals as actors,5,5.6,rules,,,"Rivals have bases, men and weekly moves; act on openings; can be raided",,,,,
-building list,INV-05,Rival men,5,5.6,people and words,,,,,,,,
-building list,X5.4a,"Geoffrey Agar, Maureen Jensen, Keith Garbutt",5,5.6,rules,,,,,,,,
-building list,X5.4b,the three bases,5,5.6,rules,,,,,,,,
+building list,INV-05,Rival men,5,5.6,people and words,,,,"Fails when fewer than 44 people have full parts, or the rival men among the nine new lack one.",,,,
+building list,X5.4a,"Geoffrey Agar, Maureen Jensen, Keith Garbutt",5,5.6,rules,,,,"He sees Geoffrey Agar, Maureen Jensen and Keith Garbutt in person and hears them speak.",,,,
+building list,X5.4b,the three bases,5,5.6,rules,,,,"He sees each of the three rival bases, furnished and with their people in it.",,,,
 building list,Z5.4,trying it with fresh players and mending what they name,8,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y5.4,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",8,,mending,,,,,,,,trying it and mending: part of every step
-building list,S27,"Three rivals, three ladders",5,5.1,rules,,,,,,,,
+building list,S27,"Three rivals, three ladders",5,5.1,rules,,,,"Fails when the three rivals climb one identical ladder, or never move by the rules that bind him.",,,,
 building list,2.6.8,Bought men and squaring the law,4,4.4,rules,,,KCD bribes not named; police pay 1990,,,,,
 building list,LH-15,A hold on Frank (the reverse hook),4,4.4,rules,,,Others can hold a secret on Frank and spend it once; shown as his guess,,,,,
 building list,2.10.1,Rival ladders,5,5.1,rules,,,STORY-05,,,,,
@@ -1434,27 +1434,27 @@ building list,RT-06,Rival threat rung and counters,5,5.1,rules,,,MS-08,,,,,
 building list,RT2-07,What moves a rival up his ladder,5,5.1,rules,,,NUMBERS-RUN bot days,,,,,
 building list,WI-P13,The truce against deeds,5,5.1,rules,,,A deed against the truce rival ends the truce and lifts him,,,,,
 building list,RT2-18,The licence hearing,5,5.1,rules,,,1976 Act; fine 200 pounds,,,,,
-building list,D05,Threats carried to a family or via solicitor,5,5.1,people and words,,,,,,,,
+building list,D05,Threats carried to a family or via solicitor,5,5.1,people and words,,,,"He hears a threat reach a household, or a solicitor deliver one, after he angers a rival.",,,,
 building list,G10,Rivals and crew act by the same rules as Frank; stage-1 touch: S04 the outfit's ask (a rival-like giver 2.9.1),5,5.2,rules,2,,"Rivals and crew hire, plant, rob, skim, desert, answer rumours and follow or refuse orders by their own tempers.",,,,,
 building list,2.10.5,Alliances between firms,5,5.1b,rules,,,story frame pacts; PT15,,,,,
 building list,2.10.6,A fallen firm and its men,5,5.1b,rules,,,"A dead or beaten head's chair passes on; each man chooses by grudge, nerve and pay",,,,,
-building list,X5.5c,a voice and a talk card for each of the rivals and their men,5,5.6,places and things,,,,,,,,
-building list,X5.5a,a voice and a talk card for each of the sixteen,6,6.9,places and things,,,,,,,,
+building list,X5.5c,a voice and a talk card for each of the rivals and their men,5,5.6,places and things,,,,Fails when any rival or rival's man lacks a voice or a talk card.,,,,
+building list,X5.5a,a voice and a talk card for each of the sixteen,6,6.9,places and things,,,,Fails when any of the sixteen lacks a voice or a talk card.,,,,
 building list,Z5.5,trying it with fresh players and mending what they name,8,,mending,,,,,,,,trying it and mending: part of every step
 building list,G27,"The town adapts to how Frank plays; nothing dominates; stage-1 touch: S01/S06 cited parts (2.1.1, 2.4.x); real",7,7.5,the whole,,,"Economy run, 100 seeds a style: no lever over twice the middle one an hour (lift 339, fares 55 pounds)",,,,,
-building list,X5.5d,"two rooms the story plays in, off the walked map: the licensing committee, the council counter",7,7.4,places and things,,,,,,,,
+building list,X5.5d,"two rooms the story plays in, off the walked map: the licensing committee, the council counter",7,7.4,places and things,,,,He sees the licensing committee room and the council counter when the story goes there.,,,,
 building list,Y5.5,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",8,,mending,,,,,,,,trying it and mending: part of every step
-building list,N16,The ferry rank three ways,3,3.13,people and words,,,,,,,,
-building list,X5.6a,"cards S11, S12, S12b, S13, S14, F2, S15, S16, S17",7,7.1,people and words,,,,,,,7.2,
+building list,N16,The ferry rank three ways,3,3.13,people and words,,,,He sees three different ways to win the ferry rank.,,,,
+building list,X5.6a,"cards S11, S12, S12b, S13, S14, F2, S15, S16, S17",7,7.1,people and words,,,,"Fails when any of cards S11, S12, S12b, S13, S14, F2, S15, S16 or S17 cannot be reached in play.",,,7.2,
 building list,Z5.6,trying it with fresh players and mending what they name,8,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y5.6,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",8,,mending,,,,,,,,trying it and mending: part of every step
-building list,D27,What Mickey left,7,7.1,people and words,,,,,,,7.7,
-building list,X5.7a,"cards S18, S19, S19b, S20, F3, S21, S21b, S22",7,7.1,people and words,,,,,,,7.2,
+building list,D27,What Mickey left,7,7.1,people and words,,,,He sees what Mickey left come into his hands.,,,7.7,
+building list,X5.7a,"cards S18, S19, S19b, S20, F3, S21, S21b, S22",7,7.1,people and words,,,,"Fails when any of cards S18, S19, S19b, S20, F3, S21, S21b or S22 cannot be reached in play.",,,7.2,
 building list,Z5.7,trying it with fresh players and mending what they name,8,,mending,,,,,,,,trying it and mending: part of every step
-building list,X5.7b,"what Customs and the Harbour Board do: the daybook, the two officers, the bonded store, tobacco, the hiring at",7,7.1,people and words,,,,,,,7.2,
-building list,X5.7c,"the hunt for who talks: one question in the book, a name in pencil, Kevin's Monday, Terry's four o'clock",7,7.1,people and words,,,,,,,7.2,
+building list,X5.7b,"what Customs and the Harbour Board do: the daybook, the two officers, the bonded store, tobacco, the hiring at",7,7.1,people and words,,,,"He sees Customs and Harbour Board officers at work with the daybook, bonded store and hiring pen.",,,7.2,
+building list,X5.7c,"the hunt for who talks: one question in the book, a name in pencil, Kevin's Monday, Terry's four o'clock",7,7.1,people and words,,,,"He hears the one question in the book, sees the pencilled name, then Kevin's Monday and Terry's four o'clock.",,,7.2,
 building list,Y5.7,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",8,,mending,,,,,,,,trying it and mending: part of every step
-building list,S28,"The rise heard in names, felt in doors",5,5.1,rules,,,,,,,,
+building list,S28,"The rise heard in names, felt in doors",5,5.1,rules,,,,"He hears new names called after him as he rises, and sees doors open or shut because of them.",,,,
 building list,1.6.10,Frank's wardrobe,2,2.8,contests,,,"Changes among outfits that alter how strangers speak, doors open and witness matches.",,,,,
 building list,2.7.8,Spending,3,3.2,rules,,,"1990 prices (Hansard); MP-01, MP-07",,,,,
 building list,2.12.2,Rung table,5,5.1,rules,,,honest firm stops at rung 2,,,,,
@@ -1462,17 +1462,17 @@ building list,2.12.3,Access and soft keys,5,5.1,rules,,,"Jacket, overcoat, intro
 building list,2.12.5,Property that reacts,2,2.8,rules,,,MP-07; DENSE-01,,,,,
 building list,7.7,"Rising in position, felt",6,6.6,the whole,,,SM-09 9 of 10,,,,,
 building list,7.16,Pastimes,6,6.6,the whole,,,"Spar at boxing club, snooker, quay fishing, pigeon loft, no stakes",,,,,
-building list,D33,A quiet Frank past Nowak,5,5.1,people and words,,,,,,,,
-building list,INV-17,Jobs,6,6.4,people and words,,,,,,,,
+building list,D33,A quiet Frank past Nowak,5,5.1,people and words,,,,He sees the story carry on past Nowak although he has stayed quiet and unknown.,,,,
+building list,INV-17,Jobs,6,6.4,people and words,,,,"Fails when fewer than 54 jobs are priced, or any has not been played by an outside player.",,,,
 building list,INV-27,Clothes,9,,,,,,,,,,Unreal's own or feeds it (see the part of the same name)
-building list,SM-09,SM-09 The street reads your rise,5,5.1,rules,,,,,,,,
+building list,SM-09,SM-09 The street reads your rise,5,5.1,rules,,,,"He sees people greet, avoid or name him differently after he has risen.",,,,
 building list,Z5.8,trying it with fresh players and mending what they name,8,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y5.8,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",8,,mending,,,,,,,,trying it and mending: part of every step
-building list,S26,The firm grows,5,5.9,rules,,,,,,,,
+building list,S26,The firm grows,5,5.9,rules,,,,"He sees the firm grow: a second premises, more cars and more men under him.",,,,
 building list,2.17,Fronts and rackets held,5,5.1,rules,,,DESIGN 14; his lesson 8,,,,,
 building list,RT2-09,Turf: posts held and lost,5,5.1,rules,,,Three posts held by a man each; rivals contest them,,,,5.11,
 building list,RT-03,Job and mission catalogue after week one,6,6.4,people and words,,,Bot finds something within 30 s,,,,,
-building list,D16,Frank as landlord,5,5.9,people and words,,,,,,,,
+building list,D16,Frank as landlord,5,5.9,people and words,,,,"He sees a tenant take a room he lets, and collects the rent.",,,,
 building list,2.7.9,Buying outright and the paper gate,5,5.9,rules,,,1990 property figures,,,,,
 building list,2.7.10,Nominees,5,5.9,rules,,,Land register from 3 Dec 1990,,,,,
 building list,2.7.11,The bank loan,5,5.9,rules,,,1990 Loan Guarantee Scheme; 18.75%,,,,,
@@ -1485,29 +1485,29 @@ building list,2.17.4,"Insurers, fire and the plot record",5,5.9,rules,,,1996 ins
 building list,2.17.5,Frank as landlord,5,5.9,rules,,,"Rent Act 1977, Housing Act 1988",,,,,
 building list,2.17.6,Businesses elsewhere in Meridian,5,5.9,rules,,,Buy off-map businesses through a solicitor; weekly cheque and letters,,,,,
 building list,Z5.9,trying it with fresh players and mending what they name,8,,mending,,,,,,,,trying it and mending: part of every step
-building list,X5.9a,"two rooms the story plays in: the bank manager, the solicitor",7,7.4,people and words,,,,,,,,
+building list,X5.9a,"two rooms the story plays in: the bank manager, the solicitor",7,7.4,people and words,,,,He sees the bank manager's room and the solicitor's room when the story goes there.,,,,
 building list,Y5.9,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",8,,mending,,,,,,,,trying it and mending: part of every step
-building list,S24,DS Ellis and her four stages,4,4.5,rules,,,,,,,,
+building list,S24,DS Ellis and her four stages,4,4.5,rules,,,,He sees DS Ellis press harder through four distinct stages as police attention on him grows.,,,,
 building list,2.6.5,DS Ellis and the four stages,4,4.1,rules,,,manhunt sign at least one game hour; FF-05,,,,,
 building list,2.6.9,"Charges, bail and the office searched",4,4.1,rules,,,"DESIGN 8, 18; FF-02, FF-04",,,,4.2,
 building list,RT-13,Ellis's case model,4,4.4,rules,,,Charges and talk drive Ellis's four stages; officers say why they call; manhunt knocks doors,,,,,
-building list,SM-07,SM-07 The morning after,2,2.8,rules,,,,,,,,
+building list,SM-07,SM-07 The morning after,2,2.8,rules,,,,"He sees the morning after a public deed bring talk, police or changed greetings.",,,,
 building list,Z5.10,trying it with fresh players and mending what they name,8,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y5.10,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",8,,mending,,,,,,,,trying it and mending: part of every step
-building list,S22,Calling on people,2,2.5b,rules,,,,,,,,
-building list,N13,Courting Alison,6,6.6,people and words,,,,,,,,
-building list,N17,"Courting Ellis, and the sign",6,6.6,people and words,,,,,,,,
+building list,S22,Calling on people,2,2.5b,rules,,,,He sees a resident answer his knock at a likely hour and let him talk.,,,,
+building list,N13,Courting Alison,6,6.6,people and words,,,,"He sees Alison accept an outing, and hears her warmer after several meetings.",,,,
+building list,N17,"Courting Ellis, and the sign",6,6.6,people and words,,,,"He sees Ellis accept his approach, and a sign that shows where he stands.",,,,
 building list,3.2.5,Someone worth being honest for,3,3.8,people and words,,,Build a friendship by calls and honesty; five terms decide whether it holds at the close.,,,,,
 building list,3.2.7,Calling on people,2,2.5b,people and words,,,Under 2 real minutes; talk under 30% of play (aim 19%),,,,,
 building list,3.2.8,Courting by the dials,6,6.6,people and words,,,"Frank courts women through outings, presents and letters to walking out; lies, neglect or fear cool or end it.",,,,,
-building list,D09,Philip Danby,7,7.2,people and words,,,,,,,,
-building list,D20,Marriage,6,6.6,people and words,,,,,,,,
-building list,D31,Ellis befriended or courted,6,6.6,people and words,,,,,,,,
+building list,D09,Philip Danby,7,7.2,people and words,,,,He sees Philip Danby in a scene and hears him speak.,,,,
+building list,D20,Marriage,6,6.6,people and words,,,,He sees his courting end in a marriage.,,,,
+building list,D31,Ellis befriended or courted,6,6.6,people and words,,,,He sees Ellis accept him as friend or partner after he works at it.,,,,
 building list,G06,"Courting by the dials, women only; stage-1 touch: S06 via talk only; courting itself S22 (calling on people)",6,6.6,people and words,,,"Frank may court some women by calls and outings; each may refuse, cool or end it by her temper and what she hears.",,,,,
-building list,X5.11a,"the calls on Alison, Danby and June",7,7.1,people and words,,,,,,,7.2,
+building list,X5.11a,"the calls on Alison, Danby and June",7,7.1,people and words,,,,"He hears the calls on Alison, Danby and June play out when he goes to them.",,,7.2,
 building list,Z5.11,trying it with fresh players and mending what they name,8,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y5.11,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",8,,mending,,,,,,,,trying it and mending: part of every step
-building list,S29,"Guns, the dial and a body on the quay",5,5.3,rules,,,,,,,,
+building list,S29,"Guns, the dial and a body on the quay",5,5.3,rules,,,,"He sees a body on the quay after gunfire, then police and talk all over town.",,,,
 building list,CS-16,"Bodies and evidence, 1990",4,4.1,contests,,,1990 fingerprint 16-point standard; PACE s.62,,,,,
 building list,RT2-14,How guns reach Frank,5,5.3,contests,,,"Guns reach Frank only through owners, a deckhand seller, theft or bodies.",,,,,
 building list,2.6.6,Armed response and the dial's police,5,5.4,rules,,,"Hungerford 1987 timings; 3 of 2,874 operations 1990",,,,,
@@ -1518,42 +1518,42 @@ building list,CS-16,"Bodies and evidence, 1990",4,4.1,contests,,,1990 fingerprin
 building list,CS-40,"Crews with guns, orders and counting shots",5,5.4,contests,,,"Armed crews shout orders, give covering fire and count shots.",,,,,
 building list,CS-43,"The War stage, for men with guns",5,5.4,contests,,,At War stage firm gun carriers fire sooner and hunt longer.,,,,,
 building list,CS-44,"What the police do when shots are fired, 1990",5,5.4,contests,,,"1990: police fired in 3 of 2,874 armed operations",,,,,
-building list,X5.12a,"cards S23, S24, F4, S25, S26, S26b",7,7.1,people and words,,,,,,,7.2,
+building list,X5.12a,"cards S23, S24, F4, S25, S26, S26b",7,7.1,people and words,,,,"Fails when any of cards S23, S24, F4, S25, S26 or S26b cannot be reached in play.",,,7.2,
 building list,Z5.12,trying it with fresh players and mending what they name,8,,mending,,,,,,,,trying it and mending: part of every step
-building list,X5.12b,"the night of the fireworks: the display on the quay, the fire on the waste ground, a crowd of grown people, ba",7,7.1,people and words,,,,,,,7.7,
+building list,X5.12b,"the night of the fireworks: the display on the quay, the fire on the waste ground, a crowd of grown people, ba",7,7.1,people and words,,,,"He sees fireworks over the quay, the fire on the waste ground and a grown crowd, and hears bangers.",,,7.7,
 building list,Y5.12,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",8,,mending,,,,,,,,trying it and mending: part of every step
-building list,S30,A hold-up and a street on edge,2,2.8,rules,,,,,,,,
+building list,S30,A hold-up and a street on edge,2,2.8,rules,,,,"He sees shutters come down and people hurry by, warier, the day after a hold-up.",,,,
 building list,2.5.4,A street on edge,2,2.8,rules,,,Reference mechanics M2.16,,,,,
 building list,RT-02,Main-story beat content,3,3.6,people and words,,,Each Act II beat plays as a written scene with at least one choice and one return.,,,,,
-building list,D08,Rivals may hurt or kill Ron or Sheila,5,5.1,people and words,,,,,,,,
-building list,SM-06,SM-06 The missing man,2,2.2c,rules,,,,,,,,
-building list,X5.13a,"cards S27, S28, S29, S30, S30b, S31, S32",7,7.1,people and words,,,,,,,7.2,
+building list,D08,Rivals may hurt or kill Ron or Sheila,5,5.1,people and words,,,,He sees Ron or Sheila hurt or killed by a rival when a feud runs high.,,,,
+building list,SM-06,SM-06 The missing man,2,2.2c,rules,,,,"He hears people ask after a man who has gone missing, and sees somebody searching.",,,,
+building list,X5.13a,"cards S27, S28, S29, S30, S30b, S31, S32",7,7.1,people and words,,,,"Fails when any of cards S27, S28, S29, S30, S30b, S31 or S32 cannot be reached in play.",,,7.2,
 building list,Z5.13,trying it with fresh players and mending what they name,8,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y5.13,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",8,,mending,,,,,,,,trying it and mending: part of every step
 building list,LH-07,The remand road (every remand in custody),4,4.5,rules,,,under 2 real min; eight-day remands,,,,,
-building list,X5.14a,"cards S33, S33b, S34, S34b, S35, S36, S37, S38, F5, S39",7,7.1,people and words,,,,,,,7.2,
+building list,X5.14a,"cards S33, S33b, S34, S34b, S35, S36, S37, S38, F5, S39",7,7.1,people and words,,,,"Fails when any of cards S33, S33b, S34, S34b, S35, S36, S37, S38, F5 or S39 cannot be reached.",,,7.2,
 building list,Z5.14,trying it with fresh players and mending what they name,8,,mending,,,,,,,,trying it and mending: part of every step
-building list,X5.14b,"three rooms the story plays in: the magistrates' court, the visiting room, the Custom House",7,7.4,people and words,,,,,,,,
+building list,X5.14b,"three rooms the story plays in: the magistrates' court, the visiting room, the Custom House",7,7.4,people and words,,,,"He sees the magistrates' court, the visiting room and the Custom House when the story goes there.",,,,
 building list,Y5.14,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",8,,mending,,,,,,,,trying it and mending: part of every step
-building list,S31,Act II beats that change the game,7,7.2,people and words,,,,,,,,
-building list,S32,The sit-down whose answer changes what follows,5,5.6,people and words,,,,,,,,
+building list,S31,Act II beats that change the game,7,7.2,people and words,,,,"He sees a person, place or later scene changed because of an act two beat.",,,,
+building list,S32,The sit-down whose answer changes what follows,5,5.6,people and words,,,,He sees what follows the sit-down differ according to the answer he gives.,,,,
 building list,RT-05,The two rivals not met at Act II's end,5,5.1,rules,,,Other two rivals keep pressing in Act III; close names them,,,,,
 building list,3.5.5,Sit-downs,5,5.6,people and words,,,First-word bar 2 s,,,,,
-building list,D03,Peace talk used as a trap to kill,5,5.6,people and words,,,,,,,,
-building list,D36,Lines by reputation in big scenes,7,7.2,people and words,,,,,,,,
-building list,X5.15a,"cards S40, S43, S44, F6, S45, S45b, F7, S46",7,7.1,people and words,,,,,,,7.2,
+building list,D03,Peace talk used as a trap to kill,5,5.6,people and words,,,,"He sees a rival come to the peace talk he called, and die in the trap.",,,,
+building list,D36,Lines by reputation in big scenes,7,7.2,people and words,,,,He hears different words in a big scene when his name is feared than when unknown.,,,,
+building list,X5.15a,"cards S40, S43, S44, F6, S45, S45b, F7, S46",7,7.1,people and words,,,,"Fails when any of cards S40, S43, S44, F6, S45, S45b, F7 or S46 cannot be reached.",,,7.2,
 building list,Z5.15,trying it with fresh players and mending what they name,8,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y5.15,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",8,,mending,,,,,,,,trying it and mending: part of every step
-building list,S33,The inspection week without a stall,7,7.2,people and words,,,,,,,,
+building list,S33,The inspection week without a stall,7,7.2,people and words,,,,He sees the inspection week play through although he has no stall.,,,,
 building list,3.1.3,"Act III, The Ledger Comes Due",7,7.2,people and words,,,3.8 to 5.6 hours of clock,,,,,
 building list,RT-01,Act III morning grading,out,out,,,,,,,,,"a list of what is left out, or replaced since"
 building list,RT2-15,The successor's offer and the last day,7,7.2,people and words,,,A long-serving crewman offers to take over; on the last day Frank calls on up to three people before five.,,,,,
-building list,X5.16a,"cards S47, S48, S49, S50, S53, S56, S57, S58",7,7.1,people and words,,,,,,,7.2,
+building list,X5.16a,"cards S47, S48, S49, S50, S53, S56, S57, S58",7,7.1,people and words,,,,"Fails when any of cards S47, S48, S49, S50, S53, S56, S57 or S58 cannot be reached.",,,7.2,
 building list,Z5.16,trying it with fresh players and mending what they name,8,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y5.16,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",8,,mending,,,,,,,,trying it and mending: part of every step
-building list,S34,The Kingdom,7,7.2,people and words,,,,,,,,
-building list,S35,The Straight Life,7,7.2,people and words,,,,,,,,
-building list,S36,"Burn Both, and the hunted man",7,7.2,people and words,,,,,,,,
+building list,S34,The Kingdom,7,7.2,people and words,,,,He sees the Kingdom ending play after a run that leads to it.,,,,
+building list,S35,The Straight Life,7,7.2,people and words,,,,He sees the Straight Life ending play after a run that leads to it.,,,,
+building list,S36,"Burn Both, and the hunted man",7,7.2,people and words,,,,"He sees himself hunted after choosing Burn Both, through to that ending.",,,,
 building list,3.1.4,The endings,7,7.2,people and words,,,Two or three endings (ruling 28 Oct); play resumes within 10 s,,,,,
 building list,3.1.5,Ending signs and Frank's reading,7,7.2,people and words,,,"ER-END-02, ER-END-03; D58",,,,,
 building list,RT2-04,How the ending is chosen,7,7.2,people and words,,,"At five on the last day the save decides the ending from firm, books, friendships, rackets known and charges.",,,,,
@@ -1561,27 +1561,27 @@ building list,6.2.5,Frank's reading,3,3.3,screens and comfort,,,"Reads Frank's o
 building list,7.15,After the ending,8,8.2,the whole,,,"Close and credits, then town plays on; walk-out goes to title",,,,,
 building list,GD-04,A second playthrough: what differs,8,8.2,the whole,,,KCD2 1 ending 8 epilogue choices; RDR2 2,,,,,
 building list,RT2-21,After the ending and past nine weeks (seven under the ruled clock),8,8.2,the whole,,,land register 1990,,,,,
-building list,D28,Every ending reachable honest or non-violent,7,7.2,people and words,,,,,,,,
-building list,D29,Joining a rival,5,5.1b,people and words,,,,,,,,
-building list,D30,Danny Cammack dies early,2,2.2c,people and words,,,,,,,,
-building list,D38,The close for a Frank nobody saw,7,7.2,people and words,,,,,,,,
+building list,D28,Every ending reachable honest or non-violent,7,7.2,people and words,,,,Fails when any ending cannot be reached by a run that is honest or uses no violence.,,,,
+building list,D29,Joining a rival,5,5.1b,people and words,,,,He sees himself go over to a rival and take jobs from them.,,,,
+building list,D30,Danny Cammack dies early,2,2.2c,people and words,,,,"He sees Danny Cammack die early, and the story carries on without Danny.",,,,
+building list,D38,The close for a Frank nobody saw,7,7.2,people and words,,,,He sees a close of its own after finishing as a Frank nobody saw.,,,,
 building list,G31,"Every run is accounted for, in the town and the close; stage-1 touch: S34-S36 the close; stage 1 only via side",7,7.2,the whole,,,Endings are told by town voices from what people hold; every person has a last state; no checklist of missed content.,,,,,
-building list,X5.17a,"cards S59, S60, S61 and the walk-out by the boat",7,7.1,the whole,,,,,,,7.2,
+building list,X5.17a,"cards S59, S60, S61 and the walk-out by the boat",7,7.1,the whole,,,,"Fails when cards S59, S60, S61 or the walk-out by the boat cannot be reached.",,,7.2,
 building list,Z5.17,trying it with fresh players and mending what they name,8,,mending,,,,,,,,trying it and mending: part of every step
 building list,X5.17b,"speed, loading, memory and the size of the save, measured in week seven",8,,the whole,,,,,,,,measured every night from step 1 on (section 6)
 building list,Y5.17,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",8,,mending,,,,,,,,trying it and mending: part of every step
 building list,RT-19,Content supply at night and late in Acts II-III,7,7.1,people and words,,,Never 5 minutes with nothing new; by day within 30 s,,,,7.7,
-building list,D23,Christmas lights switched on,7,7.4,people and words,,,,,,,,
+building list,D23,Christmas lights switched on,7,7.4,people and words,,,,He sees a crowd of grown people watch the Christmas lights switched on.,,,,
 building list,2.2.7,"Recorders as holders (the measure, item 10)",4,4.1,rules,,,"The bank camera and one camcorder record what is in frame; tapes can be seized, played, stolen",,,,,
-building list,X5.18a,the other forty-three happenings on the street,7,7.1,the whole,,,,,,,7.7,
+building list,X5.18a,the other forty-three happenings on the street,7,7.1,the whole,,,,Fails when fewer than the other forty-three happenings can occur on the street.,,,7.7,
 building list,Z5.18,trying it with fresh players and mending what they name,8,,mending,,,,,,,,trying it and mending: part of every step
-building list,X5.18b,"written answers for everybody else, weeks two to seven",7,7.1,the whole,,,,,,,7.2,
-building list,X5.18c,"the other dated days of weeks two to seven: Quay Street shut for the gas main, the march, Remembrance Sunday a",7,7.1,the whole,,,,,,,7.7,
+building list,X5.18b,"written answers for everybody else, weeks two to seven",7,7.1,the whole,,,,He hears a written answer from anybody in weeks two to seven when live talk is off.,,,7.2,
+building list,X5.18c,"the other dated days of weeks two to seven: Quay Street shut for the gas main, the march, Remembrance Sunday a",7,7.1,the whole,,,,"He sees Quay Street shut for the gas main, the march, and the town stop silent on Remembrance Sunday.",,,7.7,
 building list,Y5.18,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",8,,mending,,,,,,,,trying it and mending: part of every step
 building list,3.3,Side stories,7,7.1,people and words,6,,Witcher 3 request rule; PLAYERS praise 5,,,,7.7,
-building list,INV-15,Side stories,7,7.1,people and words,,,,,,,7.7,
-building list,X5.19b,the last thousand or so own lines,7,7.1,people and words,,,,,,,7.2,
-building list,X5.19c,sixteen side stories of weeks two to seven,7,7.1,people and words,,,,,,,7.2,
+building list,INV-15,Side stories,7,7.1,people and words,,,,"Fails when any side story in any act has no written words, or its steps never reach an end.",,,7.7,
+building list,X5.19b,the last thousand or so own lines,7,7.1,people and words,,,,Fails when any person still lacks some of their planned own lines from the last thousand or so.,,,7.2,
+building list,X5.19c,sixteen side stories of weeks two to seven,7,7.1,people and words,,,,Fails when fewer than sixteen side stories in weeks two to seven can be finished.,,,7.2,
 building list,Z5.19,trying it with fresh players and mending what they name,8,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y5.19,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",8,,mending,,,,,,,,trying it and mending: part of every step
 building list,LH-01,Which road a constable's killing takes,4,4.4,rules,,,Seen by a knower: immediate manhunt; unseen: the squad's week; hidden bodies searched,,,,,
@@ -1595,33 +1595,33 @@ building list,LH-09,Collapse or trial: the committal and the way back,4,4.1,rule
 building list,LH-10,After the long heat,4,4.4,rules,,,"Flowers, plaque, new constable; town holds Frank higher or cooler for good",,,,,
 building list,LH-11,Handing himself in,4,4.4,rules,,,RDR2 surrender; FF-01,,,,,
 building list,LH-13,Women officers and Ellis: the rule that replaces the dropped one,4,4.4,rules,,,Blows on women or over-sixties read one step heavier; Ellis's death hands case to Hebden,,,,,
-building list,X5.20a,the outside detectives,4,4.4,the whole,,,,,,,,
+building list,X5.20a,the outside detectives,4,4.4,the whole,,,,He sees detectives from outside town arrive after a constable is killed.,,,,
 building list,Z5.20,trying it with fresh players and mending what they name,8,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y5.20,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",8,,mending,,,,,,,,trying it and mending: part of every step
-building list,N15,"The talker, by pad alone",7,7.5,people and words,,,,,,,,
-building list,N18,The schemer,7,7.5,people and words,,,,,,,,
-building list,N19,The paid woman's lure,5,5.1b,people and words,,,,,,,,
-building list,N20,The lone street robber,2,2.4a,people and words,,,,,,,,
-building list,D34,A run with no crew,7,7.5,people and words,,,,,,,,
+building list,N15,"The talker, by pad alone",7,7.5,people and words,,,,Fails when a run using talk as its main way cannot be finished with the pad alone.,,,,
+building list,N18,The schemer,7,7.5,people and words,,,,"He sees lies and planted things turn people against each other, with the town answering the scheme.",,,,
+building list,N19,The paid woman's lure,5,5.1b,people and words,,,,"He sees the paid woman approach him, and pays a price after following her.",,,,
+building list,N20,The lone street robber,2,2.4a,people and words,,,,"He sees a lone passer-by hand over money when robbed, and later hears it told.",,,,
+building list,D34,A run with no crew,7,7.5,people and words,,,,He sees the story reach its end although he never recruits a crew.,,,,
 building list,G28,"The whole arc paced and measured per style; stage-1 touch: S01 first hour pacing (7.1), S09 evening",3,3.15,the whole,,,At least 7 of 8 panel players reach an ending; waiting under 10% for quiet styles,,,,,
 building list,G29,Every ending and every week walked by each pure style; stage-1 touch: none in stage 1 (cited only by 3.1.4: S3,7,7.5,the whole,,,Any playing style can reach every ending canon allows and never hits a week only another style can pass.,,,,,
-building list,X5.21b,"every line of weeks two to seven spoken, the bad ones made again",7,7.3,the whole,,,,,,,,
-building list,X5.21a,"six whole playthroughs, one for each way of playing; money and rivals set right",7,7.5,the whole,,,,,,,,
+building list,X5.21b,"every line of weeks two to seven spoken, the bad ones made again",7,7.3,the whole,,,,"He hears every line of weeks two to seven spoken clearly, in the right voice.",,,,
+building list,X5.21a,"six whole playthroughs, one for each way of playing; money and rivals set right",7,7.5,the whole,,,,"Fails when six whole playthroughs, one per way of playing, are not finished, or money and rival faults remain.",,,,
 building list,Y5.21,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",8,,mending,,,,,,,,trying it and mending: part of every step
-building list,INV-04,Minor named people,6,6.3,people and words,,,,,,,,
-building list,X5.22b,"their places, hours and lines",6,6.3,the whole,,,,,,,,
+building list,INV-04,Minor named people,6,6.3,people and words,,,,"Fails when any minor named person lacks a home, work, hours, a body or a voice.",,,,
+building list,X5.22b,"their places, hours and lines",6,6.3,the whole,,,,"Fails when any of these people has no place, no hours or no line of their own.",,,,
 building list,Y5.22,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",8,,mending,,,,,,,,trying it and mending: part of every step
 building list,X6.1a,"Rita's window, the street before it and Frank, by night, in Unreal 5.9",9,,,,,,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,9.4,Prototype to Unreal port,9,,,,,,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,4.5.2,Parked cars,2,2.1a,places and things,,,Blind reviewer 1985 to 1991,,,,,
-building list,9.1,Kiln,9,,,,,,,,,,Unreal's own or feeds it (see the part of the same name)
-building list,9.1.1,Drape,9,,,,,,,,,,Unreal's own or feeds it (see the part of the same name)
-building list,9.1.2,Kiln-to-game adapter,9,,,,,,,,,,Unreal's own or feeds it (see the part of the same name)
-building list,9.1.3,"Garment mesh chain (weld, retopology, layout, bake)",9,,,,,,,,,,Unreal's own or feeds it (see the part of the same name)
-building list,9.1.4,Skinning and pose tests,9,,,,,,,,,,Unreal's own or feeds it (see the part of the same name)
+building list,9.1,Kiln,1,1.2g,bodies,,,,"He sees Frank's jacket hang, pull and swing as he walks, and nobody can say it was made by a machine from behind.",2.5d,,same,
+building list,9.1.1,Drape,1,1.2g,bodies,,,,Fails when a garment needs a hand's click between its pattern and the folds of a walking man.,,,same,
+building list,9.1.2,Kiln-to-game adapter,1,1.2g,bodies,,,,Fails when a garment that passed Kiln's own checks shows a crossing or a nick in the game.,,,same,
+building list,9.1.3,"Garment mesh chain (weld, retopology, layout, bake)",1,1.2g,bodies,,,,Fails when a garment comes without its lighter versions or costs the picture more than the one it replaces.,,,same,
+building list,9.1.4,Skinning and pose tests,1,1.2g,bodies,,,,"Fails when cloth breaks with arms up, in a stride, sitting or striking.",,,same,
 building list,9.1.5,Import to Unreal,9,,,,,,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,9.1.6,Packaged wear film and gate,9,,,,,,,,,,Unreal's own or feeds it (see the part of the same name)
-building list,9.1.7,Bend-back for posed bodies,9,,,,,,,,,,Unreal's own or feeds it (see the part of the same name)
+building list,9.1.7,Bend-back for posed bodies,1,1.2g,bodies,,,,Fails when a sleeve is draped on a bent arm.,,,same,
 building list,9.1.8,"Cloth hand-off in game (Chaos, for skirts)",9,,,,,,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,9.2,Art pipeline,9,,,,,,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,6.8,Photo mode,8,8.1,screens and comfort,,,GTA V and RDR2 photo modes,,,,,
@@ -1658,8 +1658,8 @@ building list,OUT-13,Children,out,,,,,,,,,,left out by canon or his ruling; kept
 building list,9.14,Building in three stages,1,stands,rules,,,,"Fails when the evening, the Thursday or the Friday cannot be started by itself.",3.7,,,
 building list,D22,Set roof routes for chases,4,,people and words,,,,,,,,left out by his ruling: no climbing (OUT-08)
 building list,CS-OUT,Out on purpose,out,,,,,,,,,,the fight design's own list of things left out on purpose
-building list,INV-31,Residents 200-300 (ruling to revisit),6,6.3,people and words,,,,,,,,
-building list,TP-R,Ruling to revisit: late live reply,2,2.5c,screens and comfort,,,,,,,,
+building list,INV-31,Residents 200-300 (ruling to revisit),6,6.3,people and words,,,,Fails when the 200 to 300 residents are neither present nor cut by his ruling.,,,,
+building list,TP-R,Ruling to revisit: late live reply,2,2.5c,screens and comfort,,,,"He hears a late live answer covered by the person's holding words, so nobody stands mute (guess).",,,,
 building list,C13,Speech input (deferred to the loops),8,,the whole,,,,,,,,deferred by his ruling
 building list,6.11.1,"The Labs menu, drills, reset and notes",2,2.10,screens and comfort,,,Browser kart game: bots 22% too fast without reaction time,,,,,
 building list,6.11.2,Walking and camera,2,2.10,screens and comfort,,,"Tests buttons, pace, turns, tight rooms and doors.",,,,,

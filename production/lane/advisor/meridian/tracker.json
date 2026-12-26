@@ -223,7 +223,7 @@
    "state": "stopped",
    "steps": [],
    "name": "Clothes with Kiln",
-   "what": "Handed over to the one run. Frank's jacket stands in the game; nobody has judged it blind yet.",
+   "what": "Stopped at four in the morning of 25 December. Frank's jacket lost its first blind test narrowly; the constable's tunic is sewn and not judged. Nothing of it is in the game yet.",
    "at": "2026-12-25T04:22"
   },
   {
@@ -439,7 +439,7 @@
       0,
       1
      ],
-     "note": "Frank's jacket stands in the game; nobody has judged it blind yet. Nobody works on it tonight."
+     "note": "Kiln's jacket for Frank lost its first blind test narrowly: cloth better than ours, shape from behind worse. Nothing of Kiln is in the game yet. It gets a second try in step 1 of the plan."
     },
     {
      "id": "1.3",
