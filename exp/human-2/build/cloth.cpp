@@ -37,7 +37,7 @@ static V3 nearest(V3 p, V3 a, V3 b, V3 c) { V3 ab = b - a, ac = c - a, ap = p - 
 int main(int ac, char** av) {
     if (ac < 3) return 1; Job J{fopen(av[1], "rb")}; if (!J.f) return 1; FILE* fo = fopen(av[2], "wb");
     auto P = J.arr<F>();                                    // numbers, see garment.py
-    int k = 0; const F frame = P[k++]; const int sub = (int)P[k++]; const F g = P[k++], thick = P[k++], selfd = P[k++], mu = P[k++], muself = P[k++], damp = P[k++], idamp = P[k++], yield = P[k++], creep = P[k++], maxcrease = P[k++], air = P[k++]; const int every = (int)P[k++], warm = (int)P[k++], bodyEvery = (int)P[k++]; const F compressSoft = P[k++], calm = P[k++];
+    int k = 0; const F frame = P[k++]; const int sub = (int)P[k++]; const F g = P[k++], thick = P[k++], selfd = P[k++], mu = P[k++], muself = P[k++], damp = P[k++], idamp = P[k++], yield = P[k++], creep = P[k++], maxcrease = P[k++], air = P[k++]; const int every = (int)P[k++], warm = (int)P[k++], bodyEvery = (int)P[k++]; const F compressSoft = P[k++], calm = P[k++], cling = (int)P.size() > k ? P[k++] : 0, swing = (int)P.size() > k ? P[k++] : 0;
     auto x0 = J.arr<F>(); auto mass = J.arr<F>(); auto tri = J.arr<int>(); auto Dm = J.arr<F>(); auto ts = J.arr<F>();   // Dm: 4 numbers a triangle (inverse rest frame); ts: warp, weft, shear softness, already divided by area
     auto edge = J.arr<int>(); auto eb = J.arr<F>();          // hinge: a b (edge) c d (tips); eb: rest angle, stiffness
     auto pin = J.arr<int>(); auto pinw = J.arr<F>();         // buttons: pairs of points held together: i j ; rest distance, softness
@@ -51,6 +51,8 @@ int main(int ac, char** av) {
     int n = mass.size(), nt = tri.size() / 3, ne = edge.size() / 4, np = pin.size() / 2, nbt = bt.size() / 3, nbv = bmu.size(), nf = nbv ? bx.size() / (3 * nbv) : 1; const bool thf = nbv && (int)bth.size() > nbv; VF bt0(nbv); if (!thf) bt0 = bth; vector<V3> x(n), xp(n), v(n, V3{0, 0, 0}); memcpy(x.data(), x0.data(), n * 12); VF w(n); for (int i = 0; i < n; i++) w[i] = mass[i] > 0 ? 1 / mass[i] : 0;
     vector<VI> ct, ce; colour(nt, 3, tri, n, ct); colour(ne, 4, edge, n, ce); VF th0(ne), kb(ne), th00(ne); for (int e = 0; e < ne; e++) { th0[e] = th00[e] = eb[2 * e]; kb[e] = eb[2 * e + 1]; }
     // neighbours for inner damping
+    vector<char> hit(n, 0); vector<V3> hn(n), hv(n);
+    VI trunk, tnear(n, -1); if (swing > 0 && nbv && !col.empty()) { vector<char> on(nbv, 0); for (int t = 0; t < nbt; t++) if ((col[n + t] & 1) && !(col[n + t] & 14)) for (int a = 0; a < 3; a++) if (bmu[bt[3 * t + a]] > .99f) on[bt[3 * t + a]] = 1; int c = 0; for (int i = 0; i < nbv; i++) c += on[i]; const int every_ = max(c / 160, 1); c = 0; for (int i = 0; i < nbv; i++) if (on[i] && c++ % every_ == 0) trunk.push_back(i); fprintf(stderr, "trunk points %d\n", (int)trunk.size()); }
     vector<VI> nb(n); for (int t = 0; t < nt; t++) for (int a = 0; a < 3; a++) { int i = tri[3 * t + a], j = tri[3 * t + (a + 1) % 3]; nb[i].push_back(j); nb[j].push_back(i); } VI ns(n + 1, 0), ni; for (int i = 0; i < n; i++) { sort(nb[i].begin(), nb[i].end()); nb[i].erase(unique(nb[i].begin(), nb[i].end()), nb[i].end()); ns[i + 1] = ns[i] + nb[i].size(); for (int j : nb[i]) ni.push_back(j); }
     const F dt = frame / sub, idt2 = 1 / (dt * dt); vector<V3> B(nbv), Bp(nbv), Bn(nbv); VI ctri(n, -1); vector<V3> cb(n); const int MAXC = 12; VI pc(n * MAXC), pn(n, 0); Grid G, GB; vector<V3> cen(nbt); VF crad(nbt); double T0 = omp_get_wtime(), tB = 0, tS = 0, tC = 0; int fr0 = opt.size() > 1 ? opt[1] : 0; int skip = opt.size() ? opt[0] : 1; auto body = [&](F t, vector<V3>& o) { int a = max(0, min((int)t, nf - 1)), b = min(a + 1, nf - 1); F s = min(max(t - a, 0.f), 1.f); const V3 *A = (V3*)&bx[(size_t)a * nbv * 3], *C = (V3*)&bx[(size_t)b * nbv * 3]; 
         #pragma omp parallel for schedule(static)
@@ -133,11 +135,23 @@ int main(int ac, char** av) {
             // the body
             if (nbv) {
                 #pragma omp parallel for schedule(static)
-                for (int i = 0; i < n; i++) { int t = ctri[i]; if (t < 0 || w[i] == 0) continue; int a = bt[3 * t], b = bt[3 * t + 1], c = bt[3 * t + 2]; V3 A = B[a], Bb = B[b], C = B[c]; V3 q = nearest(x[i], A, Bb, C); V3 p = A * q.x + Bb * q.y + C * q.z; V3 nn = cross(Bb - A, C - A); nn = nn * (1 / (len(nn) + 1e-12f)); V3 r = x[i] - p; F l = len(r), sd = dot(r, nn); V3 u = sd > 0 && l > 1e-6f ? r * (1 / l) : nn; F d = sd > 0 ? l : sd; F th = thick + bt0[a] * q.x + bt0[b] * q.y + bt0[c] * q.z; if (d >= th) continue; F push = min(th - d, .004f); x[i] = x[i] + u * push;
+                for (int i = 0; i < n; i++) { int t = ctri[i]; if (t < 0 || w[i] == 0) continue; int a = bt[3 * t], b = bt[3 * t + 1], c = bt[3 * t + 2]; V3 A = B[a], Bb = B[b], C = B[c]; V3 q = nearest(x[i], A, Bb, C); V3 p = A * q.x + Bb * q.y + C * q.z; V3 nn = cross(Bb - A, C - A); nn = nn * (1 / (len(nn) + 1e-12f)); V3 r = x[i] - p; F l = len(r), sd = dot(r, nn); V3 u = sd > 0 && l > 1e-6f ? r * (1 / l) : nn; F d = sd > 0 ? l : sd; F th = thick + bt0[a] * q.x + bt0[b] * q.y + bt0[c] * q.z; if (d >= th) continue; F push = min(th - d, .003f); x[i] = x[i] + u * push; hit[i] = 1; hn[i] = u; {V3 q1 = p - (Bp[a] * q.x + Bp[b] * q.y + Bp[c] * q.z); hv[i] = q1 * (1 / dt);}
                     V3 pv = p - (Bp[a] * q.x + Bp[b] * q.y + Bp[c] * q.z); V3 rv = (x[i] - xp[i]) - pv; V3 tv = rv - u * dot(rv, u); F tl = len(tv); F m0 = mu * (bmu[a] * q.x + bmu[b] * q.y + bmu[c] * q.z); if (tl > 1e-9f) { F m = min(m0 * push / tl, 1.f); x[i] = x[i] - tv * m; } }
             }
             #pragma omp parallel for schedule(static)
             for (int i = 0; i < n; i++) v[i] = (x[i] - xp[i]) * (1 / dt);
+            // wool does not bounce: pushed off him it keeps his speed, no more
+            if (nbv) {
+                #pragma omp parallel for schedule(static)
+                for (int i = 0; i < n; i++) if (hit[i]) { hit[i] = 0; F vn = dot(v[i] - hv[i], hn[i]); if (vn > 0) v[i] = v[i] - hn[i] * vn; } }
+            // heavy cloth eats its own swing: what hangs from the trunk is slowed towards the trunk's speed (friction inside the wool)
+            if (!trunk.empty()) { const F q1 = 1 - expf(-swing * dt); const bool look = step % 12 == 0 || tnear[0] < -1;
+                #pragma omp parallel for schedule(static)
+                for (int i = 0; i < n; i++) { if (w[i] == 0 || !(col[i] & 1)) continue; if (look || tnear[i] < 0) { F best = 1e9; for (int j : trunk) { V3 r = x[i] - B[j]; F d = dot(r, r); if (d < best) { best = d; tnear[i] = j; } } } int j = tnear[i]; V3 pv = (B[j] - Bp[j]) * (1 / dt); v[i] = v[i] + (pv - v[i]) * q1; } }
+            // a lined jacket on a jumper does not swing freely: near him it takes on his speed
+            if (cling > 0 && nbv) {
+                #pragma omp parallel for schedule(static)
+                for (int i = 0; i < n; i++) { int t = ctri[i]; if (t < 0 || w[i] == 0) continue; int a = bt[3 * t], b = bt[3 * t + 1], c = bt[3 * t + 2]; V3 q = cb[i]; V3 p = B[a] * q.x + B[b] * q.y + B[c] * q.z; V3 pv = (p - (Bp[a] * q.x + Bp[b] * q.y + Bp[c] * q.z)) * (1 / dt); F near = 1 - min(max((len(x[i] - p) - .015f) / .045f, 0.f), 1.f); v[i] = v[i] + (pv - v[i]) * (1 - expf(-cling * near * dt)); } }
             // heavy wool does not tremble: neighbours share their speed
             if (idamp > 0 && step % 2 == 0) { static vector<V3> v2; v2.resize(n);
                 #pragma omp parallel for schedule(static)

@@ -1,7 +1,7 @@
 // The whole man: clothes, hands, boots, head, crate, on the quay. One set of clothes a movement; only one movement is worn at a time.
 import * as THREE from './three.module.min.js'; import { readBox } from './lib.js'; import { Garment, open } from './cloth.js'; import { Stage } from './stage.js'; import { picture } from './pics.js'; import * as G from './glsl.js'; import { Place, Seat } from './place.js'; import { Limbs } from './limbs.js'; import { Head } from './head.js';
 const u = v => ({ value: v });
-export const LOOK = { 'low-sun': { exposure: 2.1, contrast: 1.12, saturation: 1.1 }, 'grey-shade': { exposure: 2.6, contrast: 1.12, saturation: 1.08 }, 'street-lamp': { exposure: 4.2, contrast: 1.12, saturation: 1.02 } };
+export const LOOK = { 'low-sun': { exposure: 2.1, contrast: 1.12, saturation: 1.1 }, 'grey-shade': { exposure: 1.6, contrast: 1.12, saturation: 1.04 }, 'street-lamp': { exposure: 5.6, contrast: 1.10, saturation: 1. } };
 export const CLOTHES = { jacket: { tiles: ['wool.png', 'yoke.png'], size: [.08, .07], fuzz: .16, nap: .8, grain: .5 }, trousers: { tiles: ['drill.png', 'yoke.png'], size: [.07, .07], fuzz: .05, nap: .7, grain: .5 } };
 export class Docker {
   constructor(r, o = {}) { this.r = r; this.o = o; this.st = new Stage(r, { shadow: o.shadow || 2048 }); this.sets = {}; this.pics = {}; this.now = null; this.shift = o.shift || {}; }

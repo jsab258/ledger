@@ -80,7 +80,7 @@ def write(path, *arrs):
     with open(path, 'wb') as f:
         for a in arrs: a = np.asarray(a); a = a.astype(np.float32) if a.dtype.kind == 'f' else a.astype(np.int32); f.write(struct.pack('i', a.size)); f.write(np.ascontiguousarray(a).tobytes())
 
-BIN = os.path.join(WORK, 'cloth')
+BIN = os.environ.get('CLOTH', os.path.join(WORK, 'cloth'))
 def first():
     """the cloth machine goes before other work: its threads wait for each other, so losing one to another job stops them all"""
     if os.geteuid(): return
@@ -97,12 +97,24 @@ def run(job, out, n, log=True):
     return a[:nf * 3 * n].reshape(-1, n, 3), a[nf * 3 * n + 1:]
 
 # --- the body as the cloth meets it
+def neck_seam(g):
+    """the sewn points where collar meets jacket, in order round the neck, and how far along each lies (0..1)"""
+    q = np.concatenate([g.g.bound['collar', k] for k in ('neckL', 'neckB', 'neckR')]); w = g.w[q]; _, i = np.unique(w, return_index=True); i = np.sort(i); q, w = q[i], w[i]; d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(g.flat[q], axis=0), axis=1))]; return w, d / d[-1]
+def rest_neck(g, wear, Y, bx):
+    """where the neck seam lies on him once the jacket hangs on a standing man: triangle, weights, distance"""
+    w, u = neck_seam(g); t = wear.tri; ti = np.where((wear.neck[t].mean(1) < .35) & (wear.arm[t].mean(1) < .3) & (wear.head[t].mean(1) < .05))[0]; A, B, C = (bx[t[ti][:, q]].astype(float) for q in range(3)); P = Y[w].astype(float); _, k = cKDTree((A + B + C) / 3).query(P); A, B, C = A[k], B[k], C[k]; n = unit(np.cross(B - A, C - A)); h = ((P - A) * n).sum(1); D = P - n * h[:, None] - A; e1, e2 = B - A, C - A
+    a, b, c, p, q = (e1 * e1).sum(1), (e1 * e2).sum(1), (e2 * e2).sum(1), (D * e1).sum(1), (D * e2).sum(1); det = a * c - b * b; v, z = (c * p - b * q) / det, (a * q - b * p) / det; np.savez(os.path.join(WORK, 'neck.npz'), u=u, tri=ti[k], w=np.stack([1 - v - z, v, z, h], 1))
+def neck(g, soft=float(os.environ.get('NECK', .03))):
+    """a collar sits round a neck and the lining grips the jumper: the neck seam may ride a little, it does not slide off his shoulders"""
+    p = os.path.join(WORK, 'neck.npz')
+    if soft <= 0 or not os.path.exists(p): return None
+    d = np.load(p); w, u = neck_seam(g); k = np.abs(d['u'][None] - u[:, None]).argmin(1); return np.stack([w, d['tri'][k]], 1), np.concatenate([d['w'][k], np.full((len(w), 1), soft * len(w) / 77)], 1)
 class Wearer:
     """the docker in motion: his skin as a moving surface, with what he wears beneath as thickness"""
     def __init__(s, F, coarse=True):
         s.F = F; B = F.B; nm = B.names; W = B.W; js = lambda *p: [i for i, n in enumerate(nm) if n[2:].startswith(p) or n.startswith(p)]
         arm = np.asarray(W[:, js('uparm', 'lowarm', 'wrist', 'pinky', 'ring', 'middle', 'index', 'thumb')].sum(1)).ravel(); hand = np.asarray(W[:, js('wrist', 'pinky', 'ring', 'middle', 'index', 'thumb')].sum(1)).ravel(); head = np.asarray(W[:, js('c_head', 'c_jaw', 'c_teeth', 'c_tongue', 'r_eye', 'l_eye')].sum(1)).ravel(); foot = np.asarray(W[:, js('foot', 'talo', 'subt', 'trans', 'ball')].sum(1)).ravel(); neck = np.asarray(W[:, js('c_neck')].sum(1)).ravel(); leg = np.asarray(W[:, js('upleg', 'lowleg')].sum(1)).ravel()
-        s.arm, s.hand, s.head, s.foot, s.neck, s.leg = arm, hand, head, foot, neck, leg; v = F.v0; T = F.T0; d = np.minimum(*(np.linalg.norm(v - T[B.J[f'{q}_uparm']], axis=1) for q in 'lr')); s.capz = d < .15
+        s.arm, s.hand, s.head, s.foot, s.neck, s.leg = arm, hand, head, foot, neck, leg; s.fore = np.asarray(W[:, js('lowarm', 'wrist', 'pinky', 'ring', 'middle', 'index', 'thumb')].sum(1)).ravel(); v = F.v0; T = F.T0; d = np.minimum(*(np.linalg.norm(v - T[B.J[f'{q}_uparm']], axis=1) for q in 'lr')); s.capz = d < .15
         t = B.tri; keep = (head[t].max(1) < .9); s.tri = t[keep]; bit = np.zeros(len(s.tri), int); a = arm[s.tri].mean(1); c = s.capz[s.tri].all(1); bit[a > .5] |= 2; bit[a <= .5] |= 1; bit[c] |= 4; bit[hand[s.tri].mean(1) > .5] |= 8; s.bit = bit
         s.under = np.where(hand > .5, .0, np.where(arm > .5, .006, .009)) * (1 - .5 * np.clip(neck, 0, 1)); s.under = s.under + .004 * np.clip(leg, 0, 1)
     def frames(s, th, go):
@@ -120,9 +132,9 @@ class Wearer:
 
 def _some(q): return np.stack([world(_W.F.B.pose(_W.F.rest, a)[0], g) for a, g in zip(*q)]).astype(np.float32)
 def _squeeze(bx):
-    """room under the arms: where arm and trunk press together (or run through each other) the thickness between them shrinks to the middle"""
+    """room under the arms, in the crook of the elbow and in the lap: where two parts of him press together (or run through each other) the thickness between them shrinks to the middle"""
     from embreex import rtcore_scene as rts; from embreex.mesh_construction import TriangleMesh
-    s = _W; t = s.tri; x0 = s.F.v0; part = np.where(s.arm > .5, 1, np.where(s.leg > .5, np.where(x0[:, 0] > 0, 2, 3), 0)); q = part[t]; tp = np.where(q[:, 1] == q[:, 2], q[:, 1], q[:, 0]); lap = (s.arm < .5) & (x0[:, 1] > .55) & (x0[:, 1] < 1.30); near = np.where((s.capz | (np.abs(x0[:, 0]) > .10) | lap) & (s.head < .5) & (x0[:, 1] > .55) & (s.hand < .5))[0]; out = np.zeros((len(bx), s.F.B.n), np.float32)
+    s = _W; t = s.tri; x0 = s.F.v0; side = x0[:, 0] > 0; part = np.where(s.arm > .5, np.where(s.fore > .5, 4, 6) + side, np.where(s.leg > .5, 2 + side, 0)); q = part[t]; tp = np.where(q[:, 1] == q[:, 2], q[:, 1], q[:, 0]); lap = (s.arm < .5) & (x0[:, 1] > .55) & (x0[:, 1] < 1.30); near = np.where((s.capz | (np.abs(x0[:, 0]) > .10) | lap) & (s.head < .5) & (x0[:, 1] > .55) & (s.hand < .5))[0]; out = np.zeros((len(bx), s.F.B.n), np.float32)
     for f, v in enumerate(bx):
         v = v.astype(np.float64); n = body.normals(v, s.F.B.tri); sc = rts.EmbreeScene(); TriangleMesh(sc, v.astype(np.float32), t.astype(np.int32)); th = s.under.copy(); fn = np.cross(v[t[:, 1]] - v[t[:, 0]], v[t[:, 2]] - v[t[:, 0]])
         for sg in (1, -1):
@@ -137,22 +149,25 @@ def _squeeze(bx):
 def world(v, g): c, s = np.cos(g[0]), np.sin(g[0]); return np.stack([v[..., 0] * c + v[..., 2] * s + g[1], v[..., 1], -v[..., 0] * s + v[..., 2] * c + g[2]], -1)
 
 MELTON = dict(mass=.80, stretch=2500., shear=140., bend=1.05e-4)
-def job(path, g, X, wear, bx, first, sub=20, warm=0, buttons=(1, 2, 3, 4), th0=None, creep=0., cloth=MELTON, gravity=9.81, mu=.45, idamp=.03, bendk=1., extra=None, write_every=1, calm=6., compress=6., rest0=None, grip=.35, yield_=.10, held=None, box=()):
+def job(path, g, X, wear, bx, first, sub=20, warm=0, buttons=(1, 2, 3, 4), th0=None, creep=0., cloth=MELTON, gravity=9.81, mu=float(os.environ.get('MU', .28)), idamp=float(os.environ.get('IDAMP', .03)), bendk=1., extra=None, write_every=1, calm=6., compress=6., rest0=None, grip=.35, yield_=.10, held=None, box=(), cling=float(os.environ.get('CLING', 5)), swing=float(os.environ.get('SWING', 9))):
     """everything the machine needs to know about jacket, body and movement"""
     z = g.zones(); T = g.T; f = g.flat[g.tri]; e1, e2 = f[:, 1] - f[:, 0], f[:, 2] - f[:, 0]; tz = {k: a[g.tri].mean(1) > .5 for k, a in z.items() if k != 'name'}
     # the collar was pressed into its shape with steam: its rest is that shape, not the flat piece
     c = tz['collar']; c = c if c.any() else np.zeros(len(T), bool); m0, m1, m2 = (g.mould[g.tri[c][:, k]] for k in range(3)); a1, a2 = m1 - m0, m2 - m0; E0 = np.stack([e1[c], e2[c]], 2); F0 = np.einsum('nij,njk->nik', np.stack([a1, a2], 2), np.linalg.inv(E0)); C = np.einsum('nji,njk->nik', F0, F0); w_, V_ = np.linalg.eigh(C); U = np.einsum('nij,nj,nkj->nik', V_, np.sqrt(np.maximum(w_, 1e-6)), V_); e1, e2 = e1.copy(), e2.copy(); e1[c] = np.einsum('nij,nj->ni', U, e1[c]); e2[c] = np.einsum('nij,nj->ni', U, e2[c])
     det = e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]; A = np.abs(det) / 2; Dm = np.stack([e2[:, 1], -e2[:, 0], -e1[:, 1], e1[:, 0]], 1) / det[:, None]        # inverse of [e1 e2]
-    dbl = tz['hem'] | tz['cuff'] | tz['facing'] | tz['collar']; rho = cloth['mass'] * (1 + .9 * dbl + .55 * tz['yoke'] + .9 * tz['pocket']); m = np.bincount(T.ravel(), np.repeat(rho * A / 3, 3), g.n)
+    dbl = tz['hem'] | tz['cuff'] | tz['facing'] | tz['collar']; rho = cloth['mass'] * (1 + .9 * dbl + float(os.environ.get('HEAVY', 0)) * (tz['hem'] | tz['facing']) + .55 * tz['yoke'] + .9 * tz['pocket']); m = np.bincount(T.ravel(), np.repeat(rho * A / 3, 3), g.n)
     kst = cloth['stretch'] * (1 + 1. * dbl + 1. * tz['yoke']); ksh = cloth['shear'] * (1 + 1. * dbl + 2.5 * tz['yoke'] + 3 * tz['collar']); ts = np.stack([1 / (kst * A), 1 / (kst * .8 * A), 1 / (ksh * A)], 1)
     E, fa, fb = hinges(T); ed = np.zeros(len(E)); L3 = np.stack([np.linalg.norm(e1, axis=1), np.linalg.norm(e2 - e1, axis=1), np.linalg.norm(e2, axis=1)], 1)
     for q in range(3): p, r = T[fa][:, q], T[fa][:, (q + 1) % 3]; on = (p == E[:, 0]) & (r == E[:, 1]); ed[on] = L3[fa[on], q]
-    B_ = cloth['bend'] * bendk * np.where(tz['collar'], 7. / bendk, 1 + 2.6 * dbl + 1.6 * tz['facing'] + 1.8 * tz['yoke'] + 1.2 * tz['pocket']); seam = g.piece[fa] != g.piece[fb]; Bh = (B_[fa] + B_[fb]) / 2 * np.where(seam, 2.2, 1); kb = 3 * Bh * ed * ed / (A[fa] + A[fb])
+    B_ = cloth['bend'] * bendk * np.where(tz['collar'], 7. / bendk, 1 + float(os.environ.get('DBL', 2.6)) * dbl + float(os.environ.get('FACE', 1.6)) * tz['facing'] + 1.8 * tz['yoke'] + 1.2 * tz['pocket']); seam = g.piece[fa] != g.piece[fb]; Bh = (B_[fa] + B_[fb]) / 2 * np.where(seam, 2.2, 1); kb = 3 * Bh * ed * ed / (A[fa] + A[fb])
     on = c[fa] & c[fb]; Q = np.zeros((g.n, 3)); cc = z['collar']; Q[g.w[cc]] = g.mould[cc]; pressed = np.zeros(len(E)); pressed[on] = angle(Q, E[on])
-    if th0 is not None: th0 = np.where(on, pressed, th0)                       # wear creases the cloth, but the collar keeps the shape it was pressed into
+    if th0 is not None and tz['collar'].any():                                     # wear creases the sleeves and a little the body; hem and front edges hang straight, the collar keeps the shape it was pressed into
+        nm_ = np.array(g.names)[g.piece[fa]]; mid = g.flat[g.tri[fa]].mean(1); keep = np.where(np.char.startswith(nm_, 'sleeve'), 1., .6 * np.clip((mid[:, 1] - .12) / .15, 0, 1) * np.where(np.char.startswith(nm_, 'front'), np.clip((np.abs(mid[:, 0]) - .05) / .06, 0, 1), 1)); th0 = np.where(on, pressed, th0 * keep)
     if th0 is None:
         th0 = pressed.copy()
         if rest0 is not None: th0 = th0 + np.where(on, 0, rest0(E))
+    rub = np.where(wear.hand > .5, .5, 1.)                                       # how much his skin and what he wears there grips: hands slide, the jacket's lining slides over the trousers
+    if tz['collar'].any(): rub = np.where(wear.leg > .5, float(os.environ.get('SLIDE', .35)), rub)
     pins, pw = [], []
     fL, fR = (np.where(z['name'] == n)[0] for n in ('frontL', 'frontR'))
     for b in buttons: q = np.array([0, g.BUTTONS[b]]); i = fL[np.argmin(np.linalg.norm(g.flat[fL] - q, axis=1))]; j = fR[np.argmin(np.linalg.norm(g.flat[fR] - q, axis=1))]; pins.append([g.w[i], g.w[j]]); pw.append([.005, 1e-6])
@@ -161,5 +176,5 @@ def job(path, g, X, wear, bx, first, sub=20, warm=0, buttons=(1, 2, 3, 4), th0=N
         for sg, side in ((-1, fL), (1, fR)):
             for back, a, b, most in ((.0, .033, .495, .014), (.02, .061, .510, .013), (.045, .082, .532, .012)): q = ci[top & (np.sign(uu) == sg)]; i = q[np.argmin(np.abs(np.abs(uu[top & (np.sign(uu) == sg)]) - (g.Ln / 2 + .01 - back)))]; j = side[np.argmin(np.linalg.norm(g.flat[side] - [-sg * a, b], axis=1))]; pins.append([g.w[i], g.w[j]]); pw.append([most, 4e-6])
     first_flat = np.zeros((g.n, 3)); first_flat[g.w, :2] = g.flat; first_flat[g.w, 2] = g.vp; mask = np.zeros(g.n, int); sl = np.char.startswith(z['name'], 'sleeve'); np.bitwise_or.at(mask, g.w, np.where(sl, 2 | 4, 1 | 4 | 8)); lp, lt = g.layers()
-    P = [1 / 60, sub, gravity, .002, min(.0068, g.h * .92), mu, .15, 0, idamp, yield_, creep, 1.1, .25, 6, warm, 3, compress, calm]
-    write(path, np.array(P, np.float32), X.ravel().astype(np.float32), m, T.ravel(), Dm.ravel(), ts.ravel(), E.ravel(), np.stack([th0, kb], 1).ravel(), np.array(pins).ravel().astype(int), np.array(pw, float).ravel(), first_flat.ravel(), wear.tri.ravel(), np.asarray(bx, np.float32).ravel(), wear.under if extra is None else extra, np.where(wear.hand > .5, .5, 1.), *((np.zeros(0, int), np.zeros(0)) if held is None else (held[0].ravel(), held[1].ravel())), np.concatenate([mask if hasattr(g, 'mould') and hasattr(g, 'cu') else np.ones(g.n, int), wear.bit]), np.array([write_every, first]), lp.ravel(), lt, np.array([.0035, grip]), np.array(box, float)); return E
+    P = [1 / 60, sub, gravity, .002, min(.0068, g.h * .92), mu, .15, 0, idamp, yield_, creep, 1.1, .25, 6, warm, 3, compress, calm, cling, swing]
+    write(path, np.array(P, np.float32), X.ravel().astype(np.float32), m, T.ravel(), Dm.ravel(), ts.ravel(), E.ravel(), np.stack([th0, kb], 1).ravel(), np.array(pins).ravel().astype(int), np.array(pw, float).ravel(), first_flat.ravel(), wear.tri.ravel(), np.asarray(bx, np.float32).ravel(), wear.under if extra is None else extra, rub, *((np.zeros(0, int), np.zeros(0)) if held is None else (held[0].ravel(), held[1].ravel())), np.concatenate([mask if hasattr(g, 'mould') and hasattr(g, 'cu') else np.ones(g.n, int), wear.bit]), np.array([write_every, first]), lp.ravel(), lt, np.array([.0035, grip]), np.array(box, float)); return E

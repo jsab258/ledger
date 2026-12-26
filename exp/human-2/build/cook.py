@@ -227,10 +227,17 @@ def jacket(names, tag='', h=.0143, rays=64):
     def occ(name, f, x):
         v = F.B.pose(F.rest, clips[name][0][f])[0]; return np.concatenate([x, v]), np.concatenate([whole.T, bt + len(x)])
     return encode('jacket' + tag, fr, whole, net, draw, off, side, clips, None, sleeve, W.arm, occ, fine_at, rays, dict(buttons=gr.BUTTONS))
+def _turn(v, h): c, s = np.cos(h), np.sin(h); return np.stack([v[:, 0] * c + v[:, 2] * s, v[:, 1], -v[:, 0] * s + v[:, 2] * c], 1)          # his own frame -> the world
 def trousers(names, tag='', h=.0225, rays=64):
     """the same for the trousers; the jacket hangs over them and takes their light"""
     import trousers as tr; F = moves.Fit(); fr = Frame(F); M = np.load(os.path.join(WORK, 'moves.npz')); gr = tr.Trousers(h); d0 = {k: np.load(os.path.join(WORK, f'trousers-{k}.npz')) for k in names}; gf = tr.Trousers(float(d0[names[0]]['net'])); whole = Whole(gr, h); net = Net(whole); off, side = atlas(whole); clips, fineY, over = {}, {}, {}
     for k in names: Y = d0[k]['Y'][::2]; go = d0[k]['go'][::2]; clips[k] = (M[k + '_th'][::2], go, place(gf, gr, whole, Y)); fineY[k] = Y; j = np.load(os.path.join(WORK, f'jacket-{k}.npz')); over[k] = home(j['Y'][::2], go); gj = garment.Jacket(float(j['net']))
+    body_ = ~np.char.startswith(np.array(gj.names)[gj.vp], 'sleeve') & (gj.flat[:, 1] < .45); jp = np.unique(gj.w[body_]); most = 0
+    for k in names:                                                              # under the jacket the trousers stay under it
+        th, go, X = clips[k]; H = home(X, go)
+        for f in range(len(H)):
+            j = over[k][f]; nj = vnormals(j, gj.T); d, i = cKDTree(j[jp]).query(H[f], distance_upper_bound=.05); m = np.isfinite(d); i = jp[np.where(m, i, 0)]; r = H[f] - j[i]; h_ = (r * nj[i]).sum(1); side = np.linalg.norm(r - nj[i] * h_[:, None], axis=1); push = np.where(m, np.clip(h_ + .007, 0, .04) * np.clip((.022 - side) / .008, 0, 1), 0); most = max(most, push.max()); X[f] -= _turn(nj[i] * push[:, None], go[f, 0])
+    print('trousers pushed under the jacket by at most', round(most * 1000, 1), 'mm', flush=True)
     u, v = whole.flat.T; q = np.clip((v - .020) / .010, 0, 1); thick = .0018 + .0026 * (1 - q * q * (3 - 2 * q)); strips = (v < .055).astype(int); draw = drawn(whole, net, off, side, thick, strips); draw['mat'] = draw['mat'] + 3
     top_ = whole.flat[:, 1][draw['corner']] > gr.VC + .20; T = draw['tri']; T = T[~top_[T].all(1)]; draw['tri'] = T                    # what the jacket always hides is not drawn
     W = tr.Legs(F); arm = garment.Wearer(F).arm
