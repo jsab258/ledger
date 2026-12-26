@@ -4,6 +4,7 @@
   "rows": [
     { "id": "shoplift", "aim": "shop", "when": "open", "how": "slip", "mins": 6, "sev": 0.2, "lvl": 1, "quiet": 0.72, "gain": { "thing": "shop goods", "worth": [400, 1800] }, "want": "money", "every": 2 },
     { "id": "pocket", "aim": "person", "when": "crowd", "how": "slip", "mins": 4, "sev": 0.3, "lvl": 1, "quiet": 0.7, "gain": { "purse": [500, 3500] }, "want": "money", "every": 3 },
+    { "id": "brick", "aim": "person", "when": "crowd", "how": "front", "mins": 8, "sev": 0.3, "lvl": 1, "quiet": 0.8, "gain": { "purse": [2500, 7000] }, "want": "money", "every": 12 },
     { "id": "case", "aim": "shop", "only": ["pawnbroker", "coin_shop", "second_hand_shop"], "when": "open", "how": "slip", "mins": 8, "sev": 0.4, "lvl": 2, "quiet": 0.68, "gain": { "thing": "medals and rings", "worth": [6000, 18000] }, "want": "thing", "rung": 1, "every": 7 },
     { "id": "till", "aim": "shop", "when": "shut", "how": "break", "ways": ["back", "bar", "glass"], "mins": 12, "sev": 0.5, "lvl": 2, "quiet": 0.8, "gain": { "till": 0.4 }, "want": "money", "every": 4 },
     { "id": "house", "aim": "home", "when": "empty", "how": "break", "ways": ["back", "glass", "pick"], "mins": 14, "sev": 0.55, "lvl": 2, "quiet": 0.78, "gain": { "purse": [300, 4000], "thing": "a clock and a wireless", "worth": [1500, 9000] }, "want": "thing", "every": 5 },
