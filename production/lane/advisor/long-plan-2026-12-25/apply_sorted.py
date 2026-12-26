@@ -39,4 +39,7 @@ for r in R:
     if r['id'] in MOVE: r['item']=MOVE[r['id']]; r['step']=r['item'][0]
     if r['id'] in PICTURE: r['picture']=PICTURE[r['id']]
     if r['id']=='data/tune.json': r['owed']='5.4'
+RULE={x['id']:x['first_piece'] for x in csv.DictReader(open(H+'/read/rules-for-a-kind.csv',encoding='utf-8'))} # rules for a whole kind: in the order of the first piece of that kind (critic V2, a fresh session, 26 December)
+for r in R:
+    if r['id'] in RULE and r['step'] not in('9','out'): r['begun']=RULE[r['id']]
 w=csv.DictWriter(open(H+'/COVERAGE.csv','w',encoding='utf-8',newline=''),F); w.writeheader(); w.writerows(R); print(n)

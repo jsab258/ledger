@@ -1,0 +1,90 @@
+id,first_piece,why
+GD-05,1.1b,first written lines set the voice and humour
+4.1.5,1.3f,first new place built
+4.4,1.3f,first new place needs period props and furniture
+4.9,1.3f,first new place shows 1990 detail
+4.1.3,1.3f,"first new shopfront needs numbers, plates, landmarks"
+GD-01,1.1g,night's street fixed onto the Hook map's distances
+FIT-G1,1.1g,Hook map and roads first laid out in metres
+FIT-G4,1.2a,walking and pace first tuned
+5.8.1,1.2a,first camera on foot
+AX-03,1.2a,"first camera motion, bob and effects made"
+6.6,1.2a,"first pad and key controls for moving, handling"
+AX-05,1.2a,first pad inputs and holds bound
+AX-11,1.3c,comfort options and first cues set up
+AX-01,1.3c,text size first made
+AX-06,1.3c,first pause menu
+AX-09,1.3c,first menus and text screens
+AX-02,1.1h,first spoken talk with subtitles
+AX-04,1.3b,"street sound, radio and voices first mixed"
+8.4.1,1.3b,first heard-not-seen sounds
+AX-07,1.1c,saving first built
+8.9,1.1b,first stock of written lines
+3.6.2,1.1b,first answers of what people know
+8.8,1.1b,first people's lines written
+FIT-L01,1.1b,first stock of lines for seventeen people
+3.6.3,1.3b,first passers-by on the evening street
+5.6.1,1.1h,first new voices for drivers and passenger
+5.6.3,1.1d,"first typed talk with a head, reply timing"
+8.12.2,1.1d,first line said and answered
+RT-15,1.1d,first typed words a player can abuse
+5.8.3,1.1h,first talk while driving and at the count
+4.6.1,1.1h,first cabs shown at the rank
+4.5.1,1.2e,first moving traffic
+FIT-G2,1.2e,first traffic speeds on the drive
+2.1.2,1.3b,first street crowd across the day and rain
+FIT-G9,1.3b,first evening street crowd numbers
+3.2.4,1.3b,first twenty people on the street
+2.1.5,1.3b,first crowd walking about the street
+5.1.5,1.3b,first crowd of street people
+GD-02,1.3b,first busy frames and street lines
+5.7.1,1.3b,first radio in the street and rooms
+FIT-P09,1.3b,first street and room sound
+FIT-G10,1.3e,shops first open and shut by day
+7.12,1.3e,first daytime stretch to fill
+FIT-F32,1.3e,first daytime street to walk
+CLK-07,1.1a,"weekly hours, rent and debts first recorded"
+CLK-04,1.1f,first timed visit he must be there for
+6.5,1.1f,first prompts that teach strangers
+7.18-FF,1.1f,first windows a player can miss
+7.9,1.2b,first fight he can lose
+7.18,1.2f,first robots that play and measure
+5.5.6,1.2b,first blows sounded
+CS-26,1.2b,first paired fight animation and sound
+1.3.2,1.2b,first blows and blocking timed
+1.3.4,1.2b,first fight model made
+1.3.7,1.2b,first showing of injury and falls
+CS-31,1.2b,first blows landing on body parts
+RT-11,1.2b,first wind and hurt in a fight
+FIT-P18,1.2b,first two-against-one fight
+RT-09,1.2b,first strikes and falls on bodies
+G19,1.2b,first harm done to a person
+CS-25,1.2b,"first fight, assists and no difficulty levels"
+7.10,1.2b,first contest needing assists
+G24,1.2b,first contest where assists could change rules
+G32,1.2b,"first opponents, whose difficulty is set"
+DP5-C01,1.2b,first pursuit
+1.5.4,1.2b,first pursuer behaviour
+FIT-F03,1.2b,first chase that can be lost
+2.2.6,1.3f,first private place with trespass
+G14,1.3f,"first locks, forced doors and hiding in a shop"
+CS-12,1.3f,first stealth in a break-in
+1.4.1,1.3f,first careful break-in past watchers
+5.5.2,1.3f,first forced door and its noise
+WI-P09,1.3f,first walls and doors that muffle sound
+2.19,1.3f,first forced door leaving a mark
+FIT-P52,1.3f,first drawers searched
+GV-04,1.3f,"first job building, re-entry"
+3.5.6,1.3f,first job with steps and failure
+G25,1.1f,"first beat he plays, needing three routes"
+3.5.8,1.1f,first evening's beats put in the picture
+GD-03,1.3f,first job that could be done out of order
+G22,1.1f,first story beat needing a fallback
+2.7.7,1.1a,first purse and debts
+G10,1.1a,first rules for who can do what
+2.14.2,1.1a,first person records
+2.7.5,1.1d,first haggling and paying
+2.7.8,1.1d,first paying at a price
+FIT-G8,1.1d,first things paid for
+6.2.4,1.1h,first money told at the count
+G16,1.2c,first named constable
