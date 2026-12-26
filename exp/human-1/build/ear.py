@@ -31,5 +31,5 @@ def shape(s):
             for b in range(0, len(c), 64): dd = np.linalg.norm(q[:, None] - c[None, b:b + 64], axis=2); jj = dd.argmin(1); dm = dd[np.arange(len(q)), jj]; m = dm < d; d[m] = dm[m]; at[m] = jj[m] + b
             t = at / (len(c) - 1); env = np.minimum(1, np.minimum((t + .02) / max(e0, 1e-3), (1.02 - t) / max(e1, 1e-3))) ** .8; v = a * f * env * np.exp(-(d / w) ** 2); h += v; cr += (nm == 'lobe crease') * env * np.exp(-(d / (w * 1.1)) ** 2)
         for (c, r, a, t) in SPOTS: x = q - c; u = (x[:, 0] * np.cos(t) + x[:, 1] * np.sin(t)) / r[0]; w = (-x[:, 0] * np.sin(t) + x[:, 1] * np.cos(t)) / r[1]; h += a * np.exp(-(u * u + w * w))
-        x = (q - HOLE[0]) / HOLE[1]; ho = np.exp(-((x ** 2).sum(1)) ** 2); h -= 7 * ho; w_ = np.clip(g[i, j] * 1.6, 0, 1) * out; H[i, j] += (h * w_).astype(np.float32); K[i, j] += (ho * w_).astype(np.float32); G[i, j] += (cr * w_).astype(np.float32)
+        x = (q - HOLE[0]) / HOLE[1]; ho = np.exp(-((x ** 2).sum(1)) ** 2); h -= 7 * ho; w_ = np.clip(g[i, j] * 1.6, 0, 1) * out; H[i, j] += (1.22 * h * w_).astype(np.float32); K[i, j] += (ho * w_).astype(np.float32); G[i, j] += (cr * w_).astype(np.float32)
     return H, K, G
