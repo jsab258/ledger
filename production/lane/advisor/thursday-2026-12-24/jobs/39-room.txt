@@ -1,0 +1,12 @@
+model: claude-sonnet-5-6
+effort: medium
+
+C: on this PC fell from 81 GB free at 2:00 today to 29 GB at 13:46, about 7 GB in the last forty-five minutes. Below 15 GB no job may start. Find out what grows, in at most twenty minutes and without a helper.
+
+Measure: the Windows page file and its limit; every folder in C:\Users\Jafar\ledger-work and C:\Users\Jafar\driving by size and by what was written today (evening\builds, the working copies under .claude\worktrees, chrome-profile and shader caches, films, clothes, mend4, voices3, exam, look2); C:\Users\Jafar\AppData\Local\Temp and the caches of node, pip and Blender made today by our jobs. Never open a folder named keys. Never follow a link or junction.
+
+Read block "room" in ..\SOLVED.md if it is there. Then act only within ..\HOUSE-RULES.md. You may delete, and only this: caches that build themselves again (chrome-profile, .chrome, ShaderCache, GPUPersistentCache) of frozen builds older than the newest three and of ended jobs (exam, look2 except what its PLAY.bat needs to start, mend, mend2, mend3), and temporary films and picture rows of ended jobs that their REPORT.md does not name. NEVER: evening\played and any played or marks folder, any night_*.jsonl or pad_last20min.jsonl, driving\builds\played-22-dec, the builds 1226-1009_book4, 1226-1000_book3, 1226-0634_lies8, anything of the running jobs (clothes, mend4, voices3), anything on F:, anything of the owner's. In doubt leave it and write it down. Everything deleted is written into ..\old\DELETED.md with its size.
+
+If a running job is the one that grows, do not touch it; write one line into its folder, ROOM.txt: "C: is getting full: keep under 15 GB, one film at a time, old tries away."
+
+REPORT.md, ten lines, plain words: what grew and why, what you deleted, how much is free now and how fast it still falls. Nobody answers; you decide.

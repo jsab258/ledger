@@ -415,3 +415,7 @@ Block "moves" binds you; the whole list of what was tried: production/lane/advis
 7. Seven of the cast stand and walk on straight knees, everybody else on bent ones (..\people\HANDOVER.md). He liked: getting up after a fall, in and out of the car, run and stop, stepping back.
 Blueprint: 1.1, 5.2, FIT-G4, in lane-2026-11, production/lane/blueprint.
 
+## room (job 39, 26 December, 13:50)
+
+HOUSE-RULES.md binds. Known: on 23 December the page file grew by up to 19 GB when memory ran short and gave it back later (10-MAN-REPORT.md).
+Blueprint: 9.x (BLUEPRINT-09-machinery.md), in lane-2026-11, production/lane/blueprint.
