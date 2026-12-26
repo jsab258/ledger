@@ -1,0 +1,48 @@
+// Three levels of people. Those with a card of their own act; the other named ones live their routine, carry talk and lend a
+// hand to someone they are tied to; everybody else is the street: counted by zone and hour, seen, and never remembered.
+// Where a person is follows from his routine, his errands and where he is kept: it is worked out, never set by hand.
+// Owns: errands, kept (custody, hospital, away, dead).
+import { DAY, dayOf, minOf, wday, band, pick, weather, clamp } from './time.js';
+import { minutes, metres, outdoors } from './map.js';
+import { chance, use } from './record.js';
+export const start = (W) => { W.errands = {}; W.kept = {}; };
+export const level = (D, p) => (['principal', 'firm', 'rival_man', 'officer'].includes(D.people[p]?.kind) ? 1 : D.people[p] ? 2 : 3);
+const how = (D, a, b) => (metres(D, a, b) <= 200 ? 'foot' : 'bike');
+export const legs = (D, a, b) => minutes(D, a, b, how(D, a, b));
+// the routine's place at minute m, or null while he is on his way to it
+function routine(D, p, m) { const l = D.day[p][wday(m)], x = minOf(m); let i = l.length - 1; while (i > 0 && l[i].m > x) i--; const now = l[i], back = i ? l[i - 1] : D.day[p][(wday(m) + 6) % 7].at(-1), since = x - now.m, t = back.at === now.at ? 0 : legs(D, back.at, now.at); return since < t ? { at: null, to: now.at, from: back.at, act: 'on the way' } : { at: now.at, act: now.act }; }
+const plain = (D, p, m) => { const r = routine(D, p, m); return r.at ?? r.to; };
+export function keptAt(W, p, m = W.now) { const k = W.kept[p]; if (!k) return null; for (let i = k.length - 1; i >= 0; i--) if (m >= k[i].from && m < k[i].to) return k[i]; return null; }
+export function where(W, D, p, m = W.now) {
+  if (p === D.roles.me) return W.me ? W.me.where : { at: null };
+  const k = keptAt(W, p, m); if (k) return { at: k.at, act: k.why, kept: true };
+  const l = W.errands[p]; if (l) for (let i = l.length - 1; i >= 0; i--) { const e = l[i]; if (m >= e.from && m < e.to) return { at: e.at, act: e.why, errand: true }; if (m >= e.leave && m < e.from) return { at: null, to: e.at, act: 'on the way', errand: true }; if (m >= e.to && m < e.to + 1500) { const to = plain(D, p, m); if (m < e.to + legs(D, e.at, to)) return { at: null, to, act: 'on the way' }; break; } }
+  return routine(D, p, m);
+}
+export const alive = (W, p) => !(W.kept[p] ?? []).some((k) => k.why === 'dead' && k.from <= W.now);
+export const free = (W, p, a = W.now, b = a) => { for (const k of W.kept[p] ?? []) if (k.from < b + 1 && k.to > a) return false; for (const e of W.errands[p] ?? []) if (e.leave < b + 1 && e.to > a) return false; return true; };
+const clear = (W, p, a, b) => { for (const k of W.kept[p] ?? []) if (k.from < b && k.to > a) return false; for (const e of W.errands[p] ?? []) if (e.leave < b + 120 && e.to > a) return false; return true; };
+// send a person somewhere for a while. He sets off from wherever he will then be; if he cannot be there in time he comes
+// later, up to "latest" minutes; if not at all, null comes back and whoever asked must do without him.
+export function send(W, D, p, place, at, stay, why, latest = 90) {
+  if (!alive(W, p)) return null; const t0 = Math.max(at, W.now);
+  for (let arr = t0; arr <= t0 + latest; arr += 5) { if (!clear(W, p, arr, arr + stay)) continue; const h = where(W, D, p, arr); if (h.at === place) { put(W, p, { leave: arr, from: arr, to: arr + stay, at: place, why }); use(W, 'people.errand'); return arr; }
+    for (let L = arr; L >= W.now; L -= 5) { const w = where(W, D, p, L); if (!w.at) continue; if (L + legs(D, w.at, place) <= arr) { if (!clear(W, p, L, arr + stay)) break; put(W, p, { leave: L, from: arr, to: arr + stay, at: place, why }); use(W, 'people.errand'); return arr; } } }
+  return null;
+}
+const put = (W, p, e) => { (W.errands[p] ??= []).push(e); W.errands[p].sort((a, b) => a.leave - b.leave || a.to - b.to); };
+export const recall = (W, p, m = W.now) => { W.errands[p] = (W.errands[p] ?? []).filter((e) => e.leave <= m || e.leave === e.from && e.from === e.to); };
+// hold a person who is on an errand now: he stays where he is until then
+export const hold = (W, D, p, until, why) => { const w = where(W, D, p); if (!w.at || w.kept) return false; for (const e of W.errands[p] ?? []) if (e.from <= W.now && e.to > W.now) { e.to = Math.max(e.to, until); return true; } put(W, p, { leave: W.now, from: W.now, to: until, at: w.at, why }); return true; };
+// kept somewhere whether he will or not: a cell, a hospital bed, away. It begins when he can have got there.
+export function keep(W, D, p, at, mins, why) { const w = where(W, D, p), from = W.now + (w.at ? minutes(D, w.at, at, 'car') : 20), e = W.errands[p] = (W.errands[p] ?? []).filter((x) => x.leave <= W.now); for (const x of e) if (x.to > W.now) { x.to = W.now; if (x.from > W.now) x.from = W.now; }
+  for (const k of W.kept[p] ?? []) if (k.to > W.now) k.to = W.now; (W.kept[p] ??= []).push({ from, to: from + mins, at, why }); put(W, p, { leave: W.now, from, to: from, at, why }); put(W, p, { leave: from + mins, from: from + mins, to: from + mins, at, why }); return from; }
+export function release(W, p) { for (const k of W.kept[p] ?? []) if (k.to > W.now && k.from <= W.now) { W.errands[p] = W.errands[p].filter((e) => !(e.leave === k.to && e.at === k.at)); k.to = W.now; put(W, p, { leave: W.now, from: W.now, to: W.now, at: k.at, why: 'let go' }); } }
+export const asleep = (W, D, p, m = W.now) => { const x = minOf(m), w = where(W, D, p, m); if (/asleep/.test(w.act ?? '')) return true; return (x >= 23 * 60 || x < 6 * 60) && w.at === D.people[p].home && !/night|awake|shift/.test(w.act ?? ''); };
+export const at = (W, D, place, m = W.now) => D.ids.filter((p) => where(W, D, p, m).at === place && alive(W, p));
+// the street: how many unnamed people are about, by zone, hour and weather
+export function street(W, D, place, m = W.now) { const p = D.place[place]; if (!p || p.off) return 0; const zone = D.zones.find((z) => z.id === p.zone) ?? D.zones[0], b = zone.b[band(D, m)] ?? [0, 2]; const base = b[0] + chance(W, `street|${place}|${Math.floor(m / 30)}`) * (b[1] - b[0]); use(W, 'people.street'); return Math.round(base * (D.sky[weather(D, W.seed, m)].crowd ?? 1)); }
+export { DAY, dayOf, pick, clamp, outdoors };
+// carried by a cab: he leaves with it, arrives with it, and stays where it put him down until his own hours call him on
+export function ride(W, D, p, leave, arr, place, stay, why) { if (!clear(W, p, leave, arr + stay)) return false; put(W, p, { leave, from: arr, to: arr + stay, at: place, why }); use(W, 'people.ride'); return true; }
+export function until(D, p, place, m) { const l = D.day[p][wday(m)], x = minOf(m); for (const r of l) if (r.m >= x - 30 && r.m <= x + 100 && r.at === place) return Math.max(5, r.m - x + 5); return 40; }

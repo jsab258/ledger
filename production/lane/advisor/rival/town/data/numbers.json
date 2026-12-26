@@ -1,0 +1,169 @@
+{
+ "why": "Numbers this town adds to the blueprint's tune.json, each with its reason. A number that stands in tune.json is read from there.",
+ "numbers": [
+  {
+   "key": "unlit_kinds",
+   "value": [
+    "yard",
+    "scrap_yard",
+    "ruin",
+    "waste_ground",
+    "allotments",
+    "pigeon_loft",
+    "fishing_spot",
+    "room",
+    "lock_ups",
+    "warehouse"
+   ],
+   "why": "2.2.3: an unlit street gives a quarter of the light; these grounds have no lamp of their own"
+  },
+  {
+   "key": "street_fare_places",
+   "value": [
+    "ferry_landing",
+    "edge_north",
+    "caff",
+    "dock_gate",
+    "cold_stores",
+    "snooker_hall",
+    "boarding_house",
+    "chapel",
+    "rank_mickeys",
+    "rank_north",
+    "garage",
+    "launderette",
+    "chip_shop"
+   ],
+   "why": "3.4.1: where the street gets in and out of a cab: the places of the Hook people come and go from"
+  },
+  {
+   "key": "wrinkles",
+   "value": [
+    "hurry",
+    "talker",
+    "runner",
+    "tail",
+    "face",
+    "wait",
+    "parcel"
+   ],
+   "why": "3.4.2: the seven wrinkles as they stand in fares.json"
+  },
+  {
+   "key": "meal",
+   "value": 250,
+   "why": "2.7.8: a meal at the caff, 2.50"
+  },
+  {
+   "key": "pocket_float",
+   "value": 1500,
+   "why": "chosen: he keeps fifteen pounds on him at the count, change for a rank"
+  },
+  {
+   "key": "called",
+   "value": [
+    "the new owner",
+    "Nowak",
+    "Frank",
+    "Frankie"
+   ],
+   "why": "2.12.1: the name ladder"
+  },
+  {
+   "key": "minds",
+   "value": {},
+   "why": "who minds a place that has no keeper in points.json (none now)"
+  },
+  {
+   "key": "stores",
+   "value": [
+    "dents_warehouses",
+    "cold_stores",
+    "net_loft",
+    "iveson_yard",
+    "garage",
+    "chandlery",
+    "dock_gate",
+    "fish_dock",
+    "ferry_landing",
+    "chapel",
+    "burned_warehouse"
+   ],
+   "why": "3.5.3: the places with stock behind a door, or a load on the ground"
+  },
+  {
+   "key": "cars",
+   "value": [
+    [
+     "clive_ackroyd",
+     "rank_north"
+    ],
+    [
+     "bernard_gill",
+     "car_lot"
+    ],
+    [
+     "aidan_keogh",
+     "doctors"
+    ],
+    [
+     "george_cammidge",
+     "d_cl_8"
+    ],
+    [
+     "tony_marsden",
+     "d_nr_20"
+    ],
+    [
+     "vince_lazenby",
+     "snooker_hall"
+    ],
+    [
+     "harry_holt",
+     "garage"
+    ],
+    [
+     "victor_tasker",
+     "launderette"
+    ],
+    [
+     "danny_cammack",
+     "cammack_base"
+    ],
+    [
+     "norman_dent",
+     "dents_warehouses"
+    ]
+   ],
+   "why": "4.5.2: whose car stands where by night; the blueprint names no owners for parked cars, so ten people who would own one"
+  },
+  {
+   "key": "never_report",
+   "value": [
+    "rita_welburn",
+    "wayne_harrison",
+    "hal_metcalfe",
+    "dennis_iveson",
+    "alf_garside",
+    "douglas_fenwick",
+    "keith_garbutt",
+    "old_firm_man",
+    "joe_cairns",
+    "rodney_usher"
+   ],
+   "why": "tune witness.never_report_list, with its roles turned into people"
+  },
+  {
+   "key": "muscle",
+   "value": [
+    "jimmy_raw",
+    "ken_swales",
+    "terence_bould",
+    "gary_mawer",
+    "tony_marsden",
+    "bill_huxtable"
+   ],
+   "why": "who is hired when somebody sends two men: the pen, the boats and the boxing club"
+  }
+ ]
+}

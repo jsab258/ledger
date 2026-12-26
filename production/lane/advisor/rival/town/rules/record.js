@@ -1,0 +1,26 @@
+// The one record. Everything that happens is one entry: when, which rule, who, where, how much, and what caused it.
+// Whatever is threatened or promised for an hour is a "due": it must be settled at that very minute, or lifted by an entry.
+// Owns: now, log, dues, agenda, uses, serial.
+import { rnd } from './time.js';
+export const start = (W, m) => { W.now = m; W.log = []; W.dues = {}; W.agenda = []; W.uses = {}; W.index = {}; };
+export const setNow = (W, m) => { W.now = m; };
+// a rule was really used: counted, so that a rule that never happens shows as nought
+export const use = (W, rule, k = 1) => { W.uses[rule] = (W.uses[rule] ?? 0) + k; };
+const list = (x) => (x == null ? [] : Array.isArray(x) ? x : [x]);
+// e: r rule, k kind, who, to, at place, n numbers and words, b causes, c what it draws on or moves, v how loud (0 machinery, 1 daily, 2 a matter)
+export function note(W, e) {
+  let id = `${Math.round(W.now)}.${e.k}.${e.who ?? ''}.${e.to ?? ''}`; while (W.index[id] !== undefined) id += "'";
+  const x = { id, m: W.now, r: e.r, k: e.k }; for (const k of ['who', 'to', 'at', 'n', 'mt', 'settles', 'lifts', 'here', 'knows']) if (e[k] != null && !(Array.isArray(e[k]) && !e[k].length)) x[k] = e[k];
+  x.b = [...new Set(list(e.b).filter(Boolean))]; x.c = [...new Set([...list(e.c), ...(e.who ? ['p:' + e.who] : []), ...(e.to ? ['p:' + e.to] : [])])]; x.v = e.v ?? 1;
+  W.index[id] = W.log.length; W.log.push(x); use(W, e.r); for (const s of list(e.settles)) close(W, s, id, 'kept'); for (const s of list(e.lifts)) close(W, s, id, 'lifted'); return id;
+}
+export const entry = (W, id) => W.log[W.index[id]];
+const close = (W, due, by, how) => { const d = W.dues[due]; if (!d || d.by) return; d.by = by; d.how = how; d.done = W.now; };
+// a word given for an hour: what, who gave it, to whom, where, and which entry said it. "run" is called at that minute.
+export function promise(W, d) { let id = `due.${Math.round(d.at)}.${d.what}.${d.who}`; while (W.dues[id]) id += "'"; W.dues[id] = { id, at: d.at, what: d.what, who: d.who, to: d.to ?? null, place: d.place ?? null, from: d.from, a: d.a ?? null, asks: !!d.asks, mt: d.mt ?? null }; plan(W, d.at, d.run, { due: id, ...(d.a ?? {}) }); return id; }
+export const openDue = (W, id) => W.dues[id] && !W.dues[id].by;
+// the agenda: ordered by minute, then by content, so that the order never depends on what else was planned
+export function plan(W, at, run, a = {}) { const e = { at: Math.max(at, W.now), run, a, key: `${run}|${a.key ?? a.due ?? a.mt ?? a.who ?? ''}` }; let i = W.agenda.length; while (i > 0 && (W.agenda[i - 1].at > e.at || (W.agenda[i - 1].at === e.at && W.agenda[i - 1].key > e.key))) i--; W.agenda.splice(i, 0, e); }
+export const drop = (W, test) => { W.agenda = W.agenda.filter((e) => !test(e)); };
+export const nextEvent = (W) => W.agenda[0]; export const takeEvent = (W) => W.agenda.shift();
+export const chance = (W, key) => rnd(`${W.seed}|${key}`);

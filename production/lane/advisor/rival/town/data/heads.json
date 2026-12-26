@@ -1,0 +1,16 @@
+{ "why": "The ways a matter comes to a head: where, at what time of day, and which answers it leaves him. No kind comes twice within seven days while another fits.",
+  "answers": { "pay": "pays what is asked", "part": "pays half now and the rest by Friday", "back": "gives it back", "own": "owns up and says so", "haggle": "beats the price down", "lie": "says it was not him", "threat": "tells them what it will cost them", "strike": "hits first", "run": "gets out", "standin": "sends a man in his place", "trade": "tells them something they want more", "hook": "says what he holds on them", "do": "does what is asked", "no": "says no" },
+  "rows": [
+    { "id": "price at noon", "ops": ["word", "price"], "part": "noon", "at": "theirs", "answers": ["pay", "part", "haggle", "back", "own", "lie", "threat", "trade", "hook", "no"] },
+    { "id": "called out before others", "ops": ["counter", "word"], "part": "noon", "at": "caff", "loud": true, "answers": ["pay", "own", "back", "lie", "threat", "strike", "no"] },
+    { "id": "at the counter", "ops": ["counter", "price"], "part": "evening", "at": "office", "answers": ["pay", "part", "haggle", "back", "own", "lie", "threat", "trade", "hook", "no"] },
+    { "id": "two men at the rank", "ops": ["men"], "part": "evening", "at": "rank_home", "men": 2, "answers": ["pay", "strike", "run", "threat", "own"] },
+    { "id": "somebody in the dark of the yard", "ops": ["dark"], "part": "evening", "at": "yard", "dark": true, "answers": ["strike", "run", "own", "pay", "threat"], "blind": true },
+    { "id": "a car across the road", "ops": ["road", "men"], "part": "evening", "at": "road", "answers": ["run", "strike", "pay", "threat"], "blind": true },
+    { "id": "what he left behind, laid before him", "ops": ["price", "word"], "part": "evening", "at": "office", "needs": "found", "answers": ["pay", "haggle", "own", "lie", "threat", "hook", "no"] },
+    { "id": "at the bed of the hurt man", "ops": ["word", "counter", "price"], "part": "noon", "at": "bed", "needs": "bed", "answers": ["pay", "own", "part", "no"] },
+    { "id": "a man of his who wants to leave", "ops": ["leave"], "part": "evening", "at": "office", "answers": ["pay", "own", "threat", "no"] },
+    { "id": "the book laid open", "ops": ["truth"], "part": "evening", "at": "office", "needs": "book", "answers": ["own", "lie", "back", "no"] },
+    { "id": "somebody he likes asks for the truth", "ops": ["truth"], "part": "noon", "at": "theirs", "answers": ["own", "lie", "back", "no"] },
+    { "id": "once more, for me", "ops": ["price", "word"], "part": "evening", "at": "theirs", "needs": "crook", "answers": ["do", "pay", "threat", "no"] }
+  ] }

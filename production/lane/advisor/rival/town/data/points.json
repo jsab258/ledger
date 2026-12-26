@@ -1,0 +1,242 @@
+{
+ "why": "Points for places the map lists without a door of their own, read off the map's roads and plots; and the crowd zone each stretch of ground belongs to. Owners: places.json says only that a place has a keeper in the people file; here is which one.",
+ "at": {
+  "bus_stop_qs": [
+   116.4,
+   34.5
+  ],
+  "phone_landing": [
+   32,
+   -5.6
+  ],
+  "phone_parade": [
+   124.1,
+   21
+  ],
+  "phone_dock_gate": [
+   548.6,
+   224
+  ],
+  "pillar_box_qs": [
+   116.3,
+   22
+  ],
+  "pillar_box_north": [
+   156,
+   300
+  ],
+  "market_stalls_quay": [
+   220,
+   2
+  ],
+  "bonfire_ground": [
+   400,
+   640
+  ],
+  "fireworks_quay": [
+   60,
+   -4
+  ],
+  "police_station": [
+   160,
+   400
+  ],
+  "infirmary": [
+   160,
+   400
+  ],
+  "licensing": [
+   160,
+   400
+  ],
+  "copper_row_market": [
+   160,
+   400
+  ],
+  "ropewalk_park": [
+   160,
+   400
+  ],
+  "drill_hall": [
+   160,
+   400
+  ],
+  "the_exchange_march": [
+   160,
+   400
+  ],
+  "solicitor_office": [
+   160,
+   400
+  ],
+  "ferry_landing": [
+   14,
+   -4
+  ],
+  "fish_dock": [
+   530,
+   2
+  ],
+  "tea_stall": [
+   96,
+   -2
+  ],
+  "dock_gate": [
+   549,
+   212
+  ],
+  "burned_warehouse": [
+   470,
+   560
+  ],
+  "allotments": [
+   60,
+   300
+  ],
+  "pigeon_loft": [
+   40,
+   310
+  ]
+ },
+ "also": {
+  "tangs_takeaway": "chip_shop",
+  "the_bank": "the_exchange_march",
+  "home_qs_cottage_6": "ritas"
+ },
+ "ride": {
+  "tangs_takeaway": "chip_shop"
+ },
+ "zones": [
+  [
+   "z_parade_quay_street",
+   108,
+   150,
+   6,
+   60
+  ],
+  [
+   "z_parade_back_parade",
+   90,
+   170,
+   60,
+   90
+  ],
+  [
+   "z_quay_road_landing",
+   -100,
+   60,
+   -20,
+   30
+  ],
+  [
+   "z_quay_road_mid",
+   60,
+   420,
+   -20,
+   30
+  ],
+  [
+   "z_quay_road_fish_dock",
+   420,
+   640,
+   -20,
+   30
+  ],
+  [
+   "z_north_road",
+   140,
+   180,
+   90,
+   420
+  ],
+  [
+   "z_chapel_lane",
+   -100,
+   140,
+   230,
+   330
+  ],
+  [
+   "z_coldstore_road",
+   180,
+   540,
+   330,
+   420
+  ],
+  [
+   "z_dock_road",
+   520,
+   640,
+   30,
+   420
+  ],
+  [
+   "z_basin_road",
+   180,
+   330,
+   30,
+   330
+  ],
+  [
+   "z_warehouse_row",
+   330,
+   640,
+   420,
+   900
+  ],
+  [
+   "z_basin_top",
+   100,
+   330,
+   420,
+   900
+  ]
+ ],
+ "owners": {
+  "mickeys": "frank_nowak",
+  "mickeys_yard": "frank_nowak",
+  "toms_flat": "frank_nowak",
+  "rank_mickeys": "frank_nowak",
+  "laveracks": "brenda_laverack",
+  "ritas": "rita_welburn",
+  "launderette": "victor_tasker",
+  "grocer": "arthur_brigham",
+  "chandlery": "george_cammidge",
+  "adas": "ada_vane",
+  "newsagent": "peart",
+  "ironmonger": "tadeusz_wrona",
+  "tea_room": "joyce_ellerby",
+  "snooker_hall": "vince_lazenby",
+  "boarding_house": "sylvia_rennison",
+  "caff": "grace_rinaldi",
+  "metcalfes": "hal_metcalfe",
+  "second_hand": "joe_cairns",
+  "widow_base": "maureen_jensen",
+  "boxing_club": "sid_bulmer",
+  "customs": "douglas_fenwick",
+  "harbour_board": "christine_pickering",
+  "dock_gate": "stathers",
+  "dents_warehouses": "norman_dent",
+  "cold_stores": "eric_tharratt",
+  "car_lot": "bernard_gill",
+  "garage": "harry_holt",
+  "agar_base": "geoffrey_agar",
+  "iveson_yard": "dennis_iveson",
+  "iveson_hut": "dennis_iveson",
+  "net_loft": "steve_brannigan",
+  "waynes_pawn": "wayne_harrison",
+  "cammack_base": "danny_cammack",
+  "chip_shop": "dobson",
+  "tangs_takeaway": "peter_tang",
+  "chapel": "brendan_walsh",
+  "priests_house": "brendan_walsh",
+  "doctors": "aidan_keogh",
+  "barber": "ernest_shillito",
+  "ferry_landing": "karen_grummitt",
+  "fish_dock": "eddie_birtwhistle",
+  "tea_stall": "maggie_firth",
+  "burned_warehouse": "stan_pickles",
+  "allotments": "wilf_hardcastle",
+  "pigeon_loft": "wilf_hardcastle"
+ }
+}

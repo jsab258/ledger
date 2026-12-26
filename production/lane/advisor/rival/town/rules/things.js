@@ -1,0 +1,29 @@
+// Objects carry an owner and a story. What is taken lies somewhere, can be found there, given back, sold to a fence at a
+// third of its worth, or laid at another man's door. The fence remembers who brought it.
+// Owns: things, tills, guard, broken, scars.
+import { DAY, dayOf, wday, minOf, clamp } from './time.js';
+import { isOpen } from './map.js';
+import { note, use, chance } from './record.js';
+import { where } from './people.js';
+import { move } from './purse.js';
+import { like, refuses, meet } from './bonds.js';
+import * as M from './memory.js';
+import * as Me from './me.js';
+export const start = (W) => { W.things = {}; W.tills = {}; W.guard = {}; W.broken = {}; W.scars = []; };
+export const add = (W, t) => { let id = `t.${t.d ?? t.what}`; while (W.things[id]) id += "'"; W.things[id] = { id, what: t.what, worth: t.worth, owner: t.owner ?? null, d: t.d ?? null, by: t.by, at: t.at, m: W.now, gone: null }; use(W, 'things.owner'); return id; };
+export const held = (W, who) => Object.values(W.things).filter((t) => !t.gone && t.by === who); export const ofDeed = (W, d) => Object.values(W.things).filter((t) => t.d === d);
+export const hand = (W, id, to, e) => { const t = W.things[id]; t.by = to; t.e = e; t.at = null; }; export const lose = (W, id, how, e) => { const t = W.things[id]; t.gone = { how, m: W.now, e }; };
+export const putAt = (W, id, at) => { W.things[id].at = at; };
+// what a till holds now: the day's share of the week, less what he has already had out of it; a robbed keeper leaves less
+export function till(W, D, place, m = W.now) { const wk = D.till[place] ?? 0; if (!wk) return 0; const x = minOf(m), h = D.place[place].hours.find((q) => q.days.includes(wday(m))), sofar = h ? clamp((x - h.a) / (h.b - h.a), 0.08, 1) : 0.25, open = isOpen(D, place, m), k = `${place}|${dayOf(m)}`; use(W, 'things.till'); return Math.max(0, Math.round(((wk / 6) * (open ? sofar : 0.45) * Math.pow(0.65, W.guard[place]?.n ?? 0) - (W.tills[k] ?? 0)) / 10) * 10); }
+export const emptied = (W, place, pence) => { const k = `${place}|${dayOf(W.now)}`; W.tills[k] = (W.tills[k] ?? 0) + pence; };
+// every repeated way of making money teaches somebody: a better lock, less in the till, somebody sitting up
+export const teach = (W, on) => { const g = (W.guard[on] ??= { n: 0, m: 0 }); g.n++; g.m = W.now; use(W, 'things.learner'); return g.n; };
+export const guarded = (W, on) => { const g = W.guard[on]; return g ? Math.max(0, g.n - Math.floor((W.now - g.m) / (10 * DAY))) : 0; };
+export const breakIt = (W, place, what, days) => { W.broken[place] = { what, until: W.now + days * DAY, m: W.now }; use(W, 'things.broken'); }; export const mendIt = (W, place) => { delete W.broken[place]; };
+// what stays: every matter that ends leaves one thing changed in the town
+export const scar = (W, D, x) => { W.scars.push({ m: W.now, at: x.at ?? null, who: x.who ?? null, what: x.what, e: x.e }); use(W, 'things.scar'); };
+export const OFFERS = [(W, D) => { const f = D.roles.fence, p = D.roles.fence_shop, mine = held(W, D.roles.me); if (!mine.length || !isOpen(D, p, W.now + 20) || W.nextWord(W) - W.now < 50 || refuses(W, f)) return []; const worth = mine.reduce((s, t) => s + t.worth, 0); return [{ id: 'sell to the fence', do: 'things.fence', a: {}, f: { mins: 25, gain: Math.round(worth * 0.3), risk: 0.04, heat: 0.05, tag: 'fence' } }]; }];
+export const DO = { 'things.fence': (W, D, a, b) => Me.steps(W, [{ go: D.roles.fence_shop }, { run: 'things.sold', a: { b } }]) };
+export const RUN = { 'things.sold': (W, D, a) => { const f = D.roles.fence, me = D.roles.me; if (where(W, D, f).at !== W.me.where.at && where(W, D, D.roles.fence_hand).at !== W.me.where.at) { Me.stay(W, 5, 'finds nobody to buy'); return; } let k = 0; for (const t of held(W, me).sort((x, y) => y.worth - x.worth).slice(0, 4)) { const share = clamp(0.33 * Math.pow(0.8, k) + 0.1 * (W.regard[f] - 0.3), 0.18, 0.4), p = Math.round((t.worth * share) / 50) * 50, e = move(W, { r: 'things.fence', k: 'fenced', who: me, to: f, at: W.me.where.at, n: { what: t.what, pence: p, worth: t.worth }, b: [a.b, W.deeds[t.d]?.e], v: 1 }, [['p:' + f, 'dirty', p]]); lose(W, t.id, 'sold', e); W.things[t.id].buyer = f; if (t.d) M.learn(W, D, f, { d: t.d, how: 'told', from: me, at: W.me.where.at, sure: 0.8, who: 4, hop: 1, e }); like(W, f, 0.02, e); k++; } meet(W, f, 'bought from him'); Me.stay(W, 15, 'sells'); use(W, 'things.fence'); } };
+export { chance };
