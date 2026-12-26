@@ -73,7 +73,11 @@ def lid_edges(h):
 def make(h):
     s = h.s; Z = h.Z; r = h.rng; x, y, z = s.Pf[..., 0], s.Pf[..., 1], s.Pf[..., 2]; ax = np.abs(x); G = []; one = lambda n, v: np.full(n, float(v)); down = np.array([0, -1., 0]); N = lambda mm, sd, o=2: noise(s.P, s.m, mm, sd, o)
     tang = lambda d, n: unit(d - n * (d * n).sum(1, keepdims=True))
-    def put(name, P, rad, col, **k): G.append(dict(name=name, P=P, rad=rad, col=col, **k)); log(name, len(P), 'strands of', P.shape[1], 'points; mean length', round(float(np.linalg.norm(np.diff(P, axis=1), axis=2).sum(1).mean()), 1))
+    def put(name, P, rad, col, **k):
+        # nothing grows on the inside of lips and cheeks
+        p = P[:, 0]; c = np.where((np.abs(p[:, 0]) < 32) & (p[:, 1] > 200) & (p[:, 1] < 262) & (p[:, 2] > 50))[0]; A = h.anchor[h.anchor[:, 2] > 50]; keep = np.ones(len(P), bool)
+        if len(c): keep[c] = p[c, 2] > A[cKDTree(A[:, :2]).query(p[c, :2], k=14)[1], 2].max(1) - 7
+        P, rad, col = P[keep], rad[keep], col[keep]; log(name, 'inside the mouth and left out', int((~keep).sum())); G.append(dict(name=name, P=P, rad=rad, col=col, **k)); log(name, len(P), 'strands of', P.shape[1], 'points; mean length', round(float(np.linalg.norm(np.diff(P, axis=1), axis=2).sum(1).mean()), 1))
     # ---- the wreath: combed back over the ears, down at the back
     wr = Z['wreath'].astype(np.float32); swirl = N(18, 511) * .36 + N(6, 512) * .15; thin = np.clip(wr, 0, 1); patch = 1 - .35 * sstep(.1, .9, N(7, 513))
     P0, N0, uv, ij = h.roots(165 * thin ** 1.35 * patch, 1); n = len(P0); w = wr[ij]; a = swirl[ij]

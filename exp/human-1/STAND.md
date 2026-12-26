@@ -1,6 +1,6 @@
 # Where it stands
 
-Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 21:12 (the account's limit stopped the work from 13:30 to 16:34).
+Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 22:20 (the account's limit stopped the work from 13:30 to 16:34).
 
 **The three ways, on the same half face.** (1) Skin grown by code along the folding directions of the model's own expressions, lit live. (2) A free scan of a real head (Lee Perry-Smith) wrapped on: looked young, painted and coarse, and it would have been somebody's likeness; it was plain after a quarter of an hour. (3) Light computed offline (Cycles) and baked: truer shadows, but dead as soon as he turns; it is kept as the measure for the live light. **Chosen: way 1**, with the live light corrected until it matched way 3.
 
@@ -62,3 +62,16 @@ Stills passed. Looking about: "nothing wrong" twice. Not passed: speech (lower t
 | our Ron near | 13 | 11 |
 
 Stills passed. Looking about: "nothing wrong" twice; turn: "nothing wrong" once, once "nothing breaks". Not passed: speech (stiff upper lip, one even bar of upper teeth, square corner of the mouth), blink (the ends of the brows jump up as the lids shut). Both built anew after that.
+
+**Round four (21:43), two fresh helpers, new pictures, other order**
+
+| picture | first | second |
+|---|---|---|
+| him, hard light, front | 62 | 73 |
+| him, low sun | 73 | 66 |
+| him, grey light, near | 68 | 70 |
+| him, hard light, side | 70 | 57 |
+| MetaHuman in Unreal, front / side | 32 / 28 | 33 / 27 |
+| our Ron near | 15 | 11 |
+
+Stills passed. Blink: "nothing wrong" twice. Looking about and turning: "nothing wrong" once each; the other judge saw nothing break, but a stiff brow when he looks up and a neck without a tendon. Not passed: speech (the wide open mouth a flat dark hollow without teeth or wet tongue). Since then: teeth above and below in the open mouth, a tongue one can see, no hair tied to both lips or growing inside the cheek, livelier glances, a stronger cord in the neck, whites of the eyes less yellow.
