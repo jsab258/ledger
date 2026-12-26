@@ -27,7 +27,7 @@ def make(g, full, seed=58, log=print):
         tone[i] *= 1 - .42 * np.exp(-(d / .75) ** 2); tone[gr] = .22
         P = Q
         if up > 0: P[row] += np.array([0, 3.3, 0])                       # at 58 the lip has sunk: little of the upper row is seen, more of the lower
-        if up < 0: b = np.clip((g_front(P, row) - P[:, 2]) / 40, 0, 1); P[row] += np.stack([0 * b, -.9 - 1.6 * b, -.7 + 0 * b], 1)[row]
+        if up < 0: b = np.clip((g_front(P, row) - P[:, 2]) / 40, 0, 1); P[row] += np.stack([0 * b, -.1 - 1.8 * b, -.5 + 0 * b], 1)[row]
         log(nm, n, 'teeth, tips from', np.round(base, 1))
     out = full.copy(); t_ = g.groups['teeth'] + g.groups['upper_teeth'] + g.groups['lower_teeth'] > .5; out[:g.V][t_] = P[t_] / 1000; return out, tone
 def g_front(P, row): return P[row, 2].max()

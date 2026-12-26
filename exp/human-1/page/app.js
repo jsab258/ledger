@@ -4,7 +4,7 @@ import { Man } from './man.js';
 import { Life } from './life.js';
 import { LIGHTS } from './lights.js';
 const $ = i => document.getElementById(i), clamp = (x, a, b) => Math.max(a, Math.min(b, x)), mix = (a, b, t) => a + (b - a) * t;
-const TOTAL = window.HIS_SIZE || 26e6, NAMES = ['Low sun', 'Grey shade', 'Street lamp'], DOTS = ['#ffb35c', '#c9d2d8', '#ff8a2a'], calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TOTAL = window.HIS_SIZE || 26.4e6, NAMES = ['Low sun', 'Grey shade', 'Street lamp'], DOTS = ['#ffb35c', '#c9d2d8', '#ff8a2a'], calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fail = t => { $('say').textContent = t; $('bar').hidden = true; $('got').textContent = ''; };
 
 async function start() {
