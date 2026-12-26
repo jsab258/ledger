@@ -1,0 +1,22 @@
+model: claude-opus-5-6
+effort: max
+not before: 2026-12-29 07:00
+after: guns
+
+/goal Make Frank move like a man, by a way you find yourself. Met only when (1) in the game he starts, walks, walks slowly, runs, stops, turns standing and walking, steps up a kerb and goes through a door without a join anybody can point at; (2) in two separate rounds two fresh helpers each, told nothing, shown strips and film from behind and from the side, put him ahead of today's movement by ten points of a hundred, and two who watch only for faults find none in twenty minutes of play; (3) the pad is obeyed no later than today: first movement within a tenth of a second, he stops where he should, by program; (4) feet slide under 1 cm while planted, knees straight in the walk, no limb through body or thing, by program; (5) it costs no more picture time than today's; (6) MOVE.bat (one button changes between today's and yours), FILM.mp4, METHOD.md, REPORT.md stand. Or at Friday 1 January, 18:00, or at PRICE: 10 points. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, write STAND.md (what stands, what is next, exact commands), end. Nobody answers; you decide.
+
+WHY. The owner on movement: 23 December "a lot better", then "still weak in general"; 24 December "animations still suck"; 26 December again on his list, but getting up after a fall "was impressive". Today's walk is recorded clips joined by rules; every single clip is good, the joins are not. His question: "worth trying kimodo with a oneshot?"
+
+FREE: the way. Try three that differ in kind, one hour each, on the same twenty seconds (start, walk, turn, stop, door), look at them on Frank, then choose:
+a. A library made for it: Kimodo ran on this card in November, 14 seconds a movement, so several hundred fit into an hour; made along given paths, speeds and first and last poses, then the best next piece chosen live many times a second, feet held to the ground.
+b. Movement made live by a model (MotionBricks has a browser port), if this card can do it beside the game.
+c. The clips we have, with the missing ones added and the joins worked out anew: step length, weight, hips, shoulders, the look going first.
+Or something unnamed. Read block "movement" in ..\SOLVED.md first: months of trying stand there.
+
+START. Copy the game ..\evening\PLAY.bat starts. Buttons and speeds stay (walk 1.6 m a second, slow 0.9, run 5.5; stick back: he steps backwards; sprint only while L3 is held). Measure first how the best do it (GTA VI, Red Dead 2, Kingdom Come II: public footage of walking about, 500 MB at most, no story scenes, deleted at the end): when does the head turn, how long is the first step, where is the weight when he stops, how does he meet a door handle.
+
+HOW GOOD WORK IS MADE HERE. "Finished" is the first draft: then a fresh critic, then once more over everything. Say what is in the picture before you say whether it is good. What is still wrong after three tweaks is thrown out and built anew. Judge moving, never stills; at his distance and from the side; on the flat, on the slope of Quay Street, round a corner, past people. After six hours somebody fresh looks at the whole. Then the same way on Ron (58, heavy) and Rita (56), each with a walk of their own: what does one more person cost?
+
+THIS PC. 32 GB, several sessions, one game window: ..\WINDOW.txt says whose turn it is; "hands" goes first on Tuesday, then by turns of 40 minutes. Making movements loads the card: only in your own turn. A visible game window of the owner comes before all. 15 GB free on C:, 5 GB of memory.
+
+HOUSE. Four helpers at most. Long work runs in the background; end the turn. npm and pip packages, model weights whose own page allows use in a sold game (write it into CREDITS.md first), your own Blender and Chrome, ffmpeg, yt-dlp. Nothing paid, no accounts, no installs. Stop only your own programs, by number; delete only what you made, never through a link. Never open a folder named keys. Change nobody else's folder. Push nothing.

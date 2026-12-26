@@ -381,7 +381,7 @@ What months of trying left (all of it: production/lane/advisor/what-we-have/A-pe
 1. Two men grappling, 22 December: arms nowhere near the neck. Never judge a joined movement by one body.
 2. Whole-body moves out of AI film failed (faded, never stood up); small gestures of arm and head came out usable. Hands ended 12 to 18 cm short.
 3. Sitting: land backwards with the stand-up played in reverse was within 0.5 cm; never start a clip part-way; judge the film, not the end pose. Chairs were never tried, in the browser one seated pose only.
-4. We hold clips allowed in the game: Mixamo (sit, stand up, pick up, lean, push and pushed, handshake), CMU sitting, Motionsmith's sit and lean. Kimodo ran on this card in November (one body, licence unread: do not use what it makes).
+4. We hold clips allowed in the game: Mixamo (sit, stand up, pick up, lean, push and pushed, handshake), CMU sitting, Motionsmith's sit and lean. Kimodo ran on this card in November (one body at a time; NVIDIA's own page calls its SEED weights ready for commercial use, read 26 December): write it into CREDITS.md and use it.
 5. The seven new people have living hands and joints that turn in the right place (..\people\HANDOVER.md); everybody else still walks on bent knees.
 6. The thing must be held by the hand, not stuck to a bone: weight shows in wrist and shoulder.
 7. People act by the rules, the picture obeys: a movement gets who, whom, what thing, where, how sure, and gives back "done" or "broken off". Name the four that way, so that thirty-six can follow.
@@ -402,4 +402,16 @@ Blueprint: 1.5, 2.6.3, 5.12, in lane-2026-11, production/lane/blueprint.
 
 Blocks "voices" and "voices2" bind you. Besides: he chose the middle take, not the liveliest (24 December), and in September the calm Sheila four times out of four; so "life" is not "loud". New today, after hearing them in the game: "voices have no life in them". Part of that is mended elsewhere (late start, cut ends, echo, level: job mend4).
 Blueprint: 5.13 and 3.6, in lane-2026-11, production/lane/blueprint.
+
+## movement (job 38, 29 December)
+
+Block "moves" binds you; the whole list of what was tried: production/lane/advisor/what-we-have/A-people.md, part 1, branch lane-2026-11. The points most easily missed:
+1. The game chooses recorded pieces live already (mover.js, since 23 December); what is weak are too few pieces for start, stop and turn, and joins while a foot stands. Why joins slide (8 October): the feet stand 13 to 27 cm apart where two clips meet, and the body moves at another speed than the clip.
+2. Kimodo (branch wip, production/research/motion-amd/RESULT-STAGE-A and B, 30 November): 14 s a movement, 2.6 GB of card, about 1 in 3 sentences needed rewording; walk slid 2.8 cm raw, under 0.1 after our clean-up; crouch and kneel did not end upright; never put into the browser; two tries to bring the CLEANED clips onto the MetaHuman failed on rest poses: begin there. Its page (version 1.2, SEED weights): ready for commercial use, 30 joints, 10 s at most, knows no objects, one person, feet may slide.
+3. MotionBricks: a browser port exists; about 0.5 s for 0.6 to 1.9 s of movement on the processor; 30 joints onto our 83 is the weak spot.
+4. Motionsmith (his own tool, F:\LedgerTools\tool-dev\motionsmith): 23 moves on the MetaHuman skeleton (doors, turns, starts, stops), cut real film's slide from 26 to 0.5 cm; never judged by his eye. Never raise where a tool of his comes from.
+5. Mixamo's file names lie; of its starts and stops the middle slid 5 to 23 cm. Epic's clips: Unreal only. BONES-SEED (142,220 recordings) needs an account: not for us.
+6. Numbers: a man's step 0.78 m; GTA V 2.0 steps a second, Red Dead 2 1.8 to 1.9; walk to standing 0.6 to 1.2 s; turns every 45 degrees and starts and stops for each foot in Kingdom Come II; people notice 2 to 3 cm of slide.
+7. Seven of the cast stand and walk on straight knees, everybody else on bent ones (..\people\HANDOVER.md). He liked: getting up after a fall, in and out of the car, run and stop, stepping back.
+Blueprint: 1.1, 5.2, FIT-G4, in lane-2026-11, production/lane/blueprint.
 
