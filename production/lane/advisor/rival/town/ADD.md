@@ -1,7 +1,7 @@
 # Adding a new kind of deed
 
-This page is all you need. You write one row, four short sentences, and run four commands. No rule file has to be opened.
-Work in this folder (`town`). Only `node` is needed.
+This page is all you need. You write one row and four short forms of words, and run a few commands. No rule file has to be opened.
+Work in this folder (`town`). Only `node` is needed. What the commands write goes into `out/`, which nobody keeps.
 
 A **deed** is something somebody does to somebody else: a theft, a break-in, a beating, a fire. The rules do not know any kind by name.
 They read its row: what it is aimed at, when it can be done, how it is done, what it brings, how grave it is. From that they work out who
@@ -21,13 +21,17 @@ These must be there:
 |---|---|---|
 | `id` | the name of the kind, one word in small letters | new, not used by another row |
 | `aim` | what it is done to | `shop` a place with a till and an owner; `home` somebody's house; `store` a shed, yard, warehouse or quay; `person` somebody met; `car` a parked car with an owner (ten people have one); `base` a rival's door |
-| `when` | the hour it can be done | `open` the shop is open; `shut` it is shut and evening; `night` 22:00 to 05:00; `dawn` 05:00 to 08:00; `landing` 22:00 to 01:30; `dark` after dark; `empty` nobody is at home; `crowd` there are people about; `alone` in the dark, outdoors, nobody near; `any` always |
-| `how` | how it is done | `slip` nobody is meant to notice; `break` get in and search (needs `ways`); `front` stand before them and ask; `fight`; `hand` damage something; `burn`; `drive` take it away on wheels; `carry` a load by night; `shoot` |
+| `when` | the hour it can be done | `open` the shop is open; `shut` it is shut and evening; `night` 22:00 to 05:00; `dawn` 05:00 to 08:00; `landing` 22:00 to 01:30; `dark` after dark; `empty` nobody is at home; `crowd` between 07:00 and 23:30 with people about; `alone` in the dark, outdoors, nobody near; `any` always |
+| `how` | how it is done | `slip` nobody is meant to notice: the hand in the pocket, the thing off the counter; `trick` talk somebody into it to his face: he only finds out hours later (see below); `break` get in and search (needs `ways`); `front` stand before them and demand it: whoever does not give way is fought, and Frank can lose; `fight` go for them at once; `hand` damage something; `burn`; `drive` take it away on wheels; `carry` a load by night; `shoot` |
 | `mins` | minutes it takes | radio 4, till 12, store 25 |
 | `sev` | how grave the town thinks it, 0 to 1 | shoplifting 0.2, radio 0.3, break-in 0.5, robbery 0.8, killing 1 |
 | `lvl` | how the law files it | 1 petty, 2 crime, 3 grave |
 | `want` | what the one who is hurt wants for it | `money`, `thing` (his own goods back), `blood`, `law`, `pride`, `ground` |
-| `every` | days before Frank would do the same kind again | 2 to 20 |
+| `every` | days before Frank would do the same kind again | 2 to 20; a hold-up 3, a trick 12 |
+
+A **trick** (`"how": "trick"`, with `aim` `person`) is only tried on somebody who does not know the one who does it, and never on anybody who
+has had it done to him or has heard of it. The greedy bite; whoever minds the law seldom does. If it comes off, nobody has noticed anything:
+the one it was done to finds out between one and twenty hours later, and only then is there a matter. If it fails, he knows the face at once.
 
 These are only there when they are needed:
 
@@ -45,6 +49,7 @@ These are only there when they are needed:
 | `load` | `true`: there is something heavy to carry off, and people notice a man with a load |
 | `keeps` | `true`: when he is noticed at a `slip`, he still gets away with it |
 | `spite` | `true`: only done to somebody he has a quarrel with |
+| `says` | `true`: he says who he is, so the other knows it even if he had never seen him |
 | `rung` | how far the firm must have come: 2 a third car, 3 five cars, 4 the whole Hook. Left out: from the first day |
 
 ## Step 2: the words, in `data/tell.json`
@@ -52,13 +57,16 @@ These are only there when they are needed:
 Under `"deeds"` add one line with the same `id` and four forms. Plain, short, no spoken lines:
 
 ```json
-"radio": {"did":"{by} took the wireless out of {on's} car","noun":"the wireless gone from {on's} car","now":"{who} takes the wireless out of {to's} car at {at}, worth {worth:gbp}.","fail":"{who} has the door of {to's} car open at {at} when somebody shouts."},
+"radio": {"did":"{by} took the wireless out of {on's} car","noun":"the wireless out of {on's} car","now":"{who} takes the wireless out of {to's} car at {at}.","fail":"{who} is in {to's} car at {at} with the wireless half out when somebody takes hold of him."},
 ```
 
 - `did`: somebody did it, told later. No full stop. `noun`: what it is called afterwards. No full stop. "On Thursday night" is added by itself.
 - `now`: it happens and comes off. `fail`: it goes wrong. Both are whole sentences with a full stop.
+- The town uses `did` and `noun` **also when it went wrong**, and in the mouths of people who only heard of it. So choose words that are true either way: "tried a brick on", not "sold a brick to".
+- `{on}` becomes "him" or "her" when the one it was done to is being spoken of already. Use it only where "him" would be right: "tried it on {on}", never "the box {on} bought". `{on's}` becomes "his" or "her". The same goes for `{to}` and `{to's}`.
+- For a `trick` you may add a fifth form, `later`: what it is like when he finds out; `{who}` is he. Without it the town says that he finds out what was done to him.
 - In `did` and `noun`: `{by}` who did it, `{on}` and `{on's}` whom it was done to, `{at}` where.
-- In `now` and `fail`: `{who}` who does it, `{to}` and `{to's}` whom, `{at}` where, `{pence:gbp}` the cash it brought, `{worth:gbp}` what the goods are worth, `{thing}` the goods, `{way~ways}` how he got in. What may be missing goes in square brackets with its words: `[ and {pence:gbp}]`.
+- In `now` and `fail`: `{who}` who does it, `{to}` and `{to's}` whom, `{at}` where, `{pence:gbp}` the cash it brought, `{worth:gbp}` what the goods are worth, `{thing}` the goods, `{way~ways}` how he got in, `{to.he}`, `{to.him}`, `{to.his}` for the other one a second time. What may be missing goes in square brackets with its words: `[ and {pence:gbp}]`.
 
 ## Step 3: is the row sound?
 
@@ -66,7 +74,7 @@ Under `"deeds"` add one line with the same `id` and four forms. Plain, short, no
 node check/data.mjs
 ```
 
-It names every mistake in plain words, or says nothing about deeds when all is well.
+It names every mistake in plain words. When all is well it only prints four lines about the size of the town.
 
 ## Step 4: see it happen
 
@@ -74,19 +82,21 @@ It names every mistake in plain words, or says nothing about deeds when all is w
 node check/kind.mjs <id>
 ```
 
-About ten seconds. Thirty lives of 49 days are played by five unlike Franks. It says how often the deed was open to each, how often it was
-done, seen, came to a name, ended in a cell, and what the hurt ones did about it. The last line is a command that shows you the first one in
-its day. Run it and read what comes of the deed over the next three days.
+Less than half a minute. Thirty lives of 49 days are played by five unlike Franks. It says how often the deed was open to each, how often it was
+done, seen, came to a name, ended in a cell, and what the hurt ones did about it. Then come the first that came off and the first that went
+wrong, each with the command that shows it in its day: `node run.mjs <life> <which Frank> <first day> <last day>`. Run **both** and read
+what comes of the deed over the next three days: most faults sit in the one that went wrong. Other numbers show other lives.
 
 **Never done, or never open?**
 - Never open: `when` and `aim` do not meet (a `shop` at `night` is `shut`), `only` names a kind of place without an owner, `rung` is too high, or it is `spite` and he has no quarrel. Homes stand `empty` mostly by day.
 - Open and never done: it brings too little for its risk. Risk grows as `quiet` falls; `sev` and a `front`, `fight` or `shoot` weigh on most men. Raise the gain or `quiet`, or lower `sev`.
-- Done all the time: raise `every`.
+- Done all the time (more than about once in ten days by one Frank): raise `every`.
 
 ## Step 5: may others do it too?
 
 If other people should also do it, add the `id` to somebody's `rows` in `data/rivals.json` under `loose` (the light-fingered of the town), or to
-`own` in `data/crew.json` (what Frank's men do on their own account). Nothing else is needed.
+the `rows` inside `own` in `data/crew.json` (what Frank's men do on their own account). The three firms have their own lists, `trades` in
+`data/rivals.json`. Nothing else is needed.
 
 ## Step 6: has anything broken?
 
@@ -97,15 +107,20 @@ node check/told.mjs 3 5
 node check/names.mjs
 ```
 
-All of them should end well: every life without a crash, every life without a fault, no kind of entry without a line, 0 found by name.
+All of them should end well: every life without a crash, every life without a fault, no kind of entry without a line, 0 found by name. If one of
+them does not, it names the life and the day and gives the command to read it. A line that is not yours can be hit too, because your deed has sent
+the lives another way: then say so, and leave it to whoever keeps the town.
 
 ## What you get without doing anything
 
 Who sees it by light, distance and weather, and by the noise it makes; who hears of it and from whom; the matter of the one who was hurt, moved
 by his temper and by what he wants; a report, a statement, an arrest; a mark left behind; goods that can be sold, found again and traced; a line
-in the paper when it is grave; the page of the person in the Ledger; and the save.
+in the paper, the gravest first; the page of the person in the Ledger; and the save.
 
 ## When a row cannot say it
+
+What no row can say today: that the one it is done to has something to hide himself; that it takes two hours of the same day, or two places; that
+it is only done to one certain person. Before you give up, look whether `trick`, `front` or `only` comes close enough.
 
 Only then open a rule file. A new way of doing (`how`) is one more case in `act` in `rules/deeds.js`; a new answer of the hurt one is a row in
 `data/moves.json` and, if it is a new act, one function in `rules/matters.js` under the same name as its `op`. Every entry in the record must

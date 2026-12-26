@@ -2,6 +2,7 @@
 // poorer, with hours gone. The dead stay dead: they are found, asked after, mourned on a day, and their matters pass on.
 // Owns: dead.
 import { DAY, dayOf } from './time.js';
+import { metres } from './map.js';
 import { note, use, plan, promise, chance } from './record.js';
 import { where, send, alive } from './people.js';
 import { move } from './purse.js';
@@ -23,6 +24,6 @@ export const RUN = {
   // out of the infirmary: thinner, with a stick, and he has had time to think
   'body.out': (W, D, a) => { if (!alive(W, a.who)) return; const e = note(W, { r: 'fate.out', k: 'comes.out', who: a.who, at: where(W, D, a.who).at, n: { place: D.roles.infirmary }, b: [a.e], v: 1 }); use(W, 'fate.out'); const x = Object.values(W.deeds).filter((q) => q.on === a.who && q.sev >= 0.5).sort((p, q) => q.m - p.m)[0]; if (x && x.by && x.by !== a.who && M.has(W, a.who, x.id)?.who === 4 && D.people[a.who].temper.grudge >= 0.45) Mt.pushOn(W, D, a.who, x.id, e); },
   'fate.missed': (W, D, a) => { const k = kin(D, a.p, 0.4).find((p) => alive(W, p)); const e = note(W, { r: 'fate.missed', k: 'missed', who: k ?? D.roles.window, to: a.p, n: { place: D.people[a.p].home }, b: [a.e], v: 2 }); use(W, 'fate.missed'); if (chance(W, `foundlate|${a.p}`) < 0.4) { W.dead[a.p].found = true; use(W, 'fate.foundlate'); } void e; },
-  'fate.funeral': (W, D, a) => { const l = [...new Set([...kin(D, a.p, 0.4), ...(D.roles.officers.includes(a.p) ? D.roles.officers : [])])].filter((p) => alive(W, p)).slice(0, 8).filter((p) => where(W, D, p).at === D.roles.chapel || send(W, D, p, D.roles.chapel, W.now, 60, 'at the funeral', 20) != null), here = W.me.where.at === D.roles.chapel, e = note(W, { r: 'fate.funeral', k: 'funeral', to: a.p, at: D.roles.chapel, here: l.filter((p) => where(W, D, p).at === D.roles.chapel), n: { mourners: l, came: here || undefined }, settles: a.due, b: [W.dues[a.due].from], v: 2 }); use(W, 'fate.funeral'); if (here) for (const p of l) like(W, p, 0.05, e); },
+  'fate.funeral': (W, D, a) => { const near = D.ids.filter((p) => p !== a.p && p !== D.roles.me).sort((p, q) => metres(D, D.people[p].home, D.people[a.p].home) - metres(D, D.people[q].home, D.people[a.p].home) || (p < q ? -1 : 1)).slice(0, 5), l = [...new Set([...kin(D, a.p, 0.4), ...(D.roles.officers.includes(a.p) ? D.roles.officers : []), ...near])].filter((p) => alive(W, p)).slice(0, 8).filter((p) => where(W, D, p).at === D.roles.chapel || send(W, D, p, D.roles.chapel, W.now, 60, 'at the funeral', 20) != null), here = W.me.where.at === D.roles.chapel, e = note(W, { r: 'fate.funeral', k: 'funeral', to: a.p, at: D.roles.chapel, here: l.filter((p) => where(W, D, p).at === D.roles.chapel), n: { mourners: l, walk: l.length || undefined, came: here || undefined }, settles: a.due, b: [W.dues[a.due].from], v: 2 }); use(W, 'fate.funeral'); if (here) for (const p of l) like(W, p, 0.05, e); },
 };
 export { scare };

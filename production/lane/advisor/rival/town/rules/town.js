@@ -35,7 +35,10 @@ const mustBe = (W) => { let b = null; for (const id in W.dues) { const d = W.due
 function pressed(W, D, s) { if (s.run || !W.me.where.at) return null; const m = mustBe(W); if (!m || m.at - W.now > 10 * 60 || s.go === m.place) return null; const at = W.me.where.at, r = s.go ? Me.route(W, D, s.go, s.how) : { by: 'foot', mins: s.stay ?? 0 }, to = s.go ?? at, back = to === m.place ? 0 : s.go ? (r.by === 'car' ? minutes(D, to, m.place, 'car') : Math.min(minutes(D, to, m.place), 16 + minutes(D, to, m.place, 'car'))) : Me.eta(W, D, m.place); return W.now + r.mins + back + 4 > m.at ? m : null; }
 // the kind of thing an answer is, whoever and wherever it is about: what he has tried of the town so far is counted by it
 export const wayOf = (ask, o) => (ask.kind === 'free' ? `${o.do}:${o.a?.id ?? o.a?.row ?? o.a?.kit ?? ''}` : `${ask.kind}:${o.id.split(':')[0]}`);
-export function offers(W, D) { const l = []; for (const f of OFFERS) for (const o of f(W, D)) l.push(o); return l; }
+// what he has tried of his own accord he does not try again the same half day; only the round of the day comes back at once
+const ROUND = new Set(['fares.work', 'heads.keep', 'life.wait', 'life.sleep', 'life.eat', 'things.fence']);
+const tried = (W, id) => { const c = W.choices; for (let i = c.length - 1; i >= 0 && W.now - c[i][0] < 480; i--) if (c[i][1] === 'free' && c[i][2] === id) return true; return false; };
+export function offers(W, D) { const l = []; for (const f of OFFERS) for (const o of f(W, D)) if (ROUND.has(o.do) || !tried(W, o.id)) l.push(o); return l; }
 const react = (W, D) => { for (const m of EXTRA) if (m.heard) for (const [p, d] of W.freshNow) m.heard(W, D, p, d); };
 function settleFresh(W, D) { let k = 0; while (W.fresh.length && k++ < 20) { Object.defineProperty(W, 'freshNow', { value: Mem.takeFresh(W), enumerable: false, configurable: true }); react(W, D); } }
 // the town runs on by itself up to a minute while he is somewhere it cannot reach; what is held back is not acted on until later
@@ -44,7 +47,7 @@ export function alongside(W, D, until, later, kept) { for (let ev; (ev = R.nextE
 export function next(W, D) {
   for (let guard = 0; guard < 200000; guard++) {
     if (W.ask) return W.ask; if (W.over) return null; const ev = R.nextEvent(W), t = Math.min(ev ? ev.at : 1e12, W.me.until); if (t >= END) { R.setNow(W, END); W.over = true; for (const m of EXTRA) m.last?.(W, D); return null; }
-    if (ev && ev.at <= W.me.until) { R.takeEvent(W); R.setNow(W, Math.max(W.now, ev.at)); Me.arrive(W); const f = RUN[ev.run]; if (!f) throw new Error('no rule for ' + ev.run); f(W, D, ev.a); settleFresh(W, D); W.watch?.(W); continue; }
+    if (ev && ev.at <= W.me.until) { R.takeEvent(W); R.setNow(W, Math.max(W.now, ev.at)); Me.arrive(W); const f = RUN[ev.run]; if (!f) throw new Error('no rule for ' + ev.run); f(W, D, ev.a); settleFresh(W, D); W.watch?.(W, ev); continue; }
     R.setNow(W, Math.max(W.now, W.me.until)); Me.arrive(W); const s = Me.nextStep(W);
     if (s) { const m = s.must ? null : pressed(W, D, s); if (m) { R.use(W, 'me.breaksoff'); Me.clearSteps(W); Me.steps(W, [{ go: m.place, must: true }, { run: 'heads.hold', a: { at: m.at } }]); continue; } if (s.go) { const w = s.how || W.me.lift ? 0 : Me.fetch(W, D, s.go); if (w) { Me.stay(W, w, 'waits for the car'); Me.brought(W); Me.first(W, s); } else Me.go(W, D, s.go, s.how); } else if (s.stay != null) Me.stay(W, s.stay, s.why); else if (s.run) { RUN[s.run](W, D, s.a ?? {}); settleFresh(W, D); } continue; }
     if (W.me.plan) { RUN[W.me.plan.do](W, D); if (W.me.until > W.now || W.me.steps.length || W.ask) continue; if (W.me.plan) { const n = R.nextEvent(W); if (n && n.at <= W.now) continue; } }

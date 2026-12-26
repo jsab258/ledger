@@ -2,27 +2,30 @@
 
 Branch `pc2/rival-1`, folder `production/lane/advisor/rival/town`. Node only, nothing to install.
 
-**Stands (26 December, 23:50):** the first draft, its checks, and a dry telling of every day. The frame (record, clock, map, people at three levels, bonds,
+**Stands (27 December, 00:40):** the first draft, its checks, and a dry telling of every day. The frame (record, clock, map, people at three levels, bonds,
 purse, memory, body, contests, his day); things and tills; law, with a 999 call and a lamp at the window; deeds from rows; matters and
 the hour they come to a head; feuds between others, who take his cab to have it out; people who come and ask him who it was; the beaten
 and the dead; crew; what he owns; three rival firms; the county squad; the story's 65 cards; the street (63 happenings, 32 side stories,
 letters, the evening paper with a likeness in it); 54 jobs; ambulance and fire, the telephone, clothes and tools thrown away, a person
-held a night, an empty shop, cars and paint, the pages he reads; a save that is small and exact. New since the last push: a threat has an hour and is kept; fear runs out, and what was swallowed
-comes back; a lie that was believed can come out through somebody else; whoever is asked about a deed can point to the one who is always about there.
+held a night, an empty shop, cars and paint, the pages he reads; a save that is small and exact. New since the last push: a trick is a way of
+doing (`how: trick`: the one it is done to finds out hours later); silence costs by how grave the thing was, and nobody asks money over a small
+one; whoever waited for him in vain because no word reached him tries again another day; a man laid up or in a cell is left alone by everybody;
+the telling folds the day's fares into one line and opens with what went before.
 
 | Condition | Checked by | Last result |
 |---|---|---|
 | 1 | `lives.mjs` | 100 lives of 49 days, five unlike Franks, no crash; one life about a second |
 | 2 | `check/wednesday.mjs` | 270 of 270 old evenings the same to the letter with the town's rules off; on, over 5,000 differences, each with the name of its rule |
-| 3 | `check/rules.mjs` | 418 rows; an ordinary Frank meets 350; of forty by lot 36 |
+| 3 | `check/rules.mjs` | 418 rows; an ordinary Frank meets 353; of forty by lot 36, of a thousand other lots 846 have 32 or more |
 | 4 | `check/truth.mjs`, `check/planted.mjs` | 100 lives without a fault; twelve planted lies of twelve found |
-| 5 | `check/without.mjs`, `check/tenth.mjs`, `check/care.mjs` | 40 of 40 without a loose end; the tenth deed costs more than the first; careless caught 54 in 100, careful gets away 82 |
-| 6 | `check/names.mjs`, `check/writers.mjs`, `check/save.mjs` | no name; one writer for each field; 100 saves exact, the biggest 1.6 MB |
-| 7, 8 | fresh helpers | still to do |
+| 5 | `check/without.mjs`, `check/tenth.mjs`, `check/care.mjs` | 40 of 40 without a loose end (it now also sees who was sent where); the first deed costs £25, the tenth £69; careless caught 57 in 100, careful gets away 76 |
+| 6 | `check/names.mjs`, `check/writers.mjs`, `check/save.mjs` | no name; one writer for each field; 100 saves exact, the biggest 1.5 MB |
+| 7 | a fresh helper | done: 15 minutes with ADD.md alone, no rule file opened (`proof/add.md`) |
+| 8 | three fresh readers | still to do |
 
 **Not met of what I ask myself:** the honest Frank has one stretch of 16 waking hours without anybody coming to him in the middle life (`check/pace.mjs` asks 15.5).
 
-**Next:** a fresh helper with ADD.md; three readers; a critic; a second pass; REPORT.md.
+**Next:** three readers; a critic; a second pass; REPORT.md.
 
 **Commands** (from this folder)
 
