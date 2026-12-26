@@ -620,3 +620,4 @@ His words, 19:26: "This is like the 4th time this week you've ignored/ forgotten
 - 26 Dec 18:51: HIS 'Agree on AI vs UE' and performance one-shots after an accepted look: into version 2 of the plan (WHAT-THE-RESULTS-CHANGE.md).
 - 26 Dec 18:53: HIS 'First maximize look ... then we optimize. Or also for a large number of npcs': taken as the rule for all look runs (floor 20 pictures a second); movement and clothes2 on the PC changed, lips too.
 - 26 Dec 18:55: HIS general principle: quality first in everything, then performance (KNOWN.md, WHAT-THE-RESULTS-CHANGE.md); livevoice turned into two halves.
+- 26 Dec 19:33: 19:28 summary given as the closing reply. Clothes: the first coat LOST its trial (39 and 22; today's 37 and 35; Kiln's 64 and 64), Rita's won (54, 52 against 23, 21): told him. mend4: PLAY.bat = 1226-1910_mend4d, report still being written: tell him when it stands. Meridian u-202612261929. Next summary 27 Dec 07:28.
