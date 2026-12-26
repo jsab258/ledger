@@ -135,7 +135,7 @@ blueprint,4.2.3,"Dock gate, customs, Harbour Board",6,6.2,places and things,,bot
 blueprint,4.2.4,The water's edge,3,3.7,places and things,,rule,Cannot walk or drive into water; men put in climb out; unconscious drown.,,,,same,
 blueprint,4.3.1,Mickey's office and yard,3,3.7,places and things,,both,"Hook sheet, KCD2; 1990 cab office",,,,same,
 blueprint,4.3.2,The flat above,3,3.7,places and things,,both,"Hook sheet, KCD2",,,,same,
-blueprint,4.3.3,Shops and workplaces,3,3.7,places and things,3,both,"Hook sheet, KCD2; 1990 hours",,,,same,
+blueprint,4.3.3,Shops and workplaces,3,3.7,places and things,1.3f,both,"Hook sheet, KCD2; 1990 hours",,,,same,
 blueprint,4.3.4,Homes,6,6.2,places and things,2,both,"Hook sheet, KCD2",,,,same,
 blueprint,4.3.5,Iveson's yard and hut,6,6.2,places and things,,both,"Hook sheet, KCD2",,,,same,
 blueprint,4.3.6,The chapel and hall,6,6.2,places and things,,both,"Hook sheet, KCD2",,,,same,
@@ -531,7 +531,7 @@ blueprint,3.1.5,Ending signs and Frank's reading,7,7.8,people and words,,both,"E
 blueprint,3.1.6,Mickey's past,7,7.1,people and words,,both,"Regulars give two approved lines about Mickey; Sheila's trust opens his office, the real book and the revolver.",,,,7.7,
 blueprint,3.1.7,"The story engine: cards, chairs, lapses and signs",3,3.15,people and words,,rule,The director picks ready story cards; missing people get stand-ins; lapses and role changes are told within a game day.,,,,,
 blueprint,RT-01,Act III morning grading,out,out,,,rule,,,,,,"a list of what is left out, or replaced since"
-blueprint,RT-02,Main-story beat content,3,3.6,people and words,,both,Each Act II beat plays as a written scene with at least one choice and one return.,,,,same,
+blueprint,RT-02,Main-story beat content,7,7.2,people and words,,both,Each Act II beat plays as a written scene with at least one choice and one return.,,,,same,
 blueprint,RT2-04,How the ending is chosen,7,7.8,people and words,,rule,"At five on the last day the save decides the ending from firm, books, friendships, rackets known and charges.",,,,none needed: Rule over the save; endings are other parts,
 blueprint,RT2-15,The successor's offer and the last day,7,7.2,people and words,,both,A long-serving crewman offers to take over; on the last day Frank calls on up to three people before five.,,,,same,
 blueprint,3.2.1,Principals,3,3.8,people and words,,eye,"Named main cast each with routine, memory and live talk; what the town calls Frank changes as he rises.",,,,same,
@@ -814,9 +814,9 @@ building list,1.1.3,"Doors, stairs and thresholds",1,1.2a,bodies,,,,"He sees Fra
 building list,2.2.6,Ground rules and trespass,2,2.3a,rules,,,Owners warn twice then act in private places; forced doors show for a day; squatting answered,,,,,
 building list,2.7.5,"Purses, tills and shops",3,3.2,rules,,,KCD2 shopkeeper memory; aaa catalogue; EC-04,,,,,
 building list,FIT-G8,Prices of what money buys,3,3.2,rules,,,1990 wages and prices (Hansard),,,,,
-building list,4.3.3,Shops and workplaces,3,3.7,places and things,3,,"Hook sheet, KCD2; 1990 hours",,,,,
+building list,4.3.3,Shops and workplaces,3,3.7,places and things,1.3f,,"Hook sheet, KCD2; 1990 hours",,,,,
 building list,5.2.3,Interaction animation,9,,,1,,,,,,,Unreal's own or feeds it (see the part of the same name)
-building list,data/rooms.json,"63 rooms (24 in named places, 17 break-in, 5 rival-base) with locks, prompts, reverb; Complete; six rooms lack",2,,places and things,,,,,,,,exists; comes before a player with 6.2
+building list,data/rooms.json,"63 rooms (24 in named places, 17 break-in, 5 rival-base) with locks, prompts, reverb; Complete; six rooms lack",2,,places and things,,,,,,,,exists; comes before a player with 1.3f and 2.3e
 building list,data/places.json,"77 places with hours, 3 fronts, 3 ranks, 3 accounts, 10 hold-ups, bank courier; Complete; no early-closing day",1,,places and things,,,,,,,,exists; comes before a player with 6.2
 building list,Z2.7,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y2.7,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,,,,,,trying it and mending: part of every step
@@ -985,7 +985,7 @@ building list,4.3.2,The flat above,3,3.7,places and things,,,"Hook sheet, KCD2",
 building list,4.3.4,Homes,6,6.2,places and things,2,,"Hook sheet, KCD2",,,,,
 building list,4.3.5,Iveson's yard and hut,6,6.2,places and things,,,"Hook sheet, KCD2",,,,,
 building list,4.3.6,The chapel and hall,6,6.2,places and things,,,"Hook sheet, KCD2",,,,,
-building list,INV-24,Enterable rooms,6,6.2,places and things,,,,"He sees a room counted as open, turns the handle and walks into a furnished space.",,,,
+building list,INV-24,Enterable rooms,6,6.2,places and things,1.3f,,,"He sees a room counted as open, turns the handle and walks into a furnished space.",,,,
 building list,X2.16a,"homes, flat, chapel, hall, doctor, barber, clubs, Wayne's pawn, second-hand shop",6,6.2,places and things,,,,"He sees inside the doctor's, the barber's, the chapel and Wayne's pawn, each fitted out for its use.",,,,
 building list,Z2.16,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y2.16,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,,,,,,trying it and mending: part of every step
@@ -1524,7 +1524,7 @@ building list,X5.12b,"the night of the fireworks: the display on the quay, the f
 building list,Y5.12,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",8,,mending,,,,,,,,trying it and mending: part of every step
 building list,S30,A hold-up and a street on edge,2,2.8,rules,,,,"He sees shutters come down and people hurry by, warier, the day after a hold-up.",,,,
 building list,2.5.4,A street on edge,2,2.8,rules,,,Reference mechanics M2.16,,,,,
-building list,RT-02,Main-story beat content,3,3.6,people and words,,,Each Act II beat plays as a written scene with at least one choice and one return.,,,,,
+building list,RT-02,Main-story beat content,7,7.2,people and words,,,Each Act II beat plays as a written scene with at least one choice and one return.,,,,,
 building list,D08,Rivals may hurt or kill Ron or Sheila,5,5.1,people and words,,,,He sees Ron or Sheila hurt or killed by a rival when a feud runs high.,,,5.6,
 building list,SM-06,SM-06 The missing man,2,2.2c,rules,,,,"He hears people ask after a man who has gone missing, and sees somebody searching.",,,,
 building list,X5.13a,"cards S27, S28, S29, S30, S30b, S31, S32",7,7.1,people and words,,,,"Fails when any of cards S27, S28, S29, S30, S30b, S31 or S32 cannot be reached in play.",,,7.2,

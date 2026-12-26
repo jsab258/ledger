@@ -32,7 +32,10 @@ for r in R: # 26 December, critics Q1 and Q2: firsts have pieces of their own; t
     if r['item'] in('5.3','5.4') and r['line']=='contests': r['begun']='5.0'
     if r['id'] in('1.6.6','D08','D29'): r['picture']={'1.6.6':'3.19','D08':'5.6','D29':'5.11'}[r['id']]
 MOVE={'4.3.6':'6.2','4.2.2':'6.1','4.3.8':'3.7'}; PICTURE={'6.11.4':'2.2a','6.11.5':'2.3a'} # critics R1 and R2
+MOVE.update({'RT-02':'7.2'}); BEG={'4.3.3':'1.3f','INV-24':'1.3f'}
 for r in R:
+    if r['id'] in BEG: r['begun']=BEG[r['id']]
+    if r['id']=='data/rooms.json': r['reason']='exists; comes before a player with 1.3f and 2.3e'
     if r['id'] in MOVE: r['item']=MOVE[r['id']]; r['step']=r['item'][0]
     if r['id'] in PICTURE: r['picture']=PICTURE[r['id']]
     if r['id']=='data/tune.json': r['owed']='5.4'

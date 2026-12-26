@@ -29,7 +29,7 @@
 - One light for all 24 hours.
 - Kiln gets two garments to win with; then it dresses everybody.
 
-**Time.** Only step 1 has a date: around 24 January if my guess of its cost holds, end of February if it costs double.
+**Time.** Only step 1 has a date: early February if my guess of its cost holds, mid-March if it costs double. The whole list, as guessed, fills all of 2027. So the whole prototype and a release in 2027 do not fit together: after step 1 and again after step 3 you choose how much of it you want.
 
 **What nobody knows yet.** Whether two people handing something over can look right: our weakest spot, so it comes first. Whether what grips as text grips on the pad. Whether the chase is fun.
 
