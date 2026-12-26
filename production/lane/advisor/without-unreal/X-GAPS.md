@@ -193,3 +193,10 @@ RezAIT00, https://x.com/RezAIT00/status/2136837820169773061 (26 Dec), code https
 3. Malé in 24 MB (Epic's man, inside Epic's tools; 11,198 buildings): a city as building instructions instead of finished files. We already do that (map.json, streets built by script). Nothing to take.
 4. Fly round any city (praneelmkdir): real cities from the air. Nothing for a street seen from 1.7 metres.
 5. 14,022 pictures of poses and clothes for picture models: nothing for us.
+
+## Added 26 December, 20:05: the owner's finds of 19:57
+
+1. **Cota 900 (R0qu3R1b31r0), the strongest browser picture of a car seen so far.** https://x.com/R0qu3R1b31r0/status/2136842544344408459 (26 Dec, "My Opus 5.6 Experiments"; film looked at in three places), playable at https://roqueos.com.br/jogos/cota-900 (the advisor's browser may not open that address; the owner was asked to try it on his PC). A race in the rain: wet road that mirrors, spray behind the cars, drops and wipers on the windscreen, a whole dashboard with hands on the wheel, haze over the hills, several cars. To find out: three.js or not, WebGL or WebGPU, how the road's wetness, the drops and the dashboard are made, what it loads, pictures a second. It is the bar for wet roads and for the cab close up.
+2. **Zombie game in Japan, Unreal 5** (zun_ai_research, https://x.com/zun_ai_research/status/2136769446769479909 , 26 Dec): Opus 5.6 with UltraCode, 71 hours, about 20,000 yen by his word; a town from above at sunset, smoke, helicopter, a street with a man and a gun. Films of 28 seconds; a try-out in the browser is named, not opened. For the Unreal column: what an open town costs there.
+3. Real street from a 360 degree camera with a car built in Blender over it (merlindotcom_): a film, nothing to walk in, light fixed, 2026 and not 1990. Not for us.
+4. A shooter with local voices by Qwen3-TTS (Mike_McHodl): cartoon look; the engine is known to us (voices3 tried its invented voices: American).
