@@ -11,10 +11,12 @@ import * as Me from './me.js';
 import * as Fares from './fares.js';
 import * as Life from './life.js';
 import { DAY, dayOf } from './time.js';
+import { minutes } from './map.js';
+import { pack, unpack } from './pack.js';
 import { EXTRA } from './groups.js';
 const MODS = [Mem, Fares, Life, ...EXTRA], RUN = {}, DO = {}, ANSWER = {}, OFFERS = [], DAILY = [];
 for (const m of MODS) { Object.assign(RUN, m.RUN ?? {}); Object.assign(DO, m.DO ?? {}); Object.assign(ANSWER, m.ANSWER ?? {}); OFFERS.push(...(m.OFFERS ?? [])); }
-for (const m of [...MODS]) if (m.settleDay) DAILY.push(m.settleDay);
+for (const m of [...MODS]) if (m.settleDay) DAILY.push(m.settleDay); const WAITS = MODS.map((m) => m.waits).filter(Boolean);
 const END = 49 * DAY;
 // what a life carries besides its state: a few ways in for rule files that must not know each other
 const wire = (W, D) => { const q = Fares.question(D), def = (k, v) => Object.defineProperty(W, k, { value: v, enumerable: false, configurable: true, writable: true }); def('ask0', (w, a, e, p) => q(w, a, e, p, W)); def('nextWord', (w) => nextWord(w)); def('mustBe', (w) => mustBe(w)); def('etaTo', (w, place) => Me.eta(w, D, place)); def('debtOf', (w, d) => Purse.owe(w, d)); for (const m of EXTRA) for (const k in m.WIRE ?? {}) def(k, m.WIRE[k]); };
@@ -27,6 +29,8 @@ RUN['town.day'] = (W, D) => { for (const f of DAILY) f(W, D); Bonds.settle(W); i
 const nextWord = (W) => { let m = END + 600; for (const id in W.dues) { const d = W.dues[id]; if (!d.asks || d.by || !W.me.keeps[id] || d.at < W.now) continue; const t = d.at - (d.place && W.me.where.at ? W.etaTo(W, d.place) : 0); if (t < m) m = t; } return m; };
 // the same hour with its place: whoever plans something longer must be able to be there in time
 const mustBe = (W) => { let b = null; for (const id in W.dues) { const d = W.dues[id]; if (d.asks && !d.by && W.me.keeps[id] && d.place && d.at >= W.now && (!b || d.at < b.at)) b = d; } return b; };
+// whatever he is at, he breaks it off when the next step would make him late for an hour he gave his word for
+function pressed(W, D, s) { if (s.run || !W.me.where.at) return null; const m = mustBe(W); if (!m || m.at - W.now > 10 * 60 || s.go === m.place) return null; const at = W.me.where.at, r = s.go ? Me.route(W, D, s.go, s.how) : { by: 'foot', mins: s.stay ?? 0 }, to = s.go ?? at, back = to === m.place ? 0 : s.go ? (r.by === 'car' ? minutes(D, to, m.place, 'car') : Math.min(minutes(D, to, m.place), 16 + minutes(D, to, m.place, 'car'))) : Me.eta(W, D, m.place); return W.now + r.mins + back + 4 > m.at ? m : null; }
 export function offers(W, D) { const l = []; for (const f of OFFERS) for (const o of f(W, D)) l.push(o); return l; }
 const react = (W, D) => { for (const m of EXTRA) if (m.heard) for (const [p, d] of W.freshNow) m.heard(W, D, p, d); };
 function settleFresh(W, D) { let k = 0; while (W.fresh.length && k++ < 20) { Object.defineProperty(W, 'freshNow', { value: Mem.takeFresh(W), enumerable: false, configurable: true }); react(W, D); } }
@@ -36,9 +40,10 @@ export function next(W, D) {
     if (W.ask) return W.ask; if (W.over) return null; const ev = R.nextEvent(W), t = Math.min(ev ? ev.at : 1e12, W.me.until); if (t >= END) { R.setNow(W, END); W.over = true; for (const m of EXTRA) m.last?.(W, D); return null; }
     if (ev && ev.at <= W.me.until) { R.takeEvent(W); R.setNow(W, Math.max(W.now, ev.at)); Me.arrive(W); const f = RUN[ev.run]; if (!f) throw new Error('no rule for ' + ev.run); f(W, D, ev.a); settleFresh(W, D); continue; }
     R.setNow(W, Math.max(W.now, W.me.until)); Me.arrive(W); const s = Me.nextStep(W);
-    if (s) { if (s.go) { const w = s.how || W.me.lift ? 0 : Me.fetch(W, D, s.go); if (w) { Me.stay(W, w, 'waits for the car'); Me.brought(W); Me.first(W, s); } else Me.go(W, D, s.go, s.how); } else if (s.stay != null) Me.stay(W, s.stay, s.why); else if (s.run) { RUN[s.run](W, D, s.a ?? {}); settleFresh(W, D); } continue; }
+    if (s) { const m = s.must ? null : pressed(W, D, s); if (m) { R.use(W, 'me.breaksoff'); Me.clearSteps(W); Me.steps(W, [{ go: m.place, must: true }, { run: 'heads.hold', a: { at: m.at } }]); continue; } if (s.go) { const w = s.how || W.me.lift ? 0 : Me.fetch(W, D, s.go); if (w) { Me.stay(W, w, 'waits for the car'); Me.brought(W); Me.first(W, s); } else Me.go(W, D, s.go, s.how); } else if (s.stay != null) Me.stay(W, s.stay, s.why); else if (s.run) { RUN[s.run](W, D, s.a ?? {}); settleFresh(W, D); } continue; }
     if (W.me.plan) { RUN[W.me.plan.do](W, D); if (W.me.until > W.now || W.me.steps.length || W.ask) continue; if (W.me.plan) { const n = R.nextEvent(W); if (n && n.at <= W.now) continue; } }
     if (R.nextEvent(W)?.at <= W.now) continue;
+    if (WAITS.some((f) => f(W, D))) continue;
     // somebody who keeps choosing what takes no time stands about for five minutes
     const c = W.choices, k = c.length; if (k > 9 && c[k - 9][0] === Math.round(W.now) && c[k - 9][1] === 'free') { Me.stay(W, 5, 'stands about'); continue; }
     R.put(W, { kind: 'free', at: W.me.where.at, opts: offers(W, D) });
@@ -49,6 +54,6 @@ export function answer(W, D, id) {
   const ask = W.ask, o = ask.opts.find((x) => x.id === id); if (!o) throw new Error(`no such answer: ${id} to ${ask.kind}`); R.put(W, null); let key = `choice:${Math.round(W.now)}.${ask.kind}.${id}`; W.choices.push([Math.round(W.now), ask.kind, id]);
   if (ask.kind === 'free') { DO[o.do](W, D, o.a, key); } else { const f = ANSWER[ask.kind]; if (!f) throw new Error('nobody takes the answer to ' + ask.kind); f(W, D, ask, o, key); } settleFresh(W, D); return W;
 }
-export const save = (W) => { const s = {}; for (const k of Object.keys(W)) s[k] = W[k]; return JSON.stringify(s); };
-export const load = (D, text) => { const W = JSON.parse(text); wire(W, D); return W; };
+export const save = (W) => pack(W);
+export const load = (D, text) => { const W = unpack(text); wire(W, D); return W; };
 export { nextWord, END, RUN };

@@ -9,4 +9,6 @@ import * as Firm from './firm.js';
 import * as Crew from './crew.js';
 import * as Hold from './hold.js';
 import * as Rivals from './rivals.js';
-export const EXTRA = [Things, Law, Deeds, Matters, Heads, Fate, Firm, Crew, Hold, Rivals];
+import * as Story from './story.js';
+import * as Street from './street.js';
+export const EXTRA = [Things, Law, Deeds, Matters, Heads, Fate, Firm, Crew, Hold, Rivals, Story, Street];

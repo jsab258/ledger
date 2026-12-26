@@ -1,0 +1,53 @@
+// What the street puts in his way: somebody locked out, a crate in the road, a person with something to ask, a letter on the
+// counter, the evening paper. It happens where its row says, at its hours, to the people it names, and only if he is there
+// to see it. The longer nothing has reached him, the likelier it is. Each choice leaves something behind with somebody.
+// Owns: street.
+import { DAY, dayOf, minOf, clamp, pick } from './time.js';
+import { metres } from './map.js';
+import { note, use, chance, plan, put } from './record.js';
+import { where, alive, asleep } from './people.js';
+import { move } from './purse.js';
+import { like } from './bonds.js';
+import * as M from './memory.js';
+import * as Me from './me.js';
+import * as S from './story.js';
+export const start = (W) => { W.street = { had: {}, side: -1e9, seen: -1e9, today: [0, 0], weekly: [], letter: -1, paper: W.now }; };
+export const first = (W, D) => { plan(W, W.now + 25, 'street.look', { key: 'look' }); plan(W, 4 * DAY + 1020, 'street.weekly', { key: 'weekly' }); for (const c of D.cal) if (c.paper) plan(W, D.cal.indexOf(c) * DAY + 930, 'street.paper', { key: 'paper', issue: c.paper }); };
+const PLAIN = ['free', 'fare', 'word', 'street', 'side']; const quiet = (W) => (W.now - Math.max(W.street.seen, W.choices.findLast((c) => !PLAIN.includes(c[1]))?.[0] ?? 0)) / 60;
+const there = (W, D, p, at, m = 40) => { const w = where(W, D, p); return alive(W, p) && w.at && !w.kept && metres(D, w.at, at) <= m && !asleep(W, D, p); };
+function happening(W, D, at, x, q) {
+  const l = D.happen.filter((h) => { const a = h.a % DAY, b = h.b; return !W.street.had[h.id] && D.street.happen[h.id] && ((x >= a && x <= b) || (b > DAY && x <= b - DAY)) && metres(D, h.at, at) <= 45 + 12 * Math.min(8, q) && (h.who ?? []).every((p) => alive(W, p) && !where(W, D, p).kept && (metres(D, where(W, D, p).at ?? h.at, h.at) <= 400)); });
+  if (!l.length || chance(W, `street|${Math.round(W.now)}`) > clamp(0.03 + 0.045 * (q - 1.5), 0.03, 0.8)) return false; const h = pick(l, `${W.seed}|happening|${dayOf(W.now)}|${l.length}`), who = h.who ?? [];
+  const e = note(W, { r: 'street.' + h.kind, k: 'sees', who: D.roles.me, to: who[0] ?? null, at: h.at, n: { h: h.id }, b: ['row:happen:' + h.id], v: 0 }); W.street.had[h.id] = W.now; W.street.seen = W.now; W.street.today[1]++; use(W, 'street.happening');
+  put(W, { kind: 'street', who: who[0] ?? null, at: h.at, a: { h: h.id, who, e }, opts: h.choose.map((c) => ({ id: c, f: D.street.kinds[D.street.choices[c]].f })) }); return true;
+}
+function side(W, D, at, x, q) {
+  if (W.now - W.street.side < 26 * 60 || x < 480 || x > 1380) return false; const act2 = dayOf(W.now) >= 7;
+  const l = D.side.filter((s) => { const r = D.street.side[s.id]; if (!r || W.street.had[s.id] || (s.act === 'II' && !act2) || !S.fits(W, D, r.if)) return false; const p = r.who ? D.roles[r.who] : s.giver; return there(W, D, p, at); });
+  if (!l.length || chance(W, `side|${Math.round(W.now)}`) > clamp(0.12 + 0.06 * q, 0.12, 0.9)) return false; const s = l.sort((a, b) => chance(W, `s|${a.id}`) - chance(W, `s|${b.id}`))[0], r = D.street.side[s.id], p = r.who ? D.roles[r.who] : s.giver;
+  const e = note(W, { r: 'street.side', k: 'asks.him', who: p, to: D.roles.me, at, n: { s: s.id }, b: ['row:side:' + s.id], v: 0 }); W.street.had[s.id] = W.now; W.street.side = W.now; W.street.seen = W.now; use(W, 'street.side'); const can = W.money.pocket + W.money.dirty + (metres(D, at, D.roles.office) < 60 ? W.money.tin + W.money.night : 0);
+  const opts = r.e.map((c, i) => ({ id: c.n ?? s.ends[i].choice, a: { i }, f: c.f })).filter((o) => S.cost(r.e[o.a.i].do) <= can); put(W, { kind: 'side', who: p, at, a: { s: s.id, who: [p], e }, opts }); return true;
+}
+// the post: at the counter, once a day, whatever has become true
+function letter(W, D, x) {
+  const d = dayOf(W.now); if (W.street.letter === d || x < 500 || x > 1140) return; const l = D.street.letters.find((q) => !W.street.had[q.id] && d >= q.d[0] && d <= q.d[1] && S.fits(W, D, q.if) && (!q.away || !W.me.segs.some((s) => s.at === D.roles.office && s.b > W.now - 20 * 60 && s.b < W.now - 60))); if (!l) return;
+  W.street.letter = d; W.street.had[l.id] = W.now; note(W, { r: 'street.letter', k: 'letter', who: null, to: D.roles.me, at: D.roles.office, n: { letter: l.id, about: l.t }, b: ['row:letter:' + l.id, ...S.why(W, l)], v: 1 }); use(W, 'street.post');
+}
+export const RUN = {
+  'street.look': (W, D) => {
+    plan(W, W.now + 20, 'street.look', { key: 'look' }); const w = W.me.where, x = minOf(W.now), d = dayOf(W.now); if (W.street.today[0] !== d) W.street.today = [d, 0]; if (!w.at || W.ask || w.act === 'asleep' || Me.held(W) || D.place[w.at].off) return; if (w.at === D.roles.office) letter(W, D, x); const m = W.mustBe(W); if (m && m.at - W.now < 45 && m.place !== w.at) return; const q = quiet(W); if (q < 1.2) return; if (side(W, D, w.at, x, q)) return; if (W.street.today[1] < 3) happening(W, D, w.at, x, q);
+  },
+  // small standing orders, either way, once a week before the count
+  'street.weekly': (W, D) => { plan(W, W.now + 7 * DAY, 'street.weekly', { key: 'weekly' }); for (const s of W.street.weekly) { if (s.done) continue; const ok = move(W, { r: 'street.weekly', k: 'weekly', who: s.who, to: D.roles.me, at: null, n: { pence: Math.abs(s.pence), what: s.what, out: s.pence < 0 || undefined }, b: [s.e], v: 1 }, s.pence > 0 ? [['town', 'tin', s.pence]] : [['tin', 'town', -s.pence]]); if (!ok) { s.done = true; const e = note(W, { r: 'street.weekly', k: 'weekly.stops', who: D.roles.me, to: s.who, n: { what: s.what }, b: [s.e], v: 1 }); like(W, s.who, -0.1, e); } use(W, 'street.weekly'); } },
+  // the evening paper prints what its reporter knows, names nobody who is not charged, and half the street reads it
+  'street.paper': (W, D, a) => {
+    const p = D.roles.reporter, me = D.roles.me, h = (W.holds[p] ?? []).filter((k) => k.m > W.street.paper - DAY && W.deeds[k.d].sev >= 0.25 && !W.street.had['p|' + k.d]).sort((x, y) => W.deeds[y.d].sev - W.deeds[x.d].sev || (x.d < y.d ? -1 : 1)).slice(0, 2), named = (d) => W.law.charges.some((c) => c.d === d); W.street.paper = W.now;
+    const e = note(W, { r: 'street.paper', k: 'paper', who: p, at: D.roles.paper_shop_at ?? null, n: { issue: a.issue, deeds: h.length ? h.map((k) => k.d) : undefined, named: h.some((k) => named(k.d)) || undefined, thin: h.length ? undefined : pick(['the tide tables', 'a drain in Copper Row', 'the brass band', 'a prize marrow', 'late boats', 'the price of coal'], a.issue + W.seed) }, knows: h.map((k) => k.d), b: h.length ? h.map((k) => k.e).filter(Boolean) : ['row:calendar:' + a.issue], v: 1 }); use(W, 'street.paper'); if (!h.length) return;
+    for (const k of h) { W.street.had['p|' + k.d] = W.now; const l = D.ids.filter((q) => q !== p && alive(W, q) && !where(W, D, q).kept && D.people[q].temper.law >= 0.3 && !M.has(W, q, k.d)).sort((x, y) => chance(W, `reads|${k.d}|${x}`) - chance(W, `reads|${k.d}|${y}`)).slice(0, 9); for (const q of l) M.learn(W, D, q, { d: k.d, how: 'read', from: p, at: null, sure: 0.45, who: named(k.d) ? 4 : 0, hop: 1, e }); if (!M.has(W, me, k.d)) M.learn(W, D, me, { d: k.d, how: 'read', from: p, at: null, sure: 0.5, who: named(k.d) ? 4 : 0, hop: 1, e }); use(W, 'street.readers'); }
+  },
+};
+export const WIRE = { standing: (W, s) => { W.street.weekly.push(s); use(W, 'street.standing'); } };
+export const ANSWER = {
+  street: (W, D, ask, o, b) => { const c = D.street.kinds[D.street.choices[o.id]]; S.carry(W, D, { r: 'street.choice', k: 'street', id: ask.a.h, row: c, n: { h: ask.a.h, did: o.id }, who: ask.a.who, at: ask.at, b: [ask.a.e, b], mins: c.f.mins ?? 2 }); use(W, 'street.' + D.street.choices[o.id]); },
+  side: (W, D, ask, o, b) => { const s = ask.a.s, c = D.street.side[s].e[o.a.i], e = S.carry(W, D, { r: 'street.sideends', k: 'side', id: s, row: c, n: { s, did: o.a.i }, who: ask.a.who, at: ask.at, b: [ask.a.e, b], mins: c.mins ?? 6 }); for (const f of D.side.find((q) => q.id === s).ends[o.a.i].sets ?? []) S.setFlag(W, f, true, e); },
+};

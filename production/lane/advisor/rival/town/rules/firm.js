@@ -43,7 +43,7 @@ export function safe(W, D) {
   const F = W.firm, days = clamp((W.now - F.since.m) / DAY, 0.4, 3); if (W.hold?.licence?.until > W.now) return 10 * P; let s = 10 * P * days + 0.4 * F.since.drivers + 0.8 * F.since.own + (W.frontWash?.(W, D) ?? 0) * days / 7;
   if (W.law.stage >= 2) { s *= 0.75; use(W, 'firm.wash.heat'); } return Math.round(s / 50) * 50;
 }
-function wash(W, D, pence, e, over) { const pays = []; let left = pence; for (const k of ['dirty', 'night']) { const x = Math.min(left, W.money[k]); if (x) { pays.push([k, 'tin', x]); left -= x; } } const w = move(W, { r: 'firm.wash', k: 'washed', who: D.roles.bookkeeper, to: D.roles.me, at: D.roles.office, n: { pence, over: over || undefined }, b: [e], v: 1 }, pays); if (over) { W.firm.over.push({ m: W.now, pence: over, e: w }); use(W, 'firm.wash.over'); } use(W, 'firm.wash'); return w; }
+function wash(W, D, pence, e, over) { const pays = []; let left = pence; for (const k of ['dirty', 'night']) { const x = Math.min(left, W.money[k]); if (x) { pays.push([k, 'tin', x]); left -= x; } } const w = move(W, { r: 'firm.wash', k: 'washed', who: D.roles.bookkeeper, to: D.roles.me, at: D.roles.office, n: { pence, over: over || undefined }, b: [e], v: 1 }, pays); W.firm.washed = (W.firm.washed ?? 0) + pence; if (over) { W.firm.over.push({ m: W.now, pence: over, e: w }); use(W, 'firm.wash.over'); } use(W, 'firm.wash'); return w; }
 function counted(W, D, e) {
   const F = W.firm, s = safe(W, D), hot = W.money.dirty + W.money.night; F.since = { own: 0, drivers: 0, m: W.now }; use(W, 'firm.count');
   if (!hot) return; if (hot <= s) { wash(W, D, hot, e); return; }
