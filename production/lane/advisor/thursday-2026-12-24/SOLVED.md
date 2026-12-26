@@ -431,3 +431,13 @@ Blueprint: 9.x (BLUEPRINT-09-machinery.md), in lane-2026-11, production/lane/blu
 5. ThreeRT is not for this job: slow in another's test, no network and no files for the game, and a program from outside needs the owner's yes.
 6. His floor: 60 pictures a second at 3440 x 1440, never under 30 (23 September). Standstills come from things made for the first time while he plays.
 Blueprint: 8.x (TECH-PLAN.md), in lane-2026-11, production/lane/blueprint.
+
+## livevoice (job 41, 28 December)
+
+1. Live voices were built once, in Unreal, September to November: production/research/voice-latency (EVIDENCE-2026-10-01, FAST-FIRST-AUDIO, POCKET-SWITCH-2026-10-26, IN-GAME-2026-11-02, SPEECH-LEVERS-2026-11-01), branch lane-2026-11. First sound with Pocket 0.2 s; from question to first sound 2.4 to 2.6 s, most of it the thinking and the check, not the voice. In the browser nothing speaks live.
+2. Checked before spoken: no sentence sounds before the check has passed it (KNOWN.md). After two seconds a written line, no thinking noise.
+3. ZONOS3-Mini: melody 7 to 11 semitones against Pocket's 4 to 6, anger, fear and surprise audible, hurt weakest, no laugh or sigh; its maker gives 150 ms to the first sound on a laptop chip, we never measured it live. Sheila drifted towards American with more feeling.
+4. Turned down by his ear: VoxCPM2 (29 September). Dropped: Qwen3 VoiceDesign with Chatterbox's converter (American, likeness lost, 26 December, ..\voices3\NOTES.md).
+5. Against real British readers our people are too slow (3.1 against 4.4 syllables a second), too full of holes (1.6 against 0.5 s silence in a line) and too even: ..\voices3\NOTES.md, 26 December.
+6. New since our last look (read 26 December): VelvetVoice, one man's project, seven feelings by words, 2 to 20 times real time on a processor by its own page, accents not mentioned; ZONOS3-Small (23 December): follows directions and laughs, but needs an 80 GB card; Caramel-2: two fixed voices, Apple only; Phonon: not for a sold game.
+Blueprint: 5.13, 3.6 and 8.x, in lane-2026-11, production/lane/blueprint.

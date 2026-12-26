@@ -32,11 +32,13 @@ Three skeletons are being worked on at once: today's MetaHumans (game, clothes, 
 
 ## What starts on Monday, and what waits
 
-- Right in every case, so it starts: ruler 4, stress 3, hands 4, movement 10, program 3, guns 14 (his word), trellis 1, light two ways 2, records 1.1a 8, stock 1.1b 7. Together 56 of about 62 points.
-- Does not fit on the main account: the rival 1.1r (18). Rules only, no PC needed: his second account, one paste. ASKED 26 December 14:10.
+- Right in every case, so it starts: ruler 4, stress 3, hands 4, movement 10, program 3, guns 14 (his word), trellis 1, light two ways 2, records 1.1a 8, stock 1.1b 7. live voices 1.5 (added 14:20). Together 57.5 of about 62 points.
+- Does not fit on the main account: the rival 1.1r (18). Rules only, no PC needed: his second account, one paste: HIS A, 26 December 14:08.
 - Waits for a result: Kiln's second try 1.2g, new people 1.2d, walking 1.2a, light into the game 1.3b, anything big in the drawing code.
 
 ## Dates
 
 - Monday 28 December, before 13:10: what is in by then (man, clothes, perhaps the big session) against this table; the week's orders.
 - Sunday 3 January, by noon: plan version 2, one page: what came out, what changed, then his decision on Unreal. Before the friends' evening and before everything costs double on 4 January.
+
+His word, 26 December 14:08: "off UE is the long term viable solution, since AI models like opus 5.6 will just keep improving."

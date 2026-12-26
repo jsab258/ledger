@@ -1,0 +1,15 @@
+model: claude-opus-5-6
+effort: high
+not before: 2026-12-28 13:10
+
+/goal Find the engine that lets our people answer out loud, live, beside the game. Met only when (1) LIVE.md compares at least three engines on this PC, the evening's game running (or its load imitated, said so): time to the first sound, slowest of thirty answers, sound made per second, processor, card, memory; (2) for Ron, constable Haigh, Ada and Rita each engine speaks the same eight answers (two calm, two angry, afraid, amused, a lie, one with a name and a sum of money), copied from the voices the owner chose, every word checked by a listening program, the accent by the project's checker; (3) LISTEN.html plays them unnamed and mixed, beside the prepared voice of the same person, with a button to keep his pick; (4) a small test shows for the best one that the times of its words and sounds can be had while it speaks, for the lips; (5) REPORT.md, ten lines in plain words: which one, what is still flat, what live talk would need next. Or at Tuesday 29 December, 13:00, or at PRICE: 1.5 points. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, write STAND.md, end. Nobody answers; you decide.
+
+WHY. Everybody can be talked to; the answers come live from a language model and stand as text only. The owner has asked for voices and moving lips for them. He said on 26 December of the prepared voices: "voices have no life in them".
+
+READ FIRST: block "livevoice" in ..\SOLVED.md, then ..\voices3\REPORT.md and NOTES.md (what brings life, and the measures: syllables a second, silences, melody), ..\voices\REPORT.md.
+
+ENGINES to begin with: ZONOS3-Mini (makes the prepared voices); Pocket (0.2 seconds to the first sound in October, flat); VelvetVoice (github.com/ysharma3501/VelvetVoice, 30 November, built on Pocket, feelings, copies a voice). Look on the day for anything newer that copies a voice, runs without an NVIDIA card and may be used in a sold game. NeuTTS Mini 1 (22 December) gives the times of words by itself but wants a login: do not log in, only write whether it would be worth it.
+
+PASS LINE: first sound within half a second after the first sentence of the answer is there, never slower than one second, no gap inside a sentence, no more than 5 pictures a second lost. An engine that fails it is out, however fine it sounds.
+
+HOUSE. No game window except in your own turn (..\WINDOW.txt). One helper at most. Python packages in your own folder, models whose own page allows use in a sold game (CREDITS.md). Nothing paid, no accounts, no logins, no installs. No real person's voice beyond the volunteers we have. Every file carries the hidden mark of made speech. 15 GB free on C:, 5 GB of memory. Stop only your own programs, by number; delete only what you made. Never open a folder named keys. Push nothing.
