@@ -21,7 +21,7 @@ export function learn(W, D, p, h) {
 }
 // whoever saw his face when it was done knows him when he stands before him again by light, days later or the same evening
 export function faceAgain(W, D, one) { const me = D.roles.me, at = W.me.where.at, l = one ? [one] : at ? D.ids.filter((p) => (W.holds[p] ?? []).some((h) => h.who === 3) && alive(W, p) && where(W, D, p).at === at && !asleep(W, D, p)) : []; for (const p of l) for (const h of W.holds[p] ?? []) { const x = W.deeds[h.d]; if (h.who !== 3 || x.by !== me || !['saw', 'felt'].includes(h.how) || h.sure < 0.4 || W.now - x.m < 45 || W.now - x.m > 14 * DAY) continue; if (h.tried === dayOf(W.now)) continue; h.tried = dayOf(W.now); if (chance(W, `face|${p}|${h.d}|${dayOf(W.now)}`) >= D.n.face_again) continue; const e = note(W, { r: 'memory.face', k: 'knows.face', who: p, to: me, at: one ? null : at, n: { deed: h.d }, knows: [h.d], b: [x.e], v: 2 }); learn(W, D, p, { d: h.d, how: 'saw', from: p, at: one ? null : at, sure: Math.max(0.7, h.sure), who: 4, e }); use(W, 'memory.face'); } }
-export const takeFresh = (W) => W.fresh.splice(0);
+export const takeFresh = (W) => W.fresh.splice(0); export const refresh = (W, l) => { W.fresh.push(...l); };
 // how far off, in the light and weather of the moment, a figure still reads as something
 export const eff = (D, W, dist, lit) => dist / (Math.sqrt(lit) * (D.sky[weather(D, W.seed, W.now)].sight ?? 1));
 // who can see or hear a deed. o: open (nobody can miss it), quiet 0 to 1 (how little there is to notice), noise in metres by day,
@@ -31,7 +31,7 @@ export function perceive(W, D, id, o = {}) {
   const reach = (o.noise ?? 0) * (late ? D.t['noise.night_factor'] : 1) * (wx === 'rain' ? D.t['noise.rain_factor'] : wx === 'drizzle' ? D.t['noise.drizzle_factor'] : 1) * (late ? 1 : D.t['gun.sound.busy_factor']) * (W.today?.loud && x0 >= W.today.loud[0] && x0 <= W.today.loud[1] ? 0.3 : 1); if (o.noise) { use(W, 'memory.noise'); if (wx !== 'dry_overcast') use(W, 'memory.rainhush'); if (W.today?.loud && x0 >= W.today.loud[0] && x0 <= W.today.loud[1]) use(W, 'memory.drowned'); } if (o.car) x.car = true;
   for (const p of [x.by, ...x.men]) if (p) learn(W, D, p, { d: id, how: 'did', from: p, at: x.at, sure: 1, who: 4 });
   if (x.on && x.on !== x.by && o.felt !== false && D.people[x.on]) { const w = where(W, D, x.on); if (x.on === me || w.at === x.at) { const known = x.by === me ? !!W.knows[x.on] : D.people[x.by] && (tie(D, x.on, x.by) > 0 || level(D, x.by) === 1); learn(W, D, x.on, { d: id, how: 'felt', from: x.on, at: x.at, sure: 0.95, who: o.mask ? 2 : known ? 4 : lit > 0.2 ? 3 : 1 }); saw.push(x.on); } }
-  for (const p of D.ids) { if (p === x.by || p === x.on || x.men.includes(p) || !alive(W, p)) continue; const w = where(W, D, p); let dist, same = w.at === x.at;
+  for (const p of D.ids) { if (p === x.by || p === x.on || x.men.includes(p) || o.but?.includes(p) || !alive(W, p)) continue; const w = where(W, D, p); let dist, same = w.at === x.at;
     if (!w.at) { if (!w.to || w.kept || !out) continue; const d = metres(D, w.to, x.at); if (d > 30) continue; dist = 8 + chance(W, `pass|${p}|${id}`) * 40; if (chance(W, `by|${p}|${id}`) > 0.35) continue; use(W, 'memory.passer'); }
     else if (same) dist = 3 + chance(W, `dist|${p}|${id}`) * (out ? 22 : 7); else dist = metres(D, w.at, x.at);
     if (dist > 420) continue; const sleeps = w.at && asleep(W, D, p), indoors = w.at && !outdoors(D, w.at), window = indoors && out && !same;

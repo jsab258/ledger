@@ -15,6 +15,8 @@ const plain = (D, p, m) => { const r = routine(D, p, m); return r.at ?? r.to; };
 export function keptAt(W, p, m = W.now) { const k = W.kept[p]; if (!k) return null; for (let i = k.length - 1; i >= 0; i--) if (m >= k[i].from && m < k[i].to) return k[i]; return null; }
 export function where(W, D, p, m = W.now) {
   if (p === D.roles.me) return W.me ? W.me.where : { at: null };
+  // in the evening that was there before the town, eleven people stand where that evening has them
+  const v = W.lent; if (v && m >= v.from && m < v.until && v.at[p] !== undefined) return { at: v.at[p], act: 'in an evening of its own' };
   const k = keptAt(W, p, m); if (k) return { at: k.at, act: k.why, kept: true };
   const s = W.along[p]; if (s && m >= s.from && m < s.to) return m >= W.now ? { ...W.me.where, side: true } : { at: null, to: W.me.where.at, act: 'with him' };
   const l = W.errands[p]; if (l) for (let i = l.length - 1; i >= 0; i--) { const e = l[i]; if (m >= e.from && m < e.to) return { at: e.at, act: e.why, errand: true }; if (m >= e.leave && m < e.from) return { at: null, to: e.at, act: 'on the way', errand: true }; if (m >= e.to && m < e.to + 1500) { const to = plain(D, p, m); if (m < e.to + legs(D, e.at, to)) return { at: null, to, act: 'on the way' }; break; } }
@@ -23,8 +25,9 @@ export function where(W, D, p, m = W.now) {
 // every named person lives the coming day by a routine of his own
 export const daily = (W, D) => { use(W, 'people.day', D.ids.filter((p) => alive(W, p) && !where(W, D, p, W.now + 1).kept).length); };
 export const alive = (W, p) => !(W.kept[p] ?? []).some((k) => k.why === 'dead' && k.from <= W.now);
-export const free = (W, p, a = W.now, b = a) => { for (const k of W.kept[p] ?? []) if (k.from < b + 1 && k.to > a) return false; for (const e of W.errands[p] ?? []) if (e.leave < b + 1 && e.to > a) return false; return true; };
-const clear = (W, p, a, b) => { for (const k of W.kept[p] ?? []) if (k.from < b && k.to > a) return false; for (const e of W.errands[p] ?? []) if (e.leave < b + 120 && e.to > a) return false; return true; };
+const away = (W, p, a) => W.lent && a < W.lent.until && W.lent.at[p] !== undefined;
+export const free = (W, p, a = W.now, b = a) => { if (away(W, p, a)) return false; for (const k of W.kept[p] ?? []) if (k.from < b + 1 && k.to > a) return false; for (const e of W.errands[p] ?? []) if (e.leave < b + 1 && e.to > a) return false; return true; };
+const clear = (W, p, a, b) => { if (away(W, p, a)) return false; for (const k of W.kept[p] ?? []) if (k.from < b && k.to > a) return false; for (const e of W.errands[p] ?? []) if (e.leave < b + 120 && e.to > a) return false; return true; };
 // send a person somewhere for a while. He sets off from wherever he will then be; if he cannot be there in time he comes
 // later, up to "latest" minutes; if not at all, null comes back and whoever asked must do without him.
 export function send(W, D, p, place, at, stay, why, latest = 90) {
@@ -40,6 +43,8 @@ export const hold = (W, D, p, until, why) => { const w = where(W, D, p); if (!w.
 // kept somewhere whether he will or not: a cell, a hospital bed, away. It begins when he can have got there.
 export function keep(W, D, p, at, mins, why) { const w = where(W, D, p), from = W.now + (w.at ? minutes(D, w.at, at, 'car') : 20), e = W.errands[p] = (W.errands[p] ?? []).filter((x) => x.leave <= W.now); for (const x of e) if (x.to > W.now) { x.to = W.now; if (x.from > W.now) x.from = W.now; }
   for (const k of W.kept[p] ?? []) if (k.to > W.now) k.to = W.now; (W.kept[p] ??= []).push({ from, to: from + mins, at, why }); put(W, p, { leave: W.now, from, to: from, at, why }); put(W, p, { leave: from + mins, from: from + mins, to: from + mins, at, why }); return from; }
+// he stands there at this minute, and goes on from there to wherever his day has him
+export const stood = (W, p, at, why) => put(W, p, { leave: W.now, from: W.now, to: W.now, at, why });
 export function release(W, p) { for (const k of W.kept[p] ?? []) if (k.to > W.now && k.from <= W.now) { W.errands[p] = W.errands[p].filter((e) => !(e.leave === k.to && e.at === k.at)); k.to = W.now; put(W, p, { leave: W.now, from: W.now, to: W.now, at: k.at, why: 'let go' }); } }
 export const asleep = (W, D, p, m = W.now) => { const x = minOf(m), w = where(W, D, p, m); if (/asleep/.test(w.act ?? '')) return true; return (x >= 23 * 60 || x < 6 * 60) && w.at === D.people[p].home && !/night|awake|shift/.test(w.act ?? ''); };
 export const at = (W, D, place, m = W.now) => D.ids.filter((p) => where(W, D, p, m).at === place && alive(W, p));

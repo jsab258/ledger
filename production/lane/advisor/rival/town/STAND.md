@@ -12,15 +12,14 @@ held a night, an empty shop, cars and paint, the pages he reads; a save that is 
 | Condition | Checked by | Last result |
 |---|---|---|
 | 1 | `lives.mjs` | 100 lives of 49 days, five unlike Franks, no crash; one life about a second |
-| 2 | `same.mjs`; the Wednesday layer is still to write | the old evening is the same to the letter |
+| 2 | `check/wednesday.mjs` | 270 of 270 old evenings the same to the letter with the town's rules off; on, 5,188 differences, each with the name of its rule |
 | 3 | `check/rules.mjs` | 418 rows; an ordinary Frank meets 348; of forty by lot 35 |
 | 4 | `check/truth.mjs`, `check/planted.mjs` | 100 lives without a fault; twelve planted lies of twelve found |
 | 5 | `check/without.mjs`, `check/tenth.mjs`, `check/care.mjs` | 40 of 40 without a loose end; the tenth deed costs more than the first; careless caught 53 in 100, careful gets away 83 |
 | 6 | `check/names.mjs`, `check/writers.mjs`, `check/save.mjs` | no name; one writer for each field; 100 saves exact, the biggest 1.7 MB |
 | 7, 8 | fresh helpers | still to do |
 
-**Next:** the Wednesday layer (`check/wednesday.mjs`); a dry line for every kind of entry; ADD.md and a fresh helper; three readers;
-a critic; a second pass; REPORT.md.
+**Next:** a dry line for every kind of entry; ADD.md and a fresh helper; three readers; a critic; a second pass; REPORT.md.
 
 **Commands** (from this folder)
 
@@ -34,3 +33,5 @@ a critic; a second pass; REPORT.md.
 - saves stopped and taken up again: `node check/save.mjs [seeds = 20] [workers = 6]`; is there always something: `node check/pace.mjs`
 - names in rule files: `node check/names.mjs`; one writer for each field: `node check/writers.mjs [seeds = 2]`
 - the old evening, unchanged: `cd ../ground/after/lift && node same.mjs | cmp - same-before.txt`
+- the old Wednesday with the town beside it, off and on: `node check/wednesday.mjs [seeds = 25] [workers = 5]` (every difference in out/wednesday.txt)
+- one such Wednesday and the days after it, told: `node play/evening.mjs <seed> [helper|brutal|...] [ordinary|...] [from day] [to day]`

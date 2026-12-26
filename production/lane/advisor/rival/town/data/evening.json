@@ -1,0 +1,20 @@
+{ "why": "The evening that was there before the town (../ground): which of the town's days it is, who its eleven people are here, where its places lie, and what the town takes each of its deeds for.",
+  "day": 2, "from": 1020, "until": 2475, "me": "frank", "slept": 1935, "woke": 1935, "ate": 2160,
+  "people": { "sheila": "sheila_dunn", "ada": "ada_vane", "peart": "peart", "pauline": "pauline_kitching", "rita": "rita_welburn", "darren": "darren_milner", "ron": "ron_kirby", "jason": "jason_pinder", "haigh": "pc_haigh", "danny": "danny_cammack", "brenda": "brenda_laverack" },
+  "places": { "mickeys": "mickeys", "rank": "rank_mickeys", "laveracks": "laveracks", "quay": "fishing_quay_west", "adas": "adas", "pearts": "newsagent", "ritas": "ritas", "lane": "edge_west", "box": "phone_parade", "station": "police_station", "lockups": "cammack_base", "chapel": "chapel", "the caff": "caff", "sisters": "ropewalk_park", "fairview": "ropewalk_park", "the boat queue": "rank_ferry", "the beat": "rank_mickeys" },
+  "rides": { "rita": ["ritas", "ropewalk_park"], "brenda": ["laveracks", "ropewalk_park"] },
+  "deeds": {
+    "window": { "k": "window", "sev": 0.35, "lvl": 1, "noise": 45, "quiet": 0.6 },
+    "blow": { "k": "beating", "sev": 0.65, "lvl": 2, "noise": 22, "officer": { "k": "struckofficer", "sev": 0.85, "lvl": 3 } },
+    "threat": { "k": "threat", "sev": 0.3, "lvl": 1, "noise": 0, "quiet": 0.5 }
+  },
+  "kinds": ["ticket", "ritaout", "fare", "want", "asked", "twenty", "tea", "debt", "help", "sold", "crash", "window", "cut", "found", "denied", "darrenin", "begged", "owned", "promise", "signed", "called", "blow", "taken", "stoodup", "threat", "wire", "blame", "bribe", "loan", "sorry", "string", "message", "indoors", "ownedblow", "lesson"],
+  "pays": ["fare.rita", "fare.brenda", "twenty", "returns", "biscuit", "rent", "boxes", "suit", "ticket", "sold", "glass", "ron", "quiet", "head", "redeem", "stood", "darren", "danny", "car", "by the meter"],
+  "how": { "saw": "saw", "heard": "heard", "found": "found", "told": "told" },
+  "rules": {
+    "fares.price": "a fare costs by how far it is and by the hour, not three pounds for everybody",
+    "memory.told": "somebody of the town who saw or heard it tells one of the eleven",
+    "memory.street": "an unnamed pair of eyes goes to the nearest of them with it",
+    "call.rings": "a neighbour the noise woke rings the police"
+  }
+}

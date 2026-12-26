@@ -38,6 +38,8 @@ export const wayOf = (ask, o) => (ask.kind === 'free' ? `${o.do}:${o.a?.id ?? o.
 export function offers(W, D) { const l = []; for (const f of OFFERS) for (const o of f(W, D)) l.push(o); return l; }
 const react = (W, D) => { for (const m of EXTRA) if (m.heard) for (const [p, d] of W.freshNow) m.heard(W, D, p, d); };
 function settleFresh(W, D) { let k = 0; while (W.fresh.length && k++ < 20) { Object.defineProperty(W, 'freshNow', { value: Mem.takeFresh(W), enumerable: false, configurable: true }); react(W, D); } }
+// the town runs on by itself up to a minute while he is somewhere it cannot reach; what is held back is not acted on until later
+export function alongside(W, D, until, later, kept) { for (let ev; (ev = R.nextEvent(W)) && ev.at <= until;) { R.takeEvent(W); R.setNow(W, Math.max(W.now, ev.at)); Me.arrive(W); RUN[ev.run](W, D, ev.a); const l = Mem.takeFresh(W); kept.push(...l.filter(later)); Mem.refresh(W, l.filter((x) => !later(x))); settleFresh(W, D); W.watch?.(W); } R.setNow(W, Math.max(W.now, until)); Me.arrive(W); }
 // run on until something is asked; null means the seven weeks are over
 export function next(W, D) {
   for (let guard = 0; guard < 200000; guard++) {
