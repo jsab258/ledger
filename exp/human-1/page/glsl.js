@@ -95,8 +95,8 @@ void main(){ vec3 N=normalize(vN),V=normalize(uEye-vP),L=toKey(vP); if(dot(N,V)<
  float s=solid(vP,N,ign(gl_FragCoord.xy),.0006)*throughHair(vP); if(w>1.5&&w<4.5) s*=.42; float nl=max(dot(N,L),0.); vec3 alb,E=vE*2.2+vC*vec3(.6,.30,.24); float a=.22,sp=.05; bool tooth=w<1.5||w>4.5; float op=tooth?sqrt(max(uOpen,0.)):uOpen;
  // the light that comes in between the lips: less the deeper, and redder every time it strikes
  if(w>3.5&&w<4.5){ alb=vec3(.50,.215,.175); E=vE*3.4+vC*vec3(.6,.30,.24)+uLh[0]*vec3(.60,.545,.50)*min(.78+2.*vK.x,1.3); op=1.; sp=.09*vK.x; }
- else if(tooth){ alb=w>4.5?vec3(.33,.20,.125):vec3(.86,.695,.515)*mix(vec3(.20,.13,.08),vec3(1.),vR); E=E*op+uLh[0]*mix(vec3(.88,.67,.52),vec3(.93,.78,.66),op)*(.10+.90*side)*mix(.50,1.,nz)*(.92+.43*op); a=.10; sp=w>4.5?0.:.085*(.25+.75*side)*op; op=1.; }
- else { alb=w<2.5?vec3(.42,.150,.130):vec3(.44,.180,.158); E+=uLh[0]*vec3(.86,.56,.50)*(.05+2.5*exp(-dp*55.))*mix(.50,1.,clamp(N.y*.6+nz*.7,0.,1.)); a=.17; sp=.055*far; }
+ else if(tooth){ alb=w>4.5?vec3(.33,.20,.125):vec3(.80,.690,.560)*mix(vec3(.22,.160,.115),vec3(1.),vR); E=E*op+uLh[0]*mix(vec3(.88,.67,.52),vec3(.93,.78,.66),op)*(.10+.90*side)*mix(.50,1.,nz)*(.92+.43*op); a=.10; sp=w>4.5?0.:.085*(.25+.75*side)*op; op=1.; }
+ else { alb=w<2.5?vec3(.42,.150,.130):vec3(.44,.180,.158); E+=uLh[0]*vec3(.86,.56,.50)*(.17+2.5*exp(-dp*46.))*mix(.50,1.,clamp(N.y*.6+nz*.7,0.,1.)); a=.17; sp=.055*far; }
  E=E*op+uKeyC.rgb*nl*s; vec3 c=alb*E/PI; vec3 H=normalize(L+V); float nv=max(dot(N,V),.05); c+=uKeyC.rgb*ggx(max(dot(N,H),0.),a)*vis(nv,max(nl,1e-3),a)*.045*nl*s+env(reflect(-V,N),a)*sp; o=vec4(c,1.); }`;
 // ---- depth from the light
 export const SHADE_V = HEAD + POINTS + `uniform mat4 uVP; uniform vec3 uKeyP,uKeyD; in vec3 position; out float vZ; void main(){ vec3 P=skinP(gl_VertexID); vZ=dot(P-uKeyP,uKeyD); gl_Position=uVP*vec4(P,1.); }`;

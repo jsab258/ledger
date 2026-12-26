@@ -3,7 +3,7 @@ import { HEAD, NOISE, SH, ENV } from './glsl.js';
 export const EYE_V = HEAD + SH + `uniform mat4 uVP,uHead; uniform vec3 uC,uGz; uniform vec4 uBall; uniform vec3 uKeyP,uKeyD; in vec3 position; in vec4 a0,a1,a2; out vec3 vP,vD,vE; out vec4 vK; out float vZ;
 float ball(float ct){float t=acos(clamp(ct,-1.,1.)),st=sin(t);float c=uBall.y*ct+sqrt(max(uBall.z*uBall.z-uBall.y*uBall.y*st*st,0.));return mix(max(c,uBall.x),uBall.x,smoothstep(uBall.w-.02,uBall.w+.05,t));}
 void main(){ vec3 d=normalize(position); vD=d; vec3 p=uC+d*ball(dot(d,uGz)); vP=(uHead*vec4(p,1.)).xyz; float t[9]; t[0]=a0.x;t[1]=a0.y;t[2]=a0.z;t[3]=a0.w;t[4]=a1.x;t[5]=a1.y;t[6]=a1.z;t[7]=a1.w;t[8]=a2.x; vE=vec3(0.); for(int k=0;k<9;k++) vE+=uLh[k]*t[k]; vE=max(vE,vec3(0.)); vK=vec4(clamp(a0.x/.886227,0.,1.),a2.y,a2.z,a2.w); vZ=dot(vP-uKeyP,uKeyD); gl_Position=uVP*vec4(vP,1.); }`;
-export const EYE_F = HEAD + NOISE + SH + ENV + `in vec3 vP,vD,vE; in vec4 vK; uniform mat4 uHead; uniform vec3 uC,uGz,uEye; uniform vec4 uBall,uIris; uniform sampler2D tIris,tWhite; layout(location=0) out vec4 o;
+export const EYE_F = HEAD + NOISE + SH + ENV + `in vec3 vP,vD,vE; in vec4 vK; uniform mat4 uHead; uniform vec3 uC,uGz,uEye; uniform vec2 uShut; uniform vec4 uBall,uIris; uniform sampler2D tIris,tWhite; layout(location=0) out vec4 o;
 vec3 lin(vec3 c){return c*c*(c*.305306+.682171)+c*.012523;}
 void main(){ mat3 Hd=mat3(uHead); vec3 V=normalize(uEye-vP)*Hd; vec3 d=normalize(vD); float ct=dot(d,uGz),t=acos(clamp(ct,-1.,1.));       // everything in the head's own axes
  vec3 X=normalize(cross(vec3(0.,1.,0.),uGz)),Y=cross(uGz,X); vec3 p=vP; vec3 pl=(vec4(vP,1.)*uHead).xyz; pl=transpose(Hd)*(vP-uHead[3].xyz)-uC;      // from the ball's centre
@@ -21,4 +21,4 @@ void main(){ mat3 Hd=mat3(uHead); vec3 V=normalize(uEye-vP)*Hd; vec3 d=normalize
  // wet: a sharp reflection of the world and of the lamp
  float nv=max(dot(n,V),.02); float a=mix(.13,.045,k); vec3 H=normalize(L+V); float nh=max(dot(n,H),0.),vh=max(dot(V,H),0.); float fw=length(fwidth(n)); float ar=max(max(a*a,uShK.y*.5),min(fw*.55,.25)); float F=.025+.975*pow(1.-vh,5.); vec3 sp=uKeyC.rgb*(ggx(nh,ar)*vis(nv,max(nl,1e-3),ar)*F*nl*s);
  vec3 R=reflect(-V,n); float open=smoothstep(-.02,.42,vK.x)*mix(1.,smoothstep(.75,.12,R.y-.35*0.),.80); float Fe=.025+.975*pow(1.-nv,5.); sp+=env(Hd*R,mix(.16,.02,k))*Fe*open*1.7; vec3 W=normalize(vec3(-.40,.50,.77)); W=normalize(vec3(W.x*uHead[0].x+W.z*uHead[0].z,W.y,W.x*uHead[2].x+W.z*uHead[2].z)); vec3 hw=normalize(W+V); float gw=max(dot(n,hw),0.); sp+=uLh[0]*ggx(gw,.030)*.00042*smoothstep(.10,.45,vK.x);   // the bright gap in the clouds that every living eye shows
- o=vec4(c+sp,1.); }`;
+ o=vec4((c+sp)*mix(1.,.36,smoothstep(.40,.95,uC.x>0.?uShut.x:uShut.y)),1.); }`;   // behind lids that are nearly shut it is dark

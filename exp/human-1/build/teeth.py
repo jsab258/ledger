@@ -26,7 +26,7 @@ def make(g, full, seed=58, log=print):
         for a in range(n): m = tt == a; o = i[(tt != a)]; d[m] = cKDTree(Q[o]).query(Q[i[m]])[0]
         tone[i] *= 1 - .42 * np.exp(-(d / .75) ** 2); tone[gr] = .22
         P = Q
-        if up > 0: P[row] += np.array([0, 3.3, 0])                       # at 58 the lip has sunk: little of the upper row is seen, more of the lower
+        if up > 0: P[row] += np.array([0, 4.3, 0])                       # at 58 the lip has sunk: little of the upper row is seen, more of the lower
         if up < 0: b = np.clip((g_front(P, row) - P[:, 2] - 5) / 13, 0, 1); b = b * b * (3 - 2 * b); P[row] += np.stack([0 * b, -.1 - 7.5 * b, -.5 + 0 * b], 1)[row]          # the back ones lie deep, or are long gone
         log(nm, n, 'teeth, tips from', np.round(base, 1))
     out = full.copy(); t_ = g.groups['teeth'] + g.groups['upper_teeth'] + g.groups['lower_teeth'] > .5; out[:g.V][t_] = P[t_] / 1000; return out, tone

@@ -1,6 +1,6 @@
 # Where it stands
 
-Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 22:20 (the account's limit stopped the work from 13:30 to 16:34).
+Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 22:42 (the account's limit stopped the work from 13:30 to 16:34).
 
 **The three ways, on the same half face.** (1) Skin grown by code along the folding directions of the model's own expressions, lit live. (2) A free scan of a real head (Lee Perry-Smith) wrapped on: looked young, painted and coarse, and it would have been somebody's likeness; it was plain after a quarter of an hour. (3) Light computed offline (Cycles) and baked: truer shadows, but dead as soon as he turns; it is kept as the measure for the live light. **Chosen: way 1**, with the live light corrected until it matched way 3.
 
@@ -75,3 +75,16 @@ Stills passed. Looking about: "nothing wrong" twice; turn: "nothing wrong" once,
 | our Ron near | 15 | 11 |
 
 Stills passed. Blink: "nothing wrong" twice. Looking about and turning: "nothing wrong" once each; the other judge saw nothing break, but a stiff brow when he looks up and a neck without a tendon. Not passed: speech (the wide open mouth a flat dark hollow without teeth or wet tongue). Since then: teeth above and below in the open mouth, a tongue one can see, no hair tied to both lips or growing inside the cheek, livelier glances, a stronger cord in the neck, whites of the eyes less yellow.
+
+**Round five (22:29), two fresh helpers, new pictures, other order, for the first time the street lamp**
+
+| picture | first | second |
+|---|---|---|
+| him, hard light, front | 71 | 72 |
+| him, low sun | 75 | 69 |
+| him, street lamp | 67 | 76 |
+| him, hard light, side | 60 | 79 |
+| MetaHuman in Unreal, front / side | 28 / 33 | 40 / 34 |
+| our Ron near | 20 | 13 |
+
+Stills passed with both. Turning: "nothing wrong" once; the other judge missed a cord in the neck. Not passed: speech (the moustache hung over one corner of the mouth only, so the mouth looked crooked), a dark spot on the throat when he looks up, closed lids too smooth. Since then: both halves of the moustache alike and hanging over both corners, a real cord in the neck, shoulders that follow the head further, fine folds on the closed lid, the fold under the chin no longer baked dark, darkness behind lids that are nearly shut.

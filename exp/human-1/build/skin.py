@@ -256,6 +256,9 @@ def relief(s, seed=5, log=print):
     red = border(s); big = big + .20 * np.clip(blur(red, 1.0, md) - red, 0, 1) * (s.Pf[..., 1] < 233)                    # the pale roll along the edge of the lower lip
     # thin skin over the eye: calmer than the cheek
     ba = s.bare; big = big * (1 - .80 * ba); wr = wr * (1 - .15 * ba); pore = pore * (1 - .5 * ba)
+    # and creped by sixty thousand blinks a week: fine folds along the edge, finer ones across
+    f1 = (1 - np.abs(np.sin(np.pi * (edge / 1.55 + .85 * noise(s.Q, m, 5.5, 151, 2) + .22 * noise(s.Q, m, 1.5, 152, 2))))) ** 2.2; f2 = (1 - np.abs(np.sin(np.pi * (s.Q[..., 0] / 2.1 + .8 * noise(s.Q, m, 3.0, 153, 2) + .4 * edge)))) ** 2.5
+    wr = wr - ba * sstep(1.2, 2.6, edge) * (.20 * f1 * np.clip(.75 + .8 * noise(s.Q, m, 4.0, 154, 2), .2, 1.4) + .08 * f2)
     out = dict(bare=ba, red=red, big=(big * (1 - sock) * (1 - .85 * lips) * (1 - .8 * ears) + eh).astype(np.float32) * keep, wr=wr.astype(np.float32) * keep, fine=((fine + pore) * (1 - .8 * sock) + grain + lf).astype(np.float32) * keep,
                col=np.clip(col, 0, 2).astype(np.float32), pore=np.clip(pc, 0, 1).astype(np.float32), lipc=np.clip(lc, 0, 1).astype(np.float32))
     out.update(ear_h=eh, hole=hole.astype(np.float32), edge=edge, face=face, lips=lips, ears=ears, lids=lids, sock=sock, nose=nose, neck=neck, wide=wide.astype(np.float32), force=force.astype(np.float32), bald=bald); return out
@@ -289,12 +292,12 @@ def colour(s, o, Z, seed=9, log=print):
     y = s.Pf[..., 1]; lips, ears, nose, lids = o['lips'], o['ears'], o['nose'], o['lids']
     # blood
     h = np.full((R, R), .36, np.float32); h += .24 * B(.590, .5450, .050, .040, rot=.2, l=1.1, r=.95) + .30 * s.bump(.5, .552, .030, .030) + .24 * B(.530, .540, .014, .016) + ears * (.17 + .16 * np.clip(-o['ear_h'] / 1.6, 0, 1) - .13 * np.clip(o['ear_h'] / 1.3, 0, 1) + .10 * N(7, 89)) + .13 * B(.5, .400, .035, .030, l=.5, r=.5)
-    h -= .12 * s.bump(.5, .74, .12, .05); h += .10 * lids + .18 * B(.553, .604, .020, .010) + .10 * o['neck'] + .16 * s.bump(.5, .22, .12, .06)
+    h -= .12 * s.bump(.5, .74, .12, .05); h += .17 * o['bare'] * (1 + .7 * N(2.6, 133, 2)) + .10 * lids + .18 * B(.553, .604, .020, .010) + .10 * o['neck'] + .16 * s.bump(.5, .22, .12, .06)
     h += .050 * N(18, 81) + .045 * N(5, 82) + .085 * N(1.9, 83, 2) + .075 * N(.75, 84, 2)
     # broken little veins on cheek and nose
     v1 = np.abs(N(3.2, 85, 3)); v2 = np.abs(N(2.1, 86, 3)); vein = np.exp(-(v1 / .035) ** 2) * sstep(-.1, .7, N(9, 87)) + .7 * np.exp(-(v2 / .035) ** 2) * sstep(.1, .8, N(7, 88)); h += .30 * vein * np.clip(B(.585, .540, .040, .030) + B(.532, .545, .018, .020), 0, 1)
     # tan and spots
-    me = np.full((R, R), .41, np.float32); me += .15 * s.bump(.5, .70, .14, .06) + .10 * s.bump(.5, .56, .03, .05) + .10 * B(.60, .56, .06, .05) + .10 * o['neck'] + .02 * o['ears'] + .09 * lids
+    me = np.full((R, R), .41, np.float32); me += .15 * s.bump(.5, .70, .14, .06) + .10 * s.bump(.5, .56, .03, .05) + .10 * B(.60, .56, .06, .05) + .10 * o['neck'] + .02 * o['ears'] + .09 * lids + .05 * o['bare']
     me += .055 * N(22, 91) + .045 * N(6, 92) + .070 * N(2.4, 93, 2) + .055 * N(.8, 94, 2)
     f = N(3.4, 95, 2); me += .36 * sstep(.62, 1.05, f) * np.clip(s.bump(.5, .75, .20, .09) + .55 * B(.62, .60, .06, .06), 0, 1)                     # freckled forehead
     for (u, v, r, a) in [(.443, .752, .0052, .75), (.571, .733, .0036, .60), (.612, .701, .0060, .55), (.392, .706, .0044, .65), (.528, .781, .0068, .45), (.468, .801, .0050, .55), (.355, .645, .0058, .5), (.648, .588, .0048, .6), (.352, .560, .0040, .45), (.560, .828, .0075, .5), (.425, .835, .0062, .5)]:
@@ -310,7 +313,7 @@ def colour(s, o, Z, seed=9, log=print):
     c *= 1 + lips[..., None] * np.array([-.10, -.085, .12], np.float32)                # rose, not orange
     # the shadow of shaved hair under the skin, and shaved ends as dots: grey ones pale, dark ones dark
     be = np.clip(Z['beard'] + .8 * Z['tash'], 0, 1); wr = Z['wreath']; c *= 1 - be[..., None] * np.array([.265, .210, .160], np.float32) * (.85 + .22 * N(7, 98)[..., None]); c *= 1 - wr[..., None] * np.array([.34, .32, .29], np.float32)
-    k_ = .42 * o['bare'][..., None]; c = c * (1 - k_) + blur(c, 2.6, md) * k_ * np.array([1.02, .975, .985], np.float32) * (1 + .05 * N(1.1, 131, 2)[..., None])
+    k_ = .20 * o['bare'][..., None]; c = c * (1 - k_) + blur(c, 2.6, md) * k_ * np.array([1.02, .975, .985], np.float32) * (1 + .05 * N(1.1, 131, 2)[..., None])
     dots = _scatter(np.clip(be * .75 + wr * .8, 0, 1).astype(np.float64), .62 / md, 501, R); n = len(dots); r = np.random.default_rng(501); dk = np.zeros((R, R)); lt = np.zeros((R, R)); d0 = np.zeros((R, R)); one = np.ones((R, R)); k = r.random(n) < .42
     _pores(d0, dk, dots[k], np.full(k.sum(), .115), np.full(k.sum(), .06), 1.2, s.dy.astype(np.float64), -s.dx.astype(np.float64), s.scale.astype(np.float64), R); _pores(d0, lt, dots[~k], np.full((~k).sum(), .10), np.full((~k).sum(), .06), 1.2, s.dy.astype(np.float64), -s.dx.astype(np.float64), s.scale.astype(np.float64), R)
     c *= 1 - .46 * dk[..., None].astype(np.float32); c += .05 * lt[..., None].astype(np.float32); c = np.clip(c, .004, .9)
