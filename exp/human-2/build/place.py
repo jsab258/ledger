@@ -1,6 +1,6 @@
 """Everything the page needs of the place, from one command: python build/place.py [low-sun grey-shade street-lamp distance seat detail]
 Writes to $HUMAN_WORK: <light>.npy, <light>-ground-sky.npy, <light>-ground-key.npy, distance.npy, ground-detail.npy, ground-wet.npy, seat.npz, seat-albedo.png, place.json; pictures to $PLACE_OUT.
-Sizes and samples: PANO (4096) GROUND (2048) SPP (16) GSPP (16) KSPP (16) VIEW (1280) MESH (1) THREADS (2). A quick set: PANO=2048 GROUND=1024 SPP=10 GSPP=10 KSPP=8 VIEW=800 MESH=.6"""
+Sizes and samples: PANO (4096) GROUND (2048) SPP (16) GSPP (16) KSPP (16) VIEW (1280) MESH (1) THREADS (2). KEEP=1 leaves a round picture that is there already at the right size. A quick set: PANO=2048 GROUND=1024 SPP=10 GSPP=10 KSPP=8 VIEW=800 MESH=.6"""
 import os, sys, math, json, time, numpy as np, cv2
 from body import WORK
 import quay_paint as P
@@ -22,7 +22,7 @@ def light(kind):
         co = bpy.data.collections.new('unlit'); key.light_linking.receiver_collection = co; co.objects.link(shade)
         for c in co.collection_objects: c.light_linking.link_state = 'EXCLUDE'
     # 1 the round picture
-    a0 = time.time(); a = Q.panorama(PANO, SPP, f, at=(0, 0, EYE)); a = np.roll(a, -a.shape[1] // 2, 1); np.save(os.path.join(WORK, kind + '.npy'), a.astype(np.float32)); t('panorama', a0); jpeg(kind + '-round.jpg', a, LOOK[kind], 2048)
+    a0 = time.time(); was = os.path.join(WORK, kind + '.npy'); a = np.load(was) if E('KEEP', 0) and os.path.exists(was) and np.load(was, mmap_mode='r').shape[1] == PANO else np.roll(Q.panorama(PANO, SPP, f, at=(0, 0, EYE)), -PANO // 2, 1); np.save(was, a.astype(np.float32)); t('panorama', a0); jpeg(kind + '-round.jpg', a, LOOK[kind], 2048)
     # 6 an ordinary look: 4 m behind the middle, 1.6 m high, a bit down
     def cam(name, loc, rot, **k):
         ca = bpy.data.cameras.new(name); o = bpy.data.objects.new(name, ca); o.location = loc; o.rotation_euler = rot; s.collection.objects.link(o); s.camera = o; ca.clip_start = .02; ca.clip_end = 5000; [setattr(ca, a, b) for a, b in k.items()]; return o

@@ -7,6 +7,9 @@ SRC = sys.argv[1] if len(sys.argv) > 1 else os.environ.get('HUMAN_HEAD', '/home/
 EYES = (1.635, .108)                                       # his eyes on our skeleton as he stands: height, forward
 CODE = ['man.js', 'glsl.js', 'lib.js', 'life.js', 'hair.js', 'jumper.js', 'eye.js']; DATA = ['man.bin', 'hair.bin', 'iris.webp', 'white.webp', 'knit.webp', 'skin-colour.webp', 'skin-relief.webp', 'skin-shine.webp']
 
+def lifted(v, up, fore, rise=.022, slim=.95, out=.005):
+    """the round neck sits where a jumper's neck sits under a jacket: a little higher and closer than the other session wears it"""
+    v = v.copy(); c = np.array([0, 0, .022 - fore]); near = np.clip((v[:, 1] + up - 1.36) / .06, 0, 1)[:, None]; v = c + (v - c) * np.concatenate([1 - (1 - slim) * near, np.ones_like(near), 1 - (1 - slim) * .4 * near], 1); v[:, 1] += rise; v[:, 2] += out * near[:, 0]; return v.astype(np.float32)
 def read(path):
     b = open(path, 'rb').read(); n = struct.unpack('<I', b[4:8])[0]; h = json.loads(b[8:8 + n]); a = {}
     for k, i in h['arrays'].items(): a[k] = (np.frombuffer(b, i['t'], i['n'], 8 + n + i['o']).reshape(i['s']), {q: v for q, v in i.items() if q not in 'onts'})
@@ -24,5 +27,6 @@ if __name__ == '__main__':
         elif k == 'fa': v = at[fa[s]].astype(np.uint32)
         elif k in ('fc', 'fr'): v = v[s]
         else: v = v[u]
+        if k == 'pos': v = lifted(v, up, fore)
         b.a[k] = (np.ascontiguousarray(v), info)
     print('jumper', len(T), 'triangles', len(s), 'loose hairs', b.save(os.path.join(OUT, 'jumper.bin')) // 1000, 'kB; all', sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT)) // 1000, 'kB')

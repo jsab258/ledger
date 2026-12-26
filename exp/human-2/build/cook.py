@@ -23,7 +23,15 @@ class Frame:
         t, q = F.R.fk(F.th0[None]); s.t0, s.q0 = t[0, s.j] / 100, q[0, s.j]
     def bones(s, th):
         """change from the first shape: turn (xyzw) and move, per frame and bone"""
-        t, q = s.F.R.fk(th); t, q = t[:, s.j] / 100, q[:, s.j]; Q = qmul(q, np.broadcast_to(qinv(s.q0), q.shape)); T = t - qrot(Q, np.broadcast_to(s.t0, t.shape)); Q *= np.where(Q[..., 3:] < 0, -1, 1); return Q, T
+        t, q = s.F.R.fk(th); t, q = t[:, s.j] / 100, q[:, s.j]; Q = qmul(q, np.broadcast_to(qinv(s.q0), q.shape)); T = t - qrot(Q, np.broadcast_to(s.t0, t.shape)); s.boots(t, q, Q, T); Q *= np.where(Q[..., 3:] < 0, -1, 1); return Q, T
+    def boots(s, t, q, Q, T, level=.92, most=38.):
+        """a heavy boot is one stiff piece from heel to ball. Its sole lies level from side to side whatever the shin does; the toe cap bends up only while it stands on the ground and the heel lifts"""
+        n = len(t); dot = lambda a, b: (a * b).sum(-1, keepdims=True); turn = lambda ax, an: np.concatenate([ax * np.sin(an / 2), np.cos(an / 2)], -1); up = np.broadcast_to([0., 1, 0], (n, 3)); base = s.F.floor
+        for d in 'lr':
+            f, b = BONES.index(f'{d}_foot'), BONES.index(f'{d}_ball'); at = lambda o: t[:, f] + qrot(q[:, f], np.broadcast_to(o / 100, (n, 3))); heel, tip = at(s.F.heel[d]), at(s.F.tip[d]); a = unit(tip - heel); v = unit(up - a * dot(a, up)); side = np.cross(v, a); u = qrot(Q[:, f], up); roll = np.arctan2(dot(u, side), dot(u, v)); r = turn(a, -roll * level)
+            if dot(qrot(r, u), side).__abs__().max() > np.abs(dot(u, side)).max() + 1e-6: r = turn(a, roll * level)
+            Q[:, f] = qmul(r, Q[:, f]); T[:, f] = heel + qrot(r, T[:, f] - heel); lift = np.arcsin(np.clip(-a[:, 1:2], -1, 1)); k = np.clip((tip[:, 1:2] - base - .015) / .04, 0, 1); bend = np.clip(lift, 0, np.radians(most)) * (1 - k * k * (3 - 2 * k))
+            ball = s.t0[b]; d0 = (s.F.tip[d] - s.F.heel[d]) / 100; d0 = unit(qrot(s.q0[f], d0)); ax = unit(np.cross([0., 1, 0], d0)); Q[:, b] = qmul(Q[:, f], turn(np.broadcast_to(ax, (n, 3)), -bend)); T[:, b] = qrot(Q[:, f], np.broadcast_to(ball, (n, 3))) + T[:, f] - qrot(Q[:, b], np.broadcast_to(ball, (n, 3)))
 def mats(Q, T):
     x, y, z, w = np.moveaxis(Q, -1, 0); return np.stack([np.stack([1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w), T[..., 0]], -1), np.stack([2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w), T[..., 1]], -1), np.stack([2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y), T[..., 2]], -1)], -2)
 def home(X, go):
@@ -236,7 +244,7 @@ def trousers(names, tag='', h=.0225, rays=64):
     for k in names:                                                              # under the jacket the trousers stay under it
         th, go, X = clips[k]; H = home(X, go)
         for f in range(len(H)):
-            j = over[k][f]; nj = vnormals(j, gj.T); d, i = cKDTree(j[jp]).query(H[f], distance_upper_bound=.05); m = np.isfinite(d); i = jp[np.where(m, i, 0)]; r = H[f] - j[i]; h_ = (r * nj[i]).sum(1); side = np.linalg.norm(r - nj[i] * h_[:, None], axis=1); push = np.where(m, np.clip(h_ + .007, 0, .04) * np.clip((.022 - side) / .008, 0, 1), 0); most = max(most, push.max()); X[f] -= _turn(nj[i] * push[:, None], go[f, 0])
+            j = over[k][f]; nj = vnormals(j, gj.T); d, i = cKDTree(j[jp]).query(H[f], distance_upper_bound=.05); m = np.isfinite(d); i = jp[np.where(m, i, 0)]; r = H[f] - j[i]; h_ = (r * nj[i]).sum(1); away = np.linalg.norm(r - nj[i] * h_[:, None], axis=1); push = np.where(m, np.clip(h_ + .007, 0, .04) * np.clip((.022 - away) / .008, 0, 1), 0); most = max(most, push.max()); X[f] -= _turn(nj[i] * push[:, None], go[f, 0])
     print('trousers pushed under the jacket by at most', round(most * 1000, 1), 'mm', flush=True)
     u, v = whole.flat.T; q = np.clip((v - .020) / .010, 0, 1); thick = .0018 + .0026 * (1 - q * q * (3 - 2 * q)); strips = (v < .055).astype(int); draw = drawn(whole, net, off, side, thick, strips); draw['mat'] = draw['mat'] + 3
     top_ = whole.flat[:, 1][draw['corner']] > gr.VC + .20; T = draw['tri']; T = T[~top_[T].all(1)]; draw['tri'] = T                    # what the jacket always hides is not drawn

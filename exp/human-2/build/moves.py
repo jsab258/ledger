@@ -176,6 +176,31 @@ class Fit:
             th[:, act] = gf(th[:, act], .8, axis=0)
         return th
 
+    def room(s, th, want=.016, it=3):
+        """a thick jacket keeps the arms off the body: wherever forearm or elbow comes nearer to trunk or thigh than that, the arm is moved out along the way the body faces there"""
+        import garment, body; from scipy.spatial import cKDTree
+        W = garment.Wearer(s); J = s.B.J; x0 = s.v0; tr = np.where((W.arm < .3) & (W.head < .3) & (W.foot < .3) & (x0[:, 1] > .55) & (x0[:, 1] < 1.38))[0]; act = s.act; th = th.copy(); n = len(th)
+        low = {d: np.where((W.arm > .5) & (x0[:, 0] * sg > 0) & (W.hand < .5) & ((W.fore > .5) | (np.linalg.norm(x0 - s.T0[J[f'{d}_lowarm']], axis=1) < .11)))[0] for d, sg in (('l', 1), ('r', -1))}; arm = {d: [i for i, a in enumerate(ACT) if a.startswith(d + '_') and any(q in a for q in ('uparm', 'elbow', 'lowarm', 'wrist', 'clavicle'))] for d in 'lr'}
+        for _ in range(it):
+            t, _q = s.R.fk(th); push = {d: np.zeros((n, 2, 3)) for d in 'lr'}; worst = 9
+            for f in range(n):
+                v = s.B.pose(s.rest, th[f])[0]; N = body.normals(v, s.B.tri); T = cKDTree(v[tr])
+                for d in 'lr':
+                    a = low[d]; q, i = T.query(v[a], distance_upper_bound=.12); ok = np.isfinite(q); i = tr[np.where(ok, i, 0)]; g = np.where(ok, ((v[a] - v[i]) * N[i]).sum(1), 9.); need = np.clip(want - g, 0, .06); worst = min(worst, g.min())
+                    if need.max() < .001: continue
+                    e, w = t[f, J[f'{d}_lowarm']] / 100, t[f, J[f'{d}_wrist']] / 100; u = np.clip(((v[a] - e) @ (w - e)) / ((w - e) @ (w - e)), 0, 1)
+                    for k, near in enumerate((1 - u, u)): m = need * near; j = np.argsort(-m)[:40]; dr = (N[i[j]] * m[j][:, None]).sum(0); push[d][f, k] = dr / max(np.linalg.norm(dr), 1e-9) * m[j[:8]].mean()
+            print('room', round(worst * 1000), 'mm', flush=True)
+            if worst > want - .006: break
+            for d in 'lr': push[d] = gf(push[d], 4., axis=0) * 1.15
+            for f in range(n):
+                for d in 'lr':
+                    pe, pw = push[d][f]
+                    if np.abs(push[d][f]).max() < .001: continue
+                    x1 = th[f][act]; reg = np.full(len(act), 1e4); reg[arm[d]] = 3e-3; e, w, m1 = J[f'{d}_lowarm'], J[f'{d}_wrist'], J[f'{d}_middle1']; th[f] = s.solve(th[f], None, [(e, np.zeros(3), t[f, e] + pe * 100, 1.), (w, np.zeros(3), t[f, w] + (pw + .35 * pe) * 100, 1.), (m1, np.zeros(3), t[f, m1] + (pw + .35 * pe) * 100, .5)], it=3, reg=(x1, reg))
+            th[:, act] = gf(th[:, act], 1., axis=0)
+        return th
+
     def hang(s, th, palm=None):
         """the recording's wrists are not to be trusted: the hand goes on from the forearm, the palm towards the thigh and a little back. palm: other directions wanted, {side: (n, 3)}"""
         J = s.B.J; P = s.B.P; th = th.copy()
@@ -214,11 +239,14 @@ def worn_in(F, M, n=270, low=.35, high=1.72):
     return F.clear(base), np.repeat(M['stand_go'][:1], n, 0)
 def again(name):
     """only the last step, on what the recording gave"""
-    r = np.load(os.path.join(WORK, f'raw-{name}.npz')); return name, Fit().ground(r['T'], r['G'], name=name), r['G']
+    r = np.load(os.path.join(WORK, f'raw-{name}.npz')); return name, last(Fit(), r['T'], r['G'], name), r['G']
+def last(F, T, G, name):
+    """feet on the ground; and for the sitting man, whose arms lie close, room for the jacket"""
+    T = F.ground(T, G, name=name); return F.room(np.concatenate([T[-20:], T, T[:20]]))[20:-20] if name == 'sit' else T
 def make(name):
     f, a, b, w = CLIPS[name]; F = Fit(); F.calm = name == 'sit'; k = int(w * 60); a0 = max(a - w, 0); th, go = F.clip(f, a0, b + w + .05); lead = int(round((a - a0) * 60)); n = int(round((b - a) * 60)); th, go = th[lead - k if lead >= k else 0:], go[lead - k if lead >= k else 0:]; th, go = th[:n + 2 * k + 1], go[:n + 2 * k + 1]
     if name in ('walk', 'stand'): th = F.level(th)
-    T, G, d = circle(th, go, k, w); np.savez(os.path.join(WORK, f'raw-{name}.npz'), T=T, G=G); T = F.ground(T, G, name=name); print(name, len(T), 'frames; closes with', np.degrees(d[0]).round(1), 'deg', (d[1:] * 100).round(1), 'cm', flush=True); return name, T, G
+    T, G, d = circle(th, go, k, w); np.savez(os.path.join(WORK, f'raw-{name}.npz'), T=T, G=G); T = last(F, T, G, name); print(name, len(T), 'frames; closes with', np.degrees(d[0]).round(1), 'deg', (d[1:] * 100).round(1), 'cm', flush=True); return name, T, G
 if __name__ == '__main__':
     if sys.argv[1:] == ['list']: print(*sorted({v[0] + '.bvh' for v in CLIPS.values()})); sys.exit()       # the recordings needed
     from multiprocessing import Pool

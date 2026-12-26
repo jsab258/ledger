@@ -41,8 +41,8 @@ vec2 envB(float nv,float r){vec4 c0=vec4(-1.,-.0275,-.572,.022),c1=vec4(1.,.0425
 export const STUFF = `in vec3 vP,vN,vT,vE; in vec2 vU; flat in float vM; in float vO,vS; uniform sampler2D tSlope,tSheetC,tSheetS,tA,tB; uniform vec4 uK,uW; layout(location=0) out vec4 o;
 float h12(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h12(i),h12(i+vec2(1.,0.)),f.x),mix(h12(i+vec2(0.,1.)),h12(i+vec2(1.,1.)),f.x),f.y);}
-// a tile twice over, turned, so that it does not repeat to the eye: xy slope, z tone, w height
-vec4 tile(sampler2D t,vec2 m,float size,float bias){ vec2 a=m/size,b=vec2(a.x*.78+a.y*.626,-a.x*.626+a.y*.78)*.93+.37; vec4 p=texture(t,a,bias),q=texture(t,b,bias); p.xy=p.xy*2.-1.; q.xy=q.xy*2.-1.; q.xy=vec2(q.x*.78-q.y*.626,q.x*.626+q.y*.78); float k=smoothstep(.35,.65,vn(m*22.)+.35*(p.w-q.w)); return mix(p,q,k); }
+// a tile twice over, turned, so that it does not repeat to the eye and stays as rough where the two meet: xy slope, z tone, w height
+vec4 tile(sampler2D t,vec2 m,float size,float bias){ vec2 a=m/size,b=vec2(a.x*.78+a.y*.626,-a.x*.626+a.y*.78)*.93+.37; vec4 p=texture(t,a,bias),q=texture(t,b,bias); p.xy=p.xy*2.-1.; q.xy=q.xy*2.-1.; q.xy=vec2(q.x*.78-q.y*.626,q.x*.626+q.y*.78); float k=smoothstep(.35,.65,vn(m*22.)+.35*(p.w-q.w)),g=inversesqrt(k*k+(1.-k)*(1.-k)); vec4 z=vec4(0.,0.,.33,.5); return z+(mix(p,q,k)-z)*g; }
 // light through and off loose fibres lying on the cloth
 float wrapd(float x,float w){return max((x+w)/(1.+w),0.)/(1.+w);}
 void main(){ vec3 N=normalize(vN),V=normalize(uEye-vP); bool inner=vM>7.5&&vM<15.5; float M=vM>15.5?vM-16.:inner?vM-8.:vM,flip=vM>15.5?-1.:1.; vec3 T=normalize(vT-N*dot(vT,N)),B=cross(N,T)*vS; vec2 m=vU*uK.x; float nv0=dot(N,V);
@@ -66,8 +66,8 @@ void main(){ vec3 N=normalize(vN),V=normalize(uEye-vP); if(dot(N,V)<0.&&vM>7.5) 
  if(yoke){ vec3 H=normalize(L+V); float a=.22; c+=key*sh*max(nl,0.)*ggx(max(dot(n,H),0.),a)*vis(nv,max(nl,.01),a)*(.04+.96*pow(1.-max(dot(V,H),0.),5.)); }
  if(vM>7.5) c*=.55; o=vec4(c,1.); }`;
 export const CLOTH_F = HEAD + LIGHT + STUFF;
-export const FINAL_F = HEAD + `in vec2 q; uniform sampler2D tIm; uniform vec4 uTone; uniform vec4 uSeed; out vec4 o; float h21(vec2 p){vec3 q3=fract(vec3(p.xyx)*.1031);q3+=dot(q3,q3.yzx+33.33);return fract((q3.x+q3.y)*q3.z);}
+export const FINAL_F = HEAD + `in vec2 q; uniform sampler2D tIm; uniform vec4 uTone; uniform vec3 uWhite; uniform vec4 uSeed; out vec4 o; float h21(vec2 p){vec3 q3=fract(vec3(p.xyx)*.1031);q3+=dot(q3,q3.yzx+33.33);return fract((q3.x+q3.y)*q3.z);}
 // film-like curve after AgX (Troy Sobotka), the fitted form by Benjamin Wrensch (MIT)
 vec3 agx(vec3 v){ const mat3 A=mat3(.842479062253094,.0423282422610123,.0423756549057051,.0784335999999992,.878468636469772,.0784336,.0792237451477643,.0791661274605434,.879142973793104); v=A*v; v=clamp((log2(max(v,1e-10))+12.47393)/(4.026069+12.47393),0.,1.); vec3 x=v,x2=x*x,x4=x2*x2; return 15.5*x4*x2-40.14*x4*x+31.96*x4-6.868*x2*x+.4298*x2+.1191*x-.00232; }
 vec3 agxo(vec3 v){ const mat3 A=mat3(1.19687900512017,-.0528968517574562,-.0529716355144438,-.0980208811401368,1.15190312990417,-.0980434501171241,-.0990297440797205,-.0989611768448433,1.15107367264116); return A*v; }
-void main(){ vec4 t=texture(tIm,q); vec3 c=max(t.rgb/max(t.a,1e-6),0.)*uTone.x; vec2 d=q-.5; c*=1.-.28*dot(d,d); c=agx(c); c=pow(max(c,vec3(0.)),vec3(uTone.y)); c=mix(vec3(dot(c,vec3(.2126,.7152,.0722))),c,uTone.z); c=clamp(agxo(c),0.,1.); float l=dot(c,vec3(.333)); float g=h21(gl_FragCoord.xy+uSeed.zw*91.)-.5+h21(gl_FragCoord.yx*1.7+uSeed.wz*57.)-.5; vec3 gc=vec3(h21(gl_FragCoord.xy*1.13+7.),h21(gl_FragCoord.yx*1.29+3.),h21(gl_FragCoord.xy*.91+17.))-.5; c+=(g+gc*.8)*uTone.w*(1.3-.8*l); o=vec4(c,1.); }`;
+void main(){ vec4 t=texture(tIm,q); vec3 c=max(t.rgb/max(t.a,1e-6),0.)*uTone.x*uWhite; vec2 d=q-.5; c*=1.-.28*dot(d,d); c=agx(c); c=pow(max(c,vec3(0.)),vec3(uTone.y)); c=mix(vec3(dot(c,vec3(.2126,.7152,.0722))),c,uTone.z); c=clamp(agxo(c),0.,1.); float l=dot(c,vec3(.333)); float g=h21(gl_FragCoord.xy+uSeed.zw*91.)-.5+h21(gl_FragCoord.yx*1.7+uSeed.wz*57.)-.5; vec3 gc=vec3(h21(gl_FragCoord.xy*1.13+7.),h21(gl_FragCoord.yx*1.29+3.),h21(gl_FragCoord.xy*.91+17.))-.5; c+=(g+gc*.8)*uTone.w*(1.3-.8*l); o=vec4(c,1.); }`;
