@@ -1,0 +1,19 @@
+{ "why": "What can be owned besides cars. Prices and takes from BLUEPRINT-02 2.7.9 (economy pass 4b): a business costs a year of its owner's take; a share costs its fraction. Weekly takings from EC-04. Businesses elsewhere (2.17.6) and troubles (2.7.12) are rows written here, with their reason.",
+  "whole": { "tea_room": 700000, "ironmonger": 820000, "laveracks": 990000, "launderette": 1060000, "grocer": 1070000, "newsagent": 1080000, "caff": 1170000, "chip_shop": 1380000, "ritas": 1640000 },
+  "week": { "caff": 75000, "chip_shop": 90000 },
+  "share": 0.1, "front_wash": 6000, "loan_weeks": 4, "loan_max": 200000, "loan_rate": 0.1875, "let_rent": 3000, "policy": 1200,
+  "cash_trade": ["launderette", "caff", "chip_shop", "tea_room", "newsagent"],
+  "away": [ { "id": "a kiosk in Copper Row", "price": 60000, "week": 2200, "man": "its keeper" }, { "id": "a car wash off the ring road", "price": 90000, "week": 3400, "man": "its foreman" }, { "id": "a third of a removal van", "price": 45000, "week": 1700, "man": "its driver" } ],
+  "troubles": [
+    { "id": "a machine broken", "kind": "front", "cost": 2500, "mins": 40, "why": "a cash trade stands or falls by its machines" },
+    { "id": "a hand in the till", "kind": "front", "cost": 0, "mins": 45, "who": true, "why": "a man who minds money for another" },
+    { "id": "lads who will not leave", "kind": "front", "cost": 0, "mins": 30, "hurt": 0.15, "why": "a lit window at night" },
+    { "id": "a shopkeeper who cannot pay this week", "kind": "round", "cost": 1000, "mins": 25, "why": "what a door can bear" },
+    { "id": "a second firm asking at the same door", "kind": "round", "cost": 1500, "mins": 40, "hurt": 0.1, "rival": true, "why": "2.17.1: a door pays at most two firms" },
+    { "id": "a car with a bald tyre and a constable looking at it", "kind": "car", "cost": 1600, "mins": 30, "why": "five cars on wet cobbles" },
+    { "id": "a driver who took a fare off the book", "kind": "car", "cost": 0, "mins": 20, "who": true, "why": "half of a fare is less than all of it" },
+    { "id": "a clutch gone on the north road", "kind": "car", "cost": 3000, "mins": 35, "why": "ten-year-old saloons" },
+    { "id": "his man at the post asked to move on", "kind": "post", "cost": 0, "mins": 40, "rival": true, "hurt": 0.12, "why": "RT2-09: a rival's man stands there too" },
+    { "id": "a tenant three weeks behind", "kind": "let", "cost": 3000, "mins": 25, "why": "2.17.5: a tenant is a person with a purse" },
+    { "id": "a letter with less in it than last week", "kind": "away", "cost": 0, "mins": 10, "why": "2.17.6: its man sends its money and its trouble by letter" }
+  ] }

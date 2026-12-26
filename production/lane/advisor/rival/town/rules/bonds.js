@@ -12,7 +12,6 @@ export const settle = (W) => { for (const p in W.fear) W.fear[p] = Math.round(W.
 export const meet = (W, p, how) => { if (W.knows[p]) return false; W.knows[p] = { m: W.now, how }; use(W, 'bonds.knows'); if (!W.calls[p]) W.calls[p] = 0; return true; };
 // what they call him climbs with his name in the town, one step at a time, and only for those who know him
 export function rename(W, D, p, rung) { const want = Math.min(3, rung - 1 + (W.regard[p] >= 0.55 ? 1 : 0)); if (W.knows[p] && W.calls[p] < want) { W.calls[p]++; use(W, 'bonds.name'); return true; } return false; }
-export const NAMES = ['the new owner', 'Mr N.', 'his first name', 'his short name'];
 // a door closed to him: no fare, no tea, no credit, until it is lifted or it wears off
 export const refuse = (W, p, until, why) => { W.shut[p] = { from: W.now, until, why }; use(W, 'bonds.refuse'); };
 export const forgive = (W, p) => { delete W.shut[p]; };

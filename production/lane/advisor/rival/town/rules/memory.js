@@ -45,6 +45,12 @@ export const RUN = { 'memory.street': (W, D, a) => { const x = W.deeds[a.d]; if 
   // an unseen deed is found by whoever's round brings him there next
   'memory.find': (W, D, a) => { const x = W.deeds[a.d], t = W.traces[a.d]; if (!x || !t || t.done) return; const w = where(W, D, a.who); if (w.at !== x.at || !alive(W, a.who)) { trace(W, D, a.d); return; } t.done = W.now; const e = note(W, { r: 'memory.find', k: 'found', who: a.who, at: x.at, n: { deed: a.d }, b: [x.e], v: 1 }); learn(W, D, a.who, { d: a.d, how: 'found', from: a.who, at: x.at, sure: 0.6, who: x.mark ? 2 : 0, e }); if (x.on && x.on !== a.who) { x.toldOwner = false; } use(W, 'memory.find'); },
   'memory.talk': (W, D) => { talk(W, D); plan(W, W.now + 30, 'memory.talk', { key: 'talk' }); } };
+export const untrace = (W, id) => { if (W.traces[id]) W.traces[id].done = W.now; };
+// marks a deed carries, set by whoever finds them out, written only here
+export const markDeed = (W, d, k, v) => { const x = W.deeds[d]; if (x) x[k] = v; }; export const addTo = (W, d, k, v) => { const x = W.deeds[d]; if (x) (x[k] ??= []).push(v); };
+export const markHold = (W, p, d, k, v) => { const h = has(W, p, d); if (h) h[k] = v; };
+// whom a person holds to blame: the hand that did it, or the man who sent it when they know whose man it was
+export const blames = (W, D, p, x) => (x.sent && x.by !== x.sent && (W.knows[p] || (D.people[p] && level(D, p) === 1)) && W.hisMan?.(W, D, x.by) ? x.sent : x.by);
 function trace(W, D, id) { const x = W.deeds[id], p0 = D.place[x.at]; if (!p0) return; for (let t = W.now + 5; t < W.now + 3 * DAY; t += 15) { for (const p of [x.on, ...D.ids]) { if (!p || p === x.by || x.men.includes(p) || !D.people[p] || p === D.roles.me) continue; const w = where(W, D, p, t); if (w.at === x.at && !w.kept && alive(W, p) && !(asleep(W, D, p, t) && isDark(D, t) && t < W.now + 60)) { W.traces[id] = { who: p, at: t }; plan(W, t, 'memory.find', { key: id, d: id, who: p }); return; } } } }
 // how long the town still talks of a kind of deed, in days
 export const cools = (D, x) => (x.sev >= 1 ? 999 : x.sev >= 0.7 ? 7 : x.lvl >= 2 ? D.t['cool.break_in_game_days'] : x.sev >= 0.4 ? D.t['cool.lift_game_days'] : D.t['cool.scuffle_game_days']);

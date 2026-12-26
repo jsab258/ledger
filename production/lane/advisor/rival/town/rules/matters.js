@@ -47,6 +47,8 @@ export const RUN = {
   'matters.doit': (W, D, a) => { const q = W.matters[a.id]; if (!q?.open || !alive(W, q.by)) return; const w = where(W, D, q.by); if (w.at !== a.at) return; const r = Dd.act(W, D, { row: a.row, by: q.by, on: D.roles.me, at: a.at, b: [a.e], mt: q.id }); if (r?.d) { q.stage++; q.heat = clamp(q.heat - 0.15); if (a.row === 'tyres') W.offRoad?.(W, D, a.at, r.e); if (W.me.where.at === a.at || W.me.where.at === D.roles.flat && a.at !== D.roles.car_lot) { if (chance(W, `wake|${r.d}`) < 0.45) M.learn(W, D, D.roles.me, { d: r.d, how: 'heard', from: D.roles.me, at: W.me.where.at, sure: 0.4, who: 0 }); } } },
   'matters.owned': (W, D, a) => { const q = W.matters[a.id]; if (q?.open) shut(W, D, q, a.how, a.e); },
 };
+// a matter that was thought done, or never was one: he has a reason now
+export function pushOn(W, D, p, d, e) { const q = W.matters[`mt.${p}.${d}`]; if (!q) { begin(W, D, { by: p, on: M.blames(W, D, p, W.deeds[d]), d, why: 'hurt', heat: 0.6, e }); return; } if (!q.open) { q.open = true; q.e2 = e; } q.heat = clamp(Math.max(q.heat, 0.55) + 0.1); q.stage++; q.due = null; sooner(W, D, q, 6); use(W, 'matters.again'); }
 export function again(W, D, q, at) { q.turn0 = (q.turn0 ?? 0) + 1; plan(W, at, 'matters.push', { key: q.id, id: q.id, turn: q.turn0 }); }
 export function sooner(W, D, q, hours) { again(W, D, q, waking(W.now + hours * 60)); }
 export function lie(W, D, q) { const e = note(W, { r: 'matters.letlie', k: 'lets.lie', who: q.by, to: q.on, at: where(W, D, q.by).at, n: { deed: q.d[0], known: !!q.on }, b: [q.e], v: q.on === D.roles.me ? 1 : 0, mt: q.id }); shut(W, D, q, 'lies', e, q.on ? 'does not greet him' : 'a new lock on the door'); if (!q.on) T.teach(W, q.by); }
@@ -77,5 +79,5 @@ RUN['matters.takes'] = (W, D, a) => { const q = W.matters[a.id]; if (!q?.open ||
 // whoever follows him comes a little behind: he sees what he comes in time for
 export const shadowed = (W, D, d, e) => { const s = W.shadow; if (!s || s.until < W.now || !alive(W, s.p)) return; const at = W.deeds[d].at, w = where(W, D, s.p); if (!w.at || asleep(W, D, s.p)) return; const t = C.tail(W, D, D.roles.me, { key: `shadow|${d}`, at }); if (t.made) { note(W, { r: 'matters.follow', k: 'notices.tail', who: D.roles.me, to: s.p, at, b: [W.matters[s.q]?.shadow], v: 2 }); W.shadow = null; return; } const arr = send(W, D, s.p, at, W.now, 12, 'comes after him', 20); if (t.kept && arr != null) plan(W, arr, 'matters.sees', { key: d, d, p: s.p, at, e }); };
 RUN['matters.sees'] = (W, D, a) => { if (where(W, D, a.p).at !== a.at || W.me.where.at !== a.at) return; M.learn(W, D, a.p, { d: a.d, how: 'saw', from: a.p, at: a.at, sure: 0.7, who: 4 }); use(W, 'matters.shadow'); };
-export const WIRE = { foes, shadowed };
+export const WIRE = { foes, shadowed, pushOn };
 export { isOpen, stands, wday };

@@ -1,11 +1,11 @@
 // Three levels of people. Those with a card of their own act; the other named ones live their routine, carry talk and lend a
 // hand to someone they are tied to; everybody else is the street: counted by zone and hour, seen, and never remembered.
 // Where a person is follows from his routine, his errands and where he is kept: it is worked out, never set by hand.
-// Owns: errands, kept (custody, hospital, away, dead).
+// Owns: errands, kept (custody, hospital, away, dead), along (whoever goes about with him).
 import { DAY, dayOf, minOf, wday, band, pick, weather, clamp } from './time.js';
 import { minutes, metres, outdoors } from './map.js';
 import { chance, use } from './record.js';
-export const start = (W) => { W.errands = {}; W.kept = {}; };
+export const start = (W) => { W.errands = {}; W.kept = {}; W.along = {}; };
 export const level = (D, p) => (['principal', 'firm', 'rival_man', 'officer'].includes(D.people[p]?.kind) ? 1 : D.people[p] ? 2 : 3);
 const how = (D, a, b) => (metres(D, a, b) <= 200 ? 'foot' : 'bike');
 export const legs = (D, a, b) => minutes(D, a, b, how(D, a, b));
@@ -16,6 +16,7 @@ export function keptAt(W, p, m = W.now) { const k = W.kept[p]; if (!k) return nu
 export function where(W, D, p, m = W.now) {
   if (p === D.roles.me) return W.me ? W.me.where : { at: null };
   const k = keptAt(W, p, m); if (k) return { at: k.at, act: k.why, kept: true };
+  const s = W.along[p]; if (s && m >= s.from && m < s.to) return m >= W.now ? { ...W.me.where, side: true } : { at: null, to: W.me.where.at, act: 'with him' };
   const l = W.errands[p]; if (l) for (let i = l.length - 1; i >= 0; i--) { const e = l[i]; if (m >= e.from && m < e.to) return { at: e.at, act: e.why, errand: true }; if (m >= e.leave && m < e.from) return { at: null, to: e.at, act: 'on the way', errand: true }; if (m >= e.to && m < e.to + 1500) { const to = plain(D, p, m); if (m < e.to + legs(D, e.at, to)) return { at: null, to, act: 'on the way' }; break; } }
   return routine(D, p, m);
 }
@@ -46,3 +47,7 @@ export { DAY, dayOf, pick, clamp, outdoors };
 // carried by a cab: he leaves with it, arrives with it, and stays where it put him down until his own hours call him on
 export function ride(W, D, p, leave, arr, place, stay, why) { if (!clear(W, p, leave, arr + stay)) return false; put(W, p, { leave, from: arr, to: arr + stay, at: place, why }); use(W, 'people.ride'); return true; }
 export function until(D, p, place, m) { const l = D.day[p][wday(m)], x = minOf(m); for (const r of l) if (r.m >= x - 30 && r.m <= x + 100 && r.at === place) return Math.max(5, r.m - x + 5); return 40; }
+// at his side: from the place they are both in, for some hours; then he goes his own way from wherever they stand
+export function join(W, D, p, until) { const w = where(W, D, p); if (w.at !== W.me.where.at || !w.at || w.kept || !clear(W, p, W.now, until)) return false; recall(W, p); W.along[p] = { from: W.now, to: until }; use(W, 'people.beside'); return true; }
+export function part(W, D, p, at = W.me.where.at) { const s = W.along[p]; if (!s) return; delete W.along[p]; if (at) put(W, p, { leave: W.now, from: W.now, to: W.now, at, why: 'parts from him' }); }
+export const sided = (W) => Object.keys(W.along).filter((p) => W.along[p].to > W.now);

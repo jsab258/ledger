@@ -1,0 +1,15 @@
+{ "why": "What money buys, from 2.7.8, FIT-G8 and CS-32. Every seller is a role and a place; what he sells teaches him something about the buyer.",
+  "rows": [
+    { "id": "a torch", "kit": "torch", "at": "iron_shop", "from": "ironmonger", "pence": 400, "day": 0, "gives": { "risk": -0.02 } },
+    { "id": "a crowbar", "kit": "crowbar", "at": "iron_shop", "from": "ironmonger", "pence": 600, "day": 0, "gives": { "gain": 300 }, "tag": "shady" },
+    { "id": "a cosh", "kit": "cosh", "at": "second_hand", "from": null, "pence": 800, "day": 1, "gives": { "hurt": -0.12 }, "tag": "shady" },
+    { "id": "a knife", "kit": "blade", "at": "gun_shop", "from": null, "pence": 900, "day": 2, "gives": { "hurt": -0.15, "heat": 0.1 }, "tag": "violent" },
+    { "id": "a set of picks", "kit": "picks", "who": "locksmith", "from": "locksmith", "pence": 2500, "day": 2, "regard": 0.4, "gives": { "gain": 400 }, "tag": "shady" },
+    { "id": "an old dark coat", "coat": "dark", "at": "second_hand", "from": null, "pence": 1500, "day": 0, "gives": { "risk": -0.06 }, "tag": "sly" },
+    { "id": "a decent jacket", "coat": "decent", "at": "jacket_shop", "from": null, "pence": 4500, "day": 3, "gives": { "warm": 0.03 }, "tag": "open" },
+    { "id": "an overcoat", "coat": "overcoat", "at": "jacket_shop", "from": null, "pence": 9000, "day": 14, "gives": { "warm": 0.03 }, "tag": "open" },
+    { "id": "a gun", "kit": "gun", "who": "gun_seller", "from": "gun_seller", "pence": 18000, "day": 14, "rung": 2, "night": true, "gives": { "hurt": -0.25, "heat": 0.4 }, "tag": "violent" },
+    { "id": "a better lock for the yard", "lock": true, "who": "locksmith", "from": "locksmith", "pence": 1200, "day": 1, "gives": { "risk": -0.05 }, "tag": "plain" },
+    { "id": "a brief on call", "brief": true, "who": "brief", "from": "brief", "pence": 5000, "day": 7, "weekly": true, "gives": { "risk": -0.1 }, "tag": "sly" },
+    { "id": "a round of hot dinners for the rank", "treat": true, "at": "caff", "from": "caff_keeper", "pence": 1200, "day": 1, "gives": { "warm": 0.04 }, "tag": "kind", "every": 6 }
+  ] }

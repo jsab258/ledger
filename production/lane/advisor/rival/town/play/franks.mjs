@@ -1,16 +1,19 @@
-// Five unlike Franks. Each weighs an answer by what it brings, what it risks and what kind of thing it is; none of them sees
-// anything a player could not see. The rules know nothing of this file.
-import { rnd } from '../rules/time.js';
+// Five unlike Franks. Each weighs an answer by what it brings, what it risks and what kind of thing it is, and how much he
+// has on his conscience this week; none of them sees anything a player could not see. The rules know nothing of this file.
+import { rnd, DAY } from '../rules/time.js';
+const T = (o) => ({ work: 0.4, call: 0.3, lawful: 0.1, fast: 0, kind: 0.2, open: 0.1, plain: 0.1, plain2: 0, chase: 0, mild: 0, shady: 0, sly: 0, bold: 0, cold: -0.4, violent: -0.8, spite: -0.4, deed: 0, case: 0, fence: 0.6, hour: 3, keep: 1, early: 0.2, send: 0, pay: 0.2, haggle: 0.3, careful: 0.3, careless: -0.6, crew: 0.4, own: 0.5, story: 1.2, side: 0.6, ...o });
 export const STYLES = {
-  ordinary: { gain: 1, risk: 1.6, heat: 0.9, hurt: 1.1, warm: 6, know: 0.25, time: 0.006, tag: { work: 0.5, call: 0.35, lawful: 0.1, fast: 0.1, kind: 0.2, open: 0.1, plain: 0.1, chase: 0.1 } },
-  honest: { gain: 0.9, risk: 4, heat: 6, hurt: 2, warm: 9, know: 0.2, time: 0.006, tag: { work: 0.9, call: 0.5, lawful: 0.8, kind: 0.6, open: 0.4, mild: 0.3, shady: -2 } },
-  careful: { gain: 1.1, risk: 3.2, heat: 1.2, hurt: 1.8, warm: 5, know: 0.7, time: 0.004, tag: { work: 0.35, call: 0.3, sly: 0.3, lawful: 0.2, plain: 0.2 } },
-  brute: { gain: 1.2, risk: 0.3, heat: 0, hurt: 0.1, warm: 0.5, know: 0, time: 0.008, tag: { work: 0.1, call: -0.3, chase: 0.8, bold: 0.8, fast: 0.6, cold: 0.3, sly: 0.1 } },
-  boss: { gain: 1.4, risk: 1.4, heat: 0.4, hurt: 1.2, warm: 4, know: 0.4, time: 0.012, tag: { work: 0.1, call: 0.25, shady: 0.3, open: 0.2 } },
+  ordinary: { gain: 1, risk: 1.6, heat: 0.9, hurt: 1.1, warm: 6, know: 0.25, time: 0.006, shy: 1.1, tag: T({ deed: -0.35, crew: 0.7, own: 0.8, send: 0.3 }) },
+  honest: { gain: 0.9, risk: 4, heat: 6, hurt: 2, warm: 9, know: 0.2, time: 0.006, shy: 3, tag: T({ work: 0.9, call: 0.5, lawful: 0.8, kind: 0.6, open: 1, mild: 0.3, shady: -3, sly: -1, bold: -1.5, deed: -6, spite: -6, violent: -6, careless: -4, fence: -3, pay: 0.7, own: 0.9, crew: 0.4, send: -2, case: -2 }) },
+  careful: { gain: 1.1, risk: 2.4, heat: 1, hurt: 1.8, warm: 5, know: 0.7, time: 0.004, shy: 0.8, tag: T({ work: 0.35, sly: 0.4, lawful: 0.2, plain: 0.2, careful: 1.6, careless: -4, plain2: -1.2, case: 0.5, early: 0.4, haggle: 0.5, deed: 0.1, send: 0.2 }) },
+  brute: { gain: 1.2, risk: 0.3, heat: 0, hurt: 0.1, warm: 0.5, know: 0, time: 0.008, shy: 0.35, tag: T({ work: 0.1, call: -0.4, chase: 0.8, bold: 1.2, fast: 0.6, cold: 0.3, violent: 1, spite: 0.8, careful: -2, careless: 1.6, plain2: 0.2, pay: -1.2, haggle: -0.6, open: -0.5, kind: -0.3, keep: 0.8, sly: -0.2, own: 0.3, crew: 0.3 }) },
+  boss: { gain: 1.4, risk: 1.4, heat: 0.4, hurt: 1.2, warm: 4, know: 0.4, time: 0.012, shy: 1.6, tag: T({ work: 0, call: 0.25, shady: 0.3, open: 0.2, send: 1.8, crew: 1.6, own: 1.5, deed: -0.9, early: 0.1, sly: 0.3, bold: 0.2 }) },
 };
 const NEED = (o, W) => { const f = o.f ?? {}; if (f.tag === 'sleep') return f.tired > 18 ? 9 : f.tired > 15.5 ? 2.6 : f.tired > 13.5 ? 0.6 : -1; if (f.tag === 'eat') return f.hungry > 9 ? 3 : f.hungry > 6 ? 1 : -0.2; if (f.tag === 'count') return 1.8; if (f.tag === 'wait') return -0.6; return 0; };
+// how fresh his last bad acts are: the more of them in three days, and the nearer a cell was, the longer he lies low
+const lately = (W, D) => { let s = 0; for (const k in W.done) { const h = (W.now - W.done[k]) / DAY; if (h < 3) s += 1 - h / 3; } const cell = W.met['law.custody'] ? W.log.findLast((e) => e.k === 'released' || e.k === 'arrested') : null; if (cell && W.now - cell.m < 5 * DAY) s += 1.5 * (1 - (W.now - cell.m) / (5 * DAY)); void D; return s; };
 export function decide(style, ask, W, D) {
-  const s = STYLES[style]; let best = null, bv = -1e9;
-  for (const o of ask.opts) { const f = o.f ?? {}; let v = (s.gain * Math.sign(f.gain ?? 0) * Math.sqrt(Math.abs(f.gain ?? 0))) / 22 - s.risk * (f.risk ?? 0) - s.heat * (f.heat ?? 0) - s.hurt * (f.hurt ?? 0) + s.warm * (f.warm ?? 0) + s.know * (f.know ?? 0) - s.time * Math.sqrt(f.mins ?? 0) + (s.tag[f.tag] ?? 0) + NEED(o, W); if (f.style) v += f.style[style] ?? 0; v += (rnd(`${W.seed}|${style}|${o.id}|${Math.floor(W.now / 60)}`) - 0.5) * 0.7; if (v > bv) { bv = v; best = o; } }
+  const s = STYLES[style]; let best = null, bv = -1e9, low = null;
+  for (const o of ask.opts) { const f = o.f ?? {}; let v = (s.gain * Math.sign(f.gain ?? 0) * Math.sqrt(Math.abs(f.gain ?? 0))) / 22 - s.risk * (f.risk ?? 0) - s.heat * (f.heat ?? 0) - s.hurt * (f.hurt ?? 0) + s.warm * (f.warm ?? 0) + s.know * (f.know ?? 0) - s.time * Math.sqrt(f.mins ?? 0) + (s.tag[f.tag] ?? 0) + NEED(o, W); if (ask.kind === 'free' && ['deed', 'violent', 'spite', 'case', 'send'].includes(f.tag)) v -= s.shy * (low ??= lately(W, D)) * (f.tag === 'send' || f.tag === 'case' ? 0.35 : 1); v += (rnd(`${W.seed}|${style}|${o.id}|${Math.floor(W.now / 60)}`) - 0.5) * 0.7; if (v > bv) { bv = v; best = o; } }
   return best.id;
 }

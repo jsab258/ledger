@@ -1,0 +1,15 @@
+{ "why": "The men he can take on and what he can send them to do. Uses from 2.11.1; the eight verbs from 1.7.2, with the post (RT2-09) and the round (2.8.2) beside them; wages from tune econ.post_man_week_pounds and the cuts of 2.11.4.",
+  "uses": { "ian_megginson": "locks", "lee_drewery": "fists", "norman_dent": "stores", "karen_grummitt": "landing", "shaun_hewson": "paint", "julie_kettlewell": "wheels", "colin_mastin": "wheels", "darren_milner": "ears", "wayne_harrison": "goods", "terence_bould": "fists", "gary_mawer": "fists", "neil_screeton": "wheels", "jimmy_raw": "fists", "ken_swales": "fists", "tony_marsden": "wheels" },
+  "wage": 3000, "wage_old": 2000, "wage_driver": 0, "cap_need": 0.9, "cap_hook": 0.55,
+  "verbs": [
+    { "id": "hurt", "row": "beating", "night": true, "sev": 0.6, "risk": 0.14, "heat": 0.5, "why": "a man who wronged him" },
+    { "id": "plan", "night": false, "sev": 0.1, "risk": 0.02, "know": 1, "why": "learn a place: its hours, its keeper, its way in" },
+    { "id": "frame", "row": "plant", "night": true, "sev": 0.45, "risk": 0.12, "heat": 0.3, "why": "hot goods at another man's door" },
+    { "id": "lean on", "row": "threat", "night": false, "sev": 0.3, "risk": 0.1, "heat": 0.25, "why": "a witness who has not signed yet" },
+    { "id": "move the body of", "night": true, "sev": 0.9, "risk": 0.2, "heat": 0.4, "why": "the dead man nobody has found" },
+    { "id": "dock", "night": false, "sev": 0.2, "risk": 0.06, "heat": 0.15, "why": "one of his own who came up short" },
+    { "id": "hit", "row": "window", "night": true, "sev": 0.4, "risk": 0.15, "heat": 0.3, "why": "a rival's property" },
+    { "id": "vouch", "night": false, "sev": 0.2, "risk": 0.03, "why": "say he was somewhere else" },
+    { "id": "stand at", "night": false, "sev": 0.1, "risk": 0.04, "why": "hold a post: the gate, the cold store, the landing" },
+    { "id": "collect from", "night": false, "sev": 0.15, "risk": 0.04, "why": "a debt out of the book, or a door on the round" }
+  ] }

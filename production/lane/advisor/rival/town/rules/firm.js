@@ -1,0 +1,120 @@
+// The firm: cars and the men who drive them, the board, the rent, what the book can be made to say, the week's sums, how
+// high he stands (four rungs, each on exactly its holdings) and how far the guns have come (the dial).
+// Owns: firm, name, dial.
+import { DAY, dayOf, minOf, wday, clamp, pick, weather } from './time.js';
+import { minutes, isOpen, metres } from './map.js';
+import { note, use, chance, plan, promise, put } from './record.js';
+import { where, send, alive, free } from './people.js';
+import { move, spend, owe, owed, lower, strike, worth } from './purse.js';
+import { like, rename, stands } from './bonds.js';
+import * as M from './memory.js';
+import * as Me from './me.js';
+const P = 100;
+export function start(W, D) {
+  const r = D.roles;
+  W.firm = { cars: [{ id: 'car one', day: r.day_driver, night: r.night_driver, rank: r.rank_home, off: 0, worth: 70000, thin: 0 }, { id: 'car two', his: true, rank: r.rank_home, off: 0, worth: 80000, thin: 0 }], missed: 0, quit: 0, let: false, since: { own: 0, drivers: 0, m: W.now }, over: [], weeks: [], from: 0, ranks: { [r.rank_home]: 99 }, tax: 0, quiet: {}, desk: false, terms: 0 };
+  W.name = { rung: 1, m: W.now, seen: 0 }; W.dial = { step: 0, m: W.now, shots: [] };
+}
+export function first(W, D) {
+  for (const [who, pence] of D.roles.debts) owe(W, { who, to: D.roles.me, what: 'money', pence, why: 'the debt book', from: 'row:number:debts' });
+  rentDue(W, D, 4); plan(W, 4 * DAY + 1050, 'firm.week', { key: 'week' });
+}
+const fridays = (W) => { let d = dayOf(W.now) + 1; while (d % 7 !== 4) d++; return d; };
+// ---- the rent ----
+function rentDue(W, D, day) {
+  const at = day * DAY + 660, agent = alive(W, D.roles.rent_agent) ? D.roles.rent_agent : D.roles.rent_runner;
+  promise(W, { at, what: 'rent', who: D.roles.me, to: agent, place: D.roles.office, from: 'row:calendar:rent', run: 'firm.rent', a: { agent } });
+  send(W, D, agent, D.roles.office, at - 5, 25, 'calls for the rent', 20);
+}
+const rentOf = (W, D) => D.t['econ.rent_pounds'] * P; const arrears = (W, D) => owed(W, D.roles.me, 'landlord').reduce((s, d) => s + d.pence, 0);
+function payRent(W, D, a, pence, by) {
+  const due = rentOf(W, D) + arrears(W, D), pays = []; let left = Math.min(pence, due); for (const k of ['tin', 'pocket']) { const x = Math.min(left, W.money[k]); if (x) { pays.push([k, 'town', x]); left -= x; } }
+  const paid = pays.reduce((s, q) => s + q[2], 0), e = move(W, { r: 'firm.rent', k: paid >= due ? 'rent.paid' : paid ? 'rent.part' : 'rent.missed', who: by, to: a.agent, at: D.roles.office, n: { pence: paid || undefined, short: due - paid || undefined }, settles: a.due, b: [W.dues[a.due]?.from, a.b], v: 1 }, pays);
+  for (const d of owed(W, D.roles.me, 'landlord')) strike(W, d.id, e); if (due > paid) { owe(W, { who: D.roles.me, to: 'landlord', what: 'money', pence: due - paid, why: 'rent', from: e }); if (due - paid >= 2000) W.firm.missed++; ladder(W, D, e); } else if (W.firm.missed) { W.firm.missed = 0; W.firm.quit = 0; use(W, 'firm.arrears.cleared'); if (W.firm.let) { W.firm.let = false; Me.set(W, 'bed', D.roles.flat); } }
+  use(W, 'firm.rent'); rentDue(W, D, fridays(W));
+}
+// a missed Friday: a word on Monday; two: a letter and a fortnight's notice on the flat; three: the flat is let. The office stays his.
+function ladder(W, D, e) {
+  const n = W.firm.missed; use(W, 'firm.missedrent'); if (n === 1) plan(W, (dayOf(W.now) + 3) * DAY + 630, 'firm.agentsays', { key: 'rent', e });
+  if (n === 2) { const l = note(W, { r: 'firm.missedrent', k: 'letter', who: D.roles.rent_agent, to: D.roles.me, n: { letter: 'letter_notice_to_quit', about: 'a fortnight to quit the flat' }, b: [e], v: 2 }); W.firm.quit = W.now + 14 * DAY; promise(W, { at: W.firm.quit, what: 'the flat', who: D.roles.rent_agent, to: D.roles.me, place: D.roles.flat, from: l, run: 'firm.quit' }); W.tellHim?.(W, D, l); }
+}
+// ---- the count: what the book will stand ----
+export function safe(W, D) {
+  const F = W.firm, days = clamp((W.now - F.since.m) / DAY, 0.4, 3); if (W.hold?.licence?.until > W.now) return 10 * P; let s = 10 * P * days + 0.4 * F.since.drivers + 0.8 * F.since.own + (W.frontWash?.(W, D) ?? 0) * days / 7;
+  if (W.law.stage >= 2) { s *= 0.75; use(W, 'firm.wash.heat'); } return Math.round(s / 50) * 50;
+}
+function wash(W, D, pence, e, over) { const pays = []; let left = pence; for (const k of ['dirty', 'night']) { const x = Math.min(left, W.money[k]); if (x) { pays.push([k, 'tin', x]); left -= x; } } const w = move(W, { r: 'firm.wash', k: 'washed', who: D.roles.bookkeeper, to: D.roles.me, at: D.roles.office, n: { pence, over: over || undefined }, b: [e], v: 1 }, pays); if (over) { W.firm.over.push({ m: W.now, pence: over, e: w }); use(W, 'firm.wash.over'); } use(W, 'firm.wash'); return w; }
+function counted(W, D, e) {
+  const F = W.firm, s = safe(W, D), hot = W.money.dirty + W.money.night; F.since = { own: 0, drivers: 0, m: W.now }; use(W, 'firm.count');
+  if (!hot) return; if (hot <= s) { wash(W, D, hot, e); return; }
+  put(W, { kind: 'book', who: D.roles.bookkeeper, at: D.roles.office, a: { e, s, hot }, opts: [{ id: 'what the book will stand', f: { gain: s * 0.25, tag: 'plain' } }, { id: 'all of it', f: { gain: hot * 0.25, risk: 0.18, heat: 0.05, tag: 'bold' } }, { id: 'leave it in the tin', f: { risk: 0.03, tag: 'mild' } }] });
+}
+// ---- the board ----
+const drivers = (c) => [c.day, c.night].filter(Boolean); export const running = (W, c) => c.off <= W.now && (c.his || drivers(c).length > 0); export const cars = (W) => W.firm.cars.length;
+const works = (W, p) => alive(W, p) && !(W.kept[p] ?? []).some((k) => k.from <= W.now && k.to > W.now);
+export function offRoad(W, D, at, e, days = 1, id = 'car two') {
+  const c = W.firm.cars.find((q) => q.id === id) ?? W.firm.cars[0]; c.off = Math.max(c.off, W.now + 60); if (c.his) Me.set(W, 'nocar', true); const cost = 30 * P; use(W, 'firm.offroad');
+  promise(W, { at: (dayOf(W.now) + days) * DAY + 600, what: 'the car', who: D.roles.garage_man, to: D.roles.me, place: D.roles.garage, from: e, run: 'firm.mended', a: { id: c.id, cost } }); c.off = (dayOf(W.now) + days) * DAY + 600;
+}
+export const shiftOf = (D, p, m) => minOf(m) >= 480 && minOf(m) < 1080;
+// ---- how high he stands ----
+export function holdings(W, D) { const h = W.hold, f = h ? Object.keys(h.fronts).length : 0, r = h ? Object.keys(h.rounds).length : 0, p = h ? Object.values(h.posts).filter((q) => q.man).length : 0; return { cars: W.firm.cars.length, men: W.crew ? Object.keys(W.crew.men).length : 0, fronts: f, rounds: r, posts: p, desk: W.firm.desk, contract: !!h?.contract?.on }; }
+function climb(W, D) {
+  const h = holdings(W, D), n = W.name, act2 = dayOf(W.now) >= 6; let to = n.rung; if (n.rung === 1 && act2 && (h.cars >= 3 || h.men >= 1 || dayOf(W.now) >= 11)) to = 2; if (n.rung === 2 && h.cars >= 5 && h.desk && h.fronts >= 1 && h.rounds >= 1 && h.contract) to = 3; if (n.rung === 3 && h.fronts >= 2 && h.rounds >= 2 && h.posts >= 3) to = 4; if (to === n.rung) return;
+  n.rung = to; n.m = W.now; n.e = note(W, { r: 'firm.rung', k: 'rung', who: D.roles.me, n: { rung: to, ...Object.fromEntries(Object.entries(h).filter(([, v]) => v)) }, b: W.firm.why ?? [], v: 2 }); use(W, 'firm.rung' + to);
+}
+// ---- the guns: a fact in the town's memory, never of what nobody saw or heard ----
+function dial(W, D) {
+  const l = Object.keys(W.deeds).map((d) => [d, W.deeds[d]]).filter(([, x]) => x.arm === 'gun'), known = l.filter(([d, x]) => D.ids.filter((p) => { const h = M.has(W, p, d); return h && h.how !== 'did' && p !== x.on; }).length >= 3); if (known.length) use(W, 'firm.dial.known');
+  const fired = known.filter(([, x]) => x.k === 'shooting' || x.fired), sides = new Set(fired.map(([, x]) => side(W, D, x.by))), cross = fired.some(([, x]) => x.on && D.people[x.on]?.kind === 'rival_man' && side(W, D, x.on) !== side(W, D, x.by) && x.hit), carry = Object.values(W.crew?.men ?? {}).filter((q) => q.gun && q.seen).length, want = sides.size >= 2 || cross || carry > 2 ? 3 : fired.length ? 2 : known.length ? 1 : 0, last = Math.max(0, ...known.map(([, x]) => x.m)), dl = W.dial;
+  if (want > dl.step && !(dl.fell > last)) { dl.step++; dl.m = W.now; dl.e = note(W, { r: 'firm.dial', k: 'dial', n: { step: ['fists', 'guns shown', 'shots fired', 'war'][dl.step] }, b: known.slice(-3).map(([, x]) => x.e), v: 2 }); use(W, 'firm.dial' + dl.step); } else if (dl.step > 1 && W.now - Math.max(dl.m, last) > 14 * DAY) { dl.step--; dl.m = W.now; dl.fell = W.now; note(W, { r: 'firm.dial', k: 'dial.falls', n: { step: ['fists', 'guns shown', 'shots fired', 'war'][dl.step] }, b: [dl.e], v: 1 }); use(W, 'firm.dial.falls'); }
+}
+const side = (W, D, p) => (p === D.roles.me || D.roles.firm.includes(p) || W.crew?.men?.[p] ? 'his' : W.firmOf?.(W, D, p) ?? p);
+// ---- the day's takings, one car at a time ----
+export function settleDay(W, D) {
+  const F = W.firm, wd = wday(W.now), w = weather(D, W.seed, W.now), base = { dry_overcast: 0.95, drizzle: 1.1, rain: 1.25 }[w] ?? 1, shut = W.hold?.licence?.until > W.now; let half = 0, rode = 0;
+  for (const c of F.cars) { if (c.his) continue; if (c.off > W.now) continue; const good = F.ranks[c.rank] >= 5 && c.rank !== D.roles.rank_home || W.name.rung >= 2 && F.ranks[c.rank] >= 5, wk = (good ? D.t['econ.car_week_takings_good_rank_pounds'] : D.t['econ.car_week_takings_dead_rank_pounds']) * P + (W.hold?.contract?.on ? D.t['econ.car_contract_extra_pounds'] * P : 0); const on = [c.day, c.night].filter((p) => p && works(W, p)); if (!on.length || shut) { c.idle = (c.idle ?? 0) + 1; continue; }
+    const take = Math.round((wk / 7) * base * (W.cab.word ?? 1) * (0.75 + 0.5 * chance(W, `car|${c.id}|${dayOf(W.now)}`)) * (on.length / Math.max(1, [c.day, c.night].filter(Boolean).length)) * (F.heatOn > W.now ? 0.75 : 1) / 10) * 10, mine = Math.round(take * D.t['econ.driver_share']), cost = Math.round((D.t['econ.car_costs_per_week_pounds'] * P) / 7) + F.tax; c.week = (c.week ?? 0) + mine; half += mine - cost; rode += take; F.since.drivers += take;
+    move(W, { r: 'firm.takings', k: 'takings', who: on[0], to: D.roles.me, n: { car: c.id, pence: take, half: mine, cost }, b: [`row:tune:econ.car_week_takings_dead_rank_pounds`, F.taxE], c: ['firm'], v: 0 }, [['town', 'tin', Math.max(0, mine - cost)], ...on.map((p) => ['town', 'p:' + p, Math.round(mine / on.length)])]); use(W, 'firm.takings'); if (good) use(W, 'firm.goodrank'); }
+  const own = W.cab.took - (F.lastTook ?? 0); F.lastTook = W.cab.took; F.since.own += own; for (const c of F.cars) if (F.ranks[c.rank] < 5 || (c.rank !== D.roles.rank_home && F.ranks[c.rank] === undefined)) { F.ranks[c.rank] = (F.ranks[c.rank] ?? 0) + (c.off > W.now ? 0 : 1); if (F.ranks[c.rank] === 5) { note(W, { r: 'firm.rank', k: 'rank.won', who: D.roles.me, at: c.rank, b: [F.boardE], v: 2 }); use(W, 'firm.rank'); } }
+  climb(W, D); dial(W, D); if (wd === 6) use(W, 'firm.sunday');
+}
+export const RUN = {
+  'firm.rent': (W, D, a) => {
+    const due = rentOf(W, D) + arrears(W, D), here = W.me.where.at === D.roles.office && W.me.where.act !== 'asleep', agent = where(W, D, a.agent).at === D.roles.office, can = W.money.tin + W.money.pocket;
+    if (!here || !agent) { const bk = where(W, D, D.roles.bookkeeper).at === D.roles.office && alive(W, D.roles.bookkeeper) ? D.roles.bookkeeper : D.roles.dispatcher; payRent(W, D, a, agent ? W.money.tin : Math.min(W.money.tin, due), bk); use(W, 'firm.rent.without'); return; }
+    put(W, { kind: 'rent', who: a.agent, at: D.roles.office, a: { ...a, rent: due }, opts: [...(can >= due ? [{ id: 'pay it', f: { gain: -due * 0.4, risk: 0, tag: 'pay' } }] : []), ...(can >= 1000 && can < due * 1.6 ? [{ id: 'pay a part', f: { gain: -Math.min(can, due) * 0.3, risk: 0.18, tag: 'pay' } }] : []), { id: 'not this week', f: { risk: 0.45, tag: 'cold' } }] });
+  },
+  'firm.agentsays': (W, D, a) => { const o = arrears(W, D); if (!o) return; const e = note(W, { r: 'firm.missedrent', k: 'agent.says', who: D.roles.rent_agent, to: D.roles.me, n: { pence: o }, b: [a.e], v: 2 }); W.tellHim?.(W, D, e); },
+  'firm.quit': (W, D, a) => { const F = W.firm, o = arrears(W, D), out = F.quit && o > 0; note(W, { r: 'firm.missedrent', k: out ? 'flat.let' : 'flat.kept', who: D.roles.rent_agent, to: D.roles.me, at: D.roles.flat, n: { pence: o || undefined }, settles: a.due, b: [W.dues[a.due].from], v: 2 }); if (out) { F.let = true; Me.set(W, 'bed', D.roles.office); use(W, 'firm.flatlet'); } F.quit = 0; },
+  // Friday, half past five: the week in sums, read back out of the record
+  'firm.week': (W, D) => { const F = W.firm, S = flows(W, F.from), e = note(W, { r: 'firm.week', k: 'week', who: D.roles.bookkeeper, to: D.roles.me, at: D.roles.office, n: { in: S.in, out: S.out, wheel: S.by.wheel, cars: S.by.cars, night: S.by.night, rent: S.by.rent, worth: worth(W) }, b: ['row:calendar:wages_dock_cold'], v: 2 }); F.weeks.push({ m: W.now, in: S.in, out: S.out, by: S.by, over: F.over.some((o) => o.m > F.from) || undefined, worth: worth(W), e }); F.from = W.now; use(W, 'firm.week'); for (const c of F.cars) if (!c.his) { c.last = c.week ?? 0; const n = drivers(c).length || 1; if (c.last / n < D.t['econ.driver_leaves_if_half_under_pounds'] * P * 0.45) c.thin++; else c.thin = 0; c.week = 0; } F.quiet = {}; plan(W, W.now + 7 * DAY, 'firm.week', { key: 'week' }); W.payday?.(W, D, e); },
+  'firm.mended': (W, D, a) => { const c = W.firm.cars.find((q) => q.id === a.id), man = D.roles.garage_man, e = spend(W, { r: 'firm.mended', k: 'car.mended', who: man, to: D.roles.me, at: D.roles.garage, n: { car: a.id, pence: a.cost }, settles: a.due, b: [W.dues[a.due].from], v: 1 }, a.cost, 'p:' + man, { office: true, clean: false }) ?? note(W, { r: 'firm.mended', k: 'car.owed', who: man, to: D.roles.me, at: D.roles.garage, n: { car: a.id, pence: a.cost }, settles: a.due, b: [W.dues[a.due].from], v: 1 }); if (W.log.at(-1).k === 'car.owed') owe(W, { who: D.roles.me, to: man, what: 'money', pence: a.cost, why: 'a mended car', from: e }); if (!c) return; if (c.off > W.now + 5) return; c.off = 0; if (c.his) { Me.set(W, 'nocar', false); Me.set(W, 'carAt', D.roles.rank_home); } use(W, 'firm.mended'); },
+  'firm.board': (W, D, a) => { put(W, { kind: 'board', who: D.roles.dispatcher, at: D.roles.office, a, opts: boardOpts(W, D) }); },
+  'firm.arrears': (W, D, a) => { const o = arrears(W, D), e = spend(W, { r: 'firm.arrears', k: 'arrears.paid', who: D.roles.me, to: D.roles.rent_agent, at: W.me.where.at, n: { pence: o }, b: [a.b], v: 1 }, o, 'town', { clean: true, office: true }); if (!e) return; for (const d of owed(W, D.roles.me, 'landlord')) strike(W, d.id, e); W.firm.missed = 0; W.firm.quit = 0; if (W.firm.let) { W.firm.let = false; Me.set(W, 'bed', D.roles.flat); } use(W, 'firm.arrears.cleared'); },
+};
+// the week's money, read out of the record and nowhere else
+export function flows(W, from, to = W.now) { const mine = new Set(['pocket', 'dirty', 'tin', 'night', 'bank']), by = { wheel: 0, cars: 0, night: 0, rent: 0, men: 0, other: 0 }; let i = 0, o = 0; for (const e of W.log) { if (e.m < from || e.m > to || !e.n?.pay) continue; for (const [a, b, p] of e.n.pay) { const A = mine.has(a), B = mine.has(b); if (A === B) continue; if (B) i += p; else o += p; const s = B ? p : -p, k = e.r === 'fares.paid' ? 'wheel' : e.r === 'firm.takings' ? 'cars' : e.r === 'firm.rent' ? 'rent' : e.r.startsWith('crew') ? 'men' : b === 'dirty' ? 'night' : 'other'; by[k] += s; } } use(W, 'firm.flows'); return { in: i, out: o, by }; }
+const boardOpts = (W, D) => { const l = [], at = W.firm.cars.filter((c) => !c.his && c.off <= W.now); for (const c of at) for (const r of D.roles.ranks) if (r !== c.rank && !(W.firm.heldRank?.[r] > W.now)) l.push({ id: `${c.id} to ${r}`, a: { car: c.id, rank: r }, f: { gain: (W.firm.ranks[r] ?? 0) < 5 && r !== D.roles.rank_home ? 900 : -200, know: 0.3, tag: 'work' } }); return [...l.slice(0, 5), { id: 'leave the board', f: { tag: 'plain' } }]; };
+export const ANSWER = {
+  rent: (W, D, ask, o, b) => { const a = { ...ask.a, b }, can = W.money.tin + W.money.pocket; payRent(W, D, a, o.id === 'pay it' ? a.rent : o.id === 'pay a part' ? Math.min(can, Math.round(a.rent * 0.5 / 100) * 100) : 0, D.roles.me); if (o.id === 'not this week') like(W, a.agent, -0.05, W.log.at(-1).id); Me.stay(W, 8, 'with the rent man'); },
+  book: (W, D, ask, o, b) => { const { e, s, hot } = ask.a; if (o.id === 'what the book will stand') wash(W, D, s, b); else if (o.id === 'all of it') { note(W, { r: 'firm.wash', k: 'warned', who: D.roles.bookkeeper, to: D.roles.me, at: D.roles.office, n: { pence: s }, b: [e, b], v: 1 }); wash(W, D, hot, b, hot - s); like(W, D.roles.bookkeeper, -0.02, b); } else use(W, 'firm.held'); const left = W.money.dirty; if (left > 0) move(W, { r: 'firm.tin', k: 'puts.by', who: D.roles.me, at: D.roles.office, n: { pence: left }, b: [b], v: 0 }, [['dirty', 'night', left]]); use(W, 'firm.nighttin'); },
+  board: (W, D, ask, o, b) => { if (o.id === 'leave the board') return; const c = W.firm.cars.find((q) => q.id === o.a.car); c.rank = o.a.rank; W.firm.boardE = note(W, { r: 'firm.board', k: 'board', who: D.roles.me, to: c.day ?? c.night, at: D.roles.office, n: { car: c.id, rank: o.a.rank }, b: [b], v: 1 }); use(W, 'firm.board'); Me.stay(W, 4, 'at the board'); },
+};
+export const OFFERS = [
+  (W, D) => { const x = minOf(W.now); if (W.me.did.board > W.now - 3 * DAY || W.firm.cars.length < 2 || x < 480 || x > 1140 || W.me.where.at !== D.roles.office) return []; return boardOpts(W, D).length > 1 ? [{ id: 'the board', do: 'firm.board', a: {}, f: { mins: 5, know: 0.5, gain: 300, tag: 'work' } }] : []; },
+  (W, D) => { const o = arrears(W, D); return o && W.money.tin + W.money.pocket >= o + 1500 && isOpen(D, D.roles.agent, W.now + 10) ? [{ id: 'pay the arrears', do: 'firm.arrears', a: {}, f: { mins: 25, gain: -o * 0.3, risk: -0.3, tag: 'pay' } }] : []; },
+];
+export const DO = {
+  'firm.board': (W, D, a, b) => { Me.mark(W, 'board'); Me.steps(W, [{ run: 'firm.board', a: { b } }]); },
+  'firm.arrears': (W, D, a, b) => Me.steps(W, [{ go: D.roles.agent }, { run: 'firm.arrears', a: { b } }]),
+};
+// a car more, a driver more
+export function addCar(W, D, c, e) { const id = ['car three', 'car four', 'car five', 'car six', 'car seven', 'car eight'].find((k) => !W.firm.cars.some((q) => q.id === k)) ?? 'car ' + (W.firm.cars.length + 1); W.firm.cars.push({ id, rank: D.roles.rank_home, off: 0, thin: 0, ...c, e }); W.firm.why = [e]; use(W, 'firm.car'); return id; }
+export function seat(W, D, p, e) { const c = W.firm.cars.find((q) => !q.his && !q.day) ?? W.firm.cars.find((q) => !q.his && !q.night); if (!c) return null; if (!c.day) c.day = p; else c.night = p; c.thin = 0; use(W, 'firm.driver'); void e; return c.id; }
+export const unseat = (W, p) => { for (const c of W.firm.cars) { if (c.day === p) c.day = null; if (c.night === p) c.night = null; } }; export const empty = (W) => W.firm.cars.some((c) => !c.his && (!c.day || !c.night) && !(c.day || c.night)) || W.firm.cars.some((c) => !c.his && !c.day);
+export const loseCar = (W, D, id, e) => { W.firm.cars = W.firm.cars.filter((c) => c.id !== id || c.his); use(W, 'firm.carlost'); void e; };
+export const setFirm = (W, k, v) => { W.firm[k] = v; }; export const setCar = (W, id, k, v) => { const c = W.firm.cars.find((q) => q.id === id); if (c) c[k] = v; };
+export const nameHim = (W, D, p) => { const was = W.calls[p]; if (rename(W, D, p, W.name.rung)) { use(W, 'firm.name'); return was; } return null; };
+export const WIRE = { counted, offRoad, holdings };
+export { free, minutes, metres, stands, pick, lower };
