@@ -1,8 +1,91 @@
 {
  "shape": 2,
- "updated": "2026-12-26T10:15+01:00",
- "headline": "The line stands at the first of six stations, the evening. The night at the window can be played now; one last player from outside, a liar, tries it today.",
+ "updated": "2026-12-26T19:29+01:00",
+ "headline": "The line stands at the first of six stations, the evening. The night you played this morning has been mended and can be played again. Beside it runs the question whether the whole game can be made without Unreal.",
  "jobs": [
+  {
+   "where": "pc",
+   "state": "running",
+   "at": "2026-12-26T13:04",
+   "steps": [
+    "1.1",
+    "1.3"
+   ],
+   "name": "The night, mended after your play",
+   "what": "Late and cut voices, the echo, the car's flick, people through walls, and the arrest that ate the night. The new version is what PLAY starts; its report is being written. No fresh player has played this very version yet."
+  },
+  {
+   "where": "pc",
+   "state": "running",
+   "at": "2026-12-26T13:04",
+   "steps": [],
+   "name": "Voices with more life",
+   "what": "Four people, six lines, three ways, for your ear. Measured against real British readers ours are too slow and too full of holes."
+  },
+  {
+   "where": "pc",
+   "state": "stopped",
+   "at": "2026-12-26T18:20",
+   "steps": [],
+   "name": "Clothes that hang like cloth",
+   "what": "Paused at your word. The first version of Frank's coat lost its trial against Kiln's; the second is not judged. Rita's blouse and skirt beat today's by far."
+  },
+  {
+   "where": "cloud",
+   "state": "running",
+   "at": "2026-12-26T10:50",
+   "steps": [],
+   "name": "A man without MetaHuman",
+   "what": "Head, skin, hair and wool made in code; he breathes, looks about and speaks one line."
+  },
+  {
+   "where": "cloud",
+   "state": "running",
+   "at": "2026-12-26T12:51",
+   "steps": [],
+   "name": "The man's clothes",
+   "what": "The docker's jacket, trousers and boots, on the same man."
+  },
+  {
+   "where": "cloud",
+   "state": "running",
+   "at": "2026-12-26T17:56",
+   "steps": [],
+   "name": "The whole town as rules, in one go",
+   "what": "On your Mac. Seven weeks run from start to finish without a picture: deeds, police, crew, three rival firms, the story's cards. It competes with the slower way."
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "Voices that answer live",
+   "what": "First the best voice your PC can make, then fast. A two minute page for your ear every evening.",
+   "wait": "for Monday 28 December after one"
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "Exact test runs, hands, stress test",
+   "what": "Kept drives and views that every change is held against; two people handing something over; the whole Hook full of people for an hour.",
+   "wait": "for Monday 28 December after one"
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "Movement, in one go",
+   "what": "Frank starts, walks, turns, stops and opens doors without a join you can point at.",
+   "wait": "for Tuesday 29 December, seven in the morning"
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "A program of our own",
+   "what": "The test street without a browser, with AMD's newest picture enlarger.",
+   "wait": "for Wednesday 30 December after one"
+  },
   {
    "where": "pc",
    "state": "done",
@@ -18,8 +101,8 @@
   },
   {
    "where": "pc",
-   "state": "running",
-   "at": "2026-12-26T06:50",
+   "state": "done",
+   "at": "2026-12-26T12:47",
    "steps": [
     "1.1",
     "1.3"
@@ -58,15 +141,15 @@
    ],
    "name": "The last player from outside",
    "what": "A liar: he tells everybody another story in his own words; people answer live.",
-   "wait": "for the book and the leave button to finish, two at the latest"
+   "wait": "until five past ten tonight; he plays the night as mended this evening"
   },
   {
    "where": "pc",
-   "state": "running",
-   "at": "2026-12-25T23:01",
+   "state": "done",
+   "at": "2026-12-26T12:58",
    "steps": [],
    "name": "The same street, true to size and through a whole day",
-   "what": "Shops six metres wide as we measured them, your three faults mended, and one light that follows the sun through 24 hours. It runs at 68 to 93 pictures a second on your screen. You can turn the hour yourself. By one today."
+   "what": "The test street runs through a whole day of light at 66 to 103 pictures a second on your screen. Three judges: night 6.5 of 10, day 5 to 6, people close up 3.5. You walked it: pretty good, but it lagged while another job was drawing."
   },
   {
    "where": "pc",
@@ -86,8 +169,8 @@
   },
   {
    "where": "pc",
-   "state": "running",
-   "at": "2026-12-25T12:59",
+   "state": "stopped",
+   "at": "2026-12-26T09:00",
    "steps": [],
    "name": "Pictures drawn on your PC",
    "what": "Three of nine are drawn and sit on your picture page. The other six come in the night, when the graphics card is free."
@@ -386,7 +469,7 @@
   {
    "where": "pc",
    "state": "waiting",
-   "wait": "for ten past one today",
+   "wait": "for Monday 28 December after one",
    "steps": [],
    "name": "Things made from a picture",
    "what": "TRELLIS turns a drawn picture of an object into the object. A test with a few things from our street."
@@ -1495,14 +1578,8 @@
    ]
   }
  ],
- "needs": [
-  {
-   "text": "On Monday before one: the first step of the plan on one screen, with everything still open beside it. You say go or no. Until then nothing of the plan is built.",
-   "url": "https://claude.ai/artifact/De1LJDkuYpYt1ChKCVezM7",
-   "link_text": "Open the plan"
-  }
- ],
- "coming": "The street by day today at one, the liar's verdict this afternoon, things made from pictures by six. Guns start on Monday after one. On Sunday 3 January your friends play the whole evening.",
+ "needs": [],
+ "coming": "The liar plays tonight. By tomorrow morning at ten the voices for your ear, and the man without MetaHuman, if he gets finished. From Monday after one: guns, live voices, hands, the stress test. On Sunday 3 January the plan on one new page, your word on Unreal, and your friends in the evening.",
  "play": {
   "name": "The night at the window",
   "text": "Wednesday seven in the evening to Thursday nine. Do something at the pawnshop window, then talk your way out of it in your own words; people answer live.",
