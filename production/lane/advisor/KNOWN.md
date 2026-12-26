@@ -185,6 +185,7 @@ THE LONG PLAN (his "Ok" of 25 December, 21:39, after he had asked what had chang
 - M Blind marks scatter by three; a step needs four and one cause. NOTEBOOK.md, Dec-7
 - R Nothing is multiplied before he approves one complete sample in the game (CLAUDE.md)
 - R The release is made in Unreal (10 Sep, CAN), but no Unreal while the browser prototype is made (22 Dec); it proves the fun and full depth, not AAA looks (23 Dec); Unreal when he says, after the evening. Built once: rules, words, sums cross. M Car code crossed to the last digit: REA/T4-WHAT-CROSSES.md
+- R 26 Dec 11:37: "The intention is to see if we can do without UE at all"; 11:59 A: stress test on Monday (job stress: the whole Hook, twenty near, sixty in all, an hour), then he decides about Unreal after step 1, not step 3. Until then the rule above stands
 - M One long run for what must feel right, steps for what has one right answer. RECIPE.md 9, 10; NOTEBOOK.md, Dec-1 to 33
 
 ## Never shown, release, friends, money

@@ -354,3 +354,15 @@ His words, 26 December, 10:23: "Realistic clothing, not kiln but let opus figure
 8. Epic's own clothes may be used in Unreal only. Plain, 1990, no trainers, no holes, nobody stiff. Sheets of the named people: production/casting.
 9. A new cut makes every worked-out movement worthless: judge on standing and walking first.
 Blueprint: 5.1.4 and 5.11.3, in lane-2026-11, production/lane/blueprint.
+
+## stress (job 33, 28 December)
+
+What is measured already, so that you begin behind it:
+1. The Hook whole, without a crowd: 110 to 126 pictures a second alone on this PC; by day one picture in 300 to 700 over 25 thousandths, at dusk one in 30 to 60, the longest 55; the page's own reckoning takes more of the time than the card (..\hook\REPORT.md, READY.md).
+2. People: about 0.6 ms a person near at 1920 x 1080; four drawn finely at once, the next ones as street figures (`CREW`, `among` in man\cast.js); eight near without that limit halve the speed (..\people\HANDOVER.md, READY.md). Anything else heavy on the PC brings the same places down to 26 to 44.
+3. Standstills came from things made for the first time while he plays (looks, shadows, the wet road's mirror): make them ready while loading.
+4. Never tried in any build: streets that come and go; the running light of a day over more than one street (..\look2: a table worked out in 68 seconds for one street, 66 to 95 pictures a second at 3440 x 1440).
+5. His floor: 60 pictures a second at 3440 x 1440, never under 30 (23 September). 12 to 20 people on the parade at busy hours (BLUEPRINT-02 FIT-G9).
+6. three-virtual-geometry (npm, 0.1.3): draws hugely fine still things in the browser's WebGPU; nothing that bends; the maker's own numbers, from a Mac.
+Blueprint: 8.x (TECH-PLAN.md) and 2 FIT-G9, in lane-2026-11, production/lane/blueprint.
+

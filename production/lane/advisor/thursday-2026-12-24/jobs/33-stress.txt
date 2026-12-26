@@ -1,0 +1,25 @@
+model: claude-opus-5-6
+effort: high
+not before: 2026-12-28 13:10
+
+/goal Find out by measuring whether LEDGER can be finished without Unreal as far as size and crowd go: the whole Hook with twenty people near the player and sixty in all, for an hour. Met only when the test below has run whole, by day and at dusk in rain, every number in NUMBERS.md comes from a run that can be started again by one command, each limit found has its cause shown (not guessed), and REPORT.md, half a page in plain words, says yes, no or "yes if"; or at Tuesday 29 December, 13:00; or at PRICE: 3 points. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, note, end. Nobody answers; you decide.
+
+WHY. The owner, 26 December: "The intention is to see if we can do without UE at all." Light, clothes and one human are tried elsewhere. Open is only this: today eight people near him run at 58 to 60 pictures a second, drawn at 1920 x 1080 and enlarged to 3440 x 1440; the Hook has run at 110 to 126 without a crowd; streets were never loaded while driving. You test the machine, not the look: nothing pretty is built. Be as hard on the browser as on Unreal; a no with its reason is as good as a yes.
+
+START. Read block "stress" in ..\SOLVED.md. Copy ..\hook (the quarter, the car, its laps by a pretend pad) into this folder and bring in the people of the game that ..\evening\PLAY.bat starts. Doubles in other coats are fine, sixty different faces are not needed; but each is a full person: own pose, clothes, shadow, walks, stands, sits, talks, looks up.
+
+THE TEST
+1. PEOPLE. 8, 12, 20, 30 near him (within 15 m) and 60 in the quarter, twelve cars driving. For each step: pictures a second, the worst of a hundred, the longest, how much the card and how much the page's own reckoning takes, memory of both. What does one more person cost, near and far?
+2. AN HOUR. The pretend pad drives and walks sixty minutes through all roads. Speed and memory every ten seconds as a curve. Does anything grow?
+3. LOADING. The quarter cut into pieces that come and go while he drives at 50 miles an hour, 200 times over. The longest picture, and whether memory comes back. The town will have seven such quarters.
+4. LIGHT. The new light of ..\look2 for the whole Hook: minutes to work out, size on disk and on the card, time a picture. One road for real, the rest reckoned from it.
+
+HOLDS means: 60 pictures a second as the game is set, no picture over 33 thousandths after the first minute, memory flat, twenty near and sixty in all. And near people no worse than today's: two fresh helpers, blind, five pairs.
+
+IF IT DOES NOT HOLD, show what is full first, then three levers that differ in kind, an hour each on the worst spot: far people drawn by the card in one go; work taken off the page's main thread; the browser's newer way to the card (WebGPU) with github: three-virtual-geometry or your own, on one road. Say what each brought, and what no page in a browser can do but a program of our own could.
+
+WINDOW. Everything without a window first (DRY). The guns yard has the window on Monday; yours is the night, 23:00 to 7:00, nothing else on the card while you measure, else say so. ..\WINDOW.txt says whose turn it is; a visible game window of the owner comes before all.
+
+HOUSE. Two helpers at most. Long work runs in the background; end the turn. 15 GB free on C:, 5 GB of memory. Stop only your own programs, by number; delete only what you made, never through a link. Never open a folder named keys. npm packages; nothing paid, no accounts, no installs. Change nobody else's folder. Push nothing.
+
+END. REPORT.md: the answer, the curve of the hour as a picture, the number of people that hold, what breaks first, what it would take, what stays open for seven quarters and twenty hours of play. STRESS.bat: the owner drives through it himself.
