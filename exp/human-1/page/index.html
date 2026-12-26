@@ -3,9 +3,10 @@
 <meta name="claude:search" content="A life-size portrait of an invented man, a British docker of 58 in 1990, drawn live in the browser with three.js. He breathes, looks about, blinks and says one line. Drag to turn round him, slide from three metres to half a metre, change the light between low sun, grey shade and a street lamp at night. Full-screen dark photographic page with a small control strip; also a digital human or MetaHuman-style character demo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
+@font-face{font-family:Label;font-weight:500;font-display:swap;src:url(./label-500.woff2) format('woff2')}@font-face{font-family:Label;font-weight:600;font-display:swap;src:url(./label-600.woff2) format('woff2')}
 :root{color-scheme:dark;--ink:#f3efe6;--dim:#b9b4a8;--gap:clamp(12px,2vw,22px)}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0;background:#15120f;color:var(--ink);font:500 16px/1.3 "Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;overflow:hidden}
+html,body{height:100%;margin:0;background:#15120f;color:var(--ink);font:500 16px/1.3 Label,"Arial Narrow",Arial,sans-serif;overflow:hidden}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;opacity:0;transition:opacity .5s}
 canvas.on{opacity:1}canvas.held{cursor:grabbing}
 .foot{position:fixed;inset:auto 0 0 0;padding:64px var(--gap) var(--gap);background:linear-gradient(transparent,rgba(12,9,7,.72));display:flex;flex-wrap:wrap;gap:12px var(--gap);align-items:center;pointer-events:none}
@@ -26,7 +27,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
 #wait p{margin:0;font-size:21px}#wait i{display:block;width:min(320px,76vw);height:2px;background:rgba(243,239,230,.2)}#wait i::after{content:"";display:block;height:100%;width:calc(var(--p,0)*100%);background:var(--ink)}
 #wait small{font-size:15px;color:var(--dim)}[hidden]{display:none!important}
 @media(max-width:640px){h1{width:100%}label{flex:1 1 100%}input[type=range]{flex:1;width:auto}.foot button{flex:1}}
-</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&display=swap"></head><body>
+</style></head><body>
 <canvas id="view" aria-label="A bald man of 58 with a grey moustache in a dark wool jumper, standing on a quay"></canvas>
 <div id="wait" role="status"><p id="say">He is on his way</p><i id="bar"></i><small id="got">0 MB</small></div>
 <p id="ms" hidden><b id="num">0</b> ms<span id="how">a picture</span></p>

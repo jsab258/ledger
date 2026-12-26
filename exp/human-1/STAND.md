@@ -1,14 +1,21 @@
 # Where it stands
 
-Started 26 Dec 2026, 09:50 UTC. Clock at this entry: 11:26.
+Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 17:30 (the account's limit stopped the work from 13:30 to 16:34).
 
 **The three ways, on the same half face.** (1) Skin grown by code along the folding directions of the model's own expressions, lit live. (2) A free scan of a real head (Lee Perry-Smith) wrapped on: looked young, painted and coarse, and it would have been somebody's likeness; it was plain after a quarter of an hour. (3) Light computed offline (Cycles) and baked: truer shadows, but dead as soon as he turns; it is kept as the measure for the live light. **Chosen: way 1**, with the live light corrected until it matched way 3.
 
-**Stands:** head, skin, eyes, teeth, tongue; hair strand by strand (about 98,000 strands: side hair, moustache, brows, lashes, stubble, down); knitted jumper with ribbed collar and loose wool; our own British quayside in three lights; 25 movements solved in the face model's space.
+**Stands**
+- Bones: the chance head brought to the measures of a real broad man (`build/shape.py`), eyes 30 mm long and 8 mm open, set forward in their sockets.
+- Age as shape, not as scratches: bags, folds, jowls, temples, neck cords (`build/form.py`).
+- Skin, ears, lips, eyes, teeth, tongue; about 104,000 hairs one by one; knitted jumper with folds, ribbed collar and loose wool; our own British quayside in three lights.
+- 27 movements; he breathes, looks about, blinks unevenly, says his line with every sound in its place; wrinkles deepen, lashes turn with the lid, the neck muscle stands out when he turns.
+- The page: starts by itself, drag, distance, light, speech, milliseconds a picture. About 26 MB in all, 140,000 triangles without the hair.
+- First critic heard (12:52): his ten points are worked off.
 
-**Next:** eyes more alive, skin less marbled, moustache darker beneath; speech and life; the page; first critic.
+**Next:** two rounds of judges, the page brought up to date, the build tried once from nothing, the report.
 
 **Commands**
 
-    ./build.sh 4096                      # everything, from nothing, into dist/
-    HUMAN_OUT=dist node tools/shot.mjs jobs.json   # pictures without a graphics card
+    ./build.sh                                     # everything, from nothing, into dist/ (about ten minutes)
+    HUMAN_OUT=dist node tools/shot.mjs jobs.json   # pictures without a graphics card; jobs as in page/test.html
+    HUMAN_OUT=dist STEADY=1 node tools/page.mjs out 900 560   # opens the finished page as a visitor would

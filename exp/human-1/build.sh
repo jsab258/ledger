@@ -28,7 +28,7 @@ say "skin, mesh, light on him"; "$PY" assemble.py "$R"
 say hair; "$PY" hair.py
 for k in low-sun grey-shade street-lamp; do [ -f "$HUMAN_WORK/$k.npy" ] || { say "quayside, $k"; "$PY" quay.py $k; }; done
 say lights; "$PY" lights.py
-cp ../page/*.js ../page/*.html "$HUMAN_OUT/"
+cp ../page/*.js ../page/*.html ../page/label-* "$HUMAN_OUT/"
 # his voice for now: the stand-in line from the casting folder of this repository
 cp "$ROOT/../../production/casting/voices-2026-09-26/ron-kirby/speaking-line.wav" "$HUMAN_OUT/line.wav" 2>/dev/null || echo "no voice file found: he will move his lips in silence"
 say "done: $(du -cb "$HUMAN_OUT"/* | tail -1 | cut -f1) bytes in $HUMAN_OUT"
