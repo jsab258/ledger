@@ -75,6 +75,16 @@
    "why": "who minds a place that has no keeper in points.json (none now)"
   },
   {
+   "key": "full_rooms",
+   "value": ["caff"],
+   "why": "kinds of room where two or more people make a crowd by day, chosen here"
+  },
+  {
+   "key": "no_store_kinds",
+   "value": ["gate", "dock", "landing", "chapel", "ruin"],
+   "why": "kinds of place among the stores that nobody breaks into for goods, chosen here"
+  },
+  {
    "key": "stores",
    "value": [
     "dents_warehouses",

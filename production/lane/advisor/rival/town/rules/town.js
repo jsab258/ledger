@@ -42,7 +42,7 @@ function settleFresh(W, D) { let k = 0; while (W.fresh.length && k++ < 20) { Obj
 export function next(W, D) {
   for (let guard = 0; guard < 200000; guard++) {
     if (W.ask) return W.ask; if (W.over) return null; const ev = R.nextEvent(W), t = Math.min(ev ? ev.at : 1e12, W.me.until); if (t >= END) { R.setNow(W, END); W.over = true; for (const m of EXTRA) m.last?.(W, D); return null; }
-    if (ev && ev.at <= W.me.until) { R.takeEvent(W); R.setNow(W, Math.max(W.now, ev.at)); Me.arrive(W); const f = RUN[ev.run]; if (!f) throw new Error('no rule for ' + ev.run); f(W, D, ev.a); settleFresh(W, D); continue; }
+    if (ev && ev.at <= W.me.until) { R.takeEvent(W); R.setNow(W, Math.max(W.now, ev.at)); Me.arrive(W); const f = RUN[ev.run]; if (!f) throw new Error('no rule for ' + ev.run); f(W, D, ev.a); settleFresh(W, D); W.watch?.(W); continue; }
     R.setNow(W, Math.max(W.now, W.me.until)); Me.arrive(W); const s = Me.nextStep(W);
     if (s) { const m = s.must ? null : pressed(W, D, s); if (m) { R.use(W, 'me.breaksoff'); Me.clearSteps(W); Me.steps(W, [{ go: m.place, must: true }, { run: 'heads.hold', a: { at: m.at } }]); continue; } if (s.go) { const w = s.how || W.me.lift ? 0 : Me.fetch(W, D, s.go); if (w) { Me.stay(W, w, 'waits for the car'); Me.brought(W); Me.first(W, s); } else Me.go(W, D, s.go, s.how); } else if (s.stay != null) Me.stay(W, s.stay, s.why); else if (s.run) { RUN[s.run](W, D, s.a ?? {}); settleFresh(W, D); } continue; }
     if (W.me.plan) { RUN[W.me.plan.do](W, D); if (W.me.until > W.now || W.me.steps.length || W.ask) continue; if (W.me.plan) { const n = R.nextEvent(W); if (n && n.at <= W.now) continue; } }

@@ -1,0 +1,21 @@
+// Does the truth program see a lie? node check/planted.mjs: twelve lies, one to a life, each put in on the tenth day, and each must be found.
+import { loadTown } from '../load.mjs'; import { truth } from './truth.mjs';
+import { where, keep } from '../rules/people.js'; import { note, promise } from '../rules/record.js'; import { learn, deed } from '../rules/memory.js'; import { set } from '../rules/me.js';
+const D = loadTown(), me = D.roles.me, base = { r: 'plant', k: 'plant', b: ['row:number:meal'] }, far = (at) => D.ids.map((p) => D.people[p].home).concat(Object.keys(D.place)).find((a) => D.place[a]?.xy && D.place[at]?.xy && Math.hypot(D.place[a].xy[0] - D.place[at].xy[0], D.place[a].xy[1] - D.place[at].xy[1]) > 300);
+const someone = (W, n = 0) => D.ids.filter((p) => p !== me && where(W, D, p).at && !where(W, D, p).kept && !W.along[p])[n], mine = (W) => Object.keys(W.deeds).find((d) => W.deeds[d].by === me) ?? deed(W, { k: 'window', by: me, on: null, at: D.roles.rank_home, sev: 0.3, lvl: 1, e: base.b[0] });
+const LIES = {
+  'named where he was not': (W) => { const p = someone(W); note(W, { ...base, who: p, at: far(where(W, D, p).at) }); },
+  'in two places': (W) => { const p = someone(W), at = where(W, D, p).at; note(W, { ...base, who: p, at }); keep(W, D, p, at, 0, 'x'); W.kept[p].at(-1).at = far(at); W.kept[p].at(-1).from = W.now; W.kept[p].at(-1).to = W.now + 30; note(W, { ...base, k: 'plant2', who: p, at: far(at) }); },
+  'told by one who did not know': (W) => { const d = mine(W), p = D.ids.filter((q) => q !== me && !(W.holds[q] ?? []).some((h) => h.d === d)); learn(W, D, p[0], { d, how: 'told', from: p[1], at: null, sure: 1, who: 4 }); },
+  'saw it from too far': (W) => { const x = W.deeds[mine(W)], p = D.ids.find((q) => q !== me && where(W, D, q).at && D.place[where(W, D, q).at].xy && Math.hypot(D.place[where(W, D, q).at].xy[0] - D.place[x.at].xy[0], D.place[where(W, D, q).at].xy[1] - D.place[x.at].xy[1]) > 200 && !(W.holds[q] ?? []).some((h) => h.d === x.id)); learn(W, D, p, { d: x.id, how: 'saw', from: p, at: where(W, D, p).at, sure: 1, who: 4 }); },
+  'acts on what he does not hold': (W) => { const d = mine(W), p = D.ids.find((q) => q !== me && W.deeds[d].on !== q && !(W.holds[q] ?? []).some((h) => h.d === d)); note(W, { ...base, who: p, at: null, n: { deed: d } }); },
+  'the entry says one sum and moves another': (W) => { note(W, { ...base, who: me, n: { pence: 500, pay: [['tin', 'town', 300]] } }); W.money.tin -= 300; W.money.town += 300; },
+  'the purse and the record disagree': (W) => { W.money.tin += 100; W.money.town -= 100; },
+  'set for an hour and nothing came': (W) => { const p = someone(W); promise(W, { at: W.now + 600, what: 'plant', who: p, run: 'people.nothing', from: base.b[0] }); W.agenda = W.agenda.filter((e) => e.run !== 'people.nothing'); },
+  'no cause': (W) => { note(W, { ...base, who: me, b: [] }); },
+  'a cause that is nowhere': (W) => { note(W, { ...base, who: me, b: ['12.nothing.nobody.'] }); },
+  'a gap in his hours': (W) => { W.me.segs.push({ a: W.me.until + 20, b: W.me.until + 40, at: W.me.segs.at(-1).at ?? W.me.segs.at(-1).to, why: 'x' }); set(W, 'until', W.me.until + 40); },
+  'the dead act': (W) => { const p = someone(W, 5); W.dead[p] = { m: W.now - 500, by: null, e: base.b[0], d: null, at: where(W, D, p).at }; note(W, { ...base, who: p, at: null }); },
+};
+let miss = 0; for (const [k, f] of Object.entries(LIES)) { let done = false; const r = truth(D, 3, 'ordinary', { where, max: 2, plant: (W) => { if (done || W.now < 10 * 1440 + 700 || W.ask) return; done = true; f(W); } }), ok = done && !!r.bad[k]; if (!ok) miss++; console.log(`${ok ? 'found ' : 'MISSED'} ${k}: ${r.bad[k]?.ex[0] ?? Object.keys(r.bad).join(', ')}`.slice(0, 190)); }
+console.log(`${Object.keys(LIES).length - miss} of ${Object.keys(LIES).length} planted lies found`); process.exit(miss ? 1 : 0);

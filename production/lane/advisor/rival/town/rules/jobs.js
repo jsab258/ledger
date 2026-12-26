@@ -4,7 +4,7 @@
 // Owns: jobs.
 import { DAY, dayOf } from './time.js';
 import { note, use, chance } from './record.js';
-import { alive } from './people.js';
+import { alive, where } from './people.js';
 import * as Me from './me.js';
 export const start = (W) => { W.jobs = { list: {}, last: -1e9, ways: {}, same: {} }; };
 // offered, taken, declined, open, done, failed
@@ -13,5 +13,5 @@ export function way(W, c, g, n) { if (!g || !c.job) return; W.jobs.ways[g] = (W.
 // no more than one job on the go, none of the same kind within fifteen hours of the last, and one offer a day at most
 export const free = (W, c) => !c.job || (!Object.values(W.jobs.list).some((j) => ['offered', 'taken'].includes(j.state)) && W.now - W.jobs.last > 22 * 60 && !(W.now - (W.jobs.same[c.k] ?? -1e9) < 15 * 60));
 // a man goes in his place: he does it by his own nerve and tongue, for half of what it brings, and somebody else now knows
-export function byMan(W, D, c, p, x) { const t = D.people[p].temper, ok = chance(W, `job|${c.id}|${p}`) < 0.3 + 0.35 * t.nerve + 0.2 * (1 - t.mouth), e = note(W, { r: 'jobs.byman', k: 'stood.in', who: p, to: null, at: x.at, n: { how: 'does it', ok, job: c.job }, settles: x.due, b: x.b, v: 2 }); use(W, 'jobs.byman'); mark(W, c, ok ? 'done' : 'failed', e, { step: 'by another' }); return [ok, e]; }
+export function byMan(W, D, c, p, x) { const t = D.people[p].temper, at = where(W, D, p).at, ok = at === x.at && chance(W, `job|${c.id}|${p}`) < 0.3 + 0.35 * t.nerve + 0.2 * (1 - t.mouth), e = note(W, { r: 'jobs.byman', k: 'stood.in', who: p, to: null, at, n: { how: 'does it', ok, job: c.job, place: x.at }, settles: x.due, b: x.b, v: 2 }); use(W, 'jobs.byman'); mark(W, c, ok ? 'done' : 'failed', e, { step: 'by another' }); return [ok, e]; }
 export { DAY, dayOf, alive, Me };

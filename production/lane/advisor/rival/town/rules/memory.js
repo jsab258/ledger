@@ -16,8 +16,8 @@ const KEEP = ['d', 'how', 'from', 'at', 'm', 'sure', 'who', 'hop'];
 // a person comes to hold something, or to hold it better. What he had before stays as the way he came to it.
 export function learn(W, D, p, h) {
   if (!alive(W, p) && p !== D.roles.me) return null; const l = (W.holds[p] ??= []), old = l.find((x) => x.d === h.d); h = { ...h, m: W.now, sure: Math.round(clamp(h.sure) * 100) / 100, hop: h.hop ?? 0 };
-  if (old) { if (h.who <= old.who && h.sure <= old.sure + 0.05) return null; const was = Object.fromEntries(KEEP.map((k) => [k, old[k]])); (old.was ??= []).push(was); if (old.was.length > 3) old.was.shift(); const better = h.who > old.who; if (better) Object.assign(old, h, { sure: Math.max(h.sure, old.sure * 0.9) }); else old.sure = Math.min(0.95, Math.max(old.sure, h.sure) + 0.03); if (better) W.fresh.push([p, h.d]); use(W, 'memory.weighed'); return old; }
-  l.push(h); W.fresh.push([p, h.d]); use(W, 'memory.hold'); use(W, 'memory.' + h.how); return h;
+  if (old) { if (h.who <= old.who && h.sure <= old.sure + 0.05) return null; const was = Object.fromEntries(KEEP.map((k) => [k, old[k]])); (old.was ??= []).push(was); if (old.was.length > 3) old.was.shift(); const better = h.who > old.who; if (better) Object.assign(old, h, { sure: Math.max(h.sure, old.sure * 0.9) }); else old.sure = Math.min(0.95, Math.max(old.sure, h.sure) + 0.03); if (better) W.fresh.push([p, h.d]); use(W, 'memory.weighed'); W.learned?.(p, old); return old; }
+  l.push(h); W.fresh.push([p, h.d]); use(W, 'memory.hold'); use(W, 'memory.' + h.how); W.learned?.(p, h); return h;
 }
 export const takeFresh = (W) => W.fresh.splice(0);
 // how far off, in the light and weather of the moment, a figure still reads as something
@@ -43,7 +43,7 @@ export function perceive(W, D, id, o = {}) {
 }
 export const RUN = { 'memory.street': (W, D, a) => { const x = W.deeds[a.d]; if (!x) return; let best = null, bd = 1e9; for (const p of D.ids) { const w = where(W, D, p); if (!w.at || p === x.by || x.men.includes(p) || asleep(W, D, p) || has(W, p, a.d) || !alive(W, p)) continue; const d = metres(D, w.at, x.at) * (D.roles.officers.includes(p) ? 0.5 : 1); if (d < bd) { bd = d; best = p; } } if (best && bd <= 160) { const e = note(W, { r: 'memory.street', k: 'street.tells', to: best, at: where(W, D, best).at, n: { deed: a.d }, b: [x.e], v: 0 }); learn(W, D, best, { d: a.d, how: 'told', from: 'street', at: where(W, D, best).at, sure: a.sure, who: a.who === 3 && x.by === D.roles.me && W.name?.rung >= 2 ? 4 : a.who, hop: 1, e }); } },
   // an unseen deed is found by whoever's round brings him there next
-  'memory.find': (W, D, a) => { const x = W.deeds[a.d], t = W.traces[a.d]; if (!x || !t || t.done) return; const w = where(W, D, a.who); if (w.at !== x.at || !alive(W, a.who)) { trace(W, D, a.d); return; } t.done = W.now; const e = note(W, { r: 'memory.find', k: 'found', who: a.who, at: x.at, n: { deed: a.d }, b: [x.e], v: 1 }); learn(W, D, a.who, { d: a.d, how: 'found', from: a.who, at: x.at, sure: 0.6, who: x.mark ? 2 : 0, e }); if (x.on && x.on !== a.who) { x.toldOwner = false; } use(W, 'memory.find'); },
+  'memory.find': (W, D, a) => { const x = W.deeds[a.d], t = W.traces[a.d]; if (!x || !t || t.done) return; const w = where(W, D, a.who); if (w.at !== x.at || !alive(W, a.who)) { trace(W, D, a.d); return; } t.done = W.now; const e = note(W, { r: 'memory.find', k: 'found', who: a.who, at: x.at, n: { deed: a.d }, b: [x.e], v: 1 }); learn(W, D, a.who, { d: a.d, how: 'found', from: a.who, at: x.at, sure: 0.6, who: x.mark ? 2 : 0, e }); if (x.on === D.roles.me) W.harmTold?.(W, D, a.who, a.d, e); use(W, 'memory.find'); },
   'memory.talk': (W, D) => { talk(W, D); plan(W, W.now + 30, 'memory.talk', { key: 'talk' }); } };
 export const untrace = (W, id) => { if (W.traces[id]) W.traces[id].done = W.now; };
 // marks a deed carries, set by whoever finds them out, written only here

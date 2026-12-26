@@ -11,6 +11,8 @@ import { like, meet, refuses, stands } from './bonds.js';
 import * as M from './memory.js';
 import * as Me from './me.js';
 import * as C from './contest.js';
+// the rank thinks less of him from now on
+export const badName = (W) => { W.cab.name.push(W.now); };
 export const start = (W) => { W.cab = { last: null, day: -1, n: 0, name: [], plates: [], done: {}, word: 1, took: 0 }; };
 const WAIT = { night_deep: 45, dawn_shift: 14, early: 12, busy_am: 7, morning: 14, busy_noon: 9, afternoon: 14, busy_pm: 7, evening: 12, late: 16 };
 export const demand = (W, D) => { const w = weather(D, W.seed, W.now); return clamp((W.cab.word ?? 1) * (w === 'rain' ? 1.4 : w === 'drizzle' ? 1.15 : 1) * (D.cal[Math.min(48, dayOf(W.now))].recurring.includes('market_thursday') ? 1.15 : 1) * (W.today?.demand ?? 1) * busyNow(W), 0.3, 2.2); };
@@ -36,7 +38,7 @@ export const RUN = {
     const ask = W.ask0(a.wrinkle, a, e, pence); if (ask) put(W, ask); else Me.steps(W, [{ run: 'fares.paid', a: { ...a, pence, e } }]); void go; },
   'fares.paid': (W, D, a) => { const me = D.roles.me; if (a.nopay) return; const tip = a.tip ?? 0, w = wetness(D, W.seed, W.now); const e = move(W, { r: 'fares.paid', k: 'paid', who: me, to: a.who, at: W.me.where.at, n: { pence: a.pence + tip, tip: tip || undefined }, b: [a.e], v: 0 }, [[a.who ? 'p:' + a.who : 'town', 'pocket', a.pence + tip]]); W.cab.took += a.pence + tip; if (a.who) like(W, a.who, a.rough ? -0.03 : 0.02, e); if (a.rough || (w > 0.7 && chance(W, `skid|${W.now}`) < 0.03)) { W.cab.name.push(W.now); use(W, 'fares.drivingname'); } Me.learnBy(W, 'wheel', 0.002);
     // people talk in cabs: he hears one thing the rider holds, and the rider reads the state of him
-    if (a.who && a.talk) { const h = (W.holds[a.who] ?? []).filter((q) => !M.has(W, me, q.d) && q.how !== 'did' && W.now - W.deeds[q.d].m < 7 * DAY && !q.hush).sort((x, y) => W.deeds[y.d].sev - W.deeds[x.d].sev || (x.d < y.d ? -1 : 1))[0]; if (h && D.people[a.who].temper.mouth >= 0.3) { const t = note(W, { r: 'fares.talk', k: 'tells.him', who: a.who, to: me, at: W.me.where.at, n: { deed: h.d }, knows: [h.d], b: [a.e], v: 1 }); M.learn(W, D, me, { d: h.d, how: 'told', from: a.who, at: W.me.where.at, sure: h.sure * 0.85, who: h.who, hop: h.hop + 1, e: t }); use(W, 'fares.talk'); } } },
+    if (a.who && a.talk) { const h = (W.holds[a.who] ?? []).filter((q) => !M.has(W, me, q.d) && q.how !== 'did' && W.now - W.deeds[q.d].m < 7 * DAY && !q.hush).sort((x, y) => W.deeds[y.d].sev - W.deeds[x.d].sev || (x.d < y.d ? -1 : 1))[0]; if (h && D.people[a.who].temper.mouth >= 0.3) { const t = note(W, { r: 'fares.talk', k: 'tells.him', who: a.who, to: me, at: where(W, D, a.who).at, n: { deed: h.d }, knows: [h.d], b: [a.e], v: 1 }); M.learn(W, D, me, { d: h.d, how: 'told', from: a.who, at: W.me.where.at, sure: h.sure * 0.85, who: h.who, hop: h.hop + 1, e: t }); use(W, 'fares.talk'); } } },
   'fares.next': next,
 };
 // the wrinkle's question, when it holds one
@@ -59,7 +61,7 @@ export const ANSWER = { fare: (W, D, ask, o, b) => { const me = D.roles.me, a = 
   if (ask.w === 'talker') a.talk = o.id === 'let them talk'; if (ask.w === 'face') { if (a.who) { like(W, a.who, o.id === 'give his name' ? 0.02 : -0.02, a.e); a.talk = o.id === 'give his name'; } }
   Me.steps(W, [...more, { run: 'fares.paid', a }]); } };
 export const OFFERS = [(W, D) => { if (W.me.nocar || !W.cab) return []; const nxt = W.nextWord(W), slack = Math.min(180, nxt - W.now - 25), x = minOf(W.now); if (slack < 40 || (x > 60 && x < 330)) return []; return [{ id: 'work the rank', do: 'fares.work', a: { until: W.now + slack }, f: { mins: slack, gain: Math.round(slack * 4.2 * demand(W, D) * (x >= 1320 || x < 360 ? 0.8 : 1)), tag: 'work' } }]; }];
-export const DO = { 'fares.work': (W, D, a, b) => { const e = note(W, { r: 'fares.work', k: 'works', who: D.roles.me, at: D.roles.rank_home, n: { until: a.until }, b: [b], v: 0 }); Me.steps(W, [{ go: W.me.carAt }, { run: 'fares.begin', a: { until: a.until, e } }]); } };
+export const DO = { 'fares.work': (W, D, a, b) => { const e = note(W, { r: 'fares.work', k: 'works', who: D.roles.me, at: W.me.where.at, n: { until: a.until, place: W.me.carAt }, b: [b], v: 0 }); Me.steps(W, [{ go: W.me.carAt }, { run: 'fares.begin', a: { until: a.until, e } }]); } };
 RUN['fares.begin'] = (W, D, a) => { Me.set(W, 'plan', { do: 'fares.next', until: a.until, e: a.e }); };
 export const settleDay = (W, D) => { const bad = W.cab.name.filter((m) => W.now - m < 7 * DAY).length, r = D.ids.reduce((s, p) => s + W.regard[p], 0) / D.ids.length; W.cab.word = clamp(1 + (r - 0.3) * 0.8 - bad * 0.05, 0.6, 1.3); W.cab.name = W.cab.name.filter((m) => W.now - m < 7 * DAY); use(W, 'fares.word'); };
 export const onHand = onHim; export { hhmm, isDark, spend, stands };

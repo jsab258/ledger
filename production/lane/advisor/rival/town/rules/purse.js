@@ -11,7 +11,7 @@ export function move(W, e, pays) { pays = pays.filter((p) => p[2] > 0).map(([a, 
 export const onHim = (W) => W.money.pocket + W.money.dirty;
 export const worth = (W) => MINE.reduce((s, k) => s + W.money[k], 0);
 // what he pays out of: night money first for small things nobody asks about, lawful money for what leaves paper
-export function out(W, pence, to, how = {}) { const clean = how.clean, order = clean ? ['pocket', ...(how.office ? ['tin'] : [])] : pence > 2000 && !how.dirty ? ['pocket', 'dirty', ...(how.office ? ['tin', 'night'] : [])] : ['dirty', 'pocket', ...(how.office ? ['night', 'tin'] : [])]; const pays = []; let left = pence; for (const a of order) { const x = Math.min(left, W.money[a]); if (x > 0) { pays.push([a, to, x]); left -= x; } } return left > 0 ? null : pays; }
+export function out(W, pence, to, how = {}) { const clean = how.clean, order = clean ? ['pocket', ...(how.office ? ['tin'] : [])] : pence > 2000 && !how.dirty ? ['pocket', 'dirty', ...(how.office ? ['tin', 'night'] : [])] : ['dirty', 'pocket', ...(how.office ? ['night', 'tin'] : [])]; if (how.bank) order.push('bank'); const pays = []; let left = pence; for (const a of order) { const x = Math.min(left, W.money[a]); if (x > 0) { pays.push([a, to, x]); left -= x; } } return left > 0 ? null : pays; }
 export const spend = (W, e, pence, to, how) => { const p = out(W, pence, to, how); return p ? move(W, e, p) : null; };
 // one ledger for what is owed, either way: money or a favour
 export function owe(W, d) { const id = `debt.${d.who}.${d.to}.${d.what}.${Math.round(W.now)}`; W.debts.push({ id, who: d.who, to: d.to, what: d.what, pence: d.pence ?? 0, why: d.why, from: d.from, open: true, m: W.now }); use(W, 'purse.debt'); return id; }

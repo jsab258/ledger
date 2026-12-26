@@ -52,4 +52,5 @@ export function until(D, p, place, m) { const l = D.day[p][wday(m)], x = minOf(m
 // at his side: from the place they are both in, for some hours; then he goes his own way from wherever they stand
 export function join(W, D, p, until) { const w = where(W, D, p); if (w.at !== W.me.where.at || !w.at || w.kept || !clear(W, p, W.now, until)) return false; recall(W, p); W.along[p] = { from: W.now, to: until }; use(W, 'people.beside'); return true; }
 export function part(W, D, p, at = W.me.where.at) { const s = W.along[p]; if (!s) return; delete W.along[p]; if (at) put(W, p, { leave: W.now, from: W.now, to: W.now, at, why: 'parts from him' }); }
+export const longer = (W, p, m) => { const x = W.along[p]; if (x) x.to = Math.max(x.to, m); };
 export const sided = (W) => Object.keys(W.along).filter((p) => W.along[p].to > W.now);

@@ -1,4 +1,5 @@
 { "why": "What can be owned besides cars. Prices and takes from BLUEPRINT-02 2.7.9 (economy pass 4b): a business costs a year of its owner's take; a share costs its fraction. Weekly takings from EC-04. Businesses elsewhere (2.17.6) and troubles (2.7.12) are rows written here, with their reason. shift_from_day: the shift manager asks first (card S20, days 14 to 17), then he may send the cars unasked; lot_days: a lot of six cars has one worth having about once a week.",
+  "no_nominee": ["caff"],
   "whole": { "tea_room": 700000, "ironmonger": 820000, "laveracks": 990000, "launderette": 1060000, "grocer": 1070000, "newsagent": 1080000, "caff": 1170000, "chip_shop": 1380000, "ritas": 1640000 },
   "week": { "caff": 75000, "chip_shop": 90000 },
   "share": 0.1, "front_wash": 6000, "loan_weeks": 4, "loan_max": 200000, "loan_rate": 0.1875, "let_rent": 3000, "policy": 1200, "shift_from_day": 18, "lot_days": 6,
