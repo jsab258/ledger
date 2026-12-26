@@ -1,6 +1,6 @@
 # Which account does what
 
-**27 December, 00:35: order and dates of the experiments stand in ADVISOR-COMMITMENTS.md (entry of that time) and on the Meridian page; where this file says otherwise, they hold.**
+**27 December, 00:21: order and dates of the experiments stand in ADVISOR-COMMITMENTS.md (entry of that time) and on the Meridian page; where this file says otherwise, they hold.**
 
 26 December 2026, 18:05, on his word of 17:59. Principle: the main account does what needs his PC (graphics card, game window, voices, the build he plays); the Mac does rules and text; the cloud makes single things that are judged by pictures. Kept current by the advisor.
 

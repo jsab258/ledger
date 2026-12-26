@@ -1,6 +1,6 @@
 # What the results of this week change in the plan
 
-**27 December, 00:35: order and dates of the experiments stand in ADVISOR-COMMITMENTS.md (entry of that time) and on the Meridian page; where this file says otherwise, they hold.**
+**27 December, 00:21: order and dates of the experiments stand in ADVISOR-COMMITMENTS.md (entry of that time) and on the Meridian page; where this file says otherwise, they hold.**
 
 26 December 2026, 14:10, on his word "The results of all theseone shots and big session probably change the plan. Need you to think along" (14:02). Written before the results are in, so that nobody bends the meaning afterwards.
 
