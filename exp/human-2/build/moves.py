@@ -1,0 +1,114 @@
+"""The movements: CMU recordings carried over to the docker's skeleton, feet held where they stand.
+usage: moves.py  -> work/moves.npz  (every clip at 60 a second: the model's numbers per frame)"""
+import numpy as np, os, sys, time
+from scipy.spatial.transform import Rotation as Rot
+from scipy.ndimage import gaussian_filter1d as gf
+import body, bvh
+from body import qmul, qrot, qinv, euler_q, WORK
+CMU = os.environ.get('HUMAN_CMU', os.path.join(WORK, 'src', 'bvh'))
+SOLE = .028                                               # the boots lift him by this much (metres)
+
+def docker():
+    """the build: broad, a little belly; 5 feet 9 barefoot"""
+    i = np.zeros(45); i[0], i[1], i[2] = .55, -1.5, .60; return i
+SCALE = {'scale_shoulder_width': .25, 'scale_uplegs': .10, 'scale_lowlegs': .10, 'scale_neck_length': .10}
+FINGERS = dict(index=(.30, .42, .25), middle=(.38, .50, .30), ring=(.45, .55, .32), pinky=(.50, .55, .35))   # hanging, half closed
+
+class Rig:
+    def __init__(s, B):
+        s.B = B; r = np.load(os.path.join(body.SRC, 'mhr', 'rig.npz')); s.steps = np.split(r['fk_indices'], np.cumsum(r['fk_sizes'])[:-1], 1); s.PT = B.PT.toarray()[:, :204]
+    def fk(s, th):
+        """a stack of model numbers -> places (cm) and turns of all joints"""
+        q = (th @ s.PT.T).reshape(len(th), -1, 7); t = q[..., :3] + s.B.off; r = qmul(np.broadcast_to(s.B.pre, q.shape[:2] + (4,)), euler_q(q[..., 3:6])); k = np.exp2(q[..., 6:])
+        for st in s.steps:
+            c, p = st; tp, rp, kp = t[:, p], r[:, p], k[:, p]; t2 = tp + kp * qrot(rp, t[:, c]); r2 = qmul(rp, r[:, c]); k2 = kp * k[:, c]; t, r, k = t.copy(), r.copy(), k.copy(); t[:, c], r[:, c], k[:, c] = t2, r2, k2
+        return t, r / np.linalg.norm(r, axis=-1, keepdims=True)
+
+def qlog(q):
+    q = np.where(q[..., 3:] < 0, -q, q); n = np.linalg.norm(q[..., :3], axis=-1, keepdims=True); return q[..., :3] * np.where(n < 1e-8, 2., 2 * np.arctan2(n, q[..., 3:]) / np.maximum(n, 1e-12))
+
+ACT = [f'root_{a}' for a in ('tx', 'ty', 'tz', 'rx', 'ry', 'rz')] + ['spine_twist0', 'spine_lean0', 'spine_bend0', 'spine_twist1', 'spine_lean1', 'spine_bend1', 'neck_twist', 'neck_lean', 'neck_bend', 'head_twist', 'head_lean', 'head_bend']
+for d in 'lr': ACT += [f'{d}_{a}' for a in ('clavicle_rx', 'clavicle_ry', 'clavicle_rz', 'uparm_twist', 'uparm_ry', 'uparm_rz', 'elbow_bend', 'lowarm_twist', 'wrist_ry', 'wrist_rz', 'upleg_twist', 'upleg_ry', 'upleg_rz', 'knee_bend', 'lowleg_twist', 'foot_bend', 'foot_lean0', 'foot_lean1', 'ball_bend')]
+# our joint, theirs, how much it counts
+MAP = [('root', 'Hips', .8), ('c_spine3', 'Spine1', 1.), ('c_neck', 'Neck', .25), ('c_head', 'Head', .8)]
+for d, D in (('l', 'Left'), ('r', 'Right')): MAP += [(f'{d}_clavicle', D + 'Shoulder', .35), (f'{d}_uparm', D + 'Arm', 1.), (f'{d}_lowarm', D + 'ForeArm', 1.), (f'{d}_wrist', D + 'Hand', .5), (f'{d}_upleg', D + 'UpLeg', .6), (f'{d}_lowleg', D + 'Leg', .6), (f'{d}_foot', D + 'Foot', 1.), (f'{d}_ball', D + 'ToeBase', .3)]
+
+class Fit:
+    def __init__(s):
+        s.B = body.Body(); s.R = Rig(s.B); s.th0 = np.zeros(204)
+        for k, a in SCALE.items(): s.th0[s.B.P[k]] = a
+        for d in 'lr':
+            for f, c in FINGERS.items():
+                for j, a in enumerate(c): s.th0[s.B.P[f'{d}_{f}{j + 1}_rz']] = a
+            s.th0[s.B.P[f'{d}_thumb2_rz']] = .15; s.th0[s.B.P[f'{d}_thumb3_rz']] = .2
+        s.act = np.array([s.B.P[a] for a in ACT]); s.j = np.array([s.B.J[a] for a, _, _ in MAP]); s.w = np.array([w for *_, w in MAP]); s.lim = [(k, *s.B.lim[a]) for k, a in enumerate(ACT) if a in s.B.lim]
+        t, q = s.R.fk(s.th0[None]); s.t0, s.q0 = t[0], q[0]; s.rest = s.B.rest(docker())
+        v, T, Q, _ = s.B.pose(s.rest, s.th0); s.floor = v[:, 1].min(); s.v0 = v; s.T0 = T
+        # heel and ball as points carried by the foot
+        J = s.B.J; s.heel = {}; s.tip = {}
+        for d in 'lr':
+            f = J[f'{d}_foot']; b = J[f'{d}_ball']; m = np.abs(v[:, 0] - T[f, 0]) < .08; low = v[m & (v[:, 1] < s.floor + .03)]; h = np.array([T[f, 0], s.floor, low[:, 2].min() + .02]); s.heel[d] = qrot(qinv(Q[f]), h - T[f]) * 100; s.tip[d] = qrot(qinv(Q[f]), np.array([T[b, 0], s.floor, T[b, 2]]) - T[f]) * 100
+    def solve(s, th, turn, points, it=4, reg=None, lam=1e-3):
+        """turn: (turns wanted for MAP joints, weights); points: list of (joint, offset, place wanted cm, weight)"""
+        x = th[s.act].copy(); n = len(x); e = 1e-4
+        for _ in range(it):
+            X = np.broadcast_to(x, (n + 1, n)).copy(); X[np.arange(n) + 1, np.arange(n)] += e; TH = np.broadcast_to(th, (n + 1, 204)).copy(); TH[:, s.act] = X; t, q = s.R.fk(TH); r = []
+            if turn is not None: r.append((qlog(qmul(np.broadcast_to(qinv(turn[0]), (n + 1,) + turn[0].shape), q[:, s.j])) * turn[1][:, None]).reshape(n + 1, -1))
+            for j, o, p, w in points: r.append((t[:, j] + qrot(q[:, j], np.broadcast_to(o, (n + 1, 3))) - p) * w / 10)
+            r = np.concatenate(r, 1); Jm = (r[1:] - r[0]).T / e; A = Jm.T @ Jm; g = Jm.T @ r[0]; D = np.full(n, lam); D[:3] = 1e-6
+            if reg is not None: A = A + np.diag(reg[1]); g = g + reg[1] * (x - reg[0])
+            for k, a, b in s.lim:
+                if x[k] < a: A[k, k] += .5; g[k] += .5 * (x[k] - a)
+                if x[k] > b: A[k, k] += .5; g[k] += .5 * (x[k] - b)
+            x = x - np.linalg.solve(A + np.diag(D), g)
+        th = th.copy(); th[s.act] = x; return th
+    def tpose(s, c):
+        """our skeleton stood like the recording's own first shape (arms level)"""
+        J, C = s.B.J, c.J; pts = []; P = s.t0
+        for d, D in (('l', 'Left'), ('r', 'Right')):
+            a, e, w = J[f'{d}_uparm'], J[f'{d}_lowarm'], J[f'{d}_wrist']; u = lambda x: x / np.linalg.norm(x)
+            d1 = u(c.rest[C[D + 'ForeArm']] - c.rest[C[D + 'Arm']]); d2 = u(c.rest[C[D + 'Hand']] - c.rest[C[D + 'ForeArm']]); E = P[a] + d1 * np.linalg.norm(P[e] - P[a]); pts += [(e, np.zeros(3), E, 1.), (w, np.zeros(3), E + d2 * np.linalg.norm(P[w] - P[e]), 1.)]
+            h, k, f = J[f'{d}_upleg'], J[f'{d}_lowleg'], J[f'{d}_foot']; d1 = u(c.rest[C[D + 'Leg']] - c.rest[C[D + 'UpLeg']]); d2 = u(c.rest[C[D + 'Foot']] - c.rest[C[D + 'Leg']]); K = P[h] + d1 * np.linalg.norm(P[k] - P[h]); pts += [(k, np.zeros(3), K, 1.), (f, np.zeros(3), K + d2 * np.linalg.norm(P[f] - P[k]), 1.)]
+        turn = (s.q0[s.j], np.array([.6 if a in ('root', 'c_spine3', 'c_neck', 'c_head') else .6 if 'foot' in a or 'ball' in a else .25 if 'clav' in a else .02 for a, *_ in MAP])); return s.solve(s.th0, turn, pts, it=14)
+    def clip(s, name, a, b, arms=0., log=print):
+        """seconds a..b of a recording"""
+        c = bvh.Clip(os.path.join(CMU, name + '.bvh')); f0, f1 = int(a * 60), min(int(b * 60), c.n - 1); X, R = c.X[f0:f1 + 1], c.R[f0:f1 + 1]; n = len(X); C = c.J; J = s.B.J; T = s.tpose(c); _, qT = s.R.fk(T[None]); qT = qT[0][s.j]
+        want = np.stack([qmul(Rot.from_matrix(R[:, C[t]]).as_quat(), np.broadcast_to(qT[k], (n, 4))) for k, (_, t, _) in enumerate(MAP)], 1)
+        leg = lambda P, h, k, f: np.linalg.norm(P[h] - P[k]) + np.linalg.norm(P[k] - P[f]); sc = leg(s.t0, J['l_upleg'], J['l_lowleg'], J['l_foot']) / 100 / leg(c.rest, C['LeftUpLeg'], C['LeftLeg'], C['LeftFoot']); X = X * sc
+        base = s.floor * 100; th = T
+        # first pass: turns only, with the hips where the recording has them, to learn where heel and ball travel on our own foot
+        W = s.w.copy(); h0 = np.median(np.minimum(X[:, C['LeftFoot'], 1], X[:, C['RightFoot'], 1])); drop = s.T0[J['l_foot'], 1] * 100 - h0 * 100
+        P = {}
+        for d, D in (('l', 'Left'), ('r', 'Right')):
+            k = [i for i, m in enumerate(MAP) if m[0] == f'{d}_foot'][0]; A = X[:, C[D + 'Foot']] * 100 + [0, drop, 0]; P[d] = (A + qrot(want[:, k], np.broadcast_to(s.heel[d], (n, 3))), A + qrot(want[:, k], np.broadcast_to(s.tip[d], (n, 3))), k)
+        lock = {}
+        for d in 'lr':
+            for q, who in ((0, 'heel'), (1, 'tip')):
+                p = gf(P[d][q], 1.0, axis=0); v = np.linalg.norm(np.gradient(p[:, [0, 2]], axis=0), axis=1) * 60; y = p[:, 1] - base; low = np.percentile(y, 8); on = (v < 32) & (y < low + (3.2 if who == 'tip' else 2.6)); on = np.convolve(on, np.ones(3), 'same') >= 2; w = np.zeros(n); q2 = p.copy(); i = 0
+                while i < n:
+                    if on[i]:
+                        j = i
+                        while j < n and on[j]: j += 1
+                        if j - i >= 5: m = p[i:j].mean(0); m[1] = base + 0; q2[i:j] = m; w[i:j] = 1
+                        i = j
+                    else: i += 1
+                w = gf(w, 1.6); q2 = np.where((w > .02)[:, None], q2, p); lock[d, who] = (q2, w, p, low)
+        # everything is solved looking along his own heading; heading and place on the ground are kept beside it
+        fw = R[:, C['Hips'], :, 2]; hd = gf(np.unwrap(np.arctan2(fw[:, 0], fw[:, 2])), 6.); hip = gf((X[:, C['LeftUpLeg']] + X[:, C['RightUpLeg']]) / 2, 1., axis=0) * 100 + [0, drop, 0]; go = np.stack([gf(hip[:, 0], 6.), 0 * hd, gf(hip[:, 2], 6.)], 1); qh = np.stack([0 * hd, np.sin(-hd / 2), 0 * hd, np.cos(-hd / 2)], 1); loc = lambda p: qrot(qh, p - go)
+        want = qmul(np.repeat(qh[:, None], want.shape[1], 1), want); hip = loc(hip); rise = s.t0[J['root'], 1] - (s.t0[J['l_upleg'], 1] + s.t0[J['r_upleg'], 1]) / 2
+        for k in lock: q2, w, p, low = lock[k]; lock[k] = (loc(q2), w, loc(p), low)
+        flat = {d: np.minimum(lock[d, 'heel'][1], lock[d, 'tip'][1]) for d in 'lr'}; out = np.zeros((n, 204)); prev = None; th = s.th0.copy()
+        for f in range(n):
+            pts = []; w = W.copy(); tw = want[f].copy()
+            for d in 'lr':
+                j = J[f'{d}_foot']; k = P[d][2]
+                if flat[d][f] > .02:                              # flat on the ground: only the heading is kept
+                    fd = qrot(tw[k], qrot(qinv(s.q0[j]), np.array([0, 0, 1.]))); yaw = np.arctan2(fd[0], fd[2]); qf = qmul(np.array([0, np.sin(yaw / 2), 0, np.cos(yaw / 2)]), s.q0[j]); e = qlog(qmul(qf, qinv(tw[k]))) * min(flat[d][f], 1); m = max(np.linalg.norm(e), 1e-9); tw[k] = qmul(np.r_[np.sin(m / 2) * e / m, np.cos(m / 2)], tw[k])
+                for who, o in (('heel', s.heel[d]), ('tip', s.tip[d])):
+                    q2, wl, p, low = lock[d, who]; free = np.array([p[f, 0], max(p[f, 1] - low, base), p[f, 2]]); pts.append((j, o, q2[f] * min(wl[f], 1) + free * (1 - min(wl[f], 1)), .8 + 5 * wl[f]))
+            pts.append((J['root'], np.zeros(3), hip[f] + [0, rise, 0], .25)); reg = None if prev is None else (prev, np.r_[np.zeros(3), np.full(len(s.act) - 3, 2e-3)]); th = s.solve(th, (tw, w), pts, it=25 if prev is None else 3, reg=reg); prev = th[s.act]; out[f] = th
+        out[:, s.act] = gf(out[:, s.act], 1.0, axis=0); t, q = s.R.fk(out); sl = []
+        for d in 'lr':
+            for who, o in (('heel', s.heel[d]), ('tip', s.tip[d])):
+                p = t[:, J[f'{d}_foot']] + qrot(q[:, J[f'{d}_foot']], np.broadcast_to(o, (n, 3))); on = lock[d, who][1] > .9; pw = qrot(qinv(qh), p) + go; v = np.linalg.norm(np.gradient(pw[:, [0, 2]], axis=0), axis=1) * 60; sl.append((v[on].mean() if on.any() else 0, (p[on, 1] - base).min() if on.any() else 0, (p[:, 1] - base).min()))
+        log(f'{name} {a}-{b}s: {n} frames, size {sc:.3f}; slip of held heel/ball in cm a second', np.round([x[0] for x in sl], 1), 'lowest cm', np.round([x[2] for x in sl], 1)); return out, np.c_[hd, go[:, 0] / 100, go[:, 2] / 100]
