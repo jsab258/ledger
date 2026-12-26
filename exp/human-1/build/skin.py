@@ -213,7 +213,7 @@ def relief(s, seed=5, log=print):
     ok = m * (1 - np.clip(lips * 1.5, 0, 1)) * (1 - ears) * (1 - sock)
     side = sstep(.80, .74, np.abs(s.u - .5) + .5)                                      # fade out behind the ears
     force = np.clip(np.clip(mag / .42, 0, 1.3) * (1 - .55 * bald) + .30 * neck, 0, 1.2) * ok * side
-    nose = s.grp('nose_region', 3); force *= (1 - .75 * nose) * (1 - .62 * s.bump(.5, .660, .022, .024)) * (1 - .86 * s.bump(.5, .437, .046, .024))
+    nose = s.grp('nose_region', 3); force *= (1 - .75 * nose) * (1 - .62 * s.bump(.5, .660, .022, .024)) * (1 - .86 * s.bump(.5, .437, .046, .024)) * (1 - .62 * B(.560, .440, .022, .032))
     def spread(cell_mm, k, Lm, Am, Wm, lip, wob, sd, pw=1.0):
         pts = _scatter(np.clip(force ** pw * k, 0, 1).astype(np.float64), cell_mm / md, sd, R); n = len(pts); r = np.random.default_rng(sd)
         f = force[pts[:, 1].astype(int), pts[:, 0].astype(int)]
@@ -268,7 +268,8 @@ def hair_zones(s):
     beard = np.clip(b + side_b, 0, 1)
     # moustache: from under the nose out past the corners of the mouth
     m = np.exp(-((ax - 16) / 17.5) ** 4) * sstep(234, 238, y) * sstep(259, 253, y + .28 * np.maximum(ax - 9, 0) + 1.2 * wob) * sstep(80, 100, z)
-    m = np.maximum(m, np.exp(-((ax - 30) / 6.8) ** 2 - ((y - 232.0) / 8.5) ** 2) * (z > 80)) * (1 - np.clip(s.grp('full_lips', .8) * 2, 0, 1)) * (1 - np.clip(s.grp('nose_region', .8) * 1.3 * (y > 255), 0, 1)); m *= 1 - .25 * np.exp(-(x / 2.2) ** 2)
+    m = np.maximum(m, np.exp(-((ax - 30) / 6.8) ** 2 - ((y - 232.0) / 8.5) ** 2) * (z > 80) * sstep(26.5, 29.5, ax + 1.2 * np.maximum(y - 233, 0))) * (1 - np.clip(s.grp('full_lips', .8) * 2, 0, 1)) * (1 - np.clip(s.grp('nose_region', .8) * 1.3 * (y > 255), 0, 1)); m *= 1 - .25 * np.exp(-(x / 2.2) ** 2)
+    dry = 1 - np.clip(blur((s.grp('mouth_sock', .3) + s.grp('inner_upper_lip', .3) + s.grp('inner_lower_lip', .3)).astype(np.float32), .8, s.md) * 4, 0, 1); beard = beard * dry; m = m * dry          # nothing grows inside the mouth
     return dict(wreath=wreath.astype(np.float32) * s.m, beard=beard.astype(np.float32) * s.m, tash=np.clip(m, 0, 1).astype(np.float32) * s.m)
 
 def colour(s, o, Z, seed=9, log=print):
@@ -290,7 +291,7 @@ def colour(s, o, Z, seed=9, log=print):
     # creases hold blood and shade, pores hold dirt
     cr = np.clip(o['col'], 0, 1.2); h += .13 * cr; me += .07 * cr; me += .26 * o['pore'] * (.4 + .6 * o['wide']); h += .10 * o['pore']
     # lips: thin skin, much blood, a little brown
-    part = np.exp(-((y - (233.6 - .0008 * s.Pf[..., 0] ** 2)) / 1.5) ** 2) * lips; h = h * (1 - lips) + lips * (.56 + .50 * part + .13 * N(2.4, 97, 2) + .08 * N(.9, 101, 2) + .20 * o['lipc']); me = me * (1 - .5 * lips) + lips * (.30 + .55 * part + .06 * N(3.1, 102, 2) + .10 * o['lipc'])
+    part = np.exp(-((y - (233.6 - .0008 * s.Pf[..., 0] ** 2)) / 1.5) ** 2) * lips; h = h * (1 - lips) + lips * (.47 + .55 * part + .13 * N(2.4, 97, 2) + .08 * N(.9, 101, 2) + .09 * o['lipc']); me = me * (1 - .5 * lips) + lips * (.35 + .55 * part + .06 * N(3.1, 102, 2) + .05 * o['lipc'])
     rim = np.exp(-(o['edge'] / 1.15) ** 4) * m; h = h * (1 - .8 * rim) + .8 * rim * .74; me = me * (1 - .85 * rim) + .85 * rim * .13; h += .5 * o['hole']; me += 1.9 * o['hole']
     h = h + .55 * o['sock']; h = np.clip(h, .05, 2.4); me = np.clip(me, .04, 3.2)
     base = np.array([.815, .690, .600], np.float32); c = base * np.exp(-(me[..., None] * MEL + h[..., None] * HEM))

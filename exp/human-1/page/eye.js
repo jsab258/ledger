@@ -14,7 +14,7 @@ void main(){ mat3 Hd=mat3(uHead); vec3 V=normalize(uEye-vP)*Hd; vec3 d=normalize
  // the iris, seen through the dome
  float rl=length(pl-uGz*dot(pl,uGz)); vec3 T=refract(-V,n,1./1.336); float z0=dot(pl,uGz),zi=uIris.w; float tt=(zi-z0)/min(dot(T,uGz),-.05); vec3 h=pl+T*tt; vec2 xy=vec2(dot(h,X),dot(h,Y))/uIris.x; float r=length(xy);
  float pu=uIris.y; float rr=r<pu?r/pu*.30:.30+.70*(r-pu)/(1.-pu); vec2 iu=xy/max(r,1e-4)*min(rr,1.)*.5+.5; vec4 it=texture(tIris,iu); vec3 ic=lin(it.rgb);
- vec3 Li=-refract(-L,uGz,1./1.336); float in0=max(dot(uGz,Li),0.); vec2 Lx=vec2(dot(L,X),dot(L,Y)); float ca=1.+1.1*dot(xy,-Lx)*smoothstep(.15,.9,length(Lx)); vec3 Ei=vE*.95+uKeyC.rgb*(in0*max(ca,.15)*s*1.15); vec3 bow=vec3(1.); ic*=Ei/PI*(1.+.5*it.a*0.); ic*=mix(1.,.30,smoothstep(.80,1.,r)); ic*=smoothstep(pu-.03,pu+.035,r);
+ vec3 Li=-refract(-L,uGz,1./1.336); float in0=max(dot(uGz,Li),0.); vec2 Lx=vec2(dot(L,X),dot(L,Y)); float ca=1.+1.1*dot(xy,-Lx)*smoothstep(.15,.9,length(Lx)); vec3 Ei=vE*.95+uKeyC.rgb*(in0*max(ca,.15)*s*1.15); vec3 bow=vec3(1.); ic*=Ei/PI*vec3(.72,.75,.78); ic*=mix(1.,.30,smoothstep(.80,1.,r)); ic*=smoothstep(pu-.03,pu+.035,r);
  float lim=smoothstep(uBall.w+.035,uBall.w-.055,t)*smoothstep(1.13,.98,r); c=mix(c,ic,lim);
  c*=mix(vec3(1.),vec3(.62,.50,.46),smoothstep(uBall.w-.02,uBall.w+.06,t)*0.);
  // wet: a sharp reflection of the world and of the lamp

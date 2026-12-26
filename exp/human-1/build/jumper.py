@@ -5,7 +5,7 @@ from scipy.spatial import cKDTree
 from PIL import Image
 import man, mesh, bake, pack, skin
 OUT = os.environ.get('HUMAN_OUT', os.path.join(man.ROOT, 'dist')); T0 = time.time(); log = lambda *a: print(f'{time.time() - T0:7.1f}', *a, flush=True); unit = lambda a: a / np.maximum(np.linalg.norm(a, axis=-1, keepdims=True), 1e-12)
-ST = (3.7e-3, 2.75e-3)                                   # one stitch: width, height in metres
+ST = (5.0e-3, 3.6e-3)                                   # one stitch: width, height in metres
 
 def flat(P, q, want):
     """lay a patch flat so that its upward direction follows 'want' (one per quad) and lengths stay true: returns metres across, metres up"""

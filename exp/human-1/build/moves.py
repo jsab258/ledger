@@ -47,6 +47,13 @@ def build(g, I, log=print):
         else: T.append((tn, jaw(tn, a), 1.0))
         return solve(T + brow + eyes + [(G['left_ear'], 0, .3), (G['right_ear'], 0, .3)], lam)
     V = dict(AA=mouth(9.5, -.8, .2, 1.2, 2.2), EH=mouth(6.0, 1.6, -.2, 1.4, 2.6), EE=mouth(2.6, 3.4, -.8, 1.4, 2.7), OH=mouth(6.0, -4.2, 3.2, .9, 1.4), OO=mouth(2.8, -7.0, 5.6, .5, .6), MB=mouth(1.0, .2, -.4, 0, 0, press=1.6, roll=.9), FV=mouth(1.8, .6, -.2, 1.6, -3.0, roll=1.2), SS=mouth(1.4, 1.4, -.1, 1.2, 2.8, tongue=([0, 2, 0], [0, 1, 0])), SH=mouth(2.2, -3.4, 3.8, 1.8, 2.6), TH=mouth(3.6, .6, .2, 1.2, 2.2, tongue=([0, 4, 6], [0, 2, 3])), RR=mouth(3.0, -3.0, 2.2, .8, 1.5), press=mouth(-.2, .8, -.9, -.4, -.4, press=2.4, roll=1.8))
-    out.update(V); names = list(out); E = np.stack([out[n] for n in names]); D = np.einsum('mk,kva->mva', E, B); log('largest shift mm', {n: float(np.round(np.linalg.norm(D[i], axis=1).max(), 1)) for i, n in enumerate(names)}); return names, E, D / 1000
+    out.update(V); names = list(out); E = np.stack([out[n] for n in names]); D = np.einsum('mk,kva->mva', E, B); cs = cords(g, full); names += list(cs); D = np.concatenate([D, np.stack(list(cs.values()))]); log('largest shift mm', {n: float(np.round(np.linalg.norm(D[i], axis=1).max(), 1)) for i, n in enumerate(names)}); return names, E, D / 1000
+def cords(g, P):
+    """from the bone behind the ear to the pit of the throat: the muscle that turns the head, and the hollow it leaves behind it"""
+    import form, mesh; ids = np.where(g.groups['skin'] > 0)[0]; re = np.full(g.V, -1); re[ids] = np.arange(len(ids)); q = re[g.quads[(g.groups['skin'] > 0)[g.quads].all(1)]]; N = np.zeros_like(P); N[ids] = mesh.normals(P[ids], q); out = {}; ear = np.maximum(g.groups['left_ear'], g.groups['right_ear'])
+    for s, n in ((1, 'cordL'), (-1, 'cordR')):
+        k = [np.array(ids)[((P[ids, 2] - z) ** 2 + (P[ids, 1] - y) ** 2 + 1e4 * (N[ids, 0] * s < .1) + 1e4 * (ear[ids] > .2)).argmin()] for z, y in ((-2, 228), (8, 208), (22, 188), (37, 170), (47, 156), (54, 142))]; c = form.way(P[k]); d2 = ((P[:, None] - c[None]) ** 2).sum(2); j = d2.argmin(1); d = np.sqrt(d2.min(1)); t = np.gradient(c, axis=0)[j]; t /= np.linalg.norm(t, axis=1, keepdims=True); side = ((P - c[j]) * np.cross(N, t)).sum(1) * s; sg = np.sign(side); w = np.sin(np.pi * np.clip(j / len(c) * .86 + .02, 0, 1)) ** 1.6 * (.55 + .45 * j / len(c)) * (g.groups['skin'] > 0) * (1 - np.clip(ear * 2, 0, 1)); dd = d * sg
+        out[n] = N * ((4.2 * np.exp(-(dd / 6.5) ** 2) - 1.8 * np.exp(-((dd - 14) / 8) ** 2) - 1.4 * np.exp(-((dd + 14) / 8) ** 2)) * w)[:, None]
+    return out
 if __name__ == '__main__':
     g = man.load(); I = man.identity(g); names, E, D = build(g, I); np.savez_compressed(os.path.join(man.WORK, 'moves.npz'), names=names, E=E, D=D.astype(np.float32))

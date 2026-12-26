@@ -47,9 +47,9 @@ def clump(P, size, power, seed, tight=.35, start=.15, tell=False):
     t = np.linspace(0, 1, K)[None, :, None]; w = np.clip(s[:, None, None] * np.clip((t - start) / (1 - start), 0, 1) ** 1.15, 0, .93); off = (P[:, :1] - G[:, :1]) * tight + r.normal(0, .10, (n, 1, 3)) * (1 + 1.2 * t)
     P = P * (1 - w) + (G + off) * w; return (P, j) if tell else P
 
-def shade(mel, warm, r, white=(.93, .92, .895)):
+def shade(mel, warm, r, white=(.93, .92, .895), s=(1.15, 1.62, 2.35)):
     """mel 0 white .. 1 black-brown; warm: the yellow that tobacco leaves"""
-    s = np.array([1.15, 1.62, 2.35]); c = np.array(white) * np.exp(-(mel[:, None] ** 1.25) * s * 1.55); c = c * np.exp(-warm[:, None] * np.array([.03, .22, .62])); return np.clip(c * np.exp(r.normal(0, .05, (len(mel), 1))), .01, .97)
+    s = np.array(s); c = np.array(white) * np.exp(-(mel[:, None] ** 1.25) * s * 1.55); c = c * np.exp(-warm[:, None] * np.array([.03, .22, .62])); return np.clip(c * np.exp(r.normal(0, .05, (len(mel), 1))), .01, .97)
 
 def mix(r, n, parts):
     """parts: (share, low, high)"""
@@ -84,7 +84,7 @@ def make(h):
     L = 21 * sstep(.02, .8, w) ** .5 * (1 - .52 * sstep(262, 228, P0[:, 1])) * (1 - .45 * sstep(318, 296, P0[:, 1]) * sstep(4, 12, P0[:, 2])); ear = np.minimum(np.linalg.norm((P0 - np.array([74, 300, -4])) * [.2, 1, 1], axis=1), 99); L *= .62 + .38 * sstep(18, 42, np.where(P0[:, 2] > -30, ear, 99)); L = np.maximum(L, 3) * r.lognormal(0, .20, n) * (1 + .15 * np.clip(N(12, 514)[ij], -1, 1))
     ht = (.6 + 3.7 * r.random(n) ** 1.3) * np.clip(L / 14, .4, 1.25) * (.30 + .70 * w); P = grow(h, P0, N0, flow, L, 9, r.normal(.80, .22, n).clip(.2, 1.35), ht, 2, stiff=.66, curl=.15, low=.5, drop=2.2)
     P = clump(P, 30, .66, 3); P = clump(P, 7, .42, 4)
-    grey = N(20, 515)[ij] * .5 + .5; m = mix(r, n, [(.40, .03, .18), (.35, .24, .50), (.25, .50, .86)]) + .16 * N(5, 516)[ij]; m = np.clip(m * (1.15 - .30 * sstep(-30, 30, P0[:, 2]) - .25 * grey), 0, 1); put('wreath', P, r.normal(.0345, .006, n).clip(.018, .05) * (.55 + .45 * w), shade(m, one(n, .0), r), shadow=1)
+    grey = N(20, 515)[ij] * .5 + .5; m = mix(r, n, [(.40, .03, .18), (.35, .24, .50), (.25, .50, .86)]) + .16 * N(5, 516)[ij]; m = np.clip(m * (1.15 - .30 * sstep(-30, 30, P0[:, 2]) - .25 * grey), 0, 1); put('wreath', P, r.normal(.0345, .006, n).clip(.018, .05) * (.55 + .45 * w), shade(m, one(n, .0), r, s=(1.42, 1.66, 1.98)), shadow=1)
     # ---- the pate: what is left up there
     scalp = sstep(.765, .80, s.v + .012 * N(14, 521)) * (1 - thin) * s.m * (1 - np.clip(Z['ears'], 0, 1)); near = np.clip(blur(thin, 9, s.md) * 1.6, 0, 1); P0, N0, uv, ij = h.roots(scalp * (5 + 45 * near ** 1.6), 11); n = len(P0)
     cb = lambda p, nn: turn(tang(np.stack([.25 * np.sign(p[:, 0]) * sstep(20, 60, np.abs(p[:, 0])), one(len(p), -.05), one(len(p), -1)], 1), nn), nn, a2); a2 = (N(18, 522) * .8)[ij] + r.normal(0, .3, n)
@@ -94,7 +94,7 @@ def make(h):
     tash = np.clip(Z['tash'], 0, 1); P0, N0, uv, ij = h.roots(205 * tash ** .7 * (1 - .3 * sstep(.2, .9, N(4, 531))), 21); n = len(P0); a3 = (N(8, 532) * .42 + N(3.2, 533) * .16)[ij] + r.normal(0, .15, n) + np.where(r.random(n) < .12, r.normal(0, .42, n), 0)
     def tf(p, nn):
         X = p[:, 0]; q = np.abs(X); sx = np.sign(X + r0); o = np.interp(q, [0, 3, 10, 20, 28, 34, 44], [.10, .30, .62, .80, .62, .34, .10]); return turn(unit(np.stack([sx * o, one(len(X), -1), .10 + 0 * X], 1) - .55 * nn * (np.stack([sx * o, one(len(X), -1), 0 * X], 1) * nn).sum(1, keepdims=True)), nn, a3)
-    r0 = r.normal(0, 1.1, n); q = np.abs(P0[:, 0]); cut = ym(P0[:, 0]) + np.interp(q, [0, 12, 24, 30, 36, 44], [-1.8, -2.4, -4.2, -8.0, -12, -13.5]) + r.normal(0, 1.7, n); L = np.clip((P0[:, 1] - cut) * np.interp(q, [0, 10, 20, 30, 40], [1.12, 1.24, 1.34, 1.24, 1.12]), 5.5, 31) * r.normal(1, .07, n)
+    r0 = r.normal(0, 1.1, n); q = np.abs(P0[:, 0]); cut = ym(P0[:, 0]) + np.interp(q, [0, 12, 22, 29, 36, 44], [-.2, -.6, -2.4, -7.5, -12, -13.5]) + r.normal(0, 1.7, n); L = np.clip((P0[:, 1] - cut) * np.interp(q, [0, 10, 20, 30, 40], [1.12, 1.24, 1.34, 1.24, 1.12]), 5.5, 31) * r.normal(1, .07, n)
     ht = 1.4 + 5.6 * sstep(234, 253, P0[:, 1]) + 3.0 * sstep(15, 29, q) * sstep(224, 236, P0[:, 1]) + r.uniform(-.9, 1.8, n); P = grow(h, P0, N0, tf, L, 13, r.normal(.62, .18, n).clip(.15, 1.2), np.maximum(ht, .7), 22, stiff=.80, grav=.22, curl=.15, low=.55, follow=1.0)
     P, k1 = clump(P, 34, .84, 23, tight=.24, tell=True); P, k2 = clump(P, 7, .50, 24, tight=.35, tell=True); t1, t2 = r.random(n)[k1], r.random(n)[k2]; stray = r.random(n) < .09; P = np.where(stray[:, None, None], P + (r.normal(0, 1, (n, 1, 3)) * np.linspace(0, 1, 13)[None, :, None] ** 1.5 * 2.2), P)
     u_ = .30 * t1 + .40 * t2 + .30 * r.random(n); u_ = np.argsort(np.argsort(u_)) / n; pw = .22 + .26 * sstep(5, 30, q); pd = .40 - .18 * sstep(5, 28, q) + .10 * sstep(240, 254, P0[:, 1]); m = np.interp(u_, [0, pw.mean() * .5, pw.mean(), 1 - pd.mean(), 1 - .45 * pd.mean(), 1], [.02, .07, .16, .44, .66, .95]) + (.36 - pw) * .55 + (pd - .30) * .6 + r.normal(0, .06, n) + .12 * N(3.4, 534)[ij]; hm = h.height(P[:, 6])[0]; rk = np.argsort(np.argsort(hm)) / n; m = np.clip(m + .50 * np.clip(.5 - rk, -.10, .5), 0, 1); wm = .55 * np.exp(-(P0[:, 0] / 13) ** 2) * sstep(252, 236, P0[:, 1]) * r.uniform(.2, 1.4, n) * .7 + .0; put('tash', P, r.normal(.052, .010, n).clip(.028, .078), shade(m, wm, r), shadow=1, ymouth=float(mid))
@@ -156,7 +156,7 @@ if __name__ == '__main__':
     for g in G:
         P = g['P']; n, K = P.shape[:2]; a0 = h.atree.query(P[:, 0])[1]
         if g['name'] == 'tash':                                                   # the tips hang on the upper lip and never on the lower one
-            up = np.where((h.anchor[:, 1] > g['ymouth'] + 1.2) & (h.anchor[:, 2] > 60))[0]; a1 = up[cKDTree(h.anchor[up]).query(P[:, K // 2])[1]]
+            up = np.where((h.anchor[:, 1] > g['ymouth'] + 1.2) & (h.anchor[:, 2] > 60))[0]; a1 = up[cKDTree(h.anchor[up]).query(P[:, K // 2])[1]]; a1 = np.where(P[:, 0, 1] < g['ymouth'] + .5, a0, a1)
         elif K > 4 and not g['name'].startswith('lash'): a1 = h.atree.query(P[:, -1])[1]
         else: a1 = a0
         groups.append(dict(name=g['name'], first=ns, n=n, K=K, point=np0, shadow=g['shadow'])); ns += n; np0 += n * K; A0.append(a0); A1.append(a1); RD.append(g['rad']); CO.append(g['col']); SK.append(g['sky']); PT.append(P.reshape(-1, 3))

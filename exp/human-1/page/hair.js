@@ -4,10 +4,11 @@ import { readBox, dataTex, target, Pass } from './lib.js';
 import { HEAD, NOISE, SH, ENV } from './glsl.js';
 const HW = 1024, u = v => ({ value: v });
 // the strands go along with the two skin points they hang on
-const FOLLOW = HEAD + `uniform sampler2D tHr,tHs,tPos,tNrm,tTan,rPos,rNrm,rTan; out vec4 o; ivec2 cc(int i){return ivec2(i&255,i>>8);}
+const FOLLOW = HEAD + `uniform vec2 uLash; uniform sampler2D tHr,tHs,tPos,tNrm,tTan,rPos,rNrm,rTan; out vec4 o; ivec2 cc(int i){return ivec2(i&255,i>>8);}
 mat3 fr(vec3 N,vec3 T){ T=normalize(T-N*dot(N,T)); return mat3(T,cross(N,T),N); }
 vec3 go(vec3 p,int a){ ivec2 c=cc(a); vec4 P=texelFetch(tPos,c,0),R=texelFetch(rPos,c,0); mat3 M=fr(texelFetch(tNrm,c,0).xyz,texelFetch(tTan,c,0).xyz),Q=fr(texelFetch(rNrm,c,0).xyz,texelFetch(rTan,c,0).xyz); return P.xyz+M[2]*P.w+M*(transpose(Q)*(p-R.xyz-Q[2]*R.w)); }
-void main(){ ivec2 x=ivec2(gl_FragCoord.xy); vec4 r=texelFetch(tHr,x,0); int w=int(r.w+.5),s=w>>4; vec4 h=texelFetch(tHs,ivec2(s&1023,s>>10),0); float t=float(w&15)/max(h.z-1.,1.); vec3 a=go(r.xyz,int(h.x+.5)); if(abs(h.y-h.x)>.5) a=mix(a,go(r.xyz,int(h.y+.5)),t*t*(3.-2.*t)); o=vec4(a,t); }`;
+void main(){ ivec2 x=ivec2(gl_FragCoord.xy); vec4 r=texelFetch(tHr,x,0); int w=int(r.w+.5),s=w>>4; vec4 h=texelFetch(tHs,ivec2(s&1023,s>>10),0); if(h.w>.5){ int q=x.y*1024+x.x-(w&15); vec3 b=texelFetch(tHr,ivec2(q&1023,q>>10),0).xyz,d=r.xyz-b; float l=h.w>1.5?uLash.y:uLash.x,cl=cos(l),sl=sin(l); r.xyz=b+vec3(d.x,cl*d.y-sl*d.z,sl*d.y+cl*d.z); }   // upper lashes turn down with their lid
+ float t=float(w&15)/max(h.z-1.,1.); vec3 a=go(r.xyz,int(h.x+.5)); if(abs(h.y-h.x)>.5) a=mix(a,go(r.xyz,int(h.y+.5)),t*t*(3.-2.*t)); o=vec4(a,t); }`;
 const RIBBON = `uniform sampler2D tHp,tHc,tHk; uniform ivec4 uG; uniform mat4 uVP; 
 #ifdef BODY
 vec4 pt(int i){return vec4(breathe(texelFetch(tHp,ivec2(i&1023,i>>10),0).xyz),1.);}
@@ -56,12 +57,12 @@ export function ribbonMesh(K, n) { const ge = new THREE.InstancedBufferGeometry(
 export async function growHair(m, base, tick) {
   const b = await readBox(base + 'hair.bin', tick), M = b.meta, r = m.r, ns = M.strands, np = M.points, H = Math.ceil(np / HW), Hs = Math.ceil(ns / HW), U = m.U;
   const rest = new Float32Array(HW * H * 4), str = new Float32Array(HW * Hs * 4), col = new Uint8Array(HW * Hs * 4), k = [0, 1, 2].map(i => (M.hi[i] - M.lo[i]) / 65535), pt = b.raw.pt;
-  for (const g of M.groups) for (let i = 0; i < g.n; i++) { const s = g.first + i; str[s * 4] = b.raw.a0[s]; str[s * 4 + 1] = b.raw.a1[s]; str[s * 4 + 2] = g.K; for (let c = 0; c < 3; c++) col[s * 4 + c] = b.raw.col[s * 3 + c]; col[s * 4 + 3] = b.raw.rad[s]; for (let j = 0; j < g.K; j++) { const q = g.point + i * g.K + j; for (let c = 0; c < 3; c++) rest[q * 4 + c] = M.lo[c] + pt[q * 3 + c] * k[c]; rest[q * 4 + 3] = s * 16 + j; } }
+  for (const g of M.groups) for (let i = 0; i < g.n; i++) { const s = g.first + i; str[s * 4] = b.raw.a0[s]; str[s * 4 + 1] = b.raw.a1[s]; str[s * 4 + 2] = g.K; str[s * 4 + 3] = g.name === 'lash 0 up' ? 1 : g.name === 'lash 1 up' ? 2 : 0; for (let c = 0; c < 3; c++) col[s * 4 + c] = b.raw.col[s * 3 + c]; col[s * 4 + 3] = b.raw.rad[s]; for (let j = 0; j < g.K; j++) { const q = g.point + i * g.K + j; for (let c = 0; c < 3; c++) rest[q * 4 + c] = M.lo[c] + pt[q * 3 + c] * k[c]; rest[q * 4 + 3] = s * 16 + j; } }
   const sky = b.get('sky'), Hk = Math.ceil(ns / 256), sk = new Uint16Array(768 * Hk * 4); for (let i = 0; i < ns * 12; i++) { const s = i / 12 | 0, j = i % 12; sk[((s >> 8) * 768 + (s & 255) * 3 + (j >> 2)) * 4 + (j & 3)] = THREE.DataUtils.toHalfFloat(sky[i]); }
   const T = { tHp: u(null), tHc: u(dataTex(col, HW, Hs, THREE.RGBAFormat, THREE.UnsignedByteType)), tHk: u(dataTex(sk, 768, Hk, THREE.RGBAFormat, THREE.HalfFloatType)) }; m.hairP = target(HW, H, { type: THREE.FloatType }); T.tHp.value = m.hairP.texture; m.uHk = u(new THREE.Vector4(.30, 1, 1, 1)); U.uPix = u(1e-3);
   // his skin at rest, kept to compare with
   const W = m.tA.width, A = target(W, m.tA.height, { type: THREE.FloatType }), B = target(W, m.tA.height, { type: THREE.FloatType, count: 2 }); m.uN.value = 0; m.pA.run(r, A); m.pB.m.uniforms.tPos.value = A.texture; m.pB.run(r, B); m.pB.m.uniforms.tPos.value = m.tA.texture;
-  m.follow = new Pass(FOLLOW, { ...U, tHr: u(dataTex(rest, HW, H, THREE.RGBAFormat, THREE.FloatType)), tHs: u(dataTex(str, HW, Hs, THREE.RGBAFormat, THREE.FloatType)), rPos: u(A.texture), rNrm: u(B.textures[0]), rTan: u(B.textures[1]) });
+  m.follow = new Pass(FOLLOW, { ...U, uLash: (m.uLash = u(new THREE.Vector2())), tHr: u(dataTex(rest, HW, H, THREE.RGBAFormat, THREE.FloatType)), tHs: u(dataTex(str, HW, Hs, THREE.RGBAFormat, THREE.FloatType)), rPos: u(A.texture), rNrm: u(B.textures[0]), rTan: u(B.textures[1]) });
   m.hairs = []; m.hdark = [new THREE.Scene(), new THREE.Scene()];
   for (const g of M.groups) { const ge = ribbonMesh(g.K, g.n), G = { ...T, uG: u(new THREE.Vector4(g.first, g.point, g.K, 0)), uHk: m.uHk }; const few = /^(pate|down|stubble|ear|lash)/.test(g.name), h = m.add(ge, m.mat(HAIR_V, (few ? '#define SOFT\n' : '') + HAIR_F, G, few ? SOFT : {})); h.name = g.name; h.renderOrder = 2; m.hairs.push(h);
     if (g.shadow) [FRONT_F, THICK_F].forEach((f, i) => { const d = new THREE.Mesh(ge, m.mat(DARK_V, f, { ...G, uVP: U.uShM }, i ? { depthTest: false, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor } : {})); d.frustumCulled = false; m.hdark[i].add(d); }); }
