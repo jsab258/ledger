@@ -23,7 +23,7 @@ def garment(p, out, name, q=94):
     U = a.pop('shapes').astype(np.float32); k = np.abs(U).reshape(len(U), -1).max(1); a['shapes'] = U[:FULL].astype(np.float16); a['shapes8'] = np.round(U[FULL:] / k[FULL:].reshape(-1, *[1] * (U.ndim - 1)) * 127).astype(np.int8); m['small'] = [float(x) for x in k[FULL:]]
     return save(os.path.join(out, name + '.bin'), m, a, j['arrays'])
 if __name__ == '__main__':
-    out = sys.argv[1]; shutil.rmtree(out, ignore_errors=True); os.makedirs(os.path.join(out, 'head')); tot = {}
+    out = sys.argv[1]; os.makedirs(os.path.join(out, 'head'), exist_ok=True); fresh = lambda f, *src: os.path.exists(os.path.join(out, f)) and all(os.path.getmtime(os.path.join(out, f)) > os.path.getmtime(q) for q in (*src, __file__) if os.path.exists(q))
     for f in ('index.html', 'page.js', 'man.js', 'cloth.js', 'glsl.js', 'lib.js', 'limbs.js', 'place.js', 'pics.js', 'stage.js', 'head.js'):
         shutil.copy(os.path.join(PAGE, f), out)
         if f.endswith('.js'): q = os.path.join(out, f); t = open(q).read().replace(".png'", ".webp'").replace("distance.webp", "distance.png"); open(q, 'w').write(t)
@@ -31,9 +31,11 @@ if __name__ == '__main__':
     for w in ('jacket', 'trousers'):
         for c in ('walk', 'stand', 'reach', 'sit'):
             p = os.path.join(DIST, f'{w}-{c}.bin')
-            if os.path.exists(p): print(w, c, garment(p, out, f'{w}-{c}') // 1000, 'kB', os.path.getsize(os.path.join(out, f'{w}-{c}-folds.webp')) // 1000, 'kB', flush=True)
-        for s in 'cs': Image.open(os.path.join(DIST, f'{w}-{s}.png')).save(os.path.join(out, f'{w}-{s}.webp'), quality=90, method=6, exact=True)
-    for n in ('wool', 'yoke', 'drill', 'knit'): Image.open(os.path.join(DIST, n + '.png')).save(os.path.join(out, n + '.webp'), quality=90, method=6, exact=True)
+            if os.path.exists(p) and not fresh(f'{w}-{c}.bin', p): print(w, c, garment(p, out, f'{w}-{c}') // 1000, 'kB', os.path.getsize(os.path.join(out, f'{w}-{c}-folds.webp')) // 1000, 'kB', flush=True)
+        for s in 'cs':
+            if not fresh(f'{w}-{s}.webp', os.path.join(DIST, f'{w}-{s}.png')): Image.open(os.path.join(DIST, f'{w}-{s}.png')).save(os.path.join(out, f'{w}-{s}.webp'), quality=90, method=6, exact=True)
+    for n in ('wool', 'yoke', 'drill', 'knit'):
+        if not fresh(n + '.webp', os.path.join(DIST, n + '.png')): Image.open(os.path.join(DIST, n + '.png')).save(os.path.join(out, n + '.webp'), quality=90, method=6, exact=True)
     for n in ('limbs.bin', 'seat.bin', 'low-sun.bin', 'grey-shade.bin', 'street-lamp.bin'):
         if os.path.exists(os.path.join(DIST, n)): j, a = load(os.path.join(DIST, n)); save(os.path.join(out, n), j['meta'], a, j['arrays'])
     for n in os.listdir(DIST):
@@ -43,5 +45,5 @@ if __name__ == '__main__':
         if n.endswith('.bin'): j, a = load(p); save(q, j['meta'], a, j['arrays'])
         elif n == 'three.module.min.js': open(q, 'w').write("export * from '../three.module.min.js';\n")
         elif n == 'lib.js': t = open(p).read(); assert 'const buf = await grab(r, tick);' in t; open(q, 'w').write(t.replace('const buf = await grab(r, tick);', 'const buf = await unz(await grab(r, tick));').replace("import * as THREE", "import { unz } from '../lib.js'; import * as THREE", 1))
-        elif n not in ('app.js', 'lights.js', 'white.webp'): shutil.copy(p, q)
+        elif n not in ('app.js', 'lights.js'): shutil.copy(p, q)
     sizes = {os.path.relpath(os.path.join(d, f), out): os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(out) for f in fs}; json.dump({k: v for k, v in sizes.items() if not k.endswith(('.js', '.html'))}, open(os.path.join(out, 'sizes.json'), 'w')); print(len(sizes), 'files', round(sum(sizes.values()) / 1e6, 1), 'MB; largest', sorted(((round(v / 1e6, 1), k) for k, v in sizes.items()), reverse=True)[:8])

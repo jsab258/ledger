@@ -1,8 +1,8 @@
 <!DOCTYPE html><meta charset=utf-8><title>shots</title><body style="margin:0;background:#222"><canvas id=c></canvas>
 <script type=module>
 import * as THREE from './three.module.min.js'; import { Docker, CLOTHES } from './man.js';
-const canvas = document.getElementById('c'), r = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true }); r.setPixelRatio(1); const SHIFT = { walk: [-.08, -.10], stand: [-.28, .05], reach: [.27, -.05], sit: [-.17, .13] };
-const man = window.man = new Docker(r, { shift: SHIFT, shadow: 2048, ...(window.OPT || {}) }); window.CLOTHES = CLOTHES; window.ready = man.start().then(() => true); let hd = null, lit = '';
+const canvas = document.getElementById('c'), r = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true }); r.setPixelRatio(1);
+const man = window.man = new Docker(r, { shadow: 2048, ...(window.OPT || {}) }); window.CLOTHES = CLOTHES; window.ready = man.start().then(() => true); let hd = null, lit = '';
 window.shoot = async o => {
   const { w = 700, h = 900, n = 8, light = 'low-sun', clip = 'walk', t = 0 } = o; r.setSize(w, h, false); man.st.size(w, h); if (o.only) man.o.only = o.only; if (o.head !== false && !hd) { hd = true; await man.wearHead(); } if (lit !== light + JSON.stringify(o.tone || '')) { await man.light(light, o.tone); lit = light + JSON.stringify(o.tone || ''); }
   await man.pose(clip, t, t + 2 + (o.life || 0)); for (const g of man.now) { const C = (o.stuff || {})[g.what] || {}; g.K.value.set(g.m.side, C.fuzz ?? CLOTHES[g.what].fuzz, C.relief ?? 1, 0); } const cam = man.camera(o, w, h); man.st.begin(); const t0 = performance.now(); for (let i = 0; i < n; i++) man.st.sample(cam); man.st.show(null); const g = r.getContext(), px = new Uint8Array(4); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); window.tris = man.triangles; return Math.round((performance.now() - t0) / n);

@@ -23,7 +23,7 @@ if __name__ == '__main__':
     # hands: as he holds them, with colour from where joints, nails and veins are
     t_, q_ = F.R.fk(th[None]); J = t_[0] / 100
     for d in 'lr':
-        w = J[B.J[f'{d}_wrist']]; e = J[B.J[f'{d}_lowarm']]; ax = unit(e - w); on = W_.arm > .5; side = (v[:, 0] > 0) == (d == 'l'); al = ((v - w) * ax).sum(1); keep = (on & side & (al < .075))[B.tri].all(1); u, t = cut(B.tri, keep); p, n = v[u], N[u]; al = al[u]
+        w = J[B.J[f'{d}_wrist']]; e = J[B.J[f'{d}_lowarm']]; ax = unit(e - w); on = W_.arm > .5; side = (v[:, 0] > 0) == (d == 'l'); al = ((v - w) * ax).sum(1); keep = (on & side & (al < .035))[B.tri].all(1); u, t = cut(B.tri, keep); p, n = v[u], N[u]; al = al[u]
         tips = [k for k in B.J if k.startswith(d + '_') and any(k[2:].startswith(f) for f in ('thumb', 'index', 'middle', 'ring', 'pinky'))]; P = np.array([J[B.J[k]] for k in tips]); knuckle = np.zeros(len(u)); 
         for k, x in zip(tips, P):
             if k.endswith(('1', '2', '3')): knuckle = np.maximum(knuckle, np.exp(-(np.linalg.norm(p - x, axis=1) / .0125) ** 2))
@@ -32,7 +32,7 @@ if __name__ == '__main__':
         nail = np.zeros(len(u))
         for f in ('thumb', 'index', 'middle', 'ring', 'pinky'):
             ks = sorted([k for k in tips if k[2:].startswith(f)]); a, b = J[B.J[ks[-2]]], J[B.J[ks[-1]]]; dr = unit(b - a); g = p[(np.linalg.norm(p - b, axis=1) < .045)]; reach = ((g - b) @ dr).max(); s = (p - b) @ dr; r = p - b - s[:, None] * dr; up = bk if f != 'thumb' else unit(bk + .9 * unit(ix - pk)); upn = unit(up - dr * (up @ dr)); lat = np.cross(dr, upn); nail = np.maximum(nail, np.exp(-(((s - reach + .0085) / .0068) ** 4)) * np.exp(-((r @ lat) / .0062) ** 4) * ((n @ upn) > .35))
-        out.append(dict(p=back(fr, th, p, fr.W[u]), n=None, t=t, W=fr.W[u], kind=np.full(len(u), 6), uv=np.stack([knuckle, nail], 1), extra=np.stack([backness * .5 + .5, np.clip(al / .08, 0, 1)], 1), posed=p, pn=n))
+        out.append(dict(p=back(fr, th, p, fr.W[u]), n=None, t=t, W=fr.W[u], kind=np.full(len(u), 6), uv=np.stack([knuckle, nail], 1), extra=np.stack([backness * .5 + .5, np.clip((al + .06) / .10, 0, 1)], 1), posed=p, pn=n))
         # the jumper's cuff under the jacket sleeve: a ribbed band round the wrist
         a_ = np.linspace(0, 2 * np.pi, 41)[:-1]; e1 = unit(np.cross(ax, [0, 0, 1.])); e2 = np.cross(ax, e1); m = on & side & (al_ := ((v - w) * ax).sum(1)) .__gt__(-.02) if False else None; aa = ((v - w) * ax).sum(1); sk = on & side & (aa > -.03) & (aa < .19); rel = v[sk] - w - aa[sk][:, None] * ax; ang = np.arctan2(rel @ e2, rel @ e1); rad = np.linalg.norm(rel, axis=1); rows = np.r_[-.004, 0, .004, .014, .026, .040, .060, .085, .115, .15]; ps, us = [], []
         for y in rows:
@@ -40,12 +40,17 @@ if __name__ == '__main__':
         ps = np.concatenate(ps); us = np.concatenate(us); q = []
         for i in range(len(rows) - 1):
             for j in range(40): a, b, c, e_ = i * 40 + j, i * 40 + (j + 1) % 40, (i + 1) * 40 + (j + 1) % 40, (i + 1) * 40 + j; q += [(a, b, c), (a, c, e_)]
-        q = np.array(q); pn = normals(ps, q); q = q if ((pn * (ps - w - ((ps - w) @ ax)[:, None] * ax)).sum(1) > 0).mean() > .5 else q[:, ::-1]; pn = normals(ps, q); _, k = cKDTree(v[on & side]).query(ps); Wc = fr.W[np.where(on & side)[0][k]]; out.append(dict(p=back(fr, th, ps, Wc), t=q, W=Wc, kind=np.full(len(ps), 4), uv=us, extra=np.zeros((len(ps), 2)), posed=ps, pn=pn))
+        q = np.array(q); pn = normals(ps, q); q = q if ((pn * (ps - w - ((ps - w) @ ax)[:, None] * ax)).sum(1) > 0).mean() > .5 else q[:, ::-1]; pn = normals(ps, q); _, k = cKDTree(v[on & side]).query(ps); Wc = fr.W[np.where(on & side)[0][k]]; out.append(dict(p=back(fr, th, ps, Wc), t=q, W=Wc, kind=np.full(len(ps), 4), uv=us, extra=np.tile([float(d == 'l'), 1.], (len(ps), 1)), posed=ps, pn=pn))
         # a sock, for when the trouser leg rides up: from inside the boot to half way up the shin
         w = J[B.J[f'{d}_foot']]; e = J[B.J[f'{d}_lowleg']]; ax = unit(e - w); a_ = np.linspace(0, 2 * np.pi, 25)[:-1]; e1 = unit(np.cross(ax, [0, 0, 1.])); e2 = np.cross(ax, e1); aa = ((v - w) * ax).sum(1); sk = (W_.leg > .3) & side & (aa > .02) & (aa < .30); rel = v[sk] - w - aa[sk][:, None] * ax; ang = np.arctan2(rel @ e2, rel @ e1); rad = np.linalg.norm(rel, axis=1); rows = np.r_[.045, .07, .095, .12, .14, .155, .165]; ps, us = [], []
         for y in rows:
             k = np.abs(aa[sk] - y) < .018; A = ang[k]; f = np.exp(-(np.abs((a_[:, None] - A[None] + np.pi) % (2 * np.pi) - np.pi)) ** 2 / .05) + 1e-9; r = (f @ rad[k]) / f.sum(1) + .0022 - .010 * np.clip((y - .13) / .035, 0, 1); ps.append(w + y * ax + (np.cos(a_)[:, None] * e1 + np.sin(a_)[:, None] * e2) * r[:, None]); us.append(np.stack([a_ / (2 * np.pi) * .31, np.full(24, y)], 1))
         ps = np.concatenate(ps); us = np.concatenate(us); q = np.array([t for i in range(len(rows) - 1) for j in range(24) for t in ((i * 24 + j, i * 24 + (j + 1) % 24, (i + 1) * 24 + (j + 1) % 24), (i * 24 + j, (i + 1) * 24 + (j + 1) % 24, (i + 1) * 24 + j))]); pn = normals(ps, q); q = q if ((pn * (ps - w - ((ps - w) @ ax)[:, None] * ax)).sum(1) > 0).mean() > .5 else q[:, ::-1]; pn = normals(ps, q); on_ = np.where((W_.leg > .3) & side)[0]; _, k = cKDTree(v[on_]).query(ps); Wc = fr.W[on_[k]]; out.append(dict(p=back(fr, th, ps, Wc), t=q, W=Wc, kind=np.full(len(ps), 4), uv=us, extra=np.zeros((len(ps), 2)), posed=ps, pn=pn))
+    # the jumper's hem over the trousers, for when the jacket rides up
+    a_ = np.linspace(0, 2 * np.pi, 49)[:-1]; ps, us = [], []; trunk = (W_.arm < .02); r0 = None
+    for y in (.925, .940, .965, 1.00, 1.05, 1.11, 1.18):
+        k = trunk & (np.abs(v[:, 1] - max(y, .965)) < .022); c = np.array([0, 0, (v[k, 2].min() + v[k, 2].max()) / 2]); A = np.arctan2(v[k, 0], v[k, 2] - c[2]); R = np.hypot(v[k, 0], v[k, 2] - c[2]); D = np.abs((a_[:, None] - A[None] + np.pi) % (2 * np.pi) - np.pi); r = np.array([R[d < .10].max() if (d < .10).any() else R[np.argmin(d)] for d in D]); q = np.exp(-(np.minimum((a_[:, None] - a_[None]) % (2 * np.pi), (a_[None] - a_[:, None]) % (2 * np.pi))) ** 2 / .05); r = (q @ r) / q.sum(1) + np.interp(y, [.925, .94, 1., 1.18], [.008, .011, .009, .004]) + .0018 * np.sin(a_ * 7 + y * 21); ps.append(np.stack([np.sin(a_) * r, np.full(48, y), c[2] + np.cos(a_) * r], 1)); us.append(np.stack([a_ * .16, np.full(48, y)], 1))
+    ps = np.concatenate(ps); us = np.concatenate(us); q = np.array([t for i in range(6) for j in range(48) for t in ((i * 48 + j, i * 48 + (j + 1) % 48, (i + 1) * 48 + (j + 1) % 48), (i * 48 + j, (i + 1) * 48 + (j + 1) % 48, (i + 1) * 48 + j))]); pn = normals(ps, q); q = q if (pn * (ps * [1, 0, 1])).sum(1).mean() > 0 else q[:, ::-1]; pn = normals(ps, q); on_ = np.where(trunk)[0]; _, k = cKDTree(v[on_]).query(ps, k=8); Wc = fr.W[on_[k]].mean(1); out.append(dict(p=back(fr, th, ps, Wc), t=q, W=Wc, kind=np.full(len(ps), 4), uv=us, extra=np.tile([1., 0.], (len(ps), 1)), posed=ps, pn=pn))
     # boots
     b = np.load(os.path.join(WORK, 'boots.npz')); Wb = np.zeros((len(b['P']), len(BONES))); left = b['side'] > 0 if b['side'].min() < 0 else b['side'] == 0
     for k, nm in enumerate(('lowleg', 'foot', 'ball')):

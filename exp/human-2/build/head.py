@@ -18,6 +18,11 @@ if __name__ == '__main__':
     for f in CODE + DATA: shutil.copy(os.path.join(SRC, f), OUT)
     open(os.path.join(OUT, 'three.module.min.js'), 'w').write("export * from '../three.module.min.js';\n")
     p = os.path.join(OUT, 'glsl.js'); s = open(p).read(); a = 'vec3 toKey(vec3 P){return normalize(uKeyP-P);}'; assert s.count(a) == 1; open(p, 'w').write(s.replace(a, 'vec3 toKey(vec3 P){return uKeyC.w<1.5?-uKeyD:normalize(uKeyP-P);}'))
+    # from a few metres a hair is far thinner than a dot of the picture: then it takes the colour and gloss of the hairs about it, or the head sparkles like sand
+    p = os.path.join(OUT, 'hair.js'); s = open(p).read()
+    for a, b in (("uniform vec4 uHk,uDbg; layout", "uniform vec4 uHk,uDbg; uniform vec3 uMean; layout"), ("vec3 C=vC*mix(.86,1.04,vX.z); float rg=uHk.x;", "float fa=smoothstep(.40,.07,vX.y); vec3 C=mix(vC,uMean,fa*.9)*mix(.86,1.04,vX.z); float rg=mix(uHk.x,.55,fa*.7);"), ("float a=hairDepth(vP,rnd);", "float a=hairDepth(vP,rnd); a=mix(a,.35+.45*min(a,2.),fa*.75);"),
+                 ("uHk: m.uHk }; const few", "uHk: m.uHk, uMean: u(new THREE.Vector3(...[0, 1, 2].map(c => { let q = 0; for (let i = 0; i < g.n; i++) q += (b.raw.col[(g.first + i) * 3 + c] / 255) ** 2; return q / Math.max(g.n, 1); }))) }; const few")): assert s.count(a) == 1, a; s = s.replace(a, b)
+    open(p, 'w').write(s)
     m, _ = read(os.path.join(SRC, 'man.bin')); e = np.mean(m['eye']['centres'], 0); up, fore = EYES[0] - e[1], EYES[1] - e[2]
     # the jumper: a round of it about the neck, the rest is under our jacket and would only come through
     J, A = read(os.path.join(SRC, 'jumper.bin')); P = A['pos'][0] + [0, up, fore]; ok = (P[:, 0] / .122) ** 2 + ((P[:, 2] - .022) / .128) ** 2 < 1; ok &= P[:, 1] > 1.30; T = A['idx'][0]; T = T[ok[T].all(1)]; u, inv = np.unique(T, return_inverse=True); fa = A['fa'][0].astype(int); s = np.where(ok[fa] & np.isin(fa, u))[0]; at = np.full(len(P), -1); at[u] = np.arange(len(u)); b = pack.Box(); K = J['K']; J.update(n=len(s), triangles=len(T)); b.meta = J

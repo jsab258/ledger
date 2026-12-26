@@ -184,7 +184,28 @@ def button(r=.0142, seg=14):
         for i in range(seg if j else 0): a0, b0, i1 = (j - 1) * seg + i, j * seg + i, (i + 1) % seg; T += [(a0, b0, j * seg + i1)] + ([(a0, j * seg + i1, (j - 1) * seg + i1)] if j > 1 else [])
     return np.array(V), unit(np.array(N)), np.array(T), np.array(UV)
 
-KP, KN, KS, SHEET = 64, 40, 28, 384
+KP, KN, KS, SHEET = 64, 40, 36, 384
+def skies(whole, draw, names, cnt, Xh, Nh, occ, rays, say):
+    """how much sky each point sees: the middle, its shapes in bytes, their amounts"""
+    n = whole.n; inner = draw['inner']; pick = np.concatenate([np.arange(n), inner]); sg = np.r_[np.ones(n), -np.ones(len(inner))][:, None]; where = np.concatenate([np.full(cnt[a], a) for a in range(len(names))]); loc = np.concatenate([np.arange(q) for q in cnt])
+    sh = sky(Xh[:, pick], lambda f: Nh[f][pick] * sg, lambda f: occ(names[where[f]], loc[f], Xh[f]), rays); mk, Uk, ck = pca(sh.reshape(len(sh), -1), min(KS, len(sh) - 1), 'sky'); say('sky'); kk = np.abs(Uk).max(1)
+    return len(pick), dict(sky0=mk.astype(np.float16), sky_shapes=np.round(Uk / kk[:, None] * 127).astype(np.int8), sky_amounts=(ck * kk).astype(np.float32))
+def hems(whole, names, cnt, Xh, B, fr):
+    """how far each sleeve has slid up from the wrist, a picture: metres along the forearm, left and right"""
+    F = fr.F; J = F.B.J; g = whole.g; nm = np.array(whole.names)[whole.vp]; out = {}; j = 0; edge = np.char.startswith(nm, 'sleeve') & (whole.flat[:, 1] + g.Lu < .004) if hasattr(g, 'Lu') else np.zeros(len(nm), bool)
+    for a, k in enumerate(names):
+        Q, T = B[k]; h = np.zeros((cnt[a], 2), np.float32)
+        for i, d in enumerate('lr'):
+            b = BONES.index(f'{d}_lowarm'); at = lambda o: qrot(Q[:, b], np.broadcast_to(F.T0[J[o]], (cnt[a], 3))) + T[:, b]; w, e = at(f'{d}_wrist'), at(f'{d}_lowarm'); ax = unit(e - w); side = np.unique(whole.w[edge]); X = Xh[j:j + cnt[a], side]; mine = (np.linalg.norm(X - w[:, None], axis=2) < np.linalg.norm(X - (qrot(Q[:, BONES.index(f"{'r' if d == 'l' else 'l'}_lowarm")], np.broadcast_to(F.T0[J[f"{'r' if d == 'l' else 'l'}_wrist"]], (cnt[a], 3))) + T[:, BONES.index(f"{'r' if d == 'l' else 'l'}_lowarm")])[:, None], axis=2)).mean(0) > .5; h[:, i] = ((X[:, mine] - w[:, None]) * ax[:, None]).sum(2).mean(1)
+        out['hem_' + k] = h; j += cnt[a]; print(k, 'sleeves slid up, cm', np.round(np.percentile(h, [0, 50, 100], 0) * 100, 1).tolist(), flush=True)
+    return out
+def again(what, whole, draw, names, cnt, Xh, Nh, occ, rays, B, sleeve, fr, say):
+    """a box already packed gets its sky (and hems, and bones) anew"""
+    import web; p = os.path.join(DIST, what + '.bin'); j, a = web.load(p); b = pack.Box(); b.meta = j['meta']
+    for n, x in a.items(): b.a[n] = (np.array(x), {q: v for q, v in j['arrays'][n].items() if q in ('lo', 'hi', 'k')})
+    if sleeve.any(): [b.a.__setitem__(k, (v, {})) for k, v in hems(whole, names, cnt, Xh, B, fr).items()]
+    if os.environ['SKYONLY'] != 'hems': m, d = skies(whole, draw, names, cnt, Xh, Nh, occ, rays, say); b.meta.update(ks=len(d['sky_shapes']), sky=m); [b.a.__setitem__(k, (v, {})) for k, v in d.items()]
+    b.a['d_tri'] = (draw['tri'].astype(np.uint16), {}); say(p, b.save(p) // 1000, 'kB;', len(draw['tri']), 'triangles drawn')
 def encode(what, fr, whole, net, draw, off, side, clips, fine, sleeve, arms, occ, fine_at, rays=64, extra=None):
     """clips: {name: (th, go, X world (frames, n, 3))} at 30 a second ; fine(name, f) -> fine cloth's points and normals ; writes the box"""
     t0 = time.time(); names = list(clips); say = lambda *a: print(f'{time.time() - t0:.0f}s', *a, flush=True); H = {k: home(X, go) for k, (th, go, X) in clips.items()}; n = whole.n
@@ -200,6 +221,7 @@ def encode(what, fr, whole, net, draw, off, side, clips, fine, sleeve, arms, occ
         q = (rest.ravel() + ch[cut[a]:cut[a + 1]] @ Uh.astype(np.float32)).reshape(-1, n, 3); M = mats(*B[k]); A = np.einsum('nk,fnkij->fnij', ww, M[:, wi]); x = np.einsum('fnij,fnj->fni', A[..., :3], q) + A[..., 3]; Xh.append(x); say(k, 'error in place, mm: mean', np.round(np.linalg.norm(x - H[k], axis=-1).mean() * 1e3, 2), 'most', np.round(np.linalg.norm(x - H[k], axis=-1).max() * 1e3, 1))
     Xh = np.concatenate(Xh).astype(np.float32)
     for x in Xh: a, b = net.frames(x); Nh.append(a.astype(np.float32)); Th.append(b.astype(np.float32))
+    if os.environ.get('SKYONLY'): return again(what, whole, draw, names, cnt, Xh, Nh, occ, rays, B, sleeve, fr, say)
     # slopes of the fine folds, seen from the light net
     S = SHEET; uvn = (whole.flat + off[whole.vp]) / side * S; tn, wn = raster(uvn, whole.tri, S); on = tn >= 0; tc = whole.tri[tn[on]]; wc = wn[on]; piece = whole.vp[tc[:, 0]]; flat = (np.stack(np.meshgrid(np.arange(S), np.arange(S)), -1)[on] + .5) / S * side - off[piece]; fm = fine_at(flat, piece); sl = np.zeros((len(Xh), on.sum(), 2), np.float32); j = 0
     for a, k in enumerate(names):
@@ -207,14 +229,13 @@ def encode(what, fr, whole, net, draw, off, side, clips, fine, sleeve, arms, occ
         for f in range(cnt[a]):
             nf = fm(k, f); h = go[f, 0]; cs, sn = np.cos(h), np.sin(h); nf = np.stack([nf[:, 0] * cs - nf[:, 2] * sn, nf[:, 1], nf[:, 0] * sn + nf[:, 2] * cs], 1); N, T = Nh[j], Th[j]; Nc = unit((N[whole.w[tc]] * wc[..., None]).sum(1)); Tc = (T[tc] * wc[..., None]).sum(1); Tc = unit(Tc - Nc * (Tc * Nc).sum(1, keepdims=True)); Bc = np.cross(Nc, Tc); sl[j] = np.clip(np.stack([(nf * Tc).sum(1), (nf * Bc).sum(1)], 1), -.8, .8); j += 1
     sl[:, piece >= len(whole.g.names)] = 0; ms, Us, cs_ = pca(sl.reshape(len(sl), -1), min(KN, len(sl) - 1), 'slopes'); say('slopes')
-    # how much sky
-    inner = draw['inner']; pick = np.concatenate([np.arange(n), inner]); sg = np.r_[np.ones(n), -np.ones(len(inner))][:, None]; where = np.concatenate([np.full(cnt[a], a) for a in range(len(names))]); loc = np.concatenate([np.arange(q) for q in cnt])
-    sh = sky(Xh[:, pick], lambda f: Nh[f][pick] * sg, lambda f: occ(names[where[f]], loc[f], Xh[f]), rays); mk, Uk, ck = pca(sh.reshape(len(sh), -1), min(KS, len(sh) - 1), 'sky'); say('sky')
-    X = pack.Box(); X.meta = dict(what=what, bones=BONES, side=side, sheet=S, kp=len(ch[0]), kn=len(cs_[0]), ks=len(ck[0]), clips=[dict(name=k, n=cnt[a], at=int(cut[a])) for a, k in enumerate(names)], n=n, corners=len(whole.flat), sky=len(pick)); X.meta.update(extra or {})
+    m_, dk = skies(whole, draw, names, cnt, Xh, Nh, occ, rays, say)
+    X = pack.Box(); X.meta = dict(what=what, bones=BONES, side=side, sheet=S, kp=len(ch[0]), kn=len(cs_[0]), ks=len(dk['sky_shapes']), clips=[dict(name=k, n=cnt[a], at=int(cut[a])) for a, k in enumerate(names)], n=n, corners=len(whole.flat), sky=m_); X.meta.update(extra or {})
     X.add('rest', rest, 'f32'); X.add('shapes', Uh); X.add('amounts', ch, 'f32'); X.add('wi', wi, 'u8'); X.add('ww', np.round(ww * 255), 'u8'); X.add('n4', net.N4, 'u16'); X.add('nk', np.where(net.N4[:, 2] == net.N4[:, 3], 2, net.edge.astype(int)), 'u8'); X.add('t4', net.T4, 'u16'); X.add('a4', net.A4, 'f32'); X.add('cw', whole.w, 'u16')
     full = np.zeros((S * S, 2), np.float32); k_ = np.abs(Us).max(1); sheets = np.full((len(Us) + 1, S, S, 2), 128, np.uint8); mg = float(np.abs(ms).max())
     for i in range(len(Us) + 1): full[:] = 0; full[on.ravel()] = (ms / mg if i == 0 else Us[i - 1] / k_[i - 1]).reshape(-1, 2); sheets[i] = np.round(full.reshape(S, S, 2) * 127 + 128).astype(np.uint8)
-    X.add('sheets', sheets); X.meta['slope0'] = mg; X.add('slope_amounts', cs_ * k_, 'f32'); km = float(np.abs(mk).max()); kk = np.abs(Uk).max(1); X.add('sky0', mk, 'f16'); X.add('sky_shapes', np.round(Uk / kk[:, None] * 127), 'u8' if False else None); X.a['sky_shapes'] = (np.round(Uk / kk[:, None] * 127).astype(np.int8), {}); X.add('sky_amounts', ck * kk, 'f32')
+    X.add('sheets', sheets); X.meta['slope0'] = mg; X.add('slope_amounts', cs_ * k_, 'f32'); [X.add(k, v) for k, v in dk.items()]
+    if sleeve.any(): [X.add(k, v) for k, v in hems(whole, names, cnt, Xh, B, fr).items()]
     for a, k in enumerate(names): Q, T = B[k]; X.add('turn_' + k, Q, 'f32'); X.add('move_' + k, T, 'f32'); X.add('go_' + k, clips[k][1], 'f32')
     X.add('d_corner', draw['corner'], 'u16'); X.add('d_shift', draw['shift'], 'f32'); X.add('d_normal', np.round(draw['normal'] * 127).astype(np.int8)); X.add('d_uv', draw['uv'], 'f32'); X.add('d_sky', draw['sky'], 'u16'); X.add('d_mat', draw['mat'], 'u8'); X.add('d_tri', draw['tri'], 'u16' if len(draw['corner']) < 65536 else 'u32'); p = os.path.join(DIST, what + '.bin'); say(p, X.save(p) // 1000, 'kB;', len(draw['tri']), 'triangles drawn'); return Xh, Nh, D
 
@@ -232,8 +253,9 @@ def jacket(names, tag='', h=.0143, rays=64):
         class Q: pass
         q = Q(); q.flat = flat; q.names = gf.names; q.vp = np.where(piece < len(gf.names), piece, 0); k, w = locate(gf, q); tr = gf.T[k]; return lambda name, f: unit((vnormals(fineY[name][f], gf.T)[tr] * w[..., None]).sum(1))
     bt = F.B.tri[W.arm[F.B.tri].max(1) * 0 + (W.arm[F.B.tri].min(1) < 2) > 0]
+    thin = (.024 - .012 * np.clip(W.arm, 0, 1))[:, None]                       # the body hides the sky a little slimmer than he is: cloth that lies close on him must not think it is inside him
     def occ(name, f, x):
-        v = F.B.pose(F.rest, clips[name][0][f])[0]; return np.concatenate([x, v]), np.concatenate([whole.T, bt + len(x)])
+        v = F.B.pose(F.rest, clips[name][0][f])[0]; v = v - vnormals(v, F.B.tri) * thin; return np.concatenate([x, v]), np.concatenate([whole.T, bt + len(x)])
     return encode('jacket' + tag, fr, whole, net, draw, off, side, clips, None, sleeve, W.arm, occ, fine_at, rays, dict(buttons=gr.BUTTONS))
 def _turn(v, h): c, s = np.cos(h), np.sin(h); return np.stack([v[:, 0] * c + v[:, 2] * s, v[:, 1], -v[:, 0] * s + v[:, 2] * c], 1)          # his own frame -> the world
 def trousers(names, tag='', h=.0225, rays=64):
@@ -247,7 +269,7 @@ def trousers(names, tag='', h=.0225, rays=64):
             j = over[k][f]; nj = vnormals(j, gj.T); d, i = cKDTree(j[jp]).query(H[f], distance_upper_bound=.05); m = np.isfinite(d); i = jp[np.where(m, i, 0)]; r = H[f] - j[i]; h_ = (r * nj[i]).sum(1); away = np.linalg.norm(r - nj[i] * h_[:, None], axis=1); push = np.where(m, np.clip(h_ + .007, 0, .04) * np.clip((.022 - away) / .008, 0, 1), 0); most = max(most, push.max()); X[f] -= _turn(nj[i] * push[:, None], go[f, 0])
     print('trousers pushed under the jacket by at most', round(most * 1000, 1), 'mm', flush=True)
     u, v = whole.flat.T; q = np.clip((v - .020) / .010, 0, 1); thick = .0018 + .0026 * (1 - q * q * (3 - 2 * q)); strips = (v < .055).astype(int); draw = drawn(whole, net, off, side, thick, strips); draw['mat'] = draw['mat'] + 3
-    top_ = whole.flat[:, 1][draw['corner']] > gr.VC + .20; T = draw['tri']; T = T[~top_[T].all(1)]; draw['tri'] = T                    # what the jacket always hides is not drawn
+    top_ = whole.flat[:, 1][draw['corner']] > gr.VC + (9 if 'reach' in names else .20); T = draw['tri']; T = T[~top_[T].all(1)]; draw['tri'] = T                    # what the jacket always hides is not drawn
     W = tr.Legs(F); arm = garment.Wearer(F).arm
     def fine_at(flat, piece):
         class Q: pass
