@@ -29,9 +29,10 @@ float solid(vec3 P,vec3 N,float rnd,float bias){                         // 1 = 
   if(n<.5) return 1.; z/=n; float rp=clamp((s.z-z)*uShK.y/uShK.z,1.1*uShK.x,rs),v=0.;
   for(int i=0;i<14;i++){float f=(float(i)+.5)/14.,t=a+1.7+float(i)*2.39996;vec2 o=sqrt(f)*rp*vec2(cos(t),sin(t));v+=step(s.z+dot(o,g)*uShK.z-.0005,texture(tSh,s.xy+o).r);}
   return v/14.; }
-float throughHair(vec3 P){                                                 // how much light the hair lets through down to P
-  if(uShK.w<.5) return 1.; vec3 s=shc(P); vec4 z0=texture(tHz,s.xy); if(z0.r>1e5) return 1.; float d=(s.z-z0.r)*1000.; vec4 o=texture(tHo,s.xy); if(d<=0.) return 1.;
-  float a=d<1.5?mix(0.,o.x,d/1.5):d<4.?mix(o.x,o.y,(d-1.5)/2.5):d<10.?mix(o.y,o.z,(d-4.)/6.):mix(o.z,o.w,min((d-10.)/14.,1.)); return exp(-a); }
+float hairDepth(vec3 P,float rnd){                                         // how many hairs lie between P and the light
+  if(uShK.w<.5) return 0.; vec3 s=shc(P); if(any(lessThan(s.xy,vec2(0.)))||any(greaterThan(s.xy,vec2(1.)))) return 0.; float a=0.,t=rnd*6.2832,z=(s.z-.0002)*1000.; vec4 c0=texture(tHz,s.xy); float far=c0.r>1e5?0.:max(z-c0.r*1000.,0.); float rr=max(1.6*uShK.x,far*.001*uShK.y*1.4/uShK.z);
+  for(int i=0;i<6;i++){ float f=(float(i)+.5)/6.; vec2 q=s.xy+sqrt(f)*rr*vec2(cos(t+float(i)*2.39996),sin(t+float(i)*2.39996)); float z0=texture(tHz,q).r; if(z0>1e5) continue; float d=z-z0*1000.; if(d<=0.) continue; vec4 o=texture(tHo,q); a+=d<1.5?mix(0.,o.x,d/1.5):d<4.?mix(o.x,o.y,(d-1.5)/2.5):d<10.?mix(o.y,o.z,(d-4.)/6.):mix(o.z,o.w,min((d-10.)/14.,1.)); } return a/6.; }
+float throughHair(vec3 P){ return exp(-hairDepth(P,ign(gl_FragCoord.yx+3.7))); }
 float flesh(vec3 P,vec3 N){ vec3 s=shc(P-N*.0006); return max(s.z-texture(tSh,s.xy).r,0.)*1000.; }   // mm of him between P and the light
 vec3 seep(float d){ float e=-d*d; return vec3(.233,.455,.649)*exp(e/.0064)+vec3(.1,.336,.344)*exp(e/.0484)+vec3(.118,.198,0.)*exp(e/.187)+vec3(.113,.007,.007)*exp(e/.567)+vec3(.358,.004,0.)*exp(e/1.99)+vec3(.078,0.,0.)*exp(e/7.41); }
 float ggx(float nh,float a){float a2=a*a,d=nh*nh*(a2-1.)+1.;return a2/(PI*d*d);}

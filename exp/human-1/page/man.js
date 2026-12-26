@@ -3,6 +3,7 @@ import * as THREE from './three.module.min.js';
 import { readBox, image, grab, table, target, dataTex, Pass, W } from './lib.js';
 import * as G from './glsl.js';
 import { EYE_V, EYE_F } from './eye.js';
+import { growHair } from './hair.js';
 const V3 = THREE.Vector3, M4 = THREE.Matrix4, half = a => { const q = new Uint16Array(a.length); for (let i = 0; i < a.length; i++) q[i] = THREE.DataUtils.toHalfFloat(a[i]); return q; };
 export class Man {
   constructor(renderer, opt = {}) {
@@ -37,6 +38,7 @@ export class Man {
     this.sheetScene = new THREE.Scene(); const sm = new THREE.Mesh(geo, this.mat(G.SKIN_V, G.SKIN_SHEET, { ...T, uSheet: u(1) }, { depthTest: false, depthWrite: false })); sm.frustumCulled = false; this.sheetScene.add(sm); this.blur = new Pass(G.BLUR_F, { tIn: u(null), uD: u(new THREE.Vector2()) });
     // eyes
     const e = m.eye; this.U.uBall.value.set(...e.ball); this.iris = u(new THREE.Vector4(...e.iris)); for (let i = 0; i < 2; i++) { this.U.uEyeC.value[i].set(...e.centres[i]); const eg = new THREE.BufferGeometry(); eg.setAttribute('position', new THREE.BufferAttribute(g('eyed'), 3)); const p = g('eyeprt' + i), n = p.length / 9; for (let j = 0; j < 3; j++) { const a = new Float32Array(n * 4); for (let k = 0; k < n; k++) for (let c = 0; c < 4; c++) a[k * 4 + c] = j * 4 + c < 9 ? p[k * 9 + j * 4 + c] : 0; eg.setAttribute('a' + j, new THREE.BufferAttribute(a, 4)); } eg.setIndex(new THREE.BufferAttribute(b.raw.eyei, 1)); const ex = { uC: u(this.U.uEyeC.value[i]), uGz: u(this.gaze[i]), uIris: this.iris, tIris: u(iris), tWhite: u(white) }; this.add(eg, this.mat(EYE_V, EYE_F, ex)); this.cast(eg, EYE_V, ex); }
+    const under = this.o.bald ? null : await growHair(this, base, tick); if (under) for (let j = 0; j < 5; j++) { const a = geo.attributes['a' + j]; for (let i = 0; i < nv; i++) for (let c = 0; c < 4; c++) if (j * 4 + c < 18) a.array[i * 4 + c] *= under[i]; a.needsUpdate = true; }
     return this;
   }
   add(geo, mat) { const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; this.meshes.push(m); (this.scene ??= new THREE.Scene()).add(m); return m; }
