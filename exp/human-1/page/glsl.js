@@ -1,0 +1,96 @@
+// The light and the materials. World: metres, y up, he looks along +z.
+export const HEAD = `precision highp float; precision highp int; precision highp sampler2D; precision highp sampler2DArray;
+#define PI 3.14159265
+`;
+export const POINTS = `uniform sampler2D tPos,tNrm,tTan;
+ivec2 cc(int i){return ivec2(i&255,i>>8);}
+vec3 skinP(int i){ivec2 c=cc(i);vec4 p=texelFetch(tPos,c,0);return p.xyz+texelFetch(tNrm,c,0).xyz*p.w;}
+`;
+export const NOISE = `uniform vec4 uSeed;
+float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715)))+uSeed.x);}
+float h11(float p){p=fract(p*.1031);p*=p+33.33;p*=p+p;return fract(p);}
+float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+`;
+export const SH = `uniform vec3 uLh[9],uLb[9];
+vec3 irr(vec3 n,float h){ vec3 r=vec3(0.);float b[9];b[0]=.886227;b[1]=1.023328*n.y;b[2]=1.023328*n.z;b[3]=1.023328*n.x;b[4]=.858086*n.x*n.y;b[5]=.858086*n.y*n.z;b[6]=.247708*(3.*n.z*n.z-1.);b[7]=.858086*n.x*n.z;b[8]=.429043*(n.x*n.x-n.y*n.y);
+ for(int i=0;i<9;i++)r+=mix(uLb[i],uLh[i],h)*b[i]; return max(r,vec3(0.)); }
+`;
+export const ENV = `uniform sampler2D uEnv; uniform vec4 uEnvK; uniform vec4 uKeyC; uniform vec3 uKeyP,uKeyD,uKeyX,uKeyY; uniform mat4 uShM; uniform vec4 uShK; uniform sampler2D tSh,tHz,tHo;
+vec2 eqr(vec3 d){float c=cos(uEnvK.x),s=sin(uEnvK.x);d.xz=vec2(c*d.x-s*d.z,s*d.x+c*d.z);return vec2(fract(atan(d.x,-d.z)/(2.*PI)+1.),acos(clamp(d.y,-1.,1.))/PI);}
+vec3 envL(vec2 e,float t){return texture(uEnv,vec2((1.+e.x*256.)/258.,(t*130.+1.+e.y*128.)/1040.)).rgb;}
+vec3 env(vec3 d,float r){ float R[8];R[0]=0.;R[1]=.12;R[2]=.22;R[3]=.34;R[4]=.48;R[5]=.64;R[6]=.82;R[7]=1.; int k=0; for(int i=0;i<7;i++) if(r>=R[i]) k=i; float f=clamp((r-R[k])/(R[k+1]-R[k]),0.,1.); vec2 e=eqr(d); return mix(envL(e,float(k)),envL(e,float(k+1)),f)*uEnvK.y; }
+vec3 toKey(vec3 P){return normalize(uKeyP-P);}
+vec3 shc(vec3 P){vec4 c=uShM*vec4(P,1.);return vec3(c.xy/c.w*.5+.5,dot(P-uKeyP,uKeyD));}
+float solid(vec3 P,vec3 N,float rnd,float bias){                         // 1 = lit
+  if(uKeyC.w<=0.) return 0.; vec3 s=shc(P+N*bias); if(any(lessThan(s.xy,vec2(0.)))||any(greaterThan(s.xy,vec2(1.)))) return 1.;
+  vec3 nl=vec3(dot(N,uKeyX),dot(N,uKeyY),dot(N,uKeyD)); vec2 g=nl.z<-.05?-nl.xy/nl.z:vec2(0.); g=clamp(g,vec2(-3.),vec2(3.));
+  float a=rnd*6.2832,z=0.,n=0.,rs=max(uShK.y*.16/uShK.z,3.*uShK.x);
+  for(int i=0;i<8;i++){float f=(float(i)+.5)/8.,t=a+float(i)*2.39996;vec2 o=sqrt(f)*rs*vec2(cos(t),sin(t));float d=texture(tSh,s.xy+o).r;float w=step(d,s.z+dot(o,g)*uShK.z-.0008);z+=d*w;n+=w;}
+  if(n<.5) return 1.; z/=n; float rp=clamp((s.z-z)*uShK.y/uShK.z,1.1*uShK.x,rs),v=0.;
+  for(int i=0;i<14;i++){float f=(float(i)+.5)/14.,t=a+1.7+float(i)*2.39996;vec2 o=sqrt(f)*rp*vec2(cos(t),sin(t));v+=step(s.z+dot(o,g)*uShK.z-.0005,texture(tSh,s.xy+o).r);}
+  return v/14.; }
+float throughHair(vec3 P){                                                 // how much light the hair lets through down to P
+  if(uShK.w<.5) return 1.; vec3 s=shc(P); vec4 z0=texture(tHz,s.xy); if(z0.r>1e5) return 1.; float d=(s.z-z0.r)*1000.; vec4 o=texture(tHo,s.xy); if(d<=0.) return 1.;
+  float a=d<1.5?mix(0.,o.x,d/1.5):d<4.?mix(o.x,o.y,(d-1.5)/2.5):d<10.?mix(o.y,o.z,(d-4.)/6.):mix(o.z,o.w,min((d-10.)/14.,1.)); return exp(-a); }
+float flesh(vec3 P,vec3 N){ vec3 s=shc(P-N*.0006); return max(s.z-texture(tSh,s.xy).r,0.)*1000.; }   // mm of him between P and the light
+vec3 seep(float d){ float e=-d*d; return vec3(.233,.455,.649)*exp(e/.0064)+vec3(.1,.336,.344)*exp(e/.0484)+vec3(.118,.198,0.)*exp(e/.187)+vec3(.113,.007,.007)*exp(e/.567)+vec3(.358,.004,0.)*exp(e/1.99)+vec3(.078,0.,0.)*exp(e/7.41); }
+float ggx(float nh,float a){float a2=a*a,d=nh*nh*(a2-1.)+1.;return a2/(PI*d*d);}
+float vis(float nv,float nl,float a){float a2=a*a;return .5/(nl*sqrt(nv*nv*(1.-a2)+a2)+nv*sqrt(nl*nl*(1.-a2)+a2)+1e-5);}
+vec2 envB(float nv,float r){vec4 c0=vec4(-1.,-.0275,-.572,.022),c1=vec4(1.,.0425,1.04,-.04);vec4 q=r*c0+c1;float a=min(q.x*q.x,exp2(-9.28*nv))*q.x+q.y;return vec2(-1.04,1.04)*a+q.zw;}
+`;
+
+// ---- step 1: bend him. pass A: places, pass B: frames
+export const BEND_A = HEAD + `uniform sampler2D tRest,tRest2; uniform sampler2DArray tMorph; uniform float uW[64]; uniform int uId[64]; uniform int uN; uniform mat4 uHead; uniform vec3 uEyeC[2],uGaze[2]; uniform vec4 uBall; out vec4 o;
+float ball(float ct){float t=acos(clamp(ct,-1.,1.)),st=sin(t);float c=uBall.y*ct+sqrt(max(uBall.z*uBall.z-uBall.y*uBall.y*st*st,0.));return mix(max(c,uBall.x),uBall.x,smoothstep(uBall.w-.02,uBall.w+.05,t));}
+void main(){ ivec2 c=ivec2(gl_FragCoord.xy); vec4 r=texelFetch(tRest,c,0),q=texelFetch(tRest2,c,0); vec3 p=r.xyz;
+ for(int i=0;i<uN;i++) p+=uW[i]*texelFetch(tMorph,ivec3(c,uId[i]),0).xyz;
+ if(q.y>0.){ int e=p.x>0.?0:1; vec3 d=p-uEyeC[e]; float l=length(d),m=ball(dot(d/l,uGaze[e]))+.00035*q.y; if(l<m) p=uEyeC[e]+d/l*m; }   // lids slide over the eyeball
+ vec3 h=(uHead*vec4(p,1.)).xyz; o=vec4(mix(p,h,r.w),q.x); }`;
+export const BEND_B = HEAD + `uniform sampler2D tPos,tNb,tA,tB; layout(location=0) out vec4 oN; layout(location=1) out vec4 oT;
+ivec2 cc(int i){return ivec2(i&255,i>>8);}
+void main(){ ivec2 c=ivec2(gl_FragCoord.xy); vec4 nb=texelFetch(tNb,c,0),a=texelFetch(tA,c,0),b=texelFetch(tB,c,0); vec3 p=texelFetch(tPos,c,0).xyz,T=vec3(0.),B=vec3(0.);
+ for(int i=0;i<4;i++){ vec3 d=texelFetch(tPos,cc(int(nb[i])),0).xyz-p; T+=a[i]*d; B+=b[i]*d; }
+ vec3 n=cross(T,B); float s=length(n); n/=max(s,1e-9); T-=n*dot(T,n); oN=vec4(n,s); oT=vec4(normalize(T),1.); }`;
+
+// ---- skin
+export const SKIN_V = HEAD + POINTS + SH + `uniform mat4 uVP; uniform float uSheet; uniform sampler2D tRest; in vec3 position; in vec2 uv; in vec4 a0,a1,a2,a3,a4; out vec3 vP,vN,vT,vE,vC; out vec4 vK; out vec2 vU;
+void main(){ int i=gl_VertexID; ivec2 c=cc(i); vP=skinP(i); vN=texelFetch(tNrm,c,0).xyz; vT=texelFetch(tTan,c,0).xyz; vU=uv; float h=texelFetch(tRest,c,0).w;
+ float t[9],b[9]; t[0]=a0.x;t[1]=a0.y;t[2]=a0.z;t[3]=a0.w;t[4]=a1.x;t[5]=a1.y;t[6]=a1.z;t[7]=a1.w;t[8]=a2.x; b[0]=a2.y;b[1]=a2.z;b[2]=a2.w;b[3]=a3.x;b[4]=a3.y;b[5]=a3.z;b[6]=a3.w;b[7]=a4.x;b[8]=a4.y;
+ vE=vec3(0.);vC=vec3(0.); for(int k=0;k<9;k++){vec3 l=mix(uLb[k],uLh[k],h);vE+=l*t[k];vC+=l*b[k];} vE=max(vE,vec3(0.));vC=max(vC,vec3(0.));
+ vK=vec4(clamp(a0.x/.886227,0.,1.),a4.z,h,texelFetch(tNrm,c,0).w);
+ gl_Position=uSheet>.5?vec4(uv*2.-1.,0.,1.):uVP*vec4(vP,1.); }`;
+const SKIN_COMMON = HEAD + NOISE + SH + ENV + `in vec3 vP,vN,vT,vE,vC; in vec4 vK; in vec2 vU; uniform sampler2D tNml,tAlb,tMat; uniform vec4 uSk; uniform vec3 uBounce;
+vec3 bump(vec3 N,out vec3 T,out vec3 B,float k){ T=normalize(vT-N*dot(vT,N));B=cross(N,T); vec2 g=texture(tNml,vU).xy*2.-1.; g*=abs(g)*uSk.x*k; return normalize(N+T*g.x+B*g.y); }
+vec3 around(vec3 N,vec3 n){ vec3 e=irr(N,vK.z),f=irr(n,vK.z); return (vE+vC*uBounce)*clamp(f/max(e,vec3(1e-4)),vec3(.3),vec3(2.2)); }
+`;
+export const SKIN_SHEET = SKIN_COMMON + `out vec4 o; void main(){ vec3 N=normalize(vN),T,B; vec3 n=bump(N,T,B,.85); vec3 L=toKey(vP); float nl=dot(n,L); float s=nl>-.1?solid(vP,N,ign(gl_FragCoord.xy),.0007)*throughHair(vP):0.;
+ vec3 E=around(N,n)+uKeyC.rgb*(max(nl,0.)*s); float d=flesh(vP,N); E+=uKeyC.rgb*seep(d*.75)*clamp(.3-dot(N,L),0.,1.)*.8*throughHair(vP); o=vec4(E,1.); }`;
+export const SKIN_F = SKIN_COMMON + `uniform sampler2D tE1,tE2,tE3,tE4; uniform vec3 uEye; uniform vec4 uDbg; layout(location=0) out vec4 o;
+void main(){ vec3 N=normalize(vN),T,B; vec3 V=normalize(uEye-vP); vec3 n=bump(N,T,B,1.); float rnd=ign(gl_FragCoord.xy);
+ vec4 al=texture(tAlb,vU); vec3 alb=al.rgb*al.rgb*(al.rgb*.305306+.682171)+al.rgb*.012523; vec4 mt=texture(tMat,vU); float rough=mt.r,cav=mt.g,wet=mt.b;
+ vec3 L=toKey(vP); float nl=dot(n,L),s=dot(N,L)>-.15?solid(vP,N,rnd,.0006)*throughHair(vP):0.;
+ vec3 E0=around(N,n)+uKeyC.rgb*(max(nl,0.)*s);
+ vec3 E1=texture(tE1,vU).rgb,E2=texture(tE2,vU).rgb,E3=texture(tE3,vU).rgb,E4=texture(tE4,vU).rgb;
+ vec3 E=E0*vec3(.30,.72,.93)+E1*vec3(.13,.23,.055)+E2*vec3(.12,.03,.01)+E3*vec3(.36,.015,.005)+E4*vec3(.09,.005,0.);
+ E=mix(E0,E,uSk.y); vec3 c=alb*E/PI*mix(1.,cav,.35);
+ // shine: two layers of oil, broken by the grain
+ vec3 dx=dFdx(n),dy=dFdy(n); float va=min(.25*(dot(dx,dx)+dot(dy,dy))*2.,.16); float ao=vK.x*cav; float nv=max(dot(n,V),.02);
+ float r1=sqrt(clamp(rough*rough*rough*rough+va,0.,1.)),r2=sqrt(clamp(rough*rough*rough*rough*.16+va,0.,1.)); vec3 H=normalize(L+V); float nh=max(dot(n,H),0.),vh=max(dot(V,H),0.),nL=max(nl,0.);
+ float F=.032+.968*pow(1.-vh,5.); float sp=mix(ggx(nh,r1)*vis(nv,nL,r1),ggx(nh,r2)*vis(nv,nL,r2),.22+.4*wet)*F*nL*s; c+=uKeyC.rgb*sp*mt.a*2.*cav;
+ vec3 R=reflect(-V,n); float so=clamp(pow(nv+ao,exp2(-16.*rough-1.))-1.+ao,0.,1.); so*=clamp(1.+1.3*dot(R,N),0.,1.); float rr=sqrt(sqrt(clamp(rough*rough*rough*rough+va,0.,1.))); vec2 eb=envB(nv,rr); c+=env(R,rr)*(.032*eb.x+eb.y*.9)*so*mt.a*2.;
+ if(uDbg.x>.5){ c=uDbg.x<1.5?vec3(.18)*E0/PI*2.5:uDbg.x<2.5?alb:uDbg.x<3.5?n*.5+.5:vec3(rough); }
+ o=vec4(c,1.); }`;
+// ---- depth from the light
+export const SHADE_V = HEAD + POINTS + `uniform mat4 uVP; uniform vec3 uKeyP,uKeyD; in vec3 position; out float vZ; void main(){ vec3 P=skinP(gl_VertexID); vZ=dot(P-uKeyP,uKeyD); gl_Position=uVP*vec4(P,1.); }`;
+export const PLAIN_SHADE_V = HEAD + `uniform mat4 uVP,modelMatrix; uniform vec3 uKeyP,uKeyD; in vec3 position; out float vZ; void main(){ vec3 P=(modelMatrix*vec4(position,1.)).xyz; vZ=dot(P-uKeyP,uKeyD); gl_Position=uVP*vec4(P,1.); }`;
+export const SHADE_F = HEAD + `in float vZ; out vec4 o; void main(){ o=vec4(vZ,0.,0.,1.); }`;
+// ---- blur of light in the sheet
+export const BLUR_F = HEAD + `uniform sampler2D tIn; uniform vec2 uD; in vec2 q; out vec4 o; void main(){ vec4 s=vec4(0.); float w=0.; for(int i=-4;i<=4;i++){ float x=float(i)/4.*2.4; float g=exp(-x*x*.5); vec4 t=texture(tIn,q+uD*x); s+=t*g; w+=t.a*g; } o=w>1e-4?s/w:vec4(0.); if(w<=1e-4) o=vec4(0.); }`;
+// ---- background and finish
+export const BACK_F = HEAD + NOISE + `uniform sampler2D tBack; uniform mat4 uIVP; uniform vec4 uEnvK; uniform vec3 uEye; uniform vec2 uBackK; in vec2 q; out vec4 o;
+void main(){ vec4 a=uIVP*vec4(q*2.-1.,.99,1.); vec3 d=normalize(a.xyz/a.w-uEye); float c=cos(uEnvK.x),s=sin(uEnvK.x);d.xz=vec2(c*d.x-s*d.z,s*d.x+c*d.z); vec2 e=vec2(fract(atan(d.x,-d.z)/(2.*PI)+1.),1.-acos(clamp(d.y,-1.,1.))/PI); vec3 t=textureLod(tBack,e,0.).rgb; o=vec4(pow(t,vec3(uBackK.x))*uBackK.y,1.); }`;
+export const ADD_F = HEAD + `uniform sampler2D tIn; in vec2 q; out vec4 o; void main(){ vec3 c=texelFetch(tIn,ivec2(gl_FragCoord.xy),0).rgb; o=vec4(min(c,vec3(60.)),1.); }`;
+export const FINISH_F = HEAD + NOISE + `uniform sampler2D tIn; uniform vec4 uFin; uniform vec2 uRes; in vec2 q; out vec4 o;
+vec3 agx(vec3 v){ const mat3 A=mat3(.842479062253094,.0423282422610123,.0423756549057051,.0784335999999992,.878468636469772,.0784336,.0792237451477643,.0791661274605434,.879142973793104); v=A*v; v=clamp((log2(max(v,1e-10))+12.47393)/(4.026069+12.47393),0.,1.); vec3 x=v,x2=x*x,x4=x2*x2; v=15.5*x4*x2-40.14*x4*x+31.96*x4-6.868*x2*x+.4298*x2+.1191*x-.00232; return v; }
+vec3 agxo(vec3 v){ const mat3 A=mat3(1.19687900512017,-.0528968517574562,-.0529716355144438,-.0980208811401368,1.15190312990417,-.0980434501171241,-.0990297440797205,-.0989611768448433,1.15107367264116); return A*v; }
+void main(){ vec4 t=texelFetch(tIn,ivec2(gl_FragCoord.xy),0); vec3 c=t.rgb/max(t.a,1e-4)*uFin.x; vec2 d=q-.5; c*=1.-uFin.w*dot(d,d); c=agx(max(c,vec3(0.))); float l=dot(c,vec3(.2126,.7152,.0722)); c=pow(max(c,vec3(0.)),vec3(uFin.y)); c=mix(vec3(dot(c,vec3(.2126,.7152,.0722))),c,uFin.z); c=clamp(agxo(c),0.,1.); float g=(h21(gl_FragCoord.xy+uSeed.yz*917.)+h21(gl_FragCoord.xy*1.31+uSeed.zy*533.)-1.)*.011; o=vec4(c+g,1.); }`;

@@ -1,0 +1,11 @@
+// Takes pictures of him without a graphics card. usage: node shot.mjs jobs.json   jobs: [{out, ...what shoot() takes}]
+import { createRequire } from 'module'; import http from 'http'; import fs from 'fs'; import path from 'path'; const require = createRequire(import.meta.url); const { chromium } = require('playwright');
+const here = path.dirname(new URL(import.meta.url).pathname), page0 = path.join(here, '../page'), dist = process.env.HUMAN_OUT || path.join(here, '../dist'), three = process.env.THREE_DIR || path.join(dist);
+const jobs = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')); const types = { '.html': 'text/html', '.js': 'text/javascript', '.webp': 'image/webp', '.bin': 'application/octet-stream', '.wav': 'audio/wav' };
+const srv = http.createServer((q, s) => { const n = decodeURIComponent(q.url.split('?')[0]).slice(1); for (const d of [page0, dist, three]) { const f = path.join(d, n); if (n && fs.existsSync(f)) { s.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream', 'cache-control': 'no-store' }); return fs.createReadStream(f).pipe(s); } } s.writeHead(404); s.end(); }).listen(0);
+const port = srv.address().port; const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--use-gl=angle', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const p = await b.newPage({ viewport: { width: 1000, height: 1000 } });
+p.on('console', m => { const t = m.text(); if (!/GPU stall|Automatic fallback/.test(t)) console.log('page:', t.slice(0, 1500)); }); p.on('pageerror', e => console.log('error:', String(e).slice(0, 600)));
+if (process.env.OPT) await p.addInitScript(`window.OPT=${process.env.OPT}`);
+await p.goto(`http://localhost:${port}/${process.env.PAGE || 'test.html'}`); await p.waitForFunction(() => window.ready, null, { timeout: 20000 }); await p.evaluate(() => window.ready);
+for (const j of jobs) { const { out, ...o } = j; const t0 = Date.now(); const ms = await p.evaluate(o => window.shoot(o), o); const d = await p.evaluate(q => document.getElementById('c').toDataURL('image/png'), 0); fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, Buffer.from(d.split(',')[1], 'base64')); console.log(path.basename(out), ms, 'ms a sample', ((Date.now() - t0) / 1000).toFixed(1), 's'); }
+await b.close(); srv.close();
