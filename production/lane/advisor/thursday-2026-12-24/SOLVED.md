@@ -319,3 +319,8 @@ Block "mend" binds you too. Besides:
 2. The rules decide what happened, the live voice only says it (canon). So the Yes belongs into the rules: who asked, about which deed, against whom, how sure; the live voice gets it as a fact.
 3. Blame and doubt: BLUEPRINT-02 2.3.x and 2.4.4; a man who has seen Frank himself does not believe another name; a threat stops the report, never the talk.
 4. Blueprint: 2.4.4, 3.6.5, 3.6.6, in lane-2026-11, production/lane/blueprint.
+
+## trellis (job 30, 26 December, 02:30)
+
+His word, 26 December, 02:21: "trellis yes, we can generate images of objects we need and trellis does the rest. also I think we tried something with trellis months ago but not use". What there is: tools/meshgen of 1 September (picture, TRELLIS, clean-up in Blender; the middle step never ran, "needs NVIDIA"); 22 September: pictures to things is for volume, once single things hold up; 19 November: a lab test allowed; IMAGE-TO-3D-CHECKS-2026-11-17: 14 open points, never run. Our own wear on edges beat two texture tools (November); automatic wear looks like piping.
+Blueprint: 4.4 props and street furniture, 9.2 art pipeline, in lane-2026-11, production/lane/blueprint.

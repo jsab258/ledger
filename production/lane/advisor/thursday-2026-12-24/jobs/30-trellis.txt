@@ -1,0 +1,20 @@
+model: claude-opus-5-6
+effort: high
+not before: 2026-12-26 13:10
+
+/goal Find out whether TRELLIS 2 can make the small things of LEDGER on this PC: a picture goes in, a thing for the game comes out, nobody clicks. Met only when three things have gone the whole way or it is shown where the way ends, SIDE.jpg shows them beside ours and a photograph, METHOD.md says how to do the next one, REPORT.md (half a page, plain words) says yes, no or for what; or at 18:00 on 26 December, or at 1 point (..\COST.md). Print the clock every turn. STOP here or one folder up: save, note, end. Nobody answers; you decide.
+
+LEDGER: British port town, October 1990, third person, three.js, 60 pictures a second at 3440 x 1440 on this card (AMD RX 6700, 10 GB). Things seen from an arm's length got 4 of 10 last night. The owner, today: "we can generate images of objects we need and trellis does the rest".
+
+READ FIRST block "trellis" in ..\SOLVED.md. WHAT WE HAVE. In September a whole line was built and stopped before its middle step, because TRELLIS wanted an NVIDIA card: github.com/jsab258/ledger, branch wip or c5cmp-flash-build, tools/meshgen (README, clean-up in Blender: measure, scale, fewer faces, lighter versions; twelve things listed in specs) and tools/imagegen; C:\Users\Jafar\ledger-meshgen if it is there (read only). Points checked in November: branch lane-2026-11, production/lane/IMAGE-TO-3D-CHECKS-2026-11-17.md. New since: trellis.cpp (github.com/pwilkin/trellis.cpp, wiki) runs TRELLIS 2 on AMD through Vulkan; nobody shows a card of this kind, so memory comes first: smallest size, nothing else on the card.
+
+THE THREE: a galvanised dustbin with a loose lid, a wooden fish box with wet boards, a desk telephone of 1990. One clean picture each (three-quarter view, plain light, plain ground) by the picture maker in ..\pictures that did best there (its NOTES.md); invented makes, no brand names.
+
+THE WAY, each step timed: picture, TRELLIS 2, clean-up, into the game's street (a copy of ..\look2\app if it starts, else ..\look\app) under a lamp and by day. For the game: a dustbin 3,000 to 6,000 triangles, the others less, one texture set of 1024, true size in metres, stands flat, lid and receiver apart if it can be done (a thing Frank lifts must come apart), no light or shadow baked into the colour: turn it under two lamps and look. The same three made our way in code by a fresh helper in the same time.
+JUDGED blind by two fresh helpers from pictures at one metre and at five, beside a photograph: which would pass in the best game of today, and what gives it away.
+
+THE CARD. Look at ..\WINDOW.txt and ..\status.json: never while another job holds the window; nothing of yours stays loaded. Stop "pictures" for nobody: ask by waiting. A visible game window of the owner's comes first.
+
+DOWNLOADS, allowed by the owner today: the Windows release of trellis.cpp from its own GitHub page and the weights its wiki names, from Hugging Face, 15 GB at most, into this folder. Compare checksums where they are given, have Windows Defender scan the program before the first start; if anything is odd, do not start it and say so. Else npm and pip packages, your own Blender and Chrome. Nothing paid, no accounts, no system installs, no drivers.
+
+HOUSE. Two helpers at most. A script in the background, end the turn. 15 GB free on C:. Delete only what you made here, never through a link; nothing on F:. Never open a folder named keys. No children, drink, gambling. Push nothing.
