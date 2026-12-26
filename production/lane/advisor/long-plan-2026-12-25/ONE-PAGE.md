@@ -21,17 +21,17 @@
 
 **Why this way.** A small test town ran the same crimes in several ways; AI readers judged them blind. Where people only talked, the wish for the next day was 3 to 7 of 10; where they acted, 6 to 8.
 
-**How each step is made.** Behaviour first as text, because that is cheap. Then in the game, two test players, you, one round of mending. If the text fails twice, everything stops and you choose.
+**How each step is made.** First as text, because that is cheap. Then in the game, two test players, you, one round of mending. If the text fails twice, you choose.
 
 **New since yesterday**
 - Your one shot: all rules at once, as a rival to our own first piece. Same judges, the better one stays.
-- Our testers sit an exam on faults you found. Until one passes, nobody writes "passed".
+- Our testers sit an exam on faults you found.
 - One light for all 24 hours.
 - Kiln gets a second try with two garments.
 
 **Time.** Only step 1 has a date: early February if my guess of its cost holds, mid-March if it costs double. The whole list fills all of 2027, so it does not fit with a release in 2027: after steps 1 and 3 you choose how much you want.
 
-**What nobody knows yet.** Whether two people handing something over can look right: our weakest spot, so it comes first. Whether what grips as text grips on the pad. Whether the chase is fun.
+**What nobody knows yet.** Whether two people handing something over can look right; so it comes first. Whether what grips as text grips on the pad. Whether the chase is fun.
 
 **Checked:** ten fresh critics last night; none broke the way, each found faults. All mended; nobody has checked the last mends.
 
