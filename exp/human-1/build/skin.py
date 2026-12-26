@@ -238,7 +238,7 @@ def relief(s, seed=5, log=print):
     log('wrinkles', n1, n2, n3, round(time.time() - t0, 1))
     # --- fine relief: two families of tiny furrows crossing at an angle, as on the back of a hand
     fine = z().astype(np.float64); fc = z().astype(np.float64)
-    act = (ok * np.clip(face + .8 * neck + .55 * bald + .5 * side, 0, 1) * side).astype(np.float64)
+    act = ((ok + .75 * ears * m) * np.clip(ears + face + .8 * neck + .55 * bald + .5 * side, 0, 1) * side).astype(np.float64)
     for k, (an, sd) in enumerate([(.55, 201), (-.62, 202), (1.45, 203)]):
         c, q = np.cos(an), np.sin(an); jx = noise(s.P, m, 6, 60 + k, 2) * .35
         ex = dx * c - dy * q; ey = dx * q + dy * c; ex, ey = ex - ey * jx, ey + ex * jx
@@ -255,13 +255,14 @@ def relief(s, seed=5, log=print):
     grain = (.030 * noise(s.P, m, 1.6, 41, 2) + .045 * noise(s.P, m, 3.6, 42, 2)) * (.6 + .6 * wide) * (1 - .7 * lips) * (1 - sock)
     # --- lips: upright furrows
     lx = np.zeros_like(dx) + .12 * np.sign(s.u - .5) * np.minimum(np.abs(s.u - .5) * 25, 1); ly = np.ones_like(dy)
-    lf = z().astype(np.float64); lc = z().astype(np.float64); pts = _scatter(np.clip(lips * 1.1, 0, 1).astype(np.float64), .62 / md, 401, R); n = len(pts); r = np.random.default_rng(401)
-    _strokes(lf, lc, pts, 4.6 * r.lognormal(0, .35, n), 0.150 * r.lognormal(0, .45, n), .28 * r.lognormal(0, .25, n), lx, ly, sc, R, .10, .55, 401000)
+    lf = z().astype(np.float64); lc = z().astype(np.float64); pts = _scatter(np.clip(lips * 1.1, 0, 1).astype(np.float64) * .8, .66 / md, 401, R); n = len(pts); r = np.random.default_rng(401)
+    _strokes(lf, lc, pts, 3.9 * r.lognormal(0, .50, n), 0.120 * r.lognormal(0, .60, n), .27 * r.lognormal(0, .40, n), lx, ly, sc, R, .10, .55, 401000)
+    import ear; eh, ek, eg = ear.shape(s); hole = np.maximum(hole, ek); col = col + .55 * eg; log('ears', round(time.time() - t0, 1))
     keep = m.astype(np.float32); wr = np.clip(wr, -2.6, 1.6)
     # deep creases stay deep, fine ones soften at the eyelid's edge
-    out = dict(big=(big * (1 - sock) * (1 - .85 * lips) * (1 - .8 * ears)).astype(np.float32) * keep, wr=wr.astype(np.float32) * keep, fine=((fine + pore) * (1 - .8 * sock) + grain + lf).astype(np.float32) * keep,
+    out = dict(big=(big * (1 - sock) * (1 - .85 * lips) * (1 - .8 * ears) + eh).astype(np.float32) * keep, wr=wr.astype(np.float32) * keep, fine=((fine + pore) * (1 - .8 * sock) + grain + lf).astype(np.float32) * keep,
                col=np.clip(col, 0, 2).astype(np.float32), pore=np.clip(pc, 0, 1).astype(np.float32), lipc=np.clip(lc, 0, 1).astype(np.float32))
-    out.update(hole=hole.astype(np.float32), edge=edge, face=face, lips=lips, ears=ears, lids=lids, sock=sock, nose=nose, neck=neck, wide=wide.astype(np.float32), force=force.astype(np.float32), bald=bald); return out
+    out.update(ear_h=eh, hole=hole.astype(np.float32), edge=edge, face=face, lips=lips, ears=ears, lids=lids, sock=sock, nose=nose, neck=neck, wide=wide.astype(np.float32), force=force.astype(np.float32), bald=bald); return out
 
 # ---------- colour: what blood, tan, stubble and dirt take away from the light ----------
 MEL = np.array([.50, .86, 1.45], np.float32); HEM = np.array([.13, 1.02, .82], np.float32)     # what pigment and blood swallow in red, green, blue
@@ -287,13 +288,13 @@ def colour(s, o, Z, seed=9, log=print):
     R, m, md = s.R, s.m, s.md; N = lambda mm, sd, oc=3: noise(s.P, m, mm, sd, oc); B = lambda *a, **k: s.both(s.bump, *a, **k); rng = np.random.default_rng(seed); t0 = time.time()
     y = s.Pf[..., 1]; lips, ears, nose, lids = o['lips'], o['ears'], o['nose'], o['lids']
     # blood
-    h = np.full((R, R), .36, np.float32); h += .24 * B(.590, .5450, .050, .040, rot=.2, l=1.1, r=.95) + .30 * s.bump(.5, .552, .030, .030) + .24 * B(.530, .540, .014, .016) + .34 * ears + .13 * B(.5, .400, .035, .030, l=.5, r=.5)
+    h = np.full((R, R), .36, np.float32); h += .24 * B(.590, .5450, .050, .040, rot=.2, l=1.1, r=.95) + .30 * s.bump(.5, .552, .030, .030) + .24 * B(.530, .540, .014, .016) + ears * (.17 + .16 * np.clip(-o['ear_h'] / 1.6, 0, 1) - .13 * np.clip(o['ear_h'] / 1.3, 0, 1) + .10 * N(7, 89)) + .13 * B(.5, .400, .035, .030, l=.5, r=.5)
     h -= .12 * s.bump(.5, .74, .12, .05); h += .10 * lids + .18 * B(.553, .604, .020, .010) + .10 * o['neck'] + .16 * s.bump(.5, .22, .12, .06)
     h += .050 * N(18, 81) + .045 * N(5, 82) + .085 * N(1.9, 83, 2) + .075 * N(.75, 84, 2)
     # broken little veins on cheek and nose
     v1 = np.abs(N(3.2, 85, 3)); v2 = np.abs(N(2.1, 86, 3)); vein = np.exp(-(v1 / .035) ** 2) * sstep(-.1, .7, N(9, 87)) + .7 * np.exp(-(v2 / .035) ** 2) * sstep(.1, .8, N(7, 88)); h += .30 * vein * np.clip(B(.585, .540, .040, .030) + B(.532, .545, .018, .020), 0, 1)
     # tan and spots
-    me = np.full((R, R), .41, np.float32); me += .15 * s.bump(.5, .70, .14, .06) + .10 * s.bump(.5, .56, .03, .05) + .10 * B(.60, .56, .06, .05) + .10 * o['neck'] - .08 * o['ears'] + .09 * lids
+    me = np.full((R, R), .41, np.float32); me += .15 * s.bump(.5, .70, .14, .06) + .10 * s.bump(.5, .56, .03, .05) + .10 * B(.60, .56, .06, .05) + .10 * o['neck'] + .02 * o['ears'] + .09 * lids
     me += .055 * N(22, 91) + .045 * N(6, 92) + .070 * N(2.4, 93, 2) + .055 * N(.8, 94, 2)
     f = N(3.4, 95, 2); me += .36 * sstep(.62, 1.05, f) * np.clip(s.bump(.5, .75, .20, .09) + .55 * B(.62, .60, .06, .06), 0, 1)                     # freckled forehead
     for (u, v, r, a) in [(.443, .752, .0052, .75), (.571, .733, .0036, .60), (.612, .701, .0060, .55), (.392, .706, .0044, .65), (.528, .781, .0068, .45), (.468, .801, .0050, .55), (.355, .645, .0058, .5), (.648, .588, .0048, .6), (.352, .560, .0040, .45), (.560, .828, .0075, .5), (.425, .835, .0062, .5)]:
@@ -302,7 +303,7 @@ def colour(s, o, Z, seed=9, log=print):
     # creases hold blood and shade, pores hold dirt
     cr = np.clip(o['col'], 0, 1.2); h += .13 * cr; me += .07 * cr; me += .26 * o['pore'] * (.4 + .6 * o['wide']); h += .10 * o['pore']
     # lips: thin skin, much blood, a little brown
-    h = h * (1 - lips) + lips * (.84 + .14 * N(2.4, 97, 2) + .42 * o['lipc']); me = me * (1 - .5 * lips) + lips * (.26 + .12 * o['lipc'])
+    h = h * (1 - lips) + lips * (.60 + .13 * N(2.4, 97, 2) + .08 * N(.9, 101, 2) + .20 * o['lipc']); me = me * (1 - .5 * lips) + lips * (.27 + .06 * N(3.1, 102, 2) + .10 * o['lipc'])
     rim = np.exp(-(o['edge'] / 1.15) ** 4) * m; h = h * (1 - .8 * rim) + .8 * rim * .74; me = me * (1 - .85 * rim) + .85 * rim * .13; h += .5 * o['hole']; me += 1.9 * o['hole']
     h = h + .55 * o['sock']; h = np.clip(h, .05, 2.4); me = np.clip(me, .04, 3.2)
     base = np.array([.815, .690, .600], np.float32); c = base * np.exp(-(me[..., None] * MEL + h[..., None] * HEM))

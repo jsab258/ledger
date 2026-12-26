@@ -29,7 +29,7 @@ async function start() {
   addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; const k = { ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, .06], ArrowDown: [0, -.06] }[e.key]; if (k) { to.yaw += k[0]; to.pitch = clamp(to.pitch + k[1], -.32, .55); e.preventDefault(); } });
   function place(dt) {
     const k = 1 - Math.exp(-dt * 9); at.yaw += (to.yaw - at.yaw) * k; at.pitch += (to.pitch - at.pitch) * k; at.d *= Math.pow(to.d / at.d, k);
-    const a = man.main.width / man.main.height, t = Math.pow((at.d - .5) / 2.5, .8); let H = Math.max(mix(.300, .80, t), mix(.27, .62, t) / a); const y = Math.max(mix(.268, .11, t), H / 2 - .325);
+    const a = man.main.width / man.main.height, t = Math.pow((at.d - .5) / 2.5, .8); let H = Math.max(mix(.300, .62, t), mix(.27, .60, t) / a); const y = Math.max(mix(.268, .125, t), H / 2 - .325);
     // from low down or high up he is looked at round the middle of his head
     const c = Math.cos(at.pitch); cam.fov = 2 * Math.atan(H / 2 / at.d) * 180 / Math.PI; cam.position.set(at.d * Math.sin(at.yaw) * c, y + at.d * Math.sin(at.pitch), at.d * Math.cos(at.yaw) * c + .02); cam.lookAt(0, y, .02); cam.updateMatrixWorld();
   }
