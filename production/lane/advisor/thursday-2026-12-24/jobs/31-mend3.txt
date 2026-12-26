@@ -1,0 +1,19 @@
+model: claude-opus-5-6
+effort: high
+
+/goal Mend the two things for which the last player would not hand LEDGER's night to a friend: the BOOK and the LEAVE button. Met only when (1) sixty sentences that real players typed (the six of job mend2, outside3) are written in the book right: everything he claimed, promised, admitted or took back is there, in his names, nothing else is; (2) circle never makes Frank say a line he did not choose, to anybody; (3) a fresh helper who was told nothing has played forty minutes on the pad with live answers, lying to everybody, then read his book, the last page and the paper against his own film, and found no missing lie, no invented promise, no witness struck out wrongly; (4) a new frozen build stands in ..\evening\builds, ..\evening\PLAY.bat starts it, BUILD.txt here holds its name, quick.sh is clean, REPORT.md stands. Or at 14:00, or at 1 point (..\COST.md): then freeze the last build that is better than 1226-0634_lies8, else leave that one in place. Print the clock every turn. STOP here or one folder up: save, note, end. Nobody answers; you decide.
+
+You take over the working copy ..\evening\.claude\worktrees\night (branch worktree-night). Read the END of its NOTES.md first (the causes of the missing lines and of the tea stand there), then ..\mend2\REPORT.md and block "mend3" in ..\SOLVED.md.
+
+THE BOOK is where the game shows the player what the town made of him. If it is wrong, everything before it is worth nothing. So: what the rules took from a sentence and what the book writes are one and the same record, never two; a long sentence is taken apart into all its claims before anybody answers; what the rules did not understand is asked back, not dropped in silence; the last page and the paper read the same record. The promise to Mrs Vane exists only if he made it.
+
+THE LEAVE BUTTON. Circle ends the talk. Frank may nod or say nothing; he may use a parting line only if it commits him to nothing and changes nothing. That somebody was left standing in the middle of a question may have a consequence, and the book says "walked off".
+
+THEN, only if points are left, in this order: a written stock line where a real answer belongs ("I only sweep it up", 14 of 26 sentences with live answers on): find out why the live voice let the written line stand; X that skips a line but also takes the top answer: a short pause in which X only skips; keyboard keys on the writing screen of a pad player; the constable folding in half: look at him in the picture.
+Nothing else. No new places, faces, light, buttons.
+
+WINDOW. Room for one game window. ..\WINDOW.txt says whose turn it is (missing or older than 40 minutes: free; write name and clock, delete it after); exam\WINDOW.txt and look2\WINDOW.txt are their own marks. Order this morning: exam, look2, then you; from 11:00 you go before look2. Until then rules and words without a window (DRY=1). A visible game window of the owner comes before everything: he may play this morning, from ..\evening\PLAY.bat. Never touch the build he has open; change PLAY.bat only when no window of his is open.
+
+HOUSE. Two helpers at most. Never wait in steps: a script in the background, end the turn. 15 GB free on C:, 5 GB of memory. Stop only your own programs, by number. Delete only what you made. Never open a folder named keys. No children, drink, gambling, real makers. Nothing paid, no installs. Push nothing; commit in the working copy.
+
+REPORT.md, half a page in plain words: what is better, what is still wrong, worst first, what the helper said word for word.

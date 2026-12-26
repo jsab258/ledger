@@ -319,8 +319,24 @@ Block "mend" binds you too. Besides:
 2. The rules decide what happened, the live voice only says it (canon). So the Yes belongs into the rules: who asked, about which deed, against whom, how sure; the live voice gets it as a fact.
 3. Blame and doubt: BLUEPRINT-02 2.3.x and 2.4.4; a man who has seen Frank himself does not believe another name; a threat stops the report, never the talk.
 4. Blueprint: 2.4.4, 3.6.5, 3.6.6, in lane-2026-11, production/lane/blueprint.
+Solved by mend2 (26 December, build `1226-0634_lies8`; numbers and tests in the working copy's NOTES.md, chapter "02:00 onward: mend2"):
+5. A talk that opens with a question must leave that mode once it is answered: Ron stayed in `want` and took in no name, lie or message for the rest of the talk.
+6. "Not understood" is not "decided": the live voice is free there. Bound to "What about X?" it asked about any name in the sentence.
+7. A name nobody knows is `called:<name>` and stays that name in talk and book; "somebody" is never made into a man off the boats.
+8. A confession is only what says so. How he came by the watch, what somebody is to say, and who is said to have said it are each a thing of their own.
+9. What he takes back is his last statement and nothing before it; a book line is struck only for that.
+10. The question about live answers opens with nothing marked: the first press, up or down, has to mark the first line.
+11. Six fresh players in a row found what 132 clean cases did not. The cases guard; only a player finds.
 
 ## trellis (job 30, 26 December, 02:30)
 
 His word, 26 December, 02:21: "trellis yes, we can generate images of objects we need and trellis does the rest. also I think we tried something with trellis months ago but not use". What there is: tools/meshgen of 1 September (picture, TRELLIS, clean-up in Blender; the middle step never ran, "needs NVIDIA"); 22 September: pictures to things is for volume, once single things hold up; 19 November: a lab test allowed; IMAGE-TO-3D-CHECKS-2026-11-17: 14 open points, never run. Our own wear on edges beat two texture tools (November); automatic wear looks like piping.
 Blueprint: 4.4 props and street furniture, 9.2 art pipeline, in lane-2026-11, production/lane/blueprint.
+
+## mend3 (job 31, 26 December, 06:55)
+
+Blocks "mend" and "mend2" bind you too. Besides:
+1. mend2, 06:45: four scenes 132 of 132 right on its own cases, yet every fresh player found wrong lines in the book. Own cases prove the mending, players prove the game. So the sixty sentences come from players' logs, word for word, and are chosen by lot, not by you.
+2. The rules decide what happened and what was said, the live voice only says it (canon). One record; book, last page and paper read it.
+3. The approved buttons stay (blueprint/controls/CHANGE-2026-12-25.md): circle leaves. Only what Frank says with it is wrong.
+4. Blueprint: 2.4.4, 3.6.5, 3.6.6, in lane-2026-11, production/lane/blueprint.
