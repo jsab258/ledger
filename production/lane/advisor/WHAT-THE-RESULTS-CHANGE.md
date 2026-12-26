@@ -32,7 +32,7 @@ Three skeletons are being worked on at once: today's MetaHumans (game, clothes, 
 
 ## What starts on Monday, and what waits
 
-- Right in every case, so it starts: ruler 4, stress 3, hands 4, movement 10, program 3, guns 14 (his word), trellis 1, light two ways 2, records 1.1a 8, stock 1.1b 7. Together 56 of about 62 points. Live voices (1.5) only if he asks for it.
+- Right in every case, so it starts: ruler 4, stress 3, hands 4, movement 10, program 3, guns 14 (his word), trellis 1, light two ways 2, records 1.1a 8, stock 1.1b 7. Together 56 of about 62 points. Live voices (up to 6, rounds until it works, his word of 15:46) fill the rest once he has said go.
 - Does not fit on the main account: the rival 1.1r (18). Rules only, no PC needed: his second account, one paste: HIS A, 26 December 14:08.
 - Waits for a result: Kiln's second try 1.2g, new people 1.2d, walking 1.2a, light into the game 1.3b, anything big in the drawing code.
 
