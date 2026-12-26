@@ -1,10 +1,12 @@
 # Where it stands
 
-Started 26 Dec 2026, 09:50 UTC. Clock at this entry: 10:20.
+Started 26 Dec 2026, 09:50 UTC. Clock at this entry: 11:26.
 
-**Stands:** the head (GNM, two chance heads mixed, 58 years by rule); skin grown by code along the folding directions of the model's own expressions; light through the skin; eyes; first live picture in three.js without a graphics card (about 1 s a sample at 720 x 540).
+**The three ways, on the same half face.** (1) Skin grown by code along the folding directions of the model's own expressions, lit live. (2) A free scan of a real head (Lee Perry-Smith) wrapped on: looked young, painted and coarse, and it would have been somebody's likeness; it was plain after a quarter of an hour. (3) Light computed offline (Cycles) and baked: truer shadows, but dead as soon as he turns; it is kept as the measure for the live light. **Chosen: way 1**, with the live light corrected until it matched way 3.
 
-**Next:** hair, moustache, brows, lashes, stubble; the two other ways on the same half face; movement; jumper; grey shade and street lamp; page.
+**Stands:** head, skin, eyes, teeth, tongue; hair strand by strand (about 98,000 strands: side hair, moustache, brows, lashes, stubble, down); knitted jumper with ribbed collar and loose wool; our own British quayside in three lights; 25 movements solved in the face model's space.
+
+**Next:** eyes more alive, skin less marbled, moustache darker beneath; speech and life; the page; first critic.
 
 **Commands**
 

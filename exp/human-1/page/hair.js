@@ -8,18 +8,32 @@ const FOLLOW = HEAD + `uniform sampler2D tHr,tHs,tPos,tNrm,tTan,rPos,rNrm,rTan; 
 mat3 fr(vec3 N,vec3 T){ T=normalize(T-N*dot(N,T)); return mat3(T,cross(N,T),N); }
 vec3 go(vec3 p,int a){ ivec2 c=cc(a); vec4 P=texelFetch(tPos,c,0),R=texelFetch(rPos,c,0); mat3 M=fr(texelFetch(tNrm,c,0).xyz,texelFetch(tTan,c,0).xyz),Q=fr(texelFetch(rNrm,c,0).xyz,texelFetch(rTan,c,0).xyz); return P.xyz+M[2]*P.w+M*(transpose(Q)*(p-R.xyz-Q[2]*R.w)); }
 void main(){ ivec2 x=ivec2(gl_FragCoord.xy); vec4 r=texelFetch(tHr,x,0); int w=int(r.w+.5),s=w>>4; vec4 h=texelFetch(tHs,ivec2(s&1023,s>>10),0); float t=float(w&15)/max(h.z-1.,1.); vec3 a=go(r.xyz,int(h.x+.5)); if(abs(h.y-h.x)>.5) a=mix(a,go(r.xyz,int(h.y+.5)),t*t*(3.-2.*t)); o=vec4(a,t); }`;
-const RIBBON = `uniform sampler2D tHp,tHc,tHk; uniform ivec4 uG; uniform mat4 uVP; vec4 pt(int i){return texelFetch(tHp,ivec2(i&1023,i>>10),0);}
+const RIBBON = `uniform sampler2D tHp,tHc,tHk; uniform ivec4 uG; uniform mat4 uVP; 
+#ifdef BODY
+vec4 pt(int i){return vec4(breathe(texelFetch(tHp,ivec2(i&1023,i>>10),0).xyz),1.);}
+#else
+vec4 pt(int i){return texelFetch(tHp,ivec2(i&1023,i>>10),0);}
+#endif
+
 float ribbon(vec3 eye,float px,out vec3 p,out vec3 T,out vec3 S,out float t,out vec4 c,out float sd,out int s){ s=uG.x+gl_InstanceID; int k=gl_VertexID>>1,b=uG.y+gl_InstanceID*uG.z; sd=float(gl_VertexID&1)*2.-1.; p=pt(b+k).xyz; vec3 a=k>0?pt(b+k-1).xyz:p,d=k<uG.z-1?pt(b+k+1).xyz:p; T=normalize(d-a+vec3(1e-9)); t=float(k)/float(uG.z-1); c=texelFetch(tHc,ivec2(s&1023,s>>10),0);
  float r=c.a*1.275e-4*mix(1.,.30,smoothstep(.45,1.,t)); vec3 V=eye-p; float l=length(V); S=normalize(cross(T,V/l)); float w=max(r,px*l*.5); gl_Position=uVP*vec4(p+S*sd*w,1.); return r/w; }`;
-const HAIR_V = HEAD + SH + RIBBON + `uniform vec3 uEye; uniform float uPix; out vec3 vP,vT,vS; out vec4 vX,vA; flat out vec3 vC; flat out float vR;
+export const HAIR_V = HEAD + SH + RIBBON + `uniform vec3 uEye; uniform float uPix; out vec3 vP,vT,vS; out vec4 vX,vA; flat out vec3 vC; flat out float vR;
 void main(){ vec4 c; float t,sd; int s; float a=ribbon(uEye,uPix,vP,vT,vS,t,c,sd,s); vC=c.rgb*c.rgb; vX=vec4(sd,a,t,c.a); vR=float(s&4095); int j=t<.5?0:1; float f=t<.5?t*2.:t*2.-1.; ivec2 q=ivec2((s&255)*3,s>>8); vA=mix(texelFetch(tHk,q+ivec2(j,0),0),texelFetch(tHk,q+ivec2(j+1,0),0),f); }`;
-const HAIR_F = HEAD + NOISE + SH + ENV + `in vec3 vP,vT,vS; in vec4 vX,vA; flat in vec3 vC; flat in float vR; uniform vec3 uEye; uniform vec4 uHk,uDbg; layout(location=0) out vec4 o;
+export const HAIR_F = HEAD + NOISE + SH + ENV + `in vec3 vP,vT,vS; in vec4 vX,vA; flat in vec3 vC; flat in float vR; uniform vec3 uEye; uniform vec4 uHk,uDbg; layout(location=0) out vec4 o;
 float ga(float b,float x){return exp(-.5*x*x/(b*b))/(2.506628*b);} float fr(float c){return .0465+.9535*pow(1.-c,5.);}
 void main(){ float n=fract(h11(vR+uSeed.w*17.31)+ign(gl_FragCoord.xy)); float cov=floor(clamp(vX.y,0.,1.)*4.+n)*.25; if(cov<=0.) discard;
  vec3 T=normalize(vT),V=normalize(uEye-vP),L=toKey(vP),S=normalize(vS); float x=clamp(vX.x,-1.,1.); vec3 F=normalize(cross(S,T)); if(dot(F,V)<0.) F=-F; vec3 N=normalize(S*x*.92+F*sqrt(max(1.-x*x*.85,0.)));
  vec3 C=vC*mix(.86,1.04,vX.z); float rg=uHk.x; vec3 c=vec3(0.);
  // sky: what reaches this strand through its neighbours
- vec3 sk=max(uLh[0]*vA.x+uLh[1]*vA.y+uLh[2]*vA.z+uLh[3]*vA.w,vec3(0.))/(4.*PI); vec3 fn=normalize(V-T*dot(V,T)); vec3 e0=irr(fn,1.)/PI; float av=dot(uLh[0],vec3(.333))*.2821; vec3 amb=mix(sk,sk*clamp(e0/max(av,1e-4),vec3(.4),vec3(1.8)),.5); float vis=clamp(vA.x/3.545,0.,1.); vec3 deep=pow(max(C,vec3(.02)),vec3(1.+.9*(1.-vis)));
+ 
+#ifdef BODY
+#define LH uLb
+#define HB 0.
+#else
+#define LH uLh
+#define HB 1.
+#endif
+ vec3 sk=max(LH[0]*vA.x+LH[1]*vA.y+LH[2]*vA.z+LH[3]*vA.w,vec3(0.))/(4.*PI); vec3 fn=normalize(V-T*dot(V,T)); vec3 e0=irr(fn,HB)/PI; float av=dot(LH[0],vec3(.333))*.2821; vec3 amb=mix(sk,sk*clamp(e0/max(av,1e-4),vec3(.4),vec3(1.8)),.5); float vis=clamp(vA.x/3.545,0.,1.); vec3 deep=pow(max(C,vec3(.02)),vec3(1.+.9*(1.-vis)));
  c+=deep*amb*uHk.y; vec3 Rr=reflect(-V,N); c+=env(Rr,.42)*(.0465+.12*pow(1.-abs(dot(V,N)),4.))*vis*1.35*uHk.z;
  // the lamp or the sun
  if(uKeyC.w>0.){ float rnd=ign(gl_FragCoord.xy+vR); float s=solid(vP,L,rnd,.0012); if(s>0.){ float a=hairDepth(vP,rnd); vec3 sh=s*mix(vec3(exp(-.92*a)),pow(C+.02,vec3(.55))*exp(-.42*a),.55);
@@ -32,6 +46,7 @@ void main(){ float n=fract(h11(vR+uSeed.w*17.31)+ign(gl_FragCoord.xy)); float co
 const DARK_V = HEAD + RIBBON + `uniform vec3 uKeyP,uKeyD; uniform vec4 uShK; out float vZ; out float vA; void main(){ vec3 p,T,S; vec4 c; float t,sd; int s; float l=length(uKeyP); vA=ribbon(uKeyP,uShK.x*uShK.z/l,p,T,S,t,c,sd,s); vZ=dot(p-uKeyP,uKeyD); }`;
 const FRONT_F = HEAD + `in float vZ,vA; out vec4 o; void main(){ o=vec4(vZ,0.,0.,1.); }`;
 const THICK_F = HEAD + `uniform sampler2D tHz; in float vZ,vA; out vec4 o; void main(){ float d=(vZ-texelFetch(tHz,ivec2(gl_FragCoord.xy),0).r)*1000.; o=vec4(step(d,1.5),step(d,4.),step(d,10.),1.)*vA; }`;
+export function ribbonMesh(K, n) { const ge = new THREE.InstancedBufferGeometry(), ix = []; for (let j = 0; j < K - 1; j++) { const a = j * 2; ix.push(a, a + 1, a + 2, a + 2, a + 1, a + 3); } ge.setIndex(ix); ge.instanceCount = n; return ge; }
 export async function growHair(m, base, tick) {
   const b = await readBox(base + 'hair.bin', tick), M = b.meta, r = m.r, ns = M.strands, np = M.points, H = Math.ceil(np / HW), Hs = Math.ceil(ns / HW), U = m.U;
   const rest = new Float32Array(HW * H * 4), str = new Float32Array(HW * Hs * 4), col = new Uint8Array(HW * Hs * 4), k = [0, 1, 2].map(i => (M.hi[i] - M.lo[i]) / 65535), pt = b.raw.pt;
@@ -42,7 +57,7 @@ export async function growHair(m, base, tick) {
   const W = m.tA.width, A = target(W, m.tA.height, { type: THREE.FloatType }), B = target(W, m.tA.height, { type: THREE.FloatType, count: 2 }); m.uN.value = 0; m.pA.run(r, A); m.pB.m.uniforms.tPos.value = A.texture; m.pB.run(r, B); m.pB.m.uniforms.tPos.value = m.tA.texture;
   m.follow = new Pass(FOLLOW, { ...U, tHr: u(dataTex(rest, HW, H, THREE.RGBAFormat, THREE.FloatType)), tHs: u(dataTex(str, HW, Hs, THREE.RGBAFormat, THREE.FloatType)), rPos: u(A.texture), rNrm: u(B.textures[0]), rTan: u(B.textures[1]) });
   m.hairs = []; m.hdark = [new THREE.Scene(), new THREE.Scene()];
-  for (const g of M.groups) { const ge = new THREE.InstancedBufferGeometry(), ix = []; for (let j = 0; j < g.K - 1; j++) { const a = j * 2; ix.push(a, a + 1, a + 2, a + 2, a + 1, a + 3); } ge.setIndex(ix); ge.instanceCount = g.n; const G = { ...T, uG: u(new THREE.Vector4(g.first, g.point, g.K, 0)), uHk: m.uHk }; const h = m.add(ge, m.mat(HAIR_V, HAIR_F, G, { alphaToCoverage: true })); h.name = g.name; h.renderOrder = 2; m.hairs.push(h);
+  for (const g of M.groups) { const ge = ribbonMesh(g.K, g.n), G = { ...T, uG: u(new THREE.Vector4(g.first, g.point, g.K, 0)), uHk: m.uHk }; const h = m.add(ge, m.mat(HAIR_V, HAIR_F, G, { alphaToCoverage: true })); h.name = g.name; h.renderOrder = 2; m.hairs.push(h);
     if (g.shadow) [FRONT_F, THICK_F].forEach((f, i) => { const d = new THREE.Mesh(ge, m.mat(DARK_V, f, { ...G, uVP: U.uShM }, i ? { depthTest: false, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor } : {})); d.frustumCulled = false; m.hdark[i].add(d); }); }
   m.hairLight = i => { if (i) return; const gl = r.getContext(), S = m.o.shadow; m.follow.run(r, m.hairP); if (!m.L.key) return; m.hz ??= target(S, S, { type: THREE.FloatType, format: THREE.RedFormat, depthBuffer: true }); m.ho ??= target(S, S); r.setRenderTarget(m.hz); r.setClearColor(0, 1); gl.clearColor(1e6, 1e6, 1e6, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); r.render(m.hdark[0], m.addp.c); U.tHz.value = m.hz.texture; r.setRenderTarget(m.ho); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); r.render(m.hdark[1], m.addp.c); U.tHo.value = m.ho.texture; };
   m.hairReady = true; m.hairTriangles = M.groups.reduce((a, g) => a + g.n * (g.K - 1) * 2, 0); return b.raw.skin ? b.get('skin') : null;

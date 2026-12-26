@@ -54,8 +54,8 @@ void main(){ ivec2 c=ivec2(gl_FragCoord.xy); vec4 nb=texelFetch(tNb,c,0),a=texel
  vec3 n=cross(T,B); float s=length(n); n/=max(s,1e-9); T-=n*dot(T,n); oN=vec4(n,s); oT=vec4(normalize(T),1.); }`;
 
 // ---- skin
-export const SKIN_V = HEAD + POINTS + SH + `uniform mat4 uVP; uniform float uSheet; uniform sampler2D tRest; in vec3 position; in vec2 uv; in vec4 a0,a1,a2,a3,a4; out vec3 vP,vN,vT,vE,vC; out vec4 vK; out vec2 vU;
-void main(){ int i=gl_VertexID; ivec2 c=cc(i); vP=skinP(i); vN=texelFetch(tNrm,c,0).xyz; vT=texelFetch(tTan,c,0).xyz; vU=uv; float h=texelFetch(tRest,c,0).w;
+export const SKIN_V = HEAD + POINTS + SH + `uniform mat4 uVP; uniform float uSheet; uniform sampler2D tRest; in vec3 position; in vec2 uv; in vec4 a0,a1,a2,a3,a4; out vec3 vP,vN,vT,vE,vC; out vec4 vK; out vec2 vU; out float vM; uniform sampler2D tKind;
+void main(){ int i=gl_VertexID; ivec2 c=cc(i); vM=texelFetch(tKind,c,0).z; vP=skinP(i); vN=texelFetch(tNrm,c,0).xyz; vT=texelFetch(tTan,c,0).xyz; vU=uv; float h=texelFetch(tRest,c,0).w;
  float t[9],b[9]; t[0]=a0.x;t[1]=a0.y;t[2]=a0.z;t[3]=a0.w;t[4]=a1.x;t[5]=a1.y;t[6]=a1.z;t[7]=a1.w;t[8]=a2.x; b[0]=a2.y;b[1]=a2.z;b[2]=a2.w;b[3]=a3.x;b[4]=a3.y;b[5]=a3.z;b[6]=a3.w;b[7]=a4.x;b[8]=a4.y;
  vE=vec3(0.);vC=vec3(0.); for(int k=0;k<9;k++){vec3 l=mix(uLb[k],uLh[k],h);vE+=l*t[k];vC+=l*b[k];} vE=max(vE,vec3(0.));vC=max(vC,vec3(0.));
  vK=vec4(clamp(a0.x/.886227,0.,1.),a4.z,h,texelFetch(tNrm,c,0).w);
@@ -81,6 +81,10 @@ void main(){ vec3 N=normalize(vN),T,B; vec3 V=normalize(uEye-vP); vec3 n=bump(N,
  vec3 R=reflect(-V,n); float so=clamp(pow(nv+ao,exp2(-16.*rough-1.))-1.+ao,0.,1.); so*=clamp(1.+1.3*dot(R,N),0.,1.); float rr=sqrt(sqrt(clamp(rough*rough*rough*rough+va,0.,1.))); vec2 eb=envB(nv,rr); c+=env(R,rr)*(.032*eb.x+eb.y*.9)*so*mt.a*2.;
  if(uDbg.x>.5){ c=uDbg.x<1.5?vec3(.18)*E0/PI*2.5:uDbg.x<2.5?alb:uDbg.x<3.5?n*.5+.5:vec3(rough); }
  o=vec4(c,1.); }`;
+// ---- teeth, gums, tongue
+export const MOUTH_F = SKIN_COMMON + `uniform vec3 uEye; uniform float uOpen; uniform sampler2D tKind; in float vM; layout(location=0) out vec4 o;
+void main(){ vec3 N=normalize(vN),V=normalize(uEye-vP),L=toKey(vP); if(dot(N,V)<0.) N=-N; float w=vM; vec3 tooth=vec3(.62,.49,.31),gum=vec3(.42,.135,.12),tongue=vec3(.40,.15,.135); vec3 alb=w<1.5?mix(tooth,gum,smoothstep(1.35,1.5,w)):w<2.5?gum:mix(gum,tongue,w-2.);
+ float s=solid(vP,N,ign(gl_FragCoord.xy),.0006)*throughHair(vP); float nl=max(dot(N,L),0.); vec3 E=(vE+vC*vec3(.5,.22,.18))*uOpen+uKeyC.rgb*nl*s; vec3 c=alb*E/PI; float a=.22; vec3 H=normalize(L+V); float nv=max(dot(N,V),.05); c+=uKeyC.rgb*ggx(max(dot(N,H),0.),a)*vis(nv,max(nl,1e-3),a)*.045*nl*s+env(reflect(-V,N),.3)*.05*vK.x*uOpen; o=vec4(c,1.); }`;
 // ---- depth from the light
 export const SHADE_V = HEAD + POINTS + `uniform mat4 uVP; uniform vec3 uKeyP,uKeyD; in vec3 position; out float vZ; void main(){ vec3 P=skinP(gl_VertexID); vZ=dot(P-uKeyP,uKeyD); gl_Position=uVP*vec4(P,1.); }`;
 export const PLAIN_SHADE_V = HEAD + `uniform mat4 uVP,modelMatrix; uniform vec3 uKeyP,uKeyD; in vec3 position; out float vZ; void main(){ vec3 P=(modelMatrix*vec4(position,1.)).xyz; vZ=dot(P-uKeyP,uKeyD); gl_Position=uVP*vec4(P,1.); }`;
@@ -88,8 +92,9 @@ export const SHADE_F = HEAD + `in float vZ; out vec4 o; void main(){ o=vec4(vZ,0
 // ---- blur of light in the sheet
 export const BLUR_F = HEAD + `uniform sampler2D tIn; uniform vec2 uD; in vec2 q; out vec4 o; void main(){ vec4 s=vec4(0.); float w=0.; for(int i=-4;i<=4;i++){ float x=float(i)/4.*2.4; float g=exp(-x*x*.5); vec4 t=texture(tIn,q+uD*x); s+=t*g; w+=t.a*g; } o=w>1e-4?s/w:vec4(0.); if(w<=1e-4) o=vec4(0.); }`;
 // ---- background and finish
-export const BACK_F = HEAD + NOISE + `uniform sampler2D tBack; uniform mat4 uIVP; uniform vec4 uEnvK; uniform vec3 uEye; uniform vec2 uBackK; in vec2 q; out vec4 o;
-void main(){ vec4 a=uIVP*vec4(q*2.-1.,.99,1.); vec3 d=normalize(a.xyz/a.w-uEye); float c=cos(uEnvK.x),s=sin(uEnvK.x);d.xz=vec2(c*d.x-s*d.z,s*d.x+c*d.z); vec2 e=vec2(fract(atan(d.x,-d.z)/(2.*PI)+1.),1.-acos(clamp(d.y,-1.,1.))/PI); vec3 t=textureLod(tBack,e,0.).rgb; o=vec4(pow(t,vec3(uBackK.x))*uBackK.y,1.); }`;
+export const BACK_F = HEAD + NOISE + `uniform sampler2D tBack; uniform mat4 uIVP; uniform vec4 uEnvK; uniform vec3 uEye; uniform vec4 uBackK; in vec2 q; out vec4 o;
+vec3 look(vec3 d,float l){ float c=cos(uEnvK.x),s=sin(uEnvK.x);d.xz=vec2(c*d.x-s*d.z,s*d.x+c*d.z); float u=atan(d.x,-d.z)/(2.*PI); vec2 e=vec2(fract(u+1.),1.-acos(clamp(d.y,-1.,1.))/PI); return pow(textureLod(tBack,e,l).rgb,vec3(uBackK.x))*uBackK.y; }
+void main(){ vec4 a=uIVP*vec4(q*2.-1.,.99,1.); vec3 d=normalize(a.xyz/a.w-uEye),X=normalize(cross(d,vec3(0.,1.,0.))),Y=cross(X,d); float R=uBackK.z,l=max(log2(R*326./3.2),0.),t=ign(gl_FragCoord.xy)*6.2832; vec3 c=vec3(0.); for(int i=0;i<16;i++){ float f=(float(i)+fract(t*7.3))/16.,g=t+float(i)*2.39996; c+=look(normalize(d+(X*cos(g)+Y*sin(g))*sqrt(f)*R),l); } o=vec4(c/16.,1.); }`;
 export const ADD_F = HEAD + `uniform sampler2D tIn; in vec2 q; out vec4 o; void main(){ vec3 c=texelFetch(tIn,ivec2(gl_FragCoord.xy),0).rgb; o=vec4(min(c,vec3(60.)),1.); }`;
 export const FINISH_F = HEAD + NOISE + `uniform sampler2D tIn; uniform vec4 uFin; uniform vec2 uRes; in vec2 q; out vec4 o;
 vec3 agx(vec3 v){ const mat3 A=mat3(.842479062253094,.0423282422610123,.0423756549057051,.0784335999999992,.878468636469772,.0784336,.0792237451477643,.0791661274605434,.879142973793104); v=A*v; v=clamp((log2(max(v,1e-10))+12.47393)/(4.026069+12.47393),0.,1.); vec3 x=v,x2=x*x,x4=x2*x2; v=15.5*x4*x2-40.14*x4*x+31.96*x4-6.868*x2*x+.4298*x2+.1191*x-.00232; return v; }

@@ -260,11 +260,11 @@ def hair_zones(s):
     """where hair grows: 0..1 maps on the sheet (scalp wreath, beard, moustache), from the place on the head in mm."""
     x, y, z = s.Pf[..., 0], s.Pf[..., 1], s.Pf[..., 2]; ax = np.abs(x); wob = noise(s.P, s.m, 9, 71, 3); w2 = noise(s.P, s.m, 22, 72, 2)
     # wreath: from the temples round the back, bare on top
-    top = 352 + 10 * sstep(20, -70, z) + 4 * w2 + 3.0 * wob + 8 * sstep(70, 30, ax) * sstep(-40, -90, z); front = 41 + .22 * (y - 300) - 14 * sstep(322, 352, y) + 2.2 * wob + 2.5 * w2
-    side = sstep(top + 5, top - 9, y) * sstep(front + 4, front - 6, z)
+    top = 354 + 11 * sstep(20, -70, z) + 4.5 * w2 + 3.5 * wob + 8 * sstep(70, 30, ax) * sstep(-40, -90, z); front = 47 + .42 * (np.minimum(y, 332) - 300) - 34 * sstep(330, 358, y) + 2.4 * wob + 3.0 * w2
+    side = sstep(top + 6, top - 12, y) * sstep(front + 6, front - 9, z)
     nape = 222 + 10 * sstep(0, 60, ax) + 2.5 * wob; ear = np.clip(s.grp('left_ear', 1.0) + s.grp('right_ear', 1.0), 0, 1)
-    behind = sstep(-2, -14, z); low = np.where(z < -6, sstep(nape - 6, nape + 10, y), sstep(270, 279, y + 2 * wob) * sstep(8, 14, z))
-    wreath = side * low * (1 - np.clip(ear * 3, 0, 1)); wreath *= np.where((z < 26) & (z > -14) & (y < 330), np.clip(sstep(318, 330, y) + behind + sstep(12, 20, z), 0, 1), 1)
+    low = np.clip(sstep(314, 325, y) + sstep(-2, -12, z) * sstep(nape - 6, nape + 10, y) + sstep(272, 283, y + 2 * wob) * sstep(12, 18, z + 1.2 * wob), 0, 1)
+    wreath = side * low * (1 - np.clip(ear * 3, 0, 1))
     # beard: below a line from the sideburn to the corner of the mouth, down to the throat
     line = 262 - 26 * sstep(74, 34, ax) + 3 * wob; b = sstep(line + 6, line - 8, y) * sstep(176, 192, y + 4 * w2 + .20 * np.minimum(z - 60, 0)) * sstep(12, 26, z) * (1 - np.clip(s.grp('full_lips', 1.2) * 2.2, 0, 1))
     side_b = sstep(285, 270, y) * sstep(line - 6, line + 6, y) * sstep(28, 36, z) * sstep(52, 44, z) * .8

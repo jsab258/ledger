@@ -1,0 +1,52 @@
+"""How he moves: every movement is solved in the face model's own space of expressions. We say where lids, lips and teeth should go;
+the model's experience of real faces fills in cheeks, nose and chin. writes work/moves.npz"""
+import numpy as np, os, man
+def solver(g):
+    X = np.concatenate([g.edec(np.random.default_rng(900 + c).normal(size=(250, g.edec.latent)), np.eye(g.edec.cond)[np.full(250, c)]) for c in range(20)]); X = np.concatenate([X, X[:, np.r_[100:200, 0:100, 200:383]] * 0 + X]); M = X.T @ X / len(X); M += np.eye(383) * np.trace(M) / 383 * .004; L = np.linalg.cholesky(M); B = g.expression_basis.astype(np.float64) * 1000
+    def solve(targets, lam=1.0):
+        """targets: (points, wanted shift mm [n x 3], weight [scalar or 3])"""
+        A, t = [], []
+        for idx, d, w in targets:
+            idx = np.asarray(idx); d = np.broadcast_to(np.asarray(d, float), (len(idx), 3)); w = np.broadcast_to(np.asarray(w, float), (3,)) / np.sqrt(len(idx)) * 4
+            for a in range(3):
+                if w[a] > 0: A.append((B[:, idx, a].T @ L) * w[a]); t.append(d[:, a] * w[a])
+        A = np.concatenate(A); t = np.concatenate(t); z = np.linalg.solve(A.T @ A + lam * np.eye(383), A.T @ t); return L @ z
+    return solve, B
+def build(g, I, log=print):
+    full = g.bind(I) * 1000; G = {k: np.where(v > .5)[0] for k, v in g.groups.items()}; solve, B = solver(g); out = {}; J = g.joints(I) * 1000; P = full
+    still = lambda *n: [(G[k], 0, w) for k, w in n]; brow = still(('forehead_region', .8), ('left_brow_region', .6), ('right_brow_region', .6)); low = still(('chin_region', .8), ('upper_lip_region', .8), ('lower_lip_region', .8), ('left_cheek_region', .4), ('right_cheek_region', .4), ('tongue', 3), ('lower_teeth', 3)); nose = still(('nose_region', .6),); eyes = still(('left_upper_eyelid', 1.5), ('left_lower_eyelid', 1.5), ('right_upper_eyelid', 1.5), ('right_lower_eyelid', 1.5))
+    tn0 = G['tongue']; side = {'L': ('left', 2), 'R': ('right', 3)}
+    # ---- lids
+    for s, (n, j) in side.items():
+        U, D = G[n + '_upper_eyelid'], G[n + '_lower_eyelid']; oth = {'left': 'right', 'right': 'left'}[n]; c = J[j]; rest = still((oth + '_upper_eyelid', 1.5), (oth + '_lower_eyelid', 1.5)) + low
+        od = np.argsort(P[D, 0]); ou = np.argsort(P[U, 0]); ly = lambda x: np.interp(x, P[D[od], 0], P[D[od], 1]); uy = lambda x: np.interp(x, P[U[ou], 0], P[U[ou], 1])
+        def to(idx, y, inn=0.0):
+            p = P[idx] - c; r = np.linalg.norm(p, axis=1); q = p.copy(); q[:, 1] = y - c[1]; q[:, 0] -= inn * np.sign(c[0]); q[:, 2] = np.sqrt(np.maximum(r ** 2 - q[:, 0] ** 2 - q[:, 1] ** 2, 1)); return q - p
+        mid = lambda x, k: ly(x) * (1 - k) + uy(x) * k
+        e = solve([(U, to(U, mid(P[U, 0], .16) - .25), 6), (D, to(D, mid(P[D, 0], .16), .5), 5)] + [(G[n + '_brow_region'], [0, -.35, 0], .7), (G['forehead_region'], 0, .8)] + rest + nose, .30); out['blink' + s] = e
+        d = np.tensordot(e, B[:, U], 1); log('blink', s, 'gap left mm', np.round((P[U, 1] + d[:, 1] - ly(P[U, 0]) - np.interp(P[U, 0], P[D[od], 0], np.tensordot(e, B[:, D[od]], 1)[:, 1]))[ou][3:-3].mean(), 2), 'opening', np.round((uy(P[U, 0]) - ly(P[U, 0])).max(), 2))
+        out['down' + s] = solve([(U, to(U, mid(P[U, 0], .45)), 6), (D, to(D, P[D, 1] - 1.0), 4)] + [(G[n + '_brow_region'], [0, -.6, 0], .5)] + rest + nose, .35)
+        out['wide' + s] = solve([(U, to(U, P[U, 1] + 1.7 * np.sin(np.pi * np.clip((P[U, 0] - P[U, 0].min()) / np.ptp(P[U, 0]), 0, 1))), 6), (D, 0, 2)] + [(G[n + '_brow_region'], [0, .9, 0], .4)] + rest + nose, .35)
+        out['squint' + s] = solve([(D, to(D, mid(P[D, 0], .30)), 5), (U, to(U, mid(P[U, 0], .80)), 5), (G[n + '_infraorbital_region'], [0, 1.8, .5], 1.2), (G[n + '_zygomatic_region'], [0, 1.3, .3], .8)] + rest, .5)
+        out['brow' + s] = solve([(G[n + '_brow_region'], [0, 5.0, 0], 2.5), (G['middle_brow_region'], [0, 1.8, 0], 1.0), (U, to(U, P[U, 1] + .6), 3), (D, 0, 3)] + rest + nose, .5)
+        out['smile' + s] = solve([([i for i in G['full_lips'] if P[i, 0] * np.sign(c[0]) > 24], [2.6 * np.sign(c[0]), 2.6, -1.2], 3), ([i for i in G['full_lips'] if P[i, 0] * np.sign(c[0]) < 6], 0, 2), (G[n + '_zygomatic_region'], [0, 1.6, .6], 1), (G['lower_teeth'], 0, 2), (tn0, 0, 3)] + brow + eyes, .6)
+    out['frown'] = solve([(G['middle_brow_region'], [0, -2.6, .4], 2.2), (G['left_brow_region'], [-1.6, -1.8, 0], 1.6), (G['right_brow_region'], [1.6, -1.8, 0], 1.6)] + low + eyes, .5)
+    # ---- the mouth: jaw turns round the joint before the ear; lips given as rings
+    tmj = np.array([0, P[G['left_ear'], 1].mean() - 6, P[G['ear_front'], 2].mean() + 8]); lo, up, chin, tn = G['lower_teeth'], G['upper_teeth'], G['chin_region'], G['tongue']; iu, il, ou_, ol = G['inner_upper_lip'], G['inner_lower_lip'], G['outer_upper_lip'], G['outer_lower_lip']; cx = np.abs(P[iu, 0]).max(); log('hinge', tmj.round(1), 'mouth half width', cx.round(1), 'gap of lips at rest', np.round(P[iu, 1].mean() - P[il, 1].mean(), 2))
+    def jaw(idx, a):
+        p = P[idx] - tmj; t = np.radians(a); q = p.copy(); q[:, 1] = p[:, 1] * np.cos(t) - p[:, 2] * np.sin(t); q[:, 2] = p[:, 1] * np.sin(t) + p[:, 2] * np.cos(t); return q - p + np.array([0, 0, .05 * a])
+    def mouth(a, wide, fwd, upy, loy, lam=.5, tongue=None, lipk=1.0, roll=0.0, press=0.0):
+        """a jaw degrees; wide mm each corner; fwd lips forward; upy, loy: extra lift of the upper lip, extra drop of the lower"""
+        T = [(lo, jaw(lo, a), 6), (up, 0, 6), (chin, jaw(chin, a), 1.5)]
+        for idx, u, inner in ((iu, 1, 1), (ou_, 1, 0), (il, 0, 1), (ol, 0, 0)):
+            x = np.clip(P[idx, 0] / cx, -1, 1); k = np.sqrt(np.maximum(1 - np.abs(x) ** 2.4, 0)); d = np.zeros((len(idx), 3)); d[:, 0] = wide * x; d[:, 2] = fwd * (.35 + .65 * k)
+            if u: d[:, 1] = upy * k * (1 if inner else .75) - press * k * .5 * inner
+            else: d += jaw(idx, a) * (k * .95 + .42 * (1 - k))[:, None]; d[:, 1] += -loy * k * (1 if inner else .8) + press * k * inner
+            d[:, 1] += (1 - k) * (jaw(idx, a)[:, 1] * .45 if u else 0); d[:, 2] -= roll * inner * k; T.append((idx, d, 4 * lipk))
+        if tongue is not None: T.append((G['tongue_tip'], tongue[0], 1.5)); T.append((G['tongue_middle'], tongue[1], 1.2))
+        else: T.append((tn, jaw(tn, a), 1.0))
+        return solve(T + brow + eyes + [(G['left_ear'], 0, .3), (G['right_ear'], 0, .3)], lam)
+    V = dict(AA=mouth(9.5, -.8, .2, 1.2, .2), EH=mouth(6.0, 1.6, -.2, 1.4, 1.0), EE=mouth(2.6, 3.4, -.8, 1.4, 1.4), OH=mouth(6.0, -4.2, 3.2, .9, .2), OO=mouth(2.8, -7.0, 5.6, .5, .6), MB=mouth(1.0, .2, -.4, 0, 0, press=1.6, roll=.9), FV=mouth(1.8, .6, -.2, 1.6, -3.0, roll=1.2), SS=mouth(1.4, 1.4, -.1, 1.2, 1.8, tongue=([0, 2, 0], [0, 1, 0])), SH=mouth(2.2, -3.4, 3.8, 1.8, 2.0), TH=mouth(3.6, .6, .2, 1.2, 1.2, tongue=([0, 4, 6], [0, 2, 3])), RR=mouth(3.0, -3.0, 2.2, .8, .8), press=mouth(-.2, .8, -.9, -.4, -.4, press=2.4, roll=1.8))
+    out.update(V); names = list(out); E = np.stack([out[n] for n in names]); D = np.einsum('mk,kva->mva', E, B); log('largest shift mm', {n: float(np.round(np.linalg.norm(D[i], axis=1).max(), 1)) for i, n in enumerate(names)}); return names, E, D / 1000
+if __name__ == '__main__':
+    g = man.load(); I = man.identity(g); names, E, D = build(g, I); np.savez_compressed(os.path.join(man.WORK, 'moves.npz'), names=names, E=E, D=D.astype(np.float32))
