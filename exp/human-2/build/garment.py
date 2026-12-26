@@ -122,11 +122,11 @@ def _some(q): return np.stack([world(_W.F.B.pose(_W.F.rest, a)[0], g) for a, g i
 def _squeeze(bx):
     """room under the arms: where arm and trunk press together (or run through each other) the thickness between them shrinks to the middle"""
     from embreex import rtcore_scene as rts; from embreex.mesh_construction import TriangleMesh
-    s = _W; t = s.tri; part = (s.arm > .5).astype(int); tp = part[t].sum(1) > 1; near = np.where((s.capz | (np.abs(s.F.v0[:, 0]) > .10)) & (s.head < .5) & (s.F.v0[:, 1] > .75) & (s.hand < .5))[0]; out = np.zeros((len(bx), s.F.B.n), np.float32)
+    s = _W; t = s.tri; x0 = s.F.v0; part = np.where(s.arm > .5, 1, np.where(s.leg > .5, np.where(x0[:, 0] > 0, 2, 3), 0)); q = part[t]; tp = np.where(q[:, 1] == q[:, 2], q[:, 1], q[:, 0]); lap = (s.arm < .5) & (x0[:, 1] > .55) & (x0[:, 1] < 1.30); near = np.where((s.capz | (np.abs(x0[:, 0]) > .10) | lap) & (s.head < .5) & (x0[:, 1] > .55) & (s.hand < .5))[0]; out = np.zeros((len(bx), s.F.B.n), np.float32)
     for f, v in enumerate(bx):
         v = v.astype(np.float64); n = body.normals(v, s.F.B.tri); sc = rts.EmbreeScene(); TriangleMesh(sc, v.astype(np.float32), t.astype(np.int32)); th = s.under.copy(); fn = np.cross(v[t[:, 1]] - v[t[:, 0]], v[t[:, 2]] - v[t[:, 0]])
         for sg in (1, -1):
-            d = n[near] * sg; r = sc.run((v[near] + d * 1e-3).astype(np.float32), d.astype(np.float32), output=True, dists=np.full(len(near), .07, np.float32)); k = r['primID']; hit = k >= 0; i = near[hit]; k = k[hit]; g = r['tfar'][hit] + 1e-3; other = tp[k] != (part[i] > 0); face = (fn[k] * d[hit]).sum(1)
+            d = n[near] * sg; r = sc.run((v[near] + d * 1e-3).astype(np.float32), d.astype(np.float32), output=True, dists=np.full(len(near), .07, np.float32)); k = r['primID']; hit = k >= 0; i = near[hit]; k = k[hit]; g = r['tfar'][hit] + 1e-3; other = tp[k] != part[i]; face = (fn[k] * d[hit]).sum(1)
             if sg > 0: m = other & (face < 0); th[i[m]] = np.minimum(th[i[m]], g[m] / 2 - .003)
             else: m = other & (face > 0) & (g < .05); th[i[m]] = np.minimum(th[i[m]], -g[m] / 2 - .003)
         # smooth over neighbours so that no point stands alone
@@ -148,8 +148,10 @@ def job(path, g, X, wear, bx, first, sub=20, warm=0, buttons=(1, 2, 3, 4), th0=N
     E, fa, fb = hinges(T); ed = np.zeros(len(E)); L3 = np.stack([np.linalg.norm(e1, axis=1), np.linalg.norm(e2 - e1, axis=1), np.linalg.norm(e2, axis=1)], 1)
     for q in range(3): p, r = T[fa][:, q], T[fa][:, (q + 1) % 3]; on = (p == E[:, 0]) & (r == E[:, 1]); ed[on] = L3[fa[on], q]
     B_ = cloth['bend'] * bendk * np.where(tz['collar'], 7. / bendk, 1 + 2.6 * dbl + 1.6 * tz['facing'] + 1.8 * tz['yoke'] + 1.2 * tz['pocket']); seam = g.piece[fa] != g.piece[fb]; Bh = (B_[fa] + B_[fb]) / 2 * np.where(seam, 2.2, 1); kb = 3 * Bh * ed * ed / (A[fa] + A[fb])
+    on = c[fa] & c[fb]; Q = np.zeros((g.n, 3)); cc = z['collar']; Q[g.w[cc]] = g.mould[cc]; pressed = np.zeros(len(E)); pressed[on] = angle(Q, E[on])
+    if th0 is not None: th0 = np.where(on, pressed, th0)                       # wear creases the cloth, but the collar keeps the shape it was pressed into
     if th0 is None:
-        th0 = np.zeros(len(E)); on = c[fa] & c[fb]; Q = np.zeros((g.n, 3)); cc = z['collar']; Q[g.w[cc]] = g.mould[cc]; th0[on] = angle(Q, E[on])
+        th0 = pressed.copy()
         if rest0 is not None: th0 = th0 + np.where(on, 0, rest0(E))
     pins, pw = [], []
     fL, fR = (np.where(z['name'] == n)[0] for n in ('frontL', 'frontR'))

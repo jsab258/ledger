@@ -9,7 +9,7 @@ float vn3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(
 float fbm(vec3 p){return .5*vn3(p)+.25*vn3(p*2.03+7.)+.125*vn3(p*4.1+3.)+.0625*vn3(p*8.2+1.);}
 void main(){ vec3 N=normalize(vN),V=normalize(uEye-vP),L=toKey(vP); vec3 n=N,alb,key=keyAt(vP); float r=.5,f0=.04,occ=vO; float sh=dot(N,L)>-.25?solid(vP,N,ign(gl_FragCoord.xy),.0012):0.; vec3 c;
  if(vM<4.5){ vec2 m=vec2(vU.x,vU.y)/.09; vec4 k=texture(tK,m); float rib=cos(vU.x/.0062*6.2832); vec3 T=normalize(cross(N,vec3(0.,1.,.01))),B=cross(N,T); n=normalize(N-T*((k.x*2.-1.)*.6-sin(vU.x/.0062*6.2832)*.55)-B*(k.y*2.-1.)*.6); alb=vec3(.020,.023,.030)*(k.z*2.2+.25)*(.62+.38*rib); occ*=.7+.3*rib; r=.9; f0=.02; }
- else if(vM<5.5){ vec3 T=normalize(vT-N*dot(vT,N)),B=cross(N,T); vec3 t=texture(tBn,vU).xyz*2.-1.; n=normalize(T*t.x+B*t.y+N*max(t.z,.2)); alb=pow(texture(tBa,vU).rgb,vec3(2.2)); { float l=dot(alb,vec3(.3,.6,.1)); alb=mix(vec3(l),alb,.45)*.50+vec3(.0015,.0016,.0018); } r=clamp(texture(tBr,vU).r,.18,1.); }
+ else if(vM<5.5){ vec3 T=normalize(vT-N*dot(vT,N)),B=cross(N,T); vec3 t=texture(tBn,vU).xyz*2.-1.; n=normalize(T*t.x+B*t.y+N*max(t.z,.2)); alb=pow(texture(tBa,vU).rgb,vec3(2.2)); { float l=dot(alb,vec3(.3,.6,.1)); alb=mix(vec3(l),alb,.28)*.30+vec3(.0022,.0022,.0024); } r=clamp(texture(tBr,vU).r*.86,.18,1.); }
  else { vec3 p=vR; float a=fbm(p*46.),b=vn3(p*150.),d=fbm(p*vec3(190.,190.,190.)+11.),kn=vX.x*1.; float back=vU.x; alb=vec3(.40,.215,.142); }
  `;
 const SKIN = `

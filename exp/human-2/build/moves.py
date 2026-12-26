@@ -99,7 +99,15 @@ class Fit:
                 w = gf(w, 1.6); q2 = np.where((w > .02)[:, None], q2, p); lock[d, who] = (q2, w, p, low)
         # everything is solved looking along his own heading; heading and place on the ground are kept beside it
         fw = R[:, C['Hips'], :, 2]; hd = gf(np.unwrap(np.arctan2(fw[:, 0], fw[:, 2])), 6.); hip = gf((X[:, C['LeftUpLeg']] + X[:, C['RightUpLeg']]) / 2, 1., axis=0) * 100 + [0, drop, 0]; go = np.stack([gf(hip[:, 0], 6.), 0 * hd, gf(hip[:, 2], 6.)], 1); qh = np.stack([0 * hd, np.sin(-hd / 2), 0 * hd, np.cos(-hd / 2)], 1); loc = lambda p: qrot(qh, p - go)
-        want = qmul(np.repeat(qh[:, None], want.shape[1], 1), want); hip = loc(hip); rise = s.t0[J['root'], 1] - (s.t0[J['l_upleg'], 1] + s.t0[J['r_upleg'], 1]) / 2
+        want = qmul(np.repeat(qh[:, None], want.shape[1], 1), want)
+        if getattr(s, 'calm', False):                                             # the man recorded throws himself forward to sit (68 degrees); ours is 58 and heavy: less than half of what is over 18
+            v = qrot(qh, X[:, C['Neck']] - X[:, C['Hips']]); off = gf(np.maximum(np.degrees(np.arctan2(v[:, 2], v[:, 1])) - 18, 0) * .58, 5.); less = lambda k: np.stack([-np.sin(np.radians(off * k) / 2), 0 * off, 0 * off, np.cos(np.radians(off * k) / 2)], 1)
+            for k, (j, *_) in enumerate(MAP):
+                w_ = 1. if j in ('root', 'c_spine3') or 'clav' in j else .8 if j == 'c_neck' else .5 if j == 'c_head' else .4 if any(q in j for q in ('uparm', 'lowarm', 'wrist')) else 0
+                if w_: want[:, k] = qmul(less(w_), want[:, k])
+            names = [m[0] for m in MAP]; kh, kn = names.index('c_head'), names.index('c_neck'); jh = J['c_head']; fw_ = qrot(qmul(want[:, kh], np.broadcast_to(qinv(s.q0[jh]), (n, 4))), np.broadcast_to(np.array([0, 0, 1.]), (n, 3))); off = gf(np.maximum(np.degrees(np.arcsin(np.clip(-fw_[:, 1], -1, 1))) - 14, 0) * .65, 5.)      # and he looks where he goes, not at his boots
+            want[:, kh] = qmul(less(1.), want[:, kh]); want[:, kn] = qmul(less(.5), want[:, kn])
+        hip = loc(hip); rise = s.t0[J['root'], 1] - (s.t0[J['l_upleg'], 1] + s.t0[J['r_upleg'], 1]) / 2
         for k in lock: q2, w, p, low = lock[k]; lock[k] = (loc(q2), w, loc(p), low)
         flat = {d: np.minimum(lock[d, 'heel'][1], lock[d, 'tip'][1]) for d in 'lr'}; out = np.zeros((n, 204)); prev = None; th = s.th0.copy()
         for f in range(n):
@@ -208,10 +216,11 @@ def again(name):
     """only the last step, on what the recording gave"""
     r = np.load(os.path.join(WORK, f'raw-{name}.npz')); return name, Fit().ground(r['T'], r['G'], name=name), r['G']
 def make(name):
-    f, a, b, w = CLIPS[name]; F = Fit(); k = int(w * 60); a0 = max(a - w, 0); th, go = F.clip(f, a0, b + w + .05); lead = int(round((a - a0) * 60)); n = int(round((b - a) * 60)); th, go = th[lead - k if lead >= k else 0:], go[lead - k if lead >= k else 0:]; th, go = th[:n + 2 * k + 1], go[:n + 2 * k + 1]
+    f, a, b, w = CLIPS[name]; F = Fit(); F.calm = name == 'sit'; k = int(w * 60); a0 = max(a - w, 0); th, go = F.clip(f, a0, b + w + .05); lead = int(round((a - a0) * 60)); n = int(round((b - a) * 60)); th, go = th[lead - k if lead >= k else 0:], go[lead - k if lead >= k else 0:]; th, go = th[:n + 2 * k + 1], go[:n + 2 * k + 1]
     if name in ('walk', 'stand'): th = F.level(th)
     T, G, d = circle(th, go, k, w); np.savez(os.path.join(WORK, f'raw-{name}.npz'), T=T, G=G); T = F.ground(T, G, name=name); print(name, len(T), 'frames; closes with', np.degrees(d[0]).round(1), 'deg', (d[1:] * 100).round(1), 'cm', flush=True); return name, T, G
 if __name__ == '__main__':
+    if sys.argv[1:] == ['list']: print(*sorted({v[0] + '.bvh' for v in CLIPS.values()})); sys.exit()       # the recordings needed
     from multiprocessing import Pool
     want = sys.argv[1:] or list(CLIPS); p = os.path.join(WORK, 'moves.npz'); out = dict(np.load(p)) if os.path.exists(p) else {}
     with Pool(min(4, len(want))) as pool:

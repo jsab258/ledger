@@ -157,7 +157,7 @@ def place(gf, gr, whole, Y):
     return out
 
 def drawn(whole, net, off, side, thick, strips, buttons=()):
-    """triangles as drawn: outside, inside near the edges, rolled edges, buttons. Every corner: which net corner, shift and normal in that corner's own frame, place on the sheet, what it is made of (0 cloth, 1 yoke, 2 button), which sky point"""
+    """triangles as drawn: outside, inside near the edges, rolled edges, buttons. Every corner: which net corner, shift and normal in that corner's own frame, place on the sheet, what it is made of (0 cloth, 1 yoke, 2 button), which sky point. 8 more: the inside; 16 more: the other side worn outwards (the collar turned down)"""
     g = whole; uv = (g.flat + off[g.vp]) / side; I = [np.arange(len(g.flat))]; O = [np.stack([0 * thick, 0 * thick, thick / 2], 1)]; N = [np.tile([0, 0, 1.], (len(g.flat), 1))]; U = [uv]; S = [g.w.copy()]; M = [np.zeros(len(g.flat), int)]; T = [g.tri]; k = len(g.flat)
     # inside
     ins = strips[g.tri].min(1) > 0; used = np.unique(g.tri[ins]); m = np.full(len(g.flat), -1); m[used] = np.arange(len(used)) + k; sp_in, inv = np.unique(g.w[used], return_inverse=True); I.append(used); O.append(np.stack([0 * thick[used], 0 * thick[used], -thick[used] / 2], 1)); N.append(np.tile([0, 0, -1.], (len(used), 1))); U.append(uv[used]); S.append(inv + g.n); M.append(np.full(len(used), 8)); T.append(m[g.tri[ins]][:, ::-1]); k += len(used)
@@ -166,7 +166,7 @@ def drawn(whole, net, off, side, thick, strips, buttons=()):
     for ang in (0., 60., 120., 180.): a = np.radians(ang); I.append(v); O.append(np.concatenate([dr * (np.sin(a) * t * .5)[:, None], (np.cos(a) * t / 2)[:, None]], 1)); q = np.sin(a) * .92; N.append(unit(np.concatenate([dr * np.sin(a), np.full((len(v), 1), np.cos(a))], 1))); U.append(uv[v]); S.append(g.w[v] if ang < 100 else inn[g.w[v]]); M.append(np.full(len(v), 0 if ang < 100 else 8)); rows.append(k); k += len(v)
     for r0, r1 in zip(rows[:-1], rows[1:]): a0, a1 = loc[c[:, 0]], loc[c[:, 1]]; T.append(np.stack([a1 + r0, a0 + r0, a0 + r1], 1)); T.append(np.stack([a1 + r0, a0 + r1, a1 + r1], 1))
     for corner, (bv, bn, bt, buv) in buttons: I.append(np.full(len(bv), corner)); O.append(bv); N.append(bn); U.append(buv); S.append(np.full(len(bv), g.w[corner])); M.append(np.full(len(bv), 2)); T.append(bt + k); k += len(bv)
-    I, O, N, U, S, M, T = map(np.concatenate, (I, O, N, U, S, M, T)); return dict(corner=I, shift=O, normal=N, uv=U, sky=S, mat=M, tri=T, inner=sp_in)
+    I, O, N, U, S, M, T = map(np.concatenate, (I, O, N, U, S, M, T)); M[(M == 8) & (np.array(g.names)[g.vp[I]] == 'collar')] = 16; return dict(corner=I, shift=O, normal=N, uv=U, sky=S, mat=M, tri=T, inner=sp_in)
 
 def button(r=.0142, seg=14):
     """a big four-hole coat button, dished, in its own frame (z outward)"""

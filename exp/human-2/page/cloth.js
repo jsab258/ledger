@@ -2,6 +2,13 @@
 import * as THREE from './three.module.min.js'; import { W, dataTex, stack, table, target, Pass } from './lib.js'; import * as G from './glsl.js';
 const F = THREE.FloatType, HF = THREE.HalfFloatType, RGBA = THREE.RGBAFormat;
 const pad = (a, comps, n, per, K, Out, fill = 0) => { const h = Math.ceil(n / W), o = new Out(W * h * per * K); for (let k = 0; k < K; k++) for (let i = 0; i < n; i++) for (let c = 0; c < comps; c++) o[(k * W * h + i) * per + c] = a[(k * n + i) * comps + c]; return [o, h]; };
+const H = THREE.DataUtils.toHalfFloat;
+// a box as squeezed for the page: later shapes in bytes, the sheets of slopes as one grey picture
+export async function open(box) {
+  const m = box.meta; if (box.raw.shapes8) { const a = box.raw.shapes, b = box.raw.shapes8, o = new Uint16Array(a.length + b.length), per = b.length / m.small.length; o.set(a); m.small.forEach((k, j) => { const T = new Uint16Array(256); for (let i = 0; i < 256; i++) T[i] = H((i - 128) / 127 * k); for (let i = 0; i < per; i++) o[a.length + j * per + i] = T[b[j * per + i] + 128]; }); box.raw.shapes = o; }
+  if (m.folds) { const S = m.sheet, [name, cols] = m.folds, im = await createImageBitmap(await (await fetch(name)).blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }), c = new OffscreenCanvas(im.width, S), x = c.getContext('2d', { willReadFrequently: true }), L = m.kn + 1, o = new Uint8Array(L * S * S * 2); for (let r = 0; r * S < im.height; r++) { x.drawImage(im, 0, -r * S); const d = x.getImageData(0, 0, im.width, S).data; for (let q = 0; q < cols; q++) { const t = r * cols + q; if (t >= 2 * L) break; const at = (t >> 1) * S * S * 2 + (t & 1); for (let y = 0; y < S; y++) for (let i = 0; i < S; i++) o[at + (y * S + i) * 2] = d[(y * im.width + q * S + i) * 4]; } } im.close(); box.raw.sheets = o; }
+  return box;
+}
 export class Garment {
   constructor(r, box) {
     this.r = r; this.box = box; const m = this.m = box.meta, n = m.n, h = Math.ceil(n / W), hc = Math.ceil(m.corners / W), hs = Math.ceil(m.sky / W); this.nb = m.bones.length; const g = box.get;

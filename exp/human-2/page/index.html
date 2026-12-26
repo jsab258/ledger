@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The docker's clothes</title>
+<meta name="claude:search" content="A walking man in real time: a docker of 58 in a worn navy donkey jacket, dark jumper, heavy work trousers and black boots on a quay. Drag to turn the view, slide from four metres to one, change the light (low sun, grey shade, street lamp) and what he does (walk, stand, reach, sit). It shows how long one picture takes. A cloth test for a third-person game, like a character viewer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&display=swap">
+<style>
+:root{--tar:#15181b;--chalk:#eceae6;--dim:#a9aeb2;--line:#3a4046;--buoy:#e2502a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--tar);color:var(--chalk);font:500 17px/1.35 "Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden;color-scheme:dark}
+main{position:relative;flex:1;min-height:0;background:#23282c}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+canvas:focus-visible{outline:3px solid var(--buoy);outline-offset:-3px}
+#wait{position:absolute;inset:0;display:grid;place-content:center;gap:14px;text-align:center;padding:24px;background:var(--tar);transition:opacity .5s}
+#wait.gone{opacity:0;pointer-events:none}
+h1{font-weight:600;font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0}
+#wait p{margin:0;color:var(--dim)}
+#bar{height:4px;width:min(320px,70vw);margin:4px auto 0;background:var(--line)}
+#bar i{display:block;height:100%;width:0;background:var(--buoy)}
+form{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;padding:10px 18px;border-top:1px solid #000}
+fieldset{border:0;margin:0;padding:0;display:flex;align-items:center;gap:2px}
+legend{float:left;padding:0 10px 0 0;color:var(--dim)}
+label.pick{position:relative;display:block}
+label.pick input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
+label.pick span{display:grid;place-items:center;min-height:44px;padding:0 14px;border-bottom:3px solid transparent}
+label.pick:hover span{background:#23282c}
+label.pick input:checked+span{border-color:var(--buoy);color:#fff;background:#262c31}
+label.pick input:focus-visible+span{outline:2px solid var(--buoy);outline-offset:-2px}
+label.pick[data-wait] span{color:#747b81}
+#near{display:flex;align-items:center;gap:12px;flex:1 1 230px;max-width:420px;color:var(--dim)}
+#near output{color:var(--chalk);width:4.2em}
+input[type=range]{flex:1;height:44px;accent-color:var(--buoy);margin:0;cursor:pointer}
+#time{margin-left:auto;color:var(--dim);font-variant-numeric:tabular-nums;text-align:right}
+#time b{color:var(--chalk);font-weight:600}
+@media(max-width:700px){body{font-size:16px}form{gap:4px 14px;padding:6px 12px}legend{width:52px}fieldset{width:100%}label.pick{flex:1}label.pick span{padding:0 4px}#near{max-width:none;flex-basis:100%}#time{margin:0;text-align:left;width:100%;padding-bottom:6px}}
+</style>
+</head>
+<body>
+<main>
+<canvas id="c" tabindex="0" aria-label="The docker on the quay. Drag, or use the arrow keys, to turn the view."></canvas>
+<div id="wait"><h1>The docker's clothes</h1><p id="say">Fetching him, his clothes and the quay</p><div id="bar"><i></i></div></div>
+</main>
+<form id="f">
+<fieldset><legend>Does</legend>
+<label class="pick"><input type="radio" name="does" value="walk" id="d-walk" checked><span>Walk</span></label>
+<label class="pick"><input type="radio" name="does" value="stand" id="d-stand"><span>Stand</span></label>
+<label class="pick"><input type="radio" name="does" value="reach" id="d-reach"><span>Reach</span></label>
+<label class="pick"><input type="radio" name="does" value="sit" id="d-sit"><span>Sit</span></label>
+</fieldset>
+<fieldset><legend>Light</legend>
+<label class="pick"><input type="radio" name="light" value="low-sun" id="l-sun" checked><span>Low sun</span></label>
+<label class="pick"><input type="radio" name="light" value="grey-shade" id="l-shade"><span>Grey shade</span></label>
+<label class="pick"><input type="radio" name="light" value="street-lamp" id="l-lamp"><span>Street lamp</span></label>
+</fieldset>
+<label id="near" for="dist">Distance<input type="range" id="dist" min="1" max="4" step="0.01" value="2.9"><output id="far" for="dist">2.9 m</output></label>
+<div id="time">Starting</div>
+</form>
+<script type="module" src="page.js"></script>
+</body>
+</html>

@@ -2,12 +2,17 @@
 import * as THREE from './three.module.min.js';
 const TYPES = { float32: Float32Array, float16: Uint16Array, uint16: Uint16Array, uint32: Uint32Array, uint8: Uint8Array, int16: Int16Array, int8: Int8Array };
 export async function readBox(url, tick) {
-  const r = await fetch(url); const buf = await grab(r, tick); const h = new DataView(buf).getUint32(4, true);
+  const r = await fetch(url); const buf = await unz(await grab(r, tick)); const h = new DataView(buf).getUint32(4, true);
   const j = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 8, h))), base = 8 + h, box = { meta: j.meta, raw: {}, info: j.arrays };
   for (const [n, a] of Object.entries(j.arrays)) box.raw[n] = new TYPES[a.t](buf, base + a.o, a.n);
   // the plain numbers behind a squeezed array
   box.get = n => { const a = j.arrays[n], x = box.raw[n]; if (a.lo !== undefined) { const m = a.t === 'uint16' ? 65535 : 255, k = (a.hi - a.lo) / m, o = new Float32Array(a.n); for (let i = 0; i < a.n; i++) o[i] = a.lo + x[i] * k; return o; } if (a.k !== undefined) { const o = new Float32Array(a.n); for (let i = 0; i < a.n; i++) o[i] = x[i] * a.k; return o; } return x; };
   box.shape = n => j.arrays[n].s; return box;
+}
+// squeezed boxes: one deflate stream, every array's low bytes first, then its high ones
+export async function unz(buf) {
+  const d = new DataView(buf); if (d.getUint32(0, true) !== 0x5a4e414d) return buf; const h = d.getUint32(4, true), j = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 8, h))), base = 8 + h, z = new Uint8Array(await new Response(new Blob([new Uint8Array(buf, base)]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()), out = new Uint8Array(base + z.length); out.set(new Uint8Array(buf, 0, base));
+  for (const a of Object.values(j.arrays)) { const k = TYPES[a.t].BYTES_PER_ELEMENT, n = a.n; for (let b = 0; b < k; b++) for (let i = 0, s = a.o + b * n, o = base + a.o + b; i < n; i++, o += k) out[o] = z[s + i]; } return out.buffer;
 }
 export async function grab(r, tick) {
   if (!r.ok) throw new Error(r.url + ' ' + r.status); if (!r.body || !tick) return r.arrayBuffer();
