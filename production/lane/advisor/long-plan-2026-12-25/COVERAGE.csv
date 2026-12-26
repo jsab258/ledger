@@ -130,7 +130,7 @@ blueprint,4.1.5,Street build rules,6,6.1,places and things,,both,KCD2 median wid
 blueprint,GD-01,Travel time across the playable map,6,6.1,the whole,,rule,"KCD2 Kuttenberg, RDR2 Saint Denis, GTA V, GTA VI",,,,"none needed: Travel time band, checked by timing bots",
 blueprint,FIT-G1,"The Hook's road plan in metres, the chase loop",2,2.9,places and things,,rule,Lap 76 to 96 s,,,,same,
 blueprint,4.2.1,Ferry landing and quay,3,3.7,places and things,,both,"Hook sheet, KCD2 frames",,,,same,
-blueprint,4.2.2,"Old Basin, fish dock, cold stores",6,6.8,places and things,,both,"Hook sheet, KCD2",,,,same,
+blueprint,4.2.2,"Old Basin, fish dock, cold stores",6,6.1,places and things,,both,"Hook sheet, KCD2",,,,same,
 blueprint,4.2.3,"Dock gate, customs, Harbour Board",6,6.2,places and things,,both,CEMA 1979; Dock Work Act 1989,,,,same,
 blueprint,4.2.4,The water's edge,3,3.7,places and things,,rule,Cannot walk or drive into water; men put in climb out; unconscious drown.,,,,same,
 blueprint,4.3.1,Mickey's office and yard,3,3.7,places and things,,both,"Hook sheet, KCD2; 1990 cab office",,,,same,
@@ -138,9 +138,9 @@ blueprint,4.3.2,The flat above,3,3.7,places and things,,both,"Hook sheet, KCD2",
 blueprint,4.3.3,Shops and workplaces,3,3.7,places and things,3,both,"Hook sheet, KCD2; 1990 hours",,,,same,
 blueprint,4.3.4,Homes,6,6.2,places and things,2,both,"Hook sheet, KCD2",,,,same,
 blueprint,4.3.5,Iveson's yard and hut,6,6.2,places and things,,both,"Hook sheet, KCD2",,,,same,
-blueprint,4.3.6,The chapel and hall,6,6.3,places and things,,both,"Hook sheet, KCD2",,,,same,
+blueprint,4.3.6,The chapel and hall,6,6.2,places and things,,both,"Hook sheet, KCD2",,,,same,
 blueprint,4.3.7,The police station,4,4.5,places and things,,both,1990 custody,,,,same,
-blueprint,4.3.8,Where a beaten Frank wakes,3,3.11,places and things,,both,"Hook sheet, KCD2",,,,same,
+blueprint,4.3.8,Where a beaten Frank wakes,3,3.7,places and things,,both,"Hook sheet, KCD2",,,,same,
 blueprint,GV-04,Places stay open,6,6.2,places and things,,rule,GTA VI yardstick,,,,same,
 blueprint,FIT-P34,At least 24 rooms open,6,6.2,places and things,,rule,DENSE-02: no 40 m without a door to a person,,,,same,
 blueprint,4.4,Props and street furniture,6,6.1,places and things,,both,Dated 1988 to 1992 photographs,,,,same,
@@ -180,8 +180,8 @@ blueprint,6.10,Letters and papers in hand,3,3.3,screens and comfort,,both,"Reads
 blueprint,6.11.1,"The Labs menu, drills, reset and notes",2,2.10,screens and comfort,,rule,Browser kart game: bots 22% too fast without reaction time,,,,,
 blueprint,6.11.2,Walking and camera,2,2.10,screens and comfort,,both,"Tests buttons, pace, turns, tight rooms and doors.",,,,2.1b,
 blueprint,6.11.3,The driving yard,2,2.10,screens and comfort,,both,"Drives corners, handbrake, wet, chase, fare stop and quay drills.",,,,2.1b,
-blueprint,6.11.4,The fight ring,2,2.10,screens and comfort,,both,"Simulator results.json, within 5 points",,,,2.1b,
-blueprint,6.11.5,The stealth yard,2,2.10,screens and comfort,,both,Simulator figures within 5 points,,,,2.1b,
+blueprint,6.11.4,The fight ring,2,2.10,screens and comfort,,both,"Simulator results.json, within 5 points",,,,2.2a,
+blueprint,6.11.5,The stealth yard,2,2.10,screens and comfort,,both,Simulator figures within 5 points,,,,2.3a,
 blueprint,6.11.6,The gun range,5,5.4,contests,5.0,both,Simulator gun table,,,,same,
 blueprint,2.1.1,Schedules of named people,1,1.1a,rules,,both,,"He sees Frank find a named man at his usual place and hour, and gone from it later.",2.9,,1.1f,
 blueprint,2.1.2,The crowd's clock windows,6,6.8,rules,,rule,GD-02 (4 to 10 per frame); GTA V and GTA VI traffic,,,,same,
@@ -739,7 +739,7 @@ building list,R17,"Every expected act has a due time (changes stages 1, 2)",1,,r
 building list,R18,The same save and the same acts give the same world (changes stages 1),1,,rules,,,,,,,,a rule every piece obeys; a nightly check or reader holds it (1.1c)
 building list,R22,The record (changes stages 1),1,1.1a,rules,,,,"Fails when any change in what someone holds, has or owes lacks its rule, cause and time, or a replay differs.",,,,
 building list,R23,"Saves carry held state across versions (changes stages 1, 3)",1,1.1c,rules,,,,"Fails when a save from the last build loses anything a person holds, agreed or saw when opened in the new one.",,,,
-building list,data/tune.json,"917 numbers on the 120 s hour (36 recomputed from older clocks); Partial: 23 numbers owed from footage (guns, ",1,1.1c,rules,,,,"Fails when a number changed in tune.json changes nothing in the running game, or the game uses another value.",,,,
+building list,data/tune.json,"917 numbers on the 120 s hour (36 recomputed from older clocks); Partial: 23 numbers owed from footage (guns, ",1,1.1c,rules,,,,"Fails when a number changed in tune.json changes nothing in the running game, or the game uses another value.",5.4,,,
 building list,data/ties.json,"147 friendships as [a, b, strength, ""place hh:mm days""] with at most three meetings; Complete",1,,rules,,,,,,,,exists; comes before a player with 6.3
 building list,2.14.2,"Each person's condition, stand-in and heir (R12)",2,2.2c,rules,,,16 bytes a person,,,,,
 building list,X2.3d,"who told it, and how he knew",1,1.1f,rules,,,,"He hears Darren say who told him or that he only guesses, never giving more than Sheila, who only heard a bang, could tell.",,,,
@@ -984,12 +984,12 @@ building list,Y2.15,"what he names after playing it is mended; the step is joine
 building list,4.3.2,The flat above,3,3.7,places and things,,,"Hook sheet, KCD2",,,,,
 building list,4.3.4,Homes,6,6.2,places and things,2,,"Hook sheet, KCD2",,,,,
 building list,4.3.5,Iveson's yard and hut,6,6.2,places and things,,,"Hook sheet, KCD2",,,,,
-building list,4.3.6,The chapel and hall,6,6.3,places and things,,,"Hook sheet, KCD2",,,,,
+building list,4.3.6,The chapel and hall,6,6.2,places and things,,,"Hook sheet, KCD2",,,,,
 building list,INV-24,Enterable rooms,6,6.2,places and things,,,,"He sees a room counted as open, turns the handle and walks into a furnished space.",,,,
 building list,X2.16a,"homes, flat, chapel, hall, doctor, barber, clubs, Wayne's pawn, second-hand shop",6,6.2,places and things,,,,"He sees inside the doctor's, the barber's, the chapel and Wayne's pawn, each fitted out for its use.",,,,
 building list,Z2.16,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y2.16,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",3,,mending,,,,,,,,trying it and mending: part of every step
-building list,4.2.2,"Old Basin, fish dock, cold stores",6,6.8,places and things,,,"Hook sheet, KCD2",,,,,
+building list,4.2.2,"Old Basin, fish dock, cold stores",6,6.1,places and things,,,"Hook sheet, KCD2",,,,,
 building list,4.2.3,"Dock gate, customs, Harbour Board",6,6.2,places and things,,,CEMA 1979; Dock Work Act 1989,,,,,
 building list,X2.17a,"garage, net loft, Harbour Board, cold store, warehouse offices",6,6.2,places and things,,,,"He sees inside the garage, net loft, Harbour Board, cold store and warehouse offices as he walks in.",,,,
 building list,Z2.17,trying it with fresh players and mending what they name,3,,mending,,,,,,,,trying it and mending: part of every step
@@ -1077,7 +1077,7 @@ building list,CS-26,Fight sound and animation,2,2.2a,contests,,,Motion matching,
 building list,RT-11,Hidden damage and injury states,2,2.2a,contests,,,"KCD2, Sleeping Dogs, RDR2 blows to put down",,,,,
 building list,2.5.3,Crowd reaction to a deed,2,2.8,rules,,,Philpot et al. 90.9% of 219 fights,,,,,
 building list,RT2-02,Attacking the police,4,4.4,rules,,,Struck officers know only what they saw; backup comes; killing one starts the long heat,,,,,
-building list,4.3.8,Where a beaten Frank wakes,3,3.11,places and things,,,"Hook sheet, KCD2",,,,,
+building list,4.3.8,Where a beaten Frank wakes,3,3.7,places and things,,,"Hook sheet, KCD2",,,,,
 building list,5.2.2,Fight animation,9,,,,,,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,5.2.8,Physical reactions and falls,9,,,1,,,,,,,Unreal's own or feeds it (see the part of the same name)
 building list,5.5.6,Fight sound,2,2.2a,talk and sound,,,melee sheet,,,,,
@@ -1101,7 +1101,7 @@ building list,GV1,"hearing a shout or scuffle and going to find it (candidate fo
 building list,combat/COMBAT-SYSTEM.md,"CS-01 to CS-30, body zones, weapons, stealth, consequences; replaces named blueprint parts; Complete on paper;",1,,contests,,,,,,,,"exists; a tool or a paper, nothing for a player"
 building list,combat/SIM/combat_sim.py,Seeded Python fight and stealth simulator; reproduces results.json byte for byte (about 25 s); carefully-playe,1,,contests,,,,,,,,"exists; a tool or a paper, nothing for a player"
 building list,"combat/CENSUS.md, CENSUS-BLIND.md, census-work/, RESEARCH.md, rev1-work/, tests-work/, TESTS.md, REVISION-1.md, METHOD.md, RULINGS-TO-REVISIT.md, SUMMARY.md","The 30 question census against GTA, RDR2 and KCD2 (miss rate 19%, target 5% missed), research on law and wound",1,,contests,,,,,,,,"exists; a tool or a paper, nothing for a player"
-building list,6.11.4,The fight ring,2,2.10,screens and comfort,,,"Simulator results.json, within 5 points",,,,,
+building list,6.11.4,The fight ring,2,2.10,screens and comfort,,,"Simulator results.json, within 5 points",,,,2.2a,
 building list,Z3.6,trying it with fresh players and mending what they name,5,,mending,,,,,,,,trying it and mending: part of every step
 building list,Y3.6,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",5,,mending,,,,,,,,trying it and mending: part of every step
 building list,N04,Searching a downed man,2,2.2b,contests,,,,"He sees himself kneel by a downed man, go through his pockets and take what is there.",,,,
@@ -1167,7 +1167,7 @@ building list,6.1.4,Light and sound cues,2,2.3a,screens and comfort,,,Frame corn
 building list,CS-12,"Senses and stealth, the settled details",2,2.3a,contests,,,"KCD2, Hitman, RDR2 census; simulator",,,,,
 building list,CS-13,Takedowns from behind,2,2.2a,contests,,,Carotid studies 5 to 10 s; simulator,,,,,
 building list,G11,"Dress, marks and descriptions read by place and role; stage-1 touch: S04 getting ready; S05 coat seen by const",2,2.8,rules,,,1990 Code D parade text (unread),,,,,
-building list,6.11.5,The stealth yard,2,2.10,screens and comfort,,,Simulator figures within 5 points,,,,,
+building list,6.11.5,The stealth yard,2,2.10,screens and comfort,,,Simulator figures within 5 points,,,,2.3a,
 building list,Z3.9,trying it with fresh players and mending what they name,5,,mending,,,,,,,,trying it and mending: part of every step
 building list,1.1.1+2,"crouch, the slow walk, backing away",1,1.2a,bodies,,,,"He does a crouch, a slow walk and a backing step on the pad, and sees Frank's feet move without sliding.",,,,
 building list,Y3.9,"what he names after playing it is mended; the step is joined to what ran beside it, and everything older is te",5,,mending,,,,,,,,trying it and mending: part of every step

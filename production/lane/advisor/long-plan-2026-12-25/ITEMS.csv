@@ -1,7 +1,7 @@
 item,points,smaller,core,again,judge,what,kind
 1.0,4,4,4,0,program and readers,"THE RULER, before anything touches the picture: the fixed step; pad runs of a drive, a walk, the window, a fight, a talk and twenty fixed views recorded on the finished night, each played twice; what does not repeat is held to bounds from the start; twenty people put for an hour into the Hook as it stands since 24 December, to see its speed; the evening's numbers and the program that holds the stops; the exam of our players on the evening itself: ten faults planted in a copy, every kind of player, alone and three together",
 1.0b,4,4,4,0.4,hand and eye,"THE HARDEST FOUR, before any answer is written: hand over, push across a table, hold on and not let go, sit down, as one head between two unlike pairs of bodies, shown to strangers without sound; written down how each was made",
-1.1a,8,8,8,0,program and readers,"THE FRAME: records and pushing in the evening's own rules, without a picture: things and places with owners; purse; debts with due hours; hours as rows for each person and weekday, marks as dated records, the first evening kept word for word as its first day; one sight and sound map; who holds what and how sure, telling from mouth to mouth; the person a deed hurt pushes his matter by temper; every entry names its cause; the day of each named person and the constable's round; a typed line is read as one act and settled by the rules before a voice answers; a question that is asked stands open, with its deed, until it is answered; small settlements add up; a claim is weighed by who could know it; a budget of witnesses; cash is a thing somebody holds; every office is a few named people",
+1.1a,8,8,8,0,program and readers,"THE FRAME: records and pushing in the evening's own rules, without a picture: things and places with owners; purse; debts with due hours; hours as rows for each person and weekday, marks as dated records, the first evening moved in as its first day: with the new rules off the same to the letter, with them on every difference leads to a rule the order names; one sight and sound map; who holds what and how sure, telling from mouth to mouth; the person a deed hurt pushes his matter by temper; every entry names its cause; the day of each named person and the constable's round; a typed line is read as one act and settled by the rules before a voice answers; a question that is asked stands open, with its deed, until it is answered; small settlements add up; a claim is weighed by who could know it; a budget of witnesses; cash is a thing somebody holds; every office is a few named people",
 1.1b,7,7,7,0,program and readers,"the stock of answers for the first seventeen people, ordinary meetings of an ordinary day (600 to 800 lines), and whole days as text read blind before anything is built",
 1.1r,18,18,18,0,program and readers,"THE RIVAL: all rules of steps 1 to 5 in one shot, a town without a picture, held against 1.1 a and b at the gate; starts only when our readers have passed their exam",
 1.1c,5,5,5,0,program and readers,"the picture takes orders by name: the seam between rules and picture, saving, clock, fixed step, one copy of the rules, checks and guards that run every night; one table for every number that is tuned; collision and unsticking; hooks by which a check asks what is on the screen and what is heard; saves that open in the next build; names and numbers that clash",
@@ -9,6 +9,7 @@ item,points,smaller,core,again,judge,what,kind
 1.1d,9,9,9,0.4,hand and eye,"the first half of the thirty-six single movements between two people on any body, with how a person shows what he knows or feels; answering a head on the pad and in typed words: pay, haggle, refuse, lie, lean on him, sell what he knows, give back, walk away",
 1.1e,6,6,6,0.4,hand and eye,the second half of the thirty-six,
 1.1h,6,6,6,0.2,hand and eye,"an ordinary evening in the picture, plain: one fare with somebody in the back who talks, the rank with two drivers, the count at Sheila's table, Pauline's radio",
+1.1i,2,2,2,0.3,hand and eye,"the two men who ask after Darren's 22 pounds on Thursday: two bodies out of the stock we have, voices, their coming and asking; no fight yet",
 1.1f,10,10,10,0.2,hand and eye,"his Thursday in the picture, played by strangers and by him; camera and prompts as they stand; the belief line with its reason; knowing the time by watch and bell, with the small answers of the street that the rules ask for: a wronged man crosses the road, a witness is caught up before the telephone box, two men take the same word differently",
 1.2a,10,10,10,0.4,hand and eye,"walking, turning, camera on foot, doors, stairs, handling small things, the answer to the pad",
 1.2b,8,8,8,0.4,hand and eye,"the fight at the rank, first form: blows, falls, blocking, two against one, a man at his side; a plain pursuit when he runs",
@@ -42,7 +43,7 @@ item,points,smaller,core,again,judge,what,kind
 2.5a,9,9,6,0.4,hand and eye,"one whole person from sheet to voice, then the one least like him",
 2.5b,21,21,21,0,hand and eye,"eight more people with a full part (2 points each: stock of answers, own street lines (60 for the twelve seen most, 30 for every other full part), voice, body from the kit), so 25; shared street lines; calling on people",
 2.5c,8,8,8,0,hand and eye,"live talk, spoken, false under one in a hundred, off-limits held; the live answer that comes too late",
-2.5d,8,8,8,0.9,hand and eye,"the kit of bodies: twelve bodies, clothes, hats and hair by trade, marks, so that 119 people can be told apart at ten metres; passers-by; the clothes out of Kiln if 1.2g is won and a garment costs half a point or less",
+2.5d,8,8,8,0.9,hand and eye,"the kit of bodies: twelve bodies, clothes, hats and hair by trade, marks, so that 119 people can be told apart at ten metres; passers-by; its clothes out of Kiln, inside these points, if 1.2g is won and a garment costs half a point or less",
 2.6,8,8,8,0.4,hand and eye,"walking and handling, second go, until his hand says yes",
 2.7,10,10,10,0.5,hand and eye,"twenty-five more single movements, body language, how the street reads a fight",
 2.8,10,10,10,0,hand and eye,"the rules for every kind of deed: descriptions, dress, crowd as witnesses, what the police remember, marks that stay on the town; kin and friends who step in; a street on edge after several deeds; going to look when somebody shouts",
@@ -62,7 +63,7 @@ item,points,smaller,core,again,judge,what,kind
 3.9,7,7,4,0,hand and eye,"act one's voices, radio, music; the shipping forecast",
 3.10,8,8,8,0.5,hand and eye,twenty more doings,
 3.11,6,6,6,0,hand and eye,"pace of day and week: waiting, teaching, opening hours, always something to do, failure without reload; the calendar of the town, the paper and its reporter; dole, poll tax, bailiffs",
-3.12,12,12,12,0,program and readers,the ten measures by program and players; the comparisons of its aspects with the best games (AAA.md),
+3.12,16,16,16,0,program and readers,the ten measures by program and players 12; the comparisons of its aspects with the best games (AAA.md) 4,
 3.13,2,2,2,0,program and readers,"the rank and the radio: Pauline's net, the board, accounts, the other firm on the ranks",
 3.14,6,6,6,0,program and readers,"how jobs reach him; minding, lifts, getting ready; the jobs of act one in any order",
 3.15,5,5,5,0,program and readers,"the story engine: cards, chairs, lapses, signs; the pace of tension; two lives on one night",
@@ -74,7 +75,7 @@ item,points,smaller,core,again,judge,what,kind
 3.21,11,8,11,0.2,hand and eye,"the eleven other jobs of act one, at the price of the filling",
 3.22,3,2,3,0.2,hand and eye,the first ten fare people,
 3.23,5,5,5,0.1,hand and eye,"the night he knows, fitted in as the third day of the first week, with two days of money, words and deeds before it",
-3.24,10,10,10,0.1,program and readers,"more to meet in week one: some forty more fares, happenings, errands and small deeds of others, so that an ordinary player meets a hundred new things in five hours and not seventy",
+3.24,10,10,10,0.1,program and readers,"done first in step 3: a program plays act one as rows with several ordinary Franks and counts what each meets; then more to meet in week one: some forty more fares, happenings, errands and small deeds of others, so that an ordinary player meets a hundred new things in five hours and not seventy",
 4.1,8,8,8,0,program and readers,"cases as rules: statements, evidence, charge, bail, court, sentence, police ladder; cameras and tapes; listening devices of 1990",
 4.2,8,8,8,0.3,hand and eye,"the constable's questions, search, arrest and custody, played",first
 4.4,14,14,0,0,hand and eye,"the heavy side: attacking police, a constable's killing, the hunt, door to door, armed response, bribes, handing himself in; after the long heat; somebody who has a hold on Frank; the constable's kit and tunic; detectives from outside; the hunt after a dead constable is a long run of its own",first
@@ -118,7 +119,7 @@ item,points,smaller,core,again,judge,what,kind
 8.1,13,13,0,0.4,hand and eye,"menus, all options of access, photo mode, display, input, narration; the 126 small basics once through",first
 8.2,9,5,0,0,program and readers,"difficulty as help, a second time round, after the ending, hour budget, mix of tones",
 8.3,6,6,0,0,program and readers,"talk without the internet, language, crash reports, friends' builds, talk bench; the notice that a machine speaks; back at the last deed after a crash",
-8.4,30,30,0,0,program and readers,players over the whole; the comparisons of its aspects with the best games (AAA.md),
+8.4,34,34,0,0,program and readers,players over the whole 30; the comparisons of its aspects with the best games (AAA.md) 4,
 8.5,15,15,0,0.3,hand and eye,two rounds of mending after he has played the whole; what is left stands on a list he signs,
 9,7,7,7,0,program and readers,"the parcel for Unreal: translating the rules, checking them against the kept weeks, packing words, voices, map, numbers and movements; what only Unreal can make is not priced here",
 out,0,0,0,0,,left out by his rulings,

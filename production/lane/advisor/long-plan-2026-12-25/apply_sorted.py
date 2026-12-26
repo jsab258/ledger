@@ -31,4 +31,9 @@ for r in R: # 26 December, critics Q1 and Q2: firsts have pieces of their own; t
     if r['item']=='7.2' and 'ending' in r['what'].lower(): r['item']='7.8'
     if r['item'] in('5.3','5.4') and r['line']=='contests': r['begun']='5.0'
     if r['id'] in('1.6.6','D08','D29'): r['picture']={'1.6.6':'3.19','D08':'5.6','D29':'5.11'}[r['id']]
+MOVE={'4.3.6':'6.2','4.2.2':'6.1','4.3.8':'3.7'}; PICTURE={'6.11.4':'2.2a','6.11.5':'2.3a'} # critics R1 and R2
+for r in R:
+    if r['id'] in MOVE: r['item']=MOVE[r['id']]; r['step']=r['item'][0]
+    if r['id'] in PICTURE: r['picture']=PICTURE[r['id']]
+    if r['id']=='data/tune.json': r['owed']='5.4'
 w=csv.DictWriter(open(H+'/COVERAGE.csv','w',encoding='utf-8',newline=''),F); w.writeheader(); w.writerows(R); print(n)
