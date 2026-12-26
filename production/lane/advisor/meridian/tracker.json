@@ -1,7 +1,7 @@
 {
  "shape": 2,
- "updated": "2026-12-26T06:50+01:00",
- "headline": "The line stands at the first of six stations, the evening. You can play the night at the window now. Two faults in it are being mended until the afternoon.",
+ "updated": "2026-12-26T10:15+01:00",
+ "headline": "The line stands at the first of six stations, the evening. The night at the window can be played now; one last player from outside, a liar, tries it today.",
  "jobs": [
   {
    "where": "pc",
@@ -19,13 +19,13 @@
   {
    "where": "pc",
    "state": "running",
-   "at": "2026-12-26T06:52",
+   "at": "2026-12-26T06:50",
    "steps": [
     "1.1",
     "1.3"
    ],
    "name": "The book and the leave button",
-   "what": "The book must hold everything you say and nothing you did not say. Circle must never make Frank say a line you did not choose. By two in the afternoon."
+   "what": "The book now holds every sentence you type, and circle no longer makes Frank speak. Two fresh players would both hand the night to a friend, with a warning: they still found wrong lines. Those are mended; nobody has played that last build."
   },
   {
    "where": "pc",
@@ -52,13 +52,13 @@
   {
    "where": "pc",
    "state": "waiting",
-   "wait": "for the book and the leave button",
    "steps": [
     "1.1",
     "1.3"
    ],
    "name": "The last player from outside",
-   "what": "A liar: he tells everybody another story in his own words; people answer live."
+   "what": "A liar: he tells everybody another story in his own words; people answer live.",
+   "wait": "for the book and the leave button to finish, two at the latest"
   },
   {
    "where": "pc",
@@ -70,11 +70,11 @@
   },
   {
    "where": "pc",
-   "state": "running",
-   "at": "2026-12-25T22:57",
+   "state": "done",
+   "at": "2026-12-26T09:00",
    "steps": [],
    "name": "The exam of our testers",
-   "what": "Do our testers find the faults you found yourself? In the practice they found all eleven, and both readers of text passed. The real exam, on faults nobody told them, is half done."
+   "what": "Not passed. The best way of testing found 7 of your 11 faults, but only 1 of the 3 you feel in your hand. So a game never counts as passed before you have played it. Readers of text did pass."
   },
   {
    "where": "pc",
@@ -412,7 +412,7 @@
       16,
       1
      ],
-     "note": "Playable now. The book and the leave button are being mended; then the liar plays it."
+     "note": "Playable now. The liar plays it next."
     },
     {
      "id": "1.2",
@@ -1502,11 +1502,11 @@
    "link_text": "Open the plan"
   }
  ],
- "coming": "The street by day today at one. The book and the leave button this afternoon, then the last player. Guns start on Monday after one. On Sunday 3 January your friends play the whole evening.",
+ "coming": "The street by day today at one, the liar's verdict this afternoon, things made from pictures by six. Guns start on Monday after one. On Sunday 3 January your friends play the whole evening.",
  "play": {
   "name": "The night at the window",
   "text": "Wednesday seven in the evening to Thursday nine. Do something at the pawnshop window, then talk your way out of it in your own words; people answer live.",
-  "missing": "Known faults: the book sometimes leaves out what you said, and leaving a talk with circle can make Frank say a line you did not choose.",
+  "missing": "Known faults: people sometimes answer something you did not say, and Brenda's boxes count as driven without you driving them.",
   "how": "On your PC, folder ledger-work, then evening: double-click PLAY."
  },
  "old": "The old list of 65 steps was stopped on 22 December with 17 done. Their work lives on in the town's rules. Driving and guns were labs on that list: the driving was made anew in one go, the gun range was never built and comes now."
