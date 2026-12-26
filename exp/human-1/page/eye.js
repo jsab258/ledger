@@ -21,4 +21,4 @@ void main(){ mat3 Hd=mat3(uHead); vec3 V=normalize(uEye-vP)*Hd; vec3 d=normalize
  // wet: a sharp reflection of the world and of the lamp
  float nv=max(dot(n,V),.02); float a=mix(.13,.045,k); vec3 H=normalize(L+V); float nh=max(dot(n,H),0.),vh=max(dot(V,H),0.); float fw=length(fwidth(n)); float ar=max(max(a*a,uShK.y*.5),min(fw*.55,.25)); float F=.025+.975*pow(1.-vh,5.); vec3 sp=uKeyC.rgb*(ggx(nh,ar)*vis(nv,max(nl,1e-3),ar)*F*nl*s);
  vec3 R=reflect(-V,n); float open=smoothstep(-.02,.42,vK.x)*mix(1.,smoothstep(.75,.12,R.y-.35*0.),.80); float Fe=.025+.975*pow(1.-nv,5.); sp+=env(Hd*R,mix(.16,.02,k))*Fe*open*1.7; vec3 W=normalize(vec3(-.40,.50,.77)); W=normalize(vec3(W.x*uHead[0].x+W.z*uHead[0].z,W.y,W.x*uHead[2].x+W.z*uHead[2].z)); vec3 hw=normalize(W+V); float gw=max(dot(n,hw),0.); sp+=uLh[0]*ggx(gw,.030)*.00042*smoothstep(.10,.45,vK.x);   // the bright gap in the clouds that every living eye shows
- o=vec4((c+sp)*mix(1.,.36,smoothstep(.40,.95,uC.x>0.?uShut.x:uShut.y)),1.); }`;   // behind lids that are nearly shut it is dark
+ o=vec4((c+sp)*mix(1.,.72,smoothstep(.40,.95,uC.x>0.?uShut.x:uShut.y)),1.); }`;   // behind lids that are nearly shut it is dark

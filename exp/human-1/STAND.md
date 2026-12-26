@@ -1,13 +1,13 @@
 # Where it stands
 
-Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 22:42 (the account's limit stopped the work from 13:30 to 16:34).
+Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 23:03 (the account's limit stopped the work from 13:30 to 16:34).
 
 **The three ways, on the same half face.** (1) Skin grown by code along the folding directions of the model's own expressions, lit live. (2) A free scan of a real head (Lee Perry-Smith) wrapped on: looked young, painted and coarse, and it would have been somebody's likeness; it was plain after a quarter of an hour. (3) Light computed offline (Cycles) and baked: truer shadows, but dead as soon as he turns; it is kept as the measure for the live light. **Chosen: way 1**, with the live light corrected until it matched way 3.
 
 **Stands**
 - Bones: the chance head brought to the measures of a real broad man (`build/shape.py`), eyes 30 mm long and 8 mm open, set forward in their sockets.
 - Age as shape, not as scratches: bags, folds, jowls, temples, neck cords (`build/form.py`).
-- Skin, ears, lips, eyes, teeth, tongue; about 104,000 hairs one by one; knitted jumper with folds, ribbed collar and loose wool; our own British quayside in three lights.
+- Skin, ears, lips, eyes, teeth, tongue; about 105,000 hairs one by one; knitted jumper with folds, ribbed collar and loose wool; our own British quayside in three lights.
 - 27 movements; he breathes, looks about, blinks unevenly, says his line with every sound in its place; wrinkles deepen, lashes turn with the lid, brow and cheeks stir with a glance, the neck muscle stands out when he turns.
 - Built anew after round one: shut lids laid over the ball of the eye along one clean line (`build/lids.py`), the inside of the mouth with light that falls off with depth, tongue and upper teeth, moustache trimmed above the lip, no veins like seams at the temples.
 - The page: starts by itself, drag, distance, light, speech, milliseconds a picture. About 26 MB in all, 140,000 triangles without the hair.
@@ -16,7 +16,7 @@ Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 2
 - Built anew after round three: mouth shapes with pointed corners, the upper teeth higher and the lower ones showing as at 58, the moustache hanging unevenly over the lip, the tongue lying in the jaw; a blink that leaves the brow alone; side hair in locks that thins out at its edge.
 - `./build.sh` tried once from nothing in an empty folder (20:40 to 21:04): went through.
 
-**Next:** rounds four and five of judges, the page brought up to date, the report.
+**Next:** the last two rounds of judges, the page brought up to date, the report.
 
 **Commands**
 
@@ -88,3 +88,16 @@ Stills passed. Blink: "nothing wrong" twice. Looking about and turning: "nothing
 | our Ron near | 20 | 13 |
 
 Stills passed with both. Turning: "nothing wrong" once; the other judge missed a cord in the neck. Not passed: speech (the moustache hung over one corner of the mouth only, so the mouth looked crooked), a dark spot on the throat when he looks up, closed lids too smooth. Since then: both halves of the moustache alike and hanging over both corners, a real cord in the neck, shoulders that follow the head further, fine folds on the closed lid, the fold under the chin no longer baked dark, darkness behind lids that are nearly shut.
+
+**Round six (22:58), two fresh helpers, new pictures, other order**
+
+| picture | first | second |
+|---|---|---|
+| him, hard light, front | 75 | 69 |
+| him, low sun | 65 | 76 |
+| him, grey light, near | 70 | 61 |
+| him, hard light, side | 61 | 56 |
+| MetaHuman in Unreal, side / front | 39 / 33 | 27 / 33 |
+| our Ron near | 20 | 10 |
+
+Stills passed with both. Looking about: "nothing wrong" once; the other judge missed deeper creases under the raised brows. Not passed: speech (a ragged brown fringe over the open mouth reads as broken teeth), turn (outline of the neck lumpy, eyes nearly white in mid-blink), blink (murky slit, bags do not stir). Since then: the moustache cut straight over the mouth and without the tobacco stain there, it swings with the lip; sunlit lip throws light back into the mouth; the neck cord laid smoothly; eyes do not run into the corner any more; bags and crow's feet move with the blink; creases follow the brow more strongly.

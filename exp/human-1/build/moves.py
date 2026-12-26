@@ -58,8 +58,12 @@ def cords(g, P):
     """from the bone behind the ear to the pit of the throat: the muscle that turns the head, and the hollow it leaves behind it"""
     import form, mesh; ids = np.where(g.groups['skin'] > 0)[0]; re = np.full(g.V, -1); re[ids] = np.arange(len(ids)); q = re[g.quads[(g.groups['skin'] > 0)[g.quads].all(1)]]; N = np.zeros_like(P); N[ids] = mesh.normals(P[ids], q); out = {}; ear = np.maximum(g.groups['left_ear'], g.groups['right_ear'])
     for s, n in ((1, 'cordL'), (-1, 'cordR')):
-        k = [np.array(ids)[((P[ids, 2] - z) ** 2 + (P[ids, 1] - y) ** 2 + 1e4 * (N[ids, 0] * s < .1) + 1e4 * (ear[ids] > .2)).argmin()] for z, y in ((-2, 228), (8, 208), (22, 188), (37, 170), (47, 156), (54, 142))]; c = form.way(P[k]); d2 = ((P[:, None] - c[None]) ** 2).sum(2); j = d2.argmin(1); d = np.sqrt(d2.min(1)); t = np.gradient(c, axis=0)[j]; t /= np.linalg.norm(t, axis=1, keepdims=True); side = ((P - c[j]) * np.cross(N, t)).sum(1) * s; sg = np.sign(side); w = np.sin(np.pi * np.clip(j / len(c) * .80 + .09, 0, 1)) ** .9 * (g.groups['skin'] > 0) * (1 - np.clip(ear * 2, 0, 1)); dd = d * sg
+        k = [np.array(ids)[((P[ids, 2] - z) ** 2 + (P[ids, 1] - y) ** 2 + 1e4 * (N[ids, 0] * s < .1) + 1e4 * (ear[ids] > .2)).argmin()] for z, y in ((-2, 228), (8, 208), (22, 188), (37, 170), (47, 156), (54, 142))]; c = form.way(P[k]); c = np.stack([np.interp(np.linspace(0, len(c) - 1, len(c) * 8), np.arange(len(c)), c[:, i]) for i in range(3)], 1); d2 = ((P[:, None] - c[None]) ** 2).sum(2); j = d2.argmin(1); d = np.sqrt(d2.min(1)); t = np.gradient(c, axis=0)[j]; t /= np.linalg.norm(t, axis=1, keepdims=True); side = ((P - c[j]) * np.cross(N, t)).sum(1) * s; sg = np.sign(side); w = np.sin(np.pi * np.clip(j / len(c) * .80 + .09, 0, 1)) ** .9 * (g.groups['skin'] > 0) * (1 - np.clip(ear * 2, 0, 1)); dd = d * sg
         out[n] = N * ((5.2 * np.exp(-(dd / 5.6) ** 2) - 2.8 * np.exp(-((dd - 13) / 7) ** 2) - 1.8 * np.exp(-((dd + 13) / 7) ** 2)) * w)[:, None]
+        # laid smoothly over the skin: the outline of the neck may not ripple
+        from scipy.spatial import cKDTree; dd_, nn_ = cKDTree(P[ids]).query(P[ids], k=24); ww = np.exp(-(dd_ / 3.5) ** 2); ww /= ww.sum(1, keepdims=True); o_ = out[n][ids]
+        for _ in range(3): o_ = (o_[nn_] * ww[..., None]).sum(1)
+        out[n][ids] = o_ * 1.12
     return out
 if __name__ == '__main__':
     g = man.load(); I = man.identity(g); names, E, D, bare, rim = build(g, I); np.savez_compressed(os.path.join(man.WORK, 'moves.npz'), names=names, E=E, D=D.astype(np.float32), bare=bare.astype(np.float32), rim=rim.astype(np.float32))

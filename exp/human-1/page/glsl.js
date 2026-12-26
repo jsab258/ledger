@@ -65,7 +65,7 @@ void main(){ int i=gl_VertexID; ivec2 c=cc(i); vec4 kd=texelFetch(tKind,c,0); vM
  vK=vec4(mix(clamp(a0.x/.886227,0.,1.),.78,un),a4.z,h,mix(texelFetch(tNrm0,c,0).w/max(texelFetch(tNrm,c,0).w,1e-12),.62,un));
  gl_Position=uSheet>.5?vec4(uv*2.-1.,0.,1.):uVP*vec4(vP,1.); }`;
 const SKIN_COMMON = HEAD + NOISE + SH + ENV + `in vec3 vP,vN,vT,vE,vC; in vec4 vK; in vec2 vU; uniform sampler2D tNml,tAlb,tMat; uniform vec4 uSk; uniform vec3 uBounce;
-vec3 bump(vec3 N,out vec3 T,out vec3 B,float k){ T=normalize(vT-N*dot(vT,N));B=cross(N,T); vec2 g=texture(tNml,vU).xy*2.-1.; g*=abs(g)*uSk.x*k*clamp(1.+1.9*(vK.w-1.),.15,2.3); return normalize(N+T*g.x+B*g.y); }
+vec3 bump(vec3 N,out vec3 T,out vec3 B,float k){ T=normalize(vT-N*dot(vT,N));B=cross(N,T); vec2 g=texture(tNml,vU).xy*2.-1.; g*=abs(g)*uSk.x*k*clamp(1.+2.5*(vK.w-1.),.15,2.5); return normalize(N+T*g.x+B*g.y); }
 vec3 around(vec3 N,vec3 n){ vec3 e=irr(N,vK.z),f=irr(n,vK.z); return (vE+vC*uBounce)*clamp(f/max(e,vec3(1e-4)),vec3(.3),vec3(2.2)); }
 `;
 export const SKIN_SHEET = SKIN_COMMON + `out vec4 o; void main(){ vec3 N=normalize(vN),T,B; vec3 n=bump(N,T,B,.85); vec3 L=toKey(vP); float nl=dot(n,L); float s=nl>-.1?solid(vP,N,ign(gl_FragCoord.xy),.0007)*throughHair(vP):0.;
@@ -92,11 +92,12 @@ float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i
 void main(){ vec3 N=normalize(vN),V=normalize(uEye-vP),L=toKey(vP); if(dot(N,V)<0.) N=-N; float w=vM; vec3 z=uHead[2].xyz,pl=vP-uHead[3].xyz;
  if(w>1.5&&w<3.5){ vec3 x=uHead[0].xyz; vec2 u=vec2(dot(pl,x),dot(pl,z)+.6*dot(pl,uHead[1].xyz))+3.; float e=.0003,n0=lumps(u); N=normalize(N-(x*(lumps(u+vec2(e,0.))-n0)+(z+.6*uHead[1].xyz)*(lumps(u+vec2(0.,e))-n0))*(.0007/e)); }                 // tongue and palate are wet and lumpy, not turned on a lathe
  float dp=max(.1262-dot(pl,z),0.),far=exp(-dp*30.),side=exp(-dp*72.-max(abs(dot(pl,uHead[0].xyz))-.015,0.)*70.),nz=clamp(dot(N,z),0.,1.);
- float s=solid(vP,N,ign(gl_FragCoord.xy),.0006)*throughHair(vP); if(w>1.5&&w<4.5) s*=.42; float nl=max(dot(N,L),0.); vec3 alb,E=vE*2.2+vC*vec3(.6,.30,.24); float a=.22,sp=.05; bool tooth=w<1.5||w>4.5; float op=tooth?sqrt(max(uOpen,0.)):uOpen;
+ float s=solid(vP,N,ign(gl_FragCoord.xy),.0006)*throughHair(vP); if(w>1.5&&w<4.5) s*=.42; float nl=max(dot(N,L),0.); vec3 alb,E=vE*2.2+vC*vec3(.6,.30,.24); float a=.22,sp=.05; bool tooth=w<1.5||w>4.5; vec3 kb=uKeyC.rgb*.055*exp(-dp*34.);        // what the sunlit lip throws back into the mouth
+  float op=tooth?sqrt(max(uOpen,0.)):uOpen;
  // the light that comes in between the lips: less the deeper, and redder every time it strikes
  if(w>3.5&&w<4.5){ alb=vec3(.50,.215,.175); E=vE*3.4+vC*vec3(.6,.30,.24)+uLh[0]*vec3(.60,.545,.50)*min(.78+2.*vK.x,1.3); op=1.; sp=.09*vK.x; }
- else if(tooth){ alb=w>4.5?vec3(.33,.20,.125):vec3(.80,.690,.560)*mix(vec3(.22,.160,.115),vec3(1.),vR); E=E*op+uLh[0]*mix(vec3(.88,.67,.52),vec3(.93,.78,.66),op)*(.10+.90*side)*mix(.50,1.,nz)*(.92+.43*op); a=.10; sp=w>4.5?0.:.085*(.25+.75*side)*op; op=1.; }
- else { alb=w<2.5?vec3(.42,.150,.130):vec3(.44,.180,.158); E+=uLh[0]*vec3(.86,.56,.50)*(.17+2.5*exp(-dp*46.))*mix(.50,1.,clamp(N.y*.6+nz*.7,0.,1.)); a=.17; sp=.055*far; }
+ else if(tooth){ alb=w>4.5?vec3(.33,.20,.125):vec3(.80,.690,.560)*mix(vec3(.22,.160,.115),vec3(1.),vR); E=E*op+kb*(.4+.6*nz)+uLh[0]*mix(vec3(.88,.67,.52),vec3(.93,.78,.66),op)*(.10+.90*side)*mix(.50,1.,nz)*(.92+.43*op); a=.10; sp=w>4.5?0.:.085*(.25+.75*side)*op; op=1.; }
+ else { alb=w<2.5?vec3(.42,.150,.130):vec3(.44,.180,.158); E+=kb+uLh[0]*vec3(.86,.56,.50)*(.17+2.5*exp(-dp*46.))*mix(.50,1.,clamp(N.y*.6+nz*.7,0.,1.)); a=.17; sp=.055*far; }
  E=E*op+uKeyC.rgb*nl*s; vec3 c=alb*E/PI; vec3 H=normalize(L+V); float nv=max(dot(N,V),.05); c+=uKeyC.rgb*ggx(max(dot(N,H),0.),a)*vis(nv,max(nl,1e-3),a)*.045*nl*s+env(reflect(-V,N),a)*sp; o=vec4(c,1.); }`;
 // ---- depth from the light
 export const SHADE_V = HEAD + POINTS + `uniform mat4 uVP; uniform vec3 uKeyP,uKeyD; in vec3 position; out float vZ; void main(){ vec3 P=skinP(gl_VertexID); vZ=dot(P-uKeyP,uKeyD); gl_Position=uVP*vec4(P,1.); }`;

@@ -8,7 +8,7 @@ const FOLLOW = HEAD + `uniform vec2 uLash; uniform mat4 uHead; uniform sampler2D
 mat3 fr(vec3 N,vec3 T){ T=normalize(T-N*dot(N,T)); return mat3(T,cross(N,T),N); }
 vec3 go(vec3 p,int a){ ivec2 c=cc(a); vec4 P=texelFetch(tPos,c,0),R=texelFetch(rPos,c,0); mat3 M=fr(texelFetch(tNrm,c,0).xyz,texelFetch(tTan,c,0).xyz),Q=fr(texelFetch(rNrm,c,0).xyz,texelFetch(rTan,c,0).xyz); return P.xyz+M[2]*P.w+M*(transpose(Q)*(p-R.xyz-Q[2]*R.w)); }
 void main(){ ivec2 x=ivec2(gl_FragCoord.xy); vec4 r=texelFetch(tHr,x,0); int w=int(r.w+.5),s=w>>4; vec4 h=texelFetch(tHs,ivec2(s&1023,s>>10),0); if(h.w>.5){ int q=x.y*1024+x.x-(w&15); vec3 b=texelFetch(tHr,ivec2(q&1023,q>>10),0).xyz,d=r.xyz-b; float l=h.w>1.5?uLash.y:uLash.x,cl=cos(l),sl=sin(l); r.xyz=b+vec3(d.x,cl*d.y-sl*d.z,sl*d.y+cl*d.z); }   // upper lashes turn down with their lid
- float t=float(w&15)/max(h.z-1.,1.); vec3 a; if(h.w>.5){ ivec2 c=cc(int(h.x+.5)); a=texelFetch(tPos,c,0).xyz+mat3(uHead)*(r.xyz-texelFetch(rPos,c,0).xyz); } else a=go(r.xyz,int(h.x+.5)); if(abs(h.y-h.x)>.5) a=mix(a,go(r.xyz,int(h.y+.5)),t*t*(3.-2.*t)); o=vec4(a,t); }`;
+ float t=float(w&15)/max(h.z-1.,1.); vec3 a; if(h.w>.5){ ivec2 c=cc(int(h.x+.5)); a=texelFetch(tPos,c,0).xyz+mat3(uHead)*(r.xyz-texelFetch(rPos,c,0).xyz); } else a=go(r.xyz,int(h.x+.5)); if(abs(h.y-h.x)>.5) a=mix(a,go(r.xyz,int(h.y+.5)),t*t*(3.-2.*t)); if(h.z>12.5&&r.z>.055&&r.y>.195&&r.y<.262){ vec3 b=(uHead*vec4(r.xyz,1.)).xyz; a=b+(a-b)*(1.+.55*t); } o=vec4(a,t); }`;    // the moustache swings a little further than the lip it stands on
 const RIBBON = `uniform sampler2D tHp,tHc,tHk; uniform ivec4 uG; uniform mat4 uVP; 
 #ifdef BODY
 vec4 pt(int i){return vec4(breathe(texelFetch(tHp,ivec2(i&1023,i>>10),0).xyz),1.);}
