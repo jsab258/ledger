@@ -41,12 +41,15 @@ vec2 envB(float nv,float r){vec4 c0=vec4(-1.,-.0275,-.572,.022),c1=vec4(1.,.0425
 `;
 
 // ---- step 1: bend him. pass A: places, pass B: frames
-export const BEND_A = HEAD + `uniform sampler2D tRest,tRest2; uniform sampler2DArray tMorph; uniform float uW[64]; uniform int uId[64]; uniform int uN; uniform mat4 uHead; uniform vec3 uEyeC[2],uGaze[2]; uniform vec4 uBall; uniform vec2 uShut; out vec4 o;
+// the trunk goes along with the head: turned round the spine, tipped to one side, shifted
+export const TRUNK = `uniform vec4 uTurn; vec3 trunkv(vec3 v){ v=vec3(uTurn.y*v.x+uTurn.x*v.z,v.y,uTurn.y*v.z-uTurn.x*v.x); return vec3(v.x-uTurn.z*v.y,v.y+uTurn.z*v.x,v.z); } vec3 trunk(vec3 p){ const vec3 o=vec3(0.,-.30,-.045); return trunkv(p-o)+o+vec3(uTurn.w,0.,0.); }
+`;
+export const BEND_A = HEAD + TRUNK + `uniform sampler2D tRest,tRest2; uniform sampler2DArray tMorph; uniform float uW[64]; uniform int uId[64]; uniform int uN; uniform mat4 uHead; uniform vec3 uEyeC[2],uGaze[2]; uniform vec4 uBall; uniform vec2 uShut; out vec4 o;
 float ball(float ct){float t=acos(clamp(ct,-1.,1.)),st=sin(t);float c=uBall.y*ct+sqrt(max(uBall.z*uBall.z-uBall.y*uBall.y*st*st,0.));return mix(max(c,uBall.x),uBall.x,smoothstep(uBall.w-.02,uBall.w+.05,t));}
 void main(){ ivec2 c=ivec2(gl_FragCoord.xy); vec4 r=texelFetch(tRest,c,0),q=texelFetch(tRest2,c,0); vec3 p=r.xyz;
  for(int i=0;i<uN;i++) p+=uW[i]*texelFetch(tMorph,ivec3(c,uId[i]),0).xyz;
  if(q.y>0.){ int e=p.x>0.?0:1; vec3 d=p-uEyeC[e]; float l=length(d),m=ball(dot(d/l,uGaze[e]))+.00035*min(q.y,1.); if(l<m) p=uEyeC[e]+d/l*m; }   // lids slide over the eyeball
- vec3 h=(uHead*vec4(p,1.)).xyz; o=vec4(mix(p,h,r.w),q.x*(1.-q.w*(r.x>0.?uShut.x:uShut.y))); }`;
+ vec3 h=(uHead*vec4(p,1.)).xyz; o=vec4(mix(trunk(p),h,r.w),q.x*(1.-q.w*(r.x>0.?uShut.x:uShut.y))); }`;
 export const BEND_B = HEAD + `uniform sampler2D tPos,tNb,tA,tB; layout(location=0) out vec4 oN; layout(location=1) out vec4 oT;
 ivec2 cc(int i){return ivec2(i&255,i>>8);}
 void main(){ ivec2 c=ivec2(gl_FragCoord.xy); vec4 nb=texelFetch(tNb,c,0),a=texelFetch(tA,c,0),b=texelFetch(tB,c,0); vec3 p=texelFetch(tPos,c,0).xyz,T=vec3(0.),B=vec3(0.);
@@ -58,8 +61,8 @@ export const SKIN_V = HEAD + POINTS + SH + `uniform mat4 uVP; uniform float uShe
 void main(){ int i=gl_VertexID; ivec2 c=cc(i); vec4 kd=texelFetch(tKind,c,0); vM=kd.z; vP=skinP(i); vN=texelFetch(tNrm,c,0).xyz; vT=texelFetch(tTan,c,0).xyz; vU=uv; float h=texelFetch(tRest,c,0).w;
  float t[9],b[9]; t[0]=a0.x;t[1]=a0.y;t[2]=a0.z;t[3]=a0.w;t[4]=a1.x;t[5]=a1.y;t[6]=a1.z;t[7]=a1.w;t[8]=a2.x; b[0]=a2.y;b[1]=a2.z;b[2]=a2.w;b[3]=a3.x;b[4]=a3.y;b[5]=a3.z;b[6]=a3.w;b[7]=a4.x;b[8]=a4.y;
  vE=vec3(0.);vC=vec3(0.); for(int k=0;k<9;k++){vec3 l=mix(uLb[k],uLh[k],h);vE+=l*t[k];vC+=l*b[k];} vE=max(vE,vec3(0.));vC=max(vC,vec3(0.));
- float sh=texelFetch(tRest,c,0).x>0.?uShut.x:uShut.y,un=kd.w*sh; vR=kd.y>1.5?sh:0.; vE=mix(vE,irr(normalize(vN),h)*.78,un);       // a shut lid comes out of its fold into the light
- vK=vec4(mix(clamp(a0.x/.886227,0.,1.),.78,un),a4.z,h,texelFetch(tNrm0,c,0).w/max(texelFetch(tNrm,c,0).w,1e-12));
+ float sh=texelFetch(tRest,c,0).x>0.?uShut.x:uShut.y,un=kd.z>.5?0.:kd.w*sh; vR=kd.z>.5?kd.w:kd.y>1.5?sh:0.; vE=mix(vE,irr(normalize(vN),h)*.78,un);       // a shut lid comes out of its fold into the light
+ vK=vec4(mix(clamp(a0.x/.886227,0.,1.),.78,un),a4.z,h,mix(texelFetch(tNrm0,c,0).w/max(texelFetch(tNrm,c,0).w,1e-12),.62,un));
  gl_Position=uSheet>.5?vec4(uv*2.-1.,0.,1.):uVP*vec4(vP,1.); }`;
 const SKIN_COMMON = HEAD + NOISE + SH + ENV + `in vec3 vP,vN,vT,vE,vC; in vec4 vK; in vec2 vU; uniform sampler2D tNml,tAlb,tMat; uniform vec4 uSk; uniform vec3 uBounce;
 vec3 bump(vec3 N,out vec3 T,out vec3 B,float k){ T=normalize(vT-N*dot(vT,N));B=cross(N,T); vec2 g=texture(tNml,vU).xy*2.-1.; g*=abs(g)*uSk.x*k*clamp(1.+1.9*(vK.w-1.),.15,2.3); return normalize(N+T*g.x+B*g.y); }
@@ -84,12 +87,12 @@ void main(){ vec3 N=normalize(vN),T,B; vec3 V=normalize(uEye-vP); vec3 n=bump(N,
  if(uDbg.x>.5){ c=uDbg.x<1.5?vec3(.18)*E0/PI*2.5:uDbg.x<2.5?alb:uDbg.x<3.5?n*.5+.5:vec3(rough); }
  o=vec4(c,1.); }`;
 // ---- teeth, gums, tongue
-export const MOUTH_F = SKIN_COMMON + `uniform vec3 uEye; uniform mat4 uHead; uniform float uOpen; uniform sampler2D tKind; in float vM; layout(location=0) out vec4 o;
-void main(){ vec3 N=normalize(vN),V=normalize(uEye-vP),L=toKey(vP); if(dot(N,V)<0.) N=-N; float w=vM; vec3 z=uHead[2].xyz,pl=vP-uHead[3].xyz; float dp=max(.1262-dot(pl,z),0.),far=exp(-dp*30.),side=exp(-dp*52.),nz=clamp(dot(N,z),0.,1.);
+export const MOUTH_F = SKIN_COMMON + `in float vR; uniform vec3 uEye; uniform mat4 uHead; uniform float uOpen; uniform sampler2D tKind; in float vM; layout(location=0) out vec4 o;
+void main(){ vec3 N=normalize(vN),V=normalize(uEye-vP),L=toKey(vP); if(dot(N,V)<0.) N=-N; float w=vM; vec3 z=uHead[2].xyz,pl=vP-uHead[3].xyz; float dp=max(.1262-dot(pl,z),0.),far=exp(-dp*30.),side=exp(-dp*72.-max(abs(dot(pl,uHead[0].xyz))-.015,0.)*70.),nz=clamp(dot(N,z),0.,1.);
  float s=solid(vP,N,ign(gl_FragCoord.xy),.0006)*throughHair(vP); float nl=max(dot(N,L),0.); vec3 alb,E=vE*2.2+vC*vec3(.6,.30,.24); float a=.22,sp=.05; bool tooth=w<1.5||w>4.5; float op=tooth?sqrt(max(uOpen,0.)):uOpen;
  // the light that comes in between the lips: less the deeper, and redder every time it strikes
  if(w>3.5&&w<4.5){ alb=vec3(.50,.215,.175); E=vE*3.4+vC*vec3(.6,.30,.24)+uLh[0]*vec3(.60,.545,.50)*min(.78+2.*vK.x,1.3); op=1.; sp=.09*vK.x; }
- else if(tooth){ alb=w>4.5?vec3(.33,.20,.125):vec3(.82,.660,.500); E=E*op+uLh[0]*mix(vec3(.88,.67,.52),vec3(.93,.78,.66),op)*(.20+.80*side)*mix(.50,1.,nz)*(.92+.43*op); a=.10; sp=w>4.5?0.:.085*(.25+.75*side)*op; op=1.; }
+ else if(tooth){ alb=w>4.5?vec3(.33,.20,.125):vec3(.86,.695,.515)*mix(vec3(.20,.13,.08),vec3(1.),vR); E=E*op+uLh[0]*mix(vec3(.88,.67,.52),vec3(.93,.78,.66),op)*(.10+.90*side)*mix(.50,1.,nz)*(.92+.43*op); a=.10; sp=w>4.5?0.:.085*(.25+.75*side)*op; op=1.; }
  else { alb=w<2.5?vec3(.42,.150,.130):vec3(.44,.180,.158); E+=uLh[0]*vec3(.86,.56,.50)*(.16+.84*far)*mix(.55,1.,clamp(N.y*.6+nz*.7,0.,1.)); a=.16; sp=.07*far; }
  E=E*op+uKeyC.rgb*nl*s; vec3 c=alb*E/PI; vec3 H=normalize(L+V); float nv=max(dot(N,V),.05); c+=uKeyC.rgb*ggx(max(dot(N,H),0.),a)*vis(nv,max(nl,1e-3),a)*.045*nl*s+env(reflect(-V,N),a)*sp; o=vec4(c,1.); }`;
 // ---- depth from the light

@@ -130,6 +130,11 @@ class Sheet:
         s.du, s.dv = du, dv; a = np.linalg.norm(np.cross(du, dv), axis=2)
         s.scale = np.sqrt(np.maximum(a, 1e-9)).astype(np.float32); inn = cv2.erode(s.m.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
         md = float(np.median(s.scale[inn])); s.scale = np.where(inn, np.clip(s.scale, md * .3, md * 4), md).astype(np.float32); s.md = md
+        # skin is grown with the eyes shut: the part of the lid that is folded away while they are open would else come out stretched
+        s.Q, s.qs = s.P, s.scale; f_ = os.path.join(man.WORK, 'moves.npz')
+        if os.path.exists(f_):
+            z_ = np.load(f_); nm = [str(n) for n in z_['names']]; q2 = sk.L2 @ (v + (z_['D'][nm.index('blinkL')] + z_['D'][nm.index('blinkR')])[sk.ids]); s.Q = s.sh(q2) * 1000; Qf = mesh.fill(s.Q, s.m); a = np.linalg.norm(np.cross((np.roll(Qf, -1, 1) - np.roll(Qf, 1, 1)) / 2, (np.roll(Qf, -1, 0) - np.roll(Qf, 1, 0)) / 2), axis=2); s.qs = np.where(inn, np.clip(np.sqrt(np.maximum(a, 1e-9)), md * .3, md * 4), md).astype(np.float32); s.bare = blur(s.sh(np.clip(sk.S2 @ sk.S1 @ z_['bare'][sk.ids], 0, 1)).astype(np.float32), .6, md)
+        else: s.bare = np.zeros((R, R), np.float32)
         y, x = np.mgrid[0:R, 0:R].astype(np.float32); s.u = (x + .5) / R; s.v = 1 - (y + .5) / R
         t = fold.tensor(g, sk, v); w = s.sh(sk.S2 @ sk.S1 @ t).astype(np.float32); w = np.stack([blur(w[..., i], 1.5, md) for i in range(3)], 2)
         # the across-squeeze direction (u right, v up on the sheet; y runs down in the picture)
@@ -161,8 +166,8 @@ def spline(pts, n=48):
 FOLDS = [
     ('underlid',   [(.5500,.6120),(.5620,.6050),(.5780,.6045),(.5930,.6105),(.6020,.6190)], .28, .60, .30, .55, 1),
     ('lidcrease',  [(.5490,.6330),(.5560,.6455),(.5680,.6515),(.5820,.6520),(.5960,.6455),(.6080,.6350)], .55, .50, .60, .20, 1),
-    ('ear front',  [(.7370,.6050),(.7330,.5700),(.7300,.5350),(.7255,.5000)], .45, .85, .35, .35, 1),
-    ('ear front 2',[(.7270,.5850),(.7225,.5550),(.7190,.5200)], .28, .7, .35, .35, 1),
+    ('ear front',  [(.7370,.6050),(.7330,.5700),(.7300,.5350),(.7255,.5000)], .26, .80, .35, .35, 1),
+    ('ear front 2',[(.7270,.5850),(.7225,.5550),(.7190,.5200)], .12, .7, .35, .35, 1),
     ('cheek',      [(.6240,.5350),(.6310,.5060),(.6290,.4760),(.6200,.4480)], .30, 1.5, .35, .25, 1),
     ('foot 1',     [(.6055,.6390),(.6170,.6480),(.6310,.6580),(.6430,.6700)], .42, .60, .45, .45, 1),
     ('foot 2',     [(.6070,.6330),(.6210,.6370),(.6370,.6400),(.6530,.6450)], .55, .65, .45, .45, 1),
@@ -195,7 +200,7 @@ def relief(s, seed=5, log=print):
     hole = np.exp(-(((np.abs(s.u - .5) - .0192) / .0070) ** 2 + ((s.v - .5318 - .10 * (.0192 - np.abs(s.u - .5))) / .0032) ** 2) ** 2) * m; big -= 7.5 * hole
     edge = lid_line(s, s.g, s.sk); ledge = np.exp(-((edge - 1.55) / .75) ** 2) * m; big += .30 * ledge
     # --- folds
-    wr = z().astype(np.float64); col = z().astype(np.float64); sc = s.scale.astype(np.float64)
+    wr = z().astype(np.float64); col = z().astype(np.float64); sc = s.qs.astype(np.float64)
     def one(pts, A, W, bl, br, jit):
         p = spline(pts); k = np.linspace(0, 1, len(p)); nn = np.array([_vn(i * .022, jit * 1.7, .3, 21) - .5 for i in range(len(p))]); n2 = np.array([_vn(i * .022, jit * 1.7, 9.3, 22) - .5 for i in range(len(p))]) + .28 * np.array([_vn(i * .10, jit * 1.7, 5.3, 24) - .5 for i in range(len(p))]); brk = 1.0 if not isinstance(nm, str) or not nm.startswith('brow') else np.array([np.clip(1.9 * _vn(i * .035, jit * 2.3, 7.7, 25) - .32, .12, 1.25) for i in range(len(p))])
         p = p + np.stack([nn, n2], 1) * .0035
@@ -228,7 +233,7 @@ def relief(s, seed=5, log=print):
     fine = z().astype(np.float64); fc = z().astype(np.float64)
     act = ((ok + .75 * ears * m) * np.clip(ears + face + .8 * neck + .55 * bald + .5 * side, 0, 1) * side).astype(np.float64)
     for k, (an, sd) in enumerate([(.55, 201), (-.62, 202), (1.45, 203)]):
-        c, q = np.cos(an), np.sin(an); jx = noise(s.P, m, 6, 60 + k, 2) * .35
+        c, q = np.cos(an), np.sin(an); jx = noise(s.Q, m, 6, 60 + k, 2) * .35
         ex = dx * c - dy * q; ey = dx * q + dy * c; ex, ey = ex - ey * jx, ey + ex * jx
         pts = _scatter(act * (.85 if k < 2 else .5), .42 / md, sd, R); n = len(pts); r = np.random.default_rng(sd)
         _strokes(fine, fc, pts, 1.5 * r.lognormal(0, .4, n), .0135 * r.lognormal(0, .5, n) * (.6 + .6 * force[pts[:, 1].astype(int), pts[:, 0].astype(int)] + .4 * neck[pts[:, 1].astype(int), pts[:, 0].astype(int)]), .115 * r.lognormal(0, .2, n), ex.astype(np.float64), ey.astype(np.float64), sc, R, .25, .3, sd * 1000)
@@ -240,16 +245,18 @@ def relief(s, seed=5, log=print):
     w = wide[pts[:, 1].astype(int), pts[:, 0].astype(int)]; rr = (.105 + .125 * w) * r.lognormal(0, .28, n); aa = (.020 + .075 * w) * r.lognormal(0, .45, n)
     _pores(pore, pc, pts, rr, aa, 1.35, dx, dy, sc, R); log('pores', n, round(time.time() - t0, 1))
     # --- lumps between the pores
-    grain = (.030 * noise(s.P, m, 1.6, 41, 2) + .045 * noise(s.P, m, 3.6, 42, 2)) * (.6 + .6 * wide) * (1 - .7 * lips) * (1 - sock)
+    grain = (.030 * noise(s.Q, m, 1.6, 41, 2) + .045 * noise(s.Q, m, 3.6, 42, 2)) * (.6 + .6 * wide) * (1 - .7 * lips) * (1 - sock)
     # --- lips: upright furrows
     lx = np.zeros_like(dx) + .12 * np.sign(s.u - .5) * np.minimum(np.abs(s.u - .5) * 25, 1); ly = np.ones_like(dy)
     lf = z().astype(np.float64); lc = z().astype(np.float64); pts = _scatter(np.clip(lips * 1.1, 0, 1).astype(np.float64) * .8, .66 / md, 401, R); n = len(pts); r = np.random.default_rng(401)
-    _strokes(lf, lc, pts, 3.9 * r.lognormal(0, .50, n), 0.120 * r.lognormal(0, .60, n), .27 * r.lognormal(0, .40, n), lx, ly, sc, R, .10, .55, 401000)
+    _strokes(lf, lc, pts, 3.9 * r.lognormal(0, .50, n), 0.088 * r.lognormal(0, .55, n), .27 * r.lognormal(0, .40, n), lx, ly, sc, R, .10, .55, 401000)
     import ear; eh, ek, eg = ear.shape(s); hole = np.maximum(hole, ek); col = col + .55 * eg + .60 * kr; log('ears', round(time.time() - t0, 1))
     keep = m.astype(np.float32); wr = np.clip(wr, -2.6, 1.6)
     # deep creases stay deep, fine ones soften at the eyelid's edge
     red = border(s); big = big + .20 * np.clip(blur(red, 1.0, md) - red, 0, 1) * (s.Pf[..., 1] < 233)                    # the pale roll along the edge of the lower lip
-    out = dict(red=red, big=(big * (1 - sock) * (1 - .85 * lips) * (1 - .8 * ears) + eh).astype(np.float32) * keep, wr=wr.astype(np.float32) * keep, fine=((fine + pore) * (1 - .8 * sock) + grain + lf).astype(np.float32) * keep,
+    # thin skin over the eye: calmer than the cheek
+    ba = s.bare; big = big * (1 - .80 * ba); wr = wr * (1 - .15 * ba); pore = pore * (1 - .5 * ba)
+    out = dict(bare=ba, red=red, big=(big * (1 - sock) * (1 - .85 * lips) * (1 - .8 * ears) + eh).astype(np.float32) * keep, wr=wr.astype(np.float32) * keep, fine=((fine + pore) * (1 - .8 * sock) + grain + lf).astype(np.float32) * keep,
                col=np.clip(col, 0, 2).astype(np.float32), pore=np.clip(pc, 0, 1).astype(np.float32), lipc=np.clip(lc, 0, 1).astype(np.float32))
     out.update(ear_h=eh, hole=hole.astype(np.float32), edge=edge, face=face, lips=lips, ears=ears, lids=lids, sock=sock, nose=nose, neck=neck, wide=wide.astype(np.float32), force=force.astype(np.float32), bald=bald); return out
 
@@ -278,7 +285,7 @@ def border(s):
     """the red of the lips, with a real edge that wavers a little"""
     a = s.grp('full_lips', .45) + .13 * noise(s.P, s.m, 2.6, 121, 2) + .07 * noise(s.P, s.m, .9, 122, 2); return (sstep(.34, .62, a) * (s.grp('full_lips', 1.5) > .02)).astype(np.float32)
 def colour(s, o, Z, seed=9, log=print):
-    R, m, md = s.R, s.m, s.md; N = lambda mm, sd, oc=3: noise(s.P, m, mm, sd, oc); B = lambda *a, **k: s.both(s.bump, *a, **k); rng = np.random.default_rng(seed); t0 = time.time()
+    R, m, md = s.R, s.m, s.md; N = lambda mm, sd, oc=3: noise(s.Q, m, mm, sd, oc); B = lambda *a, **k: s.both(s.bump, *a, **k); rng = np.random.default_rng(seed); t0 = time.time()
     y = s.Pf[..., 1]; lips, ears, nose, lids = o['lips'], o['ears'], o['nose'], o['lids']
     # blood
     h = np.full((R, R), .36, np.float32); h += .24 * B(.590, .5450, .050, .040, rot=.2, l=1.1, r=.95) + .30 * s.bump(.5, .552, .030, .030) + .24 * B(.530, .540, .014, .016) + ears * (.17 + .16 * np.clip(-o['ear_h'] / 1.6, 0, 1) - .13 * np.clip(o['ear_h'] / 1.3, 0, 1) + .10 * N(7, 89)) + .13 * B(.5, .400, .035, .030, l=.5, r=.5)
@@ -303,6 +310,7 @@ def colour(s, o, Z, seed=9, log=print):
     c *= 1 + lips[..., None] * np.array([-.10, -.085, .12], np.float32)                # rose, not orange
     # the shadow of shaved hair under the skin, and shaved ends as dots: grey ones pale, dark ones dark
     be = np.clip(Z['beard'] + .8 * Z['tash'], 0, 1); wr = Z['wreath']; c *= 1 - be[..., None] * np.array([.265, .210, .160], np.float32) * (.85 + .22 * N(7, 98)[..., None]); c *= 1 - wr[..., None] * np.array([.34, .32, .29], np.float32)
+    k_ = .42 * o['bare'][..., None]; c = c * (1 - k_) + blur(c, 2.6, md) * k_ * np.array([1.02, .975, .985], np.float32) * (1 + .05 * N(1.1, 131, 2)[..., None])
     dots = _scatter(np.clip(be * .75 + wr * .8, 0, 1).astype(np.float64), .62 / md, 501, R); n = len(dots); r = np.random.default_rng(501); dk = np.zeros((R, R)); lt = np.zeros((R, R)); d0 = np.zeros((R, R)); one = np.ones((R, R)); k = r.random(n) < .42
     _pores(d0, dk, dots[k], np.full(k.sum(), .115), np.full(k.sum(), .06), 1.2, s.dy.astype(np.float64), -s.dx.astype(np.float64), s.scale.astype(np.float64), R); _pores(d0, lt, dots[~k], np.full((~k).sum(), .10), np.full((~k).sum(), .06), 1.2, s.dy.astype(np.float64), -s.dx.astype(np.float64), s.scale.astype(np.float64), R)
     c *= 1 - .46 * dk[..., None].astype(np.float32); c += .05 * lt[..., None].astype(np.float32); c = np.clip(c, .004, .9)

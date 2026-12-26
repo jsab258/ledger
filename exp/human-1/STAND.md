@@ -33,3 +33,16 @@ Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 1
 | our Ron near | 13 | 17 |
 
 Stills passed. Strips did not: open mouth a black hole with a ragged edge and no tongue, a greenish strip when nearly shut; shut lids crumpled, the eye shows in patches when half shut; a pale seam at his temple when he turns. All three were built anew before round two.
+
+**Round two (19:42), two fresh helpers, new pictures, other order**
+
+| picture | first | second |
+|---|---|---|
+| him, low sun | 72 | 72 |
+| him, grey light, near | 66 | 62 |
+| him, hard light, front | 60 | 68 |
+| him, hard light, side | 49 | 57 |
+| MetaHuman in Unreal, front / side | 30 / 26 | 30 / 25 |
+| our Ron near | 12 | 12 |
+
+Stills passed. Looking about: "nothing wrong" twice. Not passed: speech (lower teeth like a saw, upper teeth one flat strip, a grey patch in the corner of the mouth, stiff moustache), turn (collar and shoulders dead still), blink (ragged slit as the eye opens again; shut lids puffy, few lashes; "not at film speed").

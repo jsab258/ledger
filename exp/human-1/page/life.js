@@ -37,6 +37,8 @@ export class Life {
     // the head: where it was told to go, and the small sway of a living neck
     const D = Math.PI / 180, look = this.eye, tw = Math.max(-.30, Math.min(.30, look[0] * .55)), td = look[1] * .35; this.ht = (this.ht ?? tw) + (tw - (this.ht ?? tw)) * Math.min(1, dt * 2.6); this.hu = (this.hu ?? td) + (td - (this.hu ?? td)) * Math.min(1, dt * 2.6);
     this.head = [this.ht + (S.turn.x + .55 * this.n(1, .31) + .16 * this.n(2, 1.1) + .05 * this.n(9, 3.1)) * D, this.hu + (S.nod.x + .45 * this.n(3, .27) + .13 * this.n(4, .9) + .05 * this.n(10, 2.7) + .35 * this.breath) * D, (S.tilt.x + .5 * this.n(5, .21) + .10 * this.n(6, .8)) * D];
+    // the trunk follows the head late and by a quarter, and is never quite still nor quite square
+    const tb = -.055 + .27 * this.head[0] + .020 * this.n(21, .13); this.tb = (this.tb ?? tb) + (tb - (this.tb ?? tb)) * Math.min(1, dt * 3.4); this.body = [this.tb, .024 + .010 * this.n(22, .17) + .05 * this.tb, .003 * this.n(23, .11) + .012 * this.tb];
     // lids
     let L = 0, R = 0, dip = 0; this.blinks = this.blinks.filter(b => t - b.t < .8); for (const b of this.blinks) { const f = x => x < 0 ? 0 : x < .075 ? ease(x / .075 * .5 + (x / .075) * (x / .075) * .5) : x < .10 ? 1 : Math.exp(-Math.pow((x - .10) / (.085 * b.s), 1.25)); const l = f(t - b.t) * b.k, r = f(t - b.t - b.q) * b.k; L = Math.max(L, l); R = Math.max(R, r * .985); dip = Math.max(dip, l); }
     const g = this.at(this.look), d = this.at(this.dart); this.gaze = [Math.max(-.62, Math.min(.62, look[0] + g[0] + d[0] - this.head[0] - dip * .012 * Math.sign(g[0] + .01))), Math.max(-.30, Math.min(.30, look[1] + g[1] + d[1] - this.head[1] - dip * .055))];
@@ -47,5 +49,5 @@ export class Life {
     this.wide = .5 + .07 * this.n(18, .37) + .25 * Math.max(0, B);
   }
   // hand it all to the man
-  drive(m) { m.w = { ...this.w }; m.open = this.wide; m.pose(this.head, this.gaze); m.breathe?.(this.breath); }
+  drive(m) { m.w = { ...this.w }; m.open = this.wide; m.trunk(...this.body); m.pose(this.head, this.gaze); m.breathe?.(this.breath); }
 }
