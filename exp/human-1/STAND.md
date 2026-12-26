@@ -1,6 +1,6 @@
 # Where it stands
 
-Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 17:30 (the account's limit stopped the work from 13:30 to 16:34).
+Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 19:25 (the account's limit stopped the work from 13:30 to 16:34).
 
 **The three ways, on the same half face.** (1) Skin grown by code along the folding directions of the model's own expressions, lit live. (2) A free scan of a real head (Lee Perry-Smith) wrapped on: looked young, painted and coarse, and it would have been somebody's likeness; it was plain after a quarter of an hour. (3) Light computed offline (Cycles) and baked: truer shadows, but dead as soon as he turns; it is kept as the measure for the live light. **Chosen: way 1**, with the live light corrected until it matched way 3.
 
@@ -8,15 +8,16 @@ Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 1
 - Bones: the chance head brought to the measures of a real broad man (`build/shape.py`), eyes 30 mm long and 8 mm open, set forward in their sockets.
 - Age as shape, not as scratches: bags, folds, jowls, temples, neck cords (`build/form.py`).
 - Skin, ears, lips, eyes, teeth, tongue; about 104,000 hairs one by one; knitted jumper with folds, ribbed collar and loose wool; our own British quayside in three lights.
-- 27 movements; he breathes, looks about, blinks unevenly, says his line with every sound in its place; wrinkles deepen, lashes turn with the lid, the neck muscle stands out when he turns.
+- 27 movements; he breathes, looks about, blinks unevenly, says his line with every sound in its place; wrinkles deepen, lashes turn with the lid, brow and cheeks stir with a glance, the neck muscle stands out when he turns.
+- Built anew after round one: shut lids laid over the ball of the eye along one clean line (`build/lids.py`), the inside of the mouth with light that falls off with depth, tongue and upper teeth, moustache trimmed above the lip, no veins like seams at the temples.
 - The page: starts by itself, drag, distance, light, speech, milliseconds a picture. About 26 MB in all, 140,000 triangles without the hair.
 - First critic heard (12:52): his ten points are worked off.
 
-**Next:** two rounds of judges, the page brought up to date, the build tried once from nothing, the report.
+**Next:** round two and three of judges, the page brought up to date, the build tried once from nothing, the report.
 
 **Commands**
 
-    ./build.sh                                     # everything, from nothing, into dist/ (about ten minutes)
+    ./build.sh                                     # everything, from nothing, into dist/ (about half an hour, most of it the quayside)
     HUMAN_OUT=dist node tools/shot.mjs jobs.json   # pictures without a graphics card; jobs as in page/test.html
     HUMAN_OUT=dist STEADY=1 node tools/page.mjs out 900 560   # opens the finished page as a visitor would
 
@@ -31,4 +32,4 @@ Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 1
 | MetaHuman in Unreal, side / front | 41 / 36 | 37 / 33 |
 | our Ron near | 13 | 17 |
 
-Stills passed. Strips did not: open mouth a black hole with a ragged edge and no tongue, a greenish strip when nearly shut; shut lids crumpled, the eye shows in patches when half shut; a pale seam at his temple when he turns. All three are being built anew.
+Stills passed. Strips did not: open mouth a black hole with a ragged edge and no tongue, a greenish strip when nearly shut; shut lids crumpled, the eye shows in patches when half shut; a pale seam at his temple when he turns. All three were built anew before round two.

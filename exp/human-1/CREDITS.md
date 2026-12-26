@@ -7,7 +7,7 @@
 | Drawing in the browser | three.js 0.188 | MIT | yes, keep the notice |
 | Skin, wrinkles, pores, ears, colour, eyes, hair, jumper, wool | grown by the code in `build/` | ours | yes |
 | Quayside, sky and the three lights | modelled and rendered by `build/quay.py` in Blender | ours | yes |
-| Letters on the page | Barlow Semi Condensed (Google Fonts) | OFL 1.1 | yes |
+| Letters on the page | Barlow Semi Condensed, two cuts, files and licence in `page/label-*` | OFL 1.1 | yes, keep the notice |
 | Voice | this repository's own stand-in line for the part | stand-in only | to be replaced |
 
 Used while making him, nothing of it in the page: Blender (GPL), Embree, numpy, scipy, OpenCV, numba; pocketsphinx (BSD) to find when each sound of the line is spoken.

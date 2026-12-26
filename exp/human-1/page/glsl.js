@@ -45,7 +45,7 @@ export const BEND_A = HEAD + `uniform sampler2D tRest,tRest2; uniform sampler2DA
 float ball(float ct){float t=acos(clamp(ct,-1.,1.)),st=sin(t);float c=uBall.y*ct+sqrt(max(uBall.z*uBall.z-uBall.y*uBall.y*st*st,0.));return mix(max(c,uBall.x),uBall.x,smoothstep(uBall.w-.02,uBall.w+.05,t));}
 void main(){ ivec2 c=ivec2(gl_FragCoord.xy); vec4 r=texelFetch(tRest,c,0),q=texelFetch(tRest2,c,0); vec3 p=r.xyz;
  for(int i=0;i<uN;i++) p+=uW[i]*texelFetch(tMorph,ivec3(c,uId[i]),0).xyz;
- if(q.y>0.){ int e=p.x>0.?0:1; vec3 d=p-uEyeC[e]; float l=length(d),m=ball(dot(d/l,uGaze[e]))+.00035*q.y; if(l<m) p=uEyeC[e]+d/l*m; }   // lids slide over the eyeball
+ if(q.y>0.){ int e=p.x>0.?0:1; vec3 d=p-uEyeC[e]; float l=length(d),m=ball(dot(d/l,uGaze[e]))+.00035*min(q.y,1.); if(l<m) p=uEyeC[e]+d/l*m; }   // lids slide over the eyeball
  vec3 h=(uHead*vec4(p,1.)).xyz; o=vec4(mix(p,h,r.w),q.x*(1.-q.w*(r.x>0.?uShut.x:uShut.y))); }`;
 export const BEND_B = HEAD + `uniform sampler2D tPos,tNb,tA,tB; layout(location=0) out vec4 oN; layout(location=1) out vec4 oT;
 ivec2 cc(int i){return ivec2(i&255,i>>8);}
@@ -54,11 +54,11 @@ void main(){ ivec2 c=ivec2(gl_FragCoord.xy); vec4 nb=texelFetch(tNb,c,0),a=texel
  vec3 n=cross(T,B); float s=length(n); n/=max(s,1e-9); T-=n*dot(T,n); oN=vec4(n,s); oT=vec4(normalize(T),1.); }`;
 
 // ---- skin
-export const SKIN_V = HEAD + POINTS + SH + `uniform mat4 uVP; uniform float uSheet; uniform sampler2D tRest; in vec3 position; in vec2 uv; in vec4 a0,a1,a2,a3,a4; out vec3 vP,vN,vT,vE,vC; out vec4 vK; out vec2 vU; out float vM; uniform sampler2D tKind; uniform vec2 uShut; uniform vec3 uEyeC[2];
+export const SKIN_V = HEAD + POINTS + SH + `uniform mat4 uVP; uniform float uSheet; uniform sampler2D tRest; in vec3 position; in vec2 uv; in vec4 a0,a1,a2,a3,a4; out vec3 vP,vN,vT,vE,vC; out vec4 vK; out vec2 vU; out float vM,vR; uniform sampler2D tKind; uniform vec2 uShut; uniform vec3 uEyeC[2];
 void main(){ int i=gl_VertexID; ivec2 c=cc(i); vec4 kd=texelFetch(tKind,c,0); vM=kd.z; vP=skinP(i); vN=texelFetch(tNrm,c,0).xyz; vT=texelFetch(tTan,c,0).xyz; vU=uv; float h=texelFetch(tRest,c,0).w;
  float t[9],b[9]; t[0]=a0.x;t[1]=a0.y;t[2]=a0.z;t[3]=a0.w;t[4]=a1.x;t[5]=a1.y;t[6]=a1.z;t[7]=a1.w;t[8]=a2.x; b[0]=a2.y;b[1]=a2.z;b[2]=a2.w;b[3]=a3.x;b[4]=a3.y;b[5]=a3.z;b[6]=a3.w;b[7]=a4.x;b[8]=a4.y;
  vE=vec3(0.);vC=vec3(0.); for(int k=0;k<9;k++){vec3 l=mix(uLb[k],uLh[k],h);vE+=l*t[k];vC+=l*b[k];} vE=max(vE,vec3(0.));vC=max(vC,vec3(0.));
- float un=kd.w*(texelFetch(tRest,c,0).x>0.?uShut.x:uShut.y); vE=mix(vE,irr(normalize(vN),h)*.78,un);       // a shut lid comes out of its fold into the light
+ float sh=texelFetch(tRest,c,0).x>0.?uShut.x:uShut.y,un=kd.w*sh; vR=kd.y>1.5?sh:0.; vE=mix(vE,irr(normalize(vN),h)*.78,un);       // a shut lid comes out of its fold into the light
  vK=vec4(mix(clamp(a0.x/.886227,0.,1.),.78,un),a4.z,h,texelFetch(tNrm0,c,0).w/max(texelFetch(tNrm,c,0).w,1e-12));
  gl_Position=uSheet>.5?vec4(uv*2.-1.,0.,1.):uVP*vec4(vP,1.); }`;
 const SKIN_COMMON = HEAD + NOISE + SH + ENV + `in vec3 vP,vN,vT,vE,vC; in vec4 vK; in vec2 vU; uniform sampler2D tNml,tAlb,tMat; uniform vec4 uSk; uniform vec3 uBounce;
@@ -67,7 +67,7 @@ vec3 around(vec3 N,vec3 n){ vec3 e=irr(N,vK.z),f=irr(n,vK.z); return (vE+vC*uBou
 `;
 export const SKIN_SHEET = SKIN_COMMON + `out vec4 o; void main(){ vec3 N=normalize(vN),T,B; vec3 n=bump(N,T,B,.85); vec3 L=toKey(vP); float nl=dot(n,L); float s=nl>-.1?solid(vP,N,ign(gl_FragCoord.xy),.0007)*throughHair(vP):0.;
  vec3 E=around(N,n)+uKeyC.rgb*(max(nl,0.)*s); float d=flesh(vP,N); E+=uKeyC.rgb*seep(d*.75)*clamp(.3-dot(N,L),0.,1.)*.8*throughHair(vP); o=vec4(E,1.); }`;
-export const SKIN_F = SKIN_COMMON + `uniform float uMouth; uniform mat4 uHead; uniform sampler2D tE1,tE2,tE3,tE4; uniform vec3 uEye; uniform vec4 uDbg; layout(location=0) out vec4 o;
+export const SKIN_F = SKIN_COMMON + `in float vR; uniform float uMouth; uniform mat4 uHead; uniform sampler2D tE1,tE2,tE3,tE4; uniform vec3 uEye; uniform vec4 uDbg; layout(location=0) out vec4 o;
 void main(){ vec3 N=normalize(vN),T,B; vec3 V=normalize(uEye-vP); vec3 n=bump(N,T,B,1.); float rnd=ign(gl_FragCoord.xy);
  vec4 al=texture(tAlb,vU); vec3 alb=al.rgb*al.rgb*(al.rgb*.305306+.682171)+al.rgb*.012523; vec4 mt=texture(tMat,vU); float rough=mt.r,cav=mt.g,wet=mt.b;
  vec3 L=toKey(vP); float nl=dot(n,L),s=dot(N,L)>-.15?solid(vP,N,rnd,.0006)*throughHair(vP):0.;
@@ -80,6 +80,7 @@ void main(){ vec3 N=normalize(vN),T,B; vec3 V=normalize(uEye-vP); vec3 n=bump(N,
  float r1=sqrt(clamp(rough*rough*rough*rough+va,0.,1.)),r2=sqrt(clamp(rough*rough*rough*rough*.16+va,0.,1.)); vec3 H=normalize(L+V); float nh=max(dot(n,H),0.),vh=max(dot(V,H),0.),nL=max(nl,0.);
  float F=.032+.968*pow(1.-vh,5.); float sp=mix(ggx(nh,r1)*vis(nv,nL,r1),ggx(nh,r2)*vis(nv,nL,r2),.22+.4*wet)*F*nL*s; c+=uKeyC.rgb*sp*mt.a*2.*cav;
  vec3 R=reflect(-V,n); float so=clamp(pow(nv+ao,exp2(-16.*rough-1.))-1.+ao,0.,1.); so*=clamp(1.+1.3*dot(R,N),0.,1.); float rr=sqrt(sqrt(clamp(rough*rough*rough*rough+va,0.,1.))); vec2 eb=envB(nv,rr); { vec2 e2=envB(nv,rr*.62); c+=(env(R,rr)*(.034*eb.x+eb.y*.95)*.72+env(R,rr*.62)*(.034*e2.x+e2.y*.95)*(.42+.35*wet))*so*mt.a*2.35; }
+ c*=1.-.74*smoothstep(.2,.95,vR);      // where the two lids meet it is dark
  if(uDbg.x>.5){ c=uDbg.x<1.5?vec3(.18)*E0/PI*2.5:uDbg.x<2.5?alb:uDbg.x<3.5?n*.5+.5:vec3(rough); }
  o=vec4(c,1.); }`;
 // ---- teeth, gums, tongue
@@ -88,7 +89,7 @@ void main(){ vec3 N=normalize(vN),V=normalize(uEye-vP),L=toKey(vP); if(dot(N,V)<
  float s=solid(vP,N,ign(gl_FragCoord.xy),.0006)*throughHair(vP); float nl=max(dot(N,L),0.); vec3 alb,E=vE*2.2+vC*vec3(.6,.30,.24); float a=.22,sp=.05; bool tooth=w<1.5||w>4.5; float op=tooth?sqrt(max(uOpen,0.)):uOpen;
  // the light that comes in between the lips: less the deeper, and redder every time it strikes
  if(w>3.5&&w<4.5){ alb=vec3(.50,.215,.175); E=vE*3.4+vC*vec3(.6,.30,.24)+uLh[0]*vec3(.60,.545,.50)*min(.78+2.*vK.x,1.3); op=1.; sp=.09*vK.x; }
- else if(tooth){ alb=w>4.5?vec3(.33,.20,.125):vec3(.79,.635,.435); E=E*op+uLh[0]*mix(vec3(.80,.55,.38),vec3(.90,.72,.57),op)*(.20+.80*side)*mix(.50,1.,nz)*(.30+.70*op); a=.10; sp=w>4.5?0.:.085*(.25+.75*side)*op; op=1.; }
+ else if(tooth){ alb=w>4.5?vec3(.33,.20,.125):vec3(.82,.660,.500); E=E*op+uLh[0]*mix(vec3(.88,.67,.52),vec3(.93,.78,.66),op)*(.20+.80*side)*mix(.50,1.,nz)*(.92+.43*op); a=.10; sp=w>4.5?0.:.085*(.25+.75*side)*op; op=1.; }
  else { alb=w<2.5?vec3(.42,.150,.130):vec3(.44,.180,.158); E+=uLh[0]*vec3(.86,.56,.50)*(.16+.84*far)*mix(.55,1.,clamp(N.y*.6+nz*.7,0.,1.)); a=.16; sp=.07*far; }
  E=E*op+uKeyC.rgb*nl*s; vec3 c=alb*E/PI; vec3 H=normalize(L+V); float nv=max(dot(N,V),.05); c+=uKeyC.rgb*ggx(max(dot(N,H),0.),a)*vis(nv,max(nl,1e-3),a)*.045*nl*s+env(reflect(-V,N),a)*sp; o=vec4(c,1.); }`;
 // ---- depth from the light
