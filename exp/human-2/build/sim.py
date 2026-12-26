@@ -23,6 +23,6 @@ if __name__ == '__main__':
     X0 = g.lay(F); more = dict(held=g.hold(X0, W, v0), cloth=trousers.DRILL, buttons=()) if legs else {}; worn = os.environ.get('WORN'); th0 = np.load(worn) if worn else None; creep = float(os.environ.get('CREEP', 0))
     for nm in names:
         bx, ex, p, n, go = motion(F, W, nm, key='legs' if legs else 'body'); print(nm, 'body', bx.shape, round(time.time() - t0), 's', flush=True); k = int(os.environ.get('LAPS', 2)); B, X_ = laps(bx, p, n, k), (None if legs else laps(ex, p, n, k)); first = p + n * (k - 1) - K; J = os.path.join(WORK, f'{what}-{nm}.job')
-        garment.job(J, g, garment.world(X0, go[0]), W, B, first, sub=SUB, warm=20, extra=X_, th0=th0, creep=creep, **more); del B, X_; Y, cr = garment.run(J, J[:-3] + 'out', g.n); os.remove(J); os.remove(J[:-3] + 'out')
+        garment.job(J, g, garment.world(X0, go[0]), W, B, first, sub=SUB, warm=20, extra=X_, th0=th0, creep=creep, box=moves.crate() if nm == 'sit' else (), **more); del B, X_; Y, cr = garment.run(J, J[:-3] + 'out', g.n); os.remove(J); os.remove(J[:-3] + 'out')
         Y = close(np.concatenate([Y, Y[-1:]])[:K + n], n); out = os.path.join(WORK, f'{what}-{nm}{os.environ.get("OUT", "")}.npz'); np.savez(out, Y=Y.astype(np.float32), go=go, net=NET); print(out, Y.shape, round(time.time() - t0), 's', flush=True)
         if creep > 0: np.save(os.path.join(WORK, f'{what}-worn-{nm}.npy'), cr)

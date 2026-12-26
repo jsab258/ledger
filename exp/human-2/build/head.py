@@ -1,0 +1,28 @@
+"""Takes over the head that the other session built (branch exp/human-1, its dist folder) and makes it ready for this body: our own three.js, light from our own sun, and of its jumper only what a neck opening shows.
+usage: head.py <dist of human-1> ; writes dist/head"""
+import numpy as np, json, os, struct, sys, shutil
+import pack
+from cook import DIST
+SRC = sys.argv[1] if len(sys.argv) > 1 else os.environ.get('HUMAN_HEAD', '/home/user/w/hd'); OUT = os.path.join(DIST, 'head'); os.makedirs(OUT, exist_ok=True)
+EYES = (1.635, .108)                                       # his eyes on our skeleton as he stands: height, forward
+CODE = ['man.js', 'glsl.js', 'lib.js', 'life.js', 'hair.js', 'jumper.js', 'eye.js']; DATA = ['man.bin', 'hair.bin', 'iris.webp', 'white.webp', 'knit.webp', 'skin-colour.webp', 'skin-relief.webp', 'skin-shine.webp']
+
+def read(path):
+    b = open(path, 'rb').read(); n = struct.unpack('<I', b[4:8])[0]; h = json.loads(b[8:8 + n]); a = {}
+    for k, i in h['arrays'].items(): a[k] = (np.frombuffer(b, i['t'], i['n'], 8 + n + i['o']).reshape(i['s']), {q: v for q, v in i.items() if q not in 'onts'})
+    return h['meta'], a
+if __name__ == '__main__':
+    for f in CODE + DATA: shutil.copy(os.path.join(SRC, f), OUT)
+    open(os.path.join(OUT, 'three.module.min.js'), 'w').write("export * from '../three.module.min.js';\n")
+    p = os.path.join(OUT, 'glsl.js'); s = open(p).read(); a = 'vec3 toKey(vec3 P){return normalize(uKeyP-P);}'; assert s.count(a) == 1; open(p, 'w').write(s.replace(a, 'vec3 toKey(vec3 P){return uKeyC.w<1.5?-uKeyD:normalize(uKeyP-P);}'))
+    m, _ = read(os.path.join(SRC, 'man.bin')); e = np.mean(m['eye']['centres'], 0); up, fore = EYES[0] - e[1], EYES[1] - e[2]
+    # the jumper: a round of it about the neck, the rest is under our jacket and would only come through
+    J, A = read(os.path.join(SRC, 'jumper.bin')); P = A['pos'][0] + [0, up, fore]; ok = (P[:, 0] / .122) ** 2 + ((P[:, 2] - .022) / .128) ** 2 < 1; ok &= P[:, 1] > 1.30; T = A['idx'][0]; T = T[ok[T].all(1)]; u, inv = np.unique(T, return_inverse=True); fa = A['fa'][0].astype(int); s = np.where(ok[fa] & np.isin(fa, u))[0]; at = np.full(len(P), -1); at[u] = np.arange(len(u)); b = pack.Box(); K = J['K']; J.update(n=len(s), triangles=len(T)); b.meta = J
+    for k, (v, info) in A.items():
+        if k == 'idx': v = inv.reshape(-1, 3).astype(np.uint32)
+        elif k == 'fz': v = v.reshape(-1, K, 3)[s].reshape(-1, 3)
+        elif k == 'fa': v = at[fa[s]].astype(np.uint32)
+        elif k in ('fc', 'fr'): v = v[s]
+        else: v = v[u]
+        b.a[k] = (np.ascontiguousarray(v), info)
+    print('jumper', len(T), 'triangles', len(s), 'loose hairs', b.save(os.path.join(OUT, 'jumper.bin')) // 1000, 'kB; all', sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT)) // 1000, 'kB')

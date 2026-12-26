@@ -8,7 +8,7 @@ unit = lambda a: a / np.maximum(np.linalg.norm(a, axis=-1, keepdims=True), 1e-12
 sm = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1))
 
 class Jacket:
-    L, CHEST, HEM, VA, SHOULDER = .665, .325, .335, .385, .150          # back length, quarter chest, quarter hem, armhole level, shoulder run
+    L, CHEST, HEM, VA, SHOULDER = .665, .325, .323, .385, .150          # back length, quarter chest, quarter hem, armhole level, shoulder run
     LAP = .032; YOKE_B, YOKE_F = .470, .492; COLLAR = .110; STAND = (.034, .017)      # collar height ; how high it stands behind and in front
     BUTTONS = [.530, .418, .306, .194, .082]; BW, CW, SL = .213, .146, .578   # half widths of sleeve and cuff, sleeve length
     POCKET = (.078, .252, .036, .222); ROWS = [('back', 'frontL', 'frontR'), ('sleeveL', 'sleeveR'), ('collar',)]
@@ -56,7 +56,7 @@ class Jacket:
         t = np.linspace(-1, 1, 801) * 2.62; ring = np.stack([-.082 * np.sin(t), np.where(np.cos(t) > 0, 0, -.052 * np.clip(-np.cos(t), 0, 1) ** 1.2), np.where(np.cos(t) > 0, -.066, -.082) * np.cos(t)], 1); a = np.r_[0, np.cumsum(np.linalg.norm(np.diff(ring, axis=0), axis=1))]; ring *= s.Ln / a[-1]; a *= s.Ln / a[-1]; a = np.r_[-.05, a, s.Ln + .05]; ring = np.concatenate([ring[:1] - unit(ring[3] - ring[0]) * .05, ring, ring[-1:] + unit(ring[-1] - ring[-4]) * .05]); left = np.interp(s.Ln * .3, bu, base[:, 0]) > 0; q = np.stack([np.interp(uu[c], a, ring[:, k_]) * (1 if k_ or (np.interp(s.Ln * .3, a, ring[:, 0]) > 0) == left else -1) for k_ in range(3)], 1); out = unit(q * [1, 0, 1]); s.mould = np.zeros((len(u), 3)); s.mould[c] = q + s.fold(vv[c], s.stand[c], out); return X
     def fold(s, v, st, out):
         """the collar as it was pressed: up the neck, round, and down over the shoulders"""
-        r = .0065; z = out[:, 2]; lie = np.radians(np.where(z < 0, 43 - 19 * np.clip(-z, 0, 1) ** 1.3, 43 - 7 * np.clip(z, 0, 1)));  lean = np.radians(9.)       # angle of the leaf from hanging straight, by side
+        r = .0065; z = out[:, 2]; lie = np.radians(np.where(z < 0, 43 - 19 * np.clip(-z, 0, 1) ** 1.3, 43 - 13 * np.clip(z, 0, 1)));  lean = np.radians(9.)       # angle of the leaf from hanging straight, by side
         turn = np.pi - lie + lean; a = np.clip((v - st) / r, 0, turn); w = np.minimum(v, st); up = w * np.cos(lean); ou = -w * np.sin(lean)
         up = up + r * (np.sin(a - lean) + np.sin(lean)); ou = ou + r * (np.cos(lean) - np.cos(a - lean)); l = np.maximum(v - st - turn * r, 0); up = up - l * np.cos(lie); ou = ou + l * np.sin(lie); return up[:, None] * [0, 1., 0] + out * ou[:, None]
     def layers(s):
@@ -137,7 +137,7 @@ def _squeeze(bx):
 def world(v, g): c, s = np.cos(g[0]), np.sin(g[0]); return np.stack([v[..., 0] * c + v[..., 2] * s + g[1], v[..., 1], -v[..., 0] * s + v[..., 2] * c + g[2]], -1)
 
 MELTON = dict(mass=.80, stretch=2500., shear=140., bend=1.05e-4)
-def job(path, g, X, wear, bx, first, sub=20, warm=0, buttons=(1, 2, 3, 4), th0=None, creep=0., cloth=MELTON, gravity=9.81, mu=.45, idamp=.03, bendk=1., extra=None, write_every=1, calm=6., compress=6., rest0=None, grip=.35, yield_=.10, held=None):
+def job(path, g, X, wear, bx, first, sub=20, warm=0, buttons=(1, 2, 3, 4), th0=None, creep=0., cloth=MELTON, gravity=9.81, mu=.45, idamp=.03, bendk=1., extra=None, write_every=1, calm=6., compress=6., rest0=None, grip=.35, yield_=.10, held=None, box=()):
     """everything the machine needs to know about jacket, body and movement"""
     z = g.zones(); T = g.T; f = g.flat[g.tri]; e1, e2 = f[:, 1] - f[:, 0], f[:, 2] - f[:, 0]; tz = {k: a[g.tri].mean(1) > .5 for k, a in z.items() if k != 'name'}
     # the collar was pressed into its shape with steam: its rest is that shape, not the flat piece
@@ -147,13 +147,17 @@ def job(path, g, X, wear, bx, first, sub=20, warm=0, buttons=(1, 2, 3, 4), th0=N
     kst = cloth['stretch'] * (1 + 1. * dbl + 1. * tz['yoke']); ksh = cloth['shear'] * (1 + 1. * dbl + 2.5 * tz['yoke'] + 3 * tz['collar']); ts = np.stack([1 / (kst * A), 1 / (kst * .8 * A), 1 / (ksh * A)], 1)
     E, fa, fb = hinges(T); ed = np.zeros(len(E)); L3 = np.stack([np.linalg.norm(e1, axis=1), np.linalg.norm(e2 - e1, axis=1), np.linalg.norm(e2, axis=1)], 1)
     for q in range(3): p, r = T[fa][:, q], T[fa][:, (q + 1) % 3]; on = (p == E[:, 0]) & (r == E[:, 1]); ed[on] = L3[fa[on], q]
-    B_ = cloth['bend'] * bendk * np.where(tz['collar'], 7. / bendk, 1 + 2.2 * dbl + 1.8 * tz['yoke'] + 1.2 * tz['pocket']); seam = g.piece[fa] != g.piece[fb]; Bh = (B_[fa] + B_[fb]) / 2 * np.where(seam, 2.2, 1); kb = 3 * Bh * ed * ed / (A[fa] + A[fb])
+    B_ = cloth['bend'] * bendk * np.where(tz['collar'], 7. / bendk, 1 + 2.6 * dbl + 1.6 * tz['facing'] + 1.8 * tz['yoke'] + 1.2 * tz['pocket']); seam = g.piece[fa] != g.piece[fb]; Bh = (B_[fa] + B_[fb]) / 2 * np.where(seam, 2.2, 1); kb = 3 * Bh * ed * ed / (A[fa] + A[fb])
     if th0 is None:
         th0 = np.zeros(len(E)); on = c[fa] & c[fb]; Q = np.zeros((g.n, 3)); cc = z['collar']; Q[g.w[cc]] = g.mould[cc]; th0[on] = angle(Q, E[on])
         if rest0 is not None: th0 = th0 + np.where(on, 0, rest0(E))
     pins, pw = [], []
     fL, fR = (np.where(z['name'] == n)[0] for n in ('frontL', 'frontR'))
     for b in buttons: q = np.array([0, g.BUTTONS[b]]); i = fL[np.argmin(np.linalg.norm(g.flat[fL] - q, axis=1))]; j = fR[np.argmin(np.linalg.norm(g.flat[fR] - q, axis=1))]; pins.append([g.w[i], g.w[j]]); pw.append([.005, 1e-6])
+    if tz['collar'].any():                                                    # years of rain and hands have laid the collar points flat on the chest: they may stir, not fly
+        ci = np.where(z['name'] == 'collar')[0]; uu = np.arctan2(g.flat[ci, 0], g.flat[ci, 1] + g.R) / g.A * g.Ln; top = g.cv[ci] > g.cv[ci].max() - g.h * .7
+        for sg, side in ((-1, fL), (1, fR)):
+            for back, a, b, most in ((.0, .033, .495, .014), (.02, .061, .510, .013), (.045, .082, .532, .012)): q = ci[top & (np.sign(uu) == sg)]; i = q[np.argmin(np.abs(np.abs(uu[top & (np.sign(uu) == sg)]) - (g.Ln / 2 + .01 - back)))]; j = side[np.argmin(np.linalg.norm(g.flat[side] - [-sg * a, b], axis=1))]; pins.append([g.w[i], g.w[j]]); pw.append([most, 4e-6])
     first_flat = np.zeros((g.n, 3)); first_flat[g.w, :2] = g.flat; first_flat[g.w, 2] = g.vp; mask = np.zeros(g.n, int); sl = np.char.startswith(z['name'], 'sleeve'); np.bitwise_or.at(mask, g.w, np.where(sl, 2 | 4, 1 | 4 | 8)); lp, lt = g.layers()
     P = [1 / 60, sub, gravity, .002, min(.0068, g.h * .92), mu, .15, 0, idamp, yield_, creep, 1.1, .25, 6, warm, 3, compress, calm]
-    write(path, np.array(P, np.float32), X.ravel().astype(np.float32), m, T.ravel(), Dm.ravel(), ts.ravel(), E.ravel(), np.stack([th0, kb], 1).ravel(), np.array(pins).ravel().astype(int), np.array(pw, float).ravel(), first_flat.ravel(), wear.tri.ravel(), np.asarray(bx, np.float32).ravel(), wear.under if extra is None else extra, np.where(wear.hand > .5, .5, 1.), *((np.zeros(0, int), np.zeros(0)) if held is None else (held[0].ravel(), held[1].ravel())), np.concatenate([mask if hasattr(g, 'mould') and hasattr(g, 'cu') else np.ones(g.n, int), wear.bit]), np.array([write_every, first]), lp.ravel(), lt, np.array([.0035, grip])); return E
+    write(path, np.array(P, np.float32), X.ravel().astype(np.float32), m, T.ravel(), Dm.ravel(), ts.ravel(), E.ravel(), np.stack([th0, kb], 1).ravel(), np.array(pins).ravel().astype(int), np.array(pw, float).ravel(), first_flat.ravel(), wear.tri.ravel(), np.asarray(bx, np.float32).ravel(), wear.under if extra is None else extra, np.where(wear.hand > .5, .5, 1.), *((np.zeros(0, int), np.zeros(0)) if held is None else (held[0].ravel(), held[1].ravel())), np.concatenate([mask if hasattr(g, 'mould') and hasattr(g, 'cu') else np.ones(g.n, int), wear.bit]), np.array([write_every, first]), lp.ravel(), lt, np.array([.0035, grip]), np.array(box, float)); return E

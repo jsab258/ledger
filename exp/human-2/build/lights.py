@@ -3,10 +3,13 @@ usage: lights.py [low-sun grey-shade street-lamp] ; reads what place.py left in 
 import numpy as np, cv2, os, sys, json
 from PIL import Image
 import env, pack
+from scipy.ndimage import minimum_filter
 from body import WORK, ROOT
 OUT = os.environ.get('HUMAN_OUT', os.path.join(ROOT, 'dist')); os.makedirs(OUT, exist_ok=True); G = 2.4
 def webp(name, im, gain, q=88): Image.fromarray(np.round(np.clip(im / gain, 0, 1) ** (1 / G) * 255).astype(np.uint8)).save(os.path.join(OUT, name), quality=q, method=5); return round(os.path.getsize(os.path.join(OUT, name)) / 1e6, 2)
 if __name__ == '__main__':
+    d = np.load(os.path.join(WORK, 'distance.npy')); d = np.minimum(d, minimum_filter(d, (3, 5), mode='wrap')); b = pack.Box(); b.add('near', 1 / np.maximum(d, .5), 'f16'); b.meta = dict(shape=list(d.shape), eye=[0, 1.5, 0]); b.a['near'] = (b.a['near'][0].view(np.uint16), {}); b.save(os.path.join(OUT, 'distance.bin'))
+    s = np.load(os.path.join(WORK, 'seat.npz')); b = pack.Box(); [b.add(k, s[k], 'u16' if k == 'T' else 'f32') for k in 'PTN']; b.add('UV', s['UV'], 'f32'); b.save(os.path.join(OUT, 'seat.bin')); Image.open(os.path.join(WORK, 'seat-albedo.png')).convert('RGB').save(os.path.join(OUT, 'seat.webp'), quality=88, method=5)
     P = json.load(open(os.path.join(WORK, 'place.json'))); d = np.load(os.path.join(WORK, 'ground-detail.npy')); Image.fromarray(np.round(np.clip(d / 2, 0, 1) * 255).astype(np.uint8)).save(os.path.join(OUT, 'detail.webp'), quality=88, method=5)
     for k in sys.argv[1:] or ('low-sun', 'grey-shade', 'street-lamp'):
         im = np.load(os.path.join(WORK, k + '.npy')).astype(np.float32); cap = dict([('low-sun', 6.), ('grey-shade', 2.), ('street-lamp', 9.)])[k]; im = np.minimum(im, cap); b = pack.Box(); b.add('pre', pack.rgbe(env.prefilter(im)), 'u8'); b.add('sh', env.sh(im), 'f32'); gs = np.load(os.path.join(WORK, k + '-ground-sky.npy')); g0 = float(np.quantile(gs, .9995)); kp = os.path.join(WORK, k + '-ground-key.npy'); gk = np.load(kp) if os.path.exists(kp) else None; g1 = float(np.quantile(gk, .9995)) if gk is not None else 0

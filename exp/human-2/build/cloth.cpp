@@ -47,6 +47,7 @@ int main(int ac, char** av) {
     auto col = J.arr<int>();                                 // per cloth point: which part of the body it may touch (bit mask); per body triangle its bit
     auto opt = J.arr<int>();                                 // 0: write every n-th frame, 1: first written frame
     auto lp = J.arr<int>(); auto lt = J.arr<int>(); auto lg = J.arr<F>(); // layers: pairs (cloth point, groups it lies on) ; per cloth triangle the groups it belongs to ; gap, grip
+    auto box = J.arr<F>();                                  // things that stand still: middle 3, half sizes 3, turn, rounding
     int n = mass.size(), nt = tri.size() / 3, ne = edge.size() / 4, np = pin.size() / 2, nbt = bt.size() / 3, nbv = bmu.size(), nf = nbv ? bx.size() / (3 * nbv) : 1; const bool thf = nbv && (int)bth.size() > nbv; VF bt0(nbv); if (!thf) bt0 = bth; vector<V3> x(n), xp(n), v(n, V3{0, 0, 0}); memcpy(x.data(), x0.data(), n * 12); VF w(n); for (int i = 0; i < n; i++) w[i] = mass[i] > 0 ? 1 / mass[i] : 0;
     vector<VI> ct, ce; colour(nt, 3, tri, n, ct); colour(ne, 4, edge, n, ce); VF th0(ne), kb(ne), th00(ne); for (int e = 0; e < ne; e++) { th0[e] = th00[e] = eb[2 * e]; kb[e] = eb[2 * e + 1]; }
     // neighbours for inner damping
@@ -124,6 +125,11 @@ int main(int ac, char** av) {
                 for (int k = 0; k < nlp; k++) { int t = ltri[k]; if (t < 0) continue; int i = lp[2 * k], a = tri[3 * t], b = tri[3 * t + 1], c = tri[3 * t + 2]; if (i == a || i == b || i == c) continue; V3 A = x[a], Bb = x[b], C = x[c]; V3 q = nearest(x[i], A, Bb, C); V3 p = A * q.x + Bb * q.y + C * q.z; V3 nn = cross(Bb - A, C - A); nn = nn * (1 / (len(nn) + 1e-12f)); V3 r = x[i] - p; F sd = dot(r, nn); V3 side = r - nn * sd; if (len(side) > .004f) continue; if (sd >= lgap) continue; F W = w[i] + w[a] * q.x * q.x + w[b] * q.y * q.y + w[c] * q.z * q.z; if (W <= 0) continue; F push = min(lgap - sd, .0015f), l = push / W; x[i] = x[i] + nn * (l * w[i]); x[a] = x[a] - nn * (l * w[a] * q.x); x[b] = x[b] - nn * (l * w[b] * q.y); x[c] = x[c] - nn * (l * w[c] * q.z);
                     V3 rv = (x[i] - xp[i]) - ((x[a] - xp[a]) * q.x + (x[b] - xp[b]) * q.y + (x[c] - xp[c]) * q.z); V3 tv = rv - nn * dot(rv, nn); F tl = len(tv); if (tl > 1e-9f) { F m = min(lmu * push / tl, 1.f) / W; x[i] = x[i] - tv * (m * w[i]); x[a] = x[a] + tv * (m * w[a] * q.x); x[b] = x[b] + tv * (m * w[b] * q.y); x[c] = x[c] + tv * (m * w[c] * q.z); } }
                 tL += omp_get_wtime() - t5; }
+            // what he sits on
+            for (int k = 0; k + 8 <= (int)box.size(); k += 8) { const F* o = &box[k]; const F cs = cosf(o[6]), sn = sinf(o[6]), R = o[7];
+                #pragma omp parallel for schedule(static)
+                for (int i = 0; i < n; i++) { if (w[i] == 0) continue; V3 r = x[i] - V3{o[0], o[1], o[2]}; V3 l{r.x * cs - r.z * sn, r.y, r.x * sn + r.z * cs}; V3 q{fabsf(l.x) - o[3] + R, fabsf(l.y) - o[4] + R, fabsf(l.z) - o[5] + R}; V3 e{max(q.x, 0.f), max(q.y, 0.f), max(q.z, 0.f)}; F le = len(e), dist = le + min(max(q.x, max(q.y, q.z)), 0.f) - R; F push = .0025f - dist; if (push <= 0) continue;
+                    V3 u; if (le > 1e-6f) u = e * (1 / le); else if (q.y >= q.x && q.y >= q.z) u = {0, 1, 0}; else if (q.x > q.z) u = {1, 0, 0}; else u = {0, 0, 1}; u.x *= l.x < 0 ? -1 : 1; u.y *= l.y < 0 ? -1 : 1; u.z *= l.z < 0 ? -1 : 1; V3 g{u.x * cs + u.z * sn, u.y, -u.x * sn + u.z * cs}; push = min(push, .004f); x[i] = x[i] + g * push; V3 rv = x[i] - xp[i]; V3 tv = rv - g * dot(rv, g); F tl = len(tv); if (tl > 1e-9f) x[i] = x[i] - tv * min(.5f * push / tl, 1.f); } }
             // the body
             if (nbv) {
                 #pragma omp parallel for schedule(static)

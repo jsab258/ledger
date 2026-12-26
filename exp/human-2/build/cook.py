@@ -141,7 +141,7 @@ class Whole:
     def __init__(s, g, h, patches=()):
         s.g = g; s.names = list(g.names); flat = [g.flat]; tri = [g.tri]; T = [g.T]; piece = [g.piece]; vp = [g.vp]; w = [g.w]; nf, n = len(g.flat), g.n; s.base = n; s.patches = patches
         for i, p in enumerate(patches): flat.append(p.flat); tri.append(p.T + nf); T.append(p.T + n); piece.append(np.full(len(p.T), len(s.names))); vp.append(np.full(p.n, len(s.names))); w.append(np.arange(p.n) + n); s.names.append(f'pocket{i}'); nf += p.n; n += p.n
-        s.flat, s.tri, s.T, s.piece, s.vp, s.w, s.n = [*map(np.concatenate, (flat, tri, T, piece, vp, w)), n]; s.ROWS = [list(r) for r in g.ROWS]; s.ROWS[1] = s.ROWS[1] + [f'pocket{i}' for i in range(len(patches))]
+        s.flat, s.tri, s.T, s.piece, s.vp, s.w, s.n = [*map(np.concatenate, (flat, tri, T, piece, vp, w)), n]; s.ROWS = [list(r) for r in g.ROWS]; s.ROWS[-1 if len(g.ROWS) < 2 else 1] += [f'pocket{i}' for i in range(len(patches))]
 def place(gf, gr, whole, Y):
     """light net's points for every frame, from the fine cloth"""
     k, w = locate(gf, gr); T = gf.T[k]; first = np.zeros(gr.n, int); cnt = np.bincount(gr.w, minlength=gr.n); out = np.zeros((len(Y), whole.n, 3), np.float32); pl = []
@@ -210,8 +210,8 @@ def encode(what, fr, whole, net, draw, off, side, clips, fine, sleeve, arms, occ
     for a, k in enumerate(names): Q, T = B[k]; X.add('turn_' + k, Q, 'f32'); X.add('move_' + k, T, 'f32'); X.add('go_' + k, clips[k][1], 'f32')
     X.add('d_corner', draw['corner'], 'u16'); X.add('d_shift', draw['shift'], 'f32'); X.add('d_normal', np.round(draw['normal'] * 127).astype(np.int8)); X.add('d_uv', draw['uv'], 'f32'); X.add('d_sky', draw['sky'], 'u16'); X.add('d_mat', draw['mat'], 'u8'); X.add('d_tri', draw['tri'], 'u16' if len(draw['corner']) < 65536 else 'u32'); p = os.path.join(DIST, what + '.bin'); say(p, X.save(p) // 1000, 'kB;', len(draw['tri']), 'triangles drawn'); return Xh, Nh, D
 
-def jacket(names, tag='', h=.0125, rays=64):
-    F = moves.Fit(); fr = Frame(F); M = np.load(os.path.join(WORK, 'moves.npz')); gr = garment.Jacket(h); d0 = {k: np.load(os.path.join(WORK, f'jacket-{k}{tag}.npz')) for k in names}; gf = garment.Jacket(float(d0[names[0]]['net'])); whole = Whole(gr, h, [Patch(gr, 'frontL', 1, h), Patch(gr, 'frontR', -1, h)]); net = Net(whole); off, side = atlas(whole)
+def jacket(names, tag='', h=.0143, rays=64):
+    F = moves.Fit(); fr = Frame(F); M = np.load(os.path.join(WORK, 'moves.npz')); gr = garment.Jacket(h); d0 = {k: np.load(os.path.join(WORK, f'jacket-{k}.npz')) for k in names}; gf = garment.Jacket(float(d0[names[0]]['net'])); whole = Whole(gr, h, [Patch(gr, 'frontL', 1, h), Patch(gr, 'frontR', -1, h)]); net = Net(whole); off, side = atlas(whole)
     clips, fineY = {}, {}
     for k in names: Y = d0[k]['Y'][::2]; go = d0[k]['go'][::2]; clips[k] = (M[k + '_th'][::2], go, place(gf, gr, whole, Y)); fineY[k] = Y
     # how near the open edges
@@ -227,4 +227,19 @@ def jacket(names, tag='', h=.0125, rays=64):
     def occ(name, f, x):
         v = F.B.pose(F.rest, clips[name][0][f])[0]; return np.concatenate([x, v]), np.concatenate([whole.T, bt + len(x)])
     return encode('jacket' + tag, fr, whole, net, draw, off, side, clips, None, sleeve, W.arm, occ, fine_at, rays, dict(buttons=gr.BUTTONS))
-if __name__ == '__main__': jacket(sys.argv[2:] or ['walk'], os.environ.get('OUT', ''))
+def trousers(names, tag='', h=.0225, rays=64):
+    """the same for the trousers; the jacket hangs over them and takes their light"""
+    import trousers as tr; F = moves.Fit(); fr = Frame(F); M = np.load(os.path.join(WORK, 'moves.npz')); gr = tr.Trousers(h); d0 = {k: np.load(os.path.join(WORK, f'trousers-{k}.npz')) for k in names}; gf = tr.Trousers(float(d0[names[0]]['net'])); whole = Whole(gr, h); net = Net(whole); off, side = atlas(whole); clips, fineY, over = {}, {}, {}
+    for k in names: Y = d0[k]['Y'][::2]; go = d0[k]['go'][::2]; clips[k] = (M[k + '_th'][::2], go, place(gf, gr, whole, Y)); fineY[k] = Y; j = np.load(os.path.join(WORK, f'jacket-{k}.npz')); over[k] = home(j['Y'][::2], go); gj = garment.Jacket(float(j['net']))
+    u, v = whole.flat.T; q = np.clip((v - .020) / .010, 0, 1); thick = .0018 + .0026 * (1 - q * q * (3 - 2 * q)); strips = (v < .055).astype(int); draw = drawn(whole, net, off, side, thick, strips); draw['mat'] = draw['mat'] + 3
+    top_ = whole.flat[:, 1][draw['corner']] > gr.VC + .20; T = draw['tri']; T = T[~top_[T].all(1)]; draw['tri'] = T                    # what the jacket always hides is not drawn
+    W = tr.Legs(F); arm = garment.Wearer(F).arm
+    def fine_at(flat, piece):
+        class Q: pass
+        q = Q(); q.flat = flat; q.names = gf.names; q.vp = piece; k, w = locate(gf, q); t = gf.T[k]; return lambda name, f: unit((vnormals(fineY[name][f], gf.T)[t] * w[..., None]).sum(1))
+    hand = F.B.tri[arm[F.B.tri].min(1) > .5]; bt = np.concatenate([hand, W.bT + F.B.n])
+    def occ(name, f, x):
+        th = clips[name][0][f]; v = np.concatenate([F.B.pose(F.rest, th)[0], W.boots(th[None])[0]]); j = over[name][f]; return np.concatenate([x, v, j]), np.concatenate([whole.T, bt + len(x), gj.T + len(x) + len(v)])
+    return encode('trousers' + tag, fr, whole, net, draw, off, side, clips, None, np.zeros(whole.n, bool), arm, occ, fine_at, rays, dict(what='trousers'))
+if __name__ == '__main__':
+    for k in sys.argv[2:] or ['walk']: globals()[sys.argv[1]]([k], os.environ.get('OUT', '-' + k))

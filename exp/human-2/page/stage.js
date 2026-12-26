@@ -3,7 +3,7 @@ import * as THREE from './three.module.min.js'; import { target, Pass, turnLight
 const u = v => ({ value: v }); const V3 = THREE.Vector3;
 export class Stage {
   constructor(r, { shadow = 2048 } = {}) {
-    this.r = r; r.autoClear = false; r.outputColorSpace = THREE.LinearSRGBColorSpace; this.ns = shadow; this.shadow = target(shadow, shadow, { type: THREE.FloatType, format: THREE.RedFormat, depthBuffer: true }); this.parts = [];
+    this.r = r; r.autoClear = false; r.outputColorSpace = THREE.LinearSRGBColorSpace; this.ns = shadow; this.shadow = target(shadow, shadow, { type: THREE.FloatType, format: THREE.RedFormat, depthBuffer: true }); this.parts = []; this.guests = [];
     const black = dataTex(new Float32Array([.02, .02, .02, 1]), 1, 1, THREE.RGBAFormat, THREE.FloatType);
     this.U = { uVP: u(new THREE.Matrix4()), uEye: u(new V3()), uLw: u(Array.from({ length: 9 }, () => new V3())), uKeyC: u(new THREE.Vector4()), uKeyP: u(new V3()), uKeyD: u(new V3(0, -1, 0)), uKeyX: u(new V3()), uKeyY: u(new V3()), uShM: u(new THREE.Matrix4()), uShK: u(new THREE.Vector4()), tSh: u(this.shadow.texture), uEnv: u(black), uEnvK: u(new THREE.Vector4(0, 1, 0, 0)), uSeed: u(new THREE.Vector4()) };
     this.final = new Pass(G.FINAL_F, { tIm: u(null), uTone: u(new THREE.Vector4(1, 1, 1, .012)), uSeed: this.U.uSeed }); this.scene = new THREE.Scene(); this.cast = new THREE.Scene(); this.cam0 = new THREE.Camera(); this.scene.matrixWorldAutoUpdate = this.cast.matrixWorldAutoUpdate = false; this.centre = new V3(0, .92, 0);
@@ -26,11 +26,11 @@ export class Stage {
   }
   // the light as each part feels it, in the walker's own frame
   turn(heading) { const L = turnLight(this.L.sh, heading); for (const p of this.parts) for (let i = 0; i < 9; i++) p.u.uL.value[i].set(L[i * 3], L[i * 3 + 1], L[i * 3 + 2]); }
-  shade() { if (!this.L.key) return; const r = this.r; r.setRenderTarget(this.shadow); r.setClearColor(0xffffff, 1); const g = r.getContext(); r.clear(true, true); g.clearBufferfv(g.COLOR, 0, [1e6, 0, 0, 1]); r.render(this.cast, this.cam0); }
+  shade() { for (const g of this.guests) g.prepare(); if (!this.L.key) return; const r = this.r; r.setRenderTarget(this.shadow); r.setClearColor(0xffffff, 1); const g = r.getContext(); r.clear(true, true); g.clearBufferfv(g.COLOR, 0, [1e6, 0, 0, 1]); r.render(this.cast, this.cam0); for (const g of this.guests) g.cast(); }
   begin() { this.n = 0; }
   sample(cam, jitter = true) {
     const r = this.r, U = this.U, i = this.n++; const h = (b, q) => { let f = 1, x = 0; q++; while (q > 0) { f /= b; x += f * (q % b); q = Math.floor(q / b); } return x; }; const jx = jitter ? h(2, i) - .5 : 0, jy = jitter ? h(3, i) - .5 : 0; const P = cam.projectionMatrix.clone(); P.elements[8] += 2 * jx / this.w; P.elements[9] += 2 * jy / this.h; U.uVP.value.multiplyMatrices(P, cam.matrixWorldInverse); U.uEye.value.setFromMatrixPosition(cam.matrixWorld); U.uSeed.value.set((i * .61803) % 1, (i * .7548) % 1, (i * .5698) % 1, (i * .3247 + .1) % 1);
-    r.setRenderTarget(this.one); r.setClearColor(0x000000, 1); r.clear(true, true); this.back?.(cam); r.render(this.scene, this.cam0); if (jitter) { r.setRenderTarget(this.sum); if (i === 0) { r.setClearColor(0, 0); r.clear(true, false); } this.copy.m.uniforms.tIm.value = this.one.texture; r.render(this.copy.s, this.copy.c); }
+    for (const g of this.guests) g.before(i); r.setRenderTarget(this.one); r.setClearColor(0x000000, 1); r.clear(true, true); this.back?.(cam); r.render(this.scene, this.cam0); for (const g of this.guests) g.draw(cam); if (jitter) { r.setRenderTarget(this.sum); if (i === 0) { r.setClearColor(0, 0); r.clear(true, false); } this.copy.m.uniforms.tIm.value = this.one.texture; r.render(this.copy.s, this.copy.c); }
   }
   show(to = null, from = null) { const f = this.final.m.uniforms, L = this.L; f.tIm.value = from || (this.n ? this.sum.texture : this.one.texture); f.uTone.value.set(L.exposure, L.contrast, L.saturation, L.grain ?? .012); this.final.run(this.r, to); }
 }
