@@ -1,0 +1,119 @@
+"""The stuff the clothes are made of, painted by code: small seamless tiles seen from close by (wool nap, leather-cloth, twill, knitting)
+and one large sheet a garment with its seams, stitches, wear, dust and hairs, in the layout of the flat pattern.
+usage: paint.py [tiles] [jacket] [trousers] ; writes work/tiles/*.png, work/sheets/*.png"""
+import numpy as np, cv2, os, sys
+from body import WORK
+TD, SD = os.path.join(WORK, 'tiles'), os.path.join(WORK, 'sheets'); os.makedirs(TD, exist_ok=True); os.makedirs(SD, exist_ok=True)
+sm = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1)); lerp = lambda a, b, t: a + (b - a) * t
+def blur(a, s):
+    """blur that runs on over the edges of a tile"""
+    if s <= 0: return a
+    k = int(s * 3.5) + 2; k = min(k, a.shape[0]); p = np.pad(a, [(k, k), (k, k)] + [(0, 0)] * (a.ndim - 2), 'wrap'); return cv2.GaussianBlur(p.astype(np.float32), (0, 0), s)[k:-k, k:-k]
+def noise(S, s, rng, wrap=True):
+    a = rng.standard_normal((S, S)).astype(np.float32); a = blur(a, s) if wrap else cv2.GaussianBlur(a, (0, 0), s); return a / a.std()
+def cloud(S, s0, rng, octaves=5, fall=.55):
+    a = 0; w = 1
+    for i in range(octaves):
+        q = max(int(S / s0 * 2 ** i * 1.0), 2); g = rng.standard_normal((min(q, S), min(q, S))).astype(np.float32); g = np.pad(g, 2, 'wrap'); k = (S / (g.shape[0] - 4)); g = cv2.resize(g, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC); o = int(round(2 * k)); a = a + w * g[o:o + S, o:o + S]; w *= fall
+    return a / a.std()
+def fibres(S, n, length, width, rng, curl=.5, angle=None, spread=np.pi, tone=None, over='max'):
+    """n curved hairs laid on a tile: (height left on top, which tone lies on top)"""
+    P = 6; H = np.zeros((S, S), np.float32); C = np.zeros((S, S), np.float32) + (0 if tone is None else tone.mean()); sh = 4; o = 1 << sh; big = np.zeros((S * 3 // 2, S * 3 // 2), np.float32)
+    x, y = rng.random(n) * S, rng.random(n) * S; a = rng.random(n) * 2 * np.pi if angle is None else angle + rng.normal(0, spread, n); L = length * np.exp(rng.normal(0, .35, n)); k = rng.normal(0, curl, (n, 7)); st = np.arange(8)[None] / 7; an = a[:, None] + np.cumsum(np.concatenate([np.zeros((n, 1)), k], 1), 1); px = x[:, None] + np.concatenate([np.zeros((n, 1)), np.cumsum(np.cos(an[:, :-1]), 1)], 1) * (L / 7)[:, None]; py = y[:, None] + np.concatenate([np.zeros((n, 1)), np.cumsum(np.sin(an[:, :-1]), 1)], 1) * (L / 7)[:, None]; pts = np.stack([px, py], -1); z = rng.random(n) if tone is None else None; order = np.arange(n); t = np.linspace(.15, 1, n) if tone is None else tone
+    for dx in (-S, 0, S):
+        for dy in (-S, 0, S):
+            q = pts + [dx, dy]; ok = ((q > -4).all(-1).any(1)) & ((q < S + 4).all(-1).any(1))
+            if dx or dy: pass
+            for i in np.where(ok)[0]: yield_(H, C, q[i], width, t[i], o, sh, i / n)
+    return H, C
+def yield_(H, C, q, w, t, o, sh, z): p = np.round(q * o).astype(np.int32).reshape(-1, 1, 2); cv2.polylines(C, [p], False, float(t), max(int(round(w)), 1), cv2.LINE_AA, sh); cv2.polylines(H, [p], False, float(z), max(int(round(w)), 1), cv2.LINE_AA, sh)
+def slope(h, k):
+    """height (in texels) -> slopes"""
+    gx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * .5; gy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * .5; return np.stack([gx, gy], -1) * k
+def save(name, *ch, d=TD): a = np.stack([np.clip(np.round(c * 255), 0, 255).astype(np.uint8) for c in ch], -1); a = a[..., 0] if a.shape[-1] == 1 else a; cv2.imwrite(os.path.join(d, name + '.png'), a[..., [2, 1, 0, 3]] if a.ndim > 2 and a.shape[-1] == 4 else (a[..., ::-1] if a.ndim > 2 else a)); print(name, a.shape, os.path.getsize(os.path.join(d, name + '.png')) // 1000, 'kB', flush=True)
+
+def felt(S=1024, seed=3):
+    """heavy milled wool, 8 cm a tile: clots of matted fibre, single hairs lying over them, a few pale ones"""
+    r = np.random.default_rng(seed); n1 = 26000; tone = np.where(r.random(n1) < .035, r.uniform(1.6, 3.2, n1), np.exp(r.normal(-.12, .38, n1))); H1, C1 = fibres(S, n1, 62, 1, r, .55, tone=tone); n2 = 9000; H2, C2 = fibres(S, n2, 85, 2, r, .6, tone=np.exp(r.normal(-.1, .3, n2)))
+    clot = noise(S, 11, r) * .55 + noise(S, 22, r) * .5 + noise(S, 5.5, r) * .4; clot = np.tanh(clot * .8); h = clot * 7.5 + blur(H1, .7) * 2.2 + blur(H2, 1.2) * 2.0 + noise(S, 1.3, r) * .35; c = lerp(C2, C1, .62); c = c / c.mean(); c = lerp(c, blur(c, 1.0), .35); hole = sm((blur(h, 3) - h) / 3.5); return h, c * (1 - .55 * hole), sm(.5 + clot * .5)
+def leathercloth(S=1024, seed=5):
+    """black coated cloth, 7 cm a tile: pressed pebbled grain with fine cracks"""
+    r = np.random.default_rng(seed); n = 4200; p = r.random((n, 2)) * S
+    from scipy.spatial import cKDTree
+    for _ in range(3):   # even the pebbles out a little
+        t = cKDTree(p, boxsize=S); d, k = t.query(p, k=5); v = p[:, None] - p[k[:, 1:]]; v -= S * np.round(v / S); p = (p + (v / np.maximum((v ** 2).sum(-1, keepdims=True), 4)).sum(1) * 18) % S
+    yx = np.stack(np.meshgrid(np.arange(S), np.arange(S)), -1).reshape(-1, 2) + np.stack([noise(S, 9, r), noise(S, 9, r)], -1).reshape(-1, 2) * 2.2; d, k = cKDTree(p, boxsize=S).query(yx % S, k=3); d = d.astype(np.float32); g = (d[:, 1] - d[:, 0]).reshape(S, S); g2 = (d[:, 2] - d[:, 0]).reshape(S, S); size = r.normal(0, 1, n)[k[:, 0]].reshape(S, S); h = np.minimum(g / 5.5, 1) ** .6 * 1.6 + .25 * sm(g2 / 14) + size * .16 + noise(S, 30, r) * .5 + noise(S, 1.2, r) * .05; return blur(h, .8), 1 - .5 * np.exp(-(g / 1.8) ** 2), np.zeros((S, S)) + .5
+def twill(S=1024, seed=7, pitch=11.):
+    """heavy cotton drill, brushed: 7 cm a tile, slanting ribs broken by the crossing threads"""
+    r = np.random.default_rng(seed); y, x = np.mgrid[0:S, 0:S].astype(np.float32); wob = noise(S, 26, r) * 1.6 + noise(S, 7, r) * .7; nx = round(S / pitch / 1.0); ph = 2 * np.pi * (x * nx / S + y * nx / S * .5 * 2 / 2 + wob * nx / S); rib = np.cos(ph); ny = nx * 2; cr = np.cos(2 * np.pi * (y * ny / S + noise(S, 14, r) * .10)); th = r.normal(0, 1, nx * 4); k = np.floor((x * nx / S + y * nx / S + wob * nx / S)).astype(int) % nx; tone = th[k] * .10 + blur(noise(S, 2, r), .5) * .10; H, C = fibres(S, 5000, 40, 1, r, .7, tone=np.exp(r.normal(0, .35, 5000))); h = rib * 1.25 + cr * .55 * (rib > -.2) + noise(S, 1.5, r) * .4 + noise(S, 6, r) * .35 + blur(H, .6) * .7; c = 1 + tone + rib * .10 + .18 * (blur(C, .6) / C.mean() - 1); return h, c, np.zeros((S, S)) + .5
+def knit(S=1024, seed=9, wales=26, rows=34):
+    """plain knitting, 9 cm a tile: columns of V's, yarn with loose hairs"""
+    r = np.random.default_rng(seed); y, x = np.mgrid[0:S, 0:S].astype(np.float32); u = x * wales / S + noise(S, 40, r) * .06; v = y * rows / S + noise(S, 40, r) * .08; fu = u - np.floor(u); side = np.where(fu < .5, 1., -1.); q = np.abs(fu - .5) * 2; vv = v + q * .85; fv = vv - np.floor(vv); a = (fv - .5) * 2; prof = np.sqrt(np.clip(1 - (a / .98) ** 2, 0, 1)) * np.sqrt(np.clip(1 - ((q - .5) / .56) ** 2, 0, 1)); tw = np.cos(2 * np.pi * (fv * 1.0 + side * q * 2.2 + 0)) * .10; kk = (np.floor(vv).astype(int) * 7 + np.floor(u).astype(int) * 13) % 997; tone = np.exp(r.normal(0, .10, 997))[kk]; H, C = fibres(S, 9000, 60, 1, r, .8, tone=np.exp(r.normal(0, .4, 9000))); h = prof * 7 * (1 + tw) + blur(H, .7) * 1.6 + noise(S, 1.5, r) * .4; return h, tone * (.45 + .75 * prof) * (.75 + .25 * C / C.mean()), prof
+def tiles():
+    for name, f, k in (('wool', felt, .42), ('yoke', leathercloth, .5), ('drill', twill, .55), ('knit', knit, .5)):
+        h, c, extra = f(); s = np.clip(slope(h, k), -.98, .98); hh = (h - h.min()) / (h.max() - h.min()); save(name, s[..., 0] * .5 + .5, s[..., 1] * .5 + .5, np.clip(c * .33, 0, 1), hh)
+
+class Sheet:
+    """a garment's flat pieces on one sheet; distances to its lines in millimetres"""
+    def __init__(s, g, S=2048, names=None):
+        import cook; s.g = g; s.S = S; s.off, s.side = cook.atlas(g); s.mm = s.side / S * 1000; s.names = list(g.names); s.id = np.full((S, S), -1, np.int32); s.uv = np.zeros((S, S, 2), np.float32); yy, xx = np.mgrid[0:S, 0:S]; P = np.stack([xx + .5, yy + .5], -1) / S * s.side
+        for i, n in enumerate(s.names):
+            m = np.zeros((S, S), np.uint8); t = g.flat[g.tri[g.piece == i]] + s.off[i]; q = np.round(t / s.side * S * 16 - 8).astype(np.int32)
+            for a in q: cv2.fillConvexPoly(m, a, 1, 8, 4)
+            m = cv2.dilate(m, np.ones((13, 13), np.uint8)) > 0; m &= s.id < 0; s.id[m] = i; s.uv[m] = (P - s.off[i])[m]
+    def on(s, *n): return np.isin(s.id, [s.names.index(x) for x in n])
+    def line(s, piece, pts, reach=45.):
+        """(distance, place along the line) in mm, only within reach on that piece"""
+        from scipy.spatial import cKDTree
+        p = np.asarray(pts, float) * 1000; d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; t = np.arange(0, d[-1], .35); q = np.stack([np.interp(t, d, p[:, k]) for k in (0, 1)], 1); D = np.full((s.S, s.S), 999., np.float32); A = np.zeros((s.S, s.S), np.float32); m = s.on(piece); x = s.uv[m] * 1000; lo, hi = p.min(0) - reach, p.max(0) + reach; k = ((x > lo) & (x < hi)).all(1); r = np.zeros(len(x), np.float32) + 999; a = np.zeros(len(x), np.float32); e, i = cKDTree(q).query(x[k], distance_upper_bound=reach); i = np.minimum(i, len(t) - 1); r[k] = np.minimum(e, 999); a[k] = t[i]; D[m] = r; A[m] = a; return D, A
+    def edge(s, piece, name): return s.line(piece, s.g.flat[s.g.g.bound[piece, name]])
+def wave(a, step, rng, n=4096):
+    """irregular waves along a line: one bump every step mm or so"""
+    k = rng.standard_normal(n); k = np.convolve(np.r_[k[-3:], k, k[:3]], [.25, .5, .25], 'same')[3:-3]; k /= k.std(); x = a / step; i = np.floor(x).astype(int); f = x - i; f = f * f * (3 - 2 * f); return k[i % n] * (1 - f) + k[(i + 1) % n] * f
+def slopes_of(h, mm):
+    gx = cv2.Sobel(h, cv2.CV_32F, 1, 0, ksize=3, scale=1 / 8) / mm; gy = cv2.Sobel(h, cv2.CV_32F, 0, 1, ksize=3, scale=1 / 8) / mm; return gx, gy
+def hairs(S, n, mmlen, mm, rng, mask, thick=1, curl=.35):
+    a = np.zeros((S, S), np.float32); ok = np.argwhere(mask); p = ok[rng.integers(0, len(ok), n)][:, ::-1].astype(float); an = rng.random(n) * 6.283; L = mmlen / mm * np.exp(rng.normal(0, .5, n)); dr = rng.normal(0, curl, n)
+    for i in range(n): k = 9; t = an[i] + np.cumsum(np.r_[0, dr[i] + rng.normal(0, curl * .4, k)]); q = p[i] + np.concatenate([[[0, 0]], np.cumsum(np.stack([np.cos(t[:-1]), np.sin(t[:-1])], 1) * L[i] / k, 0)]); c = np.zeros_like(a) if False else a; cv2.polylines(c, [np.round(q * 16).astype(np.int32).reshape(-1, 1, 2)], False, float(rng.uniform(.35, 1)), thick, cv2.LINE_AA, 4)
+    return a * mask
+def jacket(S=2048, seed=11):
+    import garment
+    g = garment.Jacket(.0125); s = Sheet(garment_patched(g), S); r = np.random.default_rng(seed); mm = s.mm; h = np.zeros((S, S), np.float32); dark = np.zeros((S, S), np.float32); wear = np.zeros((S, S), np.float32); thr = np.zeros((S, S), np.float32); u, v = s.uv[..., 0], s.uv[..., 1]; ex = lambda d, w: np.exp(-(d / w) ** 2); n1 = cv2.GaussianBlur(r.standard_normal((S, S)).astype(np.float32), (0, 0), 6 / mm); n1 /= n1.std(); n2 = cv2.GaussianBlur(r.standard_normal((S, S)).astype(np.float32), (0, 0), 2.2 / mm); n2 /= n2.std()
+    fr = ['frontL', 'frontR']; sl = ['sleeveL', 'sleeveR']; yoke = (s.on('back') & (v > g.YOKE_B)) | (s.on(*fr) & (v > g.YOKE_F))
+    def seam(p, e, w=9., side=1., puck=.35, step=17., deep=1.3):
+        nonlocal h, dark, wear; d, a = s.edge(p, e); h += -deep * ex(d, 1.5) + side * .75 * sm((w - d) / 3.5) + puck * wave(a, step, r) * np.exp(-d / 13) * sm(d / 2); dark = np.maximum(dark, .85 * ex(d, 1.3)); dark = np.maximum(dark, .16 * np.exp(-d / 6)); wear = np.maximum(wear, .42 * ex(d - 4.5, 3.) * (side > .5) * (1 + .5 * n1))
+    def stitched(p, e, at=6., puck=.28, step=11., pillow=.55, deep=.75, worn=.55):
+        nonlocal h, dark, wear; d, a = s.edge(p, e) if isinstance(e, str) else e; w = at + .6 * wave(a, 40, r); h += -deep * ex(d - w, 1.35) + pillow * np.sin(np.pi * np.clip(d / w, 0, 1)) + puck * wave(a, step, r) * np.exp(-np.abs(d - w) / 9); st = np.clip(np.cos(2 * np.pi * a / 3.6) * 1.4 + .3, 0, 1); dark = np.maximum(dark, .55 * ex(d - w, 1.1) * (.55 + .45 * st)); wear = np.maximum(wear, worn * np.exp(-d / 3.2) * np.clip(1 + .55 * n1, .1, 2))
+    for p in fr: seam(p, 'side', side=1); seam(p, 'sh', side=1); seam(p, 'arm', 11, .3, .3, 20); stitched(p, 'edge', worn=.7); stitched(p, 'hem', 25, .6, 21, .5, .6, .75)
+    for q in 'LR': seam('back', 'side' + q, side=0); seam('back', 'sh' + q, side=0); seam('back', 'arm' + q, 11, .3, .3, 20); seam('sleeve' + q, 'capF', 12, 1.5, .75, 15, 1.5); seam('sleeve' + q, 'capB', 12, 1.5, .75, 15, 1.5); seam('sleeve' + q, 'underB', side=1); seam('sleeve' + q, 'underF', side=0); stitched('sleeve' + q, 'cuff', 27, .55, 19, .4, .6, .95)
+    stitched('back', 'hem', 25, .6, 21, .5, .6, .75)
+    for e in ('top', 'endL', 'endR'): stitched('collar', e, 6.5, worn=.85)
+    for e in ('neckL', 'neckB', 'neckR'): seam('collar', e, 8, .5, .4, 13)
+    # the yoke's lower edge: a coated cloth laid on top and stitched twice
+    for p, y in (('back', g.YOKE_B), ('frontL', g.YOKE_F), ('frontR', g.YOKE_F)):
+        m = s.on(p); d = (v - y) * 1000 + .5 * wave(u * 1000, 55, r); a = u * 1000; k = m & (np.abs(d) < 60); t = np.zeros_like(h); up = sm((d + .5) / 1.6); t += 1.15 * up; 
+        for at in (3.6, 9.4): t += -.55 * ex(d - at, .95); st = np.clip(np.cos(2 * np.pi * (a + at * 3) / 4.2) * 2 + .7, 0, 1); t += .30 * ex(d - at, .6) * st; thr = np.where(k, np.maximum(thr, ex(d - at, .62) * st), thr)
+        t += .30 * wave(a, 24, r) * np.exp(-np.abs(d - 5) / 12); h += np.where(k, t, m * 1.15 * (d > 0)); dark = np.where(k, np.maximum(dark, .75 * np.exp(-np.abs(d + 1.2) / 1.7) * (d < 1.2) + .35 * ex(d - 3.6, 1.2) + .35 * ex(d - 9.4, 1.2)), dark)
+    # pockets: seamed all round, a turned band at the mouth
+    a_, b_, c_, d_ = g.POCKET
+    for i, sg in ((0, 1), (1, -1)):
+        p = f'pocket{i}'; m = s.on(p); x, y = u * sg, v; e = np.minimum(np.minimum(x - a_, b_ - x), y - c_) * 1000; al = (x + y) * 1000; stitched(p, (np.where(m, e, 999), np.where(m, al, 0)), 6., .4, 12, .7, .8, .6); t = (d_ - y) * 1000; stitched(p, (np.where(m, t, 999), np.where(m, x * 1000, 0)), 27., .5, 16, .6, .7, .95)
+    # button holes: a cut worked round with thick thread
+    for b in g.BUTTONS:
+        m = s.on('frontL'); x, y = (u - .002) * 1000, (v - b) * 1000; ax = np.clip(x, -5, 24); d = np.hypot(x - ax, y + .4 * np.sin(x * .3)); k = m & (d < 9); h += np.where(k, .9 * ex(d - 2.2, 1.2) - 1.0 * ex(d, .8), 0); dark = np.where(k, np.maximum(dark, .95 * ex(d, .75) + .25 * ex(d - 2.2, 1.2) * (np.cos(x * 5.) > 0)), dark)
+    # years of wear: rubbed elbows, sun on top, dust below, a few marks
+    big = lambda sc: (lambda q: q / q.std())(cv2.resize(cv2.GaussianBlur(r.standard_normal((S // 8, S // 8)).astype(np.float32), (0, 0), sc / mm / 8), (S, S), interpolation=cv2.INTER_CUBIC)); c1, c2, c3 = big(60.), big(22.), big(9.); mott = .075 * c1 + .06 * c2 + .05 * c3
+    for p in sl: m = s.on(p); sg = 1 if p == 'sleeveL' else -1; q = np.exp(-((v + .135) / .075) ** 2 - ((np.abs(u) - .085) / .07) ** 2) * m; wear = np.maximum(wear, .5 * q * np.clip(1 + .5 * c3, 0, 2)); h *= 1
+    low = np.where(s.on('back', *fr), sm((.17 - v) / .17), np.where(s.on(*sl), sm((-.20 - v) / .2) * .8, np.where(s.on('pocket0', 'pocket1'), .45, 0))); dust = np.clip(low * (.55 + .4 * c2 + .3 * c3), 0, 1); on = s.id >= 0; cloth = on & ~yoke
+    spots = np.zeros((S, S), np.float32)
+    for _ in range(46): i, j = np.argwhere(cloth & (low > .15))[r.integers(0, (cloth & (low > .15)).sum())]; cv2.ellipse(spots, (int(j), int(i)), (int(r.uniform(1, 4.5) / mm * 1.3) + 1, int(r.uniform(1, 3.5) / mm) + 1), r.uniform(0, 180), 0, 360, float(r.uniform(.2, .6)), -1, cv2.LINE_AA)
+    spots = cv2.GaussianBlur(spots, (0, 0), .8 / mm + .4); lint = np.maximum(hairs(S, 1500, 4.5, mm, r, cloth) * .75, hairs(S, 90, 26, mm, r, cloth, curl=.28) * .55)
+    # colours: what is multiplied on the bare cloth, and what lies on top
+    navy = np.array([.0185, .0215, .0345], np.float32); worn = np.array([.050, .052, .060], np.float32); dst = np.array([.105, .092, .072], np.float32); c = navy * np.exp(mott)[..., None] * (1 + np.stack([.05 * c2, 0 * c2, -.05 * c2], -1)); wear = np.clip(wear, 0, 1); c = lerp(c, worn, (wear * .62)[..., None]); c = lerp(c, dst, (np.clip(dust * .085 + spots * .30, 0, 1))[..., None]); c = lerp(c, np.array([.20, .20, .21], np.float32), (lint * .42)[..., None]); c *= (1 - .55 * dark)[..., None]
+    # the yoke: black, scuffed grey at the shoulders, dust in the grain
+    ys = np.maximum(hairs(S, 700, 22, mm, r, yoke, curl=.05) * .5, hairs(S, 160, 60, mm, r, yoke, curl=.04) * .35); rub = np.clip(.35 + .35 * c1 + .35 * c3, 0, 1) * yoke; cy = np.array([.0135, .0135, .0145], np.float32) * np.exp(.6 * mott)[..., None]; cy = lerp(cy, np.array([.060, .058, .055], np.float32), (.10 * rub + .30 * ys)[..., None]); cy *= (1 - .6 * dark)[..., None]; cy = lerp(cy, np.array([.020, .021, .026], np.float32), (thr * .8)[..., None]); c = np.where(yoke[..., None], cy, c)
+    gx, gy = slopes_of(h, mm); rough = np.where(yoke, np.clip(.42 + .16 * rub + .10 * c3 * .5 - .10 * c2 * .4, .25, .8), np.clip(wear, 0, 1)); save('jacket-c', *np.moveaxis(np.sqrt(np.clip(c / .25, 0, 1)), -1, 0), d=SD); save('jacket-s', np.clip(gx, -1, 1) * .5 + .5, np.clip(gy, -1, 1) * .5 + .5, 1 - np.clip(dark, 0, 1), rough, d=SD); return h
+def garment_patched(g):
+    import cook; w = cook.Whole(g, g.h, [cook.Patch(g, 'frontL', 1, g.h), cook.Patch(g, 'frontR', -1, g.h)]); w.g = g.g; return w
+if __name__ == '__main__':
+    for w in sys.argv[1:] or ['tiles']: globals()[w]()

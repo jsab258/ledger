@@ -46,13 +46,15 @@ int main(int ac, char** av) {
     auto fix = J.arr<int>(); auto fixw = J.arr<F>();         // points held to the body: cloth point, body triangle ; weights 3 + offset along normal + softness
     auto col = J.arr<int>();                                 // per cloth point: which part of the body it may touch (bit mask); per body triangle its bit
     auto opt = J.arr<int>();                                 // 0: write every n-th frame, 1: first written frame
-    int n = mass.size(), nt = tri.size() / 3, ne = edge.size() / 4, np = pin.size() / 2, nbt = bt.size() / 3, nbv = bth.size(), nf = nbv ? bx.size() / (3 * nbv) : 1; vector<V3> x(n), xp(n), v(n, V3{0, 0, 0}); memcpy(x.data(), x0.data(), n * 12); VF w(n); for (int i = 0; i < n; i++) w[i] = mass[i] > 0 ? 1 / mass[i] : 0;
+    auto lp = J.arr<int>(); auto lt = J.arr<int>(); auto lg = J.arr<F>(); // layers: pairs (cloth point, groups it lies on) ; per cloth triangle the groups it belongs to ; gap, grip
+    int n = mass.size(), nt = tri.size() / 3, ne = edge.size() / 4, np = pin.size() / 2, nbt = bt.size() / 3, nbv = bmu.size(), nf = nbv ? bx.size() / (3 * nbv) : 1; const bool thf = nbv && (int)bth.size() > nbv; VF bt0(nbv); if (!thf) bt0 = bth; vector<V3> x(n), xp(n), v(n, V3{0, 0, 0}); memcpy(x.data(), x0.data(), n * 12); VF w(n); for (int i = 0; i < n; i++) w[i] = mass[i] > 0 ? 1 / mass[i] : 0;
     vector<VI> ct, ce; colour(nt, 3, tri, n, ct); colour(ne, 4, edge, n, ce); VF th0(ne), kb(ne), th00(ne); for (int e = 0; e < ne; e++) { th0[e] = th00[e] = eb[2 * e]; kb[e] = eb[2 * e + 1]; }
     // neighbours for inner damping
     vector<VI> nb(n); for (int t = 0; t < nt; t++) for (int a = 0; a < 3; a++) { int i = tri[3 * t + a], j = tri[3 * t + (a + 1) % 3]; nb[i].push_back(j); nb[j].push_back(i); } VI ns(n + 1, 0), ni; for (int i = 0; i < n; i++) { sort(nb[i].begin(), nb[i].end()); nb[i].erase(unique(nb[i].begin(), nb[i].end()), nb[i].end()); ns[i + 1] = ns[i] + nb[i].size(); for (int j : nb[i]) ni.push_back(j); }
     const F dt = frame / sub, idt2 = 1 / (dt * dt); vector<V3> B(nbv), Bp(nbv), Bn(nbv); VI ctri(n, -1); vector<V3> cb(n); const int MAXC = 12; VI pc(n * MAXC), pn(n, 0); Grid G, GB; vector<V3> cen(nbt); VF crad(nbt); double T0 = omp_get_wtime(), tB = 0, tS = 0, tC = 0; int fr0 = opt.size() > 1 ? opt[1] : 0; int skip = opt.size() ? opt[0] : 1; auto body = [&](F t, vector<V3>& o) { int a = max(0, min((int)t, nf - 1)), b = min(a + 1, nf - 1); F s = min(max(t - a, 0.f), 1.f); const V3 *A = (V3*)&bx[(size_t)a * nbv * 3], *C = (V3*)&bx[(size_t)b * nbv * 3]; 
         #pragma omp parallel for schedule(static)
-        for (int i = 0; i < nbv; i++) o[i] = A[i] * (1 - s) + C[i] * s; };
+        for (int i = 0; i < nbv; i++) { o[i] = A[i] * (1 - s) + C[i] * s; if (thf) bt0[i] = bth[(size_t)a * nbv + i] * (1 - s) + bth[(size_t)b * nbv + i] * s; } };
+    vector<int> lti; for (int t = 0; t < (int)lt.size(); t++) if (lt[t]) lti.push_back(t); int nlt = lti.size(), nlp = lp.size() / 2; vector<V3> lcen(nlt); VF lrad(nlt); VI ltri(nlp, -1); Grid GL; double tL = 0; const F lgap = lg.size() ? lg[0] : 0, lmu = lg.size() > 1 ? lg[1] : 0;
     if (nbv) body(0, B); int step = 0; F maxr = 0; long self = 0;
     for (int f = -warm; f < nf - 1 || f == -warm; f++) {
         for (int s = 0; s < sub; s++, step++) {
@@ -108,10 +110,24 @@ int main(int ac, char** av) {
                 #pragma omp parallel for schedule(static)
                 for (int i = 0; i < n; i++) if (pn[i]) x[i] = x[i] + dx[i];
             }
+            // known layers: collar on yoke, left front on right front, sleeve beside trunk
+            if (nlt && nlp) { double t5 = omp_get_wtime();
+                if (step % 4 == 0) {
+                    #pragma omp parallel for schedule(static)
+                    for (int q = 0; q < nlt; q++) { int t = lti[q]; V3 a = x[tri[3 * t]], b = x[tri[3 * t + 1]], c = x[tri[3 * t + 2]]; lcen[q] = (a + b + c) * (1 / 3.f); lrad[q] = max(len(a - lcen[q]), max(len(b - lcen[q]), len(c - lcen[q]))); }
+                    GL.build(lcen.data(), nlt, .022f);
+                    #pragma omp parallel for schedule(dynamic, 256)
+                    for (int k = 0; k < nlp; k++) { V3 p = x[lp[2 * k]]; int m = lp[2 * k + 1]; F best = .00048f; int bi = -1; int X = (int)floorf(p.x / GL.h), Y = (int)floorf(p.y / GL.h), Z = (int)floorf(p.z / GL.h);
+                        for (int dx = -1; dx <= 1; dx++) for (int dy = -1; dy <= 1; dy++) for (int dz = -1; dz <= 1; dz++) { unsigned h = Grid::hash(X + dx, Y + dy, Z + dz) & (GL.N - 1); for (int q0 = GL.start[h]; q0 < GL.start[h + 1]; q0++) { int q = GL.item[q0], t = lti[q]; if (!(lt[t] & m)) continue; F d = len(p - lcen[q]) - lrad[q]; if (d > 0 && d * d > best) continue; V3 A = x[tri[3 * t]], Bb = x[tri[3 * t + 1]], C = x[tri[3 * t + 2]]; V3 w3 = nearest(p, A, Bb, C); V3 c = A * w3.x + Bb * w3.y + C * w3.z; F e = dot(p - c, p - c); if (e < best) { best = e; bi = t; } } }
+                        ltri[k] = bi; }
+                }
+                for (int k = 0; k < nlp; k++) { int t = ltri[k]; if (t < 0) continue; int i = lp[2 * k], a = tri[3 * t], b = tri[3 * t + 1], c = tri[3 * t + 2]; if (i == a || i == b || i == c) continue; V3 A = x[a], Bb = x[b], C = x[c]; V3 q = nearest(x[i], A, Bb, C); V3 p = A * q.x + Bb * q.y + C * q.z; V3 nn = cross(Bb - A, C - A); nn = nn * (1 / (len(nn) + 1e-12f)); V3 r = x[i] - p; F sd = dot(r, nn); V3 side = r - nn * sd; if (len(side) > .004f) continue; if (sd >= lgap) continue; F W = w[i] + w[a] * q.x * q.x + w[b] * q.y * q.y + w[c] * q.z * q.z; if (W <= 0) continue; F push = min(lgap - sd, .0015f), l = push / W; x[i] = x[i] + nn * (l * w[i]); x[a] = x[a] - nn * (l * w[a] * q.x); x[b] = x[b] - nn * (l * w[b] * q.y); x[c] = x[c] - nn * (l * w[c] * q.z);
+                    V3 rv = (x[i] - xp[i]) - ((x[a] - xp[a]) * q.x + (x[b] - xp[b]) * q.y + (x[c] - xp[c]) * q.z); V3 tv = rv - nn * dot(rv, nn); F tl = len(tv); if (tl > 1e-9f) { F m = min(lmu * push / tl, 1.f) / W; x[i] = x[i] - tv * (m * w[i]); x[a] = x[a] + tv * (m * w[a] * q.x); x[b] = x[b] + tv * (m * w[b] * q.y); x[c] = x[c] + tv * (m * w[c] * q.z); } }
+                tL += omp_get_wtime() - t5; }
             // the body
             if (nbv) {
                 #pragma omp parallel for schedule(static)
-                for (int i = 0; i < n; i++) { int t = ctri[i]; if (t < 0 || w[i] == 0) continue; int a = bt[3 * t], b = bt[3 * t + 1], c = bt[3 * t + 2]; V3 A = B[a], Bb = B[b], C = B[c]; V3 q = nearest(x[i], A, Bb, C); V3 p = A * q.x + Bb * q.y + C * q.z; V3 nn = cross(Bb - A, C - A); nn = nn * (1 / (len(nn) + 1e-12f)); V3 r = x[i] - p; F l = len(r), sd = dot(r, nn); V3 u = sd > 0 && l > 1e-6f ? r * (1 / l) : nn; F d = sd > 0 ? l : sd; F th = thick + bth[a] * q.x + bth[b] * q.y + bth[c] * q.z; if (d >= th) continue; F push = min(th - d, .004f); x[i] = x[i] + u * push;
+                for (int i = 0; i < n; i++) { int t = ctri[i]; if (t < 0 || w[i] == 0) continue; int a = bt[3 * t], b = bt[3 * t + 1], c = bt[3 * t + 2]; V3 A = B[a], Bb = B[b], C = B[c]; V3 q = nearest(x[i], A, Bb, C); V3 p = A * q.x + Bb * q.y + C * q.z; V3 nn = cross(Bb - A, C - A); nn = nn * (1 / (len(nn) + 1e-12f)); V3 r = x[i] - p; F l = len(r), sd = dot(r, nn); V3 u = sd > 0 && l > 1e-6f ? r * (1 / l) : nn; F d = sd > 0 ? l : sd; F th = thick + bt0[a] * q.x + bt0[b] * q.y + bt0[c] * q.z; if (d >= th) continue; F push = min(th - d, .004f); x[i] = x[i] + u * push;
                     V3 pv = p - (Bp[a] * q.x + Bp[b] * q.y + Bp[c] * q.z); V3 rv = (x[i] - xp[i]) - pv; V3 tv = rv - u * dot(rv, u); F tl = len(tv); F m0 = mu * (bmu[a] * q.x + bmu[b] * q.y + bmu[c] * q.z); if (tl > 1e-9f) { F m = min(m0 * push / tl, 1.f); x[i] = x[i] - tv * m; } }
             }
             #pragma omp parallel for schedule(static)
@@ -124,7 +140,7 @@ int main(int ac, char** av) {
             tC += omp_get_wtime() - t3;
         }
         int ff = f + 1; if (ff >= fr0 && (ff - fr0) % skip == 0) fwrite(x.data(), 12, n, fo);
-        if ((f + warm) % 30 == 0) { double st = 0, mx = 0; int c = 0; for (int t = 0; t < nt; t += 7) { V3 e1 = x[tri[3 * t + 1]] - x[tri[3 * t]], e2 = x[tri[3 * t + 2]] - x[tri[3 * t]]; const F* D = &Dm[4 * t]; double a = len(e1 * D[0] + e2 * D[2]), b = len(e1 * D[1] + e2 * D[3]); st += a + b - 2; c += 2; mx = max(mx, max(a, b)); } fprintf(stderr, "frame %d/%d  %.1fs  stretch mean %.2f%% most %.2f  near body %.1f near self %.1f solve %.1f  touches %ld\n", f, nf, omp_get_wtime() - T0, st / c * 100, mx, tB, tS, tC, self); self = 0; if (!(st == st)) return 3; }
+        if ((f + warm) % 30 == 0) { double st = 0, mx = 0; int c = 0, mt = 0; for (int t = 0; t < nt; t += 3) { V3 e1 = x[tri[3 * t + 1]] - x[tri[3 * t]], e2 = x[tri[3 * t + 2]] - x[tri[3 * t]]; const F* D = &Dm[4 * t]; double a = len(e1 * D[0] + e2 * D[2]), b = len(e1 * D[1] + e2 * D[3]); st += a + b - 2; c += 2; if (max(a, b) > mx) { mx = max(a, b); mt = t; } } fprintf(stderr, "frame %d/%d  %.1fs  stretch mean %.2f%% most %.2f at triangle %d  layers %.1f near body %.1f near self %.1f solve %.1f  touches %ld\n", f, nf, omp_get_wtime() - T0, st / c * 100, mx, mt, tL, tB, tS, tC, self); self = 0; if (!(st == st)) return 3; }
     }
     // the creases it has kept, for the next job
     int tag = -7; fwrite(&tag, 4, 1, fo); fwrite(th0.data(), 4, ne, fo); fclose(fo); return 0;

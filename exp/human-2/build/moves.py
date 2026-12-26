@@ -14,6 +14,8 @@ def docker():
 SCALE = {'scale_shoulder_width': .25, 'scale_uplegs': .10, 'scale_lowlegs': .10, 'scale_neck_length': .10}
 FINGERS = dict(index=(.30, .42, .25), middle=(.38, .50, .30), ring=(.45, .55, .32), pinky=(.50, .55, .35))   # hanging, half closed
 
+THUMB = (-.22, .05, -.10, .25)
+
 class Rig:
     def __init__(s, B):
         s.B = B; r = np.load(os.path.join(body.SRC, 'mhr', 'rig.npz')); s.steps = np.split(r['fk_indices'], np.cumsum(r['fk_sizes'])[:-1], 1); s.PT = B.PT.toarray()[:, :204]
@@ -31,7 +33,7 @@ ACT = [f'root_{a}' for a in ('tx', 'ty', 'tz', 'rx', 'ry', 'rz')] + ['spine_twis
 for d in 'lr': ACT += [f'{d}_{a}' for a in ('clavicle_rx', 'clavicle_ry', 'clavicle_rz', 'uparm_twist', 'uparm_ry', 'uparm_rz', 'elbow_bend', 'lowarm_twist', 'wrist_ry', 'wrist_rz', 'upleg_twist', 'upleg_ry', 'upleg_rz', 'knee_bend', 'lowleg_twist', 'foot_bend', 'foot_lean0', 'foot_lean1', 'ball_bend')]
 # our joint, theirs, how much it counts
 MAP = [('root', 'Hips', .8), ('c_spine3', 'Spine1', 1.), ('c_neck', 'Neck', .25), ('c_head', 'Head', .8)]
-for d, D in (('l', 'Left'), ('r', 'Right')): MAP += [(f'{d}_clavicle', D + 'Shoulder', .35), (f'{d}_uparm', D + 'Arm', 1.), (f'{d}_lowarm', D + 'ForeArm', 1.), (f'{d}_wrist', D + 'Hand', .5), (f'{d}_upleg', D + 'UpLeg', .6), (f'{d}_lowleg', D + 'Leg', .6), (f'{d}_foot', D + 'Foot', 1.), (f'{d}_ball', D + 'ToeBase', .3)]
+for d, D in (('l', 'Left'), ('r', 'Right')): MAP += [(f'{d}_clavicle', D + 'Shoulder', .35), (f'{d}_uparm', D + 'Arm', 1.), (f'{d}_lowarm', D + 'ForeArm', 1.), (f'{d}_wrist', D + 'Hand', .0), (f'{d}_upleg', D + 'UpLeg', .6), (f'{d}_lowleg', D + 'Leg', .6), (f'{d}_foot', D + 'Foot', 1.), (f'{d}_ball', D + 'ToeBase', .3)]
 
 class Fit:
     def __init__(s):
@@ -40,7 +42,7 @@ class Fit:
         for d in 'lr':
             for f, c in FINGERS.items():
                 for j, a in enumerate(c): s.th0[s.B.P[f'{d}_{f}{j + 1}_rz']] = a
-            s.th0[s.B.P[f'{d}_thumb2_rz']] = .15; s.th0[s.B.P[f'{d}_thumb3_rz']] = .2
+            s.th0[s.B.P[f'{d}_thumb0_ry']] = THUMB[0]; s.th0[s.B.P[f'{d}_thumb0_rz']] = THUMB[1]; s.th0[s.B.P[f'{d}_thumb1_ry']] = THUMB[2]; s.th0[s.B.P[f'{d}_thumb1_rz']] = THUMB[3]; s.th0[s.B.P[f'{d}_thumb2_rz']] = .25; s.th0[s.B.P[f'{d}_thumb3_rz']] = .3
         s.act = np.array([s.B.P[a] for a in ACT]); s.j = np.array([s.B.J[a] for a, _, _ in MAP]); s.w = np.array([w for *_, w in MAP]); s.lim = [(k, *s.B.lim[a]) for k, a in enumerate(ACT) if a in s.B.lim]
         t, q = s.R.fk(s.th0[None]); s.t0, s.q0 = t[0], q[0]; s.rest = s.B.rest(docker())
         v, T, Q, _ = s.B.pose(s.rest, s.th0); s.floor = v[:, 1].min(); s.v0 = v; s.T0 = T
@@ -70,7 +72,7 @@ class Fit:
             d1 = u(c.rest[C[D + 'ForeArm']] - c.rest[C[D + 'Arm']]); d2 = u(c.rest[C[D + 'Hand']] - c.rest[C[D + 'ForeArm']]); E = P[a] + d1 * np.linalg.norm(P[e] - P[a]); pts += [(e, np.zeros(3), E, 1.), (w, np.zeros(3), E + d2 * np.linalg.norm(P[w] - P[e]), 1.)]
             h, k, f = J[f'{d}_upleg'], J[f'{d}_lowleg'], J[f'{d}_foot']; d1 = u(c.rest[C[D + 'Leg']] - c.rest[C[D + 'UpLeg']]); d2 = u(c.rest[C[D + 'Foot']] - c.rest[C[D + 'Leg']]); K = P[h] + d1 * np.linalg.norm(P[k] - P[h]); pts += [(k, np.zeros(3), K, 1.), (f, np.zeros(3), K + d2 * np.linalg.norm(P[f] - P[k]), 1.)]
         turn = (s.q0[s.j], np.array([.6 if a in ('root', 'c_spine3', 'c_neck', 'c_head') else .6 if 'foot' in a or 'ball' in a else .25 if 'clav' in a else .02 for a, *_ in MAP])); return s.solve(s.th0, turn, pts, it=14)
-    def clip(s, name, a, b, arms=0., log=print):
+    def clip(s, name, a, b, palm=None, log=print):
         """seconds a..b of a recording"""
         c = bvh.Clip(os.path.join(CMU, name + '.bvh')); f0, f1 = int(a * 60), min(int(b * 60), c.n - 1); X, R = c.X[f0:f1 + 1], c.R[f0:f1 + 1]; n = len(X); C = c.J; J = s.B.J; T = s.tpose(c); _, qT = s.R.fk(T[None]); qT = qT[0][s.j]
         want = np.stack([qmul(Rot.from_matrix(R[:, C[t]]).as_quat(), np.broadcast_to(qT[k], (n, 4))) for k, (_, t, _) in enumerate(MAP)], 1)
@@ -111,4 +113,63 @@ class Fit:
         for d in 'lr':
             for who, o in (('heel', s.heel[d]), ('tip', s.tip[d])):
                 p = t[:, J[f'{d}_foot']] + qrot(q[:, J[f'{d}_foot']], np.broadcast_to(o, (n, 3))); on = lock[d, who][1] > .9; pw = qrot(qinv(qh), p) + go; v = np.linalg.norm(np.gradient(pw[:, [0, 2]], axis=0), axis=1) * 60; sl.append((v[on].mean() if on.any() else 0, (p[on, 1] - base).min() if on.any() else 0, (p[:, 1] - base).min()))
+        out = s.hang(s.clear(out), palm)
         log(f'{name} {a}-{b}s: {n} frames, size {sc:.3f}; slip of held heel/ball in cm a second', np.round([x[0] for x in sl], 1), 'lowest cm', np.round([x[2] for x in sl], 1)); return out, np.c_[hd, go[:, 0] / 100, go[:, 2] / 100]
+
+    ROOM = (.292, .235)                                    # a hand stays outside this oval round the hips (half width, half depth, metres): the jacket needs the room
+    def clear(s, th, it=2):
+        """hands and elbows pushed outward where the recording (a slimmer man in a thin suit) lets them run through the jacket"""
+        J = s.B.J; k = {d: [J[f'{d}_{q}'] for q in ('lowarm', 'wrist', 'middle1', 'thumb2')] for d in 'lr'}; n = len(th); arm = {d: [i for i, a in enumerate(ACT) if a.startswith(d + '_') and any(q in a for q in ('uparm', 'elbow', 'lowarm', 'wrist', 'clavicle'))] for d in 'lr'}; act = s.act
+        for _ in range(it):
+            t, q = s.R.fk(th); c = (t[:, J['l_upleg']] + t[:, J['r_upleg']]) / 200; mv = {}
+            for d, sg in (('l', 1), ('r', -1)):
+                need = np.zeros(n)
+                for j, y0 in ((k[d][1], 0.), (k[d][2], .010), (k[d][3], .012), (k[d][0], -.035)):
+                    p = t[:, j] / 100 - c; h = np.clip((.34 - np.abs(p[:, 1] + .02)) / .10, 0, 1); a, b = s.ROOM[0] + y0, s.ROOM[1] + y0; x = a * np.sqrt(np.clip(1 - (p[:, 2] / b) ** 2, 0, 1)); need = np.maximum(need, h * (x - sg * p[:, 0]))
+                need = np.maximum(gf(np.maximum(need, 0), 5.), 0); mv[d] = need * sg
+            if max(np.abs(mv['l']).max(), np.abs(mv['r']).max()) < .004: break
+            for f in range(n):
+                for d in 'lr':
+                    if abs(mv[d][f]) < .002: continue
+                    x0 = th[f][act]; reg = np.full(len(act), 1e4); reg[arm[d]] = 3e-3; w = k[d][1]; e = k[d][0]; th[f] = s.solve(th[f], None, [(w, np.zeros(3), t[f, w] + [mv[d][f] * 100, 0, 0], 1.), (k[d][2], np.zeros(3), t[f, k[d][2]] + [mv[d][f] * 105, 0, 0], .8), (e, np.zeros(3), t[f, e] + [mv[d][f] * 55, 0, 0], .15)], it=3, reg=(x0, reg))
+            th[:, act] = gf(th[:, act], .8, axis=0)
+        return th
+
+    def hang(s, th, palm=None):
+        """the recording's wrists are not to be trusted: the hand goes on from the forearm, the palm towards the thigh and a little back. palm: other directions wanted, {side: (n, 3)}"""
+        J = s.B.J; P = s.B.P; th = th.copy()
+        for d, sg in (('l', 1), ('r', -1)):
+            th[:, P[f'{d}_wrist_ry']] = 0; th[:, P[f'{d}_wrist_rz']] = 0; tw = P[f'{d}_lowarm_twist']
+            def ang(x):
+                h = th.copy(); h[:, tw] = x; t, _ = s.R.fk(h); w, i, p, e = (t[:, J[f'{d}_{k}']] for k in ('wrist', 'index1', 'pinky1', 'lowarm')); ax = w - e; ax /= np.linalg.norm(ax, axis=1, keepdims=True); n = np.cross(i - w, p - w) * -sg; n -= ax * (n * ax).sum(1, keepdims=True); n /= np.linalg.norm(n, axis=1, keepdims=True)
+                want = np.broadcast_to(np.array([-sg * .86, 0, -.5]), n.shape) if palm is None else palm[d]; want = want - ax * (want * ax).sum(1, keepdims=True); want /= np.maximum(np.linalg.norm(want, axis=1, keepdims=True), 1e-9); return np.arctan2((np.cross(n, want) * ax).sum(1), (n * want).sum(1))
+            x = np.full(len(th), th[:, tw].mean()); a0 = ang(x); a1 = ang(x + .2); k = np.median(np.arctan2(np.sin(a1 - a0), np.cos(a1 - a0))) / .2; x = x - np.arctan2(np.sin(a0), np.cos(a0)) / k
+            for _ in range(3): a = ang(x); x = x - a / k
+            lo, hi = s.B.lim.get(f'{d}_lowarm_twist', (-1.6, 1.6)); th[:, tw] = np.clip(gf(np.unwrap(x), 3.), lo - .3, hi + .3)
+            s.palmlog = getattr(s, 'palmlog', {}); s.palmlog[d] = (k, np.degrees(np.abs(ang(th[:, tw]))).mean(), lo, hi)
+        return th
+
+    def level(s, th, pitch=4.):
+        """he looks ahead, not at his feet: the mean nod is taken out of neck and head"""
+        P = s.B.P; t, q = s.R.fk(th); h = s.B.J['c_head']; f = qrot(q[:, h], np.broadcast_to(qrot(qinv(s.q0[h]), np.array([0, 0, 1.])), (len(th), 3))); now = np.degrees(np.arctan2(-f[:, 1], np.hypot(f[:, 0], f[:, 2]))).mean(); e = 1e-2; k = {}
+        for a in ('neck_bend', 'head_bend'):
+            x = th.copy(); x[:, P[a]] += e; _, q2 = s.R.fk(x); f2 = qrot(q2[:, h], np.broadcast_to(qrot(qinv(s.q0[h]), np.array([0, 0, 1.])), (len(th), 3))); k[a] = (np.degrees(np.arctan2(-f2[:, 1], np.hypot(f2[:, 0], f2[:, 2]))).mean() - now) / e
+        th = th.copy(); d = pitch - now; th[:, P['neck_bend']] += d * .45 / k['neck_bend']; th[:, P['head_bend']] += d * .55 / k['head_bend']; return th
+
+# what he does: recording, from, to (seconds), length of the blend that closes the circle
+CLIPS = dict(walk=('69_07', 17.05, 24.95, .5), stand=('77_02', .60, 7.55, .5), reach=('13_10', 8.9, 15.8, .4), sit=('14_31', 1.07, 7.93, .5))
+def circle(th, go, k, w, fps=60):
+    """frames -k..n+k around the wanted piece -> a piece that ends where it begins"""
+    n = len(th) - 2 * k - 1; a, b = k, k + n; tau = 2 * np.pi; dh = go[b, 0] - go[a, 0]; dh -= tau * np.round(dh / tau); d = np.array([dh, go[b, 1] - go[a, 1], go[b, 2] - go[a, 2]]); go = go - (np.arange(len(go)) - a)[:, None] / n * d; w = int(w * fps); w = min(w, k); T, G = th[a:b].copy(), go[a:b].copy()
+    for i in range(w): u = (i + 1) / (w + 1); u = u * u * (3 - 2 * u); j = b - w + i; T[j - a] = (1 - u) * th[j] + u * th[j - n]; g = go[j - n].copy(); g[0] += tau * np.round((go[j, 0] - g[0]) / tau); G[j - a] = (1 - u) * go[j] + u * g
+    return T, G, d
+def make(name):
+    f, a, b, w = CLIPS[name]; F = Fit(); k = int(w * 60); a0 = max(a - w, 0); th, go = F.clip(f, a0, b + w + .05); lead = int(round((a - a0) * 60)); n = int(round((b - a) * 60)); th, go = th[lead - k if lead >= k else 0:], go[lead - k if lead >= k else 0:]; th, go = th[:n + 2 * k + 1], go[:n + 2 * k + 1]
+    if name in ('walk', 'stand'): th = F.level(th)
+    T, G, d = circle(th, go, k, w); print(name, len(T), 'frames; closes with', np.degrees(d[0]).round(1), 'deg', (d[1:] * 100).round(1), 'cm', flush=True); return name, T, G
+if __name__ == '__main__':
+    from multiprocessing import Pool
+    want = sys.argv[1:] or list(CLIPS); p = os.path.join(WORK, 'moves.npz'); out = dict(np.load(p)) if os.path.exists(p) else {}
+    with Pool(min(3, len(want))) as pool:
+        for n, T, G in pool.imap_unordered(make, want): out[n + '_th'], out[n + '_go'] = T, G
+    np.savez(p, **out)
