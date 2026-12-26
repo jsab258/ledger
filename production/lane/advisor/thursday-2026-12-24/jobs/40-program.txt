@@ -1,0 +1,19 @@
+model: claude-opus-5-6
+effort: high
+not before: 2026-12-30 13:30
+
+/goal Put our game into a Windows program of its own and find out by measurement what that brings on this PC. Met only when (1) FSR.md holds what AMD's FSR 4.1.2 costs on this card at 3440 x 1440, from AMD's own sample or your own, three measured runs, beside the same picture without it; (2) PROGRAM.bat starts a normal Windows program, no browser window, in which the test street of the game ..\evening\PLAY.bat starts can be walked and driven with the pad for ten minutes, with sound; (3) FSR 4.1.2 enlarges its live picture, fed with colour, depth, movement of every point and the small shake of the camera from our own renderer; (4) a table compares today's way and the program, same path, same hour, same people: pictures a second, slowest pictures, delay from pad to picture, memory; (5) two fresh helpers, told nothing, compare films of both at full size (people walking, wires, railings, wet road, dark corners) and name what is better and what is worse; (6) REPORT.md, one page: what works, what it cost, what the whole game would still need (sheets, menus, saves, live talk, voices), three ways with a price in days, your advice. Or at Thursday 31 December, 20:00, or at PRICE: 3 points. A proved "does not work, and here is why" is a full result. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, write STAND.md (what stands, what is next, exact commands), end. Nobody answers; you decide.
+
+WHY. The owner wants to know whether LEDGER can be finished without Unreal. The game runs in Chrome's window today. Chrome cannot load FSR 4, cannot trace light and gives us no say over memory. He decides on five results; this is a sixth, for the ways: browser, own program, Unreal.
+
+READ FIRST: block "program" in ..\SOLVED.md, then ..\HOUSE-RULES.md. Newest first: read AMD's pages and the code of whoever did it, dated December 2026, before you trust memory.
+
+FREE: the way. Give the first hour to three that differ in kind, each only as far as one coloured moving picture out of our renderer into DirectX 12 or Vulkan; then choose the one with the least that must be rewritten. The game's own code stays as it is; what the program needs goes beside it. No rewrite of the renderer.
+
+ORDER. First (1), alone: over 6 milliseconds means enlarging brings little here; say so, do the rest smaller. Then the picture out. Then FSR. Then pad, sound, ten minutes. A black window after four hours: stop, write why.
+
+WHAT YOU MAY FETCH. npm and pip packages; AMD's FSR SDK and its signed files from AMD's own GitHub page (the owner's yes, 26 December), into your folder, its terms copied into CREDITS.md first. Use the compiler that is already on the PC. No installer, no driver, no change to Windows, no program from anybody else: what would need one goes into the report as a wish.
+
+THIS PC. 32 GB, several sessions, one game window: ..\WINDOW.txt says whose turn it is, 40 minutes at a time; "hands" and "movement" work too, "hands" before you. Measure only in your own turn with nothing else heavy running, and write down what was running. A visible game window of the owner comes before all. 15 GB free on C:, 5 GB of memory.
+
+HOUSE. Two helpers at most. Long work runs in the background; end the turn. Nothing paid, no accounts. Stop only your own programs, by number; delete only what you made, never through a link. Never open a folder named keys. Change nobody else's folder. Push nothing.

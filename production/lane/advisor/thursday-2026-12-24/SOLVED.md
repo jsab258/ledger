@@ -419,3 +419,13 @@ Blueprint: 1.1, 5.2, FIT-G4, in lane-2026-11, production/lane/blueprint.
 
 HOUSE-RULES.md binds. Known: on 23 December the page file grew by up to 19 GB when memory ran short and gave it back later (10-MAN-REPORT.md).
 Blueprint: 9.x (BLUEPRINT-09-machinery.md), in lane-2026-11, production/lane/blueprint.
+
+## program (job 40, 30 December)
+
+1. Our renderer is three.js on WebGL (one WebGLRenderer), drawn at about 1920 and enlarged; page parts (sheets, menus, lines) lie on top as HTML. It runs from a small node server in Chrome's app window. Nobody here ever tried a program of our own, FSR 4 or a second renderer: no lessons of ours, only leads.
+2. AMD, page read 26 December (gpuopen.com, FSR SDK, "super resolution ml"): FSR 4.1.2 runs on RX 6000 under DirectX 12 (shader model 6.6) and Vulkan, only as AMD's signed files; it wants colour before the brightness curve, depth, movement of every point, and a known shake of the camera; exposure can be left out; no mask needed. 2.46 ms on an RX 6700 XT at 2560 x 1440. Ours has 34 per cent more points: a guess is 3.5 to 4 ms.
+3. BLITZWRECK (initcore on X, December): keeps its three.js code, WebGL calls run through NativeScript Canvas on DirectX 11, a DirectX 12 renderer on the same card adds the rest; "one hook in the scene pass". He had no page on top and rebuilt the display in 3D; flicker of neon and wet asphalt took longest. RTX 5090, nothing on AMD.
+4. Leads nobody tried: Electron can hand its finished picture to a program as a shared texture (then colour, depth and movement would have to travel in one picture, and 8 bits may be too few for depth); three.js on Dawn in node, which would mean its WebGPU renderer; ANGLE under our own window.
+5. ThreeRT is not for this job: slow in another's test, no network and no files for the game, and a program from outside needs the owner's yes.
+6. His floor: 60 pictures a second at 3440 x 1440, never under 30 (23 September). Standstills come from things made for the first time while he plays.
+Blueprint: 8.x (TECH-PLAN.md), in lane-2026-11, production/lane/blueprint.
