@@ -159,12 +159,8 @@ def spline(pts, n=48):
 
 # (points on his left side of the sheet, depth mm, half width mm, lip toward the outside, lip toward the middle, both sides?)
 FOLDS = [
-    ('nasolabial', [(.5465,.5510),(.5560,.5410),(.5672,.5230),(.5740,.5010),(.5760,.4780),(.5720,.4570)], .88, 2.4, .80, .15, 1),
-    ('marionette', [(.5555,.467),(.5615,.452),(.5640,.434),(.5615,.416)], .85, 1.2, .55, .25, 1),
-    ('bag',        [(.5440,.6120),(.5500,.6010),(.5620,.5930),(.5780,.5910),(.5930,.5965),(.6030,.6050)], .46, 1.55, .30, .55, 1),
     ('underlid',   [(.5500,.6120),(.5620,.6050),(.5780,.6045),(.5930,.6105),(.6020,.6190)], .28, .60, .30, .55, 1),
     ('lidcrease',  [(.5490,.6330),(.5560,.6455),(.5680,.6515),(.5820,.6520),(.5960,.6455),(.6080,.6350)], .55, .50, .60, .20, 1),
-    ('mentolabial',[(.5000,.4330),(.5140,.4340),(.5290,.4390),(.5400,.4470)], .75, 2.0, .15, .15, 1),
     ('ear front',  [(.7370,.6050),(.7330,.5700),(.7300,.5350),(.7255,.5000)], .45, .85, .35, .35, 1),
     ('ear front 2',[(.7270,.5850),(.7225,.5550),(.7190,.5200)], .28, .7, .35, .35, 1),
     ('cheek',      [(.6240,.5350),(.6310,.5060),(.6290,.4760),(.6200,.4480)], .30, 1.5, .35, .25, 1),
@@ -191,17 +187,8 @@ def relief(s, seed=5, log=print):
     R, m, md = s.R, s.m, s.md; z = lambda: np.zeros((R, R), np.float32); rng = np.random.default_rng(seed); t0 = time.time()
     B = lambda *a, **k: s.both(s.bump, *a, **k)
     # --- the soft shape of his age, both sides a little unlike
-    big = z()
-    big += 1.25 * B(.572, .6005, .024, .0085, rot=.05, l=1.08, r=.92)                 # bags under the eyes
-    big += 1.15 * B(.588, .6580, .027, .0085, rot=-.35, l=1.1, r=.9)                  # the lid's skin hanging over
-    big += 1.60 * B(.603, .4050, .022, .019, l=1.0, r=1.15)                            # jowls
-    big -= .90 * B(.5720, .3930, .010, .018)                                           # the notch beside the chin
-    big += 1.30 * B(.598, .5150, .028, .030, rot=.3, l=1.05, r=.95)                    # cheek above the fold
-    big -= 1.50 * B(.668, .6700, .030, .034)                                           # hollow temples
-    big -= .80 * B(.648, .5000, .024, .040, rot=.25)                                   # hollow under the cheekbone
-    big += .60 * s.bump(.500, .5545, .016, .012) + .35 * B(.513, .553, .009, .009)     # blunt nose tip
-    big += 1.1 * B(.540, .2700, .010, .080, rot=.10, l=1.0, r=.8) + .9 * s.bump(.505, .2750, .016, .022)  # cords of the neck, Adam's apple
-    big += .45 * noise(s.P, m, 26, 31, 2) + .20 * noise(s.P, m, 11, 32, 2)             # nobody is smooth
+    import form; big, kr = form.shape(s, log=log); big = blur(big, .35, md)
+    big += .42 * noise(s.P, m, 26, 31, 2) + .24 * noise(s.P, m, 11, 32, 2)             # nobody is smooth
     face = np.clip(s.grp('hockey_mask', 4) + s.grp('forehead_region', 4), 0, 1)
     lips = s.grp('full_lips', .8); ears = np.clip(s.grp('left_ear', 1.5) + s.grp('right_ear', 1.5), 0, 1); lids = s.grp('full_eyelids', 1.5); sock = s.grp('mouth_sock', .5)
     # --- the nostrils go deep, the edge of each lid is a small ledge
@@ -226,7 +213,7 @@ def relief(s, seed=5, log=print):
     ok = m * (1 - np.clip(lips * 1.5, 0, 1)) * (1 - ears) * (1 - sock)
     side = sstep(.80, .74, np.abs(s.u - .5) + .5)                                      # fade out behind the ears
     force = np.clip(np.clip(mag / .42, 0, 1.3) * (1 - .55 * bald) + .30 * neck, 0, 1.2) * ok * side
-    nose = s.grp('nose_region', 3); force *= (1 - .75 * nose) * (1 - .62 * s.bump(.5, .660, .022, .024))
+    nose = s.grp('nose_region', 3); force *= (1 - .75 * nose) * (1 - .62 * s.bump(.5, .660, .022, .024)) * (1 - .86 * s.bump(.5, .437, .046, .024))
     def spread(cell_mm, k, Lm, Am, Wm, lip, wob, sd, pw=1.0):
         pts = _scatter(np.clip(force ** pw * k, 0, 1).astype(np.float64), cell_mm / md, sd, R); n = len(pts); r = np.random.default_rng(sd)
         f = force[pts[:, 1].astype(int), pts[:, 0].astype(int)]
@@ -257,7 +244,7 @@ def relief(s, seed=5, log=print):
     lx = np.zeros_like(dx) + .12 * np.sign(s.u - .5) * np.minimum(np.abs(s.u - .5) * 25, 1); ly = np.ones_like(dy)
     lf = z().astype(np.float64); lc = z().astype(np.float64); pts = _scatter(np.clip(lips * 1.1, 0, 1).astype(np.float64) * .8, .66 / md, 401, R); n = len(pts); r = np.random.default_rng(401)
     _strokes(lf, lc, pts, 3.9 * r.lognormal(0, .50, n), 0.120 * r.lognormal(0, .60, n), .27 * r.lognormal(0, .40, n), lx, ly, sc, R, .10, .55, 401000)
-    import ear; eh, ek, eg = ear.shape(s); hole = np.maximum(hole, ek); col = col + .55 * eg; log('ears', round(time.time() - t0, 1))
+    import ear; eh, ek, eg = ear.shape(s); hole = np.maximum(hole, ek); col = col + .55 * eg + .60 * kr; log('ears', round(time.time() - t0, 1))
     keep = m.astype(np.float32); wr = np.clip(wr, -2.6, 1.6)
     # deep creases stay deep, fine ones soften at the eyelid's edge
     out = dict(big=(big * (1 - sock) * (1 - .85 * lips) * (1 - .8 * ears) + eh).astype(np.float32) * keep, wr=wr.astype(np.float32) * keep, fine=((fine + pore) * (1 - .8 * sock) + grain + lf).astype(np.float32) * keep,
@@ -270,18 +257,18 @@ def hair_zones(s):
     """where hair grows: 0..1 maps on the sheet (scalp wreath, beard, moustache), from the place on the head in mm."""
     x, y, z = s.Pf[..., 0], s.Pf[..., 1], s.Pf[..., 2]; ax = np.abs(x); wob = noise(s.P, s.m, 9, 71, 3); w2 = noise(s.P, s.m, 22, 72, 2)
     # wreath: from the temples round the back, bare on top
-    top = 354 + 11 * sstep(20, -70, z) + 4.5 * w2 + 3.5 * wob + 8 * sstep(70, 30, ax) * sstep(-40, -90, z); front = 51 + .42 * (np.minimum(y, 332) - 300) - 34 * sstep(330, 358, y) + 4.4 * wob + 4.0 * w2
-    side = sstep(top + 7, top - 14, y) * sstep(front + 9, front - 12, z)
+    top = 354 + 11 * sstep(20, -70, z) + 4.5 * w2 + 3.5 * wob + 8 * sstep(70, 30, ax) * sstep(-40, -90, z); front = 57 + .38 * (np.minimum(y, 332) - 300) - 36 * sstep(326, 360, y) + 4.4 * wob + 4.0 * w2
+    side = sstep(top + 13, top - 22, y) * sstep(front + 9, front - 15, z)
     nape = 222 + 10 * sstep(0, 60, ax) + 2.5 * wob; ear = np.clip(s.grp('left_ear', 1.0) + s.grp('right_ear', 1.0), 0, 1)
-    low = np.clip(sstep(314, 325, y) + sstep(-2, -12, z) * sstep(nape - 6, nape + 10, y) + sstep(272, 283, y + 2 * wob) * sstep(12, 18, z + 1.2 * wob), 0, 1)
+    low = np.clip(sstep(314, 325, y) + sstep(-2, -12, z) * sstep(nape - 14, nape + 24, y) + sstep(262, 280, y + 2 * wob) * sstep(12, 18, z + 1.2 * wob), 0, 1)
     wreath = side * low * (1 - np.clip(ear * 3, 0, 1))
     # beard: below a line from the sideburn to the corner of the mouth, down to the throat
-    line = 262 - 26 * sstep(74, 34, ax) + 3 * wob; b = sstep(line + 6, line - 8, y) * sstep(176, 192, y + 4 * w2 + .20 * np.minimum(z - 60, 0)) * sstep(12, 26, z) * (1 - np.clip(s.grp('full_lips', 1.2) * 2.2, 0, 1))
-    side_b = sstep(285, 270, y) * sstep(line - 6, line + 6, y) * sstep(28, 36, z) * sstep(52, 44, z) * .8
+    line = 263 - 25 * sstep(68, 31, ax) + 3 * wob; b = sstep(line + 7, line - 9, y) * sstep(158, 184, y + 4 * w2 + .20 * np.minimum(z - 60, 0)) * sstep(12, 26, z) * (1 - np.clip(s.grp('full_lips', 1.2) * 2.2, 0, 1))
+    side_b = sstep(286, 272, y) * sstep(line - 6, line + 6, y) * sstep(28, 36, z) * sstep(60, 48, z) * .9
     beard = np.clip(b + side_b, 0, 1)
     # moustache: from under the nose out past the corners of the mouth
-    m = np.exp(-((ax - 17) / 17.5) ** 4) * sstep(231.5, 235.5, y) * sstep(258.5, 253, y + .28 * np.maximum(ax - 9, 0) + 1.2 * wob) * sstep(80, 100, z)
-    m = np.maximum(m, np.exp(-((ax - 31) / 6.5) ** 2 - ((y - 230.5) / 6.5) ** 2) * (z > 80)) * (1 - np.clip(s.grp('full_lips', .8) * 2, 0, 1)) * (1 - np.clip(s.grp('nose_region', .8) * 1.3 * (y > 255), 0, 1)); m *= 1 - .25 * np.exp(-(x / 2.2) ** 2)
+    m = np.exp(-((ax - 16) / 17.5) ** 4) * sstep(234, 238, y) * sstep(259, 253, y + .28 * np.maximum(ax - 9, 0) + 1.2 * wob) * sstep(80, 100, z)
+    m = np.maximum(m, np.exp(-((ax - 30) / 6.8) ** 2 - ((y - 232.0) / 8.5) ** 2) * (z > 80)) * (1 - np.clip(s.grp('full_lips', .8) * 2, 0, 1)) * (1 - np.clip(s.grp('nose_region', .8) * 1.3 * (y > 255), 0, 1)); m *= 1 - .25 * np.exp(-(x / 2.2) ** 2)
     return dict(wreath=wreath.astype(np.float32) * s.m, beard=beard.astype(np.float32) * s.m, tash=np.clip(m, 0, 1).astype(np.float32) * s.m)
 
 def colour(s, o, Z, seed=9, log=print):
@@ -303,7 +290,7 @@ def colour(s, o, Z, seed=9, log=print):
     # creases hold blood and shade, pores hold dirt
     cr = np.clip(o['col'], 0, 1.2); h += .13 * cr; me += .07 * cr; me += .26 * o['pore'] * (.4 + .6 * o['wide']); h += .10 * o['pore']
     # lips: thin skin, much blood, a little brown
-    h = h * (1 - lips) + lips * (.60 + .13 * N(2.4, 97, 2) + .08 * N(.9, 101, 2) + .20 * o['lipc']); me = me * (1 - .5 * lips) + lips * (.27 + .06 * N(3.1, 102, 2) + .10 * o['lipc'])
+    part = np.exp(-((y - (233.6 - .0008 * s.Pf[..., 0] ** 2)) / 1.5) ** 2) * lips; h = h * (1 - lips) + lips * (.56 + .50 * part + .13 * N(2.4, 97, 2) + .08 * N(.9, 101, 2) + .20 * o['lipc']); me = me * (1 - .5 * lips) + lips * (.30 + .55 * part + .06 * N(3.1, 102, 2) + .10 * o['lipc'])
     rim = np.exp(-(o['edge'] / 1.15) ** 4) * m; h = h * (1 - .8 * rim) + .8 * rim * .74; me = me * (1 - .85 * rim) + .85 * rim * .13; h += .5 * o['hole']; me += 1.9 * o['hole']
     h = h + .55 * o['sock']; h = np.clip(h, .05, 2.4); me = np.clip(me, .04, 3.2)
     base = np.array([.815, .690, .600], np.float32); c = base * np.exp(-(me[..., None] * MEL + h[..., None] * HEM))

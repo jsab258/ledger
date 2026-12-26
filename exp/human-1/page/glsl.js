@@ -78,7 +78,7 @@ void main(){ vec3 N=normalize(vN),T,B; vec3 V=normalize(uEye-vP); vec3 n=bump(N,
  vec3 dx=dFdx(n),dy=dFdy(n); float va=min(.25*(dot(dx,dx)+dot(dy,dy))*2.,.16); float ao=vK.x*cav; float nv=max(dot(n,V),.02);
  float r1=sqrt(clamp(rough*rough*rough*rough+va,0.,1.)),r2=sqrt(clamp(rough*rough*rough*rough*.16+va,0.,1.)); vec3 H=normalize(L+V); float nh=max(dot(n,H),0.),vh=max(dot(V,H),0.),nL=max(nl,0.);
  float F=.032+.968*pow(1.-vh,5.); float sp=mix(ggx(nh,r1)*vis(nv,nL,r1),ggx(nh,r2)*vis(nv,nL,r2),.22+.4*wet)*F*nL*s; c+=uKeyC.rgb*sp*mt.a*2.*cav;
- vec3 R=reflect(-V,n); float so=clamp(pow(nv+ao,exp2(-16.*rough-1.))-1.+ao,0.,1.); so*=clamp(1.+1.3*dot(R,N),0.,1.); float rr=sqrt(sqrt(clamp(rough*rough*rough*rough+va,0.,1.))); vec2 eb=envB(nv,rr); c+=env(R,rr)*(.032*eb.x+eb.y*.9)*so*mt.a*2.;
+ vec3 R=reflect(-V,n); float so=clamp(pow(nv+ao,exp2(-16.*rough-1.))-1.+ao,0.,1.); so*=clamp(1.+1.3*dot(R,N),0.,1.); float rr=sqrt(sqrt(clamp(rough*rough*rough*rough+va,0.,1.))); vec2 eb=envB(nv,rr); { vec2 e2=envB(nv,rr*.62); c+=(env(R,rr)*(.034*eb.x+eb.y*.95)*.72+env(R,rr*.62)*(.034*e2.x+e2.y*.95)*(.42+.35*wet))*so*mt.a*2.35; }
  if(uDbg.x>.5){ c=uDbg.x<1.5?vec3(.18)*E0/PI*2.5:uDbg.x<2.5?alb:uDbg.x<3.5?n*.5+.5:vec3(rough); }
  o=vec4(c,1.); }`;
 // ---- teeth, gums, tongue

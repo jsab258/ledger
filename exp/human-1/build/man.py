@@ -1,7 +1,7 @@
 """Who he is: the invented identity, his age, and the face's own folding directions."""
 import numpy as np, os, sys
 from gnm import GNM, Decoder
-import mesh
+import mesh, shape
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 WORK = os.environ.get('HUMAN_WORK', os.path.join(ROOT, '.work')); os.makedirs(WORK, exist_ok=True)
@@ -10,9 +10,10 @@ SRC = os.path.join(WORK, 'src')
 def load():
     g = GNM(os.path.join(SRC, 'gnm_head_v3.npz'))
     g.idec = Decoder(os.path.join(SRC, 'identity_decoder_model.npz')); g.edec = Decoder(os.path.join(SRC, 'expression_decoder_model.npz'))
-    return g
+    v, j, g.before = shape.him(g, chance(g)); g.template_vertex_positions, g.template_joint_positions = v, j; return g       # from here on the model's average man is him
 
-def identity(g):
+def identity(g): return np.zeros(len(g.vertex_identity_basis))
+def chance(g):
     """two invented heads out of 4000 drawn by chance, mixed: long ears, thin lips, broad nose, bags."""
     rng = np.random.default_rng(58); n = 4000
     Z = rng.normal(size=(n, g.idec.latent)); C = np.zeros((n, g.idec.cond)); C[:, 1] = 1; C[:, 4] = 1
