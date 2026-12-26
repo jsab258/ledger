@@ -1,12 +1,12 @@
 <!DOCTYPE html><meta charset=utf-8><title>bench</title><body style="margin:0;background:#222"><canvas id=c></canvas>
 <script type=module>
-import * as THREE from './three.module.min.js'; import { Man } from './man.js'; import { LIGHTS } from './lights.js';
+import * as THREE from './three.module.min.js'; import { Man } from './man.js'; import { LIGHTS } from './lights.js'; import { Life } from './life.js';
 const canvas = document.getElementById('c'); const r = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true }); r.outputColorSpace = THREE.LinearSRGBColorSpace; r.setPixelRatio(1);
 const man = window.man = new Man(r, window.OPT || {}); window.THREE = THREE; window.LIGHTS = LIGHTS;
 window.ready = man.load('./').then(() => true);
 window.shoot = async o => {
   const { w = 720, h = 540, dist = .9, yaw = 0, pitch = 0, fov = 25, look = [0, .27, .04], light = 0, n = 8, debug = 0, weights = {}, head = [0, 0, 0], gaze = [0, 0], lens = 0, over = {} } = o;
-  r.setSize(w, h, false); man.size(w, h); const L = { ...LIGHTS[light], ...over, key: over.key === null ? null : LIGHTS[light].key ? { ...LIGHTS[light].key, ...(over.key || {}) } : over.key }; await man.light(L, './'); man.debug = debug; man.w = weights; man.pose?.(head, gaze);
+  r.setSize(w, h, false); man.size(w, h); const L = { ...LIGHTS[light], ...over, key: over.key === null ? null : LIGHTS[light].key ? { ...LIGHTS[light].key, ...(over.key || {}) } : over.key }; await man.light(L, './'); man.debug = debug; man.w = weights; man.pose?.(head, gaze); if (o.life) { const f = new Life(o.life.seed || 58); f.meet(yaw * Math.PI / 180 * (o.life.meet ?? 1), pitch * Math.PI / 180 * (o.life.meet ?? 1)); if (o.life.say !== undefined) { f.step(o.life.say); f.speak(); f.step(o.life.t - o.life.say); } else f.step(o.life.t); f.drive(man); }
   const cam = new THREE.PerspectiveCamera(fov, w / h, .02, 100); const y = yaw * Math.PI / 180, p = pitch * Math.PI / 180; cam.position.set(look[0] + dist * Math.sin(y) * Math.cos(p), look[1] + dist * Math.sin(p), look[2] + dist * Math.cos(y) * Math.cos(p)); cam.lookAt(...look); cam.updateMatrixWorld(); man.dirty();
   const fw = new THREE.Vector3(); cam.updateMatrixWorld(); cam.getWorldDirection(fw); const focus = o.focus || new THREE.Vector3(0, .305, .112).applyAxisAngle(new THREE.Vector3(0, 1, 0), head[0]).sub(cam.position).dot(fw) * (Math.abs(yaw) > 60 ? 1 : 1);
   const t = performance.now(); for (let i = 0; i < n; i++) { man.sample(cam, { focus, radius: lens }); } man.show(null); r.getContext().finish(); const px = new Uint8Array(4); r.getContext().readPixels(0, 0, 1, 1, r.getContext().RGBA, r.getContext().UNSIGNED_BYTE, px); return Math.round((performance.now() - t) / n);
