@@ -153,7 +153,7 @@ MELTON = dict(mass=.80, stretch=2500., shear=110., bend=float(os.environ.get('BE
 # They are only where the cloth likes to bend; the machine still decides what they do in every moment.
 FOLDS = dict(
     back=[(-.215, .445, -.262, 0, .012, .019, .010, 1), (-.120, .462, -.150, 0, .012, .018, -.008, 1), (-.035, .36, -.050, 0, .008, .016, .006, 1), (.070, .455, .060, 0, .011, .018, .009, 1), (.165, .460, .195, 0, .013, .019, -.010, 1), (.235, .42, .285, 0, .010, .018, .006, 1),
-          (-.290, .395, -.165, .20, .008, .013, .010, 0), (.290, .40, .155, .235, .008, .013, -.012, 0), (.300, .345, .210, .16, .005, .012, .006, 0), (-.21, .135, -.02, .112, -.005, .008, .008, 0), (.03, .152, .22, .128, -.005, .008, -.009, 0), (-.11, .195, .09, .182, -.003, .009, .010, 0),
+          (-.290, .395, -.165, .20, .008, .013, .010, 0), (.290, .40, .155, .235, .008, .013, -.012, 0), (.300, .345, .210, .16, .005, .012, .006, 0), (-.300, .095, -.130, .170, .0035, .014, .008, 0), (.300, .120, .150, .205, .003, .014, -.008, 0),
           (.070, .628, .228, .535, .0042, .0075, .006, 0), (.100, .588, .232, .500, .0036, .007, -.005, 0), (-.060, .610, -.215, .548, .0042, .0075, -.007, 0), (-.110, .528, -.235, .560, .0034, .007, .006, 0), (-.17, .60, -.222, .50, .003, .007, .004, 0), (-.055, .548, .070, .532, .0022, .010, .006, 0), (.02, .60, .12, .615, .002, .009, -.004, 0)],
     front=[(.255, .44, .288, 0, .010, .017, .008, 1), (.170, .470, .188, .235, .007, .016, -.008, 0), (.062, .41, .060, .25, .004, .014, .005, 0), (.292, .40, .165, .275, .007, .013, .010, 0), (.100, .612, .216, .530, .0040, .0075, .006, 0), (.115, .562, .222, .505, .0032, .007, -.005, 0)],
     sleeve=[(-.100, -.105, .085, -.048, .008, .011, .006, 0), (-.105, -.132, .100, -.106, .007, .010, -.005, 0), (-.100, -.155, .090, -.178, .008, .011, .006, 0), (-.085, -.178, .070, -.234, .007, .011, -.006, 0), (-.150, .040, .015, -.068, .006, .014, .010, 0), (.160, .035, .035, -.062, .007, .014, -.010, 0),
@@ -167,7 +167,7 @@ def pressed_in(g, E, fa, fb, much=float(os.environ.get('FOLD', 1.35))):
         pv = nm[g.vp] == n; u, v = g.flat[pv].T; turned = n in getattr(g, 'TURNED', ('frontR', 'sleeveR')); x = -u if turned else u; h = np.zeros(len(x))
         for x0, y0, x1, y1, A, w, bow, hem in getattr(g, 'FOLDS', FOLDS)[kind]:
             if turned: j = rng.uniform(-1, 1, 4); x0, x1, y0, A = x0 + .012 * j[0], x1 + .014 * j[1], y0 + .014 * j[2] * (1 - hem), A * (1 + .3 * j[3])
-            dx, dy = x1 - x0, y1 - y0; L = np.hypot(dx, dy); t = ((x - x0) * dx + (y := v - y0) * dy) / L ** 2; s = ((x - x0) * dy - y * dx) / L - bow * 4 * t * (1 - t); h += A * ((t > 0) & (t < (1.2 if hem else 1))) * sm(t / .35) * (1 if hem else sm((1 - t) / .35)) * np.exp(-.5 * (s / w) ** 2)
+            dx, dy = x1 - x0, y1 - y0; L = np.hypot(dx, dy); t = ((x - x0) * dx + (y := v - y0) * dy) / L ** 2; s = ((x - x0) * dy - y * dx) / L - bow * 4 * t * (1 - t); h += A * (.8 if kind == 'sleeve' else 1) * ((t > 0) & (t < (1.2 if hem else 1))) * sm(t / .35) * (1 if hem else sm((1 - t) / .35)) * np.exp(-.5 * (s / w) ** 2)
         H = np.zeros((len(g.vp), 3)); H[pv] = np.stack([u, v, h * much], 1); on = np.where(ids & (nm[g.piece[fa]] == n) & (nm[g.piece[fb]] == n))[0]; ta, tb = g.tri[fa[on]], g.tri[fb[on]]; q = np.zeros((len(on), 4), int)
         for c in range(4): q[:, c] = np.where((w4 := g.w[ta] == E[on][:, c, None]).any(1), ta[np.arange(len(on)), w4.argmax(1)], tb[np.arange(len(on)), (g.w[tb] == E[on][:, c, None]).argmax(1)])
         out[on] = angle(H, q)
@@ -186,7 +186,8 @@ def job(path, g, X, wear, bx, first, sub=20, warm=0, buttons=(1, 2, 3, 4), th0=N
     on = c[fa] & c[fb]; Q = np.zeros((g.n, 3)); cc = z['collar']; Q[g.w[cc]] = g.mould[cc]; pressed = np.zeros(len(E)); pressed[on] = angle(Q, E[on])
     FL = pressed_in(g, E, fa, fb)
     if th0 is not None and tz['collar'].any():                                     # wear creases the sleeves and a little the body; hem and front edges hang straight, the collar keeps the shape it was pressed into
-        nm_ = np.array(g.names)[g.piece[fa]]; mid = g.flat[g.tri[fa]].mean(1); keep = np.where(np.char.startswith(nm_, 'sleeve'), 1., .6 * np.clip((mid[:, 1] - .12) / .15, 0, 1) * np.where(np.char.startswith(nm_, 'front'), np.clip((np.abs(mid[:, 0]) - .05) / .06, 0, 1), 1)); th0 = np.where(on, pressed, (th0 - FL) * keep + FL)
+        nm_ = np.array(g.names)[g.piece[fa]]; mid = g.flat[g.tri[fa]].mean(1); keep = np.where(np.char.startswith(nm_, 'sleeve'), 1., .6 * np.clip((mid[:, 1] - .12) / .15, 0, 1) * np.where(np.char.startswith(nm_, 'front'), np.clip((np.abs(mid[:, 0]) - .05) / .06, 0, 1), 1)); th0 = np.where(on, pressed, th0 * keep + FL)
+    elif th0 is not None: th0 = th0 + FL
     if th0 is None:
         th0 = pressed + FL
         if rest0 is not None: th0 = th0 + np.where(on, 0, rest0(E))

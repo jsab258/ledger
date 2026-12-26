@@ -27,6 +27,7 @@ if __name__ == '__main__':
         if a.startswith(("vec3 fn=", "c=uDbg")) and s.count(a) == 0 and "isnan" in s: continue        # the head session cures broken numbers itself by now
         assert s.count(a) == 1, a; s = s.replace(a, b)
     open(p, 'w').write(s)
+    p = os.path.join(OUT, 'jumper.js'); s = open(p).read(); a = 'm.meta.triangles += M.triangles;'; assert s.count(a) == 1; open(p, 'w').write(s.replace(a, a + ' m.meta.jumperTriangles = M.triangles;'))      # our page counts it with the clothes
     m, _ = read(os.path.join(SRC, 'man.bin')); e = np.mean(m['eye']['centres'], 0); up, fore = EYES[0] - e[1], EYES[1] - e[2]
     # the jumper: a round of it about the neck, the rest is under our jacket and would only come through
     J, A = read(os.path.join(SRC, 'jumper.bin')); P = A['pos'][0] + [0, up, fore]; ok = (P[:, 0] / .122) ** 2 + ((P[:, 2] - .022) / .128) ** 2 < 1; ok &= P[:, 1] > 1.30; T = A['idx'][0]; T = T[ok[T].all(1)]; u, inv = np.unique(T, return_inverse=True); fa = A['fa'][0].astype(int); s = np.where(ok[fa] & np.isin(fa, u))[0]; at = np.full(len(P), -1); at[u] = np.arange(len(u)); b = pack.Box(); K = J['K']; J.update(n=len(s), triangles=len(T)); b.meta = J

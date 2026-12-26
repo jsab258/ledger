@@ -24,6 +24,8 @@ if __name__ == '__main__':
     for nm in names:
         bx, ex, p, n, go = motion(F, W, nm, key='legs' if legs else 'body'); print(nm, 'body', bx.shape, round(time.time() - t0), 's', flush=True); k = int(os.environ.get('LAPS', 2)); B, X_ = laps(bx, p, n, k), (None if legs else laps(ex, p, n, k)); first = p + n * (k - 1); J = os.path.join(WORK, f'{what}-{nm}.job')
         garment.job(J, g, garment.world(X0, go[0]), W, B, first, sub=SUB, warm=20, extra=X_, th0=th0, creep=creep, box=moves.crate() if nm == 'sit' else (), **(more if legs or nm == 'wear' else dict(held=garment.neck(g)))); del B, X_; Y, cr = garment.run(J, J[:-3] + 'out', g.n); os.remove(J); os.remove(J[:-3] + 'out')
+        c = np.stack([go[:, 1], np.full(n, 1.), go[:, 2]], 1)[:, None]; far = np.abs(Y[:n] - c).max((1, 2)); print('farthest from him', far.max().round(2), 'm', flush=True)
+        if not np.isfinite(far).all() or far.max() > 1.35: sys.exit(f'BLOWN: {what} {nm} left him at frame {int(np.argmax(~(far <= 1.35)))}')      # nothing may be built on a run like that
         Y = close(np.concatenate([Y, Y[-1:]])[:n + K], n); out = os.path.join(WORK, f'{what}-{nm}{os.environ.get("OUT", "")}.npz'); np.savez(out, Y=Y.astype(np.float32), go=go, net=NET); print(out, Y.shape, round(time.time() - t0), 's', flush=True)
         if nm == 'wear' and not legs: garment.rest_neck(g, W, Y[0], bx[p])          # where the collar lies on a standing man, for all the other movements
         if creep > 0: np.save(os.path.join(WORK, f'{what}-worn-{nm}.npy'), cr)
