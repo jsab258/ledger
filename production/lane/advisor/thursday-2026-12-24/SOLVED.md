@@ -385,6 +385,7 @@ What months of trying left (all of it: production/lane/advisor/what-we-have/A-pe
 5. The seven new people have living hands and joints that turn in the right place (..\people\HANDOVER.md); everybody else still walks on bent knees.
 6. The thing must be held by the hand, not stuck to a bone: weight shows in wrist and shoulder.
 7. People act by the rules, the picture obeys: a movement gets who, whom, what thing, where, how sure, and gives back "done" or "broken off". Name the four that way, so that thirty-six can follow.
+8. The bodies may change this week (added 26 December, 14:10): exp/human-1 makes a man on Google's free head model, exp/human-2 dresses him on Meta's free body rig, both with another skeleton than today's MetaHumans. So nothing you make may hang on today's skeleton alone: keep every movement as places of joints in metres, contact points and times beside the finished file, one table says which joint is which, and METHOD.md says what a second skeleton would cost.
 Blueprint: 5.2 and 1.x (body language is part of the game's heart, REGIST/D29), in lane-2026-11, production/lane/blueprint.
 
 ## mend4 (job 36, 26 December, 12:45)
@@ -413,6 +414,7 @@ Block "moves" binds you; the whole list of what was tried: production/lane/advis
 5. Mixamo's file names lie; of its starts and stops the middle slid 5 to 23 cm. Epic's clips: Unreal only. BONES-SEED (142,220 recordings) needs an account: not for us.
 6. Numbers: a man's step 0.78 m; GTA V 2.0 steps a second, Red Dead 2 1.8 to 1.9; walk to standing 0.6 to 1.2 s; turns every 45 degrees and starts and stops for each foot in Kingdom Come II; people notice 2 to 3 cm of slide.
 7. Seven of the cast stand and walk on straight knees, everybody else on bent ones (..\people\HANDOVER.md). He liked: getting up after a fall, in and out of the car, run and stop, stepping back.
+8. The bodies may change this week (added 26 December, 14:10): exp/human-1 (Google's free head model) and exp/human-2 (Meta's free body rig, Apache 2.0, already walking on a CMU recording) have other skeletons than today's MetaHumans. The library, the choosing and the joins must not hang on one skeleton: keep each movement in its own first skeleton too, bring it over by one command with a table of joints, and show at the end one walk with start, turn and stop on the body of exp/human-2 (branch of the same name) beside Frank. If the owner takes the new man, your work has to go with him.
 Blueprint: 1.1, 5.2, FIT-G4, in lane-2026-11, production/lane/blueprint.
 
 ## room (job 39, 26 December, 13:50)
