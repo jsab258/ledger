@@ -441,3 +441,8 @@ Blueprint: 8.x (TECH-PLAN.md), in lane-2026-11, production/lane/blueprint.
 5. Against real British readers our people are too slow (3.1 against 4.4 syllables a second), too full of holes (1.6 against 0.5 s silence in a line) and too even: ..\voices3\NOTES.md, 26 December.
 6. New since our last look (read 26 December): VelvetVoice, one man's project, seven feelings by words, 2 to 20 times real time on a processor by its own page, accents not mentioned; ZONOS3-Small (23 December): follows directions and laughs, but needs an 80 GB card; Caramel-2: two fixed voices, Apple only; Phonon: not for a sold game.
 Blueprint: 5.13, 3.6 and 8.x, in lane-2026-11, production/lane/blueprint.
+
+## clothes2 (job 42, 27 December, 21:00)
+
+Goes on where job 32 was paused on 26 December, 18:15 (the owner keeps some of his week for himself until then). ..\clothes\STAND.md and NOTES.md say what was tried. The advisor's eye on the pictures of 17:00: standing, the front is too smooth; the sleeves bulge at the elbows; in low sun the blue is too light; Rita's blouse shines and gains little over today's. Bodies may change (block "movement", 8): the pattern must stay free of one body.
+Blueprint: 5.1.4 and 5.11.3, in lane-2026-11, production/lane/blueprint.

@@ -4,7 +4,7 @@
 
 | Account | Now | Next | After that |
 |---|---|---|---|
-| Main (week resets Monday 28 December 13:10; half price until 4 January 01:00) | clothes, mend4 (22:00), voices3 (27 December 10:00), the liar (22:05), this chat | from Monday: guns 14, livevoice 6, ruler 4, hands 4, stress 3, trellis 1; Tuesday movement 10; Wednesday program 3; light two ways 2 | clothes finished with the winner of the four jackets, the new light into the game (1.3b): out of the 15 points that 1.1a and 1.1b no longer take here |
+| Main (week resets Monday 28 December 13:10; half price until 4 January 01:00) | clothes paused 18:15 (go on Sunday 21:00 with what is left), mend4 (22:00), voices3 (27 December 10:00), the liar (22:05), this chat | from Monday: guns 14, livevoice 6, ruler 4, hands 4, stress 3, trellis 1; Tuesday movement 10; Wednesday program 3; light two ways 2 | clothes finished with the winner of the four jackets, the new light into the game (1.3b): out of the 15 points that 1.1a and 1.1b no longer take here |
 | Second (Mac, local; resets Wednesday 30 December 08:00) | the rival, max, to Friday 1 January 18:00 at the latest | 1.1b, first half: the ordinary days of the first seventeen people as text (600 to 800 lines) | 1.1b, second half: the answers at the heads, after the hands test (31 December) has said which movements stay |
 | Third (cloud, never more than two sessions) | the man; the dressed man | without Unreal (prompt ready) as soon as one of them ends | lips (prompt ready, needs the man), Mickey's office, the cab (prompts to be written) |
 
