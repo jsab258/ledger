@@ -1,0 +1,36 @@
+// A constable at close quarters: he stops a lone man after eleven and asks what he does here; he knows a threat, a lie or a
+// note in the licence when he meets one. And when a shot has been heard: the nearest man stands back and waits, the armed
+// ones come late, the street is shut; at War two fixed points are watched, and a cornered man with a gun may use it.
+// Owns: closed, checks.
+import { DAY, dayOf, minOf, isDark } from './time.js';
+import { outdoors, metres } from './map.js';
+import { note, use, chance, plan, put } from './record.js';
+import { where, alive, keep, at as whoAt } from './people.js';
+import { scare } from './bonds.js';
+import * as M from './memory.js';
+import * as Me from './me.js';
+import * as L from './law.js';
+export const start = (W) => { W.closed = null; W.checks = { m: -9999, e: null }; };
+export const shut = (W, at) => W.closed && W.closed.to > W.now && W.closed.at === at;
+export const waits = (W, D) => {
+  const at = W.me.where.at, S = D.squad, x = minOf(W.now) < 720 ? minOf(W.now) + 1440 : minOf(W.now); if (!at || D.place[at].off || Me.held(W) || W.checks.m > W.now - 8 * 60 || W.mustBe(W)?.at < W.now + 25) return false;
+  if (W.dial?.step >= 3 && S.checkpoints.includes(at) && x >= S.check_from && x <= S.check_to && chance(W, `check|${at}|${Math.floor(W.now / 60)}`) < S.check_chance) { W.checks = { m: W.now, e: W.dial.e ?? null }; use(W, 'beat.checkpoint'); W.agenda.length && plan(W, W.now, 'law.stop', { key: 'check', why: 'the checkpoint', e: W.dial.e ?? 'row:tune:law.patrol_cars_at_war' }); return true; }
+  if (x >= S.challenge_from && x <= S.challenge_to && outdoors(D, at) && at !== D.roles.yard && at !== D.roles.rank_home) { const o = L.officer(W, D), edge = L.onEdge(W, D, at) ? 2.5 : 1, h = holds(W, D, o); if (alive(W, o) && L.gap(W, D, at) <= 4 && chance(W, `stops|${at}|${Math.floor(W.now / 40)}`) < S.challenge_chance * edge * (h ? 2 : 1)) { W.checks = { m: W.now, e: h?.e ?? null }; use(W, 'beat.challenge'); plan(W, W.now, 'law.stop', { key: 'hour', why: h ? 'cause' : 'the hour', e: h?.e ?? 'row:routine:' + o, o }); return true; } }
+  return false; };
+// what that constable himself holds of him: his own eyes, a coat that was read out, a plate
+export const holds = (W, D, o) => (W.holds[o] ?? []).filter((h) => W.deeds[h.d].by === D.roles.me && h.who >= 2 && W.now - W.deeds[h.d].m < 7 * DAY && !W.deeds[h.d].settled).sort((a, b) => W.deeds[b.d].sev - W.deeds[a.d].sev)[0] ?? null;
+export const WIRE = {
+  // talk with a constable is judged only against what he holds himself
+  constable: (W, D, how, of, e) => { const h = holds(W, D, of), me = D.roles.me; if (how === 'a story') { const caught = !!h && h.who >= 2; const x = note(W, { r: 'beat.lie', k: caught ? 'lie.caught' : 'lie.stands', who: of, to: me, at: W.me.where.at, n: caught ? { deed: h.d } : {}, knows: caught ? [h.d] : null, b: [e, h?.e], v: 2 }); if (caught) { L.reported(W, { d: h.d, p: of, named: true, e: x, by: me, sev: W.deeds[h.d].sev }); W.checks.m = W.now - 7 * 60; } return caught ? null : 'goes on'; }
+    if (how === 'a threat') { const sold = W.law.bought[of]; if (sold) { L.unbuy(W, of); note(W, { r: 'beat.threat', k: 'bought.ends', who: of, to: me, at: W.me.where.at, b: [e], v: 2 }); return null; } const d = W.newDeed(W, D, { k: 'threat', by: me, on: of, at: W.me.where.at, sev: 0.35, e }), again = (W.checks.threats ?? 0) > 0; W.checks.threats = (W.checks.threats ?? 0) + 1; use(W, 'beat.threat'); if (again) L.custody(W, D, { d, e, o: of }); else L.short(W, D, { d, e, o: of, hours: 2 }); return 'held'; } return null; },
+  // a shot somebody heard: the nearest constable first, the armed ones later, and what they find
+  shotsFired: (W, D, d, e) => { const x = W.deeds[d], S = D.squad, ears = D.ids.filter((p) => M.has(W, p, d) && p !== x.by && !(x.men ?? []).includes(p) && alive(W, p)); if (!ears.length || !D.place[x.at] || D.place[x.at].off || W.closed?.to > W.now) return; const o = L.officer(W, D), caller = ears.find((p) => !D.roles.officers.includes(p)) ?? ears[0]; const c = note(W, { r: 'beat.guncall', k: 'gun.call', who: caller, to: o, at: where(W, D, caller).at, n: { deed: d }, knows: [d], b: [e], v: 1 }); plan(W, W.now + S.nearest_after, 'beat.nearest', { key: d, d, o, e: c }); if (W.dial.step >= 2) plan(W, W.now + (W.dial.step >= 3 ? S.armed_after_war : S.armed_after), 'beat.armed', { key: d, d, e: c }); },
+};
+export const RUN = {
+  'beat.nearest': (W, D, a) => { const x = W.deeds[a.d], o = a.o, by = x.by; if (!alive(W, o)) return; const near = alive(W, by) && by !== D.roles.me && where(W, D, by).at === x.at, t = D.people[by]?.temper, S = D.squad, e = note(W, { r: 'beat.nearest', k: 'stands.back', who: o, to: null, at: x.at, n: { sees: near ? by : undefined }, b: [a.e], v: 1 }); M.learn(W, D, o, { d: a.d, how: near ? 'saw' : 'heard', from: o, at: x.at, sure: near ? 0.8 : 0.4, who: near ? 4 : 0, e });
+    // a man with a gun and no way out: most put it down, a few do not
+    if (near && W.dial.step >= 2 && !(W.cases ?? []).some((c) => c.off)) { const fires = t.nerve >= S.cornered_nerve && t.grudge >= S.cornered_grudge && chance(W, `corner|${a.d}`) < S.cornered_fires; if (fires) { const kills = chance(W, `cornerd|${a.d}`) < S.cornered_kills, f = note(W, { r: 'beat.cornered', k: 'fires.at.officer', who: by, to: o, at: x.at, n: { hit: kills }, b: [e, x.e], v: 2 }), d2 = W.newDeed(W, D, { k: 'shooting', by, on: o, at: x.at, sev: kills ? 1 : 0.95, lvl: 3, e: f, noise: D.t['gun.shot_reach_day_m'] }); M.markDeed(W, d2, 'arm', 'gun'); if (kills) { M.markDeed(W, d2, 'hit', true); W.harmed(W, D, o, 4, f, by, d2); } } else { note(W, { r: 'beat.cornered', k: 'puts.it.down', who: by, to: o, at: x.at, b: [e, x.e], v: 2 }); keep(W, D, by, D.roles.station, (D.t['law.custody_game_hours.robbery'] + 21 * 24) * 60, 'in custody'); W.taken?.(W, D, by, a.d, e); } use(W, 'beat.cornered'); } },
+  'beat.armed': (W, D, a) => { const x = W.deeds[a.d], S = D.squad, here = W.me.where.at === x.at && !Me.held(W), e = note(W, { r: 'beat.armed', k: 'armed.come', who: null, at: x.at, n: { mins: Math.round(W.now - x.m), war: W.dial.step >= 3 || undefined }, b: [a.e], v: 2 }); W.closed = { at: x.at, to: W.now + S.closed_mins, e }; for (const p of whoAt(W, D, x.at)) scare(W, D, p, 0); if (here && !W.ask) put(W, { kind: 'armed', at: x.at, a: { e, d: a.d }, opts: [{ id: 'hands in the open', f: { risk: W.me.kit.includes('gun') ? 0.6 : 0.02, tag: 'lawful' } }, { id: 'the back way, slowly', f: { risk: 0.2, tag: 'sly' } }, { id: 'run', f: { risk: 0.5, tag: 'chase' } }] }); },
+};
+export const ANSWER = { armed: (W, D, ask, o, b) => { const a = ask.a, me = D.roles.me, gun = W.me.kit.find((k) => k === 'gun'), seen = o.id === 'hands in the open' || (o.id === 'run' ? chance(W, `armr|${a.d}`) < 0.6 : chance(W, `armb|${a.d}`) < 0.3), e = note(W, { r: 'beat.challenged', k: 'challenged', who: me, to: null, at: ask.at, n: { how: o.id, stopped: seen, gun: gun && seen ? true : undefined }, b: [a.e, b], v: 2 }); if (seen && gun) { Me.loseKit(W, 'gun'); const d = W.newDeed(W, D, { k: 'armed', by: me, on: null, at: ask.at, sev: 0.8, lvl: 3, e, quiet: 1 }); L.custody(W, D, { d, e, o: D.roles.patrol }); } else if (seen) Me.stay(W, 40, 'against a wall'); else Me.steps(W, [{ go: D.roles.ruin, how: 'foot' }]); } };
+export { dayOf, isDark, metres };

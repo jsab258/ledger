@@ -11,4 +11,7 @@ import * as Hold from './hold.js';
 import * as Rivals from './rivals.js';
 import * as Story from './story.js';
 import * as Street from './street.js';
-export const EXTRA = [Things, Law, Deeds, Matters, Heads, Fate, Firm, Crew, Hold, Rivals, Story, Street];
+import * as Jobs from './jobs.js';
+import * as Squad from './squad.js';
+import * as Beat from './beat.js';
+export const EXTRA = [Things, Law, Beat, Squad, Deeds, Matters, Heads, Fate, Firm, Crew, Hold, Rivals, Jobs, Story, Street];

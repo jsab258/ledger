@@ -1,0 +1,10 @@
+{ "why": "A killing asked into: LH-01 to LH-15, CS-27, CS-44 and 2.6.6, in the town's own hours. Pounds are given in pence. A sum with no note stands in the blueprint part named.",
+  "days": 7, "at": 480, "visits": 4, "visits_other": 2, "again_days": 3, "reward": 500000, "reward_day": 2, "word_day": 3, "word_due_day": 5, "word_pence": 20000,
+  "charge": 4, "question": 2, "naming": 3, "lower": 1, "lower_most": 2, "weapon": 2, "coat": 1, "blood": 2, "account": 1, "admission": 3, "interference": 1,
+  "hold_hours": 14, "committal_days": 8, "trial_days": 7, "appeal_days": 7,
+  "exhibit": 150000, "statement": 250000, "officer_price_times": 2,
+  "armed_after": 95, "armed_after_war": 12, "closed_mins": 120, "nearest_after": 7,
+  "checkpoints": ["dock_gate", "rank_north"], "check_from": 1080, "check_to": 1560, "check_chance": 0.4,
+  "cornered_nerve": 0.6, "cornered_grudge": 0.45, "cornered_fires": 0.65, "cornered_kills": 0.45,
+  "challenge_from": 1380, "challenge_to": 1740, "challenge_chance": 0.1,
+  "chosen": "hold_hours, cornered_* and challenge_chance are chosen here: fourteen hours is a night in the cells and half a morning; a man with a gun and no way out fires two times in three if he is the kind who would; a constable on his round stops one lone man in ten after eleven" }

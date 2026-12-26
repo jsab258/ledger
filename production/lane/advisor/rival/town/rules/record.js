@@ -1,20 +1,21 @@
 // The one record. Everything that happens is one entry: when, which rule, who, where, how much, and what caused it.
 // Whatever is threatened or promised for an hour is a "due": it must be settled at that very minute, or lifted by an entry.
-// Owns: now, log, dues, agenda, uses, met (when each rule was first met), index, ask.
+// Owns: now, log, dues, agenda, uses, met (when each rule was first met), last, index, ask.
 import { rnd } from './time.js';
-export const start = (W, m) => { W.now = m; W.log = []; W.dues = {}; W.agenda = []; W.uses = {}; W.index = {}; W.met = {}; W.ask = null; };
+export const start = (W, m) => { W.now = m; W.log = []; W.dues = {}; W.agenda = []; W.uses = {}; W.index = {}; W.met = {}; W.last = {}; W.ask = null; };
 // what is put to him: the town stands still until it is answered. One question at a time; a second one waits its turn.
 export const put = (W, a) => { W.ask = a; if (a) use(W, 'record.ask'); };
 export const setNow = (W, m) => { W.now = m; };
 // a rule was really used: counted, so that a rule that never happens shows as nought
-export const use = (W, rule, k = 1) => { W.uses[rule] = (W.uses[rule] ?? 0) + k; if (W.met[rule] === undefined) W.met[rule] = [Math.round(W.now), W.log.length]; };
+// (a rule that is named twice about one and the same entry is counted once)
+export const use = (W, rule, k = 1) => { const n = W.log.length; if (W.last[rule] === n) return; W.last[rule] = n; W.uses[rule] = (W.uses[rule] ?? 0) + k; if (W.met[rule] === undefined) W.met[rule] = [Math.round(W.now), n]; };
 const list = (x) => (x == null ? [] : Array.isArray(x) ? x : [x]);
 // e: r rule, k kind, who, to, at place, n numbers and words, b causes, c what it draws on or moves, v how loud (0 machinery, 1 daily, 2 a matter)
 export function note(W, e) {
   let id = `${Math.round(W.now)}.${e.k}.${e.who ?? ''}.${e.to ?? ''}`; while (W.index[id] !== undefined) id += "'";
   const x = { id, m: W.now, r: e.r, k: e.k }; for (const k of ['who', 'to', 'at', 'n', 'mt', 'settles', 'lifts', 'here', 'knows']) if (e[k] != null && !(Array.isArray(e[k]) && !e[k].length)) x[k] = e[k];
   x.b = [...new Set(list(e.b).filter(Boolean))]; x.c = [...new Set([...list(e.c), ...(e.who ? ['p:' + e.who] : []), ...(e.to ? ['p:' + e.to] : [])])]; x.v = e.v ?? 1;
-  W.index[id] = W.log.length; W.log.push(x); use(W, e.r); for (const s of list(e.settles)) close(W, s, id, 'kept'); for (const s of list(e.lifts)) close(W, s, id, 'lifted'); return id;
+  const before = W.last[e.r] === W.log.length; W.index[id] = W.log.length; W.log.push(x); if (before) W.last[e.r] = W.log.length; else use(W, e.r); for (const s of list(e.settles)) close(W, s, id, 'kept'); for (const s of list(e.lifts)) close(W, s, id, 'lifted'); return id;
 }
 export const entry = (W, id) => W.log[W.index[id]];
 const close = (W, due, by, how) => { const d = W.dues[due]; if (!d || d.by) return; d.by = by; d.how = how; d.done = W.now; };

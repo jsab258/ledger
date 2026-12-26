@@ -154,6 +154,11 @@
    "why": "tune witness.never_report_list, with its roles turned into people"
   },
   {
+   "key": "sixteen_points",
+   "value": 0.55,
+   "why": "CS-16: a print named a man in 1990 only with sixteen matching points; chosen: a little more than every second one left on glass is good enough"
+  },
+  {
    "key": "muscle",
    "value": [
     "jimmy_raw",

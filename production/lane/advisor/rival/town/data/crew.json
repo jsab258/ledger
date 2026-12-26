@@ -1,5 +1,6 @@
 { "why": "The men he can take on and what he can send them to do. Uses from 2.11.1; the eight verbs from 1.7.2, with the post (RT2-09) and the round (2.8.2) beside them; wages from tune econ.post_man_week_pounds and the cuts of 2.11.4.",
   "uses": { "ian_megginson": "locks", "lee_drewery": "fists", "norman_dent": "stores", "karen_grummitt": "landing", "shaun_hewson": "paint", "julie_kettlewell": "wheels", "colin_mastin": "wheels", "darren_milner": "ears", "wayne_harrison": "goods", "terence_bould": "fists", "gary_mawer": "fists", "neil_screeton": "wheels", "jimmy_raw": "fists", "ken_swales": "fists", "tony_marsden": "wheels" },
+  "desk": { "who": ["julie_kettlewell", "tracey_scarth", "karen_grummitt", "darren_milner", "colin_mastin"], "wage": 3500, "why": "3.1.7 and S49: Julie Kettlewell first, then whoever knows the street and keeps late hours; thirty-five pounds for five nights, a cleaner's week in 1990" },
   "wage": 3000, "wage_old": 2000, "wage_driver": 0, "cap_need": 0.9, "cap_hook": 0.55,
   "verbs": [
     { "id": "hurt", "row": "beating", "night": true, "sev": 0.6, "risk": 0.14, "heat": 0.5, "why": "a man who wronged him" },
