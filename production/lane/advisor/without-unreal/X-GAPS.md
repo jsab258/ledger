@@ -175,3 +175,11 @@ Also makio64, because he measures other people's claims.
 - Search engine for Open Cloth Sim, the BLITZWRECK devlog, Fugaro's article, Goldring's Bistro code, EnglandRPG and MegaBrowser's code: not found, so not opened. The session that can read GitHub should open them.
 
 How it was read: about 30 pages of X in one tab of its own (closed at the end; one empty tab of the tool's window was left open) and about 30 searches and pages elsewhere, 20 minutes. Nothing liked, followed, posted, signed in or downloaded. Advertising threads ("20 repos", "goldmine") were left out.
+
+## Added 26 December, 18:40: the owner's find, a counter-example for Unreal
+
+RezAIT00, https://x.com/RezAIT00/status/2136837820169773061 (26 Dec), code https://github.com/RezAIT00/backyard , read in the browser: post, film (four moments), README. "Backyard": a walk through an American small town in spring, Unreal 5.8, Opus 5.6, "around 15 hours", 13 GB, playable for Windows.
+- What is seen: a street, a garden and a shop window by day that pass for photographs at first sight. No people, no moving cars, no tasks; first person.
+- Where it comes from: scans and ready models (Megascans, Poly Haven, ambientCG, Sketchfab CC BY) under Unreal's light, and a film made in Blender first as the target the game had to reach. Not from surfaces drawn in code.
+- What it costs: his own words: 72 to 77 pictures a second at 2560 x 1440 on an RTX 5090, about 15 GB of graphics memory wanted, run on one PC only. Our owner has an RX 6700 with 10 GB at 3440 x 1440.
+- To answer in GAPS.md: how much of this look is scans and light worked out beforehand (possible in three.js), how much is Unreal's own (Lumen, Nanite), and what the same thirty metres would look like and cost in our renderer with the same kind of scans.
