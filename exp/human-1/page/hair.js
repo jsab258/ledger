@@ -40,7 +40,7 @@ void main(){ float n=fract(h11(vR)+ign(gl_FragCoord.xy)-uSeed.x+fract(uSeed.w*ST
 #define LH uLh
 #define HB 1.
 #endif
- vec3 sk=max(LH[0]*vA.x+LH[1]*vA.y+LH[2]*vA.z+LH[3]*vA.w,vec3(0.))/(4.*PI); vec3 fn=normalize(V-T*dot(V,T)); vec3 e0=irr(fn,HB)/PI; float av=dot(LH[0],vec3(.333))*.2821; vec3 amb=mix(sk,sk*clamp(e0/max(av,1e-4),vec3(.4),vec3(1.8)),.5); float vis=clamp(vA.x/3.545,0.,1.); vec3 deep=max(C,vec3(.02))/(1.-.82*C*(1.-vis));                       // light goes from hair to hair: pale hair glows, dark hair does not
+ vec3 sk=max(LH[0]*vA.x+LH[1]*vA.y+LH[2]*vA.z+LH[3]*vA.w,vec3(0.))/(4.*PI); vec3 fn=V-T*dot(V,T); fn=normalize(fn+F*1e-3); vec3 e0=irr(fn,HB)/PI; float av=dot(LH[0],vec3(.333))*.2821; vec3 amb=mix(sk,sk*clamp(e0/max(av,1e-4),vec3(.4),vec3(1.8)),.5); float vis=clamp(vA.x/3.545,0.,1.); vec3 deep=max(C,vec3(.02))/(1.-.82*C*(1.-vis));                       // light goes from hair to hair: pale hair glows, dark hair does not
  c+=deep*amb*uHk.y; vec3 Rr=reflect(-V,N); c+=env(Rr,.42)*(.0465+.12*pow(1.-abs(dot(V,N)),4.))*vis*1.35*uHk.z;
  // the lamp or the sun
  if(uKeyC.w>0.){ float rnd=ign(gl_FragCoord.xy+vR); float s=solid(vP,L,rnd,.0012); if(s>0.){ float a=hairDepth(vP,rnd); vec3 sh=s*mix(vec3(exp(-1.25*a)),pow(C+.02,vec3(.7))*exp(-.60*a),.45);
@@ -49,7 +49,7 @@ void main(){ float n=fract(h11(vR)+ign(gl_FragCoord.xy)-uSeed.x+fract(uSeed.w*ST
   float ia=1./(1.19/cd+.36*cd),h=ch*(1.+ia*(.6-.8*cp)),f=fr(cd*sqrt(clamp(1.-h*h,0.,1.))); q+=ga(b*.5+.02,sl+sv-.035)*exp(-3.65*cp-3.98)*(1.-f)*(1.-f)*pow(C,vec3(.5*sqrt(max(1.-(h*ia)*(h*ia),0.))/cd));       // through it
   f=fr(cd*.5); q+=ga(b*2.,sl+sv-.14)*exp(17.*cp-16.78)*(1.-f)*(1.-f)*f*pow(C,vec3(.8/cd))*1.5;                                                       // in, round and out again
   float kd=1.-abs(sl),nl=clamp((dot(fn,L)+1.)*.25,0.,1.); q+=C*mix(nl,kd,.38)/PI*uHk.w; c+=uKeyC.rgb*q*sh; } }
- if(uDbg.x>.5) c=uDbg.x<2.5?vC:vec3(vis); o=vec4(c*cov,cov); }`;
+ if(uDbg.x>.5) c=uDbg.x<2.5?vC:vec3(vis); if(any(isnan(c))||any(isinf(c))) c=vC*LH[0]*.15; o=vec4(c*cov,cov); }`;
 export const SOFT = { transparent: true, premultipliedAlpha: true, blending: THREE.NormalBlending, depthWrite: false };
 const DARK_V = HEAD + RIBBON + `uniform vec3 uKeyP,uKeyD; uniform vec4 uShK; out float vZ; out float vA; void main(){ vec3 p,T,S; vec4 c; float t,sd; int s; float l=length(uKeyP); vA=ribbon(uKeyP,uShK.x*uShK.z/l,p,T,S,t,c,sd,s); vZ=dot(p-uKeyP,uKeyD); }`;
 const FRONT_F = HEAD + `in float vZ,vA; out vec4 o; void main(){ o=vec4(vZ,0.,0.,1.); }`;
