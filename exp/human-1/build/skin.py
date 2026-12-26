@@ -144,6 +144,12 @@ class Sheet:
         return np.exp(-(a / ru) ** 2 - (b / rv) ** 2)
     def both(s, f, *a, rot=0.0, l=1.0, r=1.0): return l * f(a[0], *a[1:], rot=rot) + r * f(1 - a[0], *a[1:], rot=-rot)
 
+def lid_line(s, g, sk, which=('left_upper_eyelid', 'left_lower_eyelid', 'right_upper_eyelid', 'right_lower_eyelid')):
+    """how far each spot of the sheet is from the edge of the nearest lid, mm"""
+    m = np.ones((s.R, s.R), np.uint8); uv = np.zeros((sk.n0, 2)); uv[sk.q0.reshape(-1)] = sk.uv0.reshape(-1, 2); v = g.bind(man.identity(g))[sk.ids]
+    for n in which: i = np.where(g.groups[n][sk.ids] > .5)[0]; i = i[np.argsort(v[i, 0])]; c = spline(uv[i], 24); cv2.polylines(m, [np.round(np.stack([c[:, 0] * s.R, (1 - c[:, 1]) * s.R], 1) * 16).astype(np.int32)], False, 0, 1, cv2.LINE_8, 4)
+    return cv2.distanceTransform(m, cv2.DIST_L2, 5) * s.scale.astype(np.float32)
+
 def spline(pts, n=48):
     p = np.asarray(pts, float); p = np.vstack([2 * p[0] - p[1], p, 2 * p[-1] - p[-2]]); out = []
     for i in range(1, len(p) - 2):
@@ -153,10 +159,10 @@ def spline(pts, n=48):
 
 # (points on his left side of the sheet, depth mm, half width mm, lip toward the outside, lip toward the middle, both sides?)
 FOLDS = [
-    ('nasolabial', [(.5475,.549),(.5545,.537),(.565,.518),(.5725,.497),(.5755,.476),(.572,.456)], 1.50, 1.35, .85, .12, 1),
+    ('nasolabial', [(.5465,.5510),(.5560,.5410),(.5672,.5230),(.5740,.5010),(.5760,.4780),(.5720,.4570)], .88, 2.4, .80, .15, 1),
     ('marionette', [(.5555,.467),(.5615,.452),(.5640,.434),(.5615,.416)], .85, 1.2, .55, .25, 1),
-    ('bag',        [(.5440,.6120),(.5500,.6010),(.5620,.5930),(.5780,.5910),(.5930,.5965),(.6030,.6050)], .75, 1.25, .30, .55, 1),
-    ('underlid',   [(.5500,.6120),(.5620,.6050),(.5780,.6045),(.5930,.6105),(.6020,.6190)], .34, .55, .30, .55, 1),
+    ('bag',        [(.5440,.6120),(.5500,.6010),(.5620,.5930),(.5780,.5910),(.5930,.5965),(.6030,.6050)], .46, 1.55, .30, .55, 1),
+    ('underlid',   [(.5500,.6120),(.5620,.6050),(.5780,.6045),(.5930,.6105),(.6020,.6190)], .28, .60, .30, .55, 1),
     ('lidcrease',  [(.5490,.6330),(.5560,.6455),(.5680,.6515),(.5820,.6520),(.5960,.6455),(.6080,.6350)], .55, .50, .60, .20, 1),
     ('mentolabial',[(.5000,.4330),(.5140,.4340),(.5290,.4390),(.5400,.4470)], .75, 2.0, .15, .15, 1),
     ('ear front',  [(.7370,.6050),(.7330,.5700),(.7300,.5350),(.7255,.5000)], .45, .85, .35, .35, 1),
@@ -167,13 +173,13 @@ FOLDS = [
     ('foot 3',     [(.6060,.6270),(.6200,.6260),(.6350,.6230),(.6490,.6180)], .50, .62, .45, .45, 1),
     ('foot 4',     [(.6030,.6200),(.6150,.6140),(.6280,.6050),(.6400,.5950)], .40, .60, .45, .45, 1),
     ('foot 5',     [(.6090,.6305),(.6240,.6315),(.6400,.6310)], .25, .45, .45, .45, 1),
-    ('brow 1',     [(.4050,.7035),(.4300,.7065),(.4600,.7040),(.4850,.6985),(.5100,.6985),(.5350,.7050),(.5650,.7075),(.5980,.7010)], .62, .95, .50, .50, 0),
-    ('brow 2',     [(.3950,.7220),(.4250,.7235),(.4580,.7205),(.4900,.7145),(.5150,.7150),(.5450,.7215),(.5800,.7240),(.6060,.7195)], .80, 1.05, .50, .50, 0),
-    ('brow 3',     [(.4150,.7415),(.4480,.7400),(.4800,.7345),(.5100,.7340),(.5400,.7395),(.5750,.7425),(.6000,.7400)], .70, 1.0, .50, .50, 0),
-    ('brow 4',     [(.4350,.7600),(.4650,.7575),(.4950,.7535),(.5250,.7560),(.5550,.7605)], .42, .95, .50, .50, 0),
-    ('frown L',    [(.5135,.6400),(.5165,.6530),(.5185,.6680),(.5170,.6830)], .72, .85, .55, .45, 0),
-    ('frown R',    [(.4880,.6420),(.4850,.6560),(.4845,.6720)], .55, .80, .55, .45, 0),
-    ('nose root',  [(.4870,.6335),(.4960,.6310),(.5050,.6312),(.5140,.6340)], .42, .80, .45, .45, 0),
+    ('brow 1',     [(.4050,.7035),(.4300,.7065),(.4600,.7040),(.4850,.6985),(.5100,.6985),(.5350,.7050),(.5650,.7075),(.5980,.7010)], .36, 1.15, .45, .45, 0),
+    ('brow 2',     [(.3950,.7220),(.4250,.7235),(.4580,.7205),(.4900,.7145),(.5150,.7150),(.5450,.7215),(.5800,.7240),(.6060,.7195)], .46, 1.25, .45, .45, 0),
+    ('brow 3',     [(.4150,.7415),(.4480,.7400),(.4800,.7345),(.5100,.7340),(.5400,.7395),(.5750,.7425),(.6000,.7400)], .38, 1.2, .45, .45, 0),
+    ('brow 4',     [(.4350,.7600),(.4650,.7575),(.4950,.7535),(.5250,.7560),(.5550,.7605)], .20, 1.1, .45, .45, 0),
+    ('frown L',    [(.5135,.6400),(.5165,.6530),(.5185,.6680),(.5170,.6830)], .27, 1.6, .55, .45, 0),
+    ('frown R',    [(.4880,.6420),(.4850,.6560),(.4845,.6720)], .20, 1.5, .55, .45, 0),
+    ('nose root',  [(.4870,.6335),(.4960,.6310),(.5050,.6312),(.5140,.6340)], .24, .95, .45, .45, 0),
     ('nose root 2',[(.4895,.6235),(.5000,.6220),(.5110,.6238)], .22, .60, .45, .45, 0),
     ('neck 1',     [(.3400,.3180),(.3900,.3020),(.4400,.2930),(.5000,.2905),(.5600,.2925),(.6200,.3040),(.6700,.3200)], .70, 1.30, .40, .40, 0),
     ('neck 2',     [(.3200,.2650),(.3800,.2480),(.4400,.2400),(.5000,.2380),(.5700,.2410),(.6300,.2490),(.6900,.2680)], .85, 1.35, .40, .40, 0),
@@ -198,12 +204,15 @@ def relief(s, seed=5, log=print):
     big += .45 * noise(s.P, m, 26, 31, 2) + .20 * noise(s.P, m, 11, 32, 2)             # nobody is smooth
     face = np.clip(s.grp('hockey_mask', 4) + s.grp('forehead_region', 4), 0, 1)
     lips = s.grp('full_lips', .8); ears = np.clip(s.grp('left_ear', 1.5) + s.grp('right_ear', 1.5), 0, 1); lids = s.grp('full_eyelids', 1.5); sock = s.grp('mouth_sock', .5)
+    # --- the nostrils go deep, the edge of each lid is a small ledge
+    hole = np.exp(-(((np.abs(s.u - .5) - .0192) / .0070) ** 2 + ((s.v - .5318 - .10 * (.0192 - np.abs(s.u - .5))) / .0032) ** 2) ** 2) * m; big -= 7.5 * hole
+    edge = lid_line(s, s.g, s.sk); ledge = np.exp(-((edge - 1.55) / .75) ** 2) * m; big += .30 * ledge
     # --- folds
     wr = z().astype(np.float64); col = z().astype(np.float64); sc = s.scale.astype(np.float64)
     def one(pts, A, W, bl, br, jit):
-        p = spline(pts); k = np.linspace(0, 1, len(p)); nn = np.array([_vn(i * .06, jit * 1.7, .3, 21) - .5 for i in range(len(p))]); n2 = np.array([_vn(i * .06, jit * 1.7, 9.3, 22) - .5 for i in range(len(p))])
+        p = spline(pts); k = np.linspace(0, 1, len(p)); nn = np.array([_vn(i * .022, jit * 1.7, .3, 21) - .5 for i in range(len(p))]); n2 = np.array([_vn(i * .022, jit * 1.7, 9.3, 22) - .5 for i in range(len(p))]) + .28 * np.array([_vn(i * .10, jit * 1.7, 5.3, 24) - .5 for i in range(len(p))]); brk = 1.0 if not isinstance(nm, str) or not nm.startswith('brow') else np.array([np.clip(1.9 * _vn(i * .035, jit * 2.3, 7.7, 25) - .32, .12, 1.25) for i in range(len(p))])
         p = p + np.stack([nn, n2], 1) * .0035
-        amp = np.array([.55 + .9 * _vn(i * .09, jit * 3.1, 4.3, 23) for i in range(len(p))]) * np.minimum(1, np.minimum(k, 1 - k) * 4.5) ** .75
+        amp = np.array([.55 + .9 * _vn(i * .09, jit * 3.1, 4.3, 23) for i in range(len(p))]) * np.minimum(1, np.minimum(k, 1 - k) * 4.5) ** .75 * brk
         _crease(wr, col, p[:, 0] * R, (1 - p[:, 1]) * R, A * amp, W * (.7 + .3 * amp), bl, br, md, R)
     for i, (nm, pts, A, W, bo, bi, two) in enumerate(FOLDS):
         pts = np.array(pts)
@@ -217,7 +226,7 @@ def relief(s, seed=5, log=print):
     ok = m * (1 - np.clip(lips * 1.5, 0, 1)) * (1 - ears) * (1 - sock)
     side = sstep(.80, .74, np.abs(s.u - .5) + .5)                                      # fade out behind the ears
     force = np.clip(np.clip(mag / .42, 0, 1.3) * (1 - .55 * bald) + .30 * neck, 0, 1.2) * ok * side
-    nose = s.grp('nose_region', 3); force *= (1 - .75 * nose)
+    nose = s.grp('nose_region', 3); force *= (1 - .75 * nose) * (1 - .62 * s.bump(.5, .660, .022, .024))
     def spread(cell_mm, k, Lm, Am, Wm, lip, wob, sd, pw=1.0):
         pts = _scatter(np.clip(force ** pw * k, 0, 1).astype(np.float64), cell_mm / md, sd, R); n = len(pts); r = np.random.default_rng(sd)
         f = force[pts[:, 1].astype(int), pts[:, 0].astype(int)]
@@ -246,13 +255,13 @@ def relief(s, seed=5, log=print):
     grain = (.030 * noise(s.P, m, 1.6, 41, 2) + .045 * noise(s.P, m, 3.6, 42, 2)) * (.6 + .6 * wide) * (1 - .7 * lips) * (1 - sock)
     # --- lips: upright furrows
     lx = np.zeros_like(dx) + .12 * np.sign(s.u - .5) * np.minimum(np.abs(s.u - .5) * 25, 1); ly = np.ones_like(dy)
-    lf = z().astype(np.float64); lc = z().astype(np.float64); pts = _scatter(np.clip(lips * 1.1, 0, 1).astype(np.float64), .75 / md, 401, R); n = len(pts); r = np.random.default_rng(401)
-    _strokes(lf, lc, pts, 4.2 * r.lognormal(0, .35, n), .055 * r.lognormal(0, .45, n), .26 * r.lognormal(0, .25, n), lx, ly, sc, R, .10, .55, 401000)
+    lf = z().astype(np.float64); lc = z().astype(np.float64); pts = _scatter(np.clip(lips * 1.1, 0, 1).astype(np.float64), .62 / md, 401, R); n = len(pts); r = np.random.default_rng(401)
+    _strokes(lf, lc, pts, 4.6 * r.lognormal(0, .35, n), 0.150 * r.lognormal(0, .45, n), .28 * r.lognormal(0, .25, n), lx, ly, sc, R, .10, .55, 401000)
     keep = m.astype(np.float32); wr = np.clip(wr, -2.6, 1.6)
     # deep creases stay deep, fine ones soften at the eyelid's edge
     out = dict(big=(big * (1 - sock) * (1 - .85 * lips) * (1 - .8 * ears)).astype(np.float32) * keep, wr=wr.astype(np.float32) * keep, fine=((fine + pore) * (1 - .8 * sock) + grain + lf).astype(np.float32) * keep,
                col=np.clip(col, 0, 2).astype(np.float32), pore=np.clip(pc, 0, 1).astype(np.float32), lipc=np.clip(lc, 0, 1).astype(np.float32))
-    out.update(face=face, lips=lips, ears=ears, lids=lids, sock=sock, nose=nose, neck=neck, wide=wide.astype(np.float32), force=force.astype(np.float32), bald=bald); return out
+    out.update(hole=hole.astype(np.float32), edge=edge, face=face, lips=lips, ears=ears, lids=lids, sock=sock, nose=nose, neck=neck, wide=wide.astype(np.float32), force=force.astype(np.float32), bald=bald); return out
 
 # ---------- colour: what blood, tan, stubble and dirt take away from the light ----------
 MEL = np.array([.50, .86, 1.45], np.float32); HEM = np.array([.13, 1.02, .82], np.float32)     # what pigment and blood swallow in red, green, blue
@@ -260,8 +269,8 @@ def hair_zones(s):
     """where hair grows: 0..1 maps on the sheet (scalp wreath, beard, moustache), from the place on the head in mm."""
     x, y, z = s.Pf[..., 0], s.Pf[..., 1], s.Pf[..., 2]; ax = np.abs(x); wob = noise(s.P, s.m, 9, 71, 3); w2 = noise(s.P, s.m, 22, 72, 2)
     # wreath: from the temples round the back, bare on top
-    top = 354 + 11 * sstep(20, -70, z) + 4.5 * w2 + 3.5 * wob + 8 * sstep(70, 30, ax) * sstep(-40, -90, z); front = 47 + .42 * (np.minimum(y, 332) - 300) - 34 * sstep(330, 358, y) + 2.4 * wob + 3.0 * w2
-    side = sstep(top + 6, top - 12, y) * sstep(front + 6, front - 9, z)
+    top = 354 + 11 * sstep(20, -70, z) + 4.5 * w2 + 3.5 * wob + 8 * sstep(70, 30, ax) * sstep(-40, -90, z); front = 51 + .42 * (np.minimum(y, 332) - 300) - 34 * sstep(330, 358, y) + 4.4 * wob + 4.0 * w2
+    side = sstep(top + 7, top - 14, y) * sstep(front + 9, front - 12, z)
     nape = 222 + 10 * sstep(0, 60, ax) + 2.5 * wob; ear = np.clip(s.grp('left_ear', 1.0) + s.grp('right_ear', 1.0), 0, 1)
     low = np.clip(sstep(314, 325, y) + sstep(-2, -12, z) * sstep(nape - 6, nape + 10, y) + sstep(272, 283, y + 2 * wob) * sstep(12, 18, z + 1.2 * wob), 0, 1)
     wreath = side * low * (1 - np.clip(ear * 3, 0, 1))
@@ -270,8 +279,8 @@ def hair_zones(s):
     side_b = sstep(285, 270, y) * sstep(line - 6, line + 6, y) * sstep(28, 36, z) * sstep(52, 44, z) * .8
     beard = np.clip(b + side_b, 0, 1)
     # moustache: from under the nose out past the corners of the mouth
-    m = np.exp(-((ax - 17) / 17.5) ** 4) * sstep(231.5, 235.5, y) * sstep(256, 249, y + .30 * np.maximum(ax - 8, 0)) * sstep(80, 100, z)
-    m = np.maximum(m, np.exp(-((ax - 31) / 6.5) ** 2 - ((y - 230.5) / 6.5) ** 2) * (z > 80)) * (1 - np.clip(s.grp('full_lips', .8) * 2, 0, 1)) * (1 - np.clip(s.grp('nose_region', .8) * 1.3 * (y > 251), 0, 1)); m *= 1 - .55 * np.exp(-(x / 2.6) ** 2)
+    m = np.exp(-((ax - 17) / 17.5) ** 4) * sstep(231.5, 235.5, y) * sstep(258.5, 253, y + .28 * np.maximum(ax - 9, 0) + 1.2 * wob) * sstep(80, 100, z)
+    m = np.maximum(m, np.exp(-((ax - 31) / 6.5) ** 2 - ((y - 230.5) / 6.5) ** 2) * (z > 80)) * (1 - np.clip(s.grp('full_lips', .8) * 2, 0, 1)) * (1 - np.clip(s.grp('nose_region', .8) * 1.3 * (y > 255), 0, 1)); m *= 1 - .25 * np.exp(-(x / 2.2) ** 2)
     return dict(wreath=wreath.astype(np.float32) * s.m, beard=beard.astype(np.float32) * s.m, tash=np.clip(m, 0, 1).astype(np.float32) * s.m)
 
 def colour(s, o, Z, seed=9, log=print):
@@ -279,21 +288,22 @@ def colour(s, o, Z, seed=9, log=print):
     y = s.Pf[..., 1]; lips, ears, nose, lids = o['lips'], o['ears'], o['nose'], o['lids']
     # blood
     h = np.full((R, R), .40, np.float32); h += .34 * B(.590, .5450, .050, .040, rot=.2, l=1.1, r=.95) + .40 * s.bump(.5, .552, .030, .030) + .30 * B(.530, .540, .014, .016) + .34 * ears + .13 * B(.5, .400, .035, .030, l=.5, r=.5)
-    h -= .12 * s.bump(.5, .74, .12, .05); h += .22 * lids + .18 * B(.553, .604, .020, .010) + .10 * o['neck'] + .16 * s.bump(.5, .22, .12, .06)
-    h += .11 * N(16, 81) + .10 * N(5, 82) + .075 * N(1.7, 83, 2) + .05 * N(.7, 84, 2)
+    h -= .12 * s.bump(.5, .74, .12, .05); h += .10 * lids + .18 * B(.553, .604, .020, .010) + .10 * o['neck'] + .16 * s.bump(.5, .22, .12, .06)
+    h += .050 * N(18, 81) + .045 * N(5, 82) + .085 * N(1.9, 83, 2) + .075 * N(.75, 84, 2)
     # broken little veins on cheek and nose
     v1 = np.abs(N(3.2, 85, 3)); v2 = np.abs(N(2.1, 86, 3)); vein = np.exp(-(v1 / .035) ** 2) * sstep(-.1, .7, N(9, 87)) + .7 * np.exp(-(v2 / .035) ** 2) * sstep(.1, .8, N(7, 88)); h += .30 * vein * np.clip(B(.585, .540, .040, .030) + B(.532, .545, .018, .020), 0, 1)
     # tan and spots
-    me = np.full((R, R), .36, np.float32); me += .15 * s.bump(.5, .70, .14, .06) + .10 * s.bump(.5, .56, .03, .05) + .10 * B(.60, .56, .06, .05) + .10 * o['neck'] - .08 * o['ears'] + .16 * lids
-    me += .10 * N(20, 91) + .085 * N(6, 92) + .06 * N(2.2, 93, 2) + .035 * N(.8, 94, 2)
+    me = np.full((R, R), .36, np.float32); me += .15 * s.bump(.5, .70, .14, .06) + .10 * s.bump(.5, .56, .03, .05) + .10 * B(.60, .56, .06, .05) + .10 * o['neck'] - .08 * o['ears'] + .09 * lids
+    me += .055 * N(22, 91) + .045 * N(6, 92) + .070 * N(2.4, 93, 2) + .055 * N(.8, 94, 2)
     f = N(3.4, 95, 2); me += .36 * sstep(.62, 1.05, f) * np.clip(s.bump(.5, .75, .20, .09) + .55 * B(.62, .60, .06, .06), 0, 1)                     # freckled forehead
     for (u, v, r, a) in [(.443, .752, .0052, .75), (.571, .733, .0036, .60), (.612, .701, .0060, .55), (.392, .706, .0044, .65), (.528, .781, .0068, .45), (.468, .801, .0050, .55), (.355, .645, .0058, .5), (.648, .588, .0048, .6), (.352, .560, .0040, .45), (.560, .828, .0075, .5), (.425, .835, .0062, .5)]:
         d = np.sqrt((s.u - u) ** 2 + ((s.v - v) * 1.1) ** 2) / r + .28 * N(1.6, int(u * 1e4), 3); me += a * sstep(1.12, .72, d) * (.75 + .25 * N(.9, 96, 2))
     mole = np.exp(-(((s.u - .6315) / .0021) ** 2 + ((s.v - .5205) / .0021) ** 2) ** 2); me += 1.5 * mole; o['mole'] = mole
     # creases hold blood and shade, pores hold dirt
-    cr = np.clip(o['col'], 0, 1.2); h += .26 * cr; me += .16 * cr; me += .26 * o['pore'] * (.4 + .6 * o['wide']); h += .10 * o['pore']
+    cr = np.clip(o['col'], 0, 1.2); h += .13 * cr; me += .07 * cr; me += .26 * o['pore'] * (.4 + .6 * o['wide']); h += .10 * o['pore']
     # lips: thin skin, much blood, a little brown
-    h = h * (1 - lips) + lips * (1.02 + .14 * N(2.4, 97, 2) + .25 * o['lipc']); me = me * (1 - .5 * lips) + lips * .20
+    h = h * (1 - lips) + lips * (.84 + .14 * N(2.4, 97, 2) + .42 * o['lipc']); me = me * (1 - .5 * lips) + lips * (.26 + .12 * o['lipc'])
+    rim = np.exp(-(o['edge'] / 1.15) ** 4) * m; h = h * (1 - .8 * rim) + .8 * rim * .74; me = me * (1 - .85 * rim) + .85 * rim * .13; h += .5 * o['hole']; me += 1.9 * o['hole']
     h = h + .55 * o['sock']; h = np.clip(h, .05, 2.4); me = np.clip(me, .04, 3.2)
     base = np.array([.815, .690, .600], np.float32); c = base * np.exp(-(me[..., None] * MEL + h[..., None] * HEM))
     # the shadow of shaved hair under the skin, and shaved ends as dots: grey ones pale, dark ones dark
@@ -302,9 +312,9 @@ def colour(s, o, Z, seed=9, log=print):
     _pores(d0, dk, dots[k], np.full(k.sum(), .115), np.full(k.sum(), .06), 1.2, s.dy.astype(np.float64), -s.dx.astype(np.float64), s.scale.astype(np.float64), R); _pores(d0, lt, dots[~k], np.full((~k).sum(), .10), np.full((~k).sum(), .06), 1.2, s.dy.astype(np.float64), -s.dx.astype(np.float64), s.scale.astype(np.float64), R)
     c *= 1 - .42 * dk[..., None].astype(np.float32); c += .05 * lt[..., None].astype(np.float32); c = np.clip(c, .004, .9)
     # oil and roughness
-    oil = np.clip(.9 * s.bump(.5, .70, .10, .06) + 1.0 * s.bump(.5, .57, .025, .07) + .55 * B(.565, .555, .03, .03) + .5 * s.bump(.5, .80, .16, .08) + .35 * s.bump(.5, .40, .04, .03), 0, 1)
-    ro = .56 - .115 * oil - .05 * ears - .13 * lips - .03 * lids + .03 * o['neck'] + .030 * N(6, 99) + .035 * N(1.4, 100, 2); ro += .06 * np.clip(o['pore'], 0, 1); ro = np.clip(ro, .30, .80)
-    hh = o['wr'] + o['fine']; low = blur(hh, .9, md); cav = np.clip(1 + (hh - low) * 3.2, 0, 1); cav *= 1 - .45 * np.clip(o['col'], 0, 1); cav = np.clip(cav * (1 - .35 * o['pore']), .15, 1); sp = np.clip(.50 + .06 * N(3, 111) + .10 * oil, 0, 1); wet = np.clip(.35 * lips + .55 * oil, 0, 1)
+    oil = np.clip(.9 * s.bump(.5, .70, .10, .06) + 1.0 * s.bump(.5, .57, .025, .07) + .55 * B(.565, .555, .03, .03) + .85 * s.bump(.5, .80, .20, .09) + .35 * s.bump(.5, .40, .04, .03), 0, 1)
+    ro = .545 - .150 * oil - .05 * ears - .13 * lips - .03 * lids + .03 * o['neck'] + .030 * N(6, 99) + .035 * N(1.4, 100, 2); ro += .06 * np.clip(o['pore'], 0, 1); ro = ro * (1 - rim) + .24 * rim - .05 * lips; ro = np.clip(ro, .22, .80)
+    hh = o['wr'] + o['fine']; low = blur(hh, .9, md); cav = np.clip(1 + (hh - low) * 3.2, 0, 1); cav *= 1 - .30 * np.clip(o['col'], 0, 1); cav = np.clip(cav * (1 - .35 * o['pore']), .15, 1); sp = np.clip(.52 + .07 * N(3, 111) + .16 * oil, 0, 1); wet = np.clip(.50 * lips + .55 * oil + rim, 0, 1); cav = cav * (1 - .8 * o['hole'])
     log('colour', round(time.time() - t0, 1)); return c.astype(np.float32), np.stack([ro, cav, wet, sp], 2).astype(np.float32)
 
 def srgb(c): return np.where(c <= .0031308, c * 12.92, 1.055 * np.maximum(c, 1e-8) ** (1 / 2.4) - .055)

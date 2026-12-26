@@ -10,7 +10,7 @@ void main(){ mat3 Hd=mat3(uHead); vec3 V=normalize(uEye-vP)*Hd; vec3 d=normalize
  vec3 nc=normalize(pl-uGz*uBall.y); float k=smoothstep(uBall.w+.045,uBall.w-.05,t); vec3 n=normalize(mix(d,nc,k));
  vec3 L=normalize(toKey(vP)*Hd); float rnd=ign(gl_FragCoord.xy); float s=solid(vP,Hd*n,rnd,.0005)*throughHair(vP); float nl=max(dot(n,L),0.);
  // the white: not white, veined, darker into the corners
- float an=atan(dot(d,Y),dot(d,X)); vec2 wu=vec2(.5+an/(2.*PI),t/1.5); vec3 w=lin(texture(tWhite,vec2(dot(d,X),dot(d,Y))*.5+.5).rgb); vec3 E=vE+uKeyC.rgb*(mix(nl,.5*nl+.5*max(dot(n,L)*.5+.5,0.)*.6,.5)*s); vec3 c=w*E/PI;
+ float an=atan(dot(d,Y),dot(d,X)); vec2 wu=vec2(.5+an/(2.*PI),t/1.5); vec3 w=lin(texture(tWhite,vec2(dot(d,X),dot(d,Y))*.5+.5).rgb); float na=-sign(uC.x)*d.x; float car=smoothstep(.46,.68,na); w=mix(w,vec3(.50,.255,.22),car*.80); w*=mix(vec3(1.),vec3(.93,.74,.70),smoothstep(.62,.22,vK.x)*.8); vec3 E=vE+uKeyC.rgb*(mix(nl,.5*nl+.5*max(dot(n,L)*.5+.5,0.)*.6,.5)*s); vec3 c=w*E/PI;
  // the iris, seen through the dome
  float rl=length(pl-uGz*dot(pl,uGz)); vec3 T=refract(-V,n,1./1.336); float z0=dot(pl,uGz),zi=uIris.w; float tt=(zi-z0)/min(dot(T,uGz),-.05); vec3 h=pl+T*tt; vec2 xy=vec2(dot(h,X),dot(h,Y))/uIris.x; float r=length(xy);
  float pu=uIris.y; float rr=r<pu?r/pu*.30:.30+.70*(r-pu)/(1.-pu); vec2 iu=xy/max(r,1e-4)*min(rr,1.)*.5+.5; vec4 it=texture(tIris,iu); vec3 ic=lin(it.rgb);

@@ -31,12 +31,12 @@ def turn(d, n, a):
     """turn d round n by a"""
     c, s = np.cos(a)[:, None], np.sin(a)[:, None]; return d * c + np.cross(n, d) * s + n * (d * n).sum(1, keepdims=True) * (1 - c)
 
-def grow(h, p0, n0, flow, L, K, up, ht, seed, stiff=.72, grav=.0, curl=.10, low=.35, tip=None, follow=1.0):
+def grow(h, p0, n0, flow, L, K, up, ht, seed, stiff=.72, grav=.0, curl=.10, low=.35, tip=None, follow=1.0, drop=.55):
     """p0 roots, flow(p, n) wanted direction along the skin, L length, up: how steeply it leaves the skin (radians), ht: the height above the skin it settles at."""
     r = np.random.default_rng(seed); n = len(p0); P = np.zeros((n, K, 3)); P[:, 0] = p0; f = flow(p0, n0); d = unit(f * np.cos(up)[:, None] + n0 * np.sin(up)[:, None]); st = (L / (K - 1))[:, None]; ax = unit(r.normal(size=(n, 3))); c1 = r.normal(0, 1, (n, 3)); c2 = r.normal(0, 1, (n, 3)); p = p0.copy(); w1 = r.uniform(.5, 1.6, n)[:, None]; ph = r.uniform(0, 6.28, n)[:, None]
     for k in range(1, K):
         t = k / (K - 1); p = p + d * st; hh, nn = h.height(p); lo = np.minimum(low, .12 + low * k * st[:, 0] / 2.5); p = p + nn * np.maximum(lo - hh, 0)[:, None]; hh = np.maximum(hh, lo); P[:, k] = p
-        f = flow(p, nn); lift = np.clip((ht - hh) / np.maximum(st[:, 0] * 2.2, .5), -.55, .75)[:, None]
+        f = flow(p, nn); lift = np.clip((ht - hh) / np.maximum(st[:, 0] * 2.2, .5), -drop, .75)[:, None]
         w = f * follow + nn * lift + np.array([0, -1, 0]) * grav + curl * (c1 * np.sin(ph + 5 * t * w1) + c2 * np.cos(ph * 1.7 + 4 * t * w1))
         d = unit(d * stiff + unit(w) * (1 - stiff))
     return P
@@ -76,51 +76,51 @@ def make(h):
     def put(name, P, rad, col, **k): G.append(dict(name=name, P=P, rad=rad, col=col, **k)); log(name, len(P), 'strands of', P.shape[1], 'points; mean length', round(float(np.linalg.norm(np.diff(P, axis=1), axis=2).sum(1).mean()), 1))
     # ---- the wreath: combed back over the ears, down at the back
     wr = Z['wreath'].astype(np.float32); swirl = N(16, 511) * .55 + N(6, 512) * .25; thin = np.clip(wr, 0, 1); patch = 1 - .35 * sstep(.1, .9, N(7, 513))
-    P0, N0, uv, ij = h.roots(150 * thin ** 1.5 * patch, 1); n = len(P0); w = wr[ij]; a = swirl[ij]
+    P0, N0, uv, ij = h.roots(165 * thin ** 1.35 * patch, 1); n = len(P0); w = wr[ij]; a = swirl[ij]
     def flow(p, nn):
         X, Y, Zz = p.T; sx = np.sign(X); back = sstep(-8, -62, Zz)[:, None]; burn = (sstep(322, 306, Y) * sstep(4, 14, Zz))[:, None]; nape = sstep(262, 236, Y)[:, None]
         d = np.stack([0 * X, one(len(X), -.62), one(len(X), -.78)], 1) * (1 - back) + np.stack([-.10 * sx, one(len(X), -1), one(len(X), -.05)], 1) * back; d = d * (1 - burn) + np.stack([0 * X, one(len(X), -1), one(len(X), -.12)], 1) * burn; d = d * (1 - nape) + np.stack([-.22 * sx, one(len(X), -1), one(len(X), 0)], 1) * nape
         return turn(tang(d, nn), nn, a)
     L = 21 * sstep(.02, .8, w) ** .5 * (1 - .52 * sstep(262, 228, P0[:, 1])) * (1 - .45 * sstep(318, 296, P0[:, 1]) * sstep(4, 12, P0[:, 2])); ear = np.minimum(np.linalg.norm((P0 - np.array([74, 300, -4])) * [.2, 1, 1], axis=1), 99); L *= .62 + .38 * sstep(18, 42, np.where(P0[:, 2] > -30, ear, 99)); L = np.maximum(L, 3) * r.lognormal(0, .20, n) * (1 + .15 * np.clip(N(12, 514)[ij], -1, 1))
-    ht = (1.0 + 7.5 * r.random(n) ** 1.1) * np.clip(L / 14, .4, 1.25) * (.45 + .55 * w); P = grow(h, P0, N0, flow, L, 9, r.normal(.80, .22, n).clip(.2, 1.35), ht, 2, stiff=.70, curl=.17, low=.5)
-    P = clump(P, 26, .55, 3); P = clump(P, 7, .35, 4)
-    grey = N(20, 515)[ij] * .5 + .5; m = mix(r, n, [(.52 + 0, .02, .16), (.30, .22, .46), (.18, .48, .80)]); m = np.clip(m * (1.15 - .30 * sstep(-30, 30, P0[:, 2]) - .25 * grey), 0, 1); put('wreath', P, r.normal(.0345, .006, n).clip(.018, .05) * (.55 + .45 * w), shade(m, one(n, .0), r), shadow=1)
+    ht = (.9 + 5.2 * r.random(n) ** 1.25) * np.clip(L / 14, .4, 1.25) * (.45 + .55 * w); P = grow(h, P0, N0, flow, L, 9, r.normal(.80, .22, n).clip(.2, 1.35), ht, 2, stiff=.66, curl=.15, low=.5, drop=2.2)
+    P = clump(P, 30, .66, 3); P = clump(P, 7, .42, 4)
+    grey = N(20, 515)[ij] * .5 + .5; m = mix(r, n, [(.40, .03, .18), (.35, .24, .50), (.25, .50, .86)]) + .16 * N(5, 516)[ij]; m = np.clip(m * (1.15 - .30 * sstep(-30, 30, P0[:, 2]) - .25 * grey), 0, 1); put('wreath', P, r.normal(.0345, .006, n).clip(.018, .05) * (.55 + .45 * w), shade(m, one(n, .0), r), shadow=1)
     # ---- the pate: what is left up there
     scalp = sstep(.765, .80, s.v + .012 * N(14, 521)) * (1 - thin) * s.m * (1 - np.clip(Z['ears'], 0, 1)); near = np.clip(blur(thin, 9, s.md) * 1.6, 0, 1); P0, N0, uv, ij = h.roots(scalp * (5 + 45 * near ** 1.6), 11); n = len(P0)
     cb = lambda p, nn: turn(tang(np.stack([.25 * np.sign(p[:, 0]) * sstep(20, 60, np.abs(p[:, 0])), one(len(p), -.05), one(len(p), -1)], 1), nn), nn, a2); a2 = (N(18, 522) * .8)[ij] + r.normal(0, .3, n)
     L = np.where(r.random(n) < .16, r.uniform(14, 34, n), r.uniform(3, 10, n)); P = grow(h, P0, N0, cb, L, 9, r.normal(.5, .25, n).clip(.08, 1.2), r.uniform(.5, 3.0, n), 12, stiff=.74, curl=.24, low=.25); P = clump(P, 6, .5, 13, tight=.2); put('pate', P, r.uniform(.010, .021, n), shade(mix(r, n, [(.8, .02, .15), (.2, .2, .5)]), one(n, .03), r), shadow=1)
     # ---- the moustache
     lip = lambda a: h.at(s.Pf, np.array([a]))[0]; cor = lip((.55, .471)); mid = .5 * (lip((.5, .487))[1] + lip((.5, .458))[1]); log('corner of the mouth', cor.round(1), 'middle line', round(mid, 1)); ym = lambda X: mid + (cor[1] - mid) * np.clip(np.abs(X) / abs(cor[0]), 0, 1.2) ** 2
-    tash = np.clip(Z['tash'], 0, 1); P0, N0, uv, ij = h.roots(185 * tash ** .7 * (1 - .2 * sstep(.2, .9, N(4, 531))), 21); n = len(P0); a3 = (N(9, 532) * .30)[ij] + r.normal(0, .13, n)
+    tash = np.clip(Z['tash'], 0, 1); P0, N0, uv, ij = h.roots(205 * tash ** .7 * (1 - .3 * sstep(.2, .9, N(4, 531))), 21); n = len(P0); a3 = (N(8, 532) * .42 + N(3.2, 533) * .16)[ij] + r.normal(0, .15, n) + np.where(r.random(n) < .12, r.normal(0, .42, n), 0)
     def tf(p, nn):
         X = p[:, 0]; q = np.abs(X); sx = np.sign(X + r0); o = np.interp(q, [0, 3, 10, 20, 28, 34, 44], [.10, .30, .62, .80, .62, .34, .10]); return turn(unit(np.stack([sx * o, one(len(X), -1), .10 + 0 * X], 1) - .55 * nn * (np.stack([sx * o, one(len(X), -1), 0 * X], 1) * nn).sum(1, keepdims=True)), nn, a3)
     r0 = r.normal(0, 1.1, n); q = np.abs(P0[:, 0]); cut = ym(P0[:, 0]) + np.interp(q, [0, 12, 24, 30, 36, 44], [-1.8, -2.4, -4.2, -8.0, -12, -13.5]) + r.normal(0, 1.7, n); L = np.clip((P0[:, 1] - cut) * np.interp(q, [0, 10, 20, 30, 40], [1.12, 1.24, 1.34, 1.24, 1.12]), 5.5, 31) * r.normal(1, .07, n)
     ht = 1.4 + 6.2 * sstep(232, 252, P0[:, 1]) + r.uniform(-.8, 1.6, n); P = grow(h, P0, N0, tf, L, 13, r.normal(.62, .18, n).clip(.15, 1.2), np.maximum(ht, .7), 22, stiff=.80, grav=.22, curl=.11, low=.55, follow=1.0)
-    P = clump(P, 22, .62, 23, tight=.30); P = clump(P, 6, .42, 24, tight=.4); stray = r.random(n) < .05; P = np.where(stray[:, None, None], P + (r.normal(0, 1, (n, 1, 3)) * np.linspace(0, 1, 13)[None, :, None] ** 1.5 * 2.2), P)
-    m = mix(r, n, [(.50, .0, .12), (.29, .18, .42), (.21, .46, .90)]); m = np.clip(m + .12 * sstep(18, 30, q) - .05, 0, 1); wm = .55 * np.exp(-(P0[:, 0] / 13) ** 2) * sstep(252, 236, P0[:, 1]) * r.uniform(.2, 1.4, n) * .7 + .0; put('tash', P, r.normal(.052, .010, n).clip(.028, .078), shade(m, wm, r), shadow=1, ymouth=float(mid))
+    P = clump(P, 34, .84, 23, tight=.24); P = clump(P, 7, .50, 24, tight=.35); stray = r.random(n) < .06; P = np.where(stray[:, None, None], P + (r.normal(0, 1, (n, 1, 3)) * np.linspace(0, 1, 13)[None, :, None] ** 1.5 * 2.2), P)
+    m = mix(r, n, [(.38, .02, .16), (.34, .22, .48), (.28, .50, .95)]) + .20 * N(3.4, 534)[ij]; hm = h.height(P[:, 6])[0]; rk = np.argsort(np.argsort(hm)) / n; m = np.clip(m + .12 * sstep(18, 30, q) - .05 + .55 * np.clip(.5 - rk, -.14, .5), 0, 1); wm = .55 * np.exp(-(P0[:, 0] / 13) ** 2) * sstep(252, 236, P0[:, 1]) * r.uniform(.2, 1.4, n) * .7 + .0; put('tash', P, r.normal(.052, .010, n).clip(.028, .078), shade(m, wm, r), shadow=1, ymouth=float(mid))
     # ---- the brows: they thicken and run wild with age
     for side in (1, -1):
-        sp = np.array([(.5315, .6625), (.547, .6715), (.566, .6780), (.585, .6785), (.603, .6735), (.6185, .6630)]); sp[:, 1] += .0 if side > 0 else -.0022; wd = np.array([3.6, 5.0, 4.6, 3.9, 3.0, 1.5]) * (1 if side > 0 else 1.06); C = skin.spline(sp, 24); W = np.interp(np.linspace(0, 5, len(C)), np.arange(6), wd); U = np.where(side > 0, s.u, 1 - s.u); on = (U > .515) & (U < .635) & (s.v > .645) & (s.v < .695); yy, xx = np.where(on); q = np.stack([U[on], s.v[on]], 1); d, j = cKDTree(C).query(q); k = 1000 * d * (s.scale[on].mean() * h.R / 1000); dens = np.zeros((h.R, h.R), np.float32); e = k / W[j]; dens[yy, xx] = np.clip(1 - e ** 2.2, 0, 1) * (110 - 25 * (j / len(C))) * (1 + .5 * N(2.5, 540 + side, 2)[on]).clip(.25, 1.6)
+        sp = np.array([(.5315, .6625), (.547, .6715), (.566, .6780), (.585, .6785), (.603, .6735), (.6185, .6630)]); sp[:, 1] += .0 if side > 0 else -.0022; wd = np.array([3.6, 5.0, 4.6, 3.9, 3.0, 1.5]) * (1 if side > 0 else 1.06); C = skin.spline(sp, 24); W = np.interp(np.linspace(0, 5, len(C)), np.arange(6), wd); U = np.where(side > 0, s.u, 1 - s.u); on = (U > .515) & (U < .635) & (s.v > .645) & (s.v < .695); yy, xx = np.where(on); q = np.stack([U[on], s.v[on]], 1); d, j = cKDTree(C).query(q); k = 1000 * d * (s.scale[on].mean() * h.R / 1000); dens = np.zeros((h.R, h.R), np.float32); e = k / W[j]; dens[yy, xx] = np.clip(1 - e ** 2.2, 0, 1) * (175 - 40 * (j / len(C))) * (1 + .5 * N(2.5, 540 + side, 2)[on]).clip(.25, 1.6)
         T = np.gradient(C, axis=0); P0, N0, uv, ij = h.roots(dens, 31 + side); n = len(P0); qu = np.stack([np.where(side > 0, uv[:, 0], 1 - uv[:, 0]), uv[:, 1]], 1); _, j = cKDTree(C).query(qu); al = j / len(C); si = np.sign((qu[:, 1] - C[j, 1])) * np.linalg.norm(qu - C[j], axis=1) * s.md * h.R / W[j]
         # which way: up at the inner end, then outward, a little down at the tail; the upper row lies down over the lower one
         an = np.interp(al, [0, .15, .4, .75, 1], [1.25, .78, .36, .10, -.12]) - .42 * si + r.normal(0, .16, n) + N(5, 542 + side)[ij] * .25
         def bf(p, nn, an=an, side=side): out = tang(np.tile([side * 1., 0, 0], (len(p), 1)), nn); upw = tang(np.tile([0, 1., 0], (len(p), 1)), nn); return unit(out * np.cos(an)[:, None] + upw * np.sin(an)[:, None])
         wild = r.random(n) < .10; L = np.interp(al, [0, .2, .6, 1], [8.0, 10.5, 10.0, 6.5]) * r.lognormal(0, .18, n) * np.where(wild, 1.65, 1); P = grow(h, P0, N0, bf, L, 8, r.normal(.50, .16, n).clip(.1, 1) + .35 * wild, r.uniform(.5, 2.0, n) + 3.5 * wild * r.random(n), 33 + side, stiff=.80, curl=.10, grav=.02, low=.30); P = clump(P, 7, .5, 35 + side, tight=.35)
-        put(f'brow{side}', P, r.normal(.040, .007, n).clip(.024, .058) * np.where(wild, 1.2, 1), shade(np.where(wild, r.uniform(.02, .2, n), mix(r, n, [(.45, .03, .20), (.33, .25, .50), (.22, .50, .85)])), one(n, .06), r), shadow=1)
+        put(f'brow{side}', P, r.normal(.040, .007, n).clip(.024, .058) * np.where(wild, 1.2, 1), shade(np.where(wild, r.uniform(.02, .2, n), mix(r, n, [(.20, .03, .20), (.28, .38, .62), (.52, .68, 1.0)])), one(n, .06), r), shadow=1)
     # ---- lashes: short and few
     for e, (up, lo) in enumerate(lid_edges(h)):
-        for nm, E, cnt, ln, tilt in (('up', up, 105, 6.6, 1), ('lo', lo, 58, 4.2, -1)):
-            E = E[np.argsort(E[:, 0])]; k = np.ones(9) / 9; E = np.stack([np.convolve(np.pad(E[:, i], 4, mode='edge'), k, 'valid') for i in range(3)], 1); cl = np.r_[0, np.cumsum(np.linalg.norm(np.diff(E, axis=0), axis=1))]; t = np.sort(r.uniform(.05, .97, cnt)); t = t + .012 * np.sin(t * 90); p0 = np.stack([np.interp(t.clip(0, 1) * cl[-1], cl, E[:, i]) for i in range(3)], 1); c = h.full[h.g.groups[('left_eye', 'right_eye')[e]] > 0].mean(0) * 1000; p0 += np.stack([0 * t, tilt * r.uniform(.05, .45, cnt), r.uniform(.15, .75, cnt)], 1); hh, nn = h.height(p0); p0 -= nn * np.maximum(hh, 0)[:, None] * .9
+        for nm, E, cnt, ln, tilt in (('up', up, 120, 7.8, 1), ('lo', lo, 66, 4.6, -1)):
+            E = E[np.argsort(E[:, 0])]; k = np.ones(9) / 9; E = np.stack([np.convolve(np.pad(E[:, i], 4, mode='edge'), k, 'valid') for i in range(3)], 1); cl = np.r_[0, np.cumsum(np.linalg.norm(np.diff(E, axis=0), axis=1))]; t = np.sort(r.uniform(.05, .97, cnt)); t = t + .012 * np.sin(t * 90); p0 = np.stack([np.interp(t.clip(0, 1) * cl[-1], cl, E[:, i]) for i in range(3)], 1); c = h.full[h.g.groups[('left_eye', 'right_eye')[e]] > 0].mean(0) * 1000; p0 += np.stack([0 * t, r.uniform(.05, .45, cnt) if tilt > 0 else -r.uniform(1.0, 1.6, cnt), r.uniform(.15, .75, cnt)], 1); hh, nn = h.height(p0); p0 -= nn * np.maximum(hh, 0)[:, None] * .9
             f = (p0[:, 0] - E[:, 0].mean()) / np.ptp(E[:, 0]) * 2; dirv = unit(np.stack([.55 * f + r.normal(0, .13, cnt), tilt * r.normal(-.02 if tilt > 0 else .38, .10, cnt), one(cnt, 1)], 1)); L = ln * (1 - .35 * np.abs(f + (-.25 if e == 0 else .25)) ** 2).clip(.4, 1) * r.lognormal(0, .16, cnt); K = 7; P = np.zeros((cnt, K, 3)); P[:, 0] = p0; d = dirv; b = np.array([0, tilt * .115, -.01]) * r.uniform(.5, 1.35, (cnt, 1))
             for i in range(1, K): P[:, i] = P[:, i - 1] + d * (L / (K - 1))[:, None]; d = unit(d + b)
-            P = clump(P, 2.6, .55, 41 + e * 2 + (tilt > 0), tight=.45, start=.3); put(f'lash {e} {nm}', P, r.normal(.036, .005, cnt).clip(.022, .05), shade(mix(r, cnt, [(.75, .55, .85), (.25, .12, .4)]), one(cnt, 0), r), shadow=1)
+            P = clump(P, 2.6, .55, 41 + e * 2 + (tilt > 0), tight=.45, start=.3); put(f'lash {e} {nm}', P, r.normal(.042, .005, cnt).clip(.026, .055), shade(mix(r, cnt, [(.85, .65, .95), (.15, .15, .4)]), one(cnt, 0), r), shadow=1)
     # ---- ears and nostrils
     dens = np.zeros((h.R, h.R), np.float32); [np.maximum(dens, a * s.bump(u, v, ru, rv), out=dens) for u, v, ru, rv, a in ((.779, .585, .010, .016, 55), (.221, .585, .010, .016, 48), (.80, .52, .012, .012, 20), (.20, .52, .012, .012, 20))]; P0, N0, uv, ij = h.roots(dens, 51); n = len(P0); a5 = r.normal(0, .8, n)
     ef = lambda p, nn: turn(tang(np.stack([np.sign(p[:, 0]) * .6, one(len(p), -.3), one(len(p), .8)], 1), nn), nn, a5); P = grow(h, P0, N0, ef, r.uniform(3, 9, n), 7, r.normal(.9, .25, n), r.uniform(1, 4, n), 52, stiff=.8, curl=.3, low=.2); put('ear', P, r.uniform(.018, .035, n), shade(mix(r, n, [(.8, .02, .2), (.2, .3, .6)]), one(n, 0), r), shadow=0)
     # ---- the evening's stubble
-    be = np.clip(Z['beard'], 0, 1); P0, N0, uv, ij = h.roots(62 * be ** .7 * (1 - .75 * tash) * (1 - .25 * sstep(0, 1, N(8, 561))) + 26 * np.clip(blur(tash, 2.5, s.md) - tash, 0, 1), 61); n = len(P0); a6 = (N(14, 562) * .7)[ij] + r.normal(0, .28, n)
+    be = np.clip(Z['beard'], 0, 1); P0, N0, uv, ij = h.roots(88 * be ** .7 * (1 - .75 * tash) * (1 - .25 * sstep(0, 1, N(8, 561))) + 26 * np.clip(blur(tash, 2.5, s.md) - tash, 0, 1), 61); n = len(P0); a6 = (N(14, 562) * .7)[ij] + r.normal(0, .28, n)
     sf = lambda p, nn: turn(tang(np.stack([.30 * np.sign(p[:, 0]) * sstep(4, 30, np.abs(p[:, 0])), one(len(p), -1) * np.where(p[:, 1] < 200, -.2, 1), one(len(p), .0)], 1), nn), nn, a6); L = r.lognormal(np.log(1.05), .32, n) * (.7 + .3 * be[ij]); P = grow(h, P0, N0, sf, L, 3, r.normal(.62, .2, n).clip(.15, 1.3), one(n, 1), 62, stiff=.8, curl=.05, low=.02)
-    chin = sstep(40, 10, np.abs(P0[:, 0])) * sstep(228, 205, P0[:, 1]); m = mix(r, n, [(.52, .0, .12), (.22, .25, .5), (.26, .6, .95)]) * (1 - .35 * chin); put('stubble', P, r.normal(.058, .011, n).clip(.030, .085), shade(m, one(n, .02), r), shadow=1)
+    chin = sstep(40, 10, np.abs(P0[:, 0])) * sstep(228, 205, P0[:, 1]); m = mix(r, n, [(.34, .02, .16), (.32, .22, .5), (.34, .6, .95)]) * (1 - .35 * chin); put('stubble', P, r.normal(.047, .010, n).clip(.024, .070), shade(m, one(n, .02), r), shadow=1)
     # ---- the down on the skin that only shows against the light
     ok = s.m * (1 - np.clip(Z['lips'] * 2, 0, 1)) * (1 - np.clip(Z['lids'] * 1.6, 0, 1)) * (1 - np.clip(tash * 2, 0, 1)) * (1 - np.clip(thin * 1.5, 0, 1)) * sstep(.16, .20, s.v); P0, N0, uv, ij = h.roots(ok * (13 + 14 * scalp), 71); n = len(P0); a7 = (N(20, 571) * .9)[ij] + r.normal(0, .35, n)
     ff = lambda p, nn: turn(tang(np.stack([.35 * np.sign(p[:, 0]), one(len(p), -1) * sstep(345, 325, p[:, 1]) + .1, -.8 * sstep(330, 350, p[:, 1])], 1), nn), nn, a7); P = grow(h, P0, N0, ff, r.lognormal(np.log(1.7), .35, n), 4, r.normal(.6, .22, n).clip(.1, 1.3), one(n, 1.2), 72, stiff=.75, curl=.2, low=.05); put('down', P, r.uniform(.006, .012, n), shade(r.uniform(.02, .2, n), one(n, .05), r), shadow=0)
@@ -148,7 +148,7 @@ def sky(h, G):
             o = np.zeros(len(pts), np.float32)
             for st in np.r_[np.arange(1.0, 9, 1.0), np.arange(9.5, 30, 2.4)]:
                 i = np.floor((pts + d * st - lo) / cell).astype(int); ok = ((i >= 0) & (i < dim)).all(1); o[ok] += D[tuple(i[ok].T)] * (1.0 if st < 9 else 2.4)
-            r = tr.hit(pts / 1000 + nn * 3e-4, np.tile(d, (len(pts), 1)).astype(np.float32)); free = r['primID'] < 0; a = np.exp(-.62 * o) * free + (~free) * .16 * np.exp(-.62 * o); T += (a[:, None] * yv * 4 * np.pi / 40).astype(np.float32); vis += a / 40
+            r = tr.hit(pts / 1000 + nn * 3e-4, np.tile(d, (len(pts), 1)).astype(np.float32)); free = r['primID'] < 0; a = np.exp(-.50 * o) * free + (~free) * .16 * np.exp(-.50 * o); T += (a[:, None] * yv * 4 * np.pi / 40).astype(np.float32); vis += a / 40
         g['sky'] = T.reshape(-1, 3, 4); log(g['name'], 'sky seen', vis.reshape(-1, 3).mean(0).round(2))
 
 if __name__ == '__main__':

@@ -8,6 +8,7 @@ window.shoot = async o => {
   const { w = 720, h = 540, dist = .9, yaw = 0, pitch = 0, fov = 25, look = [0, .27, .04], light = 0, n = 8, debug = 0, weights = {}, head = [0, 0, 0], gaze = [0, 0], lens = 0, over = {} } = o;
   r.setSize(w, h, false); man.size(w, h); const L = { ...LIGHTS[light], ...over, key: over.key === null ? null : LIGHTS[light].key ? { ...LIGHTS[light].key, ...(over.key || {}) } : over.key }; await man.light(L, './'); man.debug = debug; man.w = weights; man.pose?.(head, gaze);
   const cam = new THREE.PerspectiveCamera(fov, w / h, .02, 100); const y = yaw * Math.PI / 180, p = pitch * Math.PI / 180; cam.position.set(look[0] + dist * Math.sin(y) * Math.cos(p), look[1] + dist * Math.sin(p), look[2] + dist * Math.cos(y) * Math.cos(p)); cam.lookAt(...look); cam.updateMatrixWorld(); man.dirty();
-  const t = performance.now(); for (let i = 0; i < n; i++) { man.sample(cam, { focus: dist - .09, radius: lens }); } man.show(null); r.getContext().finish(); const px = new Uint8Array(4); r.getContext().readPixels(0, 0, 1, 1, r.getContext().RGBA, r.getContext().UNSIGNED_BYTE, px); return Math.round((performance.now() - t) / n);
+  const fw = new THREE.Vector3(); cam.updateMatrixWorld(); cam.getWorldDirection(fw); const focus = o.focus || new THREE.Vector3(0, .305, .112).applyAxisAngle(new THREE.Vector3(0, 1, 0), head[0]).sub(cam.position).dot(fw) * (Math.abs(yaw) > 60 ? 1 : 1);
+  const t = performance.now(); for (let i = 0; i < n; i++) { man.sample(cam, { focus, radius: lens }); } man.show(null); r.getContext().finish(); const px = new Uint8Array(4); r.getContext().readPixels(0, 0, 1, 1, r.getContext().RGBA, r.getContext().UNSIGNED_BYTE, px); return Math.round((performance.now() - t) / n);
 };
 </script>

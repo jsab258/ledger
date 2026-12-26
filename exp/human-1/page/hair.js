@@ -21,7 +21,7 @@ export const HAIR_V = HEAD + SH + RIBBON + `uniform vec3 uEye; uniform float uPi
 void main(){ vec4 c; float t,sd; int s; float a=ribbon(uEye,uPix,vP,vT,vS,t,c,sd,s); vC=c.rgb*c.rgb; vX=vec4(sd,a,t,c.a); vR=float(s&4095); int j=t<.5?0:1; float f=t<.5?t*2.:t*2.-1.; ivec2 q=ivec2((s&255)*3,s>>8); vA=mix(texelFetch(tHk,q+ivec2(j,0),0),texelFetch(tHk,q+ivec2(j+1,0),0),f); }`;
 export const HAIR_F = HEAD + NOISE + SH + ENV + `in vec3 vP,vT,vS; in vec4 vX,vA; flat in vec3 vC; flat in float vR; uniform vec3 uEye; uniform vec4 uHk,uDbg; layout(location=0) out vec4 o;
 float ga(float b,float x){return exp(-.5*x*x/(b*b))/(2.506628*b);} float fr(float c){return .0465+.9535*pow(1.-c,5.);}
-void main(){ float n=fract(h11(vR+uSeed.w*17.31)+ign(gl_FragCoord.xy)); float cov=floor(clamp(vX.y,0.,1.)*4.+n)*.25; if(cov<=0.) discard;
+void main(){ float n=fract(h11(vR+uSeed.w*17.31)+ign(gl_FragCoord.xy)); float cov=1.; if(clamp(vX.y,0.,1.)<=n) discard;                      // each hair throws its own dice, so that layers add up
  vec3 T=normalize(vT),V=normalize(uEye-vP),L=toKey(vP),S=normalize(vS); float x=clamp(vX.x,-1.,1.); vec3 F=normalize(cross(S,T)); if(dot(F,V)<0.) F=-F; vec3 N=normalize(S*x*.92+F*sqrt(max(1.-x*x*.85,0.)));
  vec3 C=vC*mix(.86,1.04,vX.z); float rg=uHk.x; vec3 c=vec3(0.);
  // sky: what reaches this strand through its neighbours
@@ -33,10 +33,10 @@ void main(){ float n=fract(h11(vR+uSeed.w*17.31)+ign(gl_FragCoord.xy)); float co
 #define LH uLh
 #define HB 1.
 #endif
- vec3 sk=max(LH[0]*vA.x+LH[1]*vA.y+LH[2]*vA.z+LH[3]*vA.w,vec3(0.))/(4.*PI); vec3 fn=normalize(V-T*dot(V,T)); vec3 e0=irr(fn,HB)/PI; float av=dot(LH[0],vec3(.333))*.2821; vec3 amb=mix(sk,sk*clamp(e0/max(av,1e-4),vec3(.4),vec3(1.8)),.5); float vis=clamp(vA.x/3.545,0.,1.); vec3 deep=pow(max(C,vec3(.02)),vec3(1.+.9*(1.-vis)));
+ vec3 sk=max(LH[0]*vA.x+LH[1]*vA.y+LH[2]*vA.z+LH[3]*vA.w,vec3(0.))/(4.*PI); vec3 fn=normalize(V-T*dot(V,T)); vec3 e0=irr(fn,HB)/PI; float av=dot(LH[0],vec3(.333))*.2821; vec3 amb=mix(sk,sk*clamp(e0/max(av,1e-4),vec3(.4),vec3(1.8)),.5); float vis=clamp(vA.x/3.545,0.,1.); vec3 deep=max(C,vec3(.02))/(1.-.82*C*(1.-vis));                       // light goes from hair to hair: pale hair glows, dark hair does not
  c+=deep*amb*uHk.y; vec3 Rr=reflect(-V,N); c+=env(Rr,.42)*(.0465+.12*pow(1.-abs(dot(V,N)),4.))*vis*1.35*uHk.z;
  // the lamp or the sun
- if(uKeyC.w>0.){ float rnd=ign(gl_FragCoord.xy+vR); float s=solid(vP,L,rnd,.0012); if(s>0.){ float a=hairDepth(vP,rnd); vec3 sh=s*mix(vec3(exp(-.92*a)),pow(C+.02,vec3(.55))*exp(-.42*a),.55);
+ if(uKeyC.w>0.){ float rnd=ign(gl_FragCoord.xy+vR); float s=solid(vP,L,rnd,.0012); if(s>0.){ float a=hairDepth(vP,rnd); vec3 sh=s*mix(vec3(exp(-1.25*a)),pow(C+.02,vec3(.7))*exp(-.60*a),.45);
   float sl=clamp(dot(T,L),-1.,1.),sv=clamp(dot(T,V),-1.,1.),vl=dot(V,L); float cd=cos(.5*abs(asin(sv)-asin(sl))); vec3 Lp=L-sl*T,Vp=V-sv*T; float cp=dot(Lp,Vp)*inversesqrt(dot(Lp,Lp)*dot(Vp,Vp)+1e-4),ch=sqrt(clamp(.5+.5*cp,0.,1.)); float b=rg*rg; vec3 q=vec3(0.);
   float ca=.9976,sa=-.0698; float shf=2.*sa*(ca*ch*sqrt(1.-sv*sv)+sa*sv); q+=ga(b*1.414*max(ch,.05),sl+sv-shf)*.25*ch*fr(sqrt(clamp(.5+.5*vl,0.,1.)))*uHk.z;                 // off the surface
   float ia=1./(1.19/cd+.36*cd),h=ch*(1.+ia*(.6-.8*cp)),f=fr(cd*sqrt(clamp(1.-h*h,0.,1.))); q+=ga(b*.5+.02,sl+sv-.035)*exp(-3.65*cp-3.98)*(1.-f)*(1.-f)*pow(C,vec3(.5*sqrt(max(1.-(h*ia)*(h*ia),0.))/cd));       // through it
@@ -57,7 +57,7 @@ export async function growHair(m, base, tick) {
   const W = m.tA.width, A = target(W, m.tA.height, { type: THREE.FloatType }), B = target(W, m.tA.height, { type: THREE.FloatType, count: 2 }); m.uN.value = 0; m.pA.run(r, A); m.pB.m.uniforms.tPos.value = A.texture; m.pB.run(r, B); m.pB.m.uniforms.tPos.value = m.tA.texture;
   m.follow = new Pass(FOLLOW, { ...U, tHr: u(dataTex(rest, HW, H, THREE.RGBAFormat, THREE.FloatType)), tHs: u(dataTex(str, HW, Hs, THREE.RGBAFormat, THREE.FloatType)), rPos: u(A.texture), rNrm: u(B.textures[0]), rTan: u(B.textures[1]) });
   m.hairs = []; m.hdark = [new THREE.Scene(), new THREE.Scene()];
-  for (const g of M.groups) { const ge = ribbonMesh(g.K, g.n), G = { ...T, uG: u(new THREE.Vector4(g.first, g.point, g.K, 0)), uHk: m.uHk }; const h = m.add(ge, m.mat(HAIR_V, HAIR_F, G, { alphaToCoverage: true })); h.name = g.name; h.renderOrder = 2; m.hairs.push(h);
+  for (const g of M.groups) { const ge = ribbonMesh(g.K, g.n), G = { ...T, uG: u(new THREE.Vector4(g.first, g.point, g.K, 0)), uHk: m.uHk }; const h = m.add(ge, m.mat(HAIR_V, HAIR_F, G, {})); h.name = g.name; h.renderOrder = 2; m.hairs.push(h);
     if (g.shadow) [FRONT_F, THICK_F].forEach((f, i) => { const d = new THREE.Mesh(ge, m.mat(DARK_V, f, { ...G, uVP: U.uShM }, i ? { depthTest: false, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor } : {})); d.frustumCulled = false; m.hdark[i].add(d); }); }
   m.hairLight = i => { if (i) return; const gl = r.getContext(), S = m.o.shadow; m.follow.run(r, m.hairP); if (!m.L.key) return; m.hz ??= target(S, S, { type: THREE.FloatType, format: THREE.RedFormat, depthBuffer: true }); m.ho ??= target(S, S); r.setRenderTarget(m.hz); r.setClearColor(0, 1); gl.clearColor(1e6, 1e6, 1e6, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); r.render(m.hdark[0], m.addp.c); U.tHz.value = m.hz.texture; r.setRenderTarget(m.ho); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); r.render(m.hdark[1], m.addp.c); U.tHo.value = m.ho.texture; };
   m.hairReady = true; m.hairTriangles = M.groups.reduce((a, g) => a + g.n * (g.K - 1) * 2, 0); return b.raw.skin ? b.get('skin') : null;
