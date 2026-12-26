@@ -29,6 +29,7 @@ The dividing line is not taste but one question: **would the work be thrown away
 | The Ledger, map, letters, menus | RDR2 catalogue, KCD2 codex | paper he likes to open; nothing on the screen in play | book of one night | texts and layout; drawn again |
 | Reading people | no game does it well | from 15 metres he sees that somebody knows, is afraid, is angry | windows and heads | the list of doings with distance and timing |
 | Fairness, saving, speed, comfort | Forza Motorsport, TLOU2 for access | 60 pictures a second, a save after every deed, nothing told by colour alone | 71 to 90 a second in one street | rules and settings |
+| Pastimes and courting | RDR2 (fishing, the camp), GTA IV (friends) | each a small thing for the hands with its own rhythm; three of four players go a second time without being sent; who he courts knows what he has done | nothing stands | rules, timings, words; clips again |
 | Light of the hour and weather as information | RDR2 | he knows the hour and how well he is seen without a clock; a full day of 24 hours led by the height of the sun, no jump between two hours, two weathers told apart at a glance | one night in the game; the whole day is being built in the look test | numbers (sun, lamps, weather, exposure for 49 days) |
 
 **How each is compared.** Nobody can be shown a browser street and RDR2 without seeing which is ours, so "blind beside the best game" works only for some:
@@ -49,5 +50,5 @@ Faces, eyes and mouths (Naughty Dog, RDR2), bodies and hair, clothes and cloth, 
 
 1. The rules hold nothing of the browser: a record in, a record out, a list of orders to the picture. Translated by machine once, at the end; accepted when recorded weeks reach the same midnight in both. We did this once: C# to C++, 102,949 rows equal.
 2. The picture only obeys orders from the list of doings. Unreal obeys the same orders with better bodies.
-3. Feel crosses as numbers and as recorded pad runs: same input, same path, same stopping distance. It is tuned again. What bodies, places, light and clothes look like is made again. Together about a quarter of the points of the whole plan (ITEMS.csv, column "again", guesses): 283 of 1,117. That is the double work there is, and the reason why whatever is mostly made again is only made readable here.
+3. Feel crosses as numbers and as recorded pad runs: same input, same path, same stopping distance. It is tuned again. What bodies, places, light and clothes look like is made again. Together about a quarter of the points of the whole plan (ITEMS.csv, column "again", guesses): 293 of 1,166. That is the double work there is, and the reason why whatever is mostly made again is only made readable here.
 4. Words, voices, sounds, map, tables: files.

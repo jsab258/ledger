@@ -27,4 +27,8 @@ for r in R:
     if r['id'] in LATE and r['list']=='building list' and not r['proof'] and not r['bar'] and not r['reason']: r['proof']=LATE[r['id']]
     if r['id'] in KILN: r.update(step='1',item='1.2g',line='bodies',proof=KILN[r['id']],reason='',picture='same',owed='2.5d' if r['id'] in('9.1','X1.6a') else '')
     if r['id']=='4.7': r['proof'],r['owed']='He sees dusk fall as lamps and windows come on by themselves, and on Friday the shadows move between noon and four.','6.1'
+for r in R: # 26 December, critics Q1 and Q2: firsts have pieces of their own; three rows that must be seen name their picture
+    if r['item']=='7.2' and 'ending' in r['what'].lower(): r['item']='7.8'
+    if r['item'] in('5.3','5.4') and r['line']=='contests': r['begun']='5.0'
+    if r['id'] in('1.6.6','D08','D29'): r['picture']={'1.6.6':'3.19','D08':'5.6','D29':'5.11'}[r['id']]
 w=csv.DictWriter(open(H+'/COVERAGE.csv','w',encoding='utf-8',newline=''),F); w.writeheader(); w.writerows(R); print(n)
