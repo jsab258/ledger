@@ -86,6 +86,7 @@ THE LONG PLAN (his "Ok" of 25 December, 21:39, after he had asked what had chang
 - M A stranger looks from 10 m for half a second and away by 2.4 m; who knows something, longer. PR/gaze-and-knowing/SUMMARY-2026-09-28.md. R Body language is part of the game's heart (REGIST/D29)
 
 ## Voices, talk, typed talk
+- R 26 Dec 15:08: "No paid voices for now"; and his point: recorded and live voices of one person must not sound different. So one engine, one clip, one way of directing for both; no more lines are recorded in advance until the live test has chosen the engine (job livevoice)
 
 - R No voice without his yes; no paid service, no hiring (24, 29 Sep). His ear, 24 Dec 19:39, engine ZONOS3: Sheila 1, Ada 1, Pauline 1, Rita 2, Darren 2, Ron 3, Jason 2, Brenda 1 > Ron p227, Darren p286; Haigh 3, Danny 3 open (same men as Ron, Darren); Peart anew, "female"; the middle take, not the liveliest. ENF. Ada, Ellis, the Widow, June and Walsh need older voices, Alison, Danby and Garbutt any (their sheets)
 - M How to get a feeling: one clip per mood, already in that mood. PR/voice-latency/POCKET-DELIVERY-2026-10-26.md. His blind pick 25 Sep: acted for Ron and Darren, calm for Sheila. Northern voices with consent: PR/casting/notes/voices.md
