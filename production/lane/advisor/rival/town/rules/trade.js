@@ -1,0 +1,21 @@
+// A business of his own: an empty shop, a rent, a week of fitting out, stock that comes by van, somebody behind the counter,
+// and one officer at the council who answers every application by letter. It starts at half its trade's week and climbs.
+// Owns: trade.
+import { DAY, dayOf, minOf, clamp } from './time.js';
+import { note, use, chance, plan, promise } from './record.js';
+import { alive, send } from './people.js';
+import { move, spend, worth, out } from './purse.js';
+import { like } from './bonds.js';
+import * as Me from './me.js';
+export const start = (W) => { W.trade = null; };
+export const OFFERS = [(W, D) => { const r = D.world.trade, x = minOf(W.now); if (W.trade || dayOf(W.now) < r.from_day || W.name.rung < r.rung || x < 570 || x > 1020 || W.nextWord(W) - W.now < 60 || worth(W) < r.fit + r.stock + r.rent + 6000) return []; const l = r.kinds.map((k) => ({ ...k, p: k.man.find((p) => alive(W, p) && !W.crew.men[p] && W.regard[p] >= 0.25) })).filter((k) => k.p); if (!l.length) return []; const k = l[Math.floor(chance(W, 'trade') * l.length)]; return [{ id: `takes the empty shop for ${k.id}`, do: 'trade.take', a: { k: k.id, p: k.p }, f: { mins: 40, gain: 1500, risk: 0.04, warm: 0.03, tag: 'own' } }]; }];
+export const DO = { 'trade.take': (W, D, a, b) => Me.steps(W, [{ go: D.roles.agent }, { run: 'trade.lease', a: { ...a, b } }]) };
+export const RUN = {
+  'trade.lease': (W, D, a) => { const r = D.world.trade, e = spend(W, { r: 'trade.lease', k: 'takes.shop', who: D.roles.me, to: D.roles.rent_agent, at: W.me.where.at, n: { pence: r.rent + r.fit, what: a.k, place: r.at }, b: [a.b], v: 2 }, r.rent + r.fit, 'town', { office: true, clean: false }); if (!e) { Me.stay(W, 10, 'does the sums'); return; } W.trade = { k: a.k, p: a.p, e, m: W.now, open: null, share: 0.5, weeks: 0, stock: 0, owed: 0 }; use(W, 'trade.lease'); Me.stay(W, 20, 'signs a lease'); promise(W, { at: W.now + 7 * DAY, what: 'opens', who: D.roles.me, place: r.at, from: e, run: 'trade.opens', a: {} }); promise(W, { at: (dayOf(W.now) + 4) * DAY + 600, what: 'council', who: D.roles.licensing_officer, to: D.roles.me, from: e, run: 'trade.letter', a: {} }); },
+  // the council: one officer, one letter, in the set time
+  'trade.letter': (W, D, a) => { const ok = (W.law?.stage ?? 0) < 2 || chance(W, 'council') < 0.5, e = note(W, { r: 'trade.council', k: 'council', who: D.roles.licensing_officer, to: D.roles.me, at: D.roles.office, n: { how: ok ? 'granted' : 'refused', what: W.trade.k }, settles: a.due, b: [W.dues[a.due].from], v: 1 }); use(W, 'trade.council'); if (!ok) W.trade.share *= 0.6; },
+  'trade.opens': (W, D, a) => { const t = W.trade, r = D.world.trade, x = spend(W, { r: 'trade.opens', k: 'opens.shop', who: t.p, to: D.roles.me, at: r.at, n: { what: t.k, pence: r.stock }, settles: a.due, b: [t.e], v: 2 }, r.stock, 'town', { office: true }) ?? note(W, { r: 'trade.opens', k: 'opens.shop', who: t.p, to: D.roles.me, at: r.at, n: { what: t.k, bare: true }, settles: a.due, b: [t.e], v: 2 }); t.open = W.now; t.openE = x; like(W, t.p, 0.12, x); send(W, D, t.p, r.at, W.now + 20, 300, 'behind the counter', 60); use(W, 'trade.opens'); },
+};
+export const settleDay = (W, D) => { const t = W.trade, r = D.world.trade; if (!t?.open || dayOf(W.now) % 7 !== 5) return; t.weeks++; t.share = clamp(t.share + 0.1, 0, 1.1); const k = r.kinds.find((q) => q.id === t.k), take = Math.round((k.week * t.share * (0.85 + 0.3 * chance(W, `take|${t.weeks}`))) / 100) * 100, e = move(W, { r: 'trade.week', k: 'shop.week', who: t.p, to: D.roles.me, at: r.at, n: { pence: take, what: t.k, week: t.weeks }, b: [t.openE], v: 1 }, [['town', 'tin', take]]); use(W, 'trade.week'); const cost = out(W, r.rent + r.wage + r.stock, 'p:' + t.p, { office: true }); if (cost) move(W, { r: 'trade.costs', k: 'shop.costs', who: D.roles.me, to: t.p, at: r.at, n: { pence: r.rent + r.wage + r.stock }, b: [e], v: 0 }, cost); else { t.owed++; like(W, t.p, -0.1, e); if (t.owed >= 1) { note(W, { r: 'trade.ends', k: 'shop.shuts', who: t.p, to: D.roles.me, at: r.at, n: { what: t.k }, b: [e], v: 2 }); t.open = null; } } };
+// the counter turns night money into takings, like any front
+export const WIRE = { ownShop: (W) => (W.trade?.open ? W.trade.share : 0) };

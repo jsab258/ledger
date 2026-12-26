@@ -20,6 +20,8 @@ export function where(W, D, p, m = W.now) {
   const l = W.errands[p]; if (l) for (let i = l.length - 1; i >= 0; i--) { const e = l[i]; if (m >= e.from && m < e.to) return { at: e.at, act: e.why, errand: true }; if (m >= e.leave && m < e.from) return { at: null, to: e.at, act: 'on the way', errand: true }; if (m >= e.to && m < e.to + 1500) { const to = plain(D, p, m); if (m < e.to + legs(D, e.at, to)) return { at: null, to, act: 'on the way' }; break; } }
   return routine(D, p, m);
 }
+// every named person lives the coming day by a routine of his own
+export const daily = (W, D) => { use(W, 'people.day', D.ids.filter((p) => alive(W, p) && !where(W, D, p, W.now + 1).kept).length); };
 export const alive = (W, p) => !(W.kept[p] ?? []).some((k) => k.why === 'dead' && k.from <= W.now);
 export const free = (W, p, a = W.now, b = a) => { for (const k of W.kept[p] ?? []) if (k.from < b + 1 && k.to > a) return false; for (const e of W.errands[p] ?? []) if (e.leave < b + 1 && e.to > a) return false; return true; };
 const clear = (W, p, a, b) => { for (const k of W.kept[p] ?? []) if (k.from < b && k.to > a) return false; for (const e of W.errands[p] ?? []) if (e.leave < b + 120 && e.to > a) return false; return true; };
@@ -42,7 +44,7 @@ export function release(W, p) { for (const k of W.kept[p] ?? []) if (k.to > W.no
 export const asleep = (W, D, p, m = W.now) => { const x = minOf(m), w = where(W, D, p, m); if (/asleep/.test(w.act ?? '')) return true; return (x >= 23 * 60 || x < 6 * 60) && w.at === D.people[p].home && !/night|awake|shift/.test(w.act ?? ''); };
 export const at = (W, D, place, m = W.now) => D.ids.filter((p) => where(W, D, p, m).at === place && alive(W, p));
 // the street: how many unnamed people are about, by zone, hour and weather
-export function street(W, D, place, m = W.now) { const p = D.place[place]; if (!p || p.off) return 0; const zone = D.zones.find((z) => z.id === p.zone) ?? D.zones[0], b = zone.b[band(D, m)] ?? [0, 2]; const base = b[0] + chance(W, `street|${place}|${Math.floor(m / 30)}`) * (b[1] - b[0]); use(W, 'people.street'); return Math.round(base * (D.sky[weather(D, W.seed, m)].crowd ?? 1)); }
+export function street(W, D, place, m = W.now) { const p = D.place[place]; if (!p || p.off) return 0; const zone = D.zones.find((z) => z.id === p.zone) ?? D.zones[0], b = zone.b[band(D, m)] ?? [0, 2]; const base = b[0] + chance(W, `street|${place}|${Math.floor(m / 30)}`) * (b[1] - b[0]); use(W, 'people.street'); const x = minOf(m), c = (W.today?.day === dayOf(m) ? W.today.crowd : []).find(([a, b]) => x >= a && x <= b), k = D.sky[weather(D, W.seed, m)].crowd ?? 1; if (k !== 1) use(W, 'people.weather'); return Math.round(base * k * (c ? c[2] : 1)); }
 export { DAY, dayOf, pick, clamp, outdoors };
 // carried by a cab: he leaves with it, arrives with it, and stays where it put him down until his own hours call him on
 export function ride(W, D, p, leave, arr, place, stay, why) { if (!clear(W, p, leave, arr + stay)) return false; put(W, p, { leave, from: arr, to: arr + stay, at: place, why }); use(W, 'people.ride'); return true; }

@@ -26,14 +26,14 @@ export const eff = (D, W, dist, lit) => dist / (Math.sqrt(lit) * (D.sky[weather(
 // lit (a light value), mask, car (which names itself), known (give-away factors multiplied), here (people who are part of it)
 export function perceive(W, D, id, o = {}) {
   const x = W.deeds[id], me = D.roles.me, lit = o.lit ?? light(D, W.now, x.at, o.how), out = outdoors(D, x.at), x0 = minOf(W.now), late = x0 >= 22 * 60 || x0 < 5 * 60, wx = weather(D, W.seed, W.now), saw = [], heard = [];
-  const reach = (o.noise ?? 0) * (late ? D.t['noise.night_factor'] : 1) * (wx === 'rain' ? D.t['noise.rain_factor'] : wx === 'drizzle' ? D.t['noise.drizzle_factor'] : 1) * (late ? 1 : D.t['gun.sound.busy_factor']); if (o.noise) use(W, 'memory.noise');
+  const reach = (o.noise ?? 0) * (late ? D.t['noise.night_factor'] : 1) * (wx === 'rain' ? D.t['noise.rain_factor'] : wx === 'drizzle' ? D.t['noise.drizzle_factor'] : 1) * (late ? 1 : D.t['gun.sound.busy_factor']) * (W.today?.loud && x0 >= W.today.loud[0] && x0 <= W.today.loud[1] ? 0.3 : 1); if (o.noise) { use(W, 'memory.noise'); if (wx !== 'dry_overcast') use(W, 'memory.rainhush'); if (W.today?.loud && x0 >= W.today.loud[0] && x0 <= W.today.loud[1]) use(W, 'memory.drowned'); } if (o.car) x.car = true;
   for (const p of [x.by, ...x.men]) if (p) learn(W, D, p, { d: id, how: 'did', from: p, at: x.at, sure: 1, who: 4 });
   if (x.on && x.on !== x.by && o.felt !== false && D.people[x.on]) { const w = where(W, D, x.on); if (x.on === me || w.at === x.at) { const known = x.by === me ? !!W.knows[x.on] : D.people[x.by] && (tie(D, x.on, x.by) > 0 || level(D, x.by) === 1); learn(W, D, x.on, { d: id, how: 'felt', from: x.on, at: x.at, sure: 0.95, who: o.mask ? 2 : known ? 4 : lit > 0.2 ? 3 : 1 }); saw.push(x.on); } }
   for (const p of D.ids) { if (p === x.by || p === x.on || x.men.includes(p) || !alive(W, p)) continue; const w = where(W, D, p); let dist, same = w.at === x.at;
     if (!w.at) { if (!w.to || w.kept || !out) continue; const d = metres(D, w.to, x.at); if (d > 30) continue; dist = 8 + chance(W, `pass|${p}|${id}`) * 40; if (chance(W, `by|${p}|${id}`) > 0.35) continue; use(W, 'memory.passer'); }
     else if (same) dist = 3 + chance(W, `dist|${p}|${id}`) * (out ? 22 : 7); else dist = metres(D, w.at, x.at);
     if (dist > 420) continue; const sleeps = w.at && asleep(W, D, p), indoors = w.at && !outdoors(D, w.at), window = indoors && out && !same;
-    let who = -1; if (!sleeps && (same || (out && (!indoors || window) && dist <= 40))) { let e = eff(D, W, dist, lit) * (window ? 1.25 : 1); if (o.dog) e *= 0.8; const knows = x.by === me ? !!W.knows[p] : level(D, x.by) === 1 || tie(D, p, x.by) > 0; who = e <= 25 && knows && !o.mask ? 4 : e <= 8 ? (o.mask ? 2 : 3) : e <= 18 ? 2 : e <= 35 ? 1 : -1; if (o.car && who >= 1) who = 4; use(W, who === 4 ? 'memory.recognised' : 'memory.sight');
+    let who = -1; if (!sleeps && (same || (out && (!indoors || window) && dist <= 40))) { let e = eff(D, W, dist, lit) * (window ? 1.25 : 1); if (o.dog) e *= 0.8; const knows = x.by === me ? !!W.knows[p] : level(D, x.by) === 1 || tie(D, p, x.by) > 0; who = e <= 25 && knows && !o.mask ? 4 : e <= 8 ? (o.mask ? 2 : 3) : e <= 18 ? 2 : e <= 35 ? 1 : -1; if (o.car && who >= 1) { who = x.by === me && W.look?.strange > W.now ? 2 : 4; if (who === 2) use(W, 'cars.stranger'); } use(W, who === 4 ? 'memory.recognised' : 'memory.sight');
       const notice = o.open ? 1 : clamp((1 - (o.quiet ?? 0.5)) * (same ? 1 : 0.6) * (o.known ?? 1)); if (chance(W, `notice|${p}|${id}`) >= notice) who = -1; }
     if (who >= 0) { learn(W, D, p, { d: id, how: 'saw', from: p, at: w.at ?? x.at, sure: clamp(0.95 - eff(D, W, dist, lit) * 0.012 - (window ? 0.1 : 0) - (o.car && who === 4 ? 0.2 : 0), 0.35, 0.95), who }); saw.push(p); }
     else if (reach > 0) { const through = same ? 1 : indoors ? (o.loud ? 0.7 : 0.4) : 1; if (dist <= reach * through) { learn(W, D, p, { d: id, how: 'heard', from: p, at: w.at ?? x.at, sure: 0.3, who: 0 }); heard.push(p); if (sleeps) use(W, 'memory.woken'); use(W, 'memory.sound'); } } }
@@ -48,6 +48,7 @@ export const RUN = { 'memory.street': (W, D, a) => { const x = W.deeds[a.d]; if 
 export const untrace = (W, id) => { if (W.traces[id]) W.traces[id].done = W.now; };
 // marks a deed carries, set by whoever finds them out, written only here
 export const markDeed = (W, d, k, v) => { const x = W.deeds[d]; if (x) x[k] = v; }; export const addTo = (W, d, k, v) => { const x = W.deeds[d]; if (x) (x[k] ??= []).push(v); };
+export const heardOf = (W, d, p) => { W.heardTalk[`${d}|${p}`] = W.now; };
 export const markHold = (W, p, d, k, v) => { const h = has(W, p, d); if (h) h[k] = v; };
 // whom a person holds to blame: the hand that did it, or the man who sent it when they know whose man it was
 export const blames = (W, D, p, x) => (x.sent && x.by !== x.sent && (W.knows[p] || (D.people[p] && level(D, p) === 1)) && W.hisMan?.(W, D, x.by) ? x.sent : x.by);

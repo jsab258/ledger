@@ -85,7 +85,7 @@
       "t": "{0} does accounts for people who look as if they had one already.",
       "man": { "ok": [], "no": [] },
       "o": [
-        { "id": "in the better coat", "g": "talker", "f": { "gain": 1300, "warm": 0.02, "tag": "lawful" }, "try": { "what": "lie", "vs": ["christine_pickering"], "win": { "t": "She writes the firm's name on a card and files it between two ship's chandlers.", "do": [["weekly", 1500, "christine_pickering", "the Board's fares"], ["like", "christine_pickering", 0.08]] }, "lose": { "t": "She looks at the cuffs and gives him a form.", "do": [] } } },
+        { "id": "in the better coat", "g": "talker", "if": [["coat", "decent"]], "f": { "gain": 1300, "warm": 0.02, "tag": "lawful" }, "try": { "what": "lie", "vs": ["christine_pickering"], "win": { "t": "She writes the firm's name on a card and files it between two ship's chandlers.", "do": [["weekly", 1500, "christine_pickering", "the Board's fares"], ["like", "christine_pickering", 0.08]] }, "lose": { "t": "She looks at the cuffs and gives him a form.", "do": [] } } },
         { "id": "with somebody's word for him", "g": "schemer", "f": { "gain": 1000, "risk": 0.02, "tag": "sly" }, "t": "She rings the number. It is the accountant's, and he answers it himself.", "do": [["pay", 1000, "accountant"], ["weekly", 1500, "christine_pickering", "the Board's fares"]] },
         { "id": "asks what the last firm did wrong", "g": "talker", "f": { "know": 0.8, "tag": "open" }, "t": "She tells him, for half an hour, with dates.", "do": [["news", "christine_pickering"], ["like", "christine_pickering", 0.06]] } ],
       "miss": [["like", "accountant", -0.05]] },
