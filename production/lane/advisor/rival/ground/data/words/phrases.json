@@ -1,0 +1,43 @@
+{
+ "note": "Small pieces the lines are filled with.",
+ "clock": {
+  "step": 5,
+  "toFrom": 7,
+  "hours": ["twelve", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven"],
+  "parts": ["# o'clock", "five past #", "ten past #", "a quarter past #", "twenty past #", "twenty-five past #", "half past #", "twenty-five to #", "twenty to #", "a quarter to #", "ten to #", "five to #"]
+ },
+ "numbers": ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "twenty-one", "twenty-two", "twenty-three", "twenty-four", "twenty-five", "twenty-six", "twenty-seven", "twenty-eight", "twenty-nine", "thirty", "thirty-one", "thirty-two", "thirty-three", "thirty-four", "thirty-five", "thirty-six", "thirty-seven", "thirty-eight", "thirty-nine", "forty"],
+ "pound": "pound",
+ "pounds": "pounds",
+ "pence": "pence", "none": "nothing",
+ "alot": "a great deal",
+ "mustHear": { "danny": ["danny", "cammack", "cammacks"], "rita": ["rita", "ritas", "welburn"], "darren": ["darren", "milner"], "jason": ["jason"], "haigh": ["haigh"], "watch": ["watch"] },
+ "about": "about",
+ "smallhours": "in the small hours",
+ "hears": {
+  "note": "What somebody answers to when he says it in his own words: the bucket, the pavement, that he was in.",
+  "bucket": ["bucket"], "rings": ["ring", "rings", "tray", "trays"], "rich": ["left me the money","lot of money","got money","ive money","plenty of money","loaded","im rich","money in the office","money in the safe","money coming"], "pavement": ["pavement", "the ground", "the floor", "the gutter", "in the road", "found it", "found this"], "in": ["in all", "been in", "was in", "im in", "stayed in", "in bed", "asleep", "at home", "upstairs", "in here", "in the office", "at mickeys"]
+ },
+ "deals": {
+  "note": "What he may have said, put back to him before it counts. {sum}: how much. {who}: whose name.",
+  "pay": "you're giving me {sum}", "pay:haigh": "you're offering me {sum}", "sell": "you've the watch on you and you want nine for it", "strike": "I owe you nothing, all twenty-two of it, gone", "takenews": "that's us square, for what I told you", "keep": "you're leaving the twenty-two while Friday", "take": "you're having the twenty", "message": "I'm to tell Danny that",
+  "glass": "that's {sum} for my glass", "glasspart": "that's {sum} towards my glass", "oweglass": "you owe me twelve for the glass", "pledge": "you're leaving that suit with me", "give": "you're giving me that watch", "borrow": "you're asking me for money", "promise": "I'll have that eighteen by tomorrow", "blame": "it was {who} did it", "truth": "it was you did it", "excuse": "it was you did it", "right": "you'll go over and tell her it was you", "buy": "you've fourteen pounds for that watch", "threaten": "that's a threat, is it", "refuse": "I'm to have that back", "no:pauline": "you're not taking her", "no:ada": "you'll not have a cup", "no:sheila": "I'm to leave it lying there", "workoff": "I'm to do a bit of work for it", "quick": "you're going to drive fast", "suitback": "you want that suit back, for the five", "rent": "that's the rent, all eighteen", "tellkevin": "he's at the station" },
+ "readback": ["i've been ", "ive been ", "i was ", "i caught it ", "i've ", "ive ", "i "],
+ "retell": {
+  "opens": ["tell them ", "tell 'em ", "you can tell them ", "you tell them ", "say ", "just say ", "that "],
+  "says": { "i": "he", "i'm": "he's", "i've": "he's", "i'll": "he'll", "i'd": "he'd", "my": "his", "me": "him", "mine": "his", "myself": "himself" },
+  "between": ["only", "just", "never", "still", "always", "also", "really"],
+  "verbs": { "collect": "collects", "count": "counts", "call": "calls", "get": "gets", "give": "gives", "help": "helps", "hear": "hears", "hold": "holds", "leave": "leaves", "look": "looks", "lose": "loses", "mind": "minds", "open": "opens", "pick": "picks", "play": "plays", "sell": "sells", "send": "sends", "sit": "sits", "start": "starts", "stay": "stays", "stop": "stops", "talk": "talks", "tell": "tells", "trust": "trusts", "use": "uses", "wait": "waits", "walk": "walks", "write": "writes", "remember": "remembers", "hate": "hates", "love": "loves", "hope": "hopes", "expect": "expects", "intend": "intends", "plan": "plans", "choose": "chooses", "settle": "settles", "mend": "mends", "fix": "fixs", "close": "closes", "shut": "shuts", "ask": "asks", "answer": "answers", "buy": "buys", "bring": "brings", "decide": "decides", "sleep": "sleeps", "sort": "sorts", "treat": "treats", "want": "wants", "pay": "pays", "carry": "carries", "run": "runs", "need": "needs", "am": "is", "have": "has", "do": "does", "don't": "doesn't", "mean": "means", "own": "owns", "keep": "keeps", "work": "works", "drive": "drives", "stand": "stands", "say": "says", "know": "knows", "think": "thinks", "owe": "owes", "live": "lives", "like": "likes", "take": "takes", "make": "makes", "come": "comes", "go": "goes" }
+ },
+ "how": { "stone": "with a brick", "coat": "with his elbow" },
+ "yourhow": { "stone": "with a brick", "coat": "with your elbow" },
+ "took": { "watch": "Mickey's watch", "rings": "a tray of rings", "nothing": "nothing at all" },
+ "man": { "frank": "you", "the firm": "one of yours", "a man": "a man in a dark jacket", "nobody": "nobody he could put a name to", "darren": "Darren Milner" },
+ "hit": { "lamp post": "lamp post", "bins": "row of bins", "gatepost": "gatepost", "wall": "wall", "van": "parked van" },
+ "blow": { "hit": "hit", "shove": "shoved", "car": "drove at" },
+ "want": { "hook": "Mickey's runs the Hook by Christmas", "rent": "Eighteen pounds by Friday", "alone": "He wants leaving alone", "danny": "Danny Cammack's had his last fare", "own": "He wants something", "nothing": "Nothing" },
+ "names": { "stranger": "a man off the boats", "frank": "himself" },
+ "turnedaside": "That's before the boat. It's not on the way to anywhere.",
+ "knows": ["signed", "blow", "wire", "lied", "peart", "danny", "brenda", "owned", "blame", "taken", "window", "want", "crash", "debt", "tea", "brick"],
+ "counts": ["ticket", "coal", "card", "lesson", "set", "stood"]
+}

@@ -1,0 +1,17 @@
+{
+ "rule": "money",
+ "note": "The count.",
+ "fns": [
+  { "fn": "counted", "give": ["N"], "cases": [
+   {"name": "honest: ten, eight short", "in": [1000], "out": {"paid": false, "short": 800, "over": 0}},
+   {"name": "with the watch sold: nineteen", "in": [1900], "out": {"paid": true, "over": 100}},
+   {"name": "with Danny's twenty: thirty", "in": [3000], "out": {"paid": true, "over": 1200}},
+   {"name": "to the penny", "in": [1800], "out": {"paid": true, "over": 0}},
+   {"name": "a pound short", "in": [1700], "out": {"paid": false, "short": 100}}
+  ] },
+  { "fn": "sources", "give": [], "cases": [
+   {"name": "nothing spent: everything is still there", "in": [{"flows": [{"pence": 400, "from": "before", "to": "frank", "why": "start"}, {"pence": 300, "from": "rita", "to": "frank", "why": "fare.rita"}]}], "out": [{"why": "start", "pence": 400, "from": "before"}, {"why": "fare.rita", "pence": 300, "from": "rita"}]},
+   {"name": "five to the lad: the four he came with go first", "in": [{"flows": [{"pence": 400, "from": "before", "to": "frank", "why": "start"}, {"pence": 300, "from": "rita", "to": "frank", "why": "fare.rita"}, {"pence": 500, "from": "frank", "to": "jason", "why": "quiet"}]}], "out": [{"why": "fare.rita", "pence": 200, "from": "rita"}]}
+  ] }
+ ]
+}

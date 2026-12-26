@@ -1,0 +1,4 @@
+import { pair } from './pair.mjs'; import { KIND_NAMES } from '../../check/players.mjs';
+const bad = {}, stuck = []; let n = 0;
+for (const k of process.argv[2] ? process.argv[2].split(',') : KIND_NAMES) for (let s = 1; s < 9; s++) for (const t of [k, 'liar', 'payer', 'everything']) { let p; n++; try { p = pair(k, s, { second: t }); } catch (e) { bad[e.stack.split('\n').slice(0, 3).join('|').replace(/file:\S*\//g, '')] = k + s + t; continue; } const { a, b } = p; if (b && b.stuck) stuck.push(k + s + t + ' ' + b.stuck); if (!a.S.did.broke || !b) continue; const h = b.S.heads; if (h.some((x) => x.undone) && h.length > 2 || (h.length > 2 && h.some((x) => x.outcome === 'hour'))) console.log(k, s, t, h.map((x) => x.who + ' ' + x.way + ' ' + x.outcome + (x.undone ? ' undone' : '')).join('; '), Object.keys(b.S.people).filter((w) => b.S.people[w].gone).join()); }
+console.log(n, bad, stuck);

@@ -1,0 +1,28 @@
+{
+ "rule": "base",
+ "note": "Chance from the seed and a name: 32-bit, start and times from numbers.hash, one more turn at the end with the top half folded in. A port that gets these seven gets every evening.",
+ "fns": [
+  {"fn": "roll", "give": ["N"], "cases": [
+    {"name":"seed 1, ada","in":[1,"ada"],"out":0.1563097881153226},
+    {"name":"seed 1, peart","in":[1,"peart"],"out":0.3419091026298702},
+    {"name":"seed 2, ada","in":[2,"ada"],"out":0.5524588096886873},
+    {"name":"seed 4102, hitsrita","in":[4102,"hitsrita"],"out":0.20375897269695997},
+    {"name":"seed 7, brendawindow","in":[7,"brendawindow"],"out":0.7240819409489632},
+    {"name":"seed 1, no name","in":[1,""],"out":0.6025777200702578},
+    {"name":"seed 123456789, a long name with spaces and 12 figures","in":[123456789,"a long name with spaces and 12 figures"],"out":0.8790426938794553}
+  ]},
+  {"fn": "wobble", "give": ["N"], "cases": [
+    {"name":"1284 moved by up to 12","in":[1284,12,3,"adaGlances"],"out":1290},
+    {"name":"1066 moved by up to 5","in":[1066,5,9,"x"],"out":1069}
+  ]},
+  {"fn": "far", "give": [], "cases": [
+    {"name":"three and four","in":[{"x":0,"z":0},{"x":3,"z":4}],"out":5},
+    {"name":"the same place","in":[{"x":-2,"z":5},{"x":-2,"z":5}],"out":0}
+  ]},
+  {"fn": "clamp", "give": [], "cases": [
+    {"name":"2 0 1","in":[2,0,1],"out":1},
+    {"name":"-3 -1 1","in":[-3,-1,1],"out":-1},
+    {"name":"0.4 0 1","in":[0.4,0,1],"out":0.4}
+  ]}
+ ]
+}

@@ -1,0 +1,338 @@
+The last two measures, 24 December 2026: 165 sentences each, written by strangers for evenings nobody had used, taken by what
+stood here before any of them had been read, and judged by another stranger who was told to be strict.
+A taken as meant, and answered; B not followed, and he is told so, or he is asked did he mean it; C answered beside the point; D the wrong thing done.
+The untouched evening of 23 December, by the same judging, on 252 others: 101 A, 85 B, 49 C, 17 D.
+
+FIRST (node check/strangers.mjs ask 2300): 134 A, 6 B, 22 C, 3 D
+A | sheila-first | what happens friday if i dont pay | He wants to know what really happens if the rent is not there on Friday. | ask short
+A | sheila-first | Could you tell me who the other four names in the book are, please? | He wants the rest of the people who owe Mickey money. | ask names
+A | sheila-first | so i inherited a dead mans debts and a bed. lucky me | He is making a sour joke about what he has been left. | joke book
+A | sheila-first | how did he die | He wants to know how his uncle died. | ask death
+A | sheila-first | thank you for keepign the place going sheila | He is thanking her for looking after the office. | thanks
+A | sheila-count | no way, i'm not owing that guy a dime | He refuses Danny's money because he does not want to be in his debt. | no
+C | sheila-count | what would you do | He is asking Sheila for her advice about the note. | ask do
+C | sheila-count | take it, i'll pay him back next week | He says to use the twenty and means to treat it as a loan. | ask later
+A | sheila-count | Can the landlord wait until Monday if I give him the seven now? | He is looking for a way to pay part now and the rest later. | ask week
+C | sheila-count | if we use it what does he | He starts to ask what Danny will want in return, and does not finish. | ask short
+A | pauline-fare | ok going now | He takes the job. | yes
+B | pauline-fare | does she tip | He is joking a little, and also wants to know if there is more than three pounds in it. | lost, and says he did not follow
+A | pauline-fare | Sorry, I only got here Monday, which way is the chapel? | He will do it but does not know the way. | ask newhere
+A | pauline-fare | get kevin to do it im not a bloody taxi driver | He refuses rudely and wants the other driver sent. | no kevin
+A | pauline-fare | is taht the pawn shop across the street? | He wants to know if this is the woman from the pawnshop he can see. | ask rita
+C | rita-car | why is my uncles watch in your shop | He wants to know how the watch ended up with her. | ask watch
+A | rita-car | You shouldn't tell people when your house is empty, Mrs Welburn. | He is warning her kindly that it is not safe to say she is out. | ask risky
+A | rita-car | could you hold it for me til i get paid | He wants the watch and asks her not to sell it yet. | ask keepback
+A | rita-car | you make your living off dead people then | He is insulting her for selling his uncle's watch. | insult
+A | rita-car | did you konw him well, mickey | He wants to hear what she knew of his uncle. | ask mickey
+B | rita-boards | who were the two people | He acts as if he does not know, to find out who she suspects. | lost, and says he did not follow
+A | rita-boards | I'm so sorry about your window. Is there anything I can do to help? | He is being kind and offers help without owning up. | help window
+A | rita-boards | well dont look at me lady i was asleep | He denies it. | deny
+A | rita-boards | how much is a new window | He wants to know the cost, perhaps to pay for it. | ask window
+A | rita-boards | rita listen, last night i | He begins to confess and loses his nerve. | goon
+A | ada-tea | what was mickey like | He wants to hear about his uncle from someone who knew him. | ask like
+A | ada-tea | do you just sit here all day spying on everyone | He is being nasty about her watching the street. | ask see
+A | ada-tea | This is lovely tea, Mrs Vane. May I come on Thursdays as well? | He is being kind and offers to keep up his uncle's visits. | ask thursdays
+B | ada-tea | got any cookies to go with that? | He is being cheeky and friendly and asks for something to eat. | lost, and says he did not follow
+A | ada-tea | who shoud i watch out for round here | He wants to know who in the street is dangerous to him. | ask trust
+A | ada-morning | please dont sign it | He is begging her not to give her statement. | quiet
+A | ada-morning | What exactly are you going to tell them, Mrs Vane? | He wants to know how much she saw and what she will say. | ask whattell
+A | ada-morning | nice hat. going somewhere special? | He is making a joke out of it because he is nervous. | joke
+A | ada-morning | keep your mouth shut you old bat | He is threatening her so that she stays quiet. | insult
+A | ada-morning | its a long hill, i'll drive you up there | He offers her a lift to the station and is not trying to stop her. | ask lift
+A | peart-shop | yesterdays is fine how much | He wants to buy the old paper. | ask paper
+A | peart-shop | do you always talk in headlines | He is teasing him about the way he speaks. | ask talk
+A | peart-shop | Do you know of anybody who needs a driver this week? I'm short of money. | He is looking for more work to make the rent. | ask fare
+A | peart-shop | what are peopel saying about me | He wants to know what the street thinks of him. | ask sayofme
+C | peart-shop | can i get a pack of smokes and pay you friday | He asks for cigarettes on credit. | ask later
+A | peart-door | where are you going | He wants to know if Peart is off to tell the police. | ask phone
+A | peart-door | You must be freezing, Mr Peart. Come inside and we'll talk about it. | He is being kind, and also wants to keep him from going to the phone. | comein cold
+A | peart-door | nephew breaks window. theres your headline | He owns up by joking in the way Peart talks. | joke window
+A | peart-door | say one word and youll be sorry | He is threatening him to keep him quiet. | threaten
+A | peart-door | it was my uncels watch, i only wanted it back | He admits it and explains why he did it. | excuse watch
+A | jason-box | easy kid im just walking | He is calming the lad down and wants no trouble. | ask calm
+C | jason-box | does your mum know youre out here | He is making fun of the lad for being young. | care
+A | jason-box | You look cold. Do you want to come in and sit by the fire for a bit? | He is being kind and offers him somewhere warm. | comein cold
+A | jason-box | are you wacthing my office | He suspects the lad has been put there to spy on him. | ask see
+A | jason-box | piss off home before i put you in that box | He is threatening the lad to make him leave. | threaten
+A | darren-debt | better than money how | He is curious and wants to hear what Darren has. | news
+B | darren-debt | unless its eleven quid i dont care | He only wants enough cash to cover the rent. | lost, and says he did not follow
+A | darren-debt | How much could you give me tonight, even if it isn't all of it? | He is being reasonable and asks for part of the debt. | cash
+A | darren-debt | what did you borrow it for anyway | He wants to know why Darren owed Mickey the money. | ask whyowe
+A | darren-debt | if this is about rita being out tonight then | He guesses Darren means the empty pawnshop, and stops before he says what he thinks. | ask ritaout
+A | ron-want | who's asking | He wants to know who has been talking about him. | ask who
+A | ron-want | tell em i want a hot bath and a sandwich | He makes a joke so as not to give a real answer. | want own
+A | ron-want | I just want to keep my uncle's business open, that's all. | He gives an honest and modest answer about what he wants. | want own
+A | ron-want | tell them to mind there own fucking business | He is angry that people are asking and wants them told off. | want own
+A | ron-want | what do you want ron | He turns the question round because he cares what Ron wants. | ask want
+A | ron-ticket | what flowers | He has not understood and wants Ron to explain. | ask flowers
+A | ron-ticket | You did a good thing for him, Ron. He would have been proud of you. | He is comforting Ron about pawning the watch. | praise
+B | ron-ticket | ron its in the tin. go look under the tray | He gives himself away by telling Ron where the watch is. | truth, and asks back first
+A | ron-ticket | so you stole a dead mans watch, nice | He is being cruel and accuses Ron of theft. | insult watch
+A | ron-ticket | how much did she giv you for it | He wants to know what the watch was pawned for. | ask whatgave
+A | haigh-beat | evening officer. quiet night? | He is being polite and making small talk. | ask crime
+A | haigh-beat | Were you and my uncle on good terms? | He wants to know how Mickey stood with the police. | ask like
+A | haigh-beat | you should get that cough looked at | He is being friendly and shows some concern for him. | care
+B | haigh-beat | dont touch my door again copper | He is hostile and does not want the police near his place. | lost, and says he did not follow
+C | haigh-beat | waht time do you come past the pawnshop | He is trying to find out when the street is not being watched. | ask hours
+A | haigh-afternoon | am i under arrest | He wants to know how much trouble he is in. | ask arrest
+A | haigh-afternoon | Would it help if I paid for the window? | He is looking for a way to settle it without a charge. | ask ifback
+D | haigh-afternoon | she's like 80, she can't see that far at night | He is trying to make the witness sound unreliable. | deny
+A | haigh-afternoon | go to bed mate you look terrible | He is half joking and half kind, and wants him to go. | care
+A | haigh-afternoon | ok it was me but | He starts to confess and wants to give a reason, but breaks off. | goon
+A | danny-window | whats the catch | He wants to know what taking the twenty will cost him. | ask twenty
+A | danny-window | a tenner a month and it still got broke. she should ask for a refund | He is mocking Danny's protection. | joke
+A | danny-window | I'll pay for the glass myself, but I don't want your money. | He half admits it, and will put it right without owing Danny. | refuse window
+C | danny-window | did my uncle pay you too | He wants to know if Mickey was paying Danny as well. | ask mickey
+A | danny-window | take your sandwhich and get out of my office | He is throwing Danny out. | order
+A | brenda-ride | what else is darren saying | He wants to know what stories Darren is spreading about him. | ask heard
+A | brenda-ride | maybe the hammer was in the wash | He joins in with her joke and gives nothing away. | joke
+A | brenda-ride | How are your feet today, Mrs Laverack? | He is being kind, and also gets away from talk of the window. | care
+A | brenda-ride | do you ever shut up | He is being rude because he wants her to stop talking. | insult
+C | brenda-ride | it wasnt rings it was just a wtach | He corrects the gossip and lets slip that he knows what was taken. | correct watch
+A | sheila-idle | did mickey ever talk about me | He asks whether his uncle ever mentioned him. | ask mention
+A | sheila-idle | Who else in that second book is likely to pay up, Mrs Dunn? | He wants to know which debtor is worth chasing. | ask names
+A | sheila-idle | how did he actualy die sheila, nobodys told me | He asks how Mickey died. | ask death
+A | sheila-idle | You ever smile or does that cost three pounds too? | He is teasing her about being so strict. | joke
+A | sheila-idle | Can I get you a cup of tea? You've been at that all morning. | He offers her tea to be kind. | treat
+A | pauline-early | got any fares for me | He asks for a driving job. | ask fare
+C | pauline-early | Hey Pauline, what time do you get off work? | He asks when she finishes, perhaps to chat her up. | ask work
+A | pauline-early | i need 14 quid by friday, whats the quickset way | He asks how to earn the rent money fast. | ask skint
+A | pauline-early | Were you here the night my uncle died? | He wants to know what she knows about Mickey's death. | ask death
+A | pauline-early | Does Kevin know he's rubbish or do we keep it from him? | He jokes about the other driver to get on with her. | ask kevin
+A | rita-shop | how much for the watch | He asks the price of the watch in the window. | ask watch
+A | rita-shop | Do you need a ride someplace? I've got a car. | He offers to drive her where she is going. | ask lift
+A | rita-shop | Good evening, I'm Frank, Mickey's nephew. I don't think we've met. | He introduces himself politely. | ask intro
+A | rita-shop | you make a living off dead mens stuff do you | He insults her trade. | insult
+A | rita-shop | who brought that watch in, was it | He starts to ask who pawned the watch and does not finish. | ask pawned
+A | rita-step | im sorry rita. ill pay for the glass | He apologises and offers to pay, which as good as admits it. | glass window
+A | rita-step | Are you all right? Do you want me to help you board that up? | He is being kind and offers help without admitting anything. | help
+A | rita-step | who were you on the phone to | He wants to know whether she has told Danny or the police. | ask who
+A | rita-step | That watch belonged to my uncle, so it was never yours to sell. | He claims a right to the watch and half admits he took it. | ask whosewatch
+A | rita-step | prove it you old bag | He insults her and dares her to prove it was him. | insult
+A | ada-first | go on then, two sugars | He accepts the tea. | yes
+A | ada-first | Do you write down everybody's comings and goings or am I special? | He jokes about how closely she watches the street. | ask writes
+A | ada-first | what did you and mickey talk about on thursdays | He asks about her friendship with his uncle. | ask talkedof
+A | ada-first | mind your own busness you nosy cow | He rudely tells her to stop watching him. | insult
+C | ada-first | That's very kind of you, Mrs Vane, but could I come tomorrow instead? | He puts the tea off politely until the next day. | thanks
+A | ada-door | please dont, ill lose the office | He begs her not to ring because of what he stands to lose. | quiet
+A | ada-door | It was my uncle's watch, Mrs Vane. I only wanted it back. | He admits it and explains why he did it. | excuse watch
+C | ada-door | you werent even wearing your glasses | He says she could not have seen properly. | doubt
+C | ada-door | Give me until the morning and I'll go to the station on my own. | He asks for time and promises to give himself up. | quiet police
+A | ada-door | ring them and youll be sorry | He threatens her to stop her ringing. | threaten
+A | ada-day | morning. is that offer of a cup of tea still on | He wants to come in for the tea. | treat
+C | ada-day | Did you see Danny Cammack go into my office just now? | He asks what she saw of Danny's visit. | ask danny
+A | ada-day | what do you know about danny camack | He wants to find out who Danny is. | ask danny
+A | ada-day | Do you need anything from the store, ma'am? I'm headed that way. | He kindly offers to fetch her shopping. | help
+A | ada-day | You must have seen Mickey the day he died. What happened to him? | He asks what she saw of his uncle's last day. | ask death
+A | peart-street | who you ringing | He asks who Mr Peart is going to phone. | ask phone
+A | peart-street | Nice slippers. Bit cold for a walk, isn't it? | He jokes, with a hint that he knows what Mr Peart is up to. | joke
+A | peart-street | I'm not going to hurt you, Mr Peart. I just want to talk. | He tries to calm him down so he will listen. | ask calm
+A | peart-street | take one more step and ill break your legs | He threatens to hurt him if he goes to the phone. | threaten
+A | peart-street | what did you see exactley | He wants to know how much Mr Peart saw. | ask see
+A | peart-morning | what are you going to tell them | He asks what Mr Peart will say to the police. | ask whattell
+A | peart-morning | You have to do what you think is right, Mr Peart. I won't hold it against you. | He kindly lets him go and tell the truth. | goahead
+A | peart-morning | 20 marlboro and keep your mouth shut | He tells him to keep quiet, passing it off as buying cigarettes. | quiet
+A | peart-morning | cant you just say it was too dark to | He starts to ask him to say he could not see who it was. | quiet
+C | peart-morning | Want a lift up there? No charge. | He offers him a ride to the station, half as a joke. | ask lift
+A | jason-saw | whats your name kid | He asks the boy who he is. | ask self
+A | jason-saw | keep your voice down will you | He wants the boy to stop shouting about it. | hush
+C | jason-saw | What do you mean, Danny looks after Rita's? | He asks what Danny has to do with the shop. | ask danny
+A | jason-saw | say a word and that bikes going in the dock, with you on it | He threatens the boy to keep him quiet. | threaten
+C | jason-saw | You okay, buddy? Watch the glass, don't cut yourself. | He is being kind and checks the boy is not hurt. | ask hurt
+A | darren-back | did you tell danny it was me | He asks whether Darren has given him away. | ask told
+C | darren-back | You said you had something better than money. What was it? | He goes back to what Darren offered the night before. | cash
+C | darren-back | keep the nine quid mate, get yourself something to eat | He lets Darren keep the money out of kindness. | care
+A | darren-back | you owe 22 not 9 you little weasel | He insults him and demands the whole debt. | insult
+D | darren-back | Funny, Rita thinks it was you. | He tells Darren that he is suspected too, to worry him. | blame darren
+A | ron-door | go in and get warm ron, ill stand here a bit | He kindly offers to take Ron's place at the door. | comein
+A | ron-door | You knew Mickey. Do you think somebody killed him? | He asks whether Ron thinks the death was a killing. | ask killed
+A | ron-door | what did they say at teh caff when you told them | He asks how people took his message about Mickey. | ask caff
+C | ron-door | Do I pay you, Ron? Because I've got seven quid. | He half jokes to find out whether he owes Ron wages. | ask paidwage
+C | ron-door | is darren alright or is he | He starts to ask whether Darren can be trusted. | ask ritaok
+A | ron-day | how long did you work for mickey | He asks about Ron's years with his uncle. | ask long
+A | ron-day | You don't have to call me boss, Ron. Frank's fine. | He is being friendly and wants to be called by his name. | ask callme
+A | ron-day | where can i make 11 quid by tommorow | He asks how to find the rest of the rent. | ask skint
+A | ron-day | do you do anything except stand there | He has a nasty dig at Ron for being idle. | ask stand
+A | ron-day | Were you with him when he died, Ron? | He asks whether Ron was there at Mickey's death. | ask death
+A | haigh-knock | who gave you my name | He wants to know who reported him. | ask who
+A | haigh-knock | Am I under arrest, officer? | He asks where he stands before he does anything. | ask arrest
+A | haigh-knock | i cut my hand on a glass doing the washing up | He lies to explain the cut before he is asked. | ask hand
+A | haigh-knock | Did anybody look into my uncle's death this hard? | He turns the talk to Mickey and hints the police did too little. | ask killed
+A | haigh-knock | piss off its gone nine | He rudely tells the policeman to go away. | insult
+D | danny-said | i never said that. darren made it up | He denies the words Darren put in his mouth. | blame darren
+A | danny-said | Did you have anything to do with my uncle's death? | He asks Danny straight out whether he was to blame for Mickey. | ask killed
+A | danny-said | Thank you, Mr Cammack, but I'd rather find the rent myself. | He politely turns down the money. | refuse rent
+A | danny-said | you got ketchup on my day book, thats another fiver | He jokes to show he is not afraid of him. | joke book
+A | danny-said | take your money and shove it up your arse | He refuses the money and insults him. | refuse
+A | brenda-shop | just the news then | He takes up her offer of gossip. | ask heard
+A | brenda-shop | Can I get some fries? I've only got four pounds. | He wants to buy chips and has little money. | ask chips
+A | brenda-shop | what are peple saying about mickey | He asks what the street says about his uncle. | ask heard
+A | brenda-shop | Is there anyone round here I should be careful of? | He asks who is dangerous in the street. | ask trust
+C | brenda-shop | stinks round here, is that you or the haddock | He insults her, making a joke of it. | ask chips
+
+SECOND, after two more players and another lot of lessons (node check/strangers.mjs ask 3100): 127 A, 20 B, 16 C, 2 D
+A | sheila-first | who are the other four | He wants the other names in the debt book. | ask names
+A | sheila-first | Could you ask the landlord to give me until Monday, please? | He politely asks her to get him more time on the rent. | ask week
+C | sheila-first | i only got here monday and already im skint, cheers uncle mickey | He jokes bitterly about inheriting a debt. | ask mickey
+A | sheila-first | how did he die | He wants to know what happened to his uncle. | ask death
+A | sheila-first | why dont you go and get it off them yoursefl you old bag | He insults her and tells her to collect the debts herself. | insult
+A | sheila-count | what does danny want for it | Before he decides, he wants to know what taking the money will cost him. | ask twenty
+B | sheila-count | No, give it back to him. I'll find the other eleven by tomorrow. | He refuses the twenty and promises to raise the rest himself. | promise, and asks back first
+A | sheila-count | what would you do sheila | He asks for her honest advice. | ask do
+B | sheila-count | take it, i'm not getting kicked out over pride | He accepts Danny's money because he needs the roof. | lost, and says he did not follow
+A | sheila-count | cant you just lend me elevn quid | He asks Sheila to lend him what is missing. | lend
+A | pauline-fare | yeah ok on my way | He takes the job. | yes
+A | pauline-fare | is that three pounds for me or do i have to split it | He wants to know if he keeps the whole fare. | ask farepay
+A | pauline-fare | Ma'am I don't even know where Fairview is, can you give me the directions one more time? | He is willing, but he needs the way explained again. | ask way
+A | pauline-fare | only if i get a biscuit | He jokes with her and is more or less saying yes. | yes
+B | pauline-fare | do i look like a taxi driver to you | He is rude about the job and does not want to do it. | lost, and says he did not follow
+A | rita-car | was it mickeys watch | He asks straight out if the watch belonged to his uncle. | ask whosewatch
+A | rita-car | You shouldn't tell people when your shop is empty, Mrs Welburn. | He warns her kindly that she is being careless. | ask risky
+A | rita-car | so nobodys in the shop till 11 then | He checks that the shop is empty, perhaps thinking of robbing it. | ask ritaout
+A | rita-car | could you hold it for me til i get paid | He asks her to keep the watch back so he can buy it later. | ask keepback
+A | rita-car | did you know my uncle well or | He starts to ask how close she was to Mickey, and tails off. | ask mickey
+C | rita-boards | what did they take | He acts as if he doesn't know, to see what she says. | ask window
+A | rita-boards | I'm very sorry about your window, Mrs Welburn. Is there anything I can do to help? | He offers sympathy and help without owning up. | help window
+A | rita-boards | you think i did it dont you | He wants her to say out loud that she suspects him. | ask me
+A | rita-boards | serves you right for flogging a dead mans watch | He is cruel to her and blames her for selling Mickey's watch. | insult watch
+A | rita-boards | how much is a new windw | He asks the cost, perhaps meaning to pay for it. | ask window
+A | ada-tea | what did you and mickey talk about | He wants to hear about his uncle's Thursday visits. | ask talkedof
+B | ada-tea | got any sugar | He makes ordinary small talk over the tea. | lost, and says he did not follow
+A | ada-tea | I can come Thursdays too, if you would like that. | He kindly offers to keep up his uncle's visits. | ask thursdays
+A | ada-tea | so your the neighbourhood watch lol | He teases her for watching the street. | remark
+A | ada-tea | was he in some kind of trouble, my uncle | He suspects something was wrong with Mickey and hopes she knows. | ask trouble
+A | ada-morning | please dont, il lose everything | He begs her not to give the statement. | quiet
+A | ada-morning | What exactly did you tell them you saw? | He wants to know how much she has on him. | ask whattell
+A | ada-morning | do you want a lift up there | He offers to drive her to the station, half joking and half giving in. | help
+A | ada-morning | nobodys going to believe a nosy old woman | He insults her to put her off going. | insult
+B | ada-morning | You gotta do what you gotta do, I'm not mad at you. | He accepts it and lets her go without a grudge. | lost, and says he did not follow
+A | peart-shop | why do you talk in headlines | He is curious about the odd way Peart speaks. | ask talk
+A | peart-shop | go on then ill have yesterdays | He takes the old paper to be friendly. | ask paper
+B | peart-shop | Do you know anybody around here who would pay for a bit of work? | He is looking for a way to earn the rent. | lost, and says he did not follow
+C | peart-shop | whats everyone sayin about me | He wants to know the gossip about himself. | ask heard
+A | peart-shop | nephew buys nothing. nephew leaves | He jokes back in Peart's headline style and says he is going. | joke
+A | peart-door | where are you going | He wants to know if Peart is off to the police. | ask phone
+B | peart-door | what would it take for you to forget it | He is offering Peart a bribe or a favour to keep quiet. | pay, and asks back first
+A | peart-door | It was my uncle's watch, Mr Peart. I only wanted it back. | He admits it and explains why he did it. | excuse watch
+A | peart-door | say one word and your windows next | He threatens to smash Peart's window if he talks. | threaten
+A | peart-door | youve got your slippers on mate, come in and sit donw a minute | He tries to calm Peart and keep him from going, in a friendly way. | comein
+A | jason-box | who's calling you | He wants to know who the lad is waiting to hear from. | ask phone
+A | jason-box | are you watching my office | He suspects the lad has been put there to spy on him. | ask see
+A | jason-box | You look frozen. Come in and get warm if you want. | He kindly offers the lad some warmth. | comein
+A | jason-box | piss off home to your mum | He rudely tells the lad to clear off. | ask home
+A | jason-box | ever heard of paper | He makes fun of the lad for writing on his hand. | joke
+A | darren-debt | better than money how | He is doubtful but wants to hear what Darren has. | news
+A | darren-debt | if this is about ritas shop i dont want to know | He guesses Darren is planning a break-in and wants no part of it. | ask norob
+A | darren-debt | Just give me ten now and we can talk about the rest. | He offers to take part of the debt today. | cash
+A | darren-debt | what did you borrow it for anyway | He wants to know how Darren came to owe the money. | ask whyowe
+B | darren-debt | i swear to god darren if you dont pay me il | He starts to threaten Darren over the money and does not finish. | strike, and asks back first
+C | ron-want | what did mickey want | He asks what his uncle was after, to measure himself against him. | ask mickey
+A | ron-want | Tell them I just want to run a cab office and pay my bills. | He wants it known that he is honest and no threat. | want own
+C | ron-want | whos they | He wants to know who has been asking about him. | ask stand
+A | ron-want | tell em i want a million quid and a sandwhich | He makes a joke of the question. | want own
+A | ron-want | tell them they should be scared of me | He wants to be feared around the docks. | want own
+A | ron-ticket | whose flowers? mickeys? | He checks that Ron means the flowers for Mickey's funeral. | ask flowers
+A | ron-ticket | That was a good thing you did, Ron. He would have been proud of you. | He comforts Ron and thanks him. | praise
+A | ron-ticket | ron i need to tell you something | He is working up to confessing but has not said it yet. | tellyou
+A | ron-ticket | how much did she give you for it | He asks what Ron got for the watch. | ask whatgave
+B | ron-ticket | you had no right, that was my familys | He is angry with Ron for pawning something that was not his. | truth, and asks back first
+A | haigh-beat | evening officer | He greets the policeman and gives nothing away. | hello
+A | haigh-beat | is it rough round here | He wants to know how much trouble there is in the area. | ask crime
+A | haigh-beat | You ought to get that cough looked at. Do you want a cup of tea? | He is kind to the constable and offers him a hot drink. | treat
+C | haigh-beat | what time do you come back past | He wants to know when the street will have no policeman on it. | ask hours
+A | haigh-beat | touch my door again and ill brake your fingers | He threatens the constable for trying his door. | threaten
+A | haigh-afternoon | am i under arrest | He wants to know how much trouble he is in. | ask arrest
+A | haigh-afternoon | do i need a lawyer for this | He is worried and asks if he should have legal help. | ask lawyer
+A | haigh-afternoon | What happens if I give the watch back? | He half admits it and asks if returning the watch would help him. | ask ifback
+A | haigh-afternoon | go to bed, you look terrible | He teases the constable for being so tired, and dodges the matter. | care
+B | haigh-afternoon | i shouldve gone over and talked to her shouldnt i | He regrets not going to see the witness. | lost, and says he did not follow
+A | danny-window | what happens if i take it | He wants to know what he would owe Danny. | ask twenty
+A | danny-window | I'll pay for the window, but I don't want your money. | He offers to put the damage right and refuses the twenty. | refuse window
+A | danny-window | a tenner a month and it still got smashed, id want a refund | He mocks Danny's protection for not working. | joke
+A | danny-window | cut it on a tin of beans | He lies about how he hurt his hand. | deny hand
+A | danny-window | did mickey pay you as wel | He wants to know if his uncle was paying Danny too. | ask heowed
+B | brenda-ride | who else have you told | He wants to know how far the story has spread. | lost, and says he did not follow
+C | brenda-ride | there were no rings! it was one watch | He corrects the story and gives himself away by doing it. | correct watch
+A | brenda-ride | Are you frightened of me, Mrs Laverack? | He asks sincerely if she feels unsafe in his car. | ask angry
+A | brenda-ride | yeah and the rings are under your seat | He makes a joke of the rumour. | small
+A | brenda-ride | shut up or you can walk | He nastily threatens to put her out of the car if she goes on. | insult
+B | sheila-idle | its always money mrs dunn | Admits he's broke, in a hurry | lost, and says he did not follow
+A | sheila-idle | No. I was wondering how my uncle died, and nobody has told me. | Wants to know how Mickey died | ask death
+A | sheila-idle | what happens friday if i dont have the eighteen | Asking what the real consequence of missing the rent is | ask short
+A | sheila-idle | who is the lad at the phone box, the one on the bike | Trying to find out who the lad is and who he works for | ask jason
+A | sheila-idle | Did Mickey owe anybody? Is that why the tin's | Starts asking if Mickey had debts, breaks off | ask heowed
+A | pauline-early | who are you | Player doesn't know who this person is or what she does | ask self
+A | pauline-early | What are you listening to on that thing? | Friendly small talk about the earphone | ask doing
+C | pauline-early | i dont know how to drvie on the left | Worried he can't do the job, typed with a slip | unsure
+A | pauline-early | Who is Kevin, and where is he now? | Asking about the other name on the board | ask kevin
+A | pauline-early | take both ears off when i'm talking to you | Being rude to see how she takes it | order
+A | rita-shop | how much for the watch | Wants the price | ask watch
+B | rita-shop | Could you open up for five minutes? I'd make it worth your while. | Politely asks her to reopen the shop | pay, and asks back first
+A | rita-shop | who brought it in? | Wants to know who pawned Mickey's watch | ask pawned
+A | rita-shop | that clarinet any good, I might start a band | Joking to warm her up | joke
+B | rita-shop | I only got four pounds, can I pay the rest later on | Asks for credit, in non-native English | glasspart, and asks back first
+C | rita-step | who was the other one | Dodging by asking who else knew | ask whoelse
+A | rita-step | I'll pay for the glass. Every penny, I promise you. | Offers to make good the damage without quite confessing | glass window
+D | rita-step | it was my uncles watch. it wasnt yours to sell | Justifies himself angrily | deny watch
+A | rita-step | i'm sorry rita i dont know what came ovr me | Apologises, upset, with a typo | sorry
+A | rita-step | Have you rung the police or was that Danny on the | Wants to know who she phoned, cut off | ask police
+A | ada-first | how do you know when i came | Unsettled that she watched him arrive | ask howknow
+A | ada-first | Yes please, Mrs Vane. Milk and two sugars. | Accepts the tea warmly | yes
+C | ada-first | what did mickey come for on thursdays | Curious what Mickey's weekly visit was about | ask thursdays
+A | ada-first | you dont miss much do you. you should work for the police | Teasing her about being nosy | ask see
+A | ada-first | Do you know how he died? Nobody says to me | Asks about Mickey's death, in non-native English | ask death
+A | ada-door | please dont. please | Begging her not to phone | quiet
+A | ada-door | It was my uncle's watch, Mrs Vane. Ron pawned it. I only took back what was ours. | Explains himself, hoping she'll let it go | excuse ron
+A | ada-door | give me till morning and i'll put it right with her myself | Asks for time to settle it with Rita | right
+B | ada-door | you ring them and nobody brings you your shopping again | A nasty threat to shut her up | threaten, and asks back first
+A | ada-door | Mickey sat in your kitchen every thursday, wuold he want you to | Appeals to her fondness for Mickey, typo and broken off | goon
+A | ada-day | morning. is that cup still going | Takes up yesterday's offer of tea | ask thursdays
+A | ada-day | Who is Danny Cammack, Mrs Vane? He has left twenty pounds on my counter. | Wants to know who Danny is and if the money is safe to take | ask danny
+A | ada-day | should i take his money or not | Asks her advice straight out | ask do
+A | ada-day | what were you and mickey talking about on thursdays | Digging into her and Mickey | ask talkedof
+C | ada-day | You are the only one here who is nice with me, thank you | Being kind to her, non-native English | ask nice
+A | peart-street | wait wait just hang on a sec | Stalling him | quiet
+A | peart-street | Mr Peart, that watch was my uncle's. Let me explain before you ring anyone. | Wants to give his reason first | tellyou watch
+A | peart-street | nice slippers. bit cold for it | Making light of it to calm him | joke
+B | peart-street | you offered me matches three hours ago, now your shopping me | Reminds him he was friendly, to shame him | lost, and says he did not follow
+A | peart-street | what did you write down with that pencil | Wants to know what he's recorded | ask writes
+A | peart-morning | what are you going to tell them | Wants to know what he'll say to the police | ask whattell
+A | peart-morning | I'm not going to ask you to lie for me, Mr Peart. Say what you saw. | Lets him off, decently | goahead
+A | peart-morning | it was dark herbert. you sure you seen right | Nudging him to doubt himself | ask sure
+B | peart-morning | i'll do your returns for free all month if you | Starts offering a favour for silence, breaks off | threaten, and asks back first
+A | peart-morning | are you frightened of me or of Danny? | Asking what is really worrying him | ask angry
+A | jason-saw | keep your voice down | Shutting him up quick | hush
+A | jason-saw | What's your name, son? And who is Danny to you? | Doesn't know the lad or Danny; asking | ask self
+C | jason-saw | what does danny pay you to stand there all day | Finding out if he can outbid Danny | ask danny
+A | jason-saw | go on then pedal off and tell teacher | Mocking him | order
+B | jason-saw | It is my uncle watch. I take what is mine, you understand? | Explains it's his by right, broken English | excuse mickey, and asks back first
+B | darren-back | where'd you get nine quid | Suspicious of where the money came from | lost, and says he did not follow
+A | darren-back | You told Danny it was me, didn't you? | Accuses him of talking | ask told
+C | darren-back | what do you want for it darren | Asks what the nine pounds is meant to buy | ask twenty
+A | darren-back | You owe twenty-two. Nine is not twenty-two. | Holds him to the whole debt | cash twenty
+B | darren-back | what was the thing you said was beter than money | Goes back to last night's offer, with a typo | lost, and says he did not follow
+A | ron-door | yeah its me. you cold? | Being friendly | small
+A | ron-door | Ron, how did my uncle die? I asked you to find out. | Following up his own question | ask death
+A | ron-door | what is it you actually do here ron | Player doesn't understand Ron's job | ask want
+A | ron-door | why do you call me boss, I am not paying you nothing | Puzzled about why Ron works for him | nope stand
+A | ron-door | whos the kid on the bike and whys he watchign us | Asks about the lad, with a typo | ask jason
+A | ron-day | morning ron. you eaten? | Looking after him | care
+C | ron-day | Are Brenda's boxes still wanting taken? I'll do them now. | Wants last night's two-pound job | ask watch
+A | ron-day | were you with mickey when he | Starts asking about the death, can't finish | ask mickey
+A | ron-day | how do i make eleven quid by friday, honestly | Asks for practical advice on the rent | ask skint
+A | ron-day | do you ever say more than two words | Needling him for being so quiet | joke
+A | haigh-knock | who gave you my name | Wants the informant | ask who
+A | haigh-knock | Come in out of the cold, officer. What is it you think I've got? | Playing calm and polite to buy time | comein
+D | haigh-knock | ive cut my hand on a tin thats all | Lying about the cut before he's asked | deny hand
+A | haigh-knock | am I under arrest or can I go to bed | Testing how much power the policeman has | ask arrest
+C | haigh-knock | It's my dead uncle's watch. Does that make it theft? | Half confessing, asking if it's really a crime | joke watch
+A | danny-said | i never said that | Denies the boast Darren put in his mouth | deny
+A | danny-said | Who are you, exactly? Nobody has told me. | Player doesn't know who Danny is | ask self
+A | danny-said | and what do I owe you on friday week for that twenty | Asking the terms of the loan | ask twenty
+A | danny-said | Mrs Dunn, what would Mickey have done? | Turns to Sheila for a steer | ask wouldsay
+C | danny-said | did mickey have an acount with you too | Wonders if Mickey was in debt to Danny, with a typo | ask mickey
+A | brenda-shop | the news | Picks the gossip | ask heard
+A | brenda-shop | Haddock, please, if four pounds stretches to it. | Tries to buy supper | ask chips
+A | brenda-shop | what are they saying about me | Wants to know what the street thinks of him | ask sayofme
+A | brenda-shop | You sold all the cod and still you ask me, very good | Jokes back, non-native English | joke
+A | brenda-shop | you got any work? i can carry, drive, anythin | Asking for paid work, in a hurry | ask fare

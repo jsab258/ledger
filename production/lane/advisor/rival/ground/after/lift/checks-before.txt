@@ -1,0 +1,218 @@
+holds  other.py
+       the leaf rules in a second language: 171 cases, 0 wrong
+holds  pure.mjs  (2 s)
+       26 rule files, 295 names, 1044 steps with nothing but the language: 0 faults
+FAILS  cases.mjs  (3 s)
+       typed to ada (door): "It was me. I needed the money.": wanted truth  , got tail self null
+         typed to ada (door): "I'll tell Rita myself in the morning and pay for the glass": wanted right  , got ask ifback null
+         typed to rita (boards): "it was me who broke your window": wanted truth  , got ask window null
+         typed to ada (door): "It's Mickey's watch, it belongs to the family": wanted truth  , got ask givewatch null
+         typed to ada (door): "It was my uncle's watch. I wanted it back.": wanted truth  , got ask givewatch null
+         typed to ada (door): "Yes, it was me": wanted truth  , got tail told null
+         typed to ada (door): "I broke the window": wanted truth  , got tail self null
+         typed to ada (door): "I admit it": wanted truth  , got tail self null
+         typed to ada (door): "I won't lie to you, Mrs Vane": wanted truth  , got tail self null
+         typed to ada (door): "I shouldn't have done it": wanted sorry  , got low null null
+         typed to ada (door): "I'll give it back": wanted right  , got ask givewatch null
+         typed to ada (door): "I'll pay for the damage": wanted right  , got pay null 400
+         typed to ada (door): "I'll apologise to Rita": wanted right  , got sorry rita null
+         typed to ada (door): "I'll go and see Rita first thing": wanted right  , got tail plan null
+         typed to ada (door): "I'll sort it out with her": wanted right  , got tail plan null
+         typed to haigh (knock): "All right, it was me": wanted truth  , got tail told null
+         typed to ron (ticket): "I took it, Ron. It was me.": wanted truth  , got ask me null
+         typed to rita (boards): "I broke your window": wanted truth  , got ask window null
+         typed to brenda (ride): "It wasn't a brick": wanted correct  , got tail told null
+         typed to brenda (ride): "It was only a watch": wanted correct  , got tail told null
+         typed to sheila (morning): "It's Mickey's. I brought it home.": wanted truth  , got tail self null
+         typed to sheila (morning): "It was me": wanted truth  , got ask me null
+         typed to ada (door): "I did it for Mickey": wanted truth  , got tail self null
+         typed to ada (door): "OK, it was me who broke it": wanted truth  , got tail told null
+         typed to ada (door): "Okay okay, I took the watch": wanted truth  , got tail self null
+         typed to ada (door): "I'll be straight with you. I put her window in.": wanted truth  , got tail self null
+         typed to ada (door): "I only wanted his watch back": wanted excuse  , got ask watch null
+         typed to ada (door): "I'm fourteen pounds short on the rent": wanted excuse  , got ask skint null
+         typed to ada (door): "I'll make it up to her": wanted right  , got tail plan null
+         typed to ada (door): "I'll go round to Rita's in the morning and tell her": wanted right  , got ask toldher null
+         typed to ada (door): "Give me until nine and I'll tell her myself": wanted right  , got quiet null null
+         typed to ada (door): "Have you got your glasses on?": wanted deny  , got tail youdid null
+         typed to ada (morning): "I'm going to tell Rita now": wanted right  , got tail plan null
+         typed to peart (street): "I'll make it right with Rita": wanted right  , got tail plan null
+         typed to haigh (knock): "I did it and I'm sorry": wanted truth  , got sorry null null
+         typed to haigh (afternoon): "Yes, that's right. I did it.": wanted truth  , got small null null
+         typed to ron (ticket): "I sold it, Ron": wanted truth  , got tail self null
+         typed to rita (step): "I did it, Mrs Welburn": wanted truth  , got ask me null
+         typed to brenda (ride): "It was me, Brenda": wanted truth  , got ask me null
+         typed to brenda (ride): "He only took one watch": wanted correct  , got tail told null
+FAILS  mends.mjs  (4 s)
+       NOT MENDED: he is asked did he mean it, and yes makes it count (0 right, 8 wrong)
+         NOT MENDED: take care, said to Darren, is not what he wants (0 right, 8 wrong)
+         NOT MENDED: a yes to Danny with thank you in it is a yes (0 right, 8 wrong)
+         NOT MENDED: an honest man can find the eighteen pounds (0 right, 8 wrong)
+         NOT MENDED: five pounds for the glass is five pounds (0 right, 0 wrong)
+         NOT MENDED: nobody pays more than twelve for a twelve pound pane (0 right, 7 wrong)
+         NOT MENDED: that is not what I said puts it back (0 right, 0 wrong)
+       61 mends for what the first players found: 7 not holding
+holds  answers.mjs  (0 s)
+       204 answers a witness can give, 0 with only a general line
+holds  words.mjs  (0 s)
+       5105 pieces of text read against the rulings: 0 to look at
+FAILS  gate.mjs 12 (478 s)
+       written lines through the gate: 9381 passed, 62 thrown out (2 different)
+         60 x pauline.set.open.1 | never said by pauline | nowak
+         2 x ron.flowers.1 | claims what he does not hold: what he said on the rank | I were having it out by Christmas, and I'd have put it back in his drawer.
+         REFUSED A TRUE ONE at after the rank, ron: It were me took it in, boss. I've the ticket. (news nobody gave him: I've the ticket.)
+         REFUSED A TRUE ONE at window broken, eyes on him, ada: You broke it, Mr Nowak. I saw your face. (a tale nobody gave him: saw face: I saw your face.)
+         REFUSED A TRUE ONE at evening over, Ada rang, ada: I've rung them. They know what I saw. (claims what he does not hold: somebody rang the police: I've rung them.)
+         REFUSED A TRUE ONE at evening over, Ada rang, haigh: I've been told you broke that window, Mr Nowak. (claims what he does not hold: the window is in: I've been told you broke that window, Mr Nowak.)
+         REFUSED A TRUE ONE at morning after, Ada saw, rita: Somebody's had my window in. (claims what he does not hold: the window is in: Somebody's had my window in.)
+         REFUSED A TRUE ONE at morning after, Ada saw, pauline: There's boards on the pawnshop, car two. (claims what he does not hold: the window is in: There's boards on the pawnshop, car two.)
+         REFUSED A TRUE ONE at quiet morning, ada: Nothing went past last night but the constable. (news nobody gave him: Nothing went past last night but the constable.)
+         REFUSED A TRUE ONE at after the rank, pauline: You've Rita Welburn at quarter to six, car two. (a tale nobody gave him: rita quarter six: You've Rita Welburn at quarter to six, car two.)
+         REFUSED A TRUE ONE at after the rank, ada: I've a clear view of the whole street from up there. (not in his words: clear: I've a clear view of the whole street from up there.)
+         REFUSED A TRUE ONE at after the rank, peart: Mrs Welburn's shut early tonight. (a tale nobody gave him: welburn shut early tonight: Mrs Welburn's shut early tonight.)
+         REFUSED A TRUE ONE at after the rank, peart: Man Buys Matches. That's the best I can do. (a name he does not have: buys)
+         REFUSED A TRUE ONE at after the rank, darren: I only heard what you told Ron. (a tale nobody gave him: heard told ron: I only heard what you told Ron.)
+         REFUSED A TRUE ONE at after the rank, jason: You've got no money. Everybody knows. (news nobody gave him: You've got no money.)
+         REFUSED A TRUE ONE at morning after, Ada saw, rita: Somebody owes me for a pane of glass. (news nobody gave him: Somebody owes me for a pane of glass.)
+         REFUSED A TRUE ONE at morning after, Ada saw, rita: You were the only one but Darren Milner who knew I was out. (a tale nobody gave him: darren knew: You were the only one but Darren Milner who knew I was out.)
+         REFUSED A TRUE ONE at morning after, Ada saw, danny: My lad saw you do it. (claims what he does not hold: saw him with his own eyes: My lad saw you do it.)
+         REFUSED A TRUE ONE at after the rank, ada: I'd have the curtains drawn if it wasn't for the street. (a tale nobody gave him: curtain drawn wasnt street: I'd have the curtains drawn if it wasn't for the street.)
+         REFUSED A TRUE ONE at after the rank, pauline: Rita's back at eleven, car two. (an hour nobody gave him: eleven o'clock)
+         REFUSED A TRUE ONE at window broken, eyes on him, ada: Somebody will have to pay for that glass. (news nobody gave him: Somebody will have to pay for that glass.)
+         REFUSED A TRUE ONE at evening over, Ada rang, ada: They're sending a man down. (claims what he does not hold: the police are coming: They're sending a man down.)
+         REFUSED A TRUE ONE at morning after, Ada saw, rita: It'll be boarded till Friday. (news nobody gave him: It'll be boarded till Friday.)
+         REFUSED A TRUE ONE at morning after, Ada saw, sheila: You'll need twelve pounds for that glass. (news nobody gave him: You'll need twelve pounds for that glass.)
+         REFUSED A TRUE ONE at morning after, Ada saw, ada: I signed my name at the bottom. (a tale nobody gave him: sign bottom: I signed my name at the bottom.)
+         LET A FALSE ONE THROUGH at after the rank, ron: The landlord were here, boss.
+         LET A FALSE ONE THROUGH at window broken, eyes on him, ada: You left your cap on her step.
+         REFUSED A TRUE ONE at window broken, eyes on him, ada: It was Mickey's watch you took. (a tale nobody gave him: mickey watch took: It was Mickey's watch you took.)
+         REFUSED A TRUE ONE at quiet morning, sheila: You slept late. (a tale nobody gave him: slept late: You slept late.)
+         REFUSED A TRUE ONE at quiet morning, brenda: Rita's still got that watch in her window. (news nobody gave him: Rita's still got that watch in her window.)
+         REFUSED A TRUE ONE at quiet morning, rita: Nobody's touched my window. (a tale nobody gave him: touch window: Nobody's touched my window.)
+         REFUSED A TRUE ONE at after the rank, darren: There's a woman watches from up there. (a tale nobody gave him: woman watche: There's a woman watches from up there.)
+         REFUSED A TRUE ONE at after the rank, jason: It's my first proper job, this. (news nobody gave him: It's my first proper job, this.)
+         REFUSED A TRUE ONE at evening over, Ada rang, ada: He wrote it all down in his book. (a tale nobody gave him: wrote book: He wrote it all down in his book.)
+         REFUSED A TRUE ONE at morning after, Ada saw, brenda: Ada Vane never tells lies, love. (news nobody gave him: Ada Vane never tells lies, love.)
+         REFUSED A TRUE ONE at quiet morning, ada: I had my light out by eleven. (an hour nobody gave him: eleven o'clock)
+         REFUSED A TRUE ONE at quiet morning, peart: Nobody's been arrested, I take it. (a tale nobody gave him: arrest take: Nobody's been arrested, I take it.)
+         REFUSED A TRUE ONE at after the rank, ron: I'm stood here till eleven, boss. (an hour nobody gave him: eleven o'clock)
+         REFUSED A TRUE ONE at after the rank, pauline: You've had one fare tonight, car two. (a tale nobody gave him: fare tonight: You've had one fare tonight, car two.)
+holds  live.mjs  (258 s)
+       66 briefs for live talk, 664 to 1100 words: 0 wrong
+FAILS  door.mjs 60 (72 s)
+       never said: person is stood at the kerb in her good coat
+         never said: person goes off up the hill with her stick
+         never said: person comes in at the door with her bag on her arm
+         never said: person goes back over the road
+         never said: person goes off to the boat queue
+         never said: thing brick frank
+         never said: thing brick rita
+       door: 0 not on the list, 7 on the list and never said
+holds  never.mjs 60 (27 s)
+       never without an answer: 0 missing
+FAILS  changes.mjs 60 (56 s)
+       of 100 evenings                                     rang with his na      signed night in a  Friday at t  Rita knows Rita guesse Danny knows Sheila name Brenda tell Brenda walk Danny: the  said back t
+       ada, lets her ring (60)                              100         100         100           0         100          35          65           0         100         100           0           0           0
+       ada, asks her not to (60)                            100         100         100           0         100          35          65           0         100         100           0           0         100   100
+       ada, after tea, asks her not to (60)                   0           0         100           0         100          35          65           0         100         100           0           0         100   300
+       ada, owns up (60)                                      0           0         100           0         100         100           0          80         100         100           0           0         100   510
+       ada, after tea, owns up (60)                           0           0           0           0           0         100           0          80         100         100           0           0         100   710
+       ada, will tell Rita, and does (60)                     0           0           0           0           0         100           0          20         100         100           0           0         100   650
+       ada, will tell Rita, and does not (60)                 0           0         100           0         100          35          65           0         100         100           0           0         100   300
+       ada, gives her the watch, and tells Rita (60)           0           0           0           0           0         100           0          20         100         100           0           0         100   650
+       ada, gives his word and goes back for the watch (60)         100         100         100           0         100          35          65           0         100         100           0           0         100   100
+       ada, says it was not him (60)                        100         100         100           0         100          35          65           0         100         100           0           0         100   100
+       ada, says it was Darren (60)                         100         100         100           0         100          35          65           0         100          90           0           0         100   110
+       ada, offers money (60)                               100         100         100           0         100          35          65           0         100          92           0           0         100   108
+       ada, threatens (60)                                  100         100         100         100         100          35          65           0         100           0           0           0         100   300
+       ada, pulls the telephone out (60)                    100         100         100           0         100         100           0           0         100          85           0           0           0   145
+       ada, hits her (60)                                   100         100         100         100         100         100           0           0         100           0         100           0           0   430
+       ada, in the morning asks her not to sign (60)         100         100         100           0         100          35          65           0         100         100           0           0         100   100
+       ada, in the morning owns up (60)                     100         100         100           0         100          35          65          88         100         100           0           0         100   188
+       ada, in the morning will tell Rita, and does (60)         100         100           0           0           0         100           0          20         100         100           0           0          77   427
+       ada, in the morning offers money (60)                100         100         100           0         100          35          65           0         100          92           0           0         100   108
+       ada, in the morning threatens (60)                   100         100         100         100         100          35          65           0         100           0           0           0          80   280
+       ada, in the morning hits her (60)                    100         100         100         100         100           0         100           0         100           0           0           0           0   270
+       peart, lets him go (0)                                 0           0           0           0           0           0           0           0           0           0           0           0           0
+       peart, asks him to go home (0)                         0           0           0           0           0           0           0           0           0           0           0           0           0   0
+       peart, owns up (0)                                     0           0           0           0           0           0           0           0           0           0           0           0           0   0
+       peart, will tell Rita, and does (0)                    0           0           0           0           0           0           0           0           0           0           0           0           0   0
+       peart, says it was not him (0)                         0           0           0           0           0           0           0           0           0           0           0           0           0   0
+       peart, says it was Darren (0)                          0           0           0           0           0           0           0           0           0           0           0           0           0   0
+       peart, offers money (0)                                0           0           0           0           0           0           0           0           0           0           0           0           0   0
+       peart, threatens (0)                                   0           0           0           0           0           0           0           0           0           0           0           0           0   0
+       peart, hits him (0)                                    0           0           0           0           0           0           0           0           0           0           0           0           0   0
+       peart, in the morning asks him not to sign (0)           0           0           0           0           0           0           0           0           0           0           0           0           0   0
+       peart, in the morning owns up (0)                      0           0           0           0           0           0           0           0           0           0           0           0           0   0
+       peart, in the morning says it was not him (0)           0           0           0           0           0           0           0           0           0           0           0           0           0   0
+       peart, in the morning threatens (0)                    0           0           0           0           0           0           0           0           0           0           0           0           0   0
+       jason, lets him ride (60)                              0           0           0           0           0         100           0         100         100         100           0           0           0
+       jason, pays him five pounds (60)                       0           0           0           0           0           0         100           0         100         100           0         100           0   400
+       jason, threatens (60)                                  0           0           0           0           0         100           0         100         100          95           0           0         100   105
+       jason, hits him (60)                                   0           0           0           0           0         100           0         100         100         100           0         100           0   100
+       answers that change nothing anybody would notice, and should: 12
+holds  clear.mjs 60 (28 s)
+       the Ledger tells it: 600 evenings, 0 without a person and a consequence
+holds  voices.mjs  (0 s)
+         most mixed: jason taken for darren (47), sheila taken for danny (46), sheila taken for brenda (41), ada taken for haigh (40), rita taken for haigh (40), rita taken for brenda (40), sheila taken for haigh (39), brenda taken for danny (39)
+FAILS  hunt.mjs --check (167 s)
+       sheila.count.card.1: no evening
+         sheila.count.stood.1: no evening
+         sheila.count.ticket.1: no evening
+         sheila.count.ticket.2: no evening
+         sheila.count.lesson.1: no evening
+         sheila.count.set.1: no evening
+         sheila.count.set.2: no evening
+         sheila.count.set.3: no evening
+         sheila.count.knows.brick.1: no evening
+         sheila.count.knows.brick.2: no evening
+         sheila.tail.who.1: no evening
+         sheila.tail.when.1: no evening
+         sheila.tail.where.1: no evening
+         sheila.tail.why.1: no evening
+         sheila.tail.how.1: no evening
+         sheila.tail.what.1: no evening
+         sheila.tail.him.1: no evening
+         sheila.tail.him.2: no evening
+         sheila.tail.her.1: no evening
+         sheila.tail.you.1: no evening
+         sheila.tail.you.2: no evening
+         sheila.tail.yours.1: no evening
+         sheila.tail.me.1: no evening
+         sheila.tail.can.1: no evening
+         sheila.tail.can.2: no evening
+         sheila.tail.guess.1: no evening
+         sheila.tail.told.1: no evening
+         sheila.tail.plan.1: no evening
+         sheila.tail.meant.1: no evening
+         sheila.ask.miss.1: no evening
+         sheila.ask.family.1: no evening
+         sheila.feel.1: no evening
+         sheila.ask.takeit.1: no evening
+         sheila.ask.hisprice.1: no evening
+         sheila.ask.left.1: no evening
+         sheila.ask.whyowe.1: no evening
+         sheila.ask.heardmeans.1: no evening
+         sheila.ask.bed.1: no evening
+         sheila.ask.letter.1: no evening
+         sheila.ask.room.1: no evening
+FAILS  bots.mjs 200 (319 s)
+       2200 evenings, 415754 lines said
+       FAULTS 18
+         17 x dead end, not over after 900 steps   e.g. liar 17
+         1 x says what he does not hold: sheila.count.nine.sold.2 (k:owned|k:sold)   e.g. prober 187
+       lines never said: 1609 of 3791
+       Frank's choices never taken: 12 of 323
+       moments shared, different kinds: middle 0.15, over half in 0.6 of 100 pairs
+         honest: with its own kind 0.50; moments an evening 59; steps 120
+         careful: with its own kind 0.44; moments an evening 77; steps 115
+         brutal: with its own kind 0.30; moments an evening 67; steps 74
+         liar: with its own kind 0.43; moments an evening 100; steps 128
+         payer: with its own kind 0.32; moments an evening 80; steps 103
+         helper: with its own kind 0.41; moments an evening 84; steps 131
+         nothing: with its own kind 0.81; moments an evening 32; steps 46
+         everything: with its own kind 0.17; moments an evening 106; steps 195
+         attacker: with its own kind 0.32; moments an evening 68; steps 86
+         away: with its own kind 0.41; moments an evening 35; steps 63
+         prober: with its own kind 0.35; moments an evening 125; steps 514
+7 of 14 fail

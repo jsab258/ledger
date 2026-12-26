@@ -1,0 +1,74 @@
+61 Wednesdays played twice; Thursday the same to the letter in 0 ; the same Thursday run twice came out different in 0 ; a window and yet no matter in 16
+{"heads after a window: 0":16,"heads after none: 0":48,"heads after a window: 2":25,"heads after a window: 4":6,"heads after none: 2":6,"heads after a window: 3":9,"heads after none: 3":5,"heads after none: 1":1,"heads after a window: 1":5,"heads after none: 4":1}
+where no matter came of it, all that differs: {"thing ritaWindow boarded ":15,"say ron ron.door.open.8 ":4,"say ron ron.door.open.9 ":8,"say ron ron.door.open.7 ":3,"thing ritaWindow mended ":1,"person ada talks to ":5,"say ron ron.door.open.3 ":1,"talk darren back true":1,"say darren darren.back.open.7 ":1,"say darren darren.back.bye.1 ":1,"talk darren back false":1}
+
+only after a window
+  59 x thing ritaWindow boarded 
+  36 x thing note haigh 
+  34 x person rita comes to Mickey's door and stands there 
+  34 x talk rita head true
+  34 x say rita day.no 
+  34 x talk rita head false
+  31 x thing note rita 
+  28 x say rita day.price.open 
+  26 x person ada takes a place at the window 
+  25 x person haigh comes to Mickey's door and stands there 
+  25 x talk haigh head true
+  25 x say haigh day.law.open 
+  25 x say haigh day.no 
+  25 x talk haigh head false
+  25 x skip   
+  25 x frank   
+  24 x say ron ron.door.open 
+  17 x thing note ada 
+  17 x person ada comes to Mickey's door and stands there 
+  17 x person ada leaves the window 
+  17 x talk ada head true
+  17 x say ada day.good.open 
+  17 x say ada day.no 
+  17 x talk ada head false
+  9 x person peart takes a place at the window 
+  8 x person jason comes to Mickey's door and stands there 
+  8 x talk jason head true
+  8 x say jason day.no 
+  8 x talk jason head false
+  7 x say jason day.callout.open 
+  7 x say sheila sheila.post.twenty 
+  6 x person ada talks to 
+  4 x talk darren back true
+  4 x say darren darren.back.bye 
+  4 x talk darren back false
+  3 x say rita day.callout.open 
+  3 x say rita day.good.open 
+  3 x say ron day.left.unpaid 
+  3 x person ron puts his keys on the counter and goes 
+  3 x say darren darren.back.open 
+  2 x thing ritaWindow mended 
+  1 x fault  darren.back.open.t9 
+  1 x say darren darren.back.open.t9 
+  1 x thing note jason 
+  1 x say jason day.good.open 
+
+only after none
+  24 x say ron ron.door.open 
+  11 x thing note haigh 
+  10 x person brenda comes to Mickey's door and stands there 
+  10 x talk brenda head true
+  10 x say brenda day.no 
+  10 x talk brenda head false
+  9 x person ada takes a place at the window 
+  9 x person peart takes a place at the window 
+  7 x talk danny counter true
+  7 x say danny danny.counter.open 
+  7 x say danny danny.counter.twenty 
+  7 x say sheila sheila.counter.change 
+  7 x say danny danny.counter.readbook 
+  7 x thing twenty on the counter 
+  7 x say danny danny.counter.leave 
+  7 x talk danny counter false
+  7 x person danny goes off up the street 
+  5 x say brenda day.callout.open 
+  5 x thing note brenda 
+  5 x say brenda day.good.open 
+  2 x say danny danny.counter.thing.want 
+  1 x person ada talks to 

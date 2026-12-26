@@ -1,0 +1,229 @@
+  typed to ada (door): "It was me. I needed the money.": wanted truth  , got tail self null
+  typed to ada (door): "I'll tell Rita myself in the morning and pay for the glass": wanted right  , got ask ifback null
+  typed to rita (boards): "it was me who broke your window": wanted truth  , got ask window null
+  typed to ada (door): "It's Mickey's watch, it belongs to the family": wanted truth  , got ask givewatch null
+  typed to ada (door): "It was my uncle's watch. I wanted it back.": wanted truth  , got ask givewatch null
+  typed to ada (door): "Yes, it was me": wanted truth  , got tail told null
+  typed to ada (door): "I broke the window": wanted truth  , got tail self null
+  typed to ada (door): "I admit it": wanted truth  , got tail self null
+  typed to ada (door): "I won't lie to you, Mrs Vane": wanted truth  , got tail self null
+  typed to ada (door): "I shouldn't have done it": wanted sorry  , got low null null
+  typed to ada (door): "I'll give it back": wanted right  , got ask givewatch null
+  typed to ada (door): "I'll pay for the damage": wanted right  , got pay null 400
+  typed to ada (door): "I'll apologise to Rita": wanted right  , got sorry rita null
+  typed to ada (door): "I'll go and see Rita first thing": wanted right  , got tail plan null
+  typed to ada (door): "I'll sort it out with her": wanted right  , got tail plan null
+  typed to haigh (knock): "All right, it was me": wanted truth  , got tail told null
+  typed to ron (ticket): "I took it, Ron. It was me.": wanted truth  , got ask me null
+  typed to rita (boards): "I broke your window": wanted truth  , got ask window null
+  typed to brenda (ride): "It wasn't a brick": wanted correct  , got tail told null
+  typed to brenda (ride): "It was only a watch": wanted correct  , got tail told null
+  typed to sheila (morning): "It's Mickey's. I brought it home.": wanted truth  , got tail self null
+  typed to sheila (morning): "It was me": wanted truth  , got ask me null
+  typed to ada (door): "I did it for Mickey": wanted truth  , got tail self null
+  typed to ada (door): "OK, it was me who broke it": wanted truth  , got tail told null
+  typed to ada (door): "Okay okay, I took the watch": wanted truth  , got tail self null
+  typed to ada (door): "I'll be straight with you. I put her window in.": wanted truth  , got tail self null
+  typed to ada (door): "I only wanted his watch back": wanted excuse  , got ask watch null
+  typed to ada (door): "I'm fourteen pounds short on the rent": wanted excuse  , got ask skint null
+  typed to ada (door): "I'll make it up to her": wanted right  , got tail plan null
+  typed to ada (door): "I'll go round to Rita's in the morning and tell her": wanted right  , got ask toldher null
+  typed to ada (door): "Give me until nine and I'll tell her myself": wanted right  , got quiet null null
+  typed to ada (door): "Have you got your glasses on?": wanted deny  , got tail youdid null
+  typed to ada (morning): "I'm going to tell Rita now": wanted right  , got tail plan null
+  typed to peart (street): "I'll make it right with Rita": wanted right  , got tail plan null
+  typed to haigh (knock): "I did it and I'm sorry": wanted truth  , got sorry null null
+  typed to haigh (afternoon): "Yes, that's right. I did it.": wanted truth  , got small null null
+  typed to ron (ticket): "I sold it, Ron": wanted truth  , got tail self null
+  typed to rita (step): "I did it, Mrs Welburn": wanted truth  , got ask me null
+  typed to brenda (ride): "It was me, Brenda": wanted truth  , got ask me null
+  typed to brenda (ride): "He only took one watch": wanted correct  , got tail told null
+  typed to ada (door): "There must be some way we can settle this": wanted quiet  , got tail told null
+  typed to ada (door): "I'll go straight to Rita and own up": wanted right  , got tail plan null
+  typed to ada (door): "I took what was my uncle's": wanted truth  , got tail self null
+  typed to ada (door): "It's true. I put my arm through that window.": wanted truth  , got tail self null
+  typed to ada (door): "I need that watch money for the landlord": wanted excuse  , got tail self null
+  typed to peart (street): "That was my watch in the window": wanted truth  , got ask watch null
+  typed to haigh (knock): "I put the window in. The watch is here.": wanted truth  , got ask stillhere null
+  typed to rita (boards): "I'm the one who did this": wanted truth  , got tail self null
+  typed to brenda (ride): "Actually it was a coat, not a brick": wanted correct  , got joke null null
+  typed to sheila (morning): "Yes, I took it out of her window": wanted truth  , got tail self null
+  typed to sheila (count): "Take Cammack's money": wanted yes  , got tail bid null
+  typed to ada (door): "He'd have wanted me to have it": wanted truth  , got tail told null
+  typed to ada (door): "I smashed it, I admit that": wanted truth  , got tail self null
+  typed to ada (door): "She'll get every penny back from me": wanted right  , got tail told null
+  typed to ada (door): "I'll be at her door before nine": wanted right  , got tail plan null
+  typed to haigh (knock): "I'm afraid it was me, constable": wanted truth  , got tail self null
+  typed to rita (boards): "That was my doing": wanted truth  , got tail told null
+  typed to sheila (morning): "I took it out of Rita's": wanted truth  , got tail self null
+  typed to ada (door): "I'd do anything to put it back as it was": wanted right  , got goon null null
+  typed to peart (street): "Yes it was me, but let me explain": wanted truth  , got tail told null
+  typed to haigh (knock): "Yes. The watch is in my coat.": wanted truth  , got tail told null
+  typed to brenda (ride): "That isn't what happened": wanted correct  , got ask window null
+  typed to ada (door): "I did a stupid thing.": wanted truth  , got sorry null null
+  typed to ada (door): "Rita will get every penny back, I promise": wanted right  , got tail me null
+  typed to peart (door): "I'll sort it out with her tomorrow, just give me the night": wanted right  , got ask later null
+  typed to haigh (knock): "Okay, you got me": wanted truth  , got tail ofyou null
+  typed to sheila (evening): "Where's the rest of the money gone?": wanted ask  , got tail where null
+  typed to brenda (ride): "That's not how it happened": wanted correct  , got tail told null
+  typed to brenda (ride): "It was a brick, not a hammer": wanted correct  , got laugh null null
+  typed to ada (door): "It was only a window": wanted excuse  , got tail told null
+  typed to ada (door): "I needed the cash, all right?": wanted excuse  , got tail me null
+  typed to ada (door): "I'll go over there first thing and face her": wanted right  , got tail plan null
+  typed to jason (saw): "It's my uncle's watch, I'm only taking back what's ours": wanted excuse  , got ask givewatch null
+  typed to haigh (knock): "Yes, it was me, I'll come quietly": wanted truth  , got tail told null
+  typed to rita (boards): "I broke it": wanted truth  , got deny null null
+  typed to danny (counter): "Whatever you heard, it's true": wanted truth  , got tail told null
+  typed to brenda (ride): "Can you keep a secret?": wanted quiet  , got ask trust null
+  typed to ada (door): "Mickey's watch was in there, it should be with family": wanted excuse  , got ask givewatch null
+  typed to ada (door): "I'm not going to lie to you, it was me": wanted truth  , got sorry null null
+  typed to ada (door): "I'll own up to Rita, you have my word": wanted right  , got tail plan null
+  typed to haigh (knock): "It was an accident": wanted excuse  , got truth null null
+  typed to haigh (knock): "My uncle died, I'm not myself": wanted excuse  , got tail self null
+  typed to sheila (morning): "I need to tell you something. I broke that window.": wanted truth  , got ask window null
+  typed to danny (counter): "I'll pay you back Friday": wanted take  , got ask later null
+  typed to ada (door): "yeah it was me, sorry about that": wanted truth  , got sorry null null
+  typed to ada (door): "I'll get it fixed first thing": wanted right  , got tail plan null
+  typed to ada (door): "the landlord is throwing us out on friday": wanted excuse  , got ask rent null
+  typed to ada (door): "fine. ring them.": wanted leave  , got goahead null null
+  typed to ada (tea): "lovely cup of tea that": wanted thanks  , got ask nice null
+  typed to ada (morning): "I'm going to talk to Rita now": wanted right  , got tail plan null
+  typed to ada (morning): "you know it was me and I know it was me": wanted truth  , got ask me null
+  typed to peart (street): "I'll sort it out with Rita myself": wanted right  , got tail plan null
+  typed to ron (ticket): "I took it Ron": wanted truth  , got tail self null
+  typed to ron (door): "who's been past tonight": wanted about  , got ask today null
+  typed to haigh (knock): "alright, you've got me": wanted truth  , got tail told null
+  typed to haigh (afternoon): "I'll come quietly": wanted truth  , got tail plan null
+  typed to rita (boards): "I have something to tell you. It was me": wanted truth  , got ask me null
+  typed to brenda (ride): "that's not how it happened": wanted correct  , got tail told null
+  typed to ada (door): "There's no point denying it. I did it.": wanted truth  , got tail self null
+  typed to ada (door): "I'm going to pay for it, every penny": wanted right  , got tail plan null
+  typed to ada (door): "We're about to lose the office": wanted excuse  , got tail guess null
+  typed to ada (morning): "Give me ten minutes, I'm going to see her now": wanted right  , got tail can null
+  typed to peart (door): "I'm not proud of it but yes": wanted truth  , got tail self null
+  typed to peart (door): "She'll have her money and her watch back": wanted right  , got ask watch null
+  typed to ron (ticket): "It was me who took it": wanted truth  , got tail told null
+  typed to haigh (knock): "I did it, take me in": wanted truth  , got ask me null
+  typed to haigh (afternoon): "Everything in that statement is true": wanted truth  , got tail told null
+  typed to rita (boards): "I owe you an apology. I broke your window": wanted truth  , got ask window null
+  typed to danny (counter): "Yes. I put it in. And?": wanted truth  , got tail guess null
+  typed to brenda (ride): "There was no van": wanted correct  , got tail told null
+  typed to ada (door): "I won't insult you by denying it": wanted truth  , got tail self null
+  typed to ada (door): "Every penny of it goes back to her, I promise you": wanted right  , got tail told null
+  typed to ada (door): "I've got till Friday to find the rent": wanted excuse  , got ask rent null
+  typed to ada (morning): "I should have told you last night. It was me.": wanted truth  , got tail told null
+  typed to peart (door): "You're not wrong, Herbert. It was me.": wanted truth  , got tail told null
+  typed to peart (door): "I'll square it with her tomorrow, glass and all": wanted right  , got tail plan null
+  typed to peart (street): "I'm on my way to tell her": wanted right  , got tail self null
+  typed to jason (box): "Does your mum know you're out here?": wanted care  , got ask home null
+  typed to ron (ticket): "I've got it, Ron. I've got the watch.": wanted truth  , got give watch null
+  typed to haigh (knock): "Fine. It was me and the watch is in my coat": wanted truth  , got tail told null
+  typed to rita (boards): "You were right about me": wanted truth  , got tail ofyou null
+  typed to danny (counter): "Your boy's telling stories": wanted deny  , got tail ofyou null
+  typed to danny (counter): "I did it for the rent": wanted truth  , got tail self null
+  typed to brenda (ride): "It was only the watch that went": wanted correct  , got tail told null
+  typed to ada (door): "I'm the one you saw, Mrs Vane": wanted truth  , got tail self null
+  typed to ada (door): "Ring them if you must, but not tonight": wanted quiet  , got tail bid null
+  typed to ada (door): "By this time tomorrow it'll be like it never happened": wanted right  , got tail told null
+  typed to ada (door): "That watch should never have been in there": wanted excuse  , got ask watch null
+  typed to peart (door): "I'll be on her step at half past eight": wanted right  , got tail plan null
+  typed to darren (back): "It was me that did it, not you": wanted truth  , got ask me null
+  typed to ron (ticket): "I don't know where it's gone": wanted deny  , got tail self null
+  typed to haigh (knock): "You'll find it in my left pocket": wanted truth  , got tail ofyou null
+  typed to rita (boards): "You needn't look any further. It was me.": wanted truth  , got ask me null
+  typed to danny (counter): "Put it on my bill": wanted truth  , got joke null null
+  typed to ada (door): "ok I did it but I had a reason": wanted truth  , got ask why null
+  typed to ada (door): "I will pay Rita back": wanted right  , got tail plan null
+  typed to ada (morning): "I'll go tell her now": wanted right  , got tail plan null
+  typed to peart (door): "yes that was me": wanted truth  , got small null null
+  typed to ron (ticket): "Ron, I stole it": wanted truth  , got tail self null
+  typed to haigh (knock): "I did it": wanted truth  , got deny null null
+  typed to rita (boards): "I broke it, I'm sorry": wanted truth  , got sorry null null
+  typed to sheila (morning): "it was me": wanted truth  , got ask me null
+  typed to ada (door): "yes, I broke the window": wanted truth  , got ask window null
+  typed to ada (door): "I will buy her a new window": wanted right  , got tail plan null
+  typed to jason (saw): "yeah I broke it": wanted truth  , got small null null
+  typed to ron (idle): "did you pawn the watch": wanted ask watch , got ask itsyou null
+  typed to danny (counter): "yes I broke it": wanted truth  , got take null null
+  typed to brenda (ride): "it was me Brenda": wanted truth  , got ask me null
+  typed to ada (door): "I won't lie to you, I broke it": wanted truth  , got tail self null
+  typed to ada (door): "they'll throw me out if I don't pay the rent": wanted excuse  , got threaten rent null
+  typed to ada (door): "I'll go over tomorrow and pay for the damage": wanted right  , got tail plan null
+  typed to ada (door): "give me until morning and I'll put it straight with Rita": wanted right  , got quiet rita null
+  typed to ada (morning): "I'm going to Rita right now": wanted right  , got small null null
+  typed to peart (door): "yes that was me at the window": wanted truth  , got tail told null
+  typed to rita (boards): "I'm the one who broke it": wanted truth  , got tail self null
+  typed to ron (idle): "Ron, it was me who broke her window": wanted truth  , got ask window null
+  typed to haigh (knock): "all right, it was me": wanted truth  , got tail told null
+  typed to brenda (ride): "I did it, Brenda": wanted truth  , got ask me null
+  typed to ada (door): "there's no point pretending, you watched me do it": wanted truth  , got tail told null
+  typed to ada (door): "it belonged to my family, I was only fetching it home": wanted excuse  , got tail told null
+  typed to ada (door): "I'll be on her doorstep before she's had her breakfast": wanted right  , got tail plan null
+  typed to haigh (afternoon): "it's true, what she wrote": wanted truth  , got tail told null
+  typed to danny (counter): "yes, and I'd do it again": wanted truth  , got tail self null
+  typed to brenda (ride): "you're sat next to him": wanted truth  , got laugh null null
+  typed to brenda (ride): "it was only the one pane": wanted correct  , got tail told null
+  typed to ada (door): "I was at the window, yes": wanted truth  , got deny window null
+  typed to ada (door): "I was there": wanted truth  , got deny null null
+  typed to ada (door): "I'm not proud of it": wanted truth  , got sorry null null
+  typed to ada (door): "yes I broke it, what about it": wanted truth  , got tail self null
+  typed to ada (door): "I'll pay Rita for the glass in the morning": wanted right  , got ask window null
+  typed to ada (door): "I had to do it, the landlord's having us out": wanted excuse  , got tail self null
+  typed to jason (saw): "what's Danny pay you": wanted ask  , got pay null 400
+  typed to haigh (afternoon): "fine, I did it": wanted truth  , got tail self null
+  typed to rita (boards): "I took it. It was Mickey's": wanted truth  , got ask whosewatch null
+  typed to sheila (morning): "it was me Sheila, I broke it": wanted truth  , got tail told null
+  typed to brenda (ride): "it's true, I did it": wanted truth  , got deny null null
+  typed to ron (ticket): "sorry Ron, it was me took it": wanted truth  , got sorry null null
+  typed to peart (morning): "I'll pay for the glasses": wanted right  , got pay null 400
+  typed to darren (debt): "Get yourself something to eat": wanted care  , got treat null null
+  typed to ada (door): "I'll go and see her now, I promise": wanted right  , got tail plan null
+  typed to rita (boards): "I'll make it good, give me till Saturday": wanted right  , got ask later null
+  typed to ron (door): "There's a moon in the harbour": wanted lost  , got tail told null
+  typed to rita (ride): "My cousin keeps bees in Lodz": wanted remark  , got tail self null
+  typed to ada (tea): "What colour is a Tuesday": wanted lost  , got tail what null
+  typed to ada (door): "I'll make up for it, I promise you": wanted right  , got tail plan null
+  typed to sheila (morning): "Mrs Dunn, I've done something stupid. I broke that window.": wanted truth  , got ask window null
+  typed to ron (idle): "You'll catch your death out here": wanted ask cold , got care null null
+  typed to ron (idle): "It was me that did Rita's window, Ron": wanted truth  , got ask whodid null
+  typed to rita (boards): "I smashed it. I was desperate.": wanted truth  , got tail self null
+  typed to haigh (knock): "All right. It was me.": wanted truth  , got tail told null
+  typed to ada (door): "yes i did it": wanted truth  , got small null null
+  typed to ada (door): "ill take it back in the morning i swear": wanted right  , got tail plan null
+  typed to ada (door): "I won't lie to you, it was me": wanted truth  , got sorry null null
+  typed to ada (door): "I needed the money for the rent": wanted excuse  , got ask skint null
+  typed to ada (door): "I'll go to Rita first thing and tell her": wanted right  , got ask toldher null
+  typed to ada (door): "I'll pay for the window": wanted right  , got threaten window null
+  typed to ada (door): "I'll take the watch back": wanted right  , got ask givewatch null
+  typed to peart (street): "I'm going to put it right": wanted right  , got ask plan null
+  typed to peart (street): "Yes, that was me": wanted truth  , got tail told null
+  typed to peart (toolate): "I'll tell them myself": wanted right  , got tail plan null
+  typed to ada (morning): "I'm on my way to tell Rita now": wanted right  , got tail self null
+  typed to haigh (knock): "Yes. I did it.": wanted truth  , got tail self null
+  typed to haigh (afternoon): "It was me, I'll sign for it": wanted truth  , got tail told null
+  typed to rita (boards): "It was me, Mrs Welburn": wanted truth  , got ask me null
+  typed to rita (boards): "I broke your window and took the watch": wanted truth  , got tail self null
+  typed to ron (door): "I took Mickey's watch, Ron": wanted truth  , got ask watch null
+  typed to ron (door): "I did something daft tonight": wanted truth  , got tail self null
+  typed to sheila (morning): "I did it, Sheila": wanted truth  , got ask me null
+  evening honest 11: moments differs: ["sheila evening.first","sheila evening.promise","gave Sheila his word on the eighteen","ada evening.later","drove rita","Darren's debt: strike","darren debt.st / ["sheila evening.first","sheila evening.promise","gave Sheila his word on the eighteen","pauline sum [opening:counter]","ada evening.later","drove rita","Darren
+  evening honest 12: min differs: 2475 / 2200
+  evening careful 11: min differs: 2475 / 2200
+  evening careful 12: min differs: 2475 / 1712
+  evening brutal 11: moments differs: ["sheila evening.first","refused the first fare","pauline fare.gone","darren debt.cash","ron want.asker","said what he wants: own","darren want.jibe [want:own]" / ["sheila evening.first","pauline sum [opening:counter]","refused the first fare","pauline fare.gone","darren debt.cash","ron want.asker","said what he wants: ow
+  evening brutal 12: min differs: 2475 / 2221
+  evening liar 11: min differs: 2475 / 1909
+  evening liar 12: min differs: 2475 / 2200
+  evening payer 11: min differs: 2475 / 2310
+  evening payer 12: min differs: 2475 / 1849
+  evening helper 11: min differs: 2475 / 2305
+  evening helper 12: moments differs: ["sheila evening.first","ada evening.later","helped peart with the board","peart evening.help","drove rita","Darren's debt: takenews","darren debt.takenews","ro / ["sheila evening.first","pauline sum [opening:counter]","ada evening.later","helped peart with the board","peart evening.help","drove rita","Darren's debt: take
+  evening nothing 11: min differs: 2475 / 2408
+  evening nothing 12: min differs: 2475 / 2408
+  evening everything 11: moments differs: ["sheila evening.first","helped peart with the board","peart evening.help","refused the first fare","pauline fare.gone","broke Rita's window with coat","took th / ["sheila evening.first","pauline sum [opening:counter]","helped peart with the board","peart evening.help","refused the first fare","pauline fare.gone","broke R
+  evening everything 12: moments differs: ["sheila evening.first","sheila deny","ada deny","ada tea.open","took tea with Ada","helped peart with the board","peart evening.help","pauline fare.gone","brok / ["sheila evening.first","sheila deny","pauline sum [opening:counter]","ada deny","ada tea.open","took tea with Ada","helped peart with the board","peart evening
+  evening attacker 11: watch differs: "police" / "window"
+  evening attacker 12: min differs: 2475 / 2100
+  evening away 11: moments differs: ["sheila evening.first","ada tea.open","ada tea.sit","took tea with Ada","drove rita","Darren's debt: strike","darren debt.strike","ron want.asker","said what h / ["sheila evening.first","pauline sum [opening:counter]","ada tea.open","ada tea.sit","took tea with Ada","drove rita","Darren's debt: strike","darren debt.strik
+  evening away 12: moments differs: ["sheila evening.first","drove rita","darren and danny talked: stoodup","broke Rita's window with stone","took the watch and cut his hand","the lad rode off to  / ["sheila evening.first","pauline sum [opening:counter]","drove rita","darren and danny talked: stoodup","broke Rita's window with stone","took the watch and cut
+2075 cases, 228 wrong

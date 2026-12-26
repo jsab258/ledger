@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wednesday to Thursday</title>
+<style>
+:root { --paper: #e9e4d8; --ink: #1e1e1d; --soft: #5e594f; --line: #c9c2b2; --red: #a3221b; --pencil: #6d6a66; --card: #f3efe5; }
+@media (prefers-color-scheme: dark) { :root { --paper: #191816; --ink: #e6e0d2; --soft: #a49d8e; --line: #3a372f; --red: #e0776b; --pencil: #98938a; --card: #22201c; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.5 Georgia, 'Times New Roman', serif; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; }
+aside { font-size: 14px; line-height: 1.4; }
+.card { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; background: var(--card); border: 1px solid var(--line); padding: 14px 16px; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0 0 10px; }
+.facts dt { color: var(--soft); } .facts dd { margin: 0; }
+h1 { font-size: 15px; font-weight: normal; color: var(--soft); margin: 0 0 12px; }
+h3 { font-size: 14px; margin: 14px 0 4px; border-bottom: 1px solid var(--line); }
+#story p { margin: 0 0 12px; max-width: 62ch; scroll-margin-top: 12px; }
+#story .head { color: var(--red); font-size: 14px; margin-top: 22px; }
+#story .see { color: var(--soft); }
+#story .say b, #story .me b { font-size: 14px; }
+#story .how { color: var(--soft); font-size: 14px; }
+#story .me { padding-left: 28px; }
+#choices { margin: 18px 0; max-width: 62ch; }
+#choices button { display: block; width: 100%; text-align: left; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); padding: 7px 10px; margin: 0 0 6px; cursor: pointer; }
+#choices button:hover, #choices button:focus-visible { border-color: var(--ink); outline: none; }
+#choices .hands { border-left: 4px solid var(--red); }
+#choices .group { color: var(--soft); font-size: 14px; margin: 12px 0 4px; }
+kbd { font: 13px/1 ui-monospace, Consolas, monospace; color: var(--soft); display: inline-block; min-width: 20px; }
+pre { white-space: pre-wrap; font: 13px/1.5 ui-monospace, Consolas, monospace; }
+form { display: flex; gap: 6px; max-width: 62ch; margin-bottom: 40px; }
+input[type=text] { flex: 1; min-width: 0; font: inherit; padding: 7px 10px; background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+form button, #again { font: inherit; font-size: 14px; padding: 6px 12px; background: none; color: var(--ink); border: 1px solid var(--line); cursor: pointer; }
+[hidden] { display: none !important; }
+#ledger div { margin: 0 0 5px; padding-left: 0; }
+#ledger small { color: var(--soft); font-size: 12px; }
+#ledger .pencil { color: var(--pencil); font-family: 'Segoe Print', 'Bradley Hand', cursive, serif; font-size: 13px; }
+#ledger .struck { text-decoration: line-through; }
+#ledger .struck small { text-decoration: none; }
+#ledger .under { padding-left: 14px; border-left: 2px solid var(--line); }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: 8px; } .card { position: static; max-height: none; } aside { order: 2; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<main>
+<h1>One evening on Quay Street, in plain text. Choose a line or type your own. The clock stands while he talks.</h1>
+<div id="story" aria-live="polite"></div>
+<div id="choices"></div>
+<div id="typed"><form id="say"><input type="text" id="words" autocomplete="off" placeholder="Or say it in your own words" aria-label="Frank's own words"><button>Say it</button></form></div>
+</main>
+<aside><div class="card">
+<dl class="facts"><dt>Time</dt><dd id="clock"></dd><dt>Where</dt><dd id="where"></dd><dt>Pocket</dt><dd id="purse"></dd><dt>On him</dt><dd id="has"></dd></dl>
+<label><input type="checkbox" id="run"> Run</label> <button id="again">Another evening</button>
+<div id="ledger"></div>
+</div></aside>
+</div>
+<script>
+/*HERE*/
+</script>
+</body>
+</html>

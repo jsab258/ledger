@@ -1,0 +1,43 @@
+pearts: 150 evenings, window broken in 122, over 150, the owner rang the police himself in 82, squared with the owner in 66; 14151 lines said
+  of those 122: nobody but Ron saw it was Frank in 1; somebody rang that night in 119; signed for with his name in 122; on average 9.6 of the eleven held it by the end; something taken in 96
+written beats left unsaid (every line there names another place, or he has none): 27
+  115 x peart boards.bye
+  98 x peart step.bye
+  73 x peart boards.truth
+  70 x peart boards.help
+  60 x peart boards.open
+  59 x pauline count.owed.glass
+  48 x peart boards.glasspart
+  47 x peart step.truth
+  38 x peart boards.deny
+  30 x danny counter.thing.told
+  28 x danny counter.thing.either
+  24 x ada after.sorry
+  23 x sheila count.owed.glass
+  18 x peart step.deny
+  16 x peart boards.blame.jason
+  16 x peart boards.blame
+  13 x peart step.open
+  9 x danny counter.thing.square
+  9 x haigh takes.pockets
+  7 x haigh afternoon.adds
+  3 x ada morning.truth.if
+  2 x peart morning.quiet.if
+  2 x peart boards.glass.rest
+  2 x sheila count.knows.brenda
+  2 x peart door.sorry.goes
+  1 x brenda ride.story.window
+  1 x ada door.toldalready
+talks opened with nothing said: 0
+faults: 1
+  1 x ["haigh.glass.open.2","k:frank"]
+stand-ins said: 7
+  120 x pearts.peart.boards.open
+  102 x pearts.peart.step.open
+  45 x pearts.peart.boards.give
+  40 x pearts.peart.boards.oweglass
+  8 x pearts.sheila.morning.open
+  4 x pearts.peart.boards.glass
+  4 x pearts.haigh.knock.open
+lines that may name the wrong place: 1
+  7 x darren.truth.k1: I know. Rita Welburn said. ... You want to stop saying it, though. You don't have to say it to everybody.

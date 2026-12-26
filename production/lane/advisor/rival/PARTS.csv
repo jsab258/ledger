@@ -1,0 +1,419 @@
+id,what,step,piece,made,how it is known to be there
+1.1.1,"Walk, run and turn",1,1.2a,both,
+1.1.2,On-foot camera follow,1,1.2a,both,
+1.1.3,"Doors, stairs and thresholds",1,1.2a,both,
+1.1.4,Carrying,2,2.3c,both,"Carries holdall, box, envelope or under-coat thing; loads slow him slightly and raise what a witness catches."
+1.1.5,Hiding and keeping out of sight,2,2.3a,rule,"Simulator: dark doorway approach 58% put out, 13% spotted"
+1.1.6,Tailing on foot,2,2.3d,both,Tails a target who looks back every 20 to 40 s; doubt shows before being made; losing sight is not failure.
+1.1.7,Stopping and blending in,2,2.3d,both,Catalogue: seen in 3 games
+1.1.8,Vaulting low walls and fences,2,2.3d,both,Sleeping Dogs run key also vaults
+FIT-G4,"Frank's, the constables' and the runner's speeds",2,2.2e,rule,Sleeping Dogs sprint 5.5 m/s (one game)
+1.2.1,Car handling,2,2.1b,both,0-30 mph 3.0 to 4.5 s; dry braking 30 mph 8 to 11 m
+1.2.2,Car camera,2,2.1b,both,GTA VI car camera M10 (one-game lead)
+1.2.3,Getting in and out,2,2.1a,both,"GTA VI footage, solid, five samples"
+1.2.4,"Crashes, damage and unsticking",2,2.1b,both,The Getaway fragility: over 30 to 35 mph may not drive
+DRV-REP,Driving reactions and the firm's driving name,2,2.1d,both,3 points in 7 game days starts talk; 6 level 2
+1.2.5,Cars and people,2,2.1b,both,"Road Traffic Act 1988 ss.2, 3, 170"
+1.2.6,Tailing and being tailed by car,2,2.1c,both,"Tails a car or is tailed; second sighting raises doubt, roof sign worse; lamps can be switched off."
+1.2.7,Driving with passengers,3,3.1,both,No fare over 2 real minutes without a decision; MS-03
+1.2.8,Riding as a passenger,3,3.1,rule,"Is driven by a crewman and may skip the drive's time; can ride a rival firm's cab, whose driver remembers him."
+1.2.9,"Repairs, plates and paint",2,2.1b,rule,1990 Police National Computer indexes
+1.2.10,Taking a parked car,2,2.1a,both,GTA VI two ways in (lead)
+1.2.11,The horn,2,2.1b,rule,"Holds H to sound horn: heads turn, a waiting fare comes out, pedestrians step aside."
+GV-01,"The boot, seen",2,2.3c,rule,GTA VI yardstick
+GV-03,The passenger who knows the way,3,3.3,rule,GTA VI yardstick; 1 line per 20 s of chase
+FIT-G2,Car speeds and the stop band,2,2.1d,rule,1990 30 mph limit; 420 m straights
+FIT-F05,How often the one-hit wreck happens in ordinary driving,2,2.1b,rule,Nothing seen directly: bots check ordinary driving under 30 mph wrecks the car under once an hour.
+FIT-P04,The struck person's fall,2,2.1b,both,"A struck person staggers, sits up or lies still up to 20 s then moves; never flung or dead."
+1.3.1,Blows and contact,1,1.2b,both,
+1.3.2,Reading and answering blows,2,2.2a,both,Sleeping Dogs and KCD2 warnings 0.43 to 0.8 s
+1.3.3,Targeting without lock-on,1,1.2b,both,
+1.3.4,The lower rungs and the one fight model,2,2.4a,rule,"Simulator: cosh folds 28%, knife 47% of lone men"
+CS-08,"Grabs, holds and the ground",2,2.2b,both,"KCD2 clinch, Sleeping Dogs grapples"
+CS-13,Takedowns from behind,2,2.2a,both,Carotid studies 5 to 10 s; simulator
+1.3.5,The street as a weapon,2,2.2a,both,Sleeping Dogs environment moves
+1.3.6,Things to hand and carried weapons,2,2.2a,rule,Simulator: knife wins 99% against unarmed man
+1.3.7,Condition without bars: the body rule,2,2.2a,both,UK hospital: 7.2% of stabbed died
+1.3.8,"Odds, crowds and nerve in a fight",2,2.2a,both,"Simulator: careful 79%, masher 19%"
+1.3.9,How a fight ends and Frank losing,1,1.2b,rule,
+CS-16,"Bodies and evidence, 1990",4,4.1,rule,1990 fingerprint 16-point standard; PACE s.62
+CS-17,How the street reads a fight,2,2.7,rule,"Hears how he fought come back in talk; manner changes reading, service, fear and the paper."
+CS-19,"Police, charges and the heat after a fight",4,4.4,rule,1861 Act; CJA 1988 s.39; Police Act 1964 s.51
+CS-20,Revenge and the man who comes back,2,2.2d,rule,"Simulator: 3 in 10 revenge, 1 in 12 report"
+CS-21,Sending men to do violence,5,5.2,rule,"Orders a man hurt through a crewman who may overdo, refuse or betray."
+1.3.10,Firearms,5,5.3,both,"GTA V, RDR2, RDR Online rate 2.0/s, reload 2.7 s"
+1.3.11,Marks that last,2,2.2a,both,MEM-04
+CS-22,Fire,5,5.5,both,"Sets fire that spreads, draws crowd and brigade and can kill; arson read as grave."
+1.3.12,Fighter types,2,2.2a,both,"Meets different fighter kinds (boxer, brawler, big man, knife, wiry) with outfit habits."
+CS-24,Frank's growth in the hands,2,2.2a,rule,"Improves a little through lessons and practice, at most a quarter; no skill tree or numbers."
+CS-27,The inquiry into a death that is not a constable's,2,2.2c,rule,"A death or missing man opens a CID inquiry with statements, post-mortem and linked cases; unsolved without proof."
+CS-28,Edges a player will try,2,2.2a,rule,Saves keep chases and heat; no fighting on moving things; no animal harmed; cars never kill.
+CS-29,Smaller fight rules the census asked for,2,2.2a,rule,"One-line rules: cover, buying weapons, worn tunic, pocket lifting, one camera, gossip cooling."
+CS-30,Rules the second blind check asked for,2,2.2a,rule,"One-line rules: no action queue, grit and groin kicks, held men talk, orders, funerals, waiting deeds."
+CS-31,What each part of the body does,2,2.2a,both,Two Swedish gunshot series
+CS-32,"Where weapons come from, and the law of 1990",2,2.2a,rule,legislation.gov.uk 1990
+CS-33,"Searching anyone who is down, and the constable's kit",2,2.8,rule,"Searches anyone down, takes what their role holds; can wear a constable's tunic that fools distant strangers."
+CS-35,Lines the outside questions asked for,2,2.2a,rule,"Thrown things, falls, car doors and collar grabs have set effects."
+CS-36,The armed man's choice,5,5.4,both,RAND 2008 NYPD hit rates
+CS-37,"Cover, by what it is made of",5,5.4,both,Ballistics sources 2005 to 2022
+CS-38,"Moving cover to cover, and flanking",5,5.4,both,Armed men dash in gaps and flank by paths heard or seen.
+CS-39,Pinned by fear,5,5.4,both,US Army TR-79-A19: 3.6 s plus 0.6 s
+CS-40,"Crews with guns, orders and counting shots",5,5.4,both,"Armed crews shout orders, give covering fire and count shots."
+CS-41,Hunting a man who has hidden,5,5.4,rule,Hunters search for a hidden man from last sighting until will or time ends.
+CS-42,Giving up when there is a gun about,5,5.4,rule,1979 to 1981: 1 in 20 firearm robberies fired
+CS-43,"The War stage, for men with guns",5,5.4,rule,At War stage firm gun carriers fire sooner and hunt longer.
+CS-44,"What the police do when shots are fired, 1990",5,5.4,rule,"1990: police fired in 3 of 2,874 armed operations"
+CS-45,Gunshot sound in bands,5,5.3,both,Indiana police test; 1990 noise study
+CS-46,What the player meets in a gunfight,5,5.4,both,RDR2 and GTA V footage; rate 2.0/s
+RT-09,"Frank's line against women, over-sixties and the priest",2,2.2a,rule,"No rule stops Frank striking women, the old or the priest; children still absent."
+RT-10,Firearms as a verb,5,5.3,both,Footage-measured draw and aim timings
+RT-11,Hidden damage and injury states,2,2.2a,both,"KCD2, Sleeping Dogs, RDR2 blows to put down"
+RT2-11,"Finishing a downed man, kicks and bodies",2,2.2c,both,PEGI 18; R21 ceilings
+RT2-12,The rare fatal fall,2,2.2c,rule,A spent man knocked down by a kerb may fatally hit his head.
+RT2-13,Robbed when beaten,2,2.2b,rule,FF-02
+WI-P15,Beaten again and again,2,2.2a,rule,A third beating in a week brings Ron to fetch him and names the attackers.
+RT2-14,How guns reach Frank,5,5.3,rule,"Guns reach Frank only through owners, a deckhand seller, theft or bodies."
+FIT-P17,At least five kinds of fighter,2,2.2a,rule,"Meets at least five fighter kinds, mix never repeated back to back."
+FIT-P18,Two against one stays deadly,2,2.2a,rule,"Simulator 44,000 fights: 29%"
+1.4.1,Reading watchers,2,2.3a,both,KCD2 alarm to challenge about 1 s; RDR2 flag to wanted median 33.5 s
+1.4.2,Light and dark as cover,2,2.3a,both,"Light scale 1, 0.7, 0.25, 0.12"
+1.4.3,Hearing his own noise,2,2.3a,both,No published detection numbers
+CS-12,"Senses and stealth, the settled details",2,2.3a,both,"KCD2, Hitman, RDR2 census; simulator"
+1.4.4,Give-aways and the coat,2,2.8,rule,RDR2 recognises coat not face
+1.4.5,Reaching the witness,2,2.4a,both,Walk at least 30 real s; FF-05
+1.4.7,Street manners,1,1.1d,both,
+1.4.8,Drawing a watcher away,2,2.3a,both,Throws a stone or rattles a bin to draw a watcher; dogs bark; alert states read from posture.
+1.5.1,Fleeing on foot,2,2.2e,both,Sleeping Dogs median 66 s; L.A. Noire about 54 s
+1.5.2,Pursuing on foot,2,2.2e,both,Sleeping Dogs sprint 5.5 m/s
+1.5.3,Car chases,2,2.1c,both,Lost chase median 60 to 120 s
+1.5.4,Pursuers,2,2.1c,both,Patrol no faster than Frank's car
+RT2-22,A foot chase caught by a constable,2,2.2e,rule,A catching constable searches him and takes a name or arrests.
+FIT-G3,A chase at the soft edge,2,2.1c,rule,A chase reaching the map edge ends as lost; he returns 30 game minutes later.
+FIT-F03,What the 70 m of a lost chase means,2,2.1c,rule,Sleeping Dogs about 45 m for 20 s (lead)
+FIT-F04,Chase length against the reference games (GTA IV in Mafia DE's place),2,2.1c,rule,"GTA V, RDR2, GTA VI, GTA IV chase lengths"
+DP5-C01,A chase has no timer (car and foot),2,2.1c,rule,GTA VI heat samples
+DP5-C02,Chase length on the Hook's loops,2,2.1c,rule,Sheet's chases 2 to 8 minutes
+DP5-C03,The search after a chase is lost,2,2.1c,both,GTA VI heat median 47 s; RDR2 70.5 s
+WI-P10,Hiding indoors during a chase,2,2.2e,rule,Hides indoors: pursuer enters only doors seen used; shopkeeper tells.
+1.6.1,Getting in,2,2.3a,rule,1982 alarm code of practice
+1.6.2,Searching and taking,2,2.3c,both,"Searches drawers, desks, safes and downed people in set seconds, noisily; takes things that can be found on him."
+1.6.3,Lifts and the hot mark,2,2.3c,rule,Fence about 0.33 of retail; MP-05
+1.6.4,Fronting up,2,2.4b,both,Collects five debts from named debtors by pressure; every one has three answers.
+1.6.5,Minding and waiting,3,3.14,rule,Stands at a door or sits in car minding; sighting records who stood with whom.
+1.6.6,Getting ready,3,3.14,rule,"At dusk dons dark coat, picks two coat things, hand thing, car and company."
+1.6.7,Getting rid of things,2,2.3a,rule,IM-03 to IM-05
+1.6.8,Using the world,1,1.2a,rule,
+1.6.9,"Coat, pockets and office storage",2,2.3c,rule,"Carries two coat things, one hand thing, few pocket things; rest stored in drawer, shed, tin, boot."
+1.6.10,Frank's wardrobe,2,2.8,both,"Changes among outfits that alter how strangers speak, doors open and witness matches."
+1.6.11,Casing a place,2,2.3a,rule,"Watches a place to learn hours, keyholder and open way into the Ledger."
+1.6.12,A torch on a night job,2,2.3a,rule,REFERENCE-MECHANICS M1.101
+1.6.13,Lifting from a pocket,2,2.4a,rule,REFERENCE-MECHANICS M1.97
+WI-P05,Mugging and shoplifting,2,2.4a,rule,"Mugs people or shoplifts; keeper feels it, refuses service, tells."
+1.6.14,Damage by hand,2,2.4c,rule,Criminal Damage Act 1971
+1.6.15,Hold-ups of shops and people,2,2.4a,rule,Holds up any shop or person from the first hour; take is what till holds.
+WI-P12,"Trying a crime early, and the bank",2,2.4a,rule,A crime at any counter in hour one has real outcome; bank cannot be robbed.
+RT2-19,The phone as a verb,3,3.3,both,GTA V answering machine
+1.7.1,Orders in the field,5,5.2,both,"Gives two-input orders; crew answer within 1 s or say why, never block doors."
+1.7.2,Sending (the eight verbs),5,5.2,rule,"Sends named men to do eight verbs or any act; they weigh money, fear and ties; morning report."
+1.7.3,The board,3,3.13,rule,Places cars and drivers on a chalkboard; rank cars give sightings and alibis.
+1.7.4,Men at his side,5,5.2,both,"A man at his side follows, fights, witnesses and may refuse an ask; comes unasked if set."
+RT-08,Sending verbs in play,5,5.2,rule,"Gives a send in talk; outcome from nerve, watchers, light; town's version follows."
+4.1.1,Quay Street,1,stands,both,
+4.1.4,The soft edge,2,2.9,rule,MS-01
+FIT-G1,"The Hook's road plan in metres, the chase loop",2,2.9,rule,Lap 76 to 96 s
+4.2.1,Ferry landing and quay,3,3.7,both,"Hook sheet, KCD2 frames"
+4.2.4,The water's edge,3,3.7,rule,Cannot walk or drive into water; men put in climb out; unconscious drown.
+4.3.1,Mickey's office and yard,3,3.7,both,"Hook sheet, KCD2; 1990 cab office"
+4.3.2,The flat above,3,3.7,both,"Hook sheet, KCD2"
+4.3.3,Shops and workplaces,3,3.7,both,"Hook sheet, KCD2; 1990 hours"
+4.3.7,The police station,4,4.5,both,1990 custody
+4.3.8,Where a beaten Frank wakes,3,3.7,both,"Hook sheet, KCD2"
+FIT-P52,What an ordinary drawer holds,2,2.3c,rule,"Finds small ordinary things in drawers, nothing over 2 pounds."
+4.5.1,Traffic drivers,2,2.1b,rule,Intelligent Driver Model; 1988-93 law
+4.5.2,Parked cars,2,2.1a,both,Blind reviewer 1985 to 1991
+4.6.1,Car designs,2,2.1b,both,Makes-free silhouette check
+4.7,Day and night,1,1.3b,both,
+4.8,Weather,1,1.3b,both,
+6.1.1,The prompt,1,stands,both,
+6.1.2,Subtitles,1,stands,both,
+6.1.3,The belief line,1,1.1f,both,
+6.1.4,Light and sound cues,2,2.3a,both,Frame corners darken to show the light watchers use; no meter.
+6.1.5,Knowing the time,1,1.1f,both,
+6.2.1,People,3,3.3,both,Any person in 3 inputs
+6.2.2,Day book,3,3.3,rule,"Reads dated events; wrong beliefs struck through, never erased."
+6.2.3,Open,3,3.3,both,"'What next, and where' from page alone; WQ-01"
+6.2.4,Money in words,3,3.3,both,"Reads money in words: pocket, book, tin, what Sheila can put through, dues."
+6.2.5,Frank's reading,3,3.3,both,"Reads Frank's own view of how things stand, enough to predict the ending."
+6.2.6,Holdings,3,3.3,both,"Reads everything he owns, where, last seen state and losses."
+6.2.7,Arrangements,3,3.3,rule,"Reads standing arrangements, next due and what breaks each."
+6.2.8,Claims about secrets (Ledger L7),3,3.3,rule,"Claims about secrets succeed or fail by fit, source and hearer's nerve."
+6.3,The paper map,3,3.3,both,DENSE-07
+6.5,Teaching the player,3,3.11,both,KCD2 prompts on hesitation
+6.7,Talk screen,1,stands,both,
+RT-14,Typed-talk interpretation,1,1.1a,rule,
+6.9,Finding the way,3,3.3,both,10 places unaided in 3 minutes each
+6.10,Letters and papers in hand,3,3.3,both,"Reads paper twice a week, letters and notes, only what was seen or told."
+6.11.1,"The Labs menu, drills, reset and notes",2,2.10,rule,Browser kart game: bots 22% too fast without reaction time
+6.11.2,Walking and camera,2,2.10,both,"Tests buttons, pace, turns, tight rooms and doors."
+6.11.3,The driving yard,2,2.10,both,"Drives corners, handbrake, wet, chase, fare stop and quay drills."
+6.11.4,The fight ring,2,2.10,both,"Simulator results.json, within 5 points"
+6.11.5,The stealth yard,2,2.10,both,Simulator figures within 5 points
+6.11.6,The gun range,5,5.4,both,Simulator gun table
+2.1.1,Schedules of named people,1,1.1a,both,
+2.1.3,Off-screen life,1,1.1a,rule,
+2.1.4,Weather and hour change who is out,1,1.3b,both,
+2.1.5,Crowd movement and avoidance,2,2.8,both,KCD2 step-aside; GTA V pedestrians
+2.1.6,The town's calendar,3,3.11,rule,"Thursday market, Saturday match, quiet Sunday, Remembrance gathering, bangers, date talk, horns and bells"
+FIT-G10,"Opening hours, day and night",3,3.11,rule,Shops Act 1950
+2.2.1,Seven slots per act,1,1.1a,rule,
+2.2.2,Identification ladder,1,1.1a,rule,
+2.2.3,Sight by distance and light,1,1.1a,rule,
+2.2.4,Sound reach,1,1.1a,both,
+WI-P09,"Walls, doors and a sleeping house",2,2.3b,rule,"Walls and doors muffle sound; sleepers wake, confront, shout, flee or hide; knocks answered through door"
+2.2.5,Give-away rules,1,1.1a,rule,
+2.2.6,Ground rules and trespass,2,2.3a,rule,Owners warn twice then act in private places; forced doors show for a day; squatting answered
+RT2-03,What makes a person know Frank,1,1.1a,rule,
+2.2.7,"Recorders as holders (the measure, item 10)",4,4.1,rule,"The bank camera and one camcorder record what is in frame; tapes can be seized, played, stolen"
+2.3.1,Per-person memory store,1,1.3a,rule,
+2.3.2,Witness certainty,1,1.1a,rule,
+2.4.1,Transmission,1,1.1a,rule,
+2.4.2,Cooling by kind,1,1.1a,rule,
+2.4.3,Showing what people know,1,1.1d,both,
+2.4.4,It comes back,1,1.1a,rule,
+2.4.5,The paper and the news,3,3.11,rule,Twice-weekly paper prints only what Alison knows; tips make her go and look
+2.5.1,The walk to tell,1,1.1a,rule,
+2.5.2,Stopping a witness,2,2.4a,rule,"1991 reporting rates; TALK-02, TALK-03"
+2.5.3,Crowd reaction to a deed,2,2.8,both,Philpot et al. 90.9% of 219 fights
+2.5.4,A street on edge,2,2.8,rule,Reference mechanics M2.16
+2.5.5,Finding an unseen deed,2,2.2c,rule,1990 forensics
+GV-02,"Shedding what a witness holds, slot by slot",1,1.1a,rule,
+RT2-10,Crowd extras as witnesses,2,2.8,rule,MEM-07
+2.6.1,The beat constable,1,1.1a,both,
+2.6.2,Challenge and search,4,4.2,rule,PACE 1984 s.1
+2.6.3,Statements and the arrest rule,4,4.1,rule,"PACE 1984 s.24, s.25; FF-05"
+WI-P07,A witness after she has signed,4,4.1,rule,MEM-09; CJA 1988 s.23
+2.6.4,Custody as hours,4,4.5,rule,Home Office Study 104; 6h window to 22h killing; under 2 real min
+WI-P03,"What is taken at an arrest, and the solicitor",4,4.5,rule,"PACE 1984 s.22, s.54, s.56"
+2.6.5,DS Ellis and the four stages,4,4.1,both,manhunt sign at least one game hour; FF-05
+2.6.6,Armed response and the dial's police,5,5.4,both,"Hungerford 1987 timings; 3 of 2,874 operations 1990"
+2.6.7,Traffic police and stops,2,2.1d,rule,30 mph town
+2.6.8,Bought men and squaring the law,4,4.4,both,KCD bribes not named; police pay 1990
+WI-P08,"Talking to a constable: threats, lies, a second bribe",1,1.2c,rule,
+2.6.9,"Charges, bail and the office searched",4,4.1,rule,"DESIGN 8, 18; FF-02, FF-04"
+2.6.10,Police after a deed,4,4.1,both,Reference mechanics M2.8; Home Office and 1990 powers
+2.6.11,The arrest interview,4,4.2,both,"Played interview in live talk: lie, stay silent, ask solicitor or blame; records catch lies"
+RT-13,Ellis's case model,4,4.4,rule,Charges and talk drive Ellis's four stages; officers say why they call; manhunt knocks doors
+RT2-02,Attacking the police,4,4.4,rule,Struck officers know only what they saw; backup comes; killing one starts the long heat
+LH-01,Which road a constable's killing takes,4,4.4,rule,Seen by a knower: immediate manhunt; unseen: the squad's week; hidden bodies searched
+LH-02,The squad arrives,4,4.4,both,HOLMES incident rooms; at least 4 world signs in first game hour
+LH-03,"Door to door, men stopped, the reward",4,4.4,rule,5000 pounds reward; Crimestoppers 1988
+LH-04,Everyone who knows anything is leaned on,4,4.4,rule,Squad visits up to four knowers a day as seen scenes; some sign
+LH-05,"The bought men, Ellis and the rivals in the squad's week",4,4.4,rule,canon police corruption; 200 pounds (GD-07)
+LH-06,What is enough to charge him,4,4.4,rule,"1990 forensics, PACE"
+LH-07,The remand road (every remand in custody),4,4.5,both,under 2 real min; eight-day remands
+LH-08,"The bribe: rare, costly, risky",4,4.4,rule,canon; Ellis price 800
+LH-09,Collapse or trial: the committal and the way back,4,4.1,both,under 2 real min; Turnbull caution
+LH-10,After the long heat,4,4.4,rule,"Flowers, plaque, new constable; town holds Frank higher or cooler for good"
+LH-11,Handing himself in,4,4.4,rule,RDR2 surrender; FF-01
+LH-13,Women officers and Ellis: the rule that replaces the dropped one,4,4.4,rule,Blows on women or over-sixties read one step heavier; Ellis's death hands case to Hebden
+LH-15,A hold on Frank (the reverse hook),4,4.4,rule,Others can hold a secret on Frank and spend it once; shown as his guess
+RT2-16,Police memory and arrest hours for road deeds,4,4.1,rule,Officers remember plates and descriptions; hot cars stopped; set arrest hours
+RT2-17,A gun found in a stop at War,5,5.4,rule,"Gun found at a War stop means arrest, 12 hours, charge, Ellis up"
+FIT-G5,The beat constable's round,1,1.1a,rule,
+2.7.1,Clean money and the fare book,3,3.2,rule,GD-07; 1990 cab office research
+2.7.2,Night money and the tin,3,3.2,rule,MP-02: no take over 150 pounds or 1.5 weeks' income
+2.7.3,The wash,3,3.2,both,under 1 minute; GD-07; VAT 15% 1990
+2.7.4,Rent and running costs,3,3.2,rule,"1990 rents and fuel (Hansard); MP-03, MP-04"
+2.7.5,"Purses, tills and shops",3,3.2,both,KCD2 shopkeeper memory; aaa catalogue; EC-04
+2.7.6,Fencing,2,2.3c,rule,"Sutton 2014, AIC 2002, BOCSAR 1998; fence 0.33"
+2.7.7,Flows ledger,3,3.2,rule,ER-MONEY-01
+2.7.8,Spending,3,3.2,both,"1990 prices (Hansard); MP-01, MP-07"
+GD-07,Economy over weeks: what money buys and how it rises across about 20 hours,3,3.2,rule,GTA V and RDR2 late-game money complaint; 1990 man 227 a week
+RT-16,Missed rent,3,3.2,rule,Protection from Eviction Act 1977
+RT-17,Money pots in practice,3,3.2,rule,ER-MONEY-01
+FIT-G8,Prices of what money buys,3,3.2,rule,1990 wages and prices (Hansard)
+FIT-F24,Money over nine weeks (in against out; seven under the ruled clock),3,3.2,rule,MP-02 ratio 3.6 to 5.0
+2.7.9,Buying outright and the paper gate,5,5.9,rule,1990 property figures
+2.7.10,Nominees,5,5.9,rule,Land register from 3 Dec 1990
+2.7.11,The bank loan,5,5.9,rule,1990 Loan Guarantee Scheme; 18.75%
+2.7.12,"Every holding pays, and brings trouble",5,5.9,rule,Each holding adds weekly money and weekly matters; gaps draw newcomers; off-map holdings by letter
+2.7.13,Every repeat income has a learner,3,3.2,rule,"Repeat money-makers teach someone: buyers pay less, victims guard, Customs watches"
+2.8.1,The five debtors,3,3.8,both,"Five debts totalling 156 pounds, each settled a different way"
+2.8.2,Partial payment and the book,3,3.2,rule,TALK-03
+2.9.1,The asks,3,3.8,both,TALK-02
+2.9.2,Keeping or ending the arrangement,3,3.8,rule,Kept gives landing runs and cover; ended opens ground and starts rivals a rung up
+RT2-01,The cold-store contract and rung 3 are circular,5,5.9,rule,Meet the packing shift five mornings with four cars to win the contract
+2.10.1,Rival ladders,5,5.1,rule,STORY-05
+2.10.2,Rival eyes,5,5.1,rule,ER-EYES-05
+2.10.3,Pressures and answers,5,5.1,both,"MEM-08, MEM-11"
+WI-P06,"Turning a rival's man, paying one to inform, playing rivals off",5,5.1b,both,Pearson and Hobbs (broker line)
+2.10.4,The Fixer,5,5.1b,both,GD-07 price curve
+RT-05,The two rivals not met at Act II's end,5,5.1,rule,Other two rivals keep pressing in Act III; close names them
+RT-06,Rival threat rung and counters,5,5.1,both,MS-08
+RT2-07,What moves a rival up his ladder,5,5.1,rule,NUMBERS-RUN bot days
+WI-P13,The truce against deeds,5,5.1,rule,A deed against the truce rival ends the truce and lifts him
+RT2-08,Rivals as actors,5,5.6,both,"Rivals have bases, men and weekly moves; act on openings; can be raided"
+2.10.5,Alliances between firms,5,5.1b,both,story frame pacts; PT15
+2.10.6,A fallen firm and its men,5,5.1b,both,"A dead or beaten head's chair passes on; each man chooses by grudge, nerve and pay"
+2.11.1,Recruiting,5,5.2,rule,39% of town would join in check
+2.11.2,"Nerve, loyalty and breaking",5,5.2,both,Pearson and Hobbs 2001; ER-CREW-03
+2.11.3,Crew fates,5,5.2,rule,RT2-09
+WI-P01,Frank strikes his own people,5,5.2,both,"Frank can hit his own; they answer, leave, or return after amends"
+WI-P14,A dismissed man's grudge,5,5.2,rule,MEM-09
+2.11.4,Crew pay and the cut,5,5.2,rule,227 a week manual wage
+2.12.1,The name ladder,5,5.1,both,"People call him the new owner, Nowak, Frank, then Frankie"
+2.12.2,Rung table,5,5.1,rule,honest firm stops at rung 2
+2.12.3,Access and soft keys,5,5.1,rule,"Jacket, overcoat, introductions and clean clothes open doors"
+2.12.4,Greetings by regard,1,1.2c,both,
+RT-07,Hooks and knowledge as leverage,2,2.4b,rule,EC-09 (50 to 300 pounds)
+2.13,The escalation dial,5,5.1,rule,"Town's memory of guns moves Fists, Shown, Fired, War"
+RT-12,Escalation dial War trigger,5,5.1,rule,War only when town learns of a rival-to-rival shooting or many carriers
+2.14,Each person's temper,1,1.1a,rule,
+2.14.1,The brain level: rules or AI proposes (pending his decision),1,1.1a,both,
+2.14.2,"Each person's condition, stand-in and heir (R12)",2,2.2c,rule,16 bytes a person
+2.15.1,Fleet and drivers,3,3.2,rule,cars 600 to 1200 pounds
+2.15.2,Ranks and accounts,3,3.13,rule,1990 cab office research
+2.15.3,Other firms on the ranks,3,3.13,rule,DESIGN 5 drive-off
+RT2-06,The firm failing for good,3,3.2,rule,"The firm always has a place, phone and car next morning"
+WI-P04,The firm while Frank is held,4,4.5,rule,Pauline and drivers carry on; missed appointments settle by the clock
+2.16,"Death, bodies and the missing",2,2.2c,both,Killings are permanent; missing people are asked after and the streets empty
+RT2-05,Killing principals and needed people,2,2.2c,rule,Anyone can be killed; the story falls back by role
+WI-P02,Fallbacks for everyone the dropped line once shielded,2,2.2c,rule,Each once-shielded person has a successor two deep
+2.17,Fronts and rackets held,5,5.1,both,DESIGN 14; his lesson 8
+RT2-09,Turf: posts held and lost,5,5.1,rule,Three posts held by a man each; rivals contest them
+2.17.1,Ground: the doors that pay,5,5.1,both,Hobbs 2002 on British firms
+RT2-18,The licence hearing,5,5.1,both,1976 Act; fine 200 pounds
+2.17.2,"Premises: owners, leases and shares",5,5.9,both,Landlord and Tenant Act 1954
+2.17.3,"A business Frank starts, and the council",5,5.9,rule,Use Classes Order 1987
+2.17.4,"Insurers, fire and the plot record",5,5.9,both,1996 insurer abstract
+2.17.5,Frank as landlord,5,5.9,rule,"Rent Act 1977, Housing Act 1988"
+2.17.6,Businesses elsewhere in Meridian,5,5.9,rule,Buy off-map businesses through a solicitor; weekly cheque and letters
+2.18,Ambulance and the hospital,2,2.2c,rule,real 1990 ambulance (10 game minutes)
+WI-P11,The hospital as a scene,2,2.2c,both,Visit a patient in a short talk scene; violence there is witnessed
+2.19,Lasting marks on the town,2,2.8,both,MEM-04; DENSE-01
+5.2.6,Body language of knowing,1,1.1d,both,
+5.3.2,Materials and grime,1,1.3b,both,
+5.3.3,Wet street,1,1.3b,both,
+5.4.1,Day exposure and sky,1,1.3b,both,
+5.4.2,Night lighting,1,1.3b,both,
+5.5.1,Footsteps and foley,1,1.3b,both,
+5.5.2,Doors and impacts,2,2.3a,both,Forced doors and breaking glass are loud and heard by neighbours
+5.5.3,Street beds and states,1,1.3b,both,
+5.5.4,Rain and rooms,1,1.3b,both,
+5.5.5,Car sound,2,2.1a,both,real small four-cylinder
+5.5.6,Fight sound,2,2.2a,rule,melee sheet
+5.5.7,The mix,1,1.3b,both,
+5.6.2,Voice generation and watermark,1,1.2d,both,
+5.6.3,Thinking sound and timing,2,2.5c,rule,2.0 s; Unreal at 2.02 s
+5.7.1,Radio programmes and period songs,3,3.9,both,his ear
+FIT-P09,"Music made for the game, placed in the world",3,3.9,rule,canon fictional brands; allowlist
+5.8.2,Cut scenes,3,3.6,rule,"Few short skippable scenes, the ferry shot about 20 s"
+5.8.3,Staged scenes in play,3,3.6,rule,Talk runs while walking or driving; control rarely taken
+GV-06,How a deed is told: restraint and cruelty,2,2.7,rule,GTA VI yardstick idea
+5.9,Effects,1,1.3b,both,
+5.12.1,Wetness on every material,1,1.3b,both,
+5.12.2,"Exposure, tone map and grade",1,1.3b,both,
+5.12.3,The puddle ground and its reflections,1,1.3b,both,
+5.12.4,Rain,1,1.3b,both,
+5.12.5,"Grime, contact darkening and world-space variation",1,1.3b,both,
+5.12.6,Soft shadows for a third-person lead,1,1.3b,both,
+5.12.8,"Air with depth, and lamp light in it",1,1.3b,both,
+7.1,The first hour,3,3.7,both,KCD2/Mafia new thing every 3 min
+7.3,A week,3,3.8,both,7 of 8 panel
+GD-03,Jobs done out of order and sequence breaks,3,3.14,rule,Any job order or route works; nothing ends stuck
+7.6,Tension and retellable moments,3,3.15,both,5 of 8 panel
+7.8,Saving,1,1.1c,rule,
+7.9,Failure without reload,3,3.11,rule,"Beaten or arrested, loses hours and money, never the game"
+7.11,Waiting and time skips,3,3.11,rule,Shenmue II arrival wake
+7.12,Always something to do,3,3.11,rule,"By day a fare, debt or person within 30 s"
+GD-02,Density,3,3.11,rule,KCD2 and RDR2 median 6 per busiest view
+FIT-F32,Something within 30 s by day,3,3.11,rule,Something always within 30 s of walking
+7.13,The game clock,1,1.1c,rule,
+RT-18,Pause and clock,1,1.1c,rule,
+RT2-20,The clock in moving talk,1,1.1c,rule,
+CLK-01,The staged first hour against the landing's window,3,3.7,rule,Landing hand-over falls 22:00 to 01:00
+CLK-02,The hurry wrinkle in clock terms,3,3.1,rule,A hurry fare gives 1.5 game hours to the ferry
+CLK-03,Routines against walking,1,1.1a,rule,
+CLK-04,Job windows against the walk to them,3,3.11,rule,"Windows at least 4 real min, known 10 min ahead"
+CLK-05,The evening and the shop day,1,1.1c,rule,
+CLK-06,Calendar and acts,1,1.1c,rule,
+CLK-07,Weekly rhythms,3,3.11,rule,"Rent Fridays, dial cools, a rival rung a week, talk fades"
+7.18,The experience measures,3,3.12,both,"HEP 2004, PLAY 2009"
+AX-10,Pause and focus safety,1,1.3c,rule,
+8.8,Runtime content guards,2,2.5c,both,PEGI 18
+RT-15,Live-talk abuse and off-limits input,2,2.5c,both,Abuse gets a cold end; out of period gets puzzlement
+8.10,Collision and physics,1,1.1c,rule,
+8.11.1,Browser build budgets,1,1.2e,rule,
+8.11.2,Fixed step and job queue,1,1.1c,rule,
+8.11.3,Browser save format,1,1.1c,rule,
+8.12.1,What runs where,1,1.2d,rule,
+8.12.2,How one line flows,2,2.5c,rule,Unreal median 2.02 s
+9.3,One simulation,1,1.1c,rule,
+9.5,Testing and gates,1,1.1c,both,
+9.6,The tuning table,1,1.1c,rule,
+9.7,Records and guards,1,1.1c,rule,
+9.7.1,Licence and terms record,1,stands,rule,
+9.9,Feel measurement,1,stands,rule,
+9.10,"Plan, forecast and spend",1,stands,rule,
+9.12,Design records,1,stands,rule,
+9.13.1,Layers and boundaries,1,1.1c,rule,
+9.13.2,Data formats,1,1.1c,rule,
+9.13.3,The test door,1,1.1c,rule,
+9.14,Building in three stages,1,stands,both,
+7.18-FF,The fail-forward rules,3,3.11,rule,HEP and PLAY heuristics
+G01,Frank as a source of talk,1,1.1a,rule,
+G02,Overheard talk comes from what people hold,1,1.1a,both,
+G03,Every claim is weighed against what the hearer holds,1,1.1a,rule,
+G04,"Favours, debts, payments and bribes as one ledger",1,1.1a,rule,
+G05,Hooks and leverage from held facts and papers,2,2.4b,rule,"Frank uses a secret or paper for one ask; the hooked comply, confess, hit back or steal it; others may squeeze him."
+G07,"Regard moves by deeds, kindness and amends",1,1.2c,both,
+G08,"Ties between people as data: who gathers, who steps in",2,2.8,both,"Kin and mates gather at funerals, step into fights, chase thieves, take sides, quarrel between themselves and remember who came."
+G09,Everyone holds a past and a routine of their own,1,1.1a,both,
+G10,Rivals and crew act by the same rules as Frank,5,5.2,rule,"Rivals and crew hire, plant, rob, skim, desert, answer rumours and follow or refuse orders by their own tempers."
+G11,"Dress, marks and descriptions read by place and role",2,2.8,both,1990 Code D parade text (unread)
+G12,One sight and sound map for every watcher,1,1.1a,both,
+G13,"Objects carry owners and facts, and are found",1,1.1a,both,
+G14,"Doors, locks, hiding places and set routes as one system",2,2.3a,both,"Frank opens, locks, fastens and forces doors and safes, hides things or himself, climbs marked places; others replan and search."
+G15,The police case as one visible ladder,4,4.1,both,PACE 1984; Bail Act 1976 s.7; CJPOA 1994 s.29 (in force 1995)
+G16,Officers are townspeople under one rule set,4,4.5,rule,PACE s.1
+G17,Holding a person as one state,2,2.2b,both,Taking of Hostages Act 1982 s.1
+G18,"Fire as one spreading, witnessed, investigated deed",5,5.5,both,"1958 fire cover standards (B: one appliance in 5 min, second in 8); F.R. Notes 694, 866, 882"
+G19,"One body and deed table for every harm, to people and things",2,2.8,both,"Every blow, takedown, drowning, vehicle strike and damaged thing shows its effect and is remembered until healed or mended."
+G20,"The firm and every business by their name, week and people",3,3.2,both,Fare demand and shop takings follow what the town says; fares judge the cab; rivals notice undercutting; buildings change hands.
+G21,"Places beyond the map stay off it, by letters and addresses",5,5.9,rule,"Stamps 22p and 17p, November 1990 (unverified)"
+G22,"Story beats read what already happened, with fallbacks",3,3.15,rule,"Story beats follow what play has done; if a person or thing is gone, another carries it, so there is always a way on."
+G23,The street keeps real routines with real ends,1,1.1a,both,
+G25,"Three routes through every job and beat, each with its own traces",3,3.4,rule,Each route within twice the middle route's pounds an hour
+G26,"Reputation is the town's reading of Frank, per person",1,1.2c,both,
+G28,The whole arc paced and measured per style,3,3.15,both,At least 7 of 8 panel players reach an ending; waiting under 10% for quiet styles
+3.1.1,"Act I, The Inheritance",3,3.8,both,Week for 5 of 8 panel (M1); 7 of 8 gate; story reader: second to RDR2 8.2 to 9.0
+3.1.7,"The story engine: cards, chairs, lapses and signs",3,3.15,rule,The director picks ready story cards; missing people get stand-ins; lapses and role changes are told within a game day.
+3.2.2,The firm's people,2,2.5b,both,"Pauline calls fares, Kevin and Terry drive days and nights, Ron is on the door, Sheila keeps the book."
+3.2.3,The thirty regulars,2,2.5b,both,1991 census casting figures
+3.2.5,Someone worth being honest for,3,3.8,rule,Build a friendship by calls and honesty; five terms decide whether it holds at the close.
+3.2.6,One complete person,2,2.5a,both,Hook sheet and KCD2 frames
+3.2.7,Calling on people,2,2.5b,both,Under 2 real minutes; talk under 30% of play (aim 19%)
+3.4.1,Fare people,3,3.1,both,£2.50 to £3.50 at about 60p plus 80p a mile; ITS Leeds WP 382
+3.4.2,Wrinkles,3,3.1,both,"Hurry 1.5 game hours, about 180 real seconds"
+3.4.3,Pauline and the radio,3,3.13,both,ER-DRIVE-09 always right
+FIT-F20,Which fares carry a wrinkle (every one after the first),3,3.1,rule,"Every offered fare after the first has a wrinkle, none twice running."
+3.5.1,Carries,3,3.8,both,"Constable 1.1 m/s, 7 minute night cycle; holdall slows run to 5.3 m/s"
+3.5.2,Collections,3,3.8,rule,"Collect five debts by force, talk, held facts or third parties; mercy and squeezing are both talked of."
+3.5.3,Break-in sites,2,2.3a,both,"Drawer 2 s, desk 4 s, wardrobe 5 s"
+3.5.4,"Tails, minding and lifts content",3,3.14,both,About 2 s pocket lift; Rita pays 0.33 of retail; buyback within 7 days
+3.5.5,Sit-downs,5,5.6,both,First-word bar 2 s
+3.5.6,Job template and step states,3,3.4,rule,No set piece twice in 30 minutes; window at least 2 game hours
+3.5.7,How jobs reach him,3,3.14,both,WQ-01 something every 30 real minutes; RDR2 rigidity faulted
+3.5.8,"Stage 1 routes: every job and beat of the first evening, three ways",3,3.14,rule,Fastest route pounds an hour at most twice the middle
+GD-08,"The catalogue of jobs and stories per act (count, kinds, givers)",3,3.14,rule,"GTA V 22 to 25, RDR2 about 26 real minutes per story mission"
+3.6.1,Live talk,2,2.5c,both,"Reply within 2 s; talk under 30% of play; measured 2.02 s; 0.12 dollars an hour, 2.4 times the target"
+3.6.2,Claim check,2,2.5c,rule,ER-TALK-04; caught 17 of 30 invented details; 96 of 309 true sentences refused
+3.6.3,Written street lines,2,2.5b,both,"Remark within 7 m, at most every 45 s; no shared repeat in one hour"
+3.6.4,Crowd lines by situation,2,2.5b,both,1990 idiom list (25 of 350 flagged)
+3.6.5,Decision lines,1,stands,rule,
+3.6.6,Suggested lines,1,stands,both,
+3.6.8,How the player speaks,1,stands,rule,
+FIT-F19,Enough shared-line situations live each hour,2,2.5b,rule,Up to 80 remarks an hour
+FIT-L01,"60 street lines for the 12 people seen most, 30 for the rest",2,2.5b,rule,The twelve people seen most say fresh lines longer than the rest.
+3.7,Street happenings,3,3.8,both,Under 2 minutes; none twice in 3 real hours
+FIT-G6,How many street happenings are written,3,3.8,rule,"At least 60 written happenings, none repeating unless its people changed."

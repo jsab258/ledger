@@ -1,0 +1,41 @@
+adas: 150 evenings, window broken in 124, over 150, the owner rang the police himself in 106, squared with the owner in 64; 14311 lines said
+  of those 124: nobody but Ron saw it was Frank in 1; somebody rang that night in 114; signed for with his name in 116; on average 9.7 of the eleven held it by the end; something taken in 105
+written beats left unsaid (every line there names another place, or he has none): 25
+  117 x ada boards.bye
+  95 x ada step.bye
+  67 x pauline count.owed.glass
+  66 x ada boards.help
+  53 x ada boards.truth
+  45 x ada after.sorry
+  44 x ada boards.deny
+  43 x ada boards.glasspart
+  40 x ada boards.open
+  33 x ada step.truth
+  27 x ada step.deny
+  27 x danny counter.thing.either
+  22 x danny counter.thing.told
+  18 x ada boards.sorry
+  15 x sheila count.owed.glass
+  13 x ada boards.blame.jason
+  13 x ada boards.blame
+  11 x haigh takes.pockets
+  8 x ada step.open
+  7 x danny counter.thing.square
+  3 x ada door.truth.waits
+  1 x brenda ride.story.window
+  1 x ada boards.glass.rest
+  1 x ada door.toldalready
+  1 x ada morning.truth.if
+talks opened with nothing said: 0
+faults: 1
+  1 x ["haigh.glass.open.2","k:frank"]
+stand-ins said: 7
+  123 x adas.ada.boards.open
+  98 x adas.ada.step.open
+  45 x adas.ada.boards.give
+  44 x adas.ada.boards.oweglass
+  5 x adas.ada.boards.glass
+  5 x adas.sheila.morning.open
+  4 x adas.haigh.knock.open
+lines that may name the wrong place: 1
+  7 x darren.truth.k1: I know. Rita Welburn said. ... You want to stop saying it, though. You don't have to say it to everybody.

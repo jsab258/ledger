@@ -1,0 +1,8 @@
+evening 1 a mean of written 81.7, stand 0.0, again 16.1, talks 21.4, moments 70.5, heads 0.0, left 0.0, bytes 31930.9, due 0.0 | ran 60 holds with no way back 0
+evening 2 a mean of written 26.9, stand 3.8, again 9.6, talks 11.3, moments 26.8, heads 1.3, left 1.0, bytes 48182.3, due 71.9 | ran 60 holds with no way back 0
+evening 3 a mean of written 36.9, stand 3.9, again 9.5, talks 10.8, moments 23.7, heads 1.4, left 1.2, bytes 77519.6, due 72.8 | ran 60 holds with no way back 0
+[ 'liar2 day 2 not over after 900 steps' ]
+hours wound up on Wednesday 82
+he does nothing, Wednesday: said 52.0, st 0.0, talks 16.3, other 41.1 (30)
+he does nothing, Thursday after such a Wednesday: said 11.3, st 4.7, talks 7.0, other 30.0 (30)
+he does nothing, Thursday after a window: said 15.3, st 5.9, talks 9.4, other 34.3 (23)

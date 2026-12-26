@@ -1,0 +1,14 @@
+{
+ "rule": "minds",
+ "note": "What a name in somebody's head is still worth.",
+ "fns": [
+  { "fn": "named", "give": ["N"], "cases": [
+   {"name": "he saw it himself", "in": [{"by": "frank", "sure": 0.95, "rung": 5}], "out": "frank"},
+   {"name": "told once by one who saw", "in": [{"by": "frank", "sure": 0.76, "rung": 5}], "out": "frank"},
+   {"name": "told three times over", "in": [{"by": "frank", "sure": 0.486, "rung": 5}], "out": "the firm"},
+   {"name": "told until nothing is left", "in": [{"by": "frank", "sure": 0.25, "rung": 5}], "out": "a man"},
+   {"name": "she only saw a jacket", "in": [{"by": null, "sure": 0.55, "rung": 3}], "out": "a man"},
+   {"name": "he only heard it", "in": [{"by": null, "sure": 0.2, "rung": 1}], "out": "nobody"}
+  ] }
+ ]
+}

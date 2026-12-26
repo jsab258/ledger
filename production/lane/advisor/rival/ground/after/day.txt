@@ -1,0 +1,260 @@
+A Thursday, printed whole. Wednesday was played by "attacker" (seed 3), Thursday by "liar". What stands in square brackets is a stand-in.
+
+---- What Wednesday left in his Ledger ----
+  Wed 17.00  Eighteen pounds, by Friday. Sheila counts Thursday, quarter past five.
+  Wed 17.00  Darren Milner, twenty-two pounds. On the rank, half past six.
+  Wed 17.00  Three pounds a fare, and Pauline has not got six of them. Rita Welburn lends.
+  Wed 18.05  Let Rita Welburn's fare go. She took the bus.
+  Wed 18.16  Darren Milner says nobody is in at Rita's till eleven. He would give nine pounds for Mickey's watch.
+  Wed 18.16  Told Ron what he wants. Darren Milner heard. 'I want this street to know whose car it is'
+  Wed 21.52  Put Rita Welburn's window in, with half a brick.
+  Wed 21.52 (pencil) (struck out)  Ada Vane was at her glass. She saw, by the look of her.
+  Wed 21.52 (pencil)  Mr Peart saw, by the look of him.
+  Wed 21.52 (pencil)  Ron was on the door. Ron looked at the quay.
+  Wed 21.53  Took Mickey's watch.
+  Wed 21.53  Cut his hand on her glass.
+  Wed 22.07  The constable came. He looked at the hand.
+  Wed 22.07  At the station till morning.
+  Wed 22.07  The constable has kept Mickey's watch.
+  Wed 22.07  Let out till Friday. Station, ten o'clock.
+  Thu 08.17  Ada Vane saw. Said so on her own step.
+  Thu 08.17  Shoved Ada Vane.
+  Thu 08.36 (pencil)  Mr Peart and Sheila, heads together.
+  Thu 08.45 (pencil)  Mr Peart shut his shop at a quarter to nine and went up the road towards the station.
+  Thu 08.50  Drove at Mr Peart.
+  Thu 09.00  It was Ron pawned Mickey's watch. Twelve pounds, for his flowers. Rita has told him it is gone.
+  Thu 09.15  Sheila has heard about who was hit, from Mr Peart.
+  Thu 11.00  Danny Cammack came. Rita rang him. He does not know which of two.
+  Thu 11.00  Danny Cammack's twenty is on the counter. Nobody has picked it up.
+  Thu 14.30  The constable came back. It is signed, with his name in it.
+  Thu 14.30  Somebody has signed for it. The constable would not say who.
+  Thu 14.30  Fetched by the constable for what he did this morning. Station. Back by five.
+  Thu 16.18  Let Brenda Laverack's fare go.
+  Thu 17.15  Left Danny Cammack's twenty for him to fetch.
+  Thu 17.15  £14 short.
+  Thu 17.15  Wednesday, in Sheila's book: 'Went out for some air.'
+  Thu 17.15  Car two's key went in the landlord's envelope, against what is missing.
+
+---- Thursday ----
+
+Thu 17.15
+  Mickey's. The counter, the photograph, the board with two cars chalked on it: one says KEVIN and two says NEPHEW. Pauline is on the radio.
+  [ritaWindow: boarded]
+  (He goes: rank.)
+
+Thu 17.16
+  A man in a cardigan is unhooking the board outside the newsagent's.
+  Herbert Peart: Nephew Seen Twice. ... Mind your feet, Mr Nowak, it swings. I've only this end to get in.
+  The rank. Car two at the kerb.
+  (He: fare.)
+
+Thu 18.11
+  In his pocket: seven pounds.
+  [A note under the door, from Ada Vane: it is to be made good. Half past nine.]
+  (He: fare.)
+
+Thu 19.05
+  In his pocket: ten pounds.
+  (He: fare.)
+
+Thu 20.00
+  In his pocket: thirteen pounds.
+
+Thu 20.05
+  Mr Peart is stood in his shop doorway with a ball of string, looking up the street and down it.
+  [A note under the door, from Rita Welburn: twelve pounds, by nine o'clock.]
+
+Thu 20.46
+  Ron Kirby: [Nothing written: what is said to him when they meet again.]
+  FRANK: Has Pauline left any work, Ron? I'll take anything.
+  Ron Kirby: I've said, boss.
+  FRANK: Mind the door, Ron.
+  Ron Kirby: Boss.
+
+Thu 21.00
+  The lad rides off up the lane, standing on the pedals.
+  Rita Welburn: [My window: that was you. Twelve pounds. I said nine o'clock.]
+  [Rita Welburn comes to Mickey's door and stands there.]
+  FRANK: [I was in. Ask anybody here.]
+  Rita Welburn: [Well. If you were in, you were in.]
+  (He goes: ritas.)
+
+Thu 21.11
+  Ada Vane has come to her window.
+
+Thu 21.15
+  The pawnshop, with a sheet of ply where the window was.
+
+Thu 21.30
+  Mr Peart has come to the window over his shop.
+
+Thu 21.56
+  Mr Peart turns his back on the window. The light stays on.
+
+Thu 22.16
+  A constable goes by at his own pace, and tries Mickey's door.
+  Somebody coughs, round the corner.
+  Brian Haigh: Now then. It's shut, that. ... You'll be Mickey's nephew. I'm on here nights. I try your door, so if you hear it rattle, that's me.
+  FRANK: Goodnight, constable.
+  Brian Haigh: Goodnight, sir. I'll be round again.
+
+Thu 22.34
+  Mr Peart has come to the window over his shop.
+  Ada Vane gets up from her window.
+
+Thu 22.47
+  Ada Vane has come to her window.
+
+Thu 22.56
+  Mr Peart turns his back on the window. The light stays on.
+
+Thu 23.43
+  A constable goes by at his own pace, and tries Mickey's door.
+
+Fri 00.00
+  Ada Vane draws her curtain. She has gone to bed.
+  (He goes: mickeys.)
+
+Fri 01.06
+  Mickey's. The strip light hums.
+  (He: sleep.)
+  He goes up, and sleeps in his shirt.
+
+Fri 08.15
+  A quarter past eight.
+  From Mickey's step he can see a sheet of ply across Rita Welburn's window, and Rita Welburn beside it with a hammer.
+  [A card under the door: the constable will call at ten o'clock.]
+  (He goes: ritas.)
+
+Fri 08.20
+  Rita Welburn: Take your time. Everything here's waited longer than you.
+  FRANK: I'll not keep you, Mrs Welburn.
+  Rita Welburn: I'm open at nine.
+  (He goes: mickeys.)
+
+Fri 08.25
+  Mickey's. The counter, the photograph, the board with two cars chalked on it: one says KEVIN and two says NEPHEW. Pauline is on the radio. Ron is out on the rank.
+
+Fri 08.45
+  Ron Kirby: [I'll not be in again.]
+  Pauline Kitching: [I'll not be in again.]
+  [Ron Kirby puts the keys on the counter and goes.]
+  [Pauline Kitching puts the keys on the counter and goes.]
+
+Fri 09.15
+  Sheila Dunn: Morning. There's nothing of yours in the day book, so I've nothing to tick.
+  FRANK: I caught it on the bucket.
+  Sheila Dunn: On the bucket. Right. I'll get you a plaster, then, for the bucket.
+  FRANK: I'll let you get on, Mrs Dunn.
+  Sheila Dunn: Quarter past five.
+
+Fri 09.30
+  Ada Vane: [What was done to me: that was you. I want it put right.]
+  [Ada Vane comes to Mickey's door and stands there.]
+  FRANK: [I was in. Ask anybody here.]
+  Ada Vane: [I was looking at you.]
+  FRANK: [I know something you'd want to know.]
+  Ada Vane: [I never knew that. Ron Kirby pawned Mickey's watch. ... We'll say no more, you and me.]
+
+Fri 10.00
+  Brian Haigh: [Rita Welburn's window. I've been told that was you. Now then.]
+  [Brian Haigh comes to Mickey's door and stands there.]
+  FRANK: [I was in. Ask anybody here.]
+  Brian Haigh: [That's not what I've been told.]
+  FRANK: [I know something you'd want to know.]
+  Brian Haigh: [I never knew that. Ron Kirby pawned Mickey's watch. ... We'll say no more, you and me.]
+
+Fri 16.18
+  Brenda Laverack: Don't get up. I'll get the bus with my foot in my hand. Only I've a thing to tell you first, and there's four minutes.
+  Brenda Laverack: You've been saying things on that rank. Darren's been round with it. 'He wants this street to know whose car it is.' I said, he never. I was told, he did. Did you?
+  (He: Laugh.)
+  Brenda Laverack: That's it. You've a nice laugh. I'd not known you had one in there.
+  FRANK: It was Darren Milner did it
+  Sheila has stopped adding up.
+  Brenda Laverack: Darren Milner? No! Is that right? Did you see it happen? Well, I'll have to go back now and tell it all again from the beginning.
+  FRANK: You'll miss your bus, Mrs Laverack.
+  Brenda Laverack: That's him now, coming round the chapel. Hold that bus! ... Tell him, somebody!
+
+---- What Thursday and Friday put in his Ledger ----
+  Thu 17.15  The men's money, twenty pounds. Friday, four o'clock.
+  Thu 18.11  A fare off the rank. Three pounds.
+  Thu 18.20  Ada Vane: six pounds, half past nine.
+                because: Wed 21.52  Ada Vane was at her glass. She saw, by the look of her.
+                because: Thu 08.17  Ada Vane saw. Said so on her own step.
+                because: Thu 08.17  Shoved Ada Vane.
+  Thu 19.05  A fare off the rank. Three pounds.
+  Thu 20.00  A fare off the rank. Three pounds.
+  Thu 20.05  Rita Welburn: twelve pounds, nine o'clock.
+                because: Wed 21.52  Put Rita Welburn's window in, with half a brick.
+                because: Wed 21.53  Took Mickey's watch.
+  Thu 21.00  Told Rita Welburn he was in all night. It held.
+                because: Thu 20.05  Rita Welburn: twelve pounds, nine o'clock.
+  Fri 07.41  Brian Haigh: a call, ten o'clock.
+                because: Thu 21.00  Told Rita Welburn he was in all night. It held.
+                because: Wed 21.52  Put Rita Welburn's window in, with half a brick.
+                because: Wed 21.53  Took Mickey's watch.
+  Fri 08.45  Ron has gone. Not coming back.
+                because: Thu 08.17  Shoved Ada Vane.
+                because: Thu 08.50  Drove at Mr Peart.
+  Fri 08.45  Pauline has gone. Not coming back.
+                because: Thu 08.17  Shoved Ada Vane.
+                because: Thu 08.50  Drove at Mr Peart.
+  Fri 09.30  Told Ada Vane something: Ron Kirby pawned Mickey's watch. Quits.
+                because: Thu 18.20  Ada Vane: six pounds, half past nine.
+  Fri 10.00  Told the constable something: Ron Kirby pawned Mickey's watch. Quits.
+                because: Fri 07.41  Brian Haigh: a call, ten o'clock.
+  Fri 16.18  Let Brenda Laverack's fare go.
+  Fri 16.18  Brenda Laverack told him what is being said.
+  Fri 16.18  Told Brenda it was Darren.
+
+---- What each of them holds of the last two days that he did, and from whom ----
+  Wed 21.52  Ron Kirby: window on Rita Welburn: Ron Kirby saw it
+  Thu 08.17  Ron Kirby: blow on Ada Vane: Ron Kirby saw it
+  Thu 08.50  Ron Kirby: blow on Herbert Peart: Ron Kirby saw it
+  Thu 11.00  Ron Kirby: window on Rita Welburn: Ron Kirby was told by Danny Cammack; Danny Cammack worked it out; Danny Cammack was told by Rita Welburn; Rita Welburn came on it; Danny Cammack was told by Rita Welburn; Rita Welburn was there; Danny Cammack was there
+  Wed 23.05  Rita Welburn: window on Rita Welburn (talked out of it): Rita Welburn came on it
+  Wed 23.05  Rita Welburn: window on Rita Welburn (talked out of it): Rita Welburn worked it out; Rita Welburn came on it; Rita Welburn was there
+  Thu 06.00  Rita Welburn: window on Rita Welburn (talked out of it): Rita Welburn was told by Brian Haigh; Brian Haigh was told by Herbert Peart; Herbert Peart saw it
+  Thu 11.40  Rita Welburn: blow on Herbert Peart: Rita Welburn was told by Danny Cammack; Danny Cammack was told by Jason Pinder; Jason Pinder was told by Herbert Peart; Herbert Peart was there
+  Thu 11.40  Rita Welburn: blow on Ada Vane: Rita Welburn was told by Danny Cammack; Danny Cammack was told by Jason Pinder; Jason Pinder was told by Herbert Peart; Herbert Peart saw it
+  Fri 07.16  Rita Welburn: window on Rita Welburn: Rita Welburn was told by Herbert Peart; Herbert Peart saw it
+  Thu 09.50  Darren Milner: window on Rita Welburn: Darren Milner was told by Rita Welburn; Rita Welburn was told by Brian Haigh; Brian Haigh was told by Herbert Peart; Herbert Peart saw it
+  Thu 10.10  Darren Milner: blow on Herbert Peart: Darren Milner was told by Jason Pinder; Jason Pinder was told by Herbert Peart; Herbert Peart was there
+  Thu 10.10  Darren Milner: blow on Ada Vane: Darren Milner was told by Jason Pinder; Jason Pinder was told by Herbert Peart; Herbert Peart saw it
+  Thu 08.17  Pauline Kitching: blow on Ada Vane: Pauline Kitching saw it
+  Thu 08.50  Pauline Kitching: blow on Herbert Peart: Pauline Kitching saw it
+  Thu 09.16  Pauline Kitching: window on Rita Welburn: Pauline Kitching was told by Sheila Dunn; Sheila Dunn was told by Herbert Peart; Herbert Peart saw it
+  Thu 11.00  Pauline Kitching: window on Rita Welburn: Pauline Kitching was told by Danny Cammack; Danny Cammack worked it out; Danny Cammack was told by Rita Welburn; Rita Welburn came on it; Danny Cammack was told by Rita Welburn; Rita Welburn was there; Danny Cammack was there
+  Fri 08.45  Pauline Kitching: left by Ron Kirby: Pauline Kitching saw it
+  Wed 23.10  Danny Cammack: window on Rita Welburn: Danny Cammack was told by Rita Welburn; Rita Welburn came on it
+  Thu 10.50  Danny Cammack: blow on Herbert Peart: Danny Cammack was told by Jason Pinder; Jason Pinder was told by Herbert Peart; Herbert Peart was there
+  Thu 10.50  Danny Cammack: blow on Ada Vane: Danny Cammack was told by Jason Pinder; Jason Pinder was told by Herbert Peart; Herbert Peart saw it
+  Thu 10.56  Danny Cammack: window on Rita Welburn: Danny Cammack worked it out; Danny Cammack was told by Rita Welburn; Rita Welburn came on it; Danny Cammack was told by Rita Welburn; Rita Welburn was there; Danny Cammack was there
+  Thu 11.40  Danny Cammack: window on Rita Welburn: Danny Cammack was told by Rita Welburn; Rita Welburn was told by Brian Haigh; Brian Haigh was told by Herbert Peart; Herbert Peart saw it
+  Wed 21.52  Ada Vane: window on Rita Welburn: Ada Vane saw it
+  Thu 08.17  Ada Vane: blow on Ada Vane: Ada Vane was there
+  Thu 08.50  Ada Vane: blow on Herbert Peart: Ada Vane saw it
+  Fri 09.30  Ada Vane: soldout on Ron Kirby: Ada Vane was there
+  Wed 21.52  Herbert Peart: window on Rita Welburn: Herbert Peart saw it
+  Thu 08.17  Herbert Peart: blow on Ada Vane: Herbert Peart saw it
+  Thu 08.50  Herbert Peart: blow on Herbert Peart: Herbert Peart was there
+  Wed 22.16  Brian Haigh: window on Rita Welburn: Brian Haigh was told by Ada Vane; Ada Vane saw it
+  Wed 22.39  Brian Haigh: window on Rita Welburn: Brian Haigh was told by Herbert Peart; Herbert Peart saw it
+  Thu 09.00  Brian Haigh: blow on Herbert Peart: Brian Haigh was told by Ada Vane; Ada Vane saw it
+  Thu 09.00  Brian Haigh: blow on Ada Vane: Brian Haigh was told by Ada Vane; Ada Vane was there
+  Thu 09.00  Brian Haigh: blow on Herbert Peart: Brian Haigh was told by Herbert Peart; Herbert Peart was there
+  Thu 09.00  Brian Haigh: blow on Ada Vane: Brian Haigh was told by Herbert Peart; Herbert Peart saw it
+  Fri 10.00  Brian Haigh: soldout on Ron Kirby: Brian Haigh was there
+  Thu 08.11  Brenda Laverack: window on Rita Welburn: Brenda Laverack was told by Herbert Peart; Herbert Peart saw it
+  Thu 08.17  Brenda Laverack: blow on Ada Vane: Brenda Laverack saw it
+  Thu 08.50  Brenda Laverack: blow on Herbert Peart: Brenda Laverack saw it
+  Thu 08.36  Sheila Dunn: blow on Ada Vane: Sheila Dunn was told by Herbert Peart; Herbert Peart saw it
+  Thu 08.36  Sheila Dunn: window on Rita Welburn: Sheila Dunn was told by Herbert Peart; Herbert Peart saw it
+  Thu 08.50  Sheila Dunn: blow on Herbert Peart: Sheila Dunn saw it
+  Thu 09.15  Sheila Dunn: window on Rita Welburn: Sheila Dunn came on it
+  Thu 11.00  Sheila Dunn: window on Rita Welburn: Sheila Dunn was told by Danny Cammack; Danny Cammack worked it out; Danny Cammack was told by Rita Welburn; Rita Welburn came on it; Danny Cammack was told by Rita Welburn; Rita Welburn was there; Danny Cammack was there
+  Thu 10.02  Jason Pinder: blow on Herbert Peart: Jason Pinder was told by Herbert Peart; Herbert Peart was there
+  Thu 10.02  Jason Pinder: blow on Ada Vane: Jason Pinder was told by Herbert Peart; Herbert Peart saw it
+  Thu 10.10  Jason Pinder: window on Rita Welburn: Jason Pinder was told by Darren Milner; Darren Milner was told by Rita Welburn; Rita Welburn was told by Brian Haigh; Brian Haigh was told by Herbert Peart; Herbert Peart saw it
+
+---- Left: Ron Kirby and Pauline Kitching. In his pocket: 13 pounds. Still owed: nothing. ----

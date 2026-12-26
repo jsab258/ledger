@@ -1,0 +1,9 @@
+// Which written talks happen at all, on sixty Wednesdays and on the sixty Thursdays after them; and which hours of the timetable are left.
+import { pair, D } from './pair.mjs'; import { KIND_NAMES } from '../../check/players.mjs'; import { begin } from '../../rules/evening.js';
+const A = {}, B = {}, HA = {}, HB = {}, OA = new Set(), OB = new Set(), LA = new Set(), LB = new Set(); const W = new Set(Object.values(D.words.lines).flat().map((l) => l.id)); let perA = 0, perB = 0, menuA = [0, 0], menuB = [0, 0];
+for (const k of KIND_NAMES) for (let s = 1; s <= 6; s++) { const { a, b, from } = pair(k, s); for (const d of begin(D, s, { opening: s % 3 }).state.due) HA[d.what] = 1; for (const d of from.state.due) HB[d.what] = 1;
+  for (const [L, T, G, M] of [[a.log, A, LA, menuA], [b.log, B, LB, menuB]]) for (const l of L) for (const o of l.out) { if (o.do === 'talk' && o.open) T[o.who + ' ' + o.mode] = (T[o.who + ' ' + o.mode] || 0) + 1; if (o.do === 'say' && W.has(o.line)) G.add(o.line); if (o.do === 'choices' && o.talk.length) { M[0]++; M[1] += o.talk.filter((x) => !x.hands && !x.leave).length; } } }
+const no = Object.keys(A).filter((x) => !B[x]);
+console.log('talks that happen on Wednesday', Object.keys(A).length, 'on Thursday', Object.keys(B).filter((x) => !x.endsWith(' head')).length, 'and heads', Object.keys(B).filter((x) => x.endsWith(' head')).length, '| never again:', no.join(', '));
+console.log('different written lines said on 60 Wednesdays', LA.size, 'on 60 Thursdays', LB.size, 'of them not heard on any Wednesday', [...LB].filter((x) => !LA.has(x)).length);
+console.log('hours: Wednesday', Object.keys(HA).length, 'Thursday', Object.keys(HB).length, 'gone:', Object.keys(HA).filter((x) => !HB[x]).join(', ')); console.log('things he can say at each turn', (menuA[1] / menuA[0]).toFixed(1), (menuB[1] / menuB[0]).toFixed(1));

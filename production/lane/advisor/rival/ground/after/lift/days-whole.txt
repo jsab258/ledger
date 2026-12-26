@@ -1,0 +1,103 @@
+pairs: 60
+Wed said: 4576
+Wed standin: 0
+Wed opened: 1265
+Wed silent: 0
+Wed mins: 0
+Thu: a line said again that may be: 208
+Thu: rests on a window, none broken: 124
+Thu said: 1883
+Thu standin: 152
+Thu opened: 677
+Thu silent: 0
+Thu mins: 0
+Wed faults: 0
+Thu: holds looked at: 5628
+men paid: 22
+entries with a cause: 167
+Thu moments: 2033
+Wed moments: 3381
+Thu: names a day: 8
+pauline left: 33
+window put in on Thursday: 34
+heads set: 33
+heads: faced or missed: 33
+ron left: 16
+Thu faults: 1
+
+talks (43)
+  99 x ron door
+  65 x pauline idle
+  58 x rita step
+  54 x sheila morning
+  47 x brenda ride
+  44 x pauline last
+  28 x haigh beat
+  23 x haigh glass
+  19 x haigh afternoon
+  18 x sheila idle
+  18 x ada door
+  17 x darren back
+  14 x rita boards
+  14 x ada morning
+
+heads an evening (3)
+  48 x no window 0
+  10 x no window 2
+  2 x no window 1
+
+end purse (4)
+  29 x 5 pounds
+  16 x 15 pounds
+  9 x 10 pounds
+  6 x 20 pounds
+
+speaks of it (11)
+  8 x ron.about.ada.1: Ada's sat at her glass.
+  7 x sheila.ask.watch.1: It's in Rita Welburn's window. I go round by the launderette now.
+  7 x brenda.ride.bye.1: I'll shut up for a bit. I will. Watch me.
+  2 x ada.after.open.4: I've been, and I've signed. He'd a very slow pencil.
+  2 x peart.hit.2: I've not got any more glasses.
+  1 x ada.tea.ask.today.2: Danny Cammack, at eleven, and off again by twenty-five past. He looked up at this window. He always does.
+  1 x ron.ask.watch.1: It's in Rita's window. ... I've seen it.
+  1 x danny.ask.want.1: That hook's bare, over the board. There used to be a key on it. I look at that every time I come in.
+  1 x ada.after.open.1: I've signed it. They read it back to me in a very flat voice. It was all correct.
+  1 x peart.hit.1: My glasses. Are they ... don't tread. Please don't tread.
+  1 x peart.door.deny.loses.3: Wasn't it? Oh. I'd my reading glasses on, of course I had, I'd the van returns out. A man, then. I'll only say a man.
+
+names a day (7)
+  2 x rita.boards.bye.4: I rang somebody last night. I don't ring him late as a rule. He'll look in.
+  1 x brenda.ride.story.want.5: You've been saying things on that rank. Darren's been round with it. 'Eighteen pounds by Friday.' I said, he never. I was told, he did. Did 
+  1 x sheila.morning.open.w1: Ada Vane sat in Mr Peart's back room last night, her telephone pulled out of the wall. She's seventy-eight. I've your tea here and I'd half 
+  1 x brenda.ride.story.want.5: You've been saying things on that rank. Pauline's been round with it. 'Eighteen pounds by Friday.' I said, he never. I was told, he did. Did
+  1 x darren.back.open.8: I'd that constable walk in on us last night, up at the lock-ups, in front of Danny. He says, Mr Nowak says it was you. I was sat there! I'd 
+  1 x ron.ticket.open.4: You said yours, boss. ... It were me put his watch in there. For his flowers. I ought to have said last night.
+  1 x rita.boards.open.23: You said it to me last night, so we needn't go through all that. It's still twelve pounds.
+
+heads (10)
+  9 x good: lean.no
+  6 x law: lean.no
+  5 x price: lean.no
+  3 x callout: lean.no
+  3 x price: missed
+  2 x good: missed
+  2 x law: missed
+  1 x price: no
+  1 x law: no
+  1 x callout: missed
+
+who (8)
+  9 x ada good
+  6 x danny price
+  6 x danny law
+  3 x rita price
+  3 x rita law
+  2 x rita callout
+  2 x rita good
+  2 x brenda callout
+
+wanted, and gone (1)
+  18 x pauline last
+
+faults (1)
+  1 x {"line":"brenda.idle.open.t9","claims":"k:threat","min":2152}
