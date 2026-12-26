@@ -1,0 +1,177 @@
+# What people on X show that closes a gap to Unreal 5.9 (read 26 December 2026, 13:01 to 13:20)
+
+## What changes the picture
+
+1. A three.js game already runs as a Windows program with ray traced light: BLITZWRECK (initcore) keeps its three.js code and adds a DirectX 12 renderer beside it. His own numbers: 100 pictures a second at 2560 x 1440, 250+ with invented in-between pictures, all on an RTX 5090. Not a radical rebuild: one hook in the scene pass, the rest is plumbing.
+2. AMD's FSR 4.1.2 runs on RX 6000 cards under DirectX 12 AND, since 28 October, Vulkan (KNOWN.md still says DirectX 12 only). AMD lists 2.46 ms on an RX 6700 XT at 2560 x 1440. A browser cannot load it; a program of our own can. This is the strongest single reason for leaving the browser window without going to Unreal.
+3. The ray tracing shown is NVIDIA work. The cleaning step it leans on (DLSS Ray Reconstruction) does not run on our card, and AMD's own version needs an RX 9000 (wccftech, link in table 8). No measurement on any AMD card was found. Do not plan on ray traced light for the RX 6700.
+4. ThreeRT (MIT engine, three.js scenes in a native program, ray tracing, FSR) lists RX 6000 and Windows. But initcore measured about 15 pictures a second on an RTX 5090 with its first version (14 November); a second version came on 18 December, and a user reported on 19 December that the Windows build never finished loading. Test it, do not build on it yet.
+5. Very fine geometry is no longer an Unreal monopoly: three.js itself took in a Nanite-like path (after our 0.187.0 or in it, sources differ). It helps dense solid things, less so leaves; people with bones are not in it yet.
+6. Crowds: an open three.js change draws 1,024 moving people in 7.0 ms instead of 29.3 ms (author's figure, machine not named). Twenty near and sixty in view is far below what others show; the open question is our quality of person, not the number.
+7. Light over a day without eight sets of pictures: Marco Fugaro works out beforehand how light travels, then changes the hour and switches each lamp live, 60 pictures a second on a MacBook. One room, still objects only, code not out. It fits our baked light trial better than any other find.
+8. Faces: good MetaHuman skin in three.js is shown by several people. Hair is the weak spot even for the best of them, though one shows moving hair at 60 a second on an M1.
+9. Still open everywhere: natural movement and two people touching. The one clear case of someone leaving three.js this week (to Unity) names sliding feet, a weapon that will not stay in the hand and the cloak. Leaving the browser fixes none of that for us.
+10. Nobody was found who shipped a large three.js game on Steam and wrote about it. Judged by X alone: a Windows program of our own around our three.js code looks possible, light and enlarging are answerable, movement and proof on an AMD card are not answered.
+
+## How to read the tables
+
+Everything comes from posts, their replies and a few pages opened from search. "Film only" means I read text and saw that a film was attached; I did not watch or play anything. Nothing was run. Most GitHub links in the posts were refused by the reading service and not found by search, so "code opened" appears nowhere: where a link to code exists, it says "code linked, not opened". Pages read through the service came as summaries, some from stored copies. Speeds are the makers' own unless marked.
+
+## 1. Crowds of moving people
+
+| Who and link | What is shown | Date | How checked | What it would mean for us | Doubts from the replies |
+|---|---|---|---|---|---|
+| AJSturrock, https://x.com/AJSturrock/status/2131851165814141438 ; summary by reactthreefiber, https://x.com/reactthreefiber/status/2132951360937066722 | A change offered to three.js itself (number 35693): people with bones drawn through the new fine-geometry path. 1,024 people, 29.3 ms down to 7.0 ms, with faces that move | 12 and 15 Dec | Author's benchmark, machine not named. Code linked, not opened | Sixty in view would be cheap if it is taken in and works with our MetaHumans. Watch the change; do not depend on it | Still open on 15 Dec: today bones skip the fine-geometry path and are drawn the ordinary way |
+| AJSturrock, https://x.com/AJSturrock/status/2132201070193508571 | One million marching soldiers in a browser; full models near, pictures far away; the graphics card sorts and animates | 13 Dec | Film only; no speed or machine given | The recipe (near model, far picture, sorting on the card) is right for sixty in view, ours is small beside it | Asked about memory: "completely flat", all of it set aside at the start. All soldiers are alike; ours are 119 different people |
+| Alex Goldring (SoftEngineer, engine "meep"), https://x.com/SoftEngineer/status/2132262029595431338 | Says his browser engine handles about 10,000 people with bones | 13 Dec | Claim in a reply, nothing shown | Direction only | None on this point |
+
+News since the field research: numbers are solved by several people. Nobody shows sixty different, well dressed, near-quality people. Our own sixteen MetaHumans at 60 a second remain the best evidence for our case.
+
+## 2. Light that bounces and changes over a town
+
+| Who and link | What is shown | Date | How checked | What it would mean for us | Doubts from the replies |
+|---|---|---|---|---|---|
+| Marco Fugaro, https://x.com/marco_fugaro/status/2130968685120483513 and article post https://x.com/marco_fugaro/status/2135718547955601702 | Light paths worked out beforehand in three.js; the hour of day and every lamp can still change, and the whole room answers | 10 and 23 Dec | Film; article with a breakdown of the frame linked, not opened (refused). 60 a second on his MacBook | Best match for a 24-hour day: could replace "six to eight pictures of the sky per street". Add it as a third way in the baked light trial | His own words: moving furniture means working it out again, some seconds; reflections are "cheap" probes with faults here and there; code "at some point". An interior, not a town |
+| Alex Goldring, https://x.com/SoftEngineer/status/2131650817778438402 | The Bistro street scene with bounced light and 127 moving lights, "240 FPS", WebGPU | 12 Dec | Playable link, not opened; machine not named | A street at night with many lamps is possible in WebGPU | None read. From his forum thread (https://discourse.threejs.org/t/shade-webgpu-graphics/66969?page=7 , read as a stored copy): baking 363,722 light points took about 14 s on an RTX 4090. The engine's package page (stored copy) says all rights reserved, so read for method only until its terms are clear |
+| oddjolt, https://x.com/oddjolt/status/2116616806995833109 | three.js r187 has its own light baker (Ben Houston); a game where moving a wall bakes the light again in about 0.8 s, "even on a phone" | 31 Oct | Playable on itch.io, not opened | We are on 0.187.0: baking may be possible without Blender, inside our own tool. Cheap to try | None read; the scene is small |
+| Ben Houston, https://x.com/benhouston3d/status/2122411091439583724 | A plan and articles to bring three.js to the quality of recent big engines: probes, baking, reflections, enlarging over time | 16 Nov | Post and replies read; articles not opened | The parts arrive in three.js one by one through 2027; we need not write all of them | Cody Bennett is unhappy with the flood of machine-written changes in three.js. Houston himself: incremental loading and hiding what is covered are missing too |
+| WrongNebula, https://x.com/WrongNebula/status/2125937329248551253 and https://x.com/WrongNebula/status/2123644701610045696 | Bounced light without baking, moving objects, mirrors, in plain WebGPU | 20 and 26 Nov | Demo linked, not opened | Only if measured by us | Makio64 tested another speed claim by the same account and calls the numbers "massively inflated" (https://x.com/makio64/status/2121867658060845472). Treat all its figures so |
+| Dimillian, Afterlight, https://x.com/Dimillian/status/2133924355809976440 | A browser game with its own light code, ported to Unreal 5.9 in a morning, then the lessons carried back to the browser | 18 Dec | Text and prompt; no numbers | A working order for us: use Unreal once as a teacher for the picture, then improve our own renderer. Needs Unreal on the PC for a day | "Which is faster now?" was asked and not answered. One reply warns about copyright if the model reads Unreal's source |
+
+Nothing found: a whole town with bounced light through 24 hours in a browser, measured. Radiance cascades: experiments and plans only, no game.
+
+## 3. Very fine geometry, and loading a large place
+
+| Who and link | What is shown | Date | How checked | What it would mean for us | Doubts from the replies |
+|---|---|---|---|---|---|
+| Dan Greenheck, https://x.com/dangreenheck/status/2116283720806105244 , https://x.com/dangreenheck/status/2116794119867527369 , https://x.com/dangreenheck/status/2117159035170381951 | three.js itself took in a Nanite-like path (change 35191); a demo of one billion triangles at 150 a second; his forest 60 per cent faster | 30 Oct to 2 Nov | Makers' figures, machine not named; demo linked, not opened | Brick, stone, carts, boats and cars could be finer without hand-made steps. Try with one of our fronts | His own: "still a bit slow", forests are not ideal for it. Posts disagree whether it is in r187 or only in r188; check in our copy |
+| Alex Goldring, https://x.com/SoftEngineer/status/2131950293139021826 | Epic's City Sample moved to a browser in about three days: 834,676 objects, bounced light, textures and geometry loaded as needed | 13 Dec | Playable link, not opened | The best proof that a city far bigger than our quarter can be loaded piece by piece on the web | He says: needs good hardware, about 1 GB before it starts, 89 GB on the server, some surfaces wrong. One user with an RTX 5080 could not get it right (Firefox, he guesses). No people or cars in it |
+| ericflo, https://x.com/ericflo/status/2129085785773338991 | A Nanite-like engine in WebGPU, made with Gemini 4 Neon; Apache-2.0 according to reactthreefiber | 5 Dec, news 23 Dec | Code and demo linked, not opened | Open code to learn from | None read |
+| apekshik, https://x.com/apekshik/status/2122041787984613476 | The same idea for three.js | 15 Nov | Code linked, not opened | As above | None read |
+| Marco Fugaro against Adriaan, https://x.com/marco_fugaro/status/2136148404715548779 | An argument: Fugaro finds it works only on strong machines until browsers offer more | 24 Dec | Replies read | Our one target card is strong enough to try; do not promise it for weak PCs | Chrome has since brought one missing piece (64-bit atomics, https://x.com/miketuritzin/status/2133012182673842249 , 16 Dec) |
+| Adriaan, https://x.com/Adriaaaaaaaaanz/status/2125939038691733874 | Asks how others load geometry fast; browser storage is "still quite slow" | 26 Nov | One man's words | In a program of our own files are read straight from disk | No answer came |
+
+First sight of a thing: a three.js forum test (https://discourse.threejs.org/t/webgpurenderer-2x-slower-cpu-and-5-10x-slower-first-frame-than-webglrenderer-on-many-mesh-scenes-r183-same-on-both-backends/91904 ; r183, May, RTX 4090 laptop, 4,000 objects; read) has the newer WebGPU renderer at 9.7 ms of processor time against 4.5 ms for the old one, and 167 against 32 ms for the first picture. No maintainer answered there, and I found no later measurement. So moving to the new renderer for its features may cost us speed with many separate objects: measure before switching.
+
+## 4. Shadows, mirrors, wet ground
+
+| Who and link | What is shown | Date | How checked | What it would mean for us | Doubts from the replies |
+|---|---|---|---|---|---|
+| pushmatrix (Shopify), https://x.com/pushmatrix/status/2128134410180448618 | A finished browser skating game with virtual shadow maps (only the shadow tiles the camera needs), "4K 120fps", under 20 MB; three months, hand-made models | 2 Dec | Released game; thread read, not played; machine not named | Sharp shadows near and far without Unreal, from a shipped game. The thread explains the method: worth reading whole | Drawn look, not realistic; ordinary cascades were too dear for phones |
+| Alex Goldring, https://x.com/SoftEngineer/status/2133825785580388690 | Virtual shadow maps with fine geometry and lit haze | 18 Dec | Playable link, not opened | Same method in a realistic scene | None read |
+| initcore, https://x.com/initcore/status/2134044806984933466 | A diner at night in the rain: neon on wet asphalt, ray traced | 18 Dec | Film only, RTX 5090 | Shows the goal for our wet night street | His hardest fault was flicker of neon, fire and wet asphalt. Relies on NVIDIA's cleaning step |
+| Dan Greenheck, https://x.com/dangreenheck/status/2135278634814345317 | Manhattan with his own WebGPU renderer by Opus 5.6: traced reflections on walls and wet ground, baked light; 50 to 60 a second | 22 Dec | Film only, machine not named; engine to be opened later | Traced reflections in a plain browser page, by the same model we use. Follow for the code | "Can you walk into buildings?" "He wants it all!" So no rooms yet |
+
+Nothing found: a good live mirror in a room, in the browser, with people in it.
+
+## 5. Skin, hair, eyes
+
+| Who and link | What is shown | Date | How checked | What it would mean for us | Doubts from the replies |
+|---|---|---|---|---|---|
+| ptb_games (Pavel), https://x.com/ptb_games/status/2128087661349085476 | A MetaHuman in three.js with his own skin, light and face movement; says it beats the stock Unreal look | 2 Dec | Film only; runs on his machine, not published | The skin gap can be closed with shader work. "Putting a MetaHuman on the web is the easy part now"; the skin was the tricky part | "Where the groom though" (Matt Workman). He himself: stock hair is "still nowhere near realistic to me" |
+| ptb_games, https://x.com/ptb_games/status/2132557518861631700 | Mesh2Hair: turns the solid hair of a made figure into single strands, also moustaches | 14 Dec | Code linked, not opened, terms not read | Of use only for heads that did not come with strands | None read |
+| nybobs, https://x.com/nybobs/status/2135458767018070494 | Moving hair on MetaHumans in three.js, 60 a second on a 16 GB M1 MacBook Pro; written by Astra 6.3 | 22 Dec | Film only; no code | The best sign that live strands are affordable: M1 is weaker than our card. One head, not twenty | How the hair shades itself was asked, not answered |
+| pveerina, https://x.com/pveerina/status/2135850402503651509 | A human renderer in the browser that "Claude thinks" is getting near MetaHuman | 23 Dec | Film only; replies not read | Watch | The judge is the maker's own model |
+
+Nothing found: eyes as a subject of their own; a speaking, well lit MetaHuman face in a playable browser game. Humanoit is already in the field research; Mesh2Hair and the hair by nybobs are the news.
+
+## 6. Cloth that moves live
+
+| Who and link | What is shown | Date | How checked | What it would mean for us | Doubts from the replies |
+|---|---|---|---|---|---|
+| dextune on Open Cloth Sim, https://x.com/dextune/status/2135691914405937289 | A library for game figures with bones: finds what is held and where the body touches, moves cloth by few control points instead of every triangle; has a three.js part | 23 Dec | Post only; project page not found by search | The nearest to our need: a coat tail or skirt on a walking person at low cost. First thing to look up on the PC | None read |
+| XAFODIAN, https://x.com/XAFODIAN/status/2129444346395021759 and https://x.com/XAFODIAN/status/2129835044369846732 | Runway clothes with 62,000 moving points and cloth that does not pass through itself; then the same walk with NVIDIA's learned solver (NeDO) | 6 and 7 Dec | Film; says it is live in the browser; machine and speed not named | One figure at full quality is possible live; twenty are not shown | The bodies are invisible: contact with a visible body is exactly what one cannot judge |
+| WebGL_WebGPU on NeDO, https://x.com/WebGL_WebGPU/status/2133926981666283705 ; WrongNebula's small version, https://x.com/WrongNebula/status/2129961731015553343 | A learned solver that stops cloth passing through itself; a three.js port by scottstts | 7 and 18 Dec | Posts only | Could repair pushed-through cloth near the camera | The small version comes from the account whose other figures were called inflated |
+| dextune on Blender-Kimodo-NeDO, https://x.com/dextune/status/2134529236614484425 | Movement from Kimodo drives cloth in Blender and saves the result | 20 Dec | Post only | Baked cloth for set movements (walk, sit, fall), nothing to work out in play | None read |
+
+Nothing found: a thick coat over a jacket on a man, live, in a browser; any figure for an AMD card.
+
+## 7. Movement, and two people touching
+
+| Who and link | What is shown | Date | How checked | What it would mean for us | Doubts from the replies |
+|---|---|---|---|---|---|
+| MotionBricks in browsers: monoradio102, https://x.com/monoradio102/status/2116102225705730249 ; victormustar, https://x.com/victormustar/status/2116150515763646907 | Movement made live from the keys; "weirdly lifelike" | 28 to 30 Oct | Playable pages, not opened. The ports were already known to us; news from the model page (https://huggingface.co/nvidia/motionbricks , read): the weights may be used commercially, code Apache 2.0, but the sample movements only for testing | Terms no longer stand in the way. Speed on our card remains the open test | megyo9 (https://x.com/megyo9/status/2116318990847070656): about 100 ms a go, results "too simplistic", often little different from ordinary blending |
+| swapp19902, https://x.com/swapp19902/status/2136563828691464599 | A wrestling game in three.js: suplex, body slam, punches, taken from AI films, built with Claude Code | 25 Dec | Film only | The only find with two bodies in contact in the browser. The way (a film of two people, then movement for both) could serve hand over, push and hold | No replies read; whether hands really hold is not known |
+| naurk_dev, https://x.com/naurk_dev/status/2123918034087690535 | Motion matching beside an ordinary state machine, same clips, playable in the browser (Godot) | 20 Nov | Playable on itch.io, not opened | A page he can try himself to see whether the method is worth it | The open question of the post is which feels better |
+
+Nothing found: motion matching inside three.js; two people in contact worked out live; Kimodo used in a browser game. The physics walker of eichiyorozu gave no news.
+
+## 8. Enlarging the picture and ray tracing outside Unreal
+
+| Who and link | What is shown | Date | How checked | What it would mean for us | Doubts |
+|---|---|---|---|---|---|
+| AMD FSR 4.1.2, https://gpuopen.com/manuals/fsr_sdk/techniques/super-resolution-ml/ (page read); posts: No Man's Sky, https://x.com/Griff_/status/2125671789724381667 | Learned enlarging for RX 9000, 7000 and 6000, DirectX 12 and Vulkan; a shipped Vulkan game with its own engine took it in within a month | 28 Oct, 25 Nov | AMD's table: RX 6700 XT at 2560 x 1440 2.46 ms; RX 6900 XT at 3840 x 2160 3.19 ms (its fastest setting) | Ours has 34 per cent more points and the plain 6700 is slower: my guess is 3.5 to 4 ms at 3440 x 1440, out of 16.7. Must be measured. It needs from our renderer: movement of every point, depth, a small shake of the camera. Whether our three.js build can hand these over is to be checked | Comes as AMD's signed files with its own terms; not possible inside a browser. Invented in-between pictures on RX 6000: not stated. AMD's cleaning step for traced light is limited to RX 9000 (https://wccftech.com/amd-releases-fsr-sdk-2-4-with-fsr-4-1-2-support-for-radeon-rx-6000-gpus-ryzen-apus-vulkan-support-and-improved-frame-pacing , read) |
+| initcore, BLITZWRECK, https://x.com/initcore/status/2134034655511032202 , https://x.com/initcore/status/2132707865848873029 , https://x.com/initcore/status/2136553643243601945 | Same three.js code in browser, iPhone and Windows. On Windows WebGL calls run through NativeScript Canvas on DirectX 11; a DirectX 12 renderer on the same card adds shadows, reflections, bounced light | 15 to 25 Dec | Films, devlog linked but not opened; playtest sign-up open. RTX 5090: 100 a second at 2560 x 1440; about 6 GB of graphics memory | The middle way in the flesh, by one man with agents. For us the same bridge could carry FSR 4.1.2 instead of DLSS | No page on top, so the whole on-screen display had to be built again in 3D. Flicker took longest. Nothing on AMD |
+| ThreeRT (Meshy), https://x.com/ThreeRT3D/status/2134642529807303011 , https://x.com/ThreeRT3D/status/2136454825244266976 ; page read: https://tympanus.net/codrops/discover/threert/ | Runs three.js scenes in a native program with traced light; the new version is an addition to the three.js WebGPU renderer and works with r188 | 13 Nov to 25 Dec | Codrops lists Windows with DirectX 12, RX 6000 and later, FSR. Makers' figures: 15.5 ms at 1280 x 720 on an M3 Max; films on an RTX 5070 | MIT engine, so usable. As a ready app it gives game code no network and no files: no live talk, no saves. We would have to build our own program from it | initcore, 14 Nov: about 15 a second on an RTX 5090 in a simple scene, "not ready for us yet" (https://x.com/initcore/status/2121711249205649702). 19 Dec: Windows version never finished loading for one user; the makers answered that a fix was coming |
+| MegaBrowser (ptb_games), https://x.com/ptb_games/status/2134702033747771481 | A browser of his own for games: neural rendering in any web game, ray tracing, less memory than Chrome; wants "play on the web, ship to Steam" | 20 Dec | First public alpha, Windows, open code, not opened. 1 ms at 1920 x 1080 on an RTX 4080 | The idea counts: a browser we ship ourselves can have what Chrome lacks. This one is for NVIDIA | Softonic: heavy ghosting, flicker, displays out of place. Weights not included; the maker points to files in another NVIDIA project |
+| CastellanoWorks, https://x.com/CastellanoWorks/status/2110784317475504505 | Path tracing in a browser, 1.6 billion triangles, people with bones, own cleaning step | 15 Oct | Film only, M1 Pro; no speed given, not published | Too early | Someone asked on 28 Nov why it has gone quiet; no answer seen |
+
+Nothing found: hardware ray tracing in ordinary WebGPU in Chrome; every case uses a changed browser or a native program.
+
+## 9. People whose AI wrote its own engine
+
+| Who and link | What came out | Date | How checked | What it would mean for us | Doubts from the replies |
+|---|---|---|---|---|---|
+| SamGCoder, https://x.com/SamGCoder/status/2136663554896101588 | A winter wood by a river, path traced, Rust and Vulkan, with Opus 5.6; the project is called EnglandRPG. Four hours for the scene, weeks for the engine before it | 26 Dec | Film; code linked, not opened; speed and machine not given | Shows how far our model gets in a native renderer. A landscape: no people, houses or traffic | Floating leaves, water cutting into the bank, bent branches too regular |
+| SeanPinnock, Talos, https://x.com/SeanPinnock/status/2132888284900606079 | An engine in Rust made for agents: same input gives same result, runs without a picture for tests, game code in TypeScript | 15 Dec | Film, 1.25 million views; waiting list only, not open | Two ideas to copy whoever wins: exact replay of a fault, and many games run at once without drawing. Not something to build on | "Launch" meant a waiting list. "Not open source?" asked many times without an answer I saw. DoctorGester: the flaws of its traced light show in the first clip |
+| spawn, https://x.com/spawn/status/2128976985389240367 | An engine made in 50 days with about 2 million dollars of tokens | 4 Dec | Their word | The price of a general engine. We need only what one game needs | Replies not read |
+| ethanplusai, https://x.com/ethanplusai/status/2135755670200762853 | Snowboarding game, own engine in C++ and Metal, by Astra 6.3 and Opus 5.6 | 23 Dec | Film only; Mac only | Two models checking each other is the method | Replies not read |
+| simonsvnt, https://x.com/simonsvnt/status/2133695543100772649 | A medieval village in the browser without three.js, 100+ hours, one or two agents | 17 Dec | Film; playable claimed, not opened | Closest in kind to our quarter, still in the browser | Replies not read |
+
+Pattern: landscapes, vehicles and single rooms. No own engine was found with a street of believable people, talk and saves. Several run on Macs only.
+
+## 10. People who changed over, and why
+
+| Who and link | From and to | Date | Reason | For us |
+|---|---|---|---|---|
+| nicky_tengku, https://x.com/nicky_tengku/status/2136735648300269624 | three.js to Unity, after 20 minutes of game | 26 Dec | Sliding feet first, then weapons that would not stay in the hand, then the cloak; ready tools for movement, light and porting; "building my game", not tools. The move itself took one full day | The clearest warning: movement and touch, not light. Unity already held a finished movement pipeline from another game. Several replies agree; one says Godot is not ready either |
+| Multi_Serio_Ai, https://x.com/Multi_Serio_Ai/status/2136656393088442525 | Tells everyone to use Unity or Unreal instead of three.js | 26 Dec | FSR and DLSS can be added with one line of request | 49,000 views, no project behind it. The point about enlarging is right and is answered in 8 |
+| BrakesAreDLC, https://x.com/BrakesAreDLC/status/2133678946722181127 | three.js to Unreal, day 2 | 17 Dec | Not said; thread not opened | Film only |
+| Dimillian, see 2 | Browser to Unreal and back | 18 Dec | To learn what the picture lacked | The only one who came back, and he says the browser version gained from it |
+| initcore, https://x.com/initcore/status/2133946572434186254 | Stayed with three.js, added a small native program | 18 Dec | One set of code for web, phone and Windows | See 8 |
+
+Nothing found: a finished game moved from Unreal to three.js or an own engine for good.
+
+## 11. three.js and web games on Steam
+
+| Who and link | What is shown | Date | How checked | For us |
+|---|---|---|---|---|
+| iamarkdev (Far World), https://x.com/iamarkdev/status/2130782390377431073 | three.js unchanged on top of a replaced graphics layer, packed as a program for Windows, Mac, Linux and phones; frame times "50%+" shorter in some cases; MIT "soon" | 9 Dec | Claim; used in their own phone app; code not out | If it appears it saves us weeks. The gain is measured against web views in phone apps, not against Chrome on a PC. No web page on top of the game |
+| initcore, BLITZWRECK, https://x.com/initcore/status/2134858937719775412 | Playtest sign-up open, Windows program with ray tracing | 21 Dec | Not released | Follow: he will meet our troubles first |
+| Fernando_Her85, https://x.com/Fernando_Her85/status/2131406633339088999 | three.js and React game at 68 a second on a Steam Deck | 11 Dec | His word | Small machine is enough for a small game |
+| chris_bgp, https://x.com/chris_bgp/status/2120784225267843479 | Recommends three.js in Electron on Steam as a business | 12 Nov | Opinion | No experience behind it in the post |
+
+Nothing found: a released, large three.js game on Steam with a report on crashes, overlay, controllers or saves. The search brought opinions, automatic answers and launch films. One passing remark warns of trouble near 4 GB, without a case (https://x.com/MisterPissFist/status/2136321981297676613).
+
+## The three smallest tests that follow from this
+
+1. FSR 4.1.2 on his card at 3440 x 1440, with AMD's own sample or a small program fed with frames from our game. Pass: under 4 ms and people's edges clean while walking.
+2. ThreeRT's newest Windows build with one of our street pieces on the RX 6700. Pass: starts, 60 a second at 1920 x 1080 with light on. A fail costs an hour and closes the question for now. It means installing a program from outside: his yes first.
+3. In the baked light trial, a third way after Fugaro: the light paths of twenty metres of street worked out once, then the hour and the lamps changed live. Judge with the other two.
+
+## Ten people worth following for this question
+
+1. initcore: our middle way, a few months ahead
+2. ThreeRT3D: native three.js with traced light
+3. SoftEngineer (Alex Goldring): city, geometry, shadows and light in WebGPU
+4. marco_fugaro: light that is worked out beforehand and still changes
+5. benhouston3d: what arrives in three.js itself
+6. dangreenheck: own WebGPU renderer with Opus 5.6, tests new three.js parts honestly
+7. AJSturrock: people with bones in the fine-geometry path
+8. ptb_games: MetaHuman skin in three.js, a browser of his own
+9. SamGCoder: Rust and Vulkan with Opus 5.6
+10. iamarkdev: packing three.js games as programs
+
+Also makio64, because he measures other people's claims.
+
+## Searches that brought nothing or little
+
+- AMD or Radeon together with ThreeRT or MegaBrowser: no measurement.
+- FSR 4 together with WebGPU, three.js, wgpu or Bevy: nothing; only finished games and AMD news.
+- "two characters", handshake, grapple, active ragdoll, foot sliding with three.js: only wrestling games.
+- Wet asphalt, puddles, screen space reflections, planar reflection: the first search came back empty, a second with simpler words gave racing games and the Shopify thread.
+- Stutter, shader compile, memory leak, world streaming: tools for smaller textures, no account of standstills in a real game.
+- Steam with Electron or Tauri: no finished game.
+- Search engine for Open Cloth Sim, the BLITZWRECK devlog, Fugaro's article, Goldring's Bistro code, EnglandRPG and MegaBrowser's code: not found, so not opened. The session that can read GitHub should open them.
+
+How it was read: about 30 pages of X in one tab of its own (closed at the end; one empty tab of the tool's window was left open) and about 30 searches and pages elsewhere, 20 minutes. Nothing liked, followed, posted, signed in or downloaded. Advertising threads ("20 repos", "goldmine") were left out.
