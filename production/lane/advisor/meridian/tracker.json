@@ -1,8 +1,17 @@
 {
  "shape": 2,
- "updated": "2026-12-27T12:19+01:00",
+ "updated": "2026-12-27T12:26+01:00",
  "headline": "The experiments come first. When they are done, the plan is thought through again with what they have shown. The night can be played meanwhile.",
  "jobs": [
+  {
+   "where": "pc",
+   "state": "running",
+   "steps": [],
+   "name": "Room on drive C",
+   "what": "Measures the whole drive, deletes our own dead films, copies and models, and adds a small daily size check.",
+   "at": "2026-12-27T12:26",
+   "news": "12:24: 23.6 GB free at the start."
+  },
   {
    "where": "cloud",
    "state": "paused",
