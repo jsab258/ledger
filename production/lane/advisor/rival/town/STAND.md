@@ -10,9 +10,9 @@ Five changes and one small one, each behind its own switch in `rules/on.js`: `jo
 | The old town kept to the letter | `check/old.txt` holds the fingerprints of 100 old lives; `node check/old.mjs` compares (never write that file again) |
 | One command that measures, old beside new | `node check/five.mjs [workers = 8] [seeds = 20] [style ...]` |
 | Playing by hand | `play/hand.mjs` with `play/say.mjs` and `data/hand.json`; `node check/hand.mjs [lives] [days] [kind to show]` plays it by lot and looks for holes in the texts |
-| 1 Fewer and bigger jobs (`jobs`) | next |
-| 2 The law finishes (`court`) | to do |
-| 3 The honest Frank (`honest`) | to do |
+| 1 Fewer and bigger jobs (`jobs`) | stands: `rules/big.js`, `data/big.json`. Small thefts 60 -> 29 a life; an ordinary Frank prepares 1 job a week for two days or more; 4.2 of 10 are done; it fails at every step; whoever was asked, looked at or met knows of it |
+| 2 The law finishes (`court`) | stands: `rules/court.js`, `data/bench.json`, hooks in `law.js`. Of ten arrests 7 end before the bench (before: 1.6), 5.4 with all four: a date he was told, somebody who speaks for or against him, a sentence that changes his weeks |
+| 3 The honest Frank (`honest`) | next |
 | 4 Somebody to lose (`lose`) | to do |
 | 5 Answers that count (`answers`) | to do |
 | No kind of matter more than twice a week (`repeats`) | to do |

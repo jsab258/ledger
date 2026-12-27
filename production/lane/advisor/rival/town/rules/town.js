@@ -39,7 +39,7 @@ export const wayOf = (ask, o) => (ask.kind === 'free' ? `${o.do}:${o.a?.id ?? o.
 // what he has tried of his own accord he does not try again the same half day; only the round of the day comes back at once
 const ROUND = new Set(['fares.work', 'heads.keep', 'life.wait', 'life.sleep', 'life.eat', 'things.fence']);
 const tried = (W, id) => { const c = W.choices; for (let i = c.length - 1; i >= 0 && W.now - c[i][0] < 480; i--) if (c[i][1] === 'free' && c[i][2] === id) return true; return false; };
-export function offers(W, D) { const l = []; for (const f of OFFERS) for (const o of f(W, D)) if (ROUND.has(o.do) || !tried(W, o.id)) l.push(o); return l; }
+export function offers(W, D) { const l = []; for (const f of OFFERS) for (const o of f(W, D)) if (ROUND.has(o.do) || !tried(W, o.id)) l.push(o); return W.shade?.(W, D, l) ?? l; }
 const react = (W, D) => { for (const m of EXTRA) if (m.heard) for (const [p, d] of W.freshNow) m.heard(W, D, p, d); };
 function settleFresh(W, D) { let k = 0; while (W.fresh.length && k++ < 20) { Object.defineProperty(W, 'freshNow', { value: Mem.takeFresh(W), enumerable: false, configurable: true }); react(W, D); } }
 // the town runs on by itself up to a minute while he is somewhere it cannot reach; what is held back is not acted on until later

@@ -1,0 +1,5 @@
+{ "why": "The bench (switch: court). When it sits, how sure a table must be for a charge, what a witness weighs, and what the sentences are. The rules are in rules/court.js.",
+  "days": [1, 3], "hour": 600, "least": 2, "charge": 0.3, "brief": 0.36, "other": 0.3, "story": 0.4,
+  "base": 0.2, "present": 0.62, "absent": 0.3, "find": 0.26, "word": 0.45, "worth": 0.09, "alibi": 0.32, "solicitor": 0.14, "solicitor_pence": 6000,
+  "dares": 0.42, "comes": 0.62, "work_days": [2, 5], "work_from": 540, "work_mins": 240, "work_places": ["market_pitches", "landing", "dock", "chapel", "allotments"],
+  "ten": 1320, "knocks": 0.45, "bound_pence": 10000, "bound_days": 28, "ban_days": 10, "comp_most": 16000, "comp_weeks": 4, "fines": [0, 3000, 6000, 12000] }
