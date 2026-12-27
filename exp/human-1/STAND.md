@@ -224,3 +224,5 @@ Stills passed with both; the best so far. Looking about: "nothing wrong" once; t
 | our Ron near | 16 | 14 |
 
 Stills passed with both; the best round of all. Turn: "nothing wrong" once; the other judge missed a tendon in the neck (no ordinary viewer would notice). Blink: the upper lids slide a little past the lower ones (no ordinary viewer would notice, both). Looking about: in one moment the lids still hang half shut while the eyes already look up (few would notice). Speech: moustache and cheeks barely stir, the upper teeth hang there like pegs, the chin drops too little; an ordinary viewer would notice (both). So conditions one and two are met in every round, the third is not.
+
+**The page, last build, tried in a browser without a graphics card (07:40 to 07:52):** starts by itself, dragging walks round him, the distance goes to half a metre, the button goes through the three lights, "Speak" starts the 5.7 seconds of sound and he moves his lips; it also holds on an upright phone screen. Not tried: a real graphics card, so the milliseconds on the owner's PC are unknown (here a picture takes two to four seconds).
