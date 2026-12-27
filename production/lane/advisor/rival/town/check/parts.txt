@@ -11,7 +11,7 @@
 1.1.7 deeds.case crowd.stands memory.stoodthere | whether he sits, smokes or leans is not told apart
 1.1.8 contest.vault
 FIT-G4 me.walk
-1.2.1 - how a car answers the wheel is hands and picture; here a drive costs its minutes by road (me.drive)
+1.2.1 cars.brakes | how the wheel answers is hands and picture; here his speed, the wet and how tired he is decide whether he stops in time
 1.2.2 - a camera; there is no picture here
 1.2.3 cars.getin cars.nodoor | only when somebody runs after him; else it takes no minute of its own
 1.2.4 firm.offroad contest.wreck firm.mended life.nods

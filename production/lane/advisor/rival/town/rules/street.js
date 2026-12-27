@@ -51,7 +51,7 @@ export const RUN = {
     for (const k of h) { W.street.had['p|' + k.d] = W.now; const l = D.ids.filter((q) => q !== p && alive(W, q) && !where(W, D, q).kept && D.people[q].temper.law >= 0.3 && !M.has(W, q, k.d)).sort((x, y) => chance(W, `reads|${k.d}|${x}`) - chance(W, `reads|${k.d}|${y}`)).slice(0, 9); for (const q of l) M.learn(W, D, q, { d: k.d, how: 'read', from: p, at: null, sure: 0.45, who: named(k.d) ? 4 : 0, hop: 1, e }); if (!M.has(W, me, k.d)) M.learn(W, D, me, { d: k.d, how: 'read', from: p, at: null, sure: 0.5, who: named(k.d) ? 4 : 0, hop: 1, e }); use(W, 'street.readers'); }
   },
 };
-export const WIRE = { standing: (W, s) => { W.street.weekly.push(s); use(W, 'street.standing'); } };
+export const WIRE = { hoursQuiet: (W) => quiet(W), standing: (W, s) => { W.street.weekly.push(s); use(W, 'street.standing'); } };
 export const ANSWER = {
   street: (W, D, ask, o, b) => { const c = D.street.kinds[D.street.choices[o.id]]; S.carry(W, D, { r: 'street.choice', k: 'street', id: ask.a.h, row: c, n: { h: ask.a.h, did: o.id }, who: ask.a.who, at: ask.at, b: [ask.a.e, b], mins: c.f.mins ?? 2 }); use(W, 'street.' + D.street.choices[o.id]); },
   side: (W, D, ask, o, b) => { const s = ask.a.s, c = D.street.side[s].e[o.a.i], e = S.carry(W, D, { r: 'street.sideends', k: 'side', id: s, row: c, n: { s, did: o.a.i }, who: ask.a.who, at: ask.at, b: [ask.a.e, b], mins: c.mins ?? 6 }); for (const f of D.side.find((q) => q.id === s).ends[o.a.i].sets ?? []) S.setFlag(W, f, true, e); },

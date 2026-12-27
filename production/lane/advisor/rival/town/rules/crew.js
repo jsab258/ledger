@@ -37,8 +37,8 @@ function errandsFor(W, D) {
   const foe = (W.foes?.(W, D) ?? []).filter((p) => !D.roles.officers.includes(p) && free(W, D, p))[0]; if (foe) add('hurt', strong, { on: foe, gain: 200 });
   const spots = D.n.stores.concat(Object.keys(D.till)).filter((q) => !W.me.cased[q] && D.place[q] && !D.place[q].off); if (spots.length) add('plan', quiet, { at: pick(spots, `${W.seed}|plan|${day}`) });
   if (Object.values(W.things).some((t) => !t.gone && t.by === me) && (foe || W.law.stage)) { const on = foe ?? rivalMan(W, D, day); if (on) add('frame', quiet, { on }); }
-  const wit = Object.values(W.dues).filter((d) => !d.by && d.what === 'statement' && W.deeds[d.a.d].by === me && d.at > W.now + 60).map((d) => d.who)[0] ?? D.ids.find((p) => !his(W, D, p) && alive(W, p) && !D.roles.officers.includes(p) && (W.holds[p] ?? []).some((h) => h.who >= 3 && !h.hush && W.deeds[h.d].by === me && W.deeds[h.d].sev >= 0.5 && W.now - W.deeds[h.d].m < 3 * DAY)); if (wit) add('lean on', tough, { on: wit, gain: 300 });
-  const body = Object.keys(W.dead).find((p) => W.dead[p].by === me && !W.dead[p].moved && !W.dead[p].found); if (body) add('move the body of', quiet, { on: body, gain: 600 });
+  const wit = Object.values(W.dues).filter((d) => !d.by && d.what === 'statement' && W.deeds[d.a.d].by === me && d.at > W.now + 60).map((d) => d.who)[0] ?? D.ids.find((p) => !his(W, D, p) && alive(W, p) && !D.roles.officers.includes(p) && (W.holds[p] ?? []).some((h) => h.who >= 3 && !h.hush && W.deeds[h.d].by === me && W.deeds[h.d].sev >= 0.5 && W.now - W.deeds[h.d].m < 3 * DAY)); if (wit) add('lean on', tough, { on: wit, gain: 1500 });
+  const body = Object.keys(W.dead).find((p) => W.dead[p].by === me && !W.dead[p].moved && !W.dead[p].found); if (body) add('move the body of', quiet, { on: body, gain: 3000 });
   const bad = Object.keys(W.crew.men).find((p) => W.crew.men[p].skim && p !== strong); if (bad) add('dock', strong, { on: bad });
   const f = W.warring?.(W, D); if (f) add('hit', strong, { at: f.base, on: f.head });
   if (W.law.stage >= 1 && W.law.reports.some((r) => r.by === me)) add('vouch', quiet, { on: D.roles.detective, gain: 300 });
