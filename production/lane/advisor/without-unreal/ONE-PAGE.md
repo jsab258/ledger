@@ -7,17 +7,17 @@
 - Sixty wooden figures walk our pavements; feet hardly slide, most step aside.
 - A small street of ours ran outside the browser. AMD's program for enlarging pictures worked on it, in its older version.
 
-**What speaks for Unreal?** On paper it is faster on your card than our browser window and needs a quarter less work: 25 to 40 weeks for one session, ours 33 to 54. Ours may match that speed as its own Windows program with AMD's enlarger: 36 to 61 weeks.
+**What speaks for Unreal?** On paper it beats our browser window on your card and needs a quarter less work: 25 to 40 weeks for one session, ours 33 to 54. Ours may match that speed as its own Windows program with AMD's enlarger: 36 to 61 weeks.
 
-**Why not change now?** Two to three months pass until your whole quarter stands there again. People who hand each other something are missing there too. This is a judgement about risk, not a proof. The "backyard" owes, we judge, three quarters of its beauty to photographs and patience; we can use both.
+**Why not change now?** Two to three months pass until your quarter stands there again. People who hand each other something are missing there too. This is a judgement about risk, not a proof. The "backyard" owes, we judge, three quarters of its beauty to photographs and patience; we can use both.
 
 **What is still open**
 1. Many people near you: too slow today. A cure worked with plain figures.
 2. People who touch.
 3. Hair close by costs too much.
-4. The first start takes four and a half minutes.
+4. First start: four and a half minutes; one Unreal game needs seconds.
 5. Guns, stairs, 119 different faces: not built yet.
-6. We found nobody who has made such a town alone.
+6. We found nobody who made such a town alone.
 
 **Five tests on your PC, in order**
 1. *Tomorrow:* sixty people at once. What is too slow, graphics card or processor?

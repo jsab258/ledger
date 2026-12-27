@@ -40,7 +40,7 @@
 | A shop window | the street in it, not every passer-by | the same, later perhaps all | everybody, when traced rays are on; holding them ready alone cost 3.6 ms at 1280 x 720, the mirrors themselves were never timed [M6] |
 | Hair close by | good, dear | good and cheap later (single hairs by compute, as Indiana Jones does [60]) | good, dear for near heads [59] |
 | Walking, touching, falling | our recordings, our touches | the same | Epic's clips for walking, climbing, shoving and getting up, if Epic allows it [46]; handing over, holding, clothes are our work there too |
-| First start | under 40 s hoped for, 268 today | the same at first; ordinary ANGLE refuses finished shaders on another card (`notes/F`, part 3) | under a minute by Epic [31]; seconds where finished shaders are shipped, for buyers on Steam only by way of the Xbox app [32] |
+| First start | under 40 s hoped for, 268 today | the same at first; ordinary ANGLE refuses finished shaders on another card (`notes/F`, part 3) | under a minute by Epic [31]; a few seconds in Mafia: The Old Country, and no such standstills while one plays [113]; seconds too where finished shaders are shipped, for buyers on Steam only by way of the Xbox app [32] |
 | Overlay, achievements | with Electron yes | yes | yes |
 
 ## Risks
@@ -51,7 +51,7 @@
 
 **3. Unreal.** (a) Two to three and a half months until the whole quarter stands there again; one street could be judged after days. (b) His card: high settings hold 60 on our 48 m street with a few people and the voice, drawn small; at full size the title screen took 15.1 ms [M6]; with top settings big Unreal games run at 30 to 44 a second at 2560 x 1440 on the bigger sister of his card, measured mostly in woods, while Fortnite at High reaches 95 [2, 32]. (c) "Allows usage with AI: No" on the walking clips; the question to Epic is three days old [46]. (d) What works in the editor may fail in the finished game: an AI-built New York could not be packaged at all (`notes/E`). (e) Our own history, above.
 
-**Fair to Unreal.** Towns with people have shipped on Unreal and on big studios' own engines (general knowledge, not looked up today); we found none on three.js. It has lamps, clean edges, mirrors, its own enlarger, traffic and a picture size that follows the load on the first day. If AMD's file failed us, Unreal would still have its own method. For a small, slow, beautiful game on strong cards it would be the better answer. Our own numbers are from 5.8; **5.9 is untested here.**
+**Fair to Unreal.** Towns with people have shipped on Unreal (Mafia: The Old Country runs on 5.4 [113]) and on big studios' own engines (Assassin's Creed Shadows [3]); that both hold towns with people is general knowledge, the pages speak only of the picture. We found none on three.js. It has lamps, clean edges, mirrors, its own enlarger, traffic and a picture size that follows the load on the first day. If AMD's file failed us, Unreal would still have its own method. For a small, slow, beautiful game on strong cards it would be the better answer. Our own numbers are from 5.8; **5.9 is untested here.**
 
 ## The steps, and what would change the recommendation
 

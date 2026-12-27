@@ -4,7 +4,7 @@
 
 | Part | Stand |
 |---|---|
-| GAPS.md | 61 gaps, one row each with what the best would be and a test with a pass line, 112 sources; the sums for card and processor in part 6; Backyard in part 7 |
+| GAPS.md | 61 gaps, one row each with what the best would be and a test with a pass line, 113 sources; the sums for card and processor in part 6; Backyard in part 7 |
 | WAYS.md | three ways, the weeks reckoned openly, what would change the recommendation |
 | ONE-PAGE.md | for the owner, under 400 words |
 | `critics` | two fresh critics, three rounds and a last look each. Both: no gap missing that would change the judgement. Their last points are mended; nobody read the text again after that. One demand was not adopted: the critic for Unreal would build the test street in Unreal in any case (WAYS.md, at the end of the steps) |
