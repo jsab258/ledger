@@ -129,7 +129,7 @@ Started 26 December 2026, 11:51 UTC. Limit: 14 hours of work (not worked: 13:33 
 - Stills: 20 of 20 told right, both (68 to 90 percent on ours, on average 77 and 83). Named most: one even speckle over all the cloth, folds that look embossed instead of pulled by seams and weight, hairline seams, clean outlines against an evenly blurred background, nothing accidental on the cloth. Both say that all ten show one outfit and that this made them surer.
 
 ## The page (updated 27 December, last time after round 11)
-- Rounds 10 (strips, jackets) and 11 (close-ups) were made from the state the page holds, but for one thing added afterwards and not judged by anyone else: under a raised arm the hem falls back towards the hip as far as there is room (`uUp` in `page/glsl.js` and `page/cloth.js`), so the corner juts out about two centimetres less. More needs the cloth cooked anew.
+- Rounds 10 (strips, jackets) and 11 (close-ups) were made from the state the page holds, but for two things added afterwards and not judged by anyone else. In low sun the folds are drawn three tenths weaker from afar (`folds`, `hollow` in `LOOK`, `page/man.js`), so the dark slits when he turns are soft again. And under a raised arm the hem falls back towards the hip as far as there is room (`uUp` in `page/glsl.js` and `page/cloth.js`), so the corner juts out about two centimetres less. More needs the cloth cooked anew.
 - Numbers travel as text (`text` in `build/web.py`, `unbox` in `page/lib.js`): the artifact server hands `.bin` files to the owner only, and its strict viewer refused them.
 
 ## Where it ends
