@@ -13,3 +13,4 @@
 - Faults of the preview: shoes lumpy, hair rough and too dull, skin without pores, skirt a smooth tube, face still a doll's, hand stiff.
 - To settle in her session: one skeleton for all people. Either the women's bodies on MakeHuman's bones and the movements carried over, or her shape laid over Meta's body point by point.
 - Face: no likeness of a real person; judged blind against photographs of the time, as with the docker.
+- The same comparing by program as in rita-1/NOTES.md (his Ok, 27 December 15:45): against her approved face sheet, one view and one light kept back.
