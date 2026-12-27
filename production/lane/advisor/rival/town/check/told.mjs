@@ -6,7 +6,7 @@ import { live } from '../run.mjs';
 import { tellDays } from '../tell.mjs';
 import { STYLES } from '../play/franks.mjs';
 // told by the teller's own code, not by a line
-const BY_CODE = new Set(['hears', 'hint', 'answer', 'card', 'street', 'side', 'letter', 'paper', 'eyes', 'deed.done', 'deed.fails', 'matter', 'told.of', 'trouble', 'reports.back', 'warns.him', 'fare', 'paid', 'shows', 'calls', 'knows.face', 'sees', 'asks.him', 'finds.out']);
+const BY_CODE = new Set(['foe.step', 'foe.told', 'foe.letter', 'foe.does', 'foe.face', 'foe.word', 'foe.guard', 'foe.blow', 'foe.takes', 'foe.broken', 'foe.back', 'foe.lure', 'foe.lured', 'foe.early', 'hears', 'hint', 'answer', 'card', 'street', 'side', 'letter', 'paper', 'eyes', 'deed.done', 'deed.fails', 'matter', 'told.of', 'trouble', 'reports.back', 'warns.him', 'fare', 'paid', 'shows', 'calls', 'knows.face', 'sees', 'asks.him', 'finds.out']);
 const LOOK = [['a hole', /\bundefined\b|\bnull\b|NaN|\[object|\{|\}|\[|\]/], ['a raw id', /\b[a-z]+_[a-z_]+\b/], ['two stops', /\.\.|\. \.|,,| ,| \.|\?\./], ['very long', /^.{1500,}$/]];
 // a word that is missing: in which life, on which day
 const first = (D, W, k, y, s) => { const kept = D.tell.miss; let day = 0; for (let d = 1; d <= 49 && !day; d++) { D.tell.miss = {}; tellDays(W, D, d, d); if (D.tell.miss[k]) day = d; } D.tell.miss = kept; return `${k}: node run.mjs ${s} ${y} ${day} ${day}`; };

@@ -52,7 +52,9 @@ export function keep(W, D, p, at, mins, why) { const w = where(W, D, p), from = 
 export const stood = (W, p, at, why) => put(W, p, { leave: W.now, from: W.now, to: W.now, at, why });
 export function release(W, p) { for (const k of W.kept[p] ?? []) if (k.to > W.now && k.from <= W.now) { W.errands[p] = W.errands[p].filter((e) => !(e.leave === k.to && e.at === k.at)); k.to = W.now; put(W, p, { leave: W.now, from: W.now, to: W.now, at: k.at, why: 'let go' }); } }
 export const asleep = (W, D, p, m = W.now) => { const x = minOf(m), w = where(W, D, p, m); if (/asleep/.test(w.act ?? '')) return true; return (x >= 23 * 60 || x < 6 * 60) && w.at === D.people[p].home && !/night|awake|shift/.test(w.act ?? ''); };
-export const at = (W, D, place, m = W.now) => D.ids.filter((p) => where(W, D, p, m).at === place && alive(W, p));
+// at the edge of the town many people live behind one name: whoever is at home there is behind his own door, and not in a room with the rest
+export const apart = (D, p, place) => D.place[place]?.kind === 'soft_edge' && D.people[p]?.home === place;
+export const at = (W, D, place, m = W.now) => D.ids.filter((p) => where(W, D, p, m).at === place && alive(W, p) && !apart(D, p, place));
 // the street: how many unnamed people are about, by zone, hour and weather
 export function street(W, D, place, m = W.now) { const p = D.place[place]; if (!p || p.off) return 0; const zone = D.zones.find((z) => z.id === p.zone) ?? D.zones[0], b = zone.b[band(D, m)] ?? [0, 2]; const base = b[0] + chance(W, `street|${place}|${Math.floor(m / 30)}`) * (b[1] - b[0]); use(W, 'people.street'); const x = minOf(m), c = (W.today?.day === dayOf(m) ? W.today.crowd : []).find(([a, b]) => x >= a && x <= b), k = D.sky[weather(D, W.seed, m)].crowd ?? 1; if (k !== 1) use(W, 'people.weather'); return Math.round(base * k * (c ? c[2] : 1)); }
 export { DAY, dayOf, pick, clamp, outdoors };

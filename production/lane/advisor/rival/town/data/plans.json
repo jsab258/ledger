@@ -1,0 +1,126 @@
+{
+"why": "An enemy with a plan. BLUEPRINT-02 2.13 gives the three firms their styles and a ladder; the first fresh reader missed one who wants something of his by a day. The steps, hours and sums here are ours, 27 December; every person, place and price they work on is the town's.",
+"first_day": 2, "last_day": 45, "terms_days": 8, "ride_days": 8, "bait": 14000, "back_days": 10, "friend_away_days": 14, "price_times": 2, "price_least": 3000, "hold_paid_days": 9, "hold_hook_days": 14,
+"faces": {
+ "docks": "{who} gets out of a grey car at {at} with {who.his} gloves on, and asks for five minutes. {who.he} has it written down what Frank's cars take in a night. {who.he} means to have {stake~stake}, {who.he} says: {hour:dh}, and he may as well know it from {who.him}.",
+ "lockups": "{who} walks up to him at {at} with a match in the corner of the mouth. {who.he} means to have {stake~stake}, {who.he} says, {hour:dh}, and laughs, and means it.",
+ "paper": "{who} stands before him at {at} with a brief-case, and does not give his hand. {who.he} means to have {stake~stake}, {who.he} says: {hour:dh}. It is nothing personal; there will be a paper for it."
+},
+"plans": [
+ {"id": "rank", "firms": ["docks", "lockups", "paper"], "days": 3, "hour": 420, "worth": 9000, "law": true, "ready": true, "ready_eased": 0.55, "ready_cost": 900,
+  "steps": [
+   {"id": "counts", "day": 0, "h": [610, 960], "who": "man", "stay": 45,
+    "t": "{who} stands at {at} with a pencil and writes down Frank's cars: which, when, and who is driving.",
+    "p": "{who} has stood at {at} with a pencil and written his cars down: which, when, and who was driving"},
+   {"id": "offers", "day": 1, "h": [700, 1050], "who": "second", "to": "driver", "stay": 15, "whole": true,
+    "t": "[?to:{who} leans in at {to's} window at {at} and offers {to.him} two thirds of the meter to drive for {head:nm}. {hour:dh}, he says, there will be no place for Frank at {prize:pl}.][!to:{who} walks once along {at} and says to whoever will hear it that {hour:dh} there will be no place there for Frank.]",
+    "p": "[?to:{who} has offered {to} two thirds of the meter to drive for {head:nm}, and says that {hour:dh} there will be no place for Frank at {prize:pl} any more][!to:{who} has been saying at {at} that {hour:dh} there will be no place there for Frank]"},
+   {"id": "tyres", "day": 2, "h": [1300, 1330], "who": "man", "stay": 8, "does": "tyres"}
+  ],
+  "blow": "Two of {head's} cars stand across {prize:pl} when the first of Frank's comes in. {who} sits in one of them with the paper open.",
+  "win": "Frank puts his cab between the two of them, switches off, and gets out. It takes half an hour, and nobody is in a hurry to begin. Then the two cars go, one after the other, and the place is his.",
+  "lose": "Frank puts his cab between the two of them. They let him stand. They take the fares over his roof, and when he gets out there is somebody behind him.",
+  "takes": "{prize:pl} is {head's} from this morning. Frank's cars are sent home, and for a fortnight nobody of his stands there.[?law: The constable was nowhere to be seen.]"},
+ {"id": "man", "firms": ["docks", "lockups", "paper"], "days": 3, "hour": 1080, "worth": 5000, "word": true,
+  "steps": [
+   {"id": "asks", "day": 0, "h": [760, 1200], "who": "man", "to": "man", "stay": 20,
+    "t": "{who} sits down beside {to} at {at}, and wants to know what Frank pays {to.him}.",
+    "p": "{who} has sat down beside {to} at {at} and asked what Frank pays {to.him}"},
+   {"id": "offers", "day": 1, "h": [720, 1200], "who": "second", "to": "man", "stay": 20, "whole": true,
+    "t": "{who} puts {pence:gbp} on the table before {to} at {at}: the first week with {head:nm}. {to.he} is to say yes or no {hour:dh}.",
+    "p": "{who} has put {pence:gbp} on the table before {to} at {at}, the first week with {head:nm}, and wants an answer {hour:dh}"},
+   {"id": "drives", "day": 2, "h": [700, 1140], "who": "second", "to": "man", "stay": 10,
+    "t": "{to} gets out of {who's} car at {at} and does not look round.",
+    "p": "{to.he} has got out of {who's} car at {at}, and did not look round"}
+  ],
+  "takes": "{man:nm} has gone over to {head:nm}, with everything he knows.", "takes_f": "{man:nm} has gone over to {head:nm}, with everything she knows.",
+  "stays": "{man:nm} has told {who} no at {at}, and pushed the money back across."},
+ {"id": "witness", "hidden": true, "firms": ["lockups", "docks", "paper"], "days": 2, "hour": 660, "worth": 7000, "word": true,
+  "steps": [
+   {"id": "finds", "day": 0, "h": [620, 1140], "who": "man", "to": "man", "stay": 15,
+    "t": "{who} gets into talk with {to} at {at}, and hears what {to.he} knows of Frank.",
+    "p": "{who} has been asking {to} what {to.he} knows of him"},
+   {"id": "pays", "day": 1, "h": [660, 1140], "who": "second", "to": "man", "stay": 15, "whole": true, "money": 2500,
+    "t": "{who} gives {to} {pence:gbp} at {at} to go to the station {hour:dh} and sign what {to.he} knows: {about:did}.",
+    "p": "{who} has given {to} {pence:gbp} to go to the station {hour:dh} and sign for {about:deed}"}
+  ],
+  "blow": "{who} stands before the police station with a clean collar on, and has not gone in yet.",
+  "takes": "{man:nm} has been into the police station with {head's} money in the pocket, and has said what was to be said.",
+  "stays": "{man:nm} has not gone to the station."},
+ {"id": "friend", "firms": ["docks", "lockups"], "days": 3, "hour": 720, "worth": 4000, "law": true, "ready": true, "ready_eased": 0.8, "ready_cost": 0,
+  "steps": [
+   {"id": "stands", "day": 0, "h": [1020, 1200], "who": "man", "to": "man", "stay": 40,
+    "t": "{who} stands across from {to} at {at} for the better part of an hour, and lets {to.him} see it.",
+    "p": "{who} has stood across from {to} at {at} for the better part of an hour, and let {to.him} see it"},
+   {"id": "says", "day": 1, "h": [640, 1140], "who": "second", "to": "man", "stay": 10, "whole": true, "scare": 0.3,
+    "t": "{who} tells {to} at {at} that it would be better for {to.him} to be out of the town {hour:dh}. It is on account of Frank, he says, and nothing else.",
+    "p": "{who} has told {to} that it would be better for {to.him} to be out of the town {hour:dh}, on account of Frank and nothing else"}
+  ],
+  "blow": "{who} stands in {man's} door with a car running behind him. There are two bags on the step.",
+  "win": "Frank stands in the door and does not say anything. {who} looks at the bags, and at the car, and at him. Then he drives away without anybody in it.",
+  "lose": "Frank stands in the door. {who} puts him down on the step beside the bags, and it is over before anybody has come out of the next house.",
+  "takes": "{man:nm} has left the town with two bags. The key lies on the counter at the office, in an envelope with Frank's name on it."},
+ {"id": "shop", "firms": ["docks", "lockups", "paper"], "days": 3, "hour": 1020, "worth": 6000, "ready": true, "ready_eased": 0.6, "ready_cost": 1000,
+  "steps": [
+   {"id": "tells", "day": 0, "h": [630, 1000], "who": "man", "to": "man", "stay": 12, "whole": true,
+    "t": "{who} tells {to} at {at} that from now on {to.he} pays {head:nm} and nobody else: {hour:dh}, on the counter.",
+    "p": "{who} has told {to} that {to.he} pays {head:nm} from now on and nobody else: {hour:dh}, on the counter"},
+   {"id": "window", "day": 1, "h": [1360, 1400], "who": "man", "stay": 8, "does": "window"}
+  ],
+  "blow": "{who} stands at the till of {prize:pl} with his hand open, and {man:nm} looks from him to Frank.",
+  "win": "Frank stands between them and the till. {who} thinks about it for as long as it takes to put on a pair of gloves. Then he buys a box of matches and goes.",
+  "lose": "Frank stands between them and the till. {who} takes him by the collar and puts him out in the street, and comes back in, and takes the money.",
+  "takes": "{prize:pl} pays {head:nm} from today, and Frank gets nothing there any more."},
+ {"id": "name", "hidden": true, "firms": ["docks", "lockups", "paper"], "days": 2, "hour": 720, "worth": 4000, "word": true,
+  "steps": [
+   {"id": "says", "day": 0, "h": [620, 1100], "who": "second", "to": "man", "stay": 15,
+    "t": "{who} sits down with {to} at {at}, and says that Frank was behind {about:deed}. It was {doer:nm}.",
+    "p": "{who} has told {to} that Frank was behind {about:deed}"},
+   {"id": "repeats", "day": 1, "h": [700, 1140], "who": "man", "at": "caff", "stay": 25, "whole": true,
+    "t": "{who} tells it to the whole of {at}: that Frank was behind {about:deed}, and that {man:nm} knows it now.",
+    "p": "{who} has told the whole of {at} that Frank was behind {about:deed}, and {man:nm} means to have it out with him {hour:dh}"}
+  ],
+  "blow": "{who} stands up at {at} and says it before everybody: that Frank was behind {about:deed}.",
+  "takes": "{man:nm} believes that Frank was behind {about:deed}, and so does everybody who was at {place:pl}. {man.he} will not have him over the step any more.",
+  "stays": "{man:nm} believes Frank about {about:deed}, and does not believe {head:nm}."},
+ {"id": "trap", "hidden": true, "firms": ["docks", "lockups"], "days": 2, "hour": 1350, "worth": 9000, "places": ["cold_stores", "dents_warehouses", "empty_unit", "net_loft"], "early": 130,
+  "steps": [
+   {"id": "pays", "day": 0, "h": [610, 900], "who": "second", "to": "man", "stay": 15, "money": 1000,
+    "t": "{who} gives {to} {pence:gbp} at {at}, and tells {to.him} what {to.he} is to say to Frank.",
+    "p": "{who} has given {to} {pence:gbp} to say something to Frank"},
+   {"id": "lures", "day": 0, "h": [960, 1240], "who": "between", "stay": 10, "does": "lure"},
+   {"id": "tells", "day": 1, "h": [640, 1280], "who": "second", "to": "officer", "stay": 10, "whole": true,
+    "t": "{who} walks a few steps beside {to} at {at}, and tells {to.him} where Frank will be {hour:dh}.",
+    "p": "{who} has been telling {to} where Frank will be {hour:dh}"}
+  ],
+  "lure": "{who} tells him of a van with a bad lock that will stand behind {place:pl} {hour:dh}, with tobacco in it for a hundred and forty pounds, and nobody by it.",
+  "blow": "The van stands behind {place:pl} with one door not quite shut. There is nobody by it. It is very quiet.",
+  "takes": "{officer:nm} steps out from behind the van with a lamp before Frank has the second case under his arm. {head:nm} has sent him his regards."},
+ {"id": "paper", "firms": ["paper"], "days": 3, "hour": 720, "worth": 30000, "ready": true, "ready_eased": 1, "ready_cost": 0, "owes": true, "weeks": 4,
+  "steps": [
+   {"id": "asks", "day": 0, "h": [600, 1000], "who": "second", "at": "car_lot", "stay": 25,
+    "t": "{who} walks round the lot with {who.his} hands behind {who.his} back, and wants to know at the end who pays for {car} by the week.",
+    "p": "{who} has been asking at the car lot who pays for {car} by the week"},
+   {"id": "takes_over", "day": 1, "h": [600, 1000], "who": "second", "at": "car_lot", "stay": 25, "whole": true, "letter": true,
+    "t": "{who} buys at {at} the paper on {car}, with everything Frank still owes on it.",
+    "l": "the paper on {car} belongs to {head:nm} from today. He wants the next four weeks of it at once, {pence:gbp}, {hour:dh}, or the car"}
+  ],
+  "blow": "{who} stands in front of the office with a paper in his hand, and looks for {car}.",
+  "win": "Frank stands in front of {car}. {who} reads him the paper from the top to the bottom, and folds it, and says that he will be back with somebody. He is not seen again.",
+  "lose": "Frank stands in front of {car}. {who} has two men with him who have done this before, and it takes them four minutes.",
+  "takes": "{who} has driven away in {car} for {head:nm}, with the paper on it beside him on the seat."},
+ {"id": "debt", "firms": ["paper"], "days": 3, "hour": 720, "worth": 30000, "ready": true, "ready_eased": 1, "ready_cost": 0, "owes": true,
+  "steps": [
+   {"id": "reads", "day": 0, "h": [610, 700], "who": "second", "stay": 25, "at": "agent",
+    "t": "{who} has Frank's rent book out at {at}, and copies the last page.",
+    "p": "{who} has had his rent book out at {at} and copied the last page"},
+   {"id": "buys", "day": 1, "h": [610, 960], "who": "second", "stay": 25, "at": "agent", "whole": true, "letter": true,
+    "t": "{who} buys at {at} what Frank owes on the office: {pence:gbp}.",
+    "l": "what he owes on the office, {pence:gbp}, is owed to {head:nm} from today. He wants it {hour:dh}, with a third on top, or a car"}
+  ],
+  "blow": "{who} stands in front of the office with a paper in his hand, and walks once round every car.",
+  "win": "Frank stands in front of the cars. {who} reads him the paper from the top to the bottom, and folds it, and says that he will be back with somebody. He is not seen again.",
+  "lose": "Frank stands in front of the cars. {who} has two men with him who have done this before, and it takes them four minutes.",
+  "takes": "{who} has driven away in {car} for {head:nm}, against what Frank owed on the office."}
+]
+}

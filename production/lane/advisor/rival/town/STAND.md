@@ -2,15 +2,17 @@
 
 Branch `pc2/rival-1`, folder `production/lane/advisor/rival/town`. Node only, nothing to install.
 
-**Stands (27 December, 00:40):** the first draft, its checks, and a dry telling of every day. The frame (record, clock, map, people at three levels, bonds,
+**Stands (27 December, 01:50):** the first draft, its checks, and a dry telling of every day. The frame (record, clock, map, people at three levels, bonds,
 purse, memory, body, contests, his day); things and tills; law, with a 999 call and a lamp at the window; deeds from rows; matters and
 the hour they come to a head; feuds between others, who take his cab to have it out; people who come and ask him who it was; the beaten
 and the dead; crew; what he owns; three rival firms; the county squad; the story's 65 cards; the street (63 happenings, 32 side stories,
 letters, the evening paper with a likeness in it); 54 jobs; ambulance and fire, the telephone, clothes and tools thrown away, a person
-held a night, an empty shop, cars and paint, the pages he reads; a save that is small and exact. New since the last push: a trick is a way of
-doing (`how: trick`: the one it is done to finds out hours later); silence costs by how grave the thing was, and nobody asks money over a small
-one; whoever waited for him in vain because no word reached him tries again another day; a man laid up or in a cell is left alone by everybody;
-the telling folds the day's fares into one line and opens with what went before.
+held a night, an empty shop, cars and paint, the pages he reads; a save that is small and exact. New since the last push: **an enemy with a plan** (`rules/foe.js`, `data/plans.json`): the firm with most
+cause wants one thing of his by a named hour, in nine ways (his place on a rank, a man of his, a paid witness, a friend frightened away, a
+round, the paper on a car, the rent, his name blackened, a trap with a constable behind a van); its steps can be seen, told on, met, paid
+off; what is lost can be fetched back; an ordinary life holds nine such plans, about half come off. The head of a firm and the detective ask
+their questions in the back of his cab; the detective finds him in when he says he will be. At the edge of the town people live behind their
+own doors. Sentences that are said often take turns.
 
 | Condition | Checked by | Last result |
 |---|---|---|
