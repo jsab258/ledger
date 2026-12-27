@@ -22,7 +22,7 @@ export class Stage {
   aim() {
     const k = this.L.key, U = this.U; if (!k) return; const c = this.centre, R = 1.18, p = new V3(...k.pos); const d = k.kind === 'lamp' ? c.clone().sub(p).normalize() : new V3(...k.pos).normalize().negate(); if (k.kind !== 'lamp') p.copy(c).addScaledVector(d, -4); const x = new V3().crossVectors(new V3(0, 1, 0), d).normalize(), y = new V3().crossVectors(d, x); const dist = p.distanceTo(c);
     U.uKeyP.value.copy(p); U.uKeyD.value.copy(d); U.uKeyX.value.copy(x); U.uKeyY.value.copy(y); const s = k.kind === 'lamp' ? dist / (R * 1.06) : 1 / R; const view = new THREE.Matrix4().set(x.x, x.y, x.z, -x.dot(p), y.x, y.y, y.z, -y.dot(p), d.x, d.y, d.z, -d.dot(p), 0, 0, 0, 1); const a = Math.max(dist - 1.6, .1), b = dist + 1.8; const P = new THREE.Matrix4(); if (k.kind === 'lamp') P.set(s, 0, 0, 0, 0, s, 0, 0, 0, 0, (b + a) / (b - a), -2 * a * b / (b - a), 0, 0, 1, 0); else P.set(s, 0, 0, 0, 0, s, 0, 0, 0, 0, 2 / (b - a), -(b + a) / (b - a), 0, 0, 0, 1);
-    U.uShM.value.multiplyMatrices(P, view); U.uShK.value.set(1 / this.ns, k.width, 2 * R, k.kind === 'lamp' ? (k.at || dist) ** 2 : 1); if (k.kind === 'lamp') U.uShK.value.z = 2 * dist / s;
+    U.uShM.value.multiplyMatrices(P, view); U.uShK.value.set(1 / this.ns, k.kind === 'lamp' ? k.width : Math.max(k.width, .05), 2 * R, k.kind === 'lamp' ? (k.at || dist) ** 2 : 1); if (k.kind === 'lamp') U.uShK.value.z = 2 * dist / s;
   }
   // the light as each part feels it, in the walker's own frame
   turn(heading) { const L = turnLight(this.L.sh, heading); for (const p of this.parts) for (let i = 0; i < 9; i++) p.u.uL.value[i].set(L[i * 3], L[i * 3 + 1], L[i * 3 + 2]); }
