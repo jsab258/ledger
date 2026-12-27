@@ -55,7 +55,7 @@ def build(g, I, log=print):
     V = dict(AA=mouth(9.5, -.6, .2, 2.5, 1.5, tongue=([0, -.4, -1.0], [0, -.6, .5])), EH=mouth(6.0, 2.2, -.3, 2.4, 1.5, tongue=([0, -.8, 0], [0, .6, .5])), EE=mouth(2.4, 5.2, -1.0, 2.1, 1.9, tongue=([0, -.5, 0], [0, 1.6, 1.5]), pt=.8), OH=mouth(6.8, -6.4, 4.2, 2.2, 1.2, tongue=([0, -.2, -3.0], [0, 1.0, -1.5]), pt=.62), OO=mouth(3.2, -8.6, 6.8, .6, .2, pt=.5), MB=mouth(.8, .2, -.6, -.7, 0, press=2.2, roll=1.1, pt=.5), FV=mouth(1.8, .6, -.4, 1.6, -3.4, roll=1.4, pt=.6), SS=mouth(1.2, 2.0, -.3, 1.0, 1.9, tongue=([0, 1.5, -.5], [0, 1.0, 0]), pt=.8), SH=mouth(2.6, -5.2, 5.2, 1.4, 1.7, pt=.6), TH=mouth(3.6, .6, .2, 1.2, 1.0, tongue=([0, 5.0, 3.5], [0, 2.5, 2.0]), pt=.8), RR=mouth(3.0, -4.2, 3.2, .9, .7, pt=.65), press=mouth(-.2, .8, -.9, -.4, -.4, press=2.4, roll=1.8, pt=.5))
     # for the open sounds the tongue lies low and broad in the jaw, and the throat is seen above it
     top = np.clip((P[tn, 1] - 224) / 14, .25, 1); back = np.clip((P[tn, 2] - 44) / 22, 0, 1)
-    for k, low_ in dict(AA=7.2, EH=5.0, OH=5.6, OO=2.0, EE=1.0, FV=2.0).items():
+    for k, low_ in dict(AA=9.0, EH=6.0, OH=8.6, OO=2.4, EE=1.0, FV=2.0).items():
         m = np.zeros_like(P); m[tn, 1] = -low_ * top * back; m[tn, 0] = .014 * low_ * P[tn, 0] * back; more[k] = m
     # the cheek goes with the sound: hollow when the jaw drops, full when the corners go out; and the skin the moustache hangs over swings with the corner
     ax, sg, y = np.abs(P[:, 0]), np.sign(P[:, 0]), P[:, 1]; hold = np.zeros(len(P)); [hold.__setitem__(slice(None), np.maximum(hold, g.groups[n] > .5)) for n in ('upper_teeth', 'lower_teeth', 'tongue', 'teeth', 'gums') if n in g.groups]; fr = np.clip((P[:, 2] - 20) / 35, 0, 1); fr = fr * fr * (3 - 2 * fr) * (1 - hold); at = lambda x0, y0, rx, ry: np.exp(-((ax - x0) / rx) ** 2 - ((y - y0) / ry) ** 2) * fr
@@ -78,7 +78,7 @@ def cords(g, P):
         sb, sf = np.interp(u, [0, .30, .62], [12, 8, 3.9]), np.interp(u, [0, .30, .62], [14, 10, 6.2])          # flat below the ear, a cord only towards the throat
         o = N * ((6.2 * np.where(dd < 0, f(dd, 0, sb), f(dd, 0, sf)) - b * (4.4 * f(dd, -10.5, 5.5) + 2.0 * f(dd, 15, 7))) * w)[:, None]; o_ = o[ids]
         for _ in range(3): o_ = (o_[nn] * ww[..., None]).sum(1)          # laid smoothly over the skin: the outline of the neck may not ripple
-        out[n] = 0 * o; out[n][ids] = o_ * 1.12
+        out[n] = 0 * o; out[n][ids] = o_ * 1.5
     return out
 if __name__ == '__main__':
     g = man.load(); I = man.identity(g); names, E, D, bare, rim = build(g, I); np.savez_compressed(os.path.join(man.WORK, 'moves.npz'), names=names, E=E, D=D.astype(np.float32), bare=bare.astype(np.float32), rim=rim.astype(np.float32))
