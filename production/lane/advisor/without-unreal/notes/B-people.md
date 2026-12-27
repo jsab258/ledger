@@ -10,7 +10,7 @@ Licence texts opened. Lengths, speeds and foot slide measured by me from the fil
 |---|---|---|---|---|---|
 | **JLPM motion matching take** (small, by far the cleanest) | github.com/JLPM22/MotionMatching 35fc8ee, `com.jlpm.motionmatching/Samples~/Examples/Animations/BVH/jl_motionMatching_hd.txt` | MIT for the whole project, no other owner named for the recording [O LICENSE, README 106-108] | one take of 5.0 min made for motion matching: 33 starts, 33 stops, 59 sharp turns, walk, a little running | 23 joints, no fingers, 60 a second, cm | Yes. On disk: `jlpm-data/` |
 | **100STYLE** (reachable since today) | huggingface.co/datasets/seu-zuxing/100STYLE-SOMA (3 Dec 2026) and codepawl/100style-glb (25 Dec 2026) | CC BY 4.0, credit "The 100STYLE Dataset - Ian Mason" [O both cards; also orangeduck/100style-retarget LICENSE.txt] | 810 clips, 18.8 h, ONE performer in 100 manners: forwards, backwards, sideways, run, idle, start-stop-turn takes. Useful for a street: Old, Heavyset, HandsInPockets, ArmsFolded, WalkingStick, Limp, Rushed, Angry, Depressed, Proud, SwingShoulders | SOMA 77 joints as BVH (the skeleton Kimodo and MotionBricks use), or 23 joints as GLB, one file a clip. No recorded fingers | Yes, no account. 94 files, 437 MB, on disk: `100style-soma/bvh/` |
-| **CMU, as BVH** | github.com/una-dinosauria/cmu-mocap 09a07f5 | READMEFIRST.txt [O]: "free for use in research and commercial projects worldwide". CMU's site, as quoted in a catalogue I opened: may go into sold products, "may not resell this data directly, even in converted form", so ship it baked into our own format | 2,548 clips. I fetched 951; folder 105 is a copy of 091, so 889 different clips, **3.3 h, 33 people** (my first message said 3.55 h: too high). Walks, turns, slopes, steps, stairs (113_19, 113_20, 114_07 to 09, 143_17), start and stop (104, 143), sit, push, punch, lie down and get up; **40 takes of two people** | 31 joints, no fingers, 120 a second, first frame an added T-pose, 1 unit = 5.644 cm | Yes. On disk: `cmu-una/data/` |
+| **CMU, as BVH** | github.com/una-dinosauria/cmu-mocap 09a07f5 | READMEFIRST.txt [O]: "free for use in research and commercial projects worldwide". CMU's site, as quoted in a catalogue I opened: may go into sold products, "may not resell this data directly, even in converted form", so ship it baked into our own format | 2,548 clips. I fetched 951; folder 105 is a copy of 091, so 889 different clips, **3.3 h, 33 people** (my first message said 3.55 h: too high). Walks, turns, slopes, steps, stairs (113_19, 113_20, 114_07 to 09, 143_17), start and stop (104, 143), sit, push, punch, lie down and get up; **53 takes of two people, 4.3 min** (my first version said 40: wrong) | 31 joints, no fingers, 120 a second, first frame an added T-pose, 1 unit = 5.644 cm | Yes. On disk: `cmu-una/data/` |
 | **Microsoft Rocketbox** | github.com/microsoft/Microsoft-Rocketbox 0943055 | MIT [O LICENSE.md] | 471 clips, 122 min, a man's and a woman's set: walk and run start, stop and loop, turns of 60 to 180, **sit down and stand up at chair and at table from three sides**, knock, try a door, documents, telephone, 74 idles, 100 talking and listening gestures. Loops short (1.0 to 1.5 s). README does not say how they were made | 3ds Max Biped, 125 nodes with fingers and face, 30 a second | Yes, 1.4 GB. On disk: `rocketbox/` |
 | **O3DE motion matching set** | github.com/o3de/o3de c72d584, `Gems/MotionMatching/Assets/Animations` | Apache-2.0 or MIT [O LICENSE.txt, gem.json] | 22 long takes recorded FOR this: walk, stop, turn, pivots, free roaming, pushes, jog, run, crouch | not opened | **No**, file store refused. On his PC: `git lfs pull -I "Gems/MotionMatching/**"` |
 | **Mesh2Motion** | github.com/Mesh2Motion/mesh2motion-app 342da14 | CC0 [O] | about 220 short clips, mostly made by hand | 66 joints with fingers | Yes, 16 MB. On disk: `mesh2motion/` |
@@ -41,14 +41,14 @@ Not for a sold game: LaFAN1 (NC-ND [O]), Bandai Namco (NC [O]), AI4Animation and
 
 **Walking: yes, the clips. Not the method.** Epic's Game Animation Sample holds clips nobody else gives away in that number and made for this use. The method (motion matching) is open code outside, also in JavaScript.
 
-**Touch between two people: the same work in both.** Epic's pack has three kinds of two-person contact, shove, tackle and takedown, and one piece of furniture, a bench. By file names in a public copy of the 5.8 pack [O, Anaylan/GASP-Refactored 4468c18; names only]: 8 shove, 16 tackle, 24 takedown, 14 bench. None for handing over, a table, holding an arm, a car door, a conversation, stairs. The tool that lines two people up is marked Experimental (`MotionMatchMulti`, 5.8 notes [O]).
+**Touch between two people: the same work in both.** Epic's pack has three kinds of two-person contact, shove, tackle and takedown, and one piece of furniture, a bench. By file names in a public copy of the 5.8 pack [O, ThiagoUriel/GASP-Refactored 4468c18, a fork of Anaylan's; names only]: 8 shove, 16 tackle, 24 takedown, 14 bench. None for handing over, a table, holding an arm, a car door, a conversation, stairs. The tool that lines two people up is marked Experimental (`MotionMatchMulti`, 5.8 notes [O]).
 
 **The weak point of Epic's gift is its terms for US.** The Fab page is quoted as "Allows usage with AI: No" (in a catalogue, 13 October, and in a forum question, 24 December [O]; the Fab page itself I could not open). The forum question is ours word for word: may an AI coding assistant work in a project that holds this pack, and look at pictures of it? **No answer from Epic yet** (forums.unrealengine.com/t/2887463, one post). Our rulings had the pack out for this reason on 3 October and back in on 13 October. Before Unreal is chosen FOR these clips, that must be settled.
 
 | | Ready in Unreal | Outside Unreal | To be made in both |
 |---|---|---|---|
 | Clips | walk, run, sprint, crouch, jump in all directions, starts, stops, pivots, slopes; about 1,900 files in the 5.8 copy; Epic says "over 500" [S] | the list above, 24 h in all, slower, uneven, needs cleaning | our people's own manners; stairs; everything two people do |
-| Method | Pose Search, Production-Ready since 5.4 [S]; debugger; foot placement; retargeter | @hackbuild/motion-match, orangeduck's reference code (both MIT) | tuning on our bodies: Epic's walk slides on them too (134 of 223 clips over 3 cm, our own count) |
+| Method | Pose Search, production ready since 5.4 [O 5.4 notes]; debugger; foot placement; retargeter | @hackbuild/motion-match, orangeduck's reference code (both MIT) | tuning on our bodies: Epic's walk slides on them too (134 of 223 clips over 3 cm, our own count) |
 | Touch | lining up of clip pairs, motion warping, full body IK, Control Rig | CMU pairs, two-bone and FABRIK IK, contact record; Rocketbox for sitting at a table | each touch, one by one |
 | Being hit | powered ragdoll with 34 ragdoll and 19 get-up files [O names] | Jolt sample code; clips to find | when who falls how |
 | Terms | only in Unreal (our ruling); "no AI" mark | MIT, CC BY, CC0, CMU | |
@@ -65,7 +65,8 @@ Not for a sold game: LaFAN1 (NC-ND [O]), Bandai Namco (NC [O]), AI4Animation and
 | The Last of Us Part II (own engine) | motion matching for walking, climbing, melee and cover (GDC 2021) | [S], no numbers found |
 | Kingdom Come: Deliverance II (CryEngine) | base PS5 60 a second from about 1080p to 1440p; its film director calls the capture studio "quite modest" | [S]; no clip counts found |
 | For Honor (own engine) | motion matching shown at GDC | [S], no numbers |
-| Fortnite (Unreal) | motion matching on all 100 players and others, all platforms | [S], Epic's 5.4 notes |
+| Fortnite (Unreal) | motion matching on all 100 players and the other characters, on all platforms; no cost given | [O], Epic's 5.4 notes |
+| **Indiana Jones and the Great Circle** (own engine, from id Tech 7) | hair of single strands as the only human hair, 60 a second on every machine: all hair together 1.95 ms on a base PS5 at 1800p (section B4) | **[O]**, the makers' slides |
 | The Witcher 4 demonstration (Unreal 5.6) | base PS5, 60 a second with ray tracing; "not gameplay footage" | [S] |
 | Hellblade II (Unreal) | 30 a second on Xbox; one player with our processor and an RX 6800 XT: 50 at 1440p, High | [S], a forum user |
 | Mafia: The Old Country (Unreal) | an RX 6700 XT needs upscaling for 60 at the highest setting | [S] |
@@ -75,7 +76,7 @@ The bar in everyday touch is held by own engines with years of capture, not by U
 
 ## B1. Walking, starting, stopping, turning, stairs, being pushed
 
-**1 Unreal gives.** Motion matching with several search modes (brute force, PCA tree, VP tree [O motion matching page]). Cost measured by a developer in 5.7 on Epic's sample: 0.25 ms to choose the pose, 0.50 ms processor work in all a person, 0.14 ms on the main thread; machine not named [O, forum 2721152, 10 May 2026]. 5.9 (December 2026): the whole animation system rebuilt as "Unreal Animation Framework", Experimental [O 5.9 notes]. Learned movement: AnimGen, a plugin trained on one's own clips; its author says about 5 min of recording a style, less works worse, and chores or idling are "definitely" not its strength. **A user with a Radeon RX 6800 XT could not start the training (1 October); Epic was "looking into this" on 13 October** [O, forum 2743773]. Mover: still on its way out of Experimental [O 5.8 notes]. Shipped: Fortnite [S].
+**1 Unreal gives.** Motion matching with several search modes (brute force, PCA tree, VP tree [O motion matching page]). Cost measured by a developer in 5.7 on Epic's sample: 0.25 ms to choose the pose, 0.50 ms processor work in all a person, 0.14 ms on the main thread; machine not named [O, forum 2721152, 10 May 2026]. 5.9 (December 2026): the whole animation system rebuilt as "Unreal Animation Framework", Experimental [O 5.9 notes]. Learned movement: AnimGen, a plugin trained on one's own clips; its author says about 5 min of recording a style, less works worse, and chores or idling are "definitely" not its strength. **A user with a Radeon RX 6800 XT could not start the training (1 October); Epic was "looking into this" on 13 October** [O, forum 2743773]. Mover: still on its way out of Experimental [O 5.8 notes]. Shipped: Fortnite, all 100 players and the other characters, all platforms [O 5.4 notes]; no cost given there.
 
 **2 Best outside.**
 - **@hackbuild/motion-match 0.1.3** (npm, 29 Nov 2026; hackbuild/hackbuild-motion 2984981) [O source]: MIT; Rust as a 65 kB browser module; matches future path, feet and hip speed; blends without a seam; sister packages for foot lock (`ContactLock`), hip drop, retargeting. Takes plain arrays, so any skeleton. Shown only with made-up gaits, never with recordings. No speed given. This corrects X-GAPS ("nothing found").
@@ -84,7 +85,7 @@ The bar in everyday touch is held by own engines with years of capture, not by U
 
 **3 A player notices** feet that skate, a man who slides round instead of stepping round, and 119 people who all walk alike. The last one is where 100STYLE helps and Epic's pack does not.
 
-**4 How we close it: write it, with free parts.** Database: JLPM first, then 100STYLE manners, the clean CMU folders, Rocketbox for the fast ends; matcher as above; our own foot lock. Est. 60 to 90 session hours to a walk better than today's, half of it cleaning clips. Processor est. 0.4 to 0.8 ms a picture for 20 people (9,000 poses x 27 numbers = 243,000 sums a search, about 0.15 ms; each person searches 10 times a second, so 3 searches a picture), plus about 0.02 ms a person for IK. Memory est. 12 MB an hour of recording for the search numbers, 50 for the poses. Stairs: Epic has none either; foot IK on the steps, clips from CMU 113, 114, 143.
+**4 How we close it: write it, with free parts.** Database: JLPM first, then 100STYLE manners, the clean CMU folders, Rocketbox for the fast ends; matcher as above; our own foot lock. Est. 60 to 90 session hours to a walk better than today's, half of it cleaning clips. Processor est. 0.4 to 0.8 ms a picture for 20 people (9,000 poses x 27 numbers = 243,000 sums a search, about 0.15 ms; each person searches 10 times a second, so 3 searches a picture), plus about 0.02 ms a person for IK. Memory est. 12 MB an hour of recording for the search numbers, 26 MB for the poses (30 a second, 30 joints of 8 bytes). Stairs: Epic has none either; foot IK on the steps, clips from CMU 113, 114, 143.
 
 **5 Smallest test on his PC.** JLPM take on our man, matcher in Chrome, stick control, 10 hours. Pass: 95 % of planted steps slide under 1 cm by the project's measure; stick to first step under 150 ms; 20 people under 2 ms processor time; at least 12 of 16 fresh judges prefer it to today's walk, and at least 8 of 16 do not prefer Epic's walk on the same path.
 
@@ -134,32 +135,49 @@ The bar in everyday touch is held by own engines with years of capture, not by U
 
 ## B4. Skin, hair, eyes
 
+**The bar, from a shipped game that is not Unreal: Indiana Jones and the Great Circle** [O, the makers' slides, SIGGRAPH 2025]. Strands are its only human hair, at a strict 60 a second. An average shot, all hair together, nothing hidden by overlap with other work:
+
+| | Xbox Series S, 1080p | Xbox Series X, 1800p | **PS5, 1800p** | PS5 Pro, 2160p |
+|---|---|---|---|---|
+| movement and skinning | 0.66 ms | 0.50 | **0.50** | 0.43 |
+| sorting out and drawing | 0.71 | 0.64 | **0.63** | 0.52 |
+| light and putting into the picture | 1.02 | 0.80 | **0.81** | 0.69 |
+| all | 2.39 | 1.94 | **1.95** | 1.64 |
+
+Their limit was about 2 ms for a dozen people, some of them close. At most 65,000 strands a head (32,000 on weak machines). Memory 131 MB on the weak machine, about 160 on the strong ones, plus 10 to 30 MB for each head of hair. The PS5 is the nearest thing to his card: same AMD generation, same number of compute units (from memory of the data sheets, not opened), and 1800p has 16 % more pixels than his screen.
+
 **1 Unreal gives.** Epic's own table for a MetaHuman [O, dev.epicgames.com, platform and LOD specifications]: best level 24,000 head points, 713 face joints, 669 face shapes, 30,500 body points, **50,000 hairs and 10,000 facial hairs**; second level 25,000 hairs; from the third level **cards** (10,000 points, then 3,000, 1,500), then a mesh of 500. For crowds Epic turns all strands into cards (MetaHuman Crowds page [O], Experimental). Cards are not free either: one studio saw over 2 ms on the card for some 50 card heads until Epic's engineer had them switch off skinning [O, forum 2691281]. Strands: 9.6 ms for one head, 42 for five on an RTX 4070 at 1080p, a hair seller's test [S]; 9 to 13 ms for one close MetaHuman with strand physics on an RTX 5080 (Rim3D, `docs/design/hair-physics.md`, pull request 421 [O]). Our own Unreal: 0.31 to 0.36 ms a MetaHuman at 3.5 m. 300 MetaHumans in a user's test: 72 a second, face curves cost more than skin [O, forum 2729288; machine not in the text].
 
-**2 Best outside.** Our own man (ahead of our MetaHuman with all 32 judges in stills, 94,000 hairs, 10 ms very near) is the best I know of. Useful parts: **threejs-hair-shader** (creategamecharacters f0d6cf0 [O]), MIT, card hair for our renderer and the newer one; **mesh-2-hair** (vibegameengine 7024f03 [O]), MIT, turns a sculpted head into strands or cards, in the browser; **Meta MHR** f03a9bf [O LICENSE: Apache-2.0], 7 detail levels, 72 face expressions; **google/GNM** 69a73d4 [O] Apache-2.0, head and since 21 December a body preview. Jolt has a strand simulation, "still in development" [O Hair.h].
+**2 Best outside.** Our own man (ahead of our MetaHuman with all 32 judges in stills, 94,000 hairs, 10 ms very near) is the best I know of in a browser.
+- **How Indiana Jones got there** [O slides; no code given out]: they began where we stand, 11 ms for two heads on a Series X. What helped: no triangles, a compute program draws each piece of strand itself; the strands of a head lie in random order, so a distant head simply draws fewer and thicker ones, with no second model; never more than 2,000 pieces in a tile of 64 x 64 pixels and 2 million in all. Their words: "Software rasterizer is the right choice for hair rendering"; hair that moves well still costs too much.
+- **tuft-three** (britonbaker 52da7d7, 26 Dec 2026) [O README, `src/gpu/hair-draw.mjs`]: MIT, needs three.js 0.188 and WebGPU. Single hairs that move, with proper hair light and the same fewer-and-thicker trick, but drawn as thin triangles. A head with braids and 43,627 fine hairs: 120 a second (its cap) on an RTX 3080 Ti at 1280 x 800 [W].
+
+Other useful parts: **threejs-hair-shader** (creategamecharacters f0d6cf0 [O]), MIT, card hair for our renderer and the newer one; **mesh-2-hair** (vibegameengine 7024f03 [O]), MIT, turns a sculpted head into strands or cards, in the browser; **Meta MHR** f03a9bf [O LICENSE: Apache-2.0], 7 detail levels, 72 face expressions; **google/GNM** 69a73d4 [O] Apache-2.0, head and since 21 December a body preview. Jolt has a strand simulation, "still in development" [O Hair.h].
 
 **3 A player notices** hair that shimmers or changes when he steps closer, and dead eyes; at 3.1 m he will hardly tell 25,000 hairs from 94,000 (est.).
 
-**4 How we close it: take Epic's ladder.** Nearest one: 50,000 to 60,000 hairs; next two or three: 25,000; the rest: cards fixed to the head; beyond 10 m a small mesh. Est. for our man 10 ms down to 5 to 6 with 55,000 hairs very near, and under 2 at 3.1 m with 25,000, where his head covers about a twentieth of the pixels; twenty card heads about 1 ms. Write: 40 h for the ladder and the switch. Memory: 60,000 hairs of 16 points about 15 MB.
+**4 How we close it: write it, in two steps.**
+- *Now, in WebGL 2:* Epic's ladder. Nearest one: 50,000 to 60,000 hairs, in random order; next two or three: 25,000, thicker; the rest: cards fixed to the head; beyond 10 m a small mesh. Est. for our man 10 ms down to 5 to 6 with 55,000 hairs very near, and under 2 at 3.1 m with 25,000, where his head covers about a twentieth of the pixels; twenty card heads about 1 ms. 40 h. Memory: 60,000 hairs of 16 points about 15 MB.
+- *The real cure:* draw strands by compute, as that game does. Est. about 2 ms for the dozen nearest (their PS5 figure, see above). **WebGL 2 has no compute programs, so this needs WebGPU or a program of our own.** WebGPU has the 32-bit atomic writes it rests on, and Chrome has had subgroups, which bring the last part of the speed, since February 2025 [O developer.chrome.com]. I found nobody who has done it in a browser. Est. 80 to 120 h.
 
-**5 Smallest test.** Our man at four levels, eight people, his PC at 3440x1440, 8 hours. Pass: nearest under 4 ms at conversation distance; eight together under 6 ms; 12 of 16 judges miss the switch.
+**5 Smallest test.** Our man at four levels, eight people, his PC at 3440x1440, 8 hours. Pass: nearest under 4 ms at conversation distance; eight together under 6 ms; 12 of 16 judges miss the switch. If the move to WebGPU is being weighed, a second one: 65,000 strands of one head drawn by compute, no light, 20 hours. Pass: under 1.5 ms at conversation distance.
 
-**6 How sure.** High on Epic's table, middle on our cost.
+**6 How sure.** High that strands for a dozen people fit into about 2 ms on this class of card, since a sold game does it. Middle on our ladder's cost. Low that we reach the 2 ms in a browser: nobody has shown it.
 
 **7 Not named by us.** Face curves on the processor: in that 300-person test they, not the skin, were the limit. Give far faces no expressions.
 
 ## B5. Faces that speak
 
-**1 Unreal gives.** MetaHuman Animator from video, depth or sound; in 5.9 every step can be run by an AI agent or Python [O 5.9 notes]. From live sound in a finished game: not promised by Epic, done by a paid plugin [S]. 5.8 adds a learned joint-only face rig that is cheaper on the processor [O]. Shipped: Hellblade II, faces from video, not live [S].
+**1 Unreal gives.** MetaHuman Animator from video, depth or sound; in 5.9 every step can be run by an AI agent or Python [O 5.9 notes]. From live sound it works in the editor, on the graphics card [O real-time animation page]; in a finished game it is "not yet directly supported" (Epic's staff, 31 October 2025, about 5.7 [O, forum 2680349]); a studio's question about machine-made speech (November 2025) has no answer from Epic [O, forum 2675424]; the 5.8 and 5.9 notes do not mention it. Paid plugins fill the gap [S]. 5.8 adds a learned joint-only face rig that is cheaper on the processor [O]. No shipped game found whose faces are driven live from sound.
 
 **2 Best outside.**
-- **callable-lipsync** (callabledev 08a9b3c, 12 Dec 2026; npm and PyPI) [O LICENSE, NOTICE, README]: **Apache-2.0, models inside the package, no account.** Sound in, 51 ARKit weights out: lips, cheeks, brows, blinks, gaze, head. 17.7 MB (small one 2.5 MB). In the browser about 6 ms of one processor core for each 40 ms of speech (small one 2 ms), in its own thread; needs 0.16 s of sound ahead. Maker's table [W]: closes the lips on p, b, m in 93 % (real people 92 %), overall error 0.68 against 1.00 for NVIDIA's Audio2Face. Trained on English. As delivered it loads itself from a public server; keep the files with the game.
+- **callable-lipsync** (callabledev 08a9b3c, 12 Dec 2026; npm and PyPI) [O LICENSE, NOTICE, README]: **Apache-2.0, models inside the package, no account.** Sound in, 51 ARKit weights out: lips, cheeks, brows, blinks, gaze, head. Both sizes together about 21 MB. Lips need 0.16 s of sound ahead, head turns in time with the words 0.64 s. In the browser, in its own thread, for each 40 ms of speech: 8 ms of one processor core with 0.16 s ahead, 6 ms with 0.64 s, the small one 2 ms [W]. Maker's own table [W]: closes the lips on p, b, m in 93 % (real people 92 %, NVIDIA's 96 to 98 %); overall error 0.68, where NVIDIA's Audio2Face scores 1.00 and so does a face that never moves. Trained on English. Its ready-made browser part fetches the model from a public server unless told otherwise: point it at our own files.
 - **NVIDIA Audio2Face-3D**: tools MIT, weights NVIDIA Open Model License, "ready for commercial/non-commercial use" [O model card v3.0, 180 million values], but its runtime needs an NVIDIA card [O SDK]. Not for the RX 6700.
 - **OpenFaceFX** (7333dc2) [O LICENSE: MIT]: from sound plus text, offline; for prepared lines.
 
 **3 A player notices** lips that stay open on "b" and "m", and eyes that do not move while someone speaks.
 
-**4 How we close it: take it.** callable-lipsync for live and prepared lines alike; our work is 51 face shapes on our people (MHR's 72 expressions mapped to them; the MakeHuman women the same). Est. 20 to 30 h. Adds 0.16 s (0.32 as delivered) to the 2.8 s before the first sound, nothing where the voice is ahead of its playing. No card time. One speaker takes 15 % of one core (small one 5 %).
+**4 How we close it: take it.** callable-lipsync for live and prepared lines alike; our work is 51 face shapes on our people (MHR's 72 expressions mapped to them; the MakeHuman women the same). Est. 20 to 30 h. Adds 0.16 s (0.32 as delivered) to the 2.8 s before the first sound, nothing where the voice is ahead of its playing. No card time. One speaker takes 20 % of one core (small one 5 %), by the maker's figures.
 
 **5 Smallest test.** Our man says ten lines of the game live, 8 hours. Pass: lips within 40 ms of the sound; closed on at least 90 % of p, b, m; no picture lost; the owner and 12 of 16 judges prefer it to today's loudness mouths.
 
@@ -174,7 +192,7 @@ The bar in everyday touch is held by own engines with years of capture, not by U
 **2 Best outside.**
 - **JoltPhysics.js 1.1.2** (jrouwe 9ff0665, 23 Dec 2026) [O `Examples/rig/powered_rig.html`]: MIT; every step reads a clip and calls `DriveToPoseUsingMotors`; a body and clips from Horizon Zero Dawn come with it under MIT [O Examples/assets/LICENSE]; test with them, do not ship them. A held-up, pushable body in the browser, as working sample code.
 - **Box3D** (erincatto 804557e, 15 Dec 2026) [O `shared/human.c` 371 to 526]: MIT, C; a human with springs and motors in each joint. Rapier (475caa3, Apache-2.0) has joint motors and ragdoll tests by file name.
-- **@hackbuild/humanoid 0.8.0** [O]: MIT code, a learned balance controller in the browser that steps to catch a shove; 102 MB, a robot's body, licence of the weights not opened. MimicKit (Apache-2.0) trains such controllers; needs an NVIDIA card.
+- **@hackbuild/humanoid 0.8.0** [O]: MIT code, a learned balance controller in the browser that steps to catch a shove; 102 MB, a robot's body, licence of the weights not opened. MimicKit (Apache-2.0 [O LICENSE]) trains such controllers, in NVIDIA's simulators.
 
 **3 A player notices** a body that goes limp like a sack, and one that snaps upright.
 
@@ -195,7 +213,7 @@ The bar in everyday touch is held by own engines with years of capture, not by U
 
 ## Could not open
 
-Epic's Fab page for the sample; the sample itself (only its file names); the AnimGen lesson (empty without a browser); GDC talks; O3DE's clips; BONES-SEED's licence. Hugging Face slowed this machine down after about 100 quick files and sends some through a host this session refuses, so two 100STYLE files are missing (StartStop_FW, Old_FW). I found no frame-time figures for hair or people in any shipped Unreal game, and no AMD figure for MotionBricks, NeDO or callable-lipsync.
+Epic's Fab page for the sample; the sample itself (only its file names); the AnimGen lesson (empty without a browser); GDC talks; O3DE's clips; BONES-SEED's licence. Hugging Face slowed this machine down after about 100 quick files and sends some through a host this session refuses, so two 100STYLE files are missing (StartStop_FW, Old_FW). I found no frame-time figures for hair or people in any shipped Unreal game (Indiana Jones, which has them, is not Unreal), and no AMD figure for MotionBricks, NeDO or callable-lipsync.
 
 ## Sources
 
@@ -208,7 +226,7 @@ Epic's Fab page for the sample; the sample itself (only its file names); the Ani
 | github.com/microsoft/Microsoft-Rocketbox 0943055 | 2 Oct 2022 | O | MIT; 471 clips |
 | github.com/o3de/o3de c72d584 | 25 Dec 2026 | O | licence and names of the 22 takes |
 | github.com/Mesh2Motion/mesh2motion-app 342da14 | 2026 | O | CC0 clips |
-| github.com/Anaylan/GASP-Refactored 4468c18 | 2 Nov 2026 | O (names) | what Epic's 5.8 pack holds and lacks |
+| github.com/ThiagoUriel/GASP-Refactored 4468c18 (fork of Anaylan's) | 2 Nov 2026 | O (names) | what Epic's 5.8 pack holds and lacks |
 | github.com/realchrisparker/AnimBench ed17a7d | 9 Dec 2026 | O (README) | two people on one timeline in Unreal, usable by an agent |
 | dev.epicgames.com, Unreal 5.9 release notes | read 27 Dec 2026 | O | animation framework Experimental; agents drive MetaHuman Animator; no cloth or hair news |
 | dev.epicgames.com, Unreal 5.8 release notes | read 27 Dec 2026 | O | cloth production ready; MotionMatchMulti Experimental; crowds |
@@ -238,4 +256,9 @@ Epic's Fab page for the sample; the sample itself (only its file names); the Ani
 | github.com/erincatto/box3d 804557e; dimforge/rapier 475caa3 | 15 Dec, 10 Oct 2026 | O | human with joint springs, MIT; motors, Apache-2.0 |
 | github.com/facebookresearch/MHR f03a9bf; google/GNM 69a73d4 | Dec 2026 | O | Apache-2.0 bodies |
 | Rim3D pull request 421, docs/design/hair-physics.md | 20 Nov 2026 | O | one strand head 9 to 13 ms on an RTX 5080 |
-| Search summaries for the games table, 5.4 notes, ML Deformer cost on consoles, AnimGen weights, strand test on RTX 4070 | 27 Dec 2026 | S | nothing by themselves |
+| advances.realtimerendering.com/s2025, "Strand-based hair and fur rendering in Indiana Jones and the Great Circle" (S. Kulikov, MachineGames), slides with notes | Aug 2025 | O | strands for all people at 60 a second, 1.95 ms on a PS5; how |
+| github.com/britonbaker/tuft-three 52da7d7 | 26 Dec 2026 | O, numbers W | moving single hairs on WebGPU, MIT |
+| developer.chrome.com, New in WebGPU 134 | 26 Feb 2025 | O | subgroups are in Chrome |
+| dev.epicgames.com, Unreal 5.4 release notes | read 27 Dec 2026 | O | motion matching production ready, on all of Fortnite's characters |
+| dev.epicgames.com, Real-Time Animation for MetaHumans; forums.unrealengine.com/t/2680349, /2675424 | read 27 Dec 2026 | O | live sound to face: editor yes, finished game not yet supported |
+| Search summaries for the games table, ML Deformer cost on consoles, AnimGen weights, strand test on RTX 4070 | 27 Dec 2026 | S | nothing by themselves |

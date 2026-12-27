@@ -1,0 +1,1 @@
+{ "name": "own-program-try", "private": true, "type": "module", "dependencies": { "gl": "10.0.0-rc.3", "three": "0.187.0", "webgpu": "0.6.2" } }

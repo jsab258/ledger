@@ -1,0 +1,9 @@
+// node judge.mjs ORIGINAL.half WxH TIMES A.bmp B.bmp ... : how near is each picture to a finely drawn original (drawn TIMES as fine)?
+import { readFileSync } from 'node:fs'; import { unhalf } from './png.mjs';
+const [ref, size, times, ...list] = process.argv.slice(2); const [W, H] = size.split('x').map(Number), k = +times, w = W / k, h = H / k;
+const curve = (v) => { v = Math.max(0, v); v = Math.min(1, (v * (2.51 * v + 0.03)) / (v * (2.43 * v + 0.59) + 0.14)); return 255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055); };
+const x = readFileSync(ref), r = new Uint16Array(x.buffer, x.byteOffset, x.length / 2), R = new Float32Array(w * h * 3);
+for (let y = 0; y < h; y++) for (let q = 0; q < w; q++) for (let c = 0; c < 3; c++) { let s = 0; for (let j = 0; j < k; j++) for (let i = 0; i < k; i++) s += curve(unhalf(r[((y * k + j) * W + q * k + i) * 4 + c])); R[(y * w + q) * 3 + c] = s / (k * k); }
+export function bmp(f) { const b = readFileSync(f), W = b.readInt32LE(18), H = b.readInt32LE(22), row = (W * 3 + 3) & ~3, o = new Float32Array(W * H * 3); for (let y = 0; y < H; y++) for (let q = 0; q < W; q++) for (let c = 0; c < 3; c++) o[(y * W + q) * 3 + c] = b[54 + (H - 1 - y) * row + q * 3 + 2 - c]; return { W, H, o }; }
+const fromHalf = (f) => { const x = readFileSync(f), r = new Uint16Array(x.buffer, x.byteOffset, x.length / 2), o = new Float32Array(w * h * 3); for (let i = 0; i < w * h; i++) for (let c = 0; c < 3; c++) o[i * 3 + c] = curve(unhalf(r[i * 4 + c])); return { W: w, H: h, o }; };
+for (const f of list) { const { W: a, H: b, o } = f.endsWith('.half') ? fromHalf(f) : bmp(f); if (a !== w || b !== h) { console.log(f, 'other size'); continue; } let sq = 0; for (let i = 0; i < o.length; i++) sq += (o[i] - R[i]) ** 2; console.log(`${(10 * Math.log10(65025 * o.length / sq)).toFixed(2)} dB  ${f}`); }

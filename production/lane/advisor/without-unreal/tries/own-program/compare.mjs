@@ -1,0 +1,4 @@
+// node compare.mjs A.half B.half WxH : how far apart are two pictures (as seen, 0 to 255)?
+import { readFileSync } from 'node:fs'; import { toView } from './png.mjs';
+const [a, b, s] = process.argv.slice(2); const [w, h] = s.split('x').map(Number); const L = (f) => { const x = readFileSync(f); return toView(new Uint16Array(x.buffer, x.byteOffset, x.length / 2), w, h); }; const A = L(a), B = L(b); let sum = 0, sq = 0, max = 0, over = 0; for (let i = 0; i < A.length; i++) { const d = Math.abs(A[i] - B[i]); sum += d; sq += d * d; if (d > max) max = d; if (d > 2) over++; }
+console.log(`mean difference ${(sum / A.length).toFixed(4)} of 255, largest ${max}, points more than 2 apart ${(over / A.length * 100).toFixed(4)} %, PSNR ${sq ? (10 * Math.log10(65025 * A.length / sq)).toFixed(1) + ' dB' : 'equal'}`);
