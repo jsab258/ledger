@@ -7,3 +7,5 @@
 5. align.py, fin.py: 106 points of the face on both pictures (insightface 2d106det from its GitHub release), painted picture bent back to the head: 3 to 6 mm off before, about 1 mm after. Rita on the page is made so.
 6. tohead.py: the other way round, the head bent to a painted picture in the model's own 253 numbers: Mandy, 0.8 to 1.3 mm before, 0.5 to 1.0 after, skin moved 2 to 4 mm. Her page shows the painted faces as they are.
 The approved picture is the target for bones and look; the head goes to the builder as points.
+
+Z-Image Turbo on the same bases (job faces4, strength .45, 16 steps, 270 s a picture against 55): bones 2 to 3 mm off instead of 3 to 6, a perm that is truer to 1990, skin rough and older (partly from the grain added for RealVisXL, so not a fair verdict on its skin). Nine of 24 made; ..\faces4\tools\finish.ps1 draws the rest in about 70 minutes.

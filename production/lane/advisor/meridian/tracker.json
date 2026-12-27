@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-27T19:29+01:00",
+ "updated": "2026-12-27T20:16+01:00",
  "headline": "The experiments come first. When they are done, the plan is thought through again with what they have shown. The night can be played meanwhile.",
  "jobs": [
   {
@@ -113,13 +113,13 @@
   },
   {
    "where": "pc",
-   "state": "running",
+   "state": "waiting",
    "steps": [],
    "name": "Faces for Rita and Mandy",
    "what": "Six invented faces each, on heads we can build. Two picture models paint the same twelve heads.",
-   "at": "2026-12-27T17:29",
    "fit": "You choose a face before their sessions start.",
-   "news": "19:03: the first model's twelve are on the picture page. The second model is painting."
+   "news": "Six each on the picture page, both models side by side for nine of the twelve.",
+   "wait": "for your choice, best before Thursday"
   },
   {
    "where": "pc",
