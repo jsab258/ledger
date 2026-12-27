@@ -67,7 +67,7 @@ def cords(g, P):
         k = [ids[((57 * (a - s * np.radians(w))) ** 2 + (p[:, 1] - y) ** 2 + 1e4 * (N[ids, 0] * s < 0) + 1e4 * (ear[ids] > .2)).argmin()] for w, y in ((100, 237), (84, 222), (68, 205), (54, 188), (41, 172), (29, 157), (19, 144))]
         c = form.way(P[k]); c = np.stack([np.interp(np.linspace(0, len(c) - 1, len(c) * 8), np.arange(len(c)), c[:, i]) for i in range(3)], 1); d2 = ((P[:, None] - c[None]) ** 2).sum(2); j = d2.argmin(1); d = np.sqrt(d2.min(1)); t = np.gradient(c, axis=0)[j]; t /= np.linalg.norm(t, axis=1, keepdims=True)
         dd = d * np.sign(((P - c[j]) * np.cross(N, t)).sum(1) * s); u = j / len(c); w = np.interp(u, [0, .15, .75, 1], [.45, 1, 1, .7]) * (g.groups['skin'] > 0) * (1 - np.clip(ear * 2, 0, 1)); b = np.interp(u, [.12, .32], [.25, 1])
-        o = N * ((5.6 * np.where(dd < 0, f(dd, 0, 4.4), f(dd, 0, 8.5)) - b * (3.8 * f(dd, -11.5, 6) + 1.7 * f(dd, 18, 8))) * w)[:, None]; o_ = o[ids]
+        o = N * ((6.2 * np.where(dd < 0, f(dd, 0, 3.9), f(dd, 0, 6.2)) - b * (4.4 * f(dd, -10.5, 5.5) + 2.0 * f(dd, 15, 7))) * w)[:, None]; o_ = o[ids]
         for _ in range(2): o_ = (o_[nn] * ww[..., None]).sum(1)          # laid smoothly over the skin: the outline of the neck may not ripple
         out[n] = 0 * o; out[n][ids] = o_ * 1.12
     return out

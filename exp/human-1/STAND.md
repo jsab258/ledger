@@ -1,6 +1,6 @@
 # Where it stands
 
-Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 23:41 (the account's limit stopped the work from 13:30 to 16:34).
+Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 00:15 (27 Dec); three hours of the day before were lost to the usage limit (the account's limit stopped the work from 13:30 to 16:34).
 
 **The three ways, on the same half face.** (1) Skin grown by code along the folding directions of the model's own expressions, lit live. (2) A free scan of a real head (Lee Perry-Smith) wrapped on: looked young, painted and coarse, and it would have been somebody's likeness; it was plain after a quarter of an hour. (3) Light computed offline (Cycles) and baked: truer shadows, but dead as soon as he turns; it is kept as the measure for the live light. **Chosen: way 1**, with the live light corrected until it matched way 3.
 
@@ -16,7 +16,7 @@ Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 2
 - Built anew after round three: mouth shapes with pointed corners, the upper teeth higher and the lower ones showing as at 58, the moustache hanging unevenly over the lip, the tongue lying in the jaw; a blink that leaves the brow alone; side hair in locks that thins out at its edge.
 - `./build.sh` tried once from nothing in an empty folder (20:40 to 21:04): went through.
 
-**Next:** what the judges of round eight still name, in this order: teeth and tongue in the widest open mouth, a tendon in the turned neck, bags that move with the blink; moustache less even and less white; eyes darker under the lid; hair at the side; ear.
+**Next:** rounds ten and eleven of the judges; then the report brought up to date. Still weak: the run of the stitches on the sleeves, the moustache when the sun strikes it from the side.
 
 **Commands**
 
@@ -129,3 +129,16 @@ Stills passed with both. "Nothing wrong" once each for blink, looking about and 
 Stills passed with both. Looking about: "nothing wrong" twice. Blink: "nothing wrong" once; the other judge saw bags and crow's feet stay still. Turn: nothing breaks, but no tendon rises in the neck; no ordinary viewer would notice. Not passed: speech (at its widest the open mouth is a flat dark-red hole without teeth or tongue).
 
 The page holds this build (updated 23:22).
+
+**Round nine (00:03), two fresh helpers, everything new (tongue low for open sounds, neck muscle, ear, nape, moustache greyer, iris darker)**
+
+| picture | first | second |
+|---|---|---|
+| him, hard light, front | 72 | 74 |
+| him, hard light, side | 68 | 60 |
+| him, low sun | 63 | 64 |
+| him, grey shade, near | 57 | 70 |
+| MetaHuman in Unreal, front / side | 34 / 39 | 33 / 28 |
+| our Ron near | 13 | 13 |
+
+Stills passed with both. Looking about "nothing wrong" once; the other judge saw the eyes cross a little and the forehead stay still. Turn: no jump, the neck a little soft. Blink: lashes come out below the lid line. Not passed: speech (dark mouth, tips of the moustache like spikes in the sun, a lit finger of flesh beside the mouth). Since then: the fold beside the mouth flattened, the under-layer of the moustache as light as the upper one, tongue lighter, cheeks take part in speaking, forehead folds deepen with the brow, lashes start at the lid line, the eyes do not cross when he looks aside, sharper neck muscle, soft folds in the jumper.

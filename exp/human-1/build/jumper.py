@@ -31,6 +31,17 @@ def knit(R=1024, nx=8, ny=11, seed=4):
     f = wrap(f, .7); f /= f.std(); H2 = wrap(H, 1.1) + .020 * f; mm = W * nx / R; mmy = Ht * ny / R; gx = (np.roll(H2, -1, 1) - np.roll(H2, 1, 1)) / 2 / mm; gy = -(np.roll(H2, -1, 0) - np.roll(H2, 1, 0)) / 2 / mmy
     deep = wrap(H, 6) - wrap(H, 1.5); ao = np.clip(1 - 1.15 * np.clip(deep, 0, 1) - .45 * np.clip(H.max() * .55 - H, 0, 1.2), .12, 1); sh = np.clip(.5 + .11 * f + .16 * (ply - .6), 0, 1); return gx, gy, ao, sh, H2
 
+# where the wool is pulled: from the arm-pits up to the collar, across the shoulders, a sag below the collar. Points in metres as seen from the front, height in mm, half width in mm
+PULL = [([(.172, .012), (.140, .058), (.098, .100)], 4.2, 11), ([(.184, .044), (.158, .086), (.120, .124)], 3.4, 9), ([(.150, -.040), (.104, .010), (.060, .066)], 3.6, 13), ([(.205, .078), (.182, .108), (.150, .134)], 2.8, 9),
+        ([(-.168, .020), (-.128, .056), (-.090, .108)], 3.8, 12), ([(-.186, .052), (-.150, .080), (-.112, .118)], 3.9, 10), ([(-.140, -.030), (-.100, .022), (-.046, .060)], 3.0, 13), ([(-.200, .092), (-.170, .118), (-.138, .138)], 2.4, 9),
+        ([(-.066, .098), (-.022, .078), (.030, .076), (.074, .100)], 2.6, 11), ([(-.050, .054), (.004, .038), (.062, .046)], 2.2, 13)]
+def folds(X, q):
+    import form; N = mesh.normals(X, q); H = np.zeros(len(X)); on = np.where(N[:, 2] > .05)[0]
+    for pts, h, w in PULL:
+        c = form.way([X[on[((X[on, 0] - a) ** 2 + (X[on, 1] - b) ** 2).argmin()]] for a, b in pts]); d, j = cKDTree(c).query(X); t = j / (len(c) - 1); d = d * 1e3; e = np.clip(np.minimum((t + .04) / .30, (1.04 - t) / .40), 0, 1); e = e * e * (3 - 2 * e)
+        H += 1.9 * h * e * (np.exp(-(d / w) ** 2) - .50 * np.exp(-((d - 2.1 * w) / (1.1 * w)) ** 2))
+    return X + N * H[:, None] * 1e-3
+
 def main():
     d = np.load(os.path.join(man.WORK, 'drape.npz')); X, q = d['X'], d['q']; t = np.load(os.path.join(man.WORK, 'torso.npz')); g = man.load(); full = g.bind(man.identity(g)); v = full[man.Skin(g).ids]; body = d['body']; bq = d['bq']; rest = d['rest']; N = mesh.normals(X, q); log('shell', len(X), len(q), 'quads')
     # push it off his neck and body
@@ -40,6 +51,7 @@ def main():
     e = np.concatenate([q[:, [0, 1]], q[:, [1, 2]], q[:, [2, 3]], q[:, [3, 0]]]); ek = np.sort(e, 1); ek = ek[:, 0].astype(np.int64) * len(X) + ek[:, 1]; uq, cn_ = np.unique(ek, return_counts=True); bd = uq[cn_ == 1]; edge = np.zeros(len(X), bool); edge[np.r_[bd // len(X), bd % len(X)]] = True; e = np.concatenate([e, e[:, ::-1]]); Ad = sp.csr_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), (len(X),) * 2); Ad = sp.diags(1 / np.maximum(np.asarray(Ad.sum(1)).ravel(), 1)) @ Ad
     near = np.minimum(np.abs(PHI(rest)), np.where(PHI(rest) < .002, np.abs(SH(rest)), 9)); kk = (.65 * np.clip(1.3 - near / .030, 0, 1) * ~edge)[:, None]
     for _ in range(10): X = X + kk * (Ad @ X - X)
+    X = folds(X, q)
     f = X[q].mean(1); fr = rest[q].mean(1)
     T = np.load(os.path.join(man.WORK, 'arms.npy')) if os.path.exists(os.path.join(man.WORK, 'arms.npy')) else None; ax = np.abs(fr[:, 0]); sl_ = ax > .178 + .10 * (fr[:, 1] - .10); zmid = -.030 + .10 * np.clip(fr[:, 1] - .06, -1, .06); part = np.where(sl_, np.where(fr[:, 0] > 0, 2, 3), np.where(fr[:, 2] > zmid, 0, 1)); n = unit(np.cross(X[q[:, 2]] - X[q[:, 0]], X[q[:, 3]] - X[q[:, 1]])); lean = np.clip((n[:, 1] - .15) / .6, 0, 1); side = np.where(part == 0, -1., 1.); up = np.stack([0 * lean, np.ones_like(lean), side * lean * 1.1], 1)
     rq = rest[q]; armdir = np.stack([np.where(part == 2, 1., -1.), -np.ones(len(q)) * 1.0, 0 * lean], 1)       # along the sleeve in the shell's first shape
