@@ -4,7 +4,7 @@
 
 **Recommendation: stay with our renderer; sell it inside a browser core of our own (Electron), renewed about twice a year. Go on to a Windows program without a browser when two tests on his PC say so. Do not move to Unreal now.**
 
-**This is a judgement about risk, not a proof.** On speed the ways are level: nobody has yet shown a wet night with twenty people near him at 60, in any of the three. On work the estimate even leans to Unreal. What decides for us: two to three and a half months without anything better to see; the three hardest things stay open there too; and what we have today already stands and is liked, while 5.9 has never been opened here.
+**This is a judgement about risk, not a proof.** On speed the ways are level: nobody has yet shown a wet night with twenty people near him at 60, in any of the three. On work the estimate even leans to Unreal. What decides for us: two to three and a half months without anything better to see; the three hardest things stay open there too; and what we have today stands on his PC, parts of it praised by him [M3], while 5.9 has never been opened here.
 
 ## Side by side
 
@@ -28,7 +28,7 @@
 | Moving: shapes 1 to 2, brick, setts, tar and glass as Unreal materials 3 to 4, our people 3 to 4, rules, car and talk joined 1 to 2, menus 1 to 2 | none | 9 to 14 |
 | **Together** | **31 to 51** | **24 to 38** |
 
-**So on paper Unreal needs about a quarter less work than way 1, and about a third less than way 2a.** It is said here plainly. The table takes for granted that a week there brings as much as a week here, and nobody has measured that: about two months of Unreal work (22 September to 19 November) gave one 48-metre street [M7], but in a time when much of our work went into rules and reports; for our way we have a clock (53 minutes in the middle from a fault he names to its cure [M7]), for Unreal none that compares. Unreal 5.9's door for AI helpers is new, better and marked Experimental [36]; we have never opened it.
+**So on paper Unreal needs about a quarter less work than way 1, and about a third less than way 2a.** It is said here plainly. The table takes for granted that a week there brings as much as a week here, and nobody has measured that: about two months of Unreal work (22 September to 19 November) gave one 48-metre street [M11], but in a time when much of our work went into rules and reports; for our way we have a clock (53 minutes in the middle from a fault he names to its cure [M7]), for Unreal none that compares. Unreal 5.9's door for AI helpers is new, better and marked Experimental [36]; we have never opened it.
 
 ## What a player would see
 
@@ -45,13 +45,13 @@
 
 ## Risks
 
-**1. Browser.** (a) **The processor.** Everything runs in one thread, and with sixty people as built today it does not fit (GAPS.md, part 6). Three levels of people cut that part to a quarter in our try with plain figures, and a second thread for the drawing, tried in Chrome too, took all the rest off the game [T4]. Neither is in the game yet. (b) No enlarger. (c) Chrome changes every two weeks and three.js has begun to drop parts of our renderer [16, 20]; a fixed three.js and a core renewed twice a year answer that. (d) Nobody has sold a town with people this way. Slow Roads, an empty landscape in three.js, sells well [87 S].
+**1. Browser.** (a) **The processor.** Everything runs in one thread, and with sixty people as built today it does not fit (GAPS.md, part 6). Three levels of people cut that part to a quarter in our try with plain figures, and a second thread for the drawing, tried in Chrome too, took all the rest off the game's own thread [T4]; the pictures themselves did not come faster there, without a card. Neither is in the game yet. (b) No enlarger. (c) Chrome changes every two weeks and three.js has begun to drop parts of our renderer [16, 20]; a fixed three.js and a core renewed twice a year answer that. (d) Nobody has sold a town with people this way. Slow Roads, an empty landscape in three.js, sells well [87 S].
 
 **2. Own program.** (a) **Leaving the browser does not make the game's own reckoning faster by itself. Here it became about three times slower** (10.1 against 3.1 ms for 776 drawing orders, a processor playing the card), because Chrome hands the orders to a second process and goes on [T2]. About half of that is ANGLE's work, half three.js's own (`notes/F`, part 2). So the second thread comes first, in every way. (b) Chrome works round 225 known driver faults [20]; we would have to find them ourselves. (c) AMD's enlarger is offered for his kind of card [99], but its speed and its look on our picture are untested. (d) For 2b: EnglandRPG, 198,000 lines in nine days by an AI after weeks of preparation, does not hold 60 on an RTX 5080 W [41]. Writing an engine is possible; writing a fast one is the work.
 
 **3. Unreal.** (a) Two to three and a half months without a better picture for the owner to see. (b) His card: high settings hold 60 on our 48 m street with a few people and the voice, drawn small; at full size the title screen took 15.1 ms [M6]; with top settings big Unreal games run at 30 to 44 a second at 2560 x 1440 on the bigger sister of his card, measured mostly in woods, while Fortnite at High reaches 95 [2, 32]. (c) "Allows usage with AI: No" on the walking clips; the question to Epic is three days old [46]. (d) What works in the editor may fail in the finished game: an AI-built New York could not be packaged at all (`notes/E`). (e) Our own history, above.
 
-**Fair to Unreal.** It is the only one of the three on which towns with people have shipped. It has lamps, clean edges, mirrors, its own enlarger, traffic and a picture size that follows the load on the first day. If AMD's file failed us, Unreal would still have its own method. For a small, slow, beautiful game on strong cards it would be the better answer. Our records speak about 5.6 to 5.8; **5.9 is untested here.**
+**Fair to Unreal.** Towns with people have shipped on Unreal and on big studios' own engines, none on three.js. It has lamps, clean edges, mirrors, its own enlarger, traffic and a picture size that follows the load on the first day. If AMD's file failed us, Unreal would still have its own method. For a small, slow, beautiful game on strong cards it would be the better answer. Our own numbers are from 5.8; **5.9 is untested here.**
 
 ## The steps, and what would change the recommendation
 

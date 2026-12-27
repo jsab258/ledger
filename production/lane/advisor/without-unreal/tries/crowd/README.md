@@ -18,14 +18,14 @@ Second doubtful claim: "In a browser everything has to run in one thread, so a b
 
 The same sixty people, while the game itself reckons for 6 ms a picture (`thread.html`, `drawer.mjs`; the canvas is handed to a worker, which afterwards gets only 240 numbers a picture):
 
-| Way | the game's thread, ms a picture | 95 of 100 under | longest wait of the game |
-|---|---|---|---|
-| everything in one thread, people as today | 15.4 | 27.8 | 430 ms |
-| **drawing in a second thread, people as today** | **6.0** | **6.1** | **22 ms** |
-| everything in one thread, three levels | 8.1 | 9.3 | 389 ms |
-| **drawing in a second thread, three levels** | **6.0** | **6.1** | **21 ms** |
+| Way | the game's thread, ms a picture | 95 of 100 under | longest wait of the game's thread | pictures drawn a second |
+|---|---|---|---|---|
+| everything in one thread, people as today | 15.4 | 27.8 | 430 ms | 15 |
+| **drawing in a second thread, people as today** | **6.0** | **6.1** | **22 ms** | 17 |
+| everything in one thread, three levels | 8.1 | 9.3 | 389 ms | 23 |
+| **drawing in a second thread, three levels** | **6.0** | **6.1** | **21 ms** | 25 |
 
-So the game no longer waits for the drawing at all. The drawing itself does not get cheaper (9.4 and 2.4 ms); it must still be done within the 16.7 ms, which today's people leave room for only alone. The price is up to one picture more between pad and screen, not measured here. The long waits in one thread come partly from the processor playing the card here; on his PC they will be shorter.
+So the game's reckoning no longer waits for the drawing. **The picture itself did not come faster here**, where a processor plays the card; whether the street looks smoother only his PC can show. The game's 6 ms are an empty loop, and only a clock crosses to the other thread, no cars and no camera. The drawing itself does not get cheaper (9.4 and 2.4 ms); it must still be done within the 16.7 ms, which today's people leave room for only alone. The price is up to one picture more between pad and screen (our estimate, not measured). The long waits in one thread come partly from the processor playing the card here; on his PC they will be shorter.
 
 ## On his PC, one command
 
