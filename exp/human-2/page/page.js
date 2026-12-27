@@ -2,7 +2,7 @@
 import * as THREE from './three.module.min.js'; import { Docker } from './man.js';
 const $ = i => document.getElementById(i), canvas = $('c'), say = t => { $('say').textContent = t; };
 // standing, reaching and sitting go there and back without a break: from the first good moment to the last, slowing at both ends
-const SPAN = { wait: [.1, 5.25], reach: [.1, 3.0], sit: [.15, 6.6] }, clip = d => d === 'stand' ? 'wait' : d;      // standing means waiting: he shifts his weight, shades his eyes, leans out and looks round
+const SPAN = { wait: [.1, 5.25], reach: [.1, 3.0], sit: [.05, 5.5] }, clip = d => d === 'stand' ? 'wait' : d;      // standing means waiting: he shifts his weight, shades his eyes, leans out and looks round
 function swing(t, [a, b], e = .55) { const L = b - a, T = L + e; let u = t % (2 * T); if (u > T) u = 2 * T - u; return a + (u < e ? u * u / (2 * e) : u > T - e ? L - (T - u) ** 2 / (2 * e) : u - e / 2); }
 const hot = self.claude?.hot, start = d => run(d || {}).catch(e => { console.error(e); say('This device could not show him: ' + (e.message || e)); $('wait').classList.remove('gone'); });
 hot?.ready ? hot.ready(start) : start(hot?.data);

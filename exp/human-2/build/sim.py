@@ -3,7 +3,7 @@ usage: sim.py jacket|trousers walk [stand reach sit] ; env: NET (cell size, m), 
 import numpy as np, os, sys, time
 import moves, garment, body
 from body import WORK
-NET = float(os.environ.get('NET', .008)); SUB = int(os.environ.get('SUB', 20)); K = 30; OPEN = ('reach', 'wait')                # K: frames of the closing blend ; movements that are no round
+NET = float(os.environ.get('NET', .008)); SUB = int(os.environ.get('SUB', 20)); K = 30; OPEN = ('reach', 'wait', 'sit')                # K: frames of the closing blend ; movements that are no round
 
 def motion(F, W, name, laps=2, key='body'):
     """his skin for the lead-in and the laps, with the room under the arms; kept on disk"""
@@ -22,7 +22,7 @@ if __name__ == '__main__':
     else: W = garment.Wearer(F); g = garment.Jacket(NET)
     X0 = g.lay(F); more = dict(held=g.hold(X0, W, v0), cloth=trousers.DRILL, buttons=(), swing=0, mu=.45) if legs else {}; worn = os.environ.get('WORN'); th0 = np.load(worn) if worn else None; creep = float(os.environ.get('CREEP', 0))
     for nm in names:
-        bx, ex, p, n, go = motion(F, W, nm, key='legs' if legs else 'body'); print(nm, 'body', bx.shape, round(time.time() - t0), 's', flush=True); k = int(os.environ.get('LAPS', 2)); B, X_ = laps(bx, p, n, k, nm in OPEN), (None if legs else laps(ex, p, n, k, nm in OPEN)); first = p + n * (k - 1); J = os.path.join(WORK, f'{what}-{nm}.job')
+        bx, ex, p, n, go = motion(F, W, nm, key='legs' if legs else 'body'); print(nm, 'body', bx.shape, round(time.time() - t0), 's', flush=True); k = int(os.environ.get('LAPS', 2)); n = min(n, int(os.environ.get('UNTIL', n))); go = go[:n]; B, X_ = laps(bx, p, n, k, nm in OPEN), (None if legs else laps(ex, p, n, k, nm in OPEN)); first = p + n * (k - 1); J = os.path.join(WORK, f'{what}-{nm}.job')
         garment.job(J, g, garment.world(X0, go[0]), W, B, first, sub=SUB, warm=20, extra=X_, th0=th0, creep=creep, box=moves.crate() if nm == 'sit' else (), **(more if legs or nm == 'wear' else dict(held=garment.neck(g)))); del B, X_; Y, cr = garment.run(J, J[:-3] + 'out', g.n); os.remove(J); os.remove(J[:-3] + 'out')
         c = np.stack([go[:, 1], np.full(n, 1.), go[:, 2]], 1)[:, None]; far = np.abs(Y[:n] - c).max((1, 2)); print('farthest from him', far.max().round(2), 'm', flush=True)
         if not np.isfinite(far).all() or far.max() > 1.35: sys.exit(f'BLOWN: {what} {nm} left him at frame {int(np.argmax(~(far <= 1.35)))}')      # nothing may be built on a run like that
