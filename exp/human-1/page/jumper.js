@@ -13,7 +13,8 @@ void main(){ float sd=min(vS.x,vS.y)*1000.; if(sd<0.) discard; vec3 N=normalize(
  if(rib>.5){ float c=vU.x/1.15,k=cos(3.14159*2.*c); hs=-sin(6.28318*c)*.95; rh=.5+.5*k; uv=vec2(c*1.+.5+.28*sin(6.28318*c)/6.28318,vU.y*1.02); }
  vec4 kn=texture(tKnit,uv*uKn.xy); vec2 g=kn.xy*2.-1.; g*=abs(g)*uKn.z*(.84+.32*vn(vU*.45+13.)); float ao=kn.z;
  // stitches smaller than two or three pixels cannot be drawn one by one: they blur into plain wool, as they do for the eye
- vec2 fw=fwidth(vU); float far=smoothstep(.66,.30,max(fw.x,fw.y*.62)); g*=far; ao=mix(.80,ao,far); kn.w=mix(.5,kn.w,far); if(rib>.5){ float fr=smoothstep(.75,.35,fw.x); hs*=fr; rh=mix(.62,rh,fr); } if(rib>.5){ g*=mix(.35,.85,rh); g.x+=hs; ao=mix(.30,1.,smoothstep(0.,.75,rh))*mix(.8,ao,.8); }
+ // where the cloth is stretched the gaps between the stitches may not turn into black dots
+ vec2 fw=fwidth(vU); float far=smoothstep(.56,.14,max(fw.x,fw.y*.62)); g*=far*.80; ao=mix(.80,ao,far*.42); kn.w=mix(.5,kn.w,far); if(rib>.5){ float fr=smoothstep(.75,.35,fw.x); hs*=fr; rh=mix(.62,rh,fr); } if(rib>.5){ g*=mix(.35,.85,rh); g.x+=hs; ao=mix(.30,1.,smoothstep(0.,.75,rh))*mix(.8,ao,.8); }
  if(rib<.5&&sd<7.){ ao*=mix(.62,1.,smoothstep(0.,2.4,sd))*(1.+.10*smoothstep(1.5,3.5,sd)*smoothstep(7.,3.5,sd)); g*=mix(.55,1.,smoothstep(0.,3.,sd)); }
  vec3 n=normalize(N-T*g.x-B*g.y); vec3 L=toKey(vP); float nl=dot(n,L),nv=max(dot(n,V),.03),NV=max(dot(N,V),.03); vec3 wool=uWool*mix(.66,1.36,kn.w)*mix(.86,1.14,r2)*mix(.86,1.14,r1); wool=mix(wool,wool*vec3(1.22,1.16,1.05),.55*smoothstep(.45,.85,vn(vU*.021+3.)));
  float s=uKeyC.w>0.&&dot(N,L)>-.3?solid(vP,N,ign(gl_FragCoord.xy),.0012)*throughHair(vP):0.; float occ=mix(1.,ao,.85);

@@ -116,7 +116,7 @@ def make(h):
         # which way: up at the inner end, then outward, a little down at the tail; the upper row lies down over the lower one
         an = np.interp(al, [0, .15, .4, .75, 1], [1.25, .78, .36, .10, -.12]) - .42 * si + r.normal(0, .16, n) + N(5, 542 + side)[ij] * .25
         def bf(p, nn, an=an, side=side): out = tang(np.tile([side * 1., 0, 0], (len(p), 1)), nn); upw = tang(np.tile([0, 1., 0], (len(p), 1)), nn); return unit(out * np.cos(an)[:, None] + upw * np.sin(an)[:, None])
-        wild = r.random(n) < .10; L = np.interp(al, [0, .2, .6, 1], [8.0, 10.5, 10.0, 6.5]) * r.lognormal(0, .18, n) * np.where(wild, 1.65, 1); P = grow(h, P0, N0, bf, L, 8, r.normal(.50, .16, n).clip(.1, 1) + .35 * wild, r.uniform(.5, 2.0, n) + 3.5 * wild * r.random(n), 33 + side, stiff=.80, curl=.10, grav=.02, low=.30); P = clump(P, 7, .5, 35 + side, tight=.35)
+        tail = sstep(.42, .82, al); wild = r.random(n) < .10 * (1 - .8 * tail); L = np.interp(al, [0, .2, .6, 1], [8.0, 10.5, 9.4, 5.6]) * r.lognormal(0, .18, n) * np.where(wild, 1.65, 1); P = grow(h, P0, N0, bf, L, 8, r.normal(.50, .16, n).clip(.1, 1) * (1 - .62 * tail) + .35 * wild, r.uniform(.5, 2.0, n) * (1 - .6 * tail) + 3.5 * wild * r.random(n), 33 + side, stiff=.80, curl=.10, grav=.02, low=.30); P = clump(P, 7, .5, 35 + side, tight=.35)
         put(f'brow{side}', P, r.normal(.040, .007, n).clip(.024, .058) * np.where(wild, 1.2, 1), shade(np.where(wild, r.uniform(.02, .2, n), mix(r, n, [(.20, .03, .20), (.28, .38, .62), (.52, .68, 1.0)])), one(n, .06), r), shadow=1)
     # ---- lashes: short and few
     for e, (up, lo) in enumerate(lid_edges(h)):

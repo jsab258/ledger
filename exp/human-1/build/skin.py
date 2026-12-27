@@ -315,7 +315,7 @@ def colour(s, o, Z, seed=9, log=print):
     base = np.array([.815, .690, .600], np.float32); c = base * np.exp(-(me[..., None] * MEL + h[..., None] * HEM)); c *= 1 - (.46 * ears * np.clip(-o['ear_h'] / 2.6, 0, 1))[..., None] * np.array([.8, 1, 1.05], np.float32)      # hollows of the ear
     c *= 1 + lips[..., None] * np.array([-.10, -.085, .12], np.float32)                # rose, not orange
     # the shadow of shaved hair under the skin, and shaved ends as dots: grey ones pale, dark ones dark
-    be = np.clip(Z['beard'] + .8 * Z['tash'], 0, 1); wr = Z['wreath']; c *= 1 - be[..., None] * np.array([.150, .118, .090], np.float32) * (.90 + .08 * N(7, 98)[..., None]); c *= 1 - wr[..., None] * np.array([.34, .32, .29], np.float32)
+    nk = sstep(.47, .38, s.v); be = np.clip(Z['beard'] * (1 - nk) + blur(Z['beard'], 8.0, md) * nk + .8 * Z['tash'], 0, 1); wr = Z['wreath']; c *= 1 - be[..., None] * np.array([.150, .118, .090], np.float32) * (.90 + .08 * N(7, 98)[..., None]); c *= 1 - wr[..., None] * np.array([.34, .32, .29], np.float32)
     k_ = .20 * o['bare'][..., None]; c = c * (1 - k_) + blur(c, 2.6, md) * k_ * np.array([1.02, .975, .985], np.float32) * (1 + .05 * N(1.1, 131, 2)[..., None])
     q_ = blur(c, 6.0, md); f_ = blur(c, .9, md); c = c + (q_ - f_) * (.55 * blur(np.clip(Z['beard'], 0, 1), 2.5, md) * (1 - np.clip(lips * 1.5, 0, 1)))[..., None]          # under the stubble the skin is even: grain, not clouds
     dots = _scatter(np.clip(be * .85 + wr * .8, 0, 1).astype(np.float64), .62 / md, 501, R); n = len(dots); r = np.random.default_rng(501); dk = np.zeros((R, R)); lt = np.zeros((R, R)); d0 = np.zeros((R, R)); one = np.ones((R, R)); k = r.random(n) < .42

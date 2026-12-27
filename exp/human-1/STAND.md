@@ -1,6 +1,6 @@
 # Where it stands
 
-Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 02:00 (27 Dec); three hours of the day before were lost to the usage limit (the account's limit stopped the work from 13:30 to 16:34).
+Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 07:29 (27 Dec; the usage limit stopped the work from 02:12 to 07:17); three hours of the day before were lost to the usage limit (the account's limit stopped the work from 13:30 to 16:34).
 
 **The three ways, on the same half face.** (1) Skin grown by code along the folding directions of the model's own expressions, lit live. (2) A free scan of a real head (Lee Perry-Smith) wrapped on: looked young, painted and coarse, and it would have been somebody's likeness; it was plain after a quarter of an hour. (3) Light computed offline (Cycles) and baked: truer shadows, but dead as soon as he turns; it is kept as the measure for the live light. **Chosen: way 1**, with the live light corrected until it matched way 3.
 
@@ -16,7 +16,7 @@ Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 0
 - Built anew after round three: mouth shapes with pointed corners, the upper teeth higher and the lower ones showing as at 58, the moustache hanging unevenly over the lip, the tongue lying in the jaw; a blink that leaves the brow alone; side hair in locks that thins out at its edge.
 - `./build.sh` tried once from nothing in an empty folder (20:40 to 21:04): went through.
 
-**Next:** round fourteen is being filmed (02:00); then two fresh helpers; then the page and the report brought up to date. The work hours end about 02:55.
+**Next:** round fifteen is being filmed (07:27), the last one: the fourteen hours of work end about 08:00. Then two fresh helpers, the page, the report.
 
 **Commands**
 
@@ -196,3 +196,18 @@ Stills passed with both. Looking about: "nothing wrong" twice. Blink: "nothing w
 | our Ron near | 14 | 11 |
 
 Stills passed with both. Looking about: "nothing wrong" once; the other judge saw one eye narrow to a slit in a hard side look. Blink: "nothing wrong" once; the other missed the round of the eyeball under the shut lid. Turn: nothing breaks, but both saw collar and shoulders stand still while the head swings. Speech: two even rows of teeth like a denture, the chin hardly drops, no tongue in the wide open mouth. Since then: the chest leans and shifts with the head, the jaw opens further and the lips less, the lower row lower and less even, the tongue lighter again, the shut lid shaded as the ball beneath it, less squint in a side look.
+
+The page holds the build of this round (updated 07:20): opening, distance, light and "Speak" tried.
+
+**Round fourteen (07:21), two fresh helpers, everything new, street lamp again**
+
+| picture | first | second |
+|---|---|---|
+| him, street lamp, near | 76 | 78 |
+| him, hard light, front | 72 | 71 |
+| him, low sun | 69 | 65 |
+| him, hard light, side | 60 | 60 |
+| MetaHuman in Unreal, front / side | 36 / 42 | 33 / 40 |
+| our Ron near | 14 | 12 |
+
+Stills passed with both; the best so far. Looking about: "nothing wrong" once; the other judge was not sure whether he squints a little in one moment. Blink: "nothing wrong" once; the other missed a tug of the lower lids (no ordinary viewer would notice). Turn: the far eyebrow juts past the head as a stiff tuft, a pale patch with a hard edge under the jaw (both). Speech: in the round open mouth a flat pink plug without depth (both), the brows keep one worried slant. Since then: light in the mouth falls off quicker and the tongue lies lower in "oh", brow tails lie flat, the beard's shadow ends softly on the neck, more tug of the lower lid, brows rise and sink more in the sentence, creases glint less, calmer knit.
