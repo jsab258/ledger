@@ -1,6 +1,8 @@
 # Where it stands
 
-Started 26 Dec 2026, 09:50 UTC. Clock at this entry: 08:05, 27 Dec. The account's limit stopped the work twice (13:30 to 16:34 and 02:12 to 07:17); what lies between are the fourteen hours of work.
+Started 26 Dec 2026, 09:50 UTC; last build of him 27 Dec, 07:58. The account's limit stopped the work twice (13:30 to 16:34 and 02:12 to 07:17); what lies between are the fourteen hours of work.
+
+**Closed on 27 Dec at the owner's word.** No more judges: round sixteen was the last. Speech goes to a session of its own (see "Next"). Whoever builds another person reads `HOW.md` first: order of work with hours, what failed, what was named, every number that is only his, what breaks first with somebody else. The page holds the last build: all thirty files compared at 08:04 and again at 08:49. From 08:30 to 08:42 three quick trials of other people with this code, outside the branch and without judges: `HOW.md`, part 5, and `pictures/12-three-trials.jpg`. The code itself was not touched.
 
 **The three ways, on the same half face.** (1) Skin grown by code along the folding directions of the model's own expressions, lit live. (2) A free scan of a real head (Lee Perry-Smith) wrapped on: looked young, painted and coarse, and it would have been somebody's likeness; it was plain after a quarter of an hour. (3) Light computed offline (Cycles) and baked: truer shadows, but dead as soon as he turns; it is kept as the measure for the live light. **Chosen: way 1**, with the live light corrected until it matched way 3.
 
@@ -16,7 +18,9 @@ Started 26 Dec 2026, 09:50 UTC. Clock at this entry: 08:05, 27 Dec. The account'
 - Built anew after round three: mouth shapes with pointed corners, the upper teeth higher and the lower ones showing as at 58, the moustache hanging unevenly over the lip, the tongue lying in the jaw; a blink that leaves the brow alone; side hair in locks that thins out at its edge.
 - `./build.sh` tried once from nothing in an empty folder (20:40 to 21:04): went through. Tried again at 07:46 (27 Dec) with the pushed code, the free parts and the quayside pictures already there: 29 of 29 files came out exactly as they stood on the page. Since then only two scripts changed (`page/glsl.js`, `page/life.js`), and the build merely copies those.
 
-**Next:** the fourteen hours of work are used up; the page holds the last build. Whoever goes on starts with the wide-open mouth: a tongue with a rounded back, a furrow and a wet gleam instead of a flat grey slab; a moustache that opens with the lip (each hair hung on the lip, not on the skin above it); cheeks that are drawn in as the jaw drops. Then the fine lines of the forehead (soft folds instead of scratches when the brow lifts), the edge of the side hair, the eyes, the ear.
+**Next, speech (its own session).** What it finds here: the sounds with their times and the loudness in `page/life.js:2-3`, how strongly each sound shapes the mouth in `page/life.js:6-7`, the mouth shapes themselves in `build/moves.py:41-64`, the light inside the mouth in `page/glsl.js:97-109`, the teeth in `build/teeth.py`. What the last judges still named: at its widest the tongue is a flat grey slab (it needs a rounded back, a furrow, a wet gleam); the moustache does not open with the lip (hang each hair on the lip, not on the skin above it); the cheeks are hardly drawn in as the jaw drops. No pair of judges ever let the sentence pass, so do not count on small steps.
+
+**Next, still pictures (nobody is on it).** The eyes (too pale, too clean), the too even moustache, the edge of the side hair, the smooth cheek, chin and ear, the fine lines of the forehead when the brow lifts, more folds in the jumper.
 
 **Commands**
 
@@ -212,7 +216,7 @@ The page holds the build of this round (updated 07:20): opening, distance, light
 
 Stills passed with both; the best so far. Looking about: "nothing wrong" once; the other judge was not sure whether he squints a little in one moment. Blink: "nothing wrong" once; the other missed a tug of the lower lids (no ordinary viewer would notice). Turn: the far eyebrow juts past the head as a stiff tuft, a pale patch with a hard edge under the jaw (both). Speech: in the round open mouth a flat pink plug without depth (both), the brows keep one worried slant. Since then: light in the mouth falls off quicker and the tongue lies lower in "oh", brow tails lie flat, the beard's shadow ends softly on the neck, more tug of the lower lid, brows rise and sink more in the sentence, creases glint less, calmer knit.
 
-**Round fifteen (07:44), two fresh helpers, everything new, grey shade and against the light; the last round**
+**Round fifteen (07:44), two fresh helpers, everything new, grey shade and against the light**
 
 | picture | first | second |
 |---|---|---|
