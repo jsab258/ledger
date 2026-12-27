@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-27T10:03+01:00",
+ "updated": "2026-12-27T10:23+01:00",
  "headline": "The experiments come first. When they are done, the plan is thought through again with what they have shown. The night can be played meanwhile.",
  "jobs": [
   {
@@ -38,8 +38,8 @@
    "name": "Lips that move with speech",
    "what": "For recorded and live voices, on the new man.",
    "slot": "2",
-   "wait": "Sunday evening, when Without Unreal has ended",
-   "fit": "One at a time: then the account does not stop in between. Before Rita, so that she gets them too."
+   "wait": "Thursday 31 December, after the reset",
+   "fit": "So that you have room on that account until then. Before Rita, so that she gets them too."
   },
   {
    "where": "cloud",
@@ -48,7 +48,7 @@
    "name": "Rita",
    "what": "A second, very different person. Out of it come a builder that makes a person from a sheet, and a skill that says how.",
    "slot": "3",
-   "wait": "Thursday",
+   "wait": "after the lips",
    "fit": "She shows what in the way is general and what was only him."
   },
   {
@@ -366,7 +366,7 @@
   },
   {
    "at": "2026-12-31T04:00",
-   "what": "A new week on the third account: Rita, then Mandy, then the office and the cab"
+   "what": "A new week on the third account: lips, Rita, Mandy, then the office and the cab"
   },
   {
    "at": "2027-01-01T07:00",
