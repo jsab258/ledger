@@ -155,7 +155,7 @@ def calm(g, times, by=.5):
     from scipy.sparse import csr_matrix, identity, diags
     e = np.sort(np.concatenate([g.T[:, [0, 1]], g.T[:, [1, 2]], g.T[:, [2, 0]]]), 1); e, c = np.unique(e, axis=0, return_counts=True); rim = np.zeros(g.n, bool); rim[e[c == 1].ravel()] = True; keep = (c == 1) | ~(rim[e[:, 0]] | rim[e[:, 1]])
     i = np.concatenate([e[keep, 0], e[keep, 1], e[~keep, 0], e[~keep, 1]]); j = np.concatenate([e[keep, 1], e[keep, 0], e[~keep, 1], e[~keep, 0]]); free = ~rim[i] | (np.concatenate([c[keep], c[keep], c[~keep], c[~keep]]) == 1); W = csr_matrix((np.ones(free.sum()), (i[free], j[free])), (g.n, g.n)); d = np.asarray(W.sum(1)).ravel(); A = diags(np.where(d > 0, 1 - by, 1.)) + diags(np.where(d > 0, by / np.maximum(d, 1), 0)) @ W; return A.tocsr().astype(np.float32), times
-def tamed(g, Y, v0=.27, wide=.24, lean=.40):
+def tamed(g, Y, v0=.30, wide=.26, lean=.25):
     """the open lower front may lean out with the thigh, but it hangs: past some twenty degrees it is held back, softly, and what it loses in reach it gains in length downwards"""
     from scipy.spatial import cKDTree
     names = list(g.names); Y = np.array(Y, np.float32); flat, w = g.flat, g.w
