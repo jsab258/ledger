@@ -13,6 +13,16 @@ def flat(P, q, want):
     for i, j in ((0, 1), (1, 2), (2, 3), (3, 0), (0, 2), (1, 3)): e = P[q[:, j]] - P[q[:, i]]; k = np.arange(len(q)) + m; r += [k, k]; cidx += [q[:, j], q[:, i]]; val += [np.ones(len(q)), -np.ones(len(q))]; tu.append((e * ac).sum(1)); tv.append((e * up).sum(1)); m += len(q)
     A = sp.csr_matrix((np.concatenate(val), (np.concatenate(r), np.concatenate(cidx))), (m, len(P))); M = (A.T @ A + sp.identity(len(P)) * 1e-7).tocsc(); lu = sl.splu(M); return np.stack([lu.solve(A.T @ np.concatenate(t)) for t in (tu, tv)], 1)
 
+def tube(rest, u, q, s):
+    """a sleeve cannot be laid flat, it is a tube: round the arm by the angle, along the arm by the length, cut open on its under side"""
+    r = rest[u]; t = (s * r[:, 0] - r[:, 1]) / 2 ** .5; a = (s * r[:, 0] + r[:, 1]) / 2 ** .5; b = r[:, 2]; at, ca, cb = [], [], []
+    for lo in np.arange(.20, .42, .02):
+        k = (t >= lo) & (t < lo + .02)
+        if k.sum() > 8: at.append(lo + .01); ca.append((a[k].min() + a[k].max()) / 2); cb.append((b[k].min() + b[k].max()) / 2)
+    ca, cb = (np.polyval(np.polyfit(at, c, 1), np.maximum(t, .12)) for c in (ca, cb)); th = np.arctan2(b - cb, a - ca); w = np.clip((.24 - t) / .16, 0, 1); R = .0455 + .020 * w * w * (3 - 2 * w); per = 2 * np.pi * R; x = -s * th * R
+    bad = np.ptp(x[q], axis=1) > .5 * per[q].mean(1); lo = np.unique(q[bad][x[q[bad]] < 0]); new = np.full(len(u), -1); new[lo] = len(u) + np.arange(len(lo)); q = q.copy(); qb = q[bad]; m = x[qb] < 0; qb[m] = new[qb[m]]; q[bad] = qb
+    return np.r_[u, u[lo]], q, np.stack([np.r_[x, x[lo] + per[lo]], np.r_[-t, -t[lo]]], 1)
+
 def knit(R=1024, nx=8, ny=11, seed=4):
     """a patch of plain knitting: every loop is a yarn of three twisted plies; height and shade. Wraps round at its edges."""
     y, x = np.mgrid[0:R, 0:R].astype(np.float32); u = (x + .5) / R * nx; v = (1 - (y + .5) / R) * ny; rng = np.random.default_rng(seed); H = np.full((R, R), -9., np.float32); ply = np.zeros((R, R), np.float32); ang = np.zeros((R, R), np.float32); W, Ht = ST[0] * 1e3, ST[1] * 1e3; jx = rng.normal(0, .035, (ny, nx, 4)); rad = .235 * W * (1 + rng.normal(0, .05, (ny, nx)))
@@ -47,21 +57,26 @@ def main():
     # push it off his neck and body
     tr = cKDTree(body); bn = mesh.normals(body, bq); e, i = tr.query(X); h = ((X - body[i]) * bn[i]).sum(1); X = X + bn[i] * np.maximum(.0045 - h, 0)[:, None] * (e < .03)[:, None]; f = X[q].mean(1); fr = rest[q].mean(1)
     # parts: front, back, two sleeves; each with its own run of stitches. A square that a seam crosses belongs to both sides, and the page cuts it along the line, pixel by pixel
-    PHI = lambda r: np.abs(r[:, 0]) - (.178 + .10 * (r[:, 1] - .10)); SH = lambda r: r[:, 2] - (-.030 + .10 * np.clip(r[:, 1] - .06, -1, .06))
+    PHI = lambda r: np.minimum(np.abs(r[:, 0]) - (.178 + .10 * (r[:, 1] - .10)), (np.abs(r[:, 0]) + r[:, 1]) / 2 ** .5 - .102);          # beyond the shoulder seam and outside the flank: that is sleeve
+    SH = lambda r: r[:, 2] - (-.030 + .10 * np.clip(r[:, 1] - .06, -1, .06))
     e = np.concatenate([q[:, [0, 1]], q[:, [1, 2]], q[:, [2, 3]], q[:, [3, 0]]]); ek = np.sort(e, 1); ek = ek[:, 0].astype(np.int64) * len(X) + ek[:, 1]; uq, cn_ = np.unique(ek, return_counts=True); bd = uq[cn_ == 1]; edge = np.zeros(len(X), bool); edge[np.r_[bd // len(X), bd % len(X)]] = True; e = np.concatenate([e, e[:, ::-1]]); Ad = sp.csr_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), (len(X),) * 2); Ad = sp.diags(1 / np.maximum(np.asarray(Ad.sum(1)).ravel(), 1)) @ Ad
     near = np.minimum(np.abs(PHI(rest)), np.where(PHI(rest) < .002, np.abs(SH(rest)), 9)); kk = (.65 * np.clip(1.3 - near / .030, 0, 1) * ~edge)[:, None]
     for _ in range(10): X = X + kk * (Ad @ X - X)
     X = folds(X, q)
     f = X[q].mean(1); fr = rest[q].mean(1)
-    T = np.load(os.path.join(man.WORK, 'arms.npy')) if os.path.exists(os.path.join(man.WORK, 'arms.npy')) else None; ax = np.abs(fr[:, 0]); sl_ = ax > .178 + .10 * (fr[:, 1] - .10); zmid = -.030 + .10 * np.clip(fr[:, 1] - .06, -1, .06); part = np.where(sl_, np.where(fr[:, 0] > 0, 2, 3), np.where(fr[:, 2] > zmid, 0, 1)); n = unit(np.cross(X[q[:, 2]] - X[q[:, 0]], X[q[:, 3]] - X[q[:, 1]])); lean = np.clip((n[:, 1] - .15) / .6, 0, 1); side = np.where(part == 0, -1., 1.); up = np.stack([0 * lean, np.ones_like(lean), side * lean * 1.1], 1)
+    T = np.load(os.path.join(man.WORK, 'arms.npy')) if os.path.exists(os.path.join(man.WORK, 'arms.npy')) else None; ax = np.abs(fr[:, 0]); sl_ = PHI(fr) > 0; zmid = -.030 + .10 * np.clip(fr[:, 1] - .06, -1, .06); part = np.where(sl_, np.where(fr[:, 0] > 0, 2, 3), np.where(fr[:, 2] > zmid, 0, 1)); n = unit(np.cross(X[q[:, 2]] - X[q[:, 0]], X[q[:, 3]] - X[q[:, 1]])); lean = np.clip((n[:, 1] - .15) / .6, 0, 1); side = np.where(part == 0, -1., 1.); up = np.stack([0 * lean, np.ones_like(lean), side * lean * 1.1], 1)
     rq = rest[q]; armdir = np.stack([np.where(part == 2, 1., -1.), -np.ones(len(q)) * 1.0, 0 * lean], 1)       # along the sleeve in the shell's first shape
-    E1 = X[q[:, 1]] - X[q[:, 0]]; E2 = X[q[:, 3]] - X[q[:, 0]]; R1 = rq[:, 1] - rq[:, 0]; R2 = rq[:, 3] - rq[:, 0]; G = np.stack([(R1 * R1).sum(1), (R1 * R2).sum(1), (R2 * R2).sum(1)], 1); w = np.stack([(armdir * R1).sum(1), (armdir * R2).sum(1)], 1); det = G[:, 0] * G[:, 2] - G[:, 1] ** 2; ca = (w[:, 0] * G[:, 2] - w[:, 1] * G[:, 1]) / det; cb = (w[:, 1] * G[:, 0] - w[:, 0] * G[:, 1]) / det; along = -(E1 * ca[:, None] + E2 * cb[:, None]); want = np.where((part >= 2)[:, None], along, up)
+    E1 = X[q[:, 1]] - X[q[:, 0]]; E2 = X[q[:, 3]] - X[q[:, 0]]; R1 = rq[:, 1] - rq[:, 0]; R2 = rq[:, 3] - rq[:, 0]; G = np.stack([(R1 * R1).sum(1), (R1 * R2).sum(1), (R2 * R2).sum(1)], 1); w = np.stack([(armdir * R1).sum(1), (armdir * R2).sum(1)], 1); det = G[:, 0] * G[:, 2] - G[:, 1] ** 2; ca = (w[:, 0] * G[:, 2] - w[:, 1] * G[:, 1]) / det; cb = (w[:, 1] * G[:, 0] - w[:, 0] * G[:, 1]) / det; along = -(E1 * ca[:, None] + E2 * cb[:, None]);
+    want = np.where((part >= 2)[:, None], along, up)
     def metres(f):                                            # a field over the points, turned into distance on the finished shape
         t = np.concatenate([q[:, [0, 1, 2]], q[:, [0, 2, 3]]]); a, b, c = X[t[:, 0]], X[t[:, 1]], X[t[:, 2]]; nn = np.cross(b - a, c - a); A2 = np.linalg.norm(nn, axis=1).clip(1e-12); nn /= A2[:, None]; gr = (np.cross(nn, c - b) * f[t[:, 0], None] + np.cross(nn, a - c) * f[t[:, 1], None] + np.cross(nn, b - a) * f[t[:, 2], None]) / A2[:, None]; gm = np.linalg.norm(gr, axis=1); w = np.zeros(len(X)); g_ = np.zeros(len(X)); [(np.add.at(w, t[:, i], A2), np.add.at(g_, t[:, i], A2 * gm)) for i in range(3)]; return f / np.maximum(g_ / w, .2)
     ph, shd = metres(PHI(rest)), metres(SH(rest)); left = rest[:, 0] > 0; big = np.full(len(X), .05); CUT = [np.stack(c, 1) for c in ((-ph, shd), (-ph, -shd), (np.where(left, ph, -.05), big), (np.where(left, -.05, ph), big))]; zone = [(np.minimum(c[:, 0], c[:, 1])[q].max(1) > 0) if k > 1 else (c[:, 0][q].max(1) > 0) & (c[:, 1][q].max(1) > 0) for k, c in enumerate(CUT)]
     P, Q, UV, PT, CT = [], [], [], [], []; off = 0; src = []
     for k in range(4):
-        m = zone[k]; qq = q[m]; src.append(np.unique(qq)); CT.append(CUT[k][src[-1]]); u, inv = np.unique(qq, return_inverse=True); qq = inv.reshape(qq.shape); uv = flat(X[u], qq, (along if k > 1 else np.stack([0 * lean, np.ones_like(lean), (-1. if k == 0 else 1.) * lean * 1.1], 1))[m]); uv -= uv.mean(0); P.append(X[u]); Q.append(qq + off); UV.append(uv); PT.append(np.full(len(u), k)); off += len(u)
+        m = zone[k]; qq = q[m]; u, inv = np.unique(qq, return_inverse=True); qq = inv.reshape(qq.shape)
+        if k > 1: u, qq, uv = tube(rest, u, qq, 1. if k == 2 else -1.)
+        else: uv = flat(X[u], qq, np.stack([0 * lean, np.ones_like(lean), (-1. if k == 0 else 1.) * lean * 1.1], 1)[m])
+        uv -= uv.mean(0); src.append(u); CT.append(CUT[k][u]); P.append(X[u]); Q.append(qq + off); UV.append(uv); PT.append(np.full(len(u), k)); off += len(u)
     src = np.concatenate(src); CT = np.concatenate(CT); P = np.concatenate(P); Q = np.concatenate(Q); UV = np.concatenate(UV); PT = np.concatenate(PT); NN = mesh.normals(X, q)[src]; log('parts', np.bincount(PT))
     # collar: a ribbed band standing up round the neck, turned over at the top
     rim = d['rim']; rp = X[rim]; an = np.arctan2(rp[:, 0], rp[:, 2] + .015); o = np.argsort(an); rp, an = rp[o], an[o]; M = 168; th = np.linspace(-np.pi, np.pi, M, endpoint=False); c = np.stack([np.interp(th, np.r_[an - 2 * np.pi, an, an + 2 * np.pi], np.tile(rp[:, i], 3)) for i in range(3)], 1); fk = np.exp(-.5 * (np.minimum(np.arange(M), M - np.arange(M)) / 3.0) ** 2); fk /= fk.sum(); c = np.stack([np.real(np.fft.ifft(np.fft.fft(c[:, i]) * np.fft.fft(fk))) for i in range(3)], 1)
