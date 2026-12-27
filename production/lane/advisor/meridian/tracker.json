@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-27T22:50+01:00",
+ "updated": "2026-12-27T23:26+01:00",
  "headline": "The experiments come first. When they are done, the plan is thought through again with what they have shown. The night can be played meanwhile.",
  "jobs": [
   {
@@ -51,7 +51,7 @@
    "slot": "2",
    "wait": "after the lips",
    "fit": "She shows what in the way is general and what was only him.",
-   "news": "Her face is chosen: number 4."
+   "news": "Her face is chosen: number 4. Her wrinkles, spots and skin colour will be read from her portrait instead of made by rule."
   },
   {
    "where": "cloud",
@@ -140,7 +140,7 @@
    "state": "waiting",
    "steps": [],
    "name": "Stress test",
-   "what": "The whole Hook with sixty people for an hour, by day and in rain.",
+   "what": "The whole Hook with sixty people for an hour, by day and in rain. Also measured: how fast the man of code from X runs on your card.",
    "slot": "Mon",
    "wait": "23:00, alone in the night",
    "fit": "Its numbers say how fine people, clothes and rooms may be.",
@@ -204,7 +204,7 @@
    "state": "waiting",
    "steps": [],
    "name": "Guns, from A to Z",
-   "what": "Range, menace, a fight with cover, one shot in the street.",
+   "what": "Range, menace, a fight with cover, one shot in the street. New: the echo of a shot is worked out from the walls around it.",
    "slot": "Fri",
    "wait": "07:00, nine hours at most",
    "fit": "After movement, and before everything costs double on 4 January."

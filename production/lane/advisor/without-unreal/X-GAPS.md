@@ -268,3 +268,5 @@ Branch exp/human-1 (HOW.md, REPORT.md, pictures): a head and shoulders in three.
 3. **MakeHuman** https://x.com/DimmensCK/status/2137211904942813191 : known; Mandy's body and the docker's shoulders come from it.
 4. **Hair** https://x.com/WzrdOfGwendolyn/status/2137255781485719698 : one still seen, long brown hair, dense and credible; no code, no method told. Watch.
 5. **Schoeppingen** https://x.com/stefan_hamann/status/2137113698141438143 : a real village out of open map data in a browser tab. Our town is invented. No.
+
+DECIDED 27 December, 23:25 ("Ok"): 1. Nobody is measured in the stress job, Monday night (SOLVED.md, stress 8, pass lines fixed beforehand). 2. Rita's order takes the measured portrait, and his skin, eyes and hair as far as they are fast enough; else the docker's way plus the measuring (rita-1/NOTES.md). 3. The echo of a shot goes into the job "guns" on 1 January (SOLVED.md, guns 6).
