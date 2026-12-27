@@ -4,7 +4,7 @@ const u = v => ({ value: v });
 export const LOOK = { 'low-sun': { exposure: 2.15, contrast: 1.07, saturation: 1., white: [.85, 1, 1.29], grain: .0025 }, 'grey-shade': { exposure: 2.2, contrast: 1.13, saturation: .84, white: [1.02, 1, .96], grain: .003, hollow: .9, shape: 1.7 }, 'street-lamp': { exposure: 5.6, contrast: 1.05, saturation: 1., fill: 2.2, grain: .007 } };
 // where on the quay he does it (metres, and a turn in degrees); under the lamp he stands so that it falls on his back
 export const SHIFT = { walk: [-.08, -.10], stand: [-.28, .05], wait: [-.13, .14], reach: [.27, -.05], sit: [-.17, .13], 'street-lamp stand': [-.10, .22, 241.7], 'low-sun wait': [0.01, 0.19, 47], 'low-sun reach': [0.12, -0.18, 34], 'street-lamp walk': [-0.99, 0.71, 91], 'street-lamp wait': [-0.37, 0.5, 311.7], 'street-lamp reach': [-0.43, 0.67, 212] };
-export const CLOTHES = { jacket: { tiles: ['wool.png', 'yoke.png'], size: [.08, .15], fuzz: .16, nap: 1.7, grain: .8, fold: .8, keep: .95, swing: 2.3 }, trousers: { tiles: ['drill.png', 'yoke.png'], size: [.07, .07], fuzz: .09, nap: .9, grain: .5, fold: .66, keep: .45, swing: 1.6 } };
+export const CLOTHES = { jacket: { tiles: ['wool.png', 'yoke.png'], size: [.08, .15], fuzz: .16, nap: 1.5, grain: .8, fold: .8, keep: .95, swing: 2.3 }, trousers: { tiles: ['drill.png', 'yoke.png'], size: [.07, .07], fuzz: .09, nap: .9, grain: .5, fold: .66, keep: .45, swing: 1.6 } };
 export class Docker {
   constructor(r, o = {}) { this.r = r; this.o = o; this.st = new Stage(r, { shadow: o.shadow || 2048 }); this.sets = {}; this.pics = {}; this.now = null; this.shift = o.shift || SHIFT; }
   pic(n, rep) { return this.pics[n] ||= picture(this.r, n, rep); }
