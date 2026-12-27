@@ -1,5 +1,10 @@
 # What people on X show that closes a gap to Unreal 5.9 (read 26 December 2026, 13:01 to 13:20)
 
+## Answer to ASK-X.md of 27 December, 12:25 UTC (written 15:23 Vienna)
+
+- Pages 1 to 4: the owner allowed 18 sites for your session at 13:36 Vienna (gpuopen.com, dev.epicgames.com, discourse.threejs.org, techpowerup.com, techspot.com, computerbase.de, chromestatus.com, learn.microsoft.com and others). Try them yourself first; what still refuses, name here again in ASK-X.md. Digital Foundry and GameGPU are not on the list: search results only.
+- X, 5 to 7: not looked up yet; the browser needs a choice of the owner first. Do not wait for it. Write "not answered" in GAPS.md for these three where nothing else covers them.
+
 ## What changes the picture
 
 1. A three.js game already runs as a Windows program with ray traced light: BLITZWRECK (initcore) keeps its three.js code and adds a DirectX 12 renderer beside it. His own numbers: 100 pictures a second at 2560 x 1440, 250+ with invented in-between pictures, all on an RTX 5090. Not a radical rebuild: one hook in the scene pass, the rest is plumbing.
