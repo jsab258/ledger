@@ -1,6 +1,6 @@
 # Where it stands
 
-Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 07:29 (27 Dec; the usage limit stopped the work from 02:12 to 07:17); three hours of the day before were lost to the usage limit (the account's limit stopped the work from 13:30 to 16:34).
+Started 26 Dec 2026, 09:50 UTC. Clock at this entry: 07:47, 27 Dec. The account's limit stopped the work twice (13:30 to 16:34 and 02:12 to 07:17); what lies between are the fourteen hours of work.
 
 **The three ways, on the same half face.** (1) Skin grown by code along the folding directions of the model's own expressions, lit live. (2) A free scan of a real head (Lee Perry-Smith) wrapped on: looked young, painted and coarse, and it would have been somebody's likeness; it was plain after a quarter of an hour. (3) Light computed offline (Cycles) and baked: truer shadows, but dead as soon as he turns; it is kept as the measure for the live light. **Chosen: way 1**, with the live light corrected until it matched way 3.
 
@@ -8,7 +8,7 @@ Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 0
 - Bones: the chance head brought to the measures of a real broad man (`build/shape.py`), eyes 30 mm long and 8 mm open, set forward in their sockets.
 - Age as shape, not as scratches: bags, folds, jowls, temples, neck cords (`build/form.py`).
 - Skin, ears, lips, eyes, teeth, tongue; about 94,000 hairs one by one; knitted jumper with folds, ribbed collar and loose wool; our own British quayside in three lights.
-- 27 movements; he breathes, looks about, blinks unevenly, says his line with every sound in its place; wrinkles deepen, lashes turn with the lid, brow and cheeks stir with a glance, the neck muscle stands out when he turns.
+- 27 movements; he breathes, looks about, blinks unevenly, says his line with every sound in its place; wrinkles deepen, lashes turn with the lid, brow and cheeks stir with a glance, neck and chest go along when he turns.
 - Built anew after round one: shut lids laid over the ball of the eye along one clean line (`build/lids.py`), the inside of the mouth with light that falls off with depth, tongue and upper teeth, moustache trimmed above the lip, no veins like seams at the temples.
 - The page: starts by itself, drag, distance, light, speech, milliseconds a picture. About 26 MB in all, 140,000 triangles without the hair.
 - First critic heard (12:52): his ten points are worked off.
@@ -16,7 +16,7 @@ Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 0
 - Built anew after round three: mouth shapes with pointed corners, the upper teeth higher and the lower ones showing as at 58, the moustache hanging unevenly over the lip, the tongue lying in the jaw; a blink that leaves the brow alone; side hair in locks that thins out at its edge.
 - `./build.sh` tried once from nothing in an empty folder (20:40 to 21:04): went through.
 
-**Next:** round fifteen is being filmed (07:27), the last one: the fourteen hours of work end about 08:00. Then two fresh helpers, the page, the report.
+**Next:** the fourteen hours of work are used up; the page holds the last build. Whoever goes on starts with the sentence: let the moustache open with the lip (each hair hangs from the lip, not from the skin above it), show the upper lip beneath it, six upper teeth in one row, a chin that drops further. Then the edge of the side hair, the eyes, the ear.
 
 **Commands**
 
@@ -211,3 +211,16 @@ The page holds the build of this round (updated 07:20): opening, distance, light
 | our Ron near | 14 | 12 |
 
 Stills passed with both; the best so far. Looking about: "nothing wrong" once; the other judge was not sure whether he squints a little in one moment. Blink: "nothing wrong" once; the other missed a tug of the lower lids (no ordinary viewer would notice). Turn: the far eyebrow juts past the head as a stiff tuft, a pale patch with a hard edge under the jaw (both). Speech: in the round open mouth a flat pink plug without depth (both), the brows keep one worried slant. Since then: light in the mouth falls off quicker and the tongue lies lower in "oh", brow tails lie flat, the beard's shadow ends softly on the neck, more tug of the lower lid, brows rise and sink more in the sentence, creases glint less, calmer knit.
+
+**Round fifteen (07:44), two fresh helpers, everything new, grey shade and against the light; the last round**
+
+| picture | first | second |
+|---|---|---|
+| him, side, against the light | 73 | 80 |
+| him, hard light, front | 79 | 66 |
+| him, low sun | 76 | 72 |
+| him, grey shade, near | 67 | 60 |
+| MetaHuman in Unreal, front / side | 35 / 40 | 35 / 28 |
+| our Ron near | 16 | 14 |
+
+Stills passed with both; the best round of all. Turn: "nothing wrong" once; the other judge missed a tendon in the neck (no ordinary viewer would notice). Blink: the upper lids slide a little past the lower ones (no ordinary viewer would notice, both). Looking about: in one moment the lids still hang half shut while the eyes already look up (few would notice). Speech: moustache and cheeks barely stir, the upper teeth hang there like pegs, the chin drops too little; an ordinary viewer would notice (both). So conditions one and two are met in every round, the third is not.
