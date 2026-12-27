@@ -24,3 +24,7 @@ A fresh helper, 27 December 2026, told to find where the files are unfair to Unr
 ## Round two, 19:37 to 19:43 UTC
 
 Missing: what stands behind a house is drawn all the same. → row 58. Wrong: traffic runs in the driving build already (row 47); finished shaders reach Steam buyers by way of the Xbox app (row 18); 5.9's second movement system (row 42); Teryon Crisis moved its simulation, not its drawing (row 45); only languages are "ready" (row 54); the City Sample page names only a key for cars (row 25). Unfair: Unreal's sum was charged with twenty full people and the voice, ours with levels and none; the 6,240 commits include months before Unreal; "about the same work" hid a fifth less. → all mended, part 6 has an Unreal table on equal terms.
+
+## Round three, 19:44 to 19:48 UTC
+
+Missing: how to make 119 different people. → row 59. Weightiest: "On speed the ways are level" was true only of our own program with AMD's enlarger; the browser window recommended now needs up to 30 ms on paper where Unreal needs 14 to 15. → stands at the top of WAYS, in "Read this first" of GAPS and on ONE-PAGE. Also mended: one street in Unreal can be judged after days, not months; "we found nobody who made such a town alone"; the price of mirrors was never timed; our own wet night of October added to part 6; four things, not two, need a program of our own; blur of fast things (row 11). Checked and right: the sums of part 6, "a quarter less", "a third less", AMD's quote, eleven mended rows. This critic did not read the text again after these last changes.

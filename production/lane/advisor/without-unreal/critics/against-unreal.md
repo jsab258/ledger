@@ -19,3 +19,7 @@ Checked and run again by the critic: the walkers' cost 0.60 ms (report 0.63); th
 Missing: people who use the place, doors, chairs, counters. → row 57. Not an engine gap, but unsaid: live talk for strangers needs a server and costs about 0.6 US cents a line. → WAYS, money. Wrong: Kimodo did run on the owner's card on 30 November (row 55); "19 ms at night at High" was the run with top light and mirrors (part 6); the processor's 4.3 ms is the least, not the value (part 6, now a range); first sound (row 30); the list of what Unreal has ready is nearer thirty. Misleading in ONE-PAGE: "about the same work", "if both tests fail", "the cure worked". → all mended.
 
 "'Probably yes' is fair, but 'stay on our way' is a judgement about risk: the numbers are level on speed and lean to Unreal on work, and the page should say so." → it does now.
+
+## Round three, 19:44 to 19:46 UTC
+
+**"Gaps still missing: none missing."** The second-thread result was run again in a copy and holds (15.4 to 6.0 ms, longest wait 21 ms), but the report had left out that the pictures themselves did not come faster here. → report, row 45 and WAYS say so. Also mended: which marks were missing in the processor table; Unreal's night figure is for a dry night, ours for a wet one, and how it was reckoned; row 58; the source of the Unreal dates; our own 33 to 54 weeks named on ONE-PAGE. This critic did not read the text again after these last changes.
