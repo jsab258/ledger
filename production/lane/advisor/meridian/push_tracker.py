@@ -11,7 +11,7 @@ import datetime, json, os, re, sys, zoneinfo
 
 here = os.path.dirname(os.path.abspath(__file__))
 src, page = os.path.join(here, "tracker.json"), os.path.join(here, "index.html")
-STEP, JOB = ("done", "running", "next", "ahead"), ("running", "paused", "waiting", "done", "stopped")
+STEP, JOB = ("done", "running", "next", "ahead"), ("running", "paused", "waiting", "done", "stopped", "parked")
 
 
 def faults(t):
@@ -32,6 +32,10 @@ def faults(t):
             f.append("job %s: state or place unknown" % j["name"])
         if j["state"] in ("waiting", "paused") and not j.get("wait") or j["state"] in ("running", "done") and not j.get("at"):
             f.append("job %s: say what it waits for (wait) or since when (at)" % j["name"])
+        if j["where"] != "later" and j.get("q") not in {q["id"] for q in t["questions"]}:
+            f.append("job %s: q names the question it answers" % j["name"])
+        if j.get("start") and not re.fullmatch(r"20\d\d-\d\d-\d\d(T\d\d:\d\d)?", j["start"]):
+            f.append("job %s: start is a day, or a day and a time" % j["name"])
         f += ["job %s names step %s, which does not exist" % (j["name"], i) for i in j["steps"] if i not in by]
     if sum(j["state"] == "running" and j["where"] == "pc" for j in t["jobs"]) > 13:
         f.append("more than thirteen jobs run on his PC; the starter allows thirteen")
@@ -40,6 +44,7 @@ def faults(t):
     for x in t.get("dates", []):
         if not re.fullmatch(r"20\d\d-\d\d-\d\d(T\d\d:\d\d)?", x.get("at", "")) or not x.get("what"):
             f.append("date %r: at is a day, or a day and a time, and what says what happens" % x)
+    f += ["question %s: state is yes, no, half or open" % q["id"] for q in t["questions"] if q["state"] not in ("yes", "no", "half", "open")]
     for s in steps:
         if s["state"] not in STEP:
             f.append("step %s: state %s unknown" % (s["id"], s["state"]))
@@ -54,7 +59,7 @@ def faults(t):
             f.append("speed, %s: every time is [hours, what it was]" % r["what"])
     text = json.dumps(t, ensure_ascii=False)
     f += ["sign %r is not wanted on his page" % c for c in "\u2013\u2014\u00b7\u2022" if c in text]
-    ahead = json.dumps([t["headline"], t["jobs"], t["pieces"], t["play"], t["needs"]], ensure_ascii=False)
+    ahead = json.dumps([t["goal"], t["now"], t["questions"], [{k: v for k, v in j.items() if k not in ("start", "at")} for j in t["jobs"]], t["pieces"], t["play"], t["needs"]], ensure_ascii=False)
     f += ["looks like a forecast or a percentage: %s" % m for m in re.findall(
         r"\b20(?:2[7-9]|3\d)\b|\d ?%|\bper ?cent\b|\bby (?:January|February|March|April|May|June|July|August|September|October|November|December|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b", ahead)]
     return f
