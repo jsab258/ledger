@@ -15,7 +15,7 @@ Started 26 December 2026, 11:51 UTC. Limit: 14 hours of work (a usage limit stop
 - **Outline:** `cook.py`, `calm` evens the light net before it is packed; no more notches along sleeves. Against the light the outline of the wool is made of fibres.
 - **Surfaces by code** (`paint.py`): wool with fibres of other colours and lint that gathers, dented and cracked leather-cloth, worked buttonholes, each button sewn on its own way, uneven stitching, wear in patches at cuffs, pockets, hem, knees.
 - **Camera:** grain of film, more light when dark cloth fills the picture or the sun stands against it.
-- **Boots, jumper cuffs and neck, waist band, hands**; the head of exp/human-1, state ab478591.
+- **Boots, jumper cuffs and neck, waist band, hands**; the head of exp/human-1, state f9d27385.
 - **The quay**, built and lit by us, in low sun, grey shade and under a street lamp.
 - **The page** (`page/`), packing for the web (`build/web.py`), one-command build (`build.sh`).
 
@@ -46,6 +46,18 @@ Started 26 December 2026, 11:51 UTC. Limit: 14 hours of work (a usage limit stop
 - The hem runs unevenly by a few millimetres, its corners curl (`cook.py`, `hemline`); the open corner is weighted (`CORNER=5` in `build.sh`).
 - The head's hair has locks from a distance (`build/head.py`).
 - The camera stands across the light, not with it (`spin` in `page/shot.html`): with the sun behind the camera no fold shows.
+
+## Round 4 (07:38 to 07:47 UTC, two fresh helpers, told nothing)
+- Jacket: ours 65 and 62, "our-jacket" 44 and 43; from behind ours 60 and 67, "our-jacket" 34 and 32. Holds for the fourth time.
+- Strips: all fifteen rows called computer-made by both (78 to 97 percent). "Nothing in the clothes gives it away": standing by the lamp, turning by the lamp (both); hardly anything: walking and sitting by the lamp. Named most: a hem that sticks out like a board when he reaches or crouches, dark smudges on the back in grey shade that belong to no fold, trouser folds that look poured; outside the clothes painted-looking hair and a waxy face.
+- Stills: 20 of 20 told right, both (76 to 97 percent). Named most: one even layer of grain over sharp and blurred alike, blotches instead of fibres, outlines cut too sharply from a smooth blur.
+
+## After round 4 (sixth pass)
+- The cut was too wide at the bottom: 129 cm of hem round 107 cm of hips. Now 122 cm (`HEMW` in `build/garment.py`), and the turned-up hem is heavier and softer (`HEAVY`, `DBL` in `build.sh`). Worn in and simulated anew.
+- Grey shade: folds are shaped by where the sky is, not by darkened hollows (`shape` in `page/man.js`). No noise breaks up the trouser folds any more; it had made drops of them.
+- A lens spreads every point over more than one dot, and very bright dots no longer win when dots are averaged (`page/stage.js`): no stairs along dark cloth before a bright ground.
+- Wool without blotches, lint of every size once (`fluff` in `build/paint.py`), far less grain. Duller yoke.
+- The newest head of exp/human-1 (state f9d27385): hair in locks.
 
 ## Commands
 - Everything from nothing: `bash build.sh /some/folder/outside/git` (about three hours on four slow cores); the finished page is then in `<folder>/site`.

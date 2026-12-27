@@ -8,7 +8,7 @@ unit = lambda a: a / np.maximum(np.linalg.norm(a, axis=-1, keepdims=True), 1e-12
 sm = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1))
 
 class Jacket:
-    L, CHEST, HEM, VA, SHOULDER = .665, .325, .323, .385, .150          # back length, quarter chest, quarter hem, armhole level, shoulder run
+    L, CHEST, HEM, VA, SHOULDER = .665, .325, float(os.environ.get('HEMW', .306)), .385, .150          # back length, quarter chest, quarter hem, armhole level, shoulder run
     LAP = .032; YOKE_B, YOKE_F = .470, .492; COLLAR = .110; STAND = (.034, .017)      # collar height ; how high it stands behind and in front
     BUTTONS = [.530, .418, .306, .194, .082]; BW, CW, SL = .213, .146, .578   # half widths of sleeve and cuff, sleeve length
     POCKET = (.078, .252, .036, .222); ROWS = [('back', 'frontL', 'frontR'), ('sleeveL', 'sleeveR'), ('collar',)]

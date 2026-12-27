@@ -13,7 +13,7 @@ say sources
 for f in common lod1; do [ -f src/$f.done ] || { curl -fsSL -o src/$f.zip https://github.com/facebookresearch/MHR/releases/latest/download/mhr-assets-v1-$f.zip; python3 -m zipfile -e src/$f.zip src/mhr; touch src/$f.done; }; done
 for f in $(python "$here/build/moves.py" list); do [ -f src/bvh/$f ] || curl -fsSL -o src/bvh/$f https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/$(printf %03d "$((10#${f%%_*}))")/$f; done
 say "the head of the other session"
-[ -d head-src ] || { git clone -q --filter=blob:none --no-checkout --single-branch -b exp/human-1 https://github.com/jsab258/ledger head-src; (cd head-src && git sparse-checkout set exp/human-1 && git checkout -q ab478591); }
+[ -d head-src ] || { git clone -q --filter=blob:none --no-checkout --single-branch -b exp/human-1 https://github.com/jsab258/ledger head-src; (cd head-src && git sparse-checkout set exp/human-1 && git checkout -q f9d27385); }
 [ -f head-out/man.bin ] || { mkdir -p head-work head-out; ln -sfn "$HUMAN_WORK/venv" head-work/venv; (cd head-src/exp/human-1 && python3 - <<'P'
 s = open('build.sh').read(); a = s.index('for k in low-sun grey-shade'); b = s.index('cp ../page/*.js'); open('build-nolight.sh', 'w').write(s[:a] + s[b:])
 P
@@ -23,7 +23,7 @@ say movement; python moves.py; python -c "import moves, numpy as np, os; p = os.
 say boots; python boots.py
 say cloth; g++ -O3 -march=native -ffast-math -fopenmp -o "$HUMAN_WORK/cloth" cloth.cpp; W=$HUMAN_WORK
 FOLD=0 HEAVY=0 BEND=1.05e-4 YOKE=1.8 DBL=2.6 NET=.0065 SUB=24 LAPS=1 CREEP=2 python sim.py jacket wear        # the creases of wear, set in stiffer cloth
-SWING=3 CLING=2 IDAMP=.018 BEND=4.2e-5 DBL=1.1 FACE=.9 HEAVY=0 CORNER=5 COMP=4 WORN=$W/jacket-worn-wear.npy NET=.0065 SUB=24 LAPS=1 python sim.py jacket walk sit reach wait        # loose, the hem soft, the swing left in
+SWING=3 CLING=2 IDAMP=.018 BEND=4.2e-5 DBL=.7 FACE=.8 HEAVY=1.3 CORNER=3 COMP=4 WORN=$W/jacket-worn-wear.npy NET=.0065 SUB=24 LAPS=1 python sim.py jacket walk sit reach wait        # loose, the hem soft, the swing left in
 FOLD=0 UP=0 BEND=4.2e-5 NET=.0075 SUB=20 LAPS=1 CREEP=1.5 python sim.py trousers sit; WORN=$W/trousers-worn-sit.npy NET=.0075 SUB=20 LAPS=1 python sim.py trousers walk wait reach sit
 say packing; python cook.py jacket walk sit reach wait; python cook.py trousers walk sit reach wait; python limbs.py
 say "surfaces and the quay"; python paint.py tiles jacket trousers; cp "$W"/tiles/*.png "$W"/sheets/*.png "$HUMAN_OUT"/
