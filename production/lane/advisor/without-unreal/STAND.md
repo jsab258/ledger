@@ -1,16 +1,13 @@
-# STAND: without Unreal
+# Stand
 
-Started 27 December 2026, 12:14:56 UTC. Ends when the goal is met, at the latest 20:14 UTC. Branch exp/without-unreal, nothing else is pushed.
+27 December 2026, 12:55 UTC. Began 12:15, ends 20:15 at the latest.
 
-| Part | Stands |
+| Part | Stand |
 |---|---|
-| GAPS.md | not begun |
-| WAYS.md | not begun |
-| tries/ | not begun |
-| critics | not begun |
-| ONE-PAGE.md | not begun |
+| Notes | light (A) nearly done; people (B) and crowds, detail, loading (C) under way; tools, crashes, Steam, sound (D) and other people's code (E) not begun |
+| Try 1, light of the whole quarter through 24 hours | works; variants are running |
+| Try 2, our renderer in a program of our own with AMD's enlarger | works here with FSR 3.1.6; the one command for his PC is ready |
+| Try 3, movement for sixty people | not begun |
+| GAPS.md, WAYS.md, critics, ONE-PAGE.md | not begun |
 
-**12:25** Read: KNOWN, AAA, X-FINDS, BAKED-LIGHT, after-play, hook, look2, clothes, exam, the browser research, R2, R3, T4, X-GAPS (27 December 13:08), exp/human-1, exp/human-2, pc2/rival-1, and on main our own measurements of Unreal 5.8 on his RX 6700 (3 October).
-**Next:** three rounds of helpers, the three tries, then the table.
-
-What this machine can open: public repositories by git, raw files, npm, PyPI, and a search service that gives summaries. Refused: gpuopen.com, dev.epicgames.com, discourse.threejs.org, arxiv.org, youtube, Steam. A number that comes only from a search summary is marked so.
+Next: the light try's report, then the movement try, while D and E read.
