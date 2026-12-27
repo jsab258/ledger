@@ -1,16 +1,17 @@
 {
  "shape": 2,
- "updated": "2026-12-27T11:09+01:00",
+ "updated": "2026-12-27T12:19+01:00",
  "headline": "The experiments come first. When they are done, the plan is thought through again with what they have shown. The night can be played meanwhile.",
  "jobs": [
   {
-   "where": "mac",
-   "state": "running",
+   "where": "cloud",
+   "state": "paused",
    "steps": [],
-   "name": "The whole town as rules",
-   "what": "Seven weeks run from start to finish without a picture: deeds, police, crew, three rival firms, the story's cards.",
-   "at": "2026-12-26T17:56",
-   "news": "07:50: every part names the rule that carries it, and the pieces the critic missed are built."
+   "name": "The man's clothes",
+   "what": "The docker's jacket, trousers and boots on the same man, with recorded folds.",
+   "at": "2026-12-26T12:51",
+   "news": "10:56: all saved. The jacket won every round against our jacket so far; moving in daylight and from very near, the judges still see a computer's work.",
+   "wait": "your go after 13:10: the five hours ran out just before 11:00, a few minutes from its end"
   },
   {
    "where": "cloud",
@@ -79,7 +80,7 @@
    "name": "Ordinary days",
    "what": "600 to 800 everyday lines for 17 people.",
    "slot": "1",
-   "wait": "after the town as rules, which ends on Friday at the latest"
+   "wait": "your word on what the Mac does next"
   },
   {
    "where": "pc",
@@ -220,13 +221,13 @@
    "wait": "once you like a look"
   },
   {
-   "where": "cloud",
+   "where": "mac",
    "state": "done",
    "steps": [],
-   "name": "The man's clothes",
-   "what": "The docker's jacket, trousers and boots on the same man, with recorded folds.",
-   "at": "2026-12-27T10:56",
-   "news": "10:56: the jacket won every round against our jacket so far. Moving in daylight and from very near, the judges still see that it is made by a computer."
+   "name": "The whole town as rules",
+   "what": "Seven weeks run from start to finish without a picture: deeds, police, crew, three rival firms, the story's cards.",
+   "at": "2026-12-27T11:50",
+   "news": "All eight conditions met by its own checks. No person has played it yet."
   },
   {
    "where": "cloud",
