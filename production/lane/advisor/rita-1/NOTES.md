@@ -1,7 +1,7 @@
 # Notes for Rita's prompt (Thursday 31 December, after the lips)
 
 - From HOW.md of exp/human-1, its last lines: her sheet; his numbers out of the code (proof: the same files to the byte); bones; the perm on the grey head (two hours at most); neck and collar; the bare mouth with her own teeth; glasses, earrings. Two rounds of judges, then stop.
-- Before Thursday the owner sees and approves a sheet of her face (front, three quarters, side). No approved face, no start.
+- HER FACE IS CHOSEN (27 December, 20:46): number 4, "square face, wide jaw, thin lips": rita-1/faces/rita.npz, index 3 (points and 253 numbers); its picture is the target for skin, hair and age (picture page, #rita, Rita 4).
 - Comparing by program (his Ok, 27 December 15:45; after https://x.com/Che0dan/status/2137065298943766818 ): with OpenCV, her outline and the heights of eye, nose, lips and chin from the build against the approved sheet, at the same size and angle; a picture of the differences; defects cut out and enlarged; everything on ONE sheet, looked at once or twice a round. One view and one light are kept back and only used at the end: what was tuned to one side breaks on the other. It measures shape, not life; skin and look stay with the eye.
 - Where her face comes from (asked by him, 27 December 16:10): like the docker's, invented by chance out of Google's free head model (GNM), a few hundred women drawn, about six that fit her shown to him from three sides, aged to 56. So the sheet IS a head that can be built, to the millimetre, and nobody's likeness. A picture painted over it by Gemini is only for his imagination, never the measure.
 - Everything that moves is judged as film at 60 pictures a second and measured, never by rows of stills.

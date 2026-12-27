@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-27T20:16+01:00",
+ "updated": "2026-12-27T20:56+01:00",
  "headline": "The experiments come first. When they are done, the plan is thought through again with what they have shown. The night can be played meanwhile.",
  "jobs": [
   {
@@ -21,7 +21,7 @@
    "what": "Can we match Unreal without it, and what is missing. Eight hours at most.",
    "fit": "Before office and cab: it may change how rooms and light are made.",
    "at": "2026-12-27T13:15",
-   "news": "14:18: three tries work (light for a whole quarter, our own program, sixty people walking). Nothing saved since then, so it probably waits for a continue."
+   "news": "20:46: running, by your word. Its last save is from 14:18."
   },
   {
    "where": "cloud",
@@ -115,11 +115,11 @@
    "where": "pc",
    "state": "waiting",
    "steps": [],
-   "name": "Faces for Rita and Mandy",
-   "what": "Six invented faces each, on heads we can build. Two picture models paint the same twelve heads.",
-   "fit": "You choose a face before their sessions start.",
-   "news": "Six each on the picture page, both models side by side for nine of the twelve.",
-   "wait": "for your choice, best before Thursday"
+   "name": "Mandy's face",
+   "what": "Rita is chosen: number 4. Mandy is number 2, made fresher: three versions.",
+   "fit": "Before her session, after Rita.",
+   "news": "20:55: 2a, 2b and 2c are on the picture page.",
+   "wait": "for your choice of 2a, 2b or 2c"
   },
   {
    "where": "pc",
