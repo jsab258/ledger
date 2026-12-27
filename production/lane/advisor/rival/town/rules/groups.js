@@ -33,4 +33,5 @@ import * as Friends from './friends.js';
 import * as Crowd from './crowd.js';
 import * as Big from './big.js';
 import * as Court from './court.js';
-export const EXTRA = [Things, Law, Beat, Call, Squad, Deeds, Matters, Asked, Heads, Fate, Firm, Crew, Hold, Rivals, Jobs, Story, Street, Days, Seen, Gear, Hands, Aid, Phone, Kept, Trade, Cars, Foe, Bars, Talked, Hearsay, Friends, Crowd, Big, Court];
+import * as Threads from './threads.js';
+export const EXTRA = [Things, Law, Beat, Call, Squad, Deeds, Matters, Asked, Heads, Fate, Firm, Crew, Hold, Rivals, Jobs, Story, Street, Days, Seen, Gear, Hands, Aid, Phone, Kept, Trade, Cars, Foe, Bars, Talked, Hearsay, Friends, Crowd, Big, Court, Threads];

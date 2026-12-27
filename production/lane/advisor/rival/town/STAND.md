@@ -12,8 +12,8 @@ Five changes and one small one, each behind its own switch in `rules/on.js`: `jo
 | Playing by hand | `play/hand.mjs` with `play/say.mjs` and `data/hand.json`; `node check/hand.mjs [lives] [days] [kind to show]` plays it by lot and looks for holes in the texts |
 | 1 Fewer and bigger jobs (`jobs`) | stands: `rules/big.js`, `data/big.json`. Small thefts 60 -> 29 a life; an ordinary Frank prepares 1 job a week for two days or more; 4.2 of 10 are done; it fails at every step; whoever was asked, looked at or met knows of it |
 | 2 The law finishes (`court`) | stands: `rules/court.js`, `data/bench.json`, hooks in `law.js`. Of ten arrests 7 end before the bench (before: 1.6), 5.4 with all four: a date he was told, somebody who speaks for or against him, a sentence that changes his weeks |
-| 3 The honest Frank (`honest`) | next |
-| 4 Somebody to lose (`lose`) | to do |
+| 3 The honest Frank (`honest`) | stands: `rules/threads.js`, `data/threads.json`. Ten stories that run over days (riders with an hour of their own, neighbours in trouble), another cab firm with a plan of its own, 91 small scenes (neighbours, strangers in the cab, people on foot). Over 100 honest lives: 8 long stories or more in the poorest life, 9.9 in the mean (before: matters 0 and 4.5); longest without anybody 7.0 waking hours in the worst life (before: 25). A stranger who gets in or stops him counts as somebody |
+| 4 Somebody to lose (`lose`) | next |
 | 5 Answers that count (`answers`) | to do |
 | No kind of matter more than twice a week (`repeats`) | to do |
 | A fresh critic, five players, three readers, thirty endings, `REPORT.md` | to do |

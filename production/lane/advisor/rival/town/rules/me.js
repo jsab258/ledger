@@ -38,6 +38,10 @@ export const cut = (W) => { const z = W.me.segs.at(-1); if (z.a > W.now) return;
 // out of everybody's reach for some hours, and back again
 const LENT = 'an evening of his own';
 export const away = (W, until) => { cut(W); const l = W.me.segs; while (l.length > 1 && l.at(-1).a >= W.now) l.pop(); const z = l.at(-1); if (z.b > W.now) z.b = W.now; const at = ends(W); l.push({ a: W.now, b: until, from: at, to: at, by: 'foot', why: LENT }); W.me.until = until; arrive(W); };
+// what he had laid out from here on falls away: he is where he is, at this minute, and so is his car
+export const early = (W) => { const l = W.me.segs; while (l.length > 1 && l.at(-1).a >= W.now) l.pop(); const z = l.at(-1); if (z.b > W.now) z.b = W.now; W.me.until = W.now; arrive(W); if (!W.me.nocar) W.me.carAt = z.at ?? z.to; };
+// whoever stops him on his way makes the way longer by that much
+export const longer = (W, mins) => { const z = W.me.segs.at(-1); if (z.at || z.a > W.now || z.b < W.now) return false; z.b += Math.round(mins); W.me.until = z.b; arrive(W); return true; };
 export const back = (W, place) => { const z = W.me.segs.at(-1); z.b = W.now; z.to = place; W.me.until = W.now; arrive(W); if (!W.me.nocar) W.me.carAt = place; };
 export const set = (W, k, v) => { W.me[k] = v; };
 export const mark = (W, k, v = W.now) => { W.me.did[k] = v; };
