@@ -12,7 +12,7 @@
     { "id": "a shopkeeper who cannot pay this week", "kind": "round", "cost": 1000, "mins": 25, "why": "what a door can bear" },
     { "id": "a second firm asking at the same door", "kind": "round", "cost": 1500, "mins": 40, "hurt": 0.1, "rival": true, "why": "2.17.1: a door pays at most two firms" },
     { "id": "a car with a bald tyre and a constable looking at it", "kind": "car", "cost": 1600, "mins": 30, "why": "five cars on wet cobbles" },
-    { "id": "a driver who took a fare off the book", "kind": "car", "cost": 0, "mins": 20, "who": true, "why": "half of a fare is less than all of it" },
+    { "id": "a driver who took a fare off the book", "kind": "car", "cost": 0, "mins": 20, "who": true, "by": "has taken a fare off the book", "why": "half of a fare is less than all of it" },
     { "id": "a clutch gone on the north road", "kind": "car", "cost": 3000, "mins": 35, "why": "ten-year-old saloons" },
     { "id": "his man at the post asked to move on", "kind": "post", "cost": 0, "mins": 40, "rival": true, "hurt": 0.12, "why": "RT2-09: a rival's man stands there too" },
     { "id": "a tenant three weeks behind", "kind": "let", "cost": 3000, "mins": 25, "why": "2.17.5: a tenant is a person with a purse" },

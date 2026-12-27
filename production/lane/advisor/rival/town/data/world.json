@@ -5,6 +5,7 @@
   "forbidden": ["customs", "harbour_board_back_office"],
   "sparks_at": ["net_loft", "iveson_hut", "pigeon_loft"],
   "sale_at": "chapel_hall",
+  "chair": { "flag": "mondays", "who": "chair_man" },
   "phone": { "far": ["fish_dock", "bonfire_ground", "allotments", "iveson_yard", "school"], "box_pence": 10, "wolf": 3 },
   "paint": { "by": "shaun_hewson", "at": "garage", "pence": 4500, "strange_days": 14 },
   "trade": { "at": "empty_unit", "from_day": 21, "rung": 3, "rent": 1800, "wage": 3500, "fit": 8000, "stock": 3000, "kinds": [ { "id": "a parcels office", "week": 14000, "man": ["darren_milner", "colin_mastin", "tracey_scarth"] }, { "id": "a second-hand shop", "week": 12000, "man": ["dennis_iveson", "neil_screeton", "tracey_scarth"], "hot": true }, { "id": "a tea bar", "week": 11000, "man": ["julie_kettlewell", "tracey_scarth", "karen_grummitt"] } ] },

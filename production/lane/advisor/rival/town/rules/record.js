@@ -14,7 +14,7 @@ const list = (x) => (x == null ? [] : Array.isArray(x) ? x : [x]);
 export function note(W, e) {
   let id = `${Math.round(W.now)}.${e.k}.${e.who ?? ''}.${e.to ?? ''}`; while (W.index[id] !== undefined) id += "'";
   const x = { id, m: W.now, r: e.r, k: e.k }; for (const k of ['who', 'to', 'at', 'n', 'mt', 'settles', 'lifts', 'here', 'knows']) if (e[k] != null && !(Array.isArray(e[k]) && !e[k].length)) x[k] = e[k];
-  x.b = [...new Set(list(e.b).filter(Boolean))]; x.c = [...new Set([...list(e.c), ...(e.who ? ['p:' + e.who] : []), ...(e.to ? ['p:' + e.to] : [])])]; x.v = e.v ?? 1;
+  x.b = [...new Set(list(e.b).flat().filter(Boolean))]; x.c = [...new Set([...list(e.c), ...(e.who ? ['p:' + e.who] : []), ...(e.to ? ['p:' + e.to] : []), ...(e.n?.firm ? ['firm:' + e.n.firm] : [])])]; x.v = e.v ?? 1;
   use(W, 'record.entry'); const before = W.last[e.r] === W.log.length; W.index[id] = W.log.length; W.log.push(x); if (before) W.last[e.r] = W.log.length; else use(W, e.r); for (const s of list(e.settles)) close(W, s, id, 'kept'); for (const s of list(e.lifts)) close(W, s, id, 'lifted'); return id;
 }
 export const entry = (W, id) => W.log[W.index[id]];

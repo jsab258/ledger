@@ -11,5 +11,5 @@
     { "id": "a gun", "kit": "gun", "who": "gun_seller", "from": "gun_seller", "pence": 18000, "day": 14, "rung": 2, "night": true, "gives": { "hurt": -0.25, "heat": 0.25 }, "tag": "bold" },
     { "id": "a better lock for the yard", "lock": true, "who": "locksmith", "from": "locksmith", "pence": 1200, "day": 1, "gives": { "risk": -0.05 }, "tag": "plain" },
     { "id": "a brief on call", "brief": true, "who": "brief", "from": "brief", "pence": 5000, "day": 7, "weekly": true, "gives": { "risk": -0.1 }, "tag": "sly" },
-    { "id": "a round of hot dinners for the rank", "treat": true, "at": "caff", "from": "caff_keeper", "pence": 1200, "day": 1, "gives": { "warm": 0.04 }, "tag": "kind", "every": 6 }
+    { "id": "a round of bacon rolls for the rank", "treat": true, "at": "caff", "from": "caff_keeper", "pence": 1200, "day": 1, "gives": { "warm": 0.04 }, "tag": "kind", "every": 6 }
   ] }
