@@ -1,6 +1,6 @@
 # Where it stands
 
-Started 26 Dec 2026, 09:50 UTC. Clock at this entry: 07:47, 27 Dec. The account's limit stopped the work twice (13:30 to 16:34 and 02:12 to 07:17); what lies between are the fourteen hours of work.
+Started 26 Dec 2026, 09:50 UTC. Clock at this entry: 08:05, 27 Dec. The account's limit stopped the work twice (13:30 to 16:34 and 02:12 to 07:17); what lies between are the fourteen hours of work.
 
 **The three ways, on the same half face.** (1) Skin grown by code along the folding directions of the model's own expressions, lit live. (2) A free scan of a real head (Lee Perry-Smith) wrapped on: looked young, painted and coarse, and it would have been somebody's likeness; it was plain after a quarter of an hour. (3) Light computed offline (Cycles) and baked: truer shadows, but dead as soon as he turns; it is kept as the measure for the live light. **Chosen: way 1**, with the live light corrected until it matched way 3.
 
@@ -14,9 +14,9 @@ Started 26 Dec 2026, 09:50 UTC. Clock at this entry: 07:47, 27 Dec. The account'
 - First critic heard (12:52): his ten points are worked off.
 
 - Built anew after round three: mouth shapes with pointed corners, the upper teeth higher and the lower ones showing as at 58, the moustache hanging unevenly over the lip, the tongue lying in the jaw; a blink that leaves the brow alone; side hair in locks that thins out at its edge.
-- `./build.sh` tried once from nothing in an empty folder (20:40 to 21:04): went through. Tried again at 07:46 (27 Dec) with the pushed code, the free parts and the quayside pictures already there: 29 of 29 files came out exactly as they stand on the page.
+- `./build.sh` tried once from nothing in an empty folder (20:40 to 21:04): went through. Tried again at 07:46 (27 Dec) with the pushed code, the free parts and the quayside pictures already there: 29 of 29 files came out exactly as they stood on the page. Since then only two scripts changed (`page/glsl.js`, `page/life.js`), and the build merely copies those.
 
-**Next:** the fourteen hours of work are used up; the page holds the last build. Whoever goes on starts with the sentence: let the moustache open with the lip (each hair hangs from the lip, not from the skin above it), show the upper lip beneath it, six upper teeth in one row, a chin that drops further. Then the edge of the side hair, the eyes, the ear.
+**Next:** the fourteen hours of work are used up; the page holds the last build. Whoever goes on starts with the wide-open mouth: a tongue with a rounded back, a furrow and a wet gleam instead of a flat grey slab; a moustache that opens with the lip (each hair hung on the lip, not on the skin above it); cheeks that are drawn in as the jaw drops. Then the fine lines of the forehead (soft folds instead of scratches when the brow lifts), the edge of the side hair, the eyes, the ear.
 
 **Commands**
 
@@ -225,4 +225,19 @@ Stills passed with both; the best so far. Looking about: "nothing wrong" once; t
 
 Stills passed with both; the best round of all. Turn: "nothing wrong" once; the other judge missed a tendon in the neck (no ordinary viewer would notice). Blink: the upper lids slide a little past the lower ones (no ordinary viewer would notice, both). Looking about: in one moment the lids still hang half shut while the eyes already look up (few would notice). Speech: moustache and cheeks barely stir, the upper teeth hang there like pegs, the chin drops too little; an ordinary viewer would notice (both). So conditions one and two are met in every round, the third is not.
 
-**The page, last build, tried in a browser without a graphics card (07:40 to 07:52):** starts by itself, dragging walks round him, the distance goes to half a metre, the button goes through the three lights, "Speak" starts the 5.7 seconds of sound and he moves his lips; it also holds on an upright phone screen. Not tried: a real graphics card, so the milliseconds on the owner's PC are unknown (here a picture takes two to four seconds).
+**Round sixteen (08:03), two fresh helpers; the same stills and films as in round fifteen in the other order, only the sentence newly built and newly filmed**
+
+Before it: the upper teeth lie in the shadow of lip and moustache (they had been lit like the lower ones and hung there as two white pegs), the side teeth fade more slowly, the jaw drops further in the open sounds.
+
+| picture | first | second |
+|---|---|---|
+| him, low sun | 74 | 67 |
+| him, hard light, front | 71 | 71 |
+| him, side, against the light | 66 | 76 |
+| him, grey shade, near | 64 | 63 |
+| MetaHuman in Unreal, side / front | 39 / 35 | 34 / 38 |
+| our Ron near | 14 | 14 |
+
+Stills passed with both. Turn: "nothing wrong" twice, for the first time. Blink: the lashes bunch up on the lower lid; the shut lids look flat (no ordinary viewer would notice, both). Looking about: the lids hang half over the upturned eyes in one moment (no ordinary viewer would notice, both). Speech: nobody names the upper teeth any more; at its widest the tongue is a flat grey slab (first), moustache and cheeks hardly take part (second); an ordinary viewer might sense it. So conditions one and two are met in every round, the third still is not.
+
+**The page, last build, tried in a browser without a graphics card (07:40 to 08:00):** starts by itself, dragging walks round him, the distance goes to half a metre, the button goes through the three lights, "Speak" starts the 5.7 seconds of sound and he moves his lips; it also holds on an upright phone screen. Not tried: a real graphics card, so the milliseconds on the owner's PC are unknown (here a picture takes two to four seconds).
