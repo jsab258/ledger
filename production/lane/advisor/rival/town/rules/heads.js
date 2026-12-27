@@ -119,6 +119,6 @@ RUN['heads.hold'] = (W, D, a) => { if (a.at > W.now) Me.stay(W, Math.ceil(a.at -
 export const standEnd = (W, D, q, ok, e, how) => { Mt.set(q, { due: null }); if (ok) { if (how === 'pays') like(W, q.by, 0.03, e); Mt.shut(W, D, q, 'his man', e, 'it was his man who came'); } else { Mt.set(q, { stage: q.stage + 1, heat: clamp(q.heat + 0.15), scarE: e }); Mt.sooner(W, D, q, 10); } };
 // whoever told them is named across the table, and he will remember it
 const headAnswer = ANSWER.head;
-ANSWER.head = (W, D, ask0, o, b) => { const n0 = W.log.length, q = W.matters[ask0.a.id], h = M.has(W, q.by, q.d[0]), from = h?.how === 'told' ? h.from : null; headAnswer(W, D, ask0, o, b); const e = W.log.slice(n0).find((x) => x.k === 'answer')?.id; if (e && from) W.gaveAway?.(W, D, from, q.d[0], q.by, e); };
+ANSWER.head = (W, D, ask0, o, b) => { const n0 = W.log.length, q = W.matters[ask0.a.id], h = M.has(W, q.by, q.d[0]), from = h?.how === 'told' && q.why !== 'love' ? h.from : null; headAnswer(W, D, ask0, o, b); const e = W.log.slice(n0).find((x) => x.k === 'answer')?.id; if (e && from) W.gaveAway?.(W, D, from, q.d[0], q.by, e); };
 export const WIRE = { tellHim, wordTo: post, standEnd };
 export { gbp, hhmm, stands, spend, whoAt };
