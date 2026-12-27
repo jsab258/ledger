@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-27T22:41+01:00",
+ "updated": "2026-12-27T22:50+01:00",
  "headline": "The experiments come first. When they are done, the plan is thought through again with what they have shown. The night can be played meanwhile.",
  "jobs": [
   {
@@ -15,13 +15,13 @@
   },
   {
    "where": "cloud",
-   "state": "running",
+   "state": "done",
    "steps": [],
    "name": "Without Unreal",
    "what": "Can we match Unreal without it, and what is missing. Eight hours at most.",
    "fit": "Before office and cab: it may change how rooms and light are made.",
-   "at": "2026-12-27T13:15",
-   "news": "20:46: running, by your word. Its last save is from 14:18."
+   "at": "2026-12-27T21:00",
+   "news": "Probably yes: 61 points looked at, none forces a change. Not proven yet: a rainy night with twenty people near at 60 pictures a second. Tests on your PC follow from Monday night."
   },
   {
    "where": "cloud",
@@ -143,7 +143,8 @@
    "what": "The whole Hook with sixty people for an hour, by day and in rain.",
    "slot": "Mon",
    "wait": "23:00, alone in the night",
-   "fit": "Its numbers say how fine people, clothes and rooms may be."
+   "fit": "Its numbers say how fine people, clothes and rooms may be.",
+   "news": "Now also measures card and processor apart, and AMD's enlarger. That is the question Without Unreal left open."
   },
   {
    "where": "pc",

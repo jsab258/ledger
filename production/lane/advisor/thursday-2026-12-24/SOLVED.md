@@ -364,6 +364,11 @@ What is measured already, so that you begin behind it:
 4. Never tried in any build: streets that come and go; the running light of a day over more than one street (..\look2: a table worked out in 68 seconds for one street, 66 to 95 pictures a second at 3440 x 1440).
 5. His floor: 60 pictures a second at 3440 x 1440, never under 30 (23 September). 12 to 20 people on the parade at busy hours (BLUEPRINT-02 FIT-G9).
 6. three-virtual-geometry (npm, 0.1.3): draws hugely fine still things in the browser's WebGPU; nothing that bends; the maker's own numbers, from a Mac.
+7. New on 27 December, 21:00: the branch exp/without-unreal (state 4562c4e90, production/lane/advisor/without-unreal: ONE-PAGE.md, GAPS.md part 6, tries\). It asks three things of your night, in this order:
+   a) CARD AND PROCESSOR APART, in every step of your test 1, at 1920 x 1080 and at 3440 x 1440: which of the two is too slow for sixty people? Everything else hangs on it. tries\crowd\CROWD.bat (three minutes) does it with plain figures and has a drawing on a second thread that worked there: try that lever first.
+   b) tries\own-program\FSR-TEST.bat (ten minutes): is AMD's enlarger fast enough on this card, in a program of our own?
+   c) tries\first-start\FIRST-START.bat ADDRESS (two hours): two switches for a first start under forty seconds; the game takes four and a half minutes today. Only when the rest is done.
+   Read each README.md first; nothing there has ever run on this PC, so a fault of the test is no answer. Give a, b and c a line each in REPORT.md: the number, the pass line of GAPS.md, holds or not. Its light test (LIGHT.bat) is for the job "light", its walking (WALK.bat) for the owner's eyes.
 Blueprint: 8.x (TECH-PLAN.md) and 2 FIT-G9, in lane-2026-11, production/lane/blueprint.
 
 ## ruler (job 34, 28 December)
