@@ -14,7 +14,7 @@ Started 26 Dec 2026, 09:50 UTC. Clock at this entry: 07:47, 27 Dec. The account'
 - First critic heard (12:52): his ten points are worked off.
 
 - Built anew after round three: mouth shapes with pointed corners, the upper teeth higher and the lower ones showing as at 58, the moustache hanging unevenly over the lip, the tongue lying in the jaw; a blink that leaves the brow alone; side hair in locks that thins out at its edge.
-- `./build.sh` tried once from nothing in an empty folder (20:40 to 21:04): went through.
+- `./build.sh` tried once from nothing in an empty folder (20:40 to 21:04): went through. Tried again at 07:46 (27 Dec) with the pushed code, the free parts and the quayside pictures already there: 29 of 29 files came out exactly as they stand on the page.
 
 **Next:** the fourteen hours of work are used up; the page holds the last build. Whoever goes on starts with the sentence: let the moustache open with the lip (each hair hangs from the lip, not from the skin above it), show the upper lip beneath it, six upper teeth in one row, a chin that drops further. Then the edge of the side hair, the eyes, the ear.
 
