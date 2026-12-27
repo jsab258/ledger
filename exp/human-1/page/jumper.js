@@ -11,7 +11,7 @@ const F = HEAD + NOISE + SH + ENV + `in vec3 vP,vN,vT,vE,vC; in vec4 vK; in vec2
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+1.),f.x),f.y);}
 void main(){ float sd=min(vS.x,vS.y)*1000.; if(sd<0.) discard; vec3 N=normalize(vN),V=normalize(uEye-vP); if(dot(N,V)<0.) N=-N; vec3 T=normalize(vT-N*dot(vT,N)),B=cross(N,T)*(vK.w>.5?1.:-1.); vec2 uv=vU; float rib=step(3.5,vK.y); uv+=vec2(vn(vU*.13),vn(vU*.13+37.))*.8+vec2(vn(vU*.6+5.),vn(vU*.6+71.))*.16; float r1=vn(vU*.05+9.),r2=vn(vU*.37+3.); float hs=0.,rh=1.;
  if(rib>.5){ float c=vU.x/1.15,k=cos(3.14159*2.*c); hs=-sin(6.28318*c)*.95; rh=.5+.5*k; uv=vec2(c*1.+.5+.28*sin(6.28318*c)/6.28318,vU.y*1.02); }
- vec4 kn=texture(tKnit,uv*uKn.xy); vec2 g=kn.xy*2.-1.; g*=abs(g)*uKn.z*(.62+.76*vn(vU*.45+13.)); float ao=kn.z;
+ vec4 kn=texture(tKnit,uv*uKn.xy); vec2 g=kn.xy*2.-1.; g*=abs(g)*uKn.z*(.84+.32*vn(vU*.45+13.)); float ao=kn.z;
  // stitches smaller than two or three pixels cannot be drawn one by one: they blur into plain wool, as they do for the eye
  vec2 fw=fwidth(vU); float far=smoothstep(.66,.30,max(fw.x,fw.y*.62)); g*=far; ao=mix(.80,ao,far); kn.w=mix(.5,kn.w,far); if(rib>.5){ float fr=smoothstep(.75,.35,fw.x); hs*=fr; rh=mix(.62,rh,fr); } if(rib>.5){ g*=mix(.35,.85,rh); g.x+=hs; ao=mix(.30,1.,smoothstep(0.,.75,rh))*mix(.8,ao,.8); }
  if(rib<.5&&sd<7.){ ao*=mix(.62,1.,smoothstep(0.,2.4,sd))*(1.+.10*smoothstep(1.5,3.5,sd)*smoothstep(7.,3.5,sd)); g*=mix(.55,1.,smoothstep(0.,3.,sd)); }

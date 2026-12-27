@@ -1,13 +1,13 @@
 # Where it stands
 
-Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 00:15 (27 Dec); three hours of the day before were lost to the usage limit (the account's limit stopped the work from 13:30 to 16:34).
+Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 01:11 (27 Dec); three hours of the day before were lost to the usage limit (the account's limit stopped the work from 13:30 to 16:34).
 
 **The three ways, on the same half face.** (1) Skin grown by code along the folding directions of the model's own expressions, lit live. (2) A free scan of a real head (Lee Perry-Smith) wrapped on: looked young, painted and coarse, and it would have been somebody's likeness; it was plain after a quarter of an hour. (3) Light computed offline (Cycles) and baked: truer shadows, but dead as soon as he turns; it is kept as the measure for the live light. **Chosen: way 1**, with the live light corrected until it matched way 3.
 
 **Stands**
 - Bones: the chance head brought to the measures of a real broad man (`build/shape.py`), eyes 30 mm long and 8 mm open, set forward in their sockets.
 - Age as shape, not as scratches: bags, folds, jowls, temples, neck cords (`build/form.py`).
-- Skin, ears, lips, eyes, teeth, tongue; about 105,000 hairs one by one; knitted jumper with folds, ribbed collar and loose wool; our own British quayside in three lights.
+- Skin, ears, lips, eyes, teeth, tongue; about 94,000 hairs one by one; knitted jumper with folds, ribbed collar and loose wool; our own British quayside in three lights.
 - 27 movements; he breathes, looks about, blinks unevenly, says his line with every sound in its place; wrinkles deepen, lashes turn with the lid, brow and cheeks stir with a glance, the neck muscle stands out when he turns.
 - Built anew after round one: shut lids laid over the ball of the eye along one clean line (`build/lids.py`), the inside of the mouth with light that falls off with depth, tongue and upper teeth, moustache trimmed above the lip, no veins like seams at the temples.
 - The page: starts by itself, drag, distance, light, speech, milliseconds a picture. About 26 MB in all, 140,000 triangles without the hair.
@@ -16,7 +16,7 @@ Started 26 Dec 2026, 09:50 UTC; ends at the latest 23:50. Clock at this entry: 0
 - Built anew after round three: mouth shapes with pointed corners, the upper teeth higher and the lower ones showing as at 58, the moustache hanging unevenly over the lip, the tongue lying in the jaw; a blink that leaves the brow alone; side hair in locks that thins out at its edge.
 - `./build.sh` tried once from nothing in an empty folder (20:40 to 21:04): went through.
 
-**Next:** rounds ten and eleven of the judges; then the report brought up to date. Still weak: the run of the stitches on the sleeves, the moustache when the sun strikes it from the side.
+**Next:** round twelve is being filmed (01:11); then two fresh helpers; then the page and the report brought up to date. The sentence is filmed in the grey shade since round ten, before in the low sun. Still weak: the side hair at its edge seen from the side, the ear, the jumper's shoulders.
 
 **Commands**
 
@@ -142,3 +142,31 @@ The page holds this build (updated 23:22).
 | our Ron near | 13 | 13 |
 
 Stills passed with both. Looking about "nothing wrong" once; the other judge saw the eyes cross a little and the forehead stay still. Turn: no jump, the neck a little soft. Blink: lashes come out below the lid line. Not passed: speech (dark mouth, tips of the moustache like spikes in the sun, a lit finger of flesh beside the mouth). Since then: the fold beside the mouth flattened, the under-layer of the moustache as light as the upper one, tongue lighter, cheeks take part in speaking, forehead folds deepen with the brow, lashes start at the lid line, the eyes do not cross when he looks aside, sharper neck muscle, soft folds in the jumper.
+
+**Round ten (00:33), two fresh helpers, everything new (tongue seen in shade and sun, sleeves knitted round the arm)**
+
+| picture | first | second |
+|---|---|---|
+| him, hard light, front | 66 | 70 |
+| him, low sun | 60 | 74 |
+| him, grey shade, near | 57 | 62 |
+| him, hard light, side | 52 | 66 |
+| MetaHuman in Unreal, front / side | 38 / 34 | 30 / 34 |
+| our Ron near | 13 | 11 |
+
+Stills passed with both. Looking about: "nothing wrong" twice. Turn: the outline of the neck a little chipped below the ear; no ordinary viewer would notice. Blink: shut lids without a fold, lashes below the edge; not at the speed of a blink. Speech: nothing breaks, but moustache and cheeks stay as they are when the mouth opens wide. Since then: fine folds on the shut lid drawn at every distance, lashes on its edge, cheeks hollow and the moustache swings with each sound, the neck muscle broad and flat below the ear so that the outline has no steps, stubble as dots and hairs instead of a painted shadow, a clearer gleam in the eye.
+
+The page holds this build (updated 01:04).
+
+**Round eleven (01:05), two fresh helpers, everything new, street lamp again**
+
+| picture | first | second |
+|---|---|---|
+| him, low sun | 77 | 73 |
+| him, street lamp, near | 71 | 76 |
+| him, hard light, front | 60 | 66 |
+| him, hard light, side | 51 | 59 |
+| MetaHuman in Unreal, front / side | 32 / 26 | 38 / 28 |
+| our Ron near | 15 | 15 |
+
+Stills passed with both. Looking about: "nothing wrong" twice. Turn: "nothing wrong" once; the other judge saw a soft roll under the jaw. Blink: lids and lashes close cleanly, but the folds of the forehead vanish while the lids are shut; no ordinary viewer would notice. Speech: the same, and the moustache spreads like rubber, only two upper teeth catch the light, no tongue. Since then: squint and blink leave the forehead alone, the neck muscle comes out only in front, the moustache swings less, tongue higher and lighter, more light on the side teeth, calmer knit, iris less bright in the sun.
