@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-27T13:20+01:00",
+ "updated": "2026-12-27T13:27+01:00",
  "headline": "The experiments come first. When they are done, the plan is thought through again with what they have shown. The night can be played meanwhile.",
  "jobs": [
   {
@@ -116,6 +116,16 @@
    "where": "pc",
    "state": "waiting",
    "steps": [],
+   "name": "The man's clothes, finished",
+   "what": "Your verdict: the best so far, but they shake. First films of real clothes are measured, then ours the same way; then the shaking, the weight and the wear are mended.",
+   "wait": "18:00 to Friday morning, by turns with the others",
+   "slot": "Mon",
+   "fit": "After the man's clothes and the stress test."
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
    "name": "Stress test",
    "what": "The whole Hook with sixty people for an hour, by day and in rain.",
    "slot": "Mon",
@@ -186,17 +196,6 @@
    "fit": "After movement, and before everything costs double on 4 January."
   },
   {
-   "where": "pc",
-   "state": "waiting",
-   "steps": [],
-   "name": "Clothes that hang like cloth",
-   "what": "Frank's coat first lost its trial against Kiln's; the second version is not judged. Rita's blouse and skirt beat today's by far.",
-   "wait": "evening, to Sunday morning; needs your word",
-   "news": "When it goes on, NeDO is tried first: the same coat, moving and standing still.",
-   "slot": "Fri",
-   "fit": "After the man's clothes and the stress test."
-  },
-  {
    "where": "later",
    "state": "waiting",
    "steps": [],
@@ -227,7 +226,7 @@
    "name": "The man's clothes",
    "what": "The docker's jacket, trousers and boots on the same man, with recorded folds.",
    "at": "2026-12-27T13:14",
-   "news": "The jacket won every round against our jacket so far. Moving in daylight and from very near, he is still told from real."
+   "news": "You: better than any other clothes so far, but they shake with every step. 10 ms a picture on your PC."
   },
   {
    "where": "pc",
