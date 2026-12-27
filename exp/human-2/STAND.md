@@ -57,7 +57,9 @@ Started 26 December 2026, 11:51 UTC. Limit: 14 hours of work (a usage limit stop
 - Grey shade: folds are shaped by where the sky is, not by darkened hollows (`shape` in `page/man.js`). No noise breaks up the trouser folds any more; it had made drops of them.
 - A lens spreads every point over more than one dot, and very bright dots no longer win when dots are averaged (`page/stage.js`): no stairs along dark cloth before a bright ground.
 - Wool without blotches, lint of every size once (`fluff` in `build/paint.py`), far less grain. Duller yoke.
-- The newest head of exp/human-1 (state f9d27385): hair in locks.
+- The nap has the contrast of real wool in the sun: measured in a photograph at one metre 0.25, 0.18, 0.13 (grains of one, two, four dots), before 0.12, 0.11, 0.09, now 0.18, 0.16, 0.12. Bright tips instead of dark holes.
+- The part of the trouser folds that never changes counts half (`keep` in `page/man.js`).
+- The newest head of exp/human-1 (state f9d27385); wind and sun in its skin, calmer locks in its hair (`build/head.py`), hands to match.
 
 ## Commands
 - Everything from nothing: `bash build.sh /some/folder/outside/git` (about three hours on four slow cores); the finished page is then in `<folder>/site`.
