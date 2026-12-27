@@ -1,5 +1,27 @@
 # Where the rival town stands
 
+## Second round: branch `pc2/town-2` (from `pc2/rival-1`), begun 27 December 2026
+
+Five changes and one small one, each behind its own switch in `rules/on.js`: `jobs, court, honest, lose, answers, repeats`. `TOWN=old` turns all off,
+`TOWN=jobs,court` turns only those on, nothing said means all on. A switch that is off does nothing at all: no question, no entry, no draw.
+
+| Part | Stands |
+|---|---|
+| The old town kept to the letter | `check/old.txt` holds the fingerprints of 100 old lives; `node check/old.mjs` compares (never write that file again) |
+| One command that measures, old beside new | `node check/five.mjs [workers = 8] [seeds = 20] [style ...]` |
+| Playing by hand | `play/hand.mjs` with `play/say.mjs` and `data/hand.json`; `node check/hand.mjs [lives] [days] [kind to show]` plays it by lot and looks for holes in the texts |
+| 1 Fewer and bigger jobs (`jobs`) | next |
+| 2 The law finishes (`court`) | to do |
+| 3 The honest Frank (`honest`) | to do |
+| 4 Somebody to lose (`lose`) | to do |
+| 5 Answers that count (`answers`) | to do |
+| No kind of matter more than twice a week (`repeats`) | to do |
+| A fresh critic, five players, three readers, thirty endings, `REPORT.md` | to do |
+
+By hand: `node play/hand.mjs <game> new [seed] [days]`, then `node play/hand.mjs <game> <number>`.
+
+## First round, finished
+
 Branch `pc2/rival-1`, folder `production/lane/advisor/rival/town`. Node only, nothing to install.
 
 **Finished (27 December 2026).** The first draft is whole, a fresh critic has tried to break it (`proof/critic.md`), and all 418 parts were gone over once more.

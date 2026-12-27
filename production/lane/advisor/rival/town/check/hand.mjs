@@ -1,0 +1,17 @@
+// Plays the hand-played town through its own texts, with choices drawn by lot, and looks for holes in what the player reads: an answer without
+// words of its own, a name that is missing, a brace left standing. Also says how many choices a week by hand holds.
+//   node check/hand.mjs [lives=8] [days=14] [show=kind]
+import { Worker, isMainThread, workerData, parentPort } from 'node:worker_threads';
+import { loadTown } from '../load.mjs';
+import { rnd } from '../rules/time.js';
+import { fresh, view, take, keepGame, openGame } from '../play/hand.mjs';
+if (isMainThread) {
+  const [lives = 8, days = 14, show = ''] = process.argv.slice(2), n = Math.min(8, Number(lives)), all = await Promise.all(Array.from({ length: n }, (_, i) => new Promise((ok, no) => { const w = new Worker(new URL(import.meta.url), { workerData: { i, n, lives: Number(lives), days: Number(days), show } }); w.once('message', ok); w.once('error', no); })));
+  const bare = {}, holes = {}, kinds = {}; let turns = 0, len = 0, crash = [], shown = []; for (const r of all) { turns += r.turns; len += r.len; crash.push(...r.crash); shown.push(...r.shown); for (const k in r.bare) bare[k] = (bare[k] ?? 0) + r.bare[k]; for (const k in r.holes) (holes[k] ??= [0, r.holes[k][1]])[0] += r.holes[k][0]; for (const k in r.kinds) kinds[k] = (kinds[k] ?? 0) + r.kinds[k]; }
+  if (show) console.log(shown.slice(0, 6).join('\n\n-----\n\n')); console.log(`${lives} lives of ${days} days: ${(turns / lives / days * 7).toFixed(0)} choices a week by hand, ${(len / turns).toFixed(0)} letters a turn. Crashes: ${crash.length}`); for (const c of crash.slice(0, 4)) console.log('  ' + c);
+  console.log('Kinds: ' + Object.entries(kinds).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(', ')); const l = Object.entries(bare).sort((a, b) => b[1] - a[1]); console.log(`Answers without words of their own: ${l.length}`); for (const [k, v] of l.slice(0, 40)) console.log(`  ${v}  ${k}`); const h = Object.entries(holes).sort((a, b) => b[1][0] - a[1][0]); console.log(`Holes in the texts: ${h.length}`); for (const [k, v] of h.slice(0, 40)) console.log(`  ${v[0]}  ${k}: ${v[1]}`); process.exit(crash.length || h.length ? 1 : 0);
+} else {
+  const { i, n, lives, days, show } = workerData, D = loadTown(), R = { turns: 0, len: 0, bare: {}, holes: {}, kinds: {}, crash: [], shown: [] }, hole = (k, s) => { (R.holes[k] ??= [0, s.slice(0, 260)])[0]++; };
+  for (let s = i; s < lives; s += n) { let G = fresh(D, 300 + s, days), last = ''; try { for (let k = 0; k < 3000; k++) { const m0 = D.tell.miss = {}; const t = view(D, G); last = t; R.turns++; R.len += t.length; const kind = G.S.kind; R.kinds[kind] = (R.kinds[kind] ?? 0) + 1; if (show && kind === show && R.shown.length < 6) R.shown.push(t); for (const b of G.bare ?? []) R.bare[b.replace(/\w+_\w+/g, '..')] = (R.bare[b.replace(/\w+_\w+/g, '..')] ?? 0) + 1; for (const z in m0) hole('missing ' + z, t.split('\n').find((q) => /somebody/.test(q)) ?? t.slice(-200)); for (const re of [/undefined/, /\bnull\b/, /NaN/, /[{}]/, /\b[a-z]+_[a-z]+\b/, /\[object/]) { const q = t.split('\n').find((x) => re.test(x)); if (q) hole(String(re), q); } if (G.S.over) break; const c = Math.floor(rnd(`${s}|hand|${k}`) * G.S.menu.length) + 1; take(D, G, c); if (k % 40 === 39) G = openGame(D, keepGame(G)); } } catch (e) { R.crash.push(`life ${300 + s}: ${e.stack.split('\n').slice(0, 4).join(' | ')} after: ${last.slice(-300)}`); } }
+  parentPort.postMessage(R);
+}
