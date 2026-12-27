@@ -7,7 +7,7 @@
 | GAPS.md | 61 gaps, one row each with what the best would be and a test with a pass line, 113 sources; the sums for card and processor in part 6; Backyard in part 7 |
 | WAYS.md | three ways, the weeks reckoned openly, what would change the recommendation |
 | ONE-PAGE.md | for the owner, under 400 words |
-| `critics` | two fresh critics, three rounds and a last look each. Both: no gap missing that would change the judgement. Their last points are mended; nobody read the text again after that. One demand was not adopted: the critic for Unreal would build the test street in Unreal in any case (WAYS.md, at the end of the steps) |
+| `critics` | two fresh critics, five readings each, the last between 19:58 and 20:01 UTC. Both: none missing. Claims without a source: one knows of none, the other named two judgements in WAYS.md, marked since. After that only the wording of the critics' own files, row 18 (a shipped Unreal game that starts in seconds), its place in WAYS.md and point 4 of ONE-PAGE.md changed; nobody has read those again. One demand was not adopted: the critic for Unreal would build the test street in Unreal in any case (WAYS.md, at the end of the steps) |
 | Try 1, light of the whole quarter through 24 hours | works; `tries/light-town/LIGHT.bat`, one hour, no hands |
 | Try 2, our renderer in a program of our own with AMD's enlarger | works with a small street and AMD's older version; `tries/own-program/FSR-TEST.bat`, ten minutes |
 | Try 3, movement for sixty people | works on flat ground; `tries/walkers/WALK.bat`, five minutes of his eyes |
