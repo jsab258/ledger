@@ -23,9 +23,9 @@ say movement; python moves.py; python -c "import moves, numpy as np, os; p = os.
 say boots; python boots.py
 say cloth; g++ -O3 -march=native -ffast-math -fopenmp -o "$HUMAN_WORK/cloth" cloth.cpp; W=$HUMAN_WORK
 FOLD=0 HEAVY=0 BEND=1.05e-4 YOKE=1.8 DBL=2.6 NET=.0065 SUB=24 LAPS=1 CREEP=2 python sim.py jacket wear        # the creases of wear, set in stiffer cloth
-WORN=$W/jacket-worn-wear.npy NET=.0065 SUB=24 LAPS=1 python sim.py jacket walk sit reach stand
-FOLD=0 UP=0 BEND=4.2e-5 NET=.0075 SUB=20 LAPS=1 CREEP=1.5 python sim.py trousers sit; WORN=$W/trousers-worn-sit.npy NET=.0075 SUB=20 LAPS=1 python sim.py trousers walk stand reach sit
-say packing; python cook.py jacket walk sit reach stand; python cook.py trousers walk sit reach stand; python limbs.py
+SWING=3 CLING=2 IDAMP=.018 BEND=4.2e-5 DBL=1.1 FACE=.9 HEAVY=0 COMP=4 WORN=$W/jacket-worn-wear.npy NET=.0065 SUB=24 LAPS=1 python sim.py jacket walk sit reach wait        # loose, the hem soft, the swing left in
+FOLD=0 UP=0 BEND=4.2e-5 NET=.0075 SUB=20 LAPS=1 CREEP=1.5 python sim.py trousers sit; WORN=$W/trousers-worn-sit.npy NET=.0075 SUB=20 LAPS=1 python sim.py trousers walk wait reach sit
+say packing; python cook.py jacket walk sit reach wait; python cook.py trousers walk sit reach wait; python limbs.py
 say "surfaces and the quay"; python paint.py tiles jacket trousers; cp "$W"/tiles/*.png "$W"/sheets/*.png "$HUMAN_OUT"/
 PANO=4096 GROUND=2048 SPP=16 GSPP=12 KSPP=12 VIEW=0 python place.py grey-shade street-lamp low-sun; VIEW=0 python -c "import place; place.distance(4096)"; python lights.py
 say page; python web.py "$HUMAN_WORK/site"; say done

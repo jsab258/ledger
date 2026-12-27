@@ -3,7 +3,7 @@ import * as THREE from './three.module.min.js'; import { readBox } from './lib.j
 const u = v => ({ value: v });
 export const LOOK = { 'low-sun': { exposure: 2.15, contrast: 1.07, saturation: 1., white: [.85, 1, 1.29], grain: .008 }, 'grey-shade': { exposure: 2.2, contrast: 1.13, saturation: .84, white: [1.02, 1, .96], grain: .009 }, 'street-lamp': { exposure: 5.6, contrast: 1.05, saturation: 1., fill: 2.2, grain: .013 } };
 // where on the quay he does it (metres, and a turn in degrees); under the lamp he stands so that it falls on his back
-export const SHIFT = { walk: [-.08, -.10], stand: [-.28, .05], reach: [.27, -.05], sit: [-.17, .13], 'street-lamp walk': [-.95, .55], 'street-lamp stand': [-.10, .22, 241.7], 'street-lamp reach': [-.23, .70, 247] };
+export const SHIFT = { walk: [-.08, -.10], stand: [-.28, .05], wait: [-.13, .14], reach: [.27, -.05], sit: [-.17, .13], 'street-lamp walk': [-.95, .55], 'street-lamp stand': [-.10, .22, 241.7], 'street-lamp wait': [-.24, .32, 241.7], 'street-lamp reach': [-.23, .70, 247] };
 export const CLOTHES = { jacket: { tiles: ['wool.png', 'yoke.png'], size: [.08, .07], fuzz: .16, nap: .8, grain: .5, fold: .8 }, trousers: { tiles: ['drill.png', 'yoke.png'], size: [.07, .07], fuzz: .05, nap: .8, grain: .5, fold: .75 } };
 export class Docker {
   constructor(r, o = {}) { this.r = r; this.o = o; this.st = new Stage(r, { shadow: o.shadow || 2048 }); this.sets = {}; this.pics = {}; this.now = null; this.shift = o.shift || SHIFT; }

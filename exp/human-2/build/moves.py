@@ -243,7 +243,7 @@ class Fit:
 SEAT = dict(top=.41, hx=.319, hz=.234, x=.17, z=-.30, turn=-.07, round=.012)
 def crate(): g = -.048; s = SEAT; return (s['x'], g + s['top'] / 2, s['z'], s['hx'], s['top'] / 2, s['hz'], s['turn'], s['round'])
 # what he does: recording, from, to (seconds), length of the blend that closes the circle
-CLIPS = dict(walk=('69_07', 17.05, 24.95, .5), stand=('77_02', .60, 7.55, .5), reach=('13_10', 8.9, 15.8, .4), sit=('14_31', 1.07, 7.93, .5))
+CLIPS = dict(walk=('69_07', 17.05, 24.95, .5), stand=('77_02', .60, 7.55, .5), reach=('13_10', 8.9, 15.8, .4), sit=('14_31', 1.07, 7.93, .5), wait=('40_10', 18.9, 24.3, .5))      # wait: he waits for a bus: shifts his weight, looks at his watch, leans out, looks the other way
 def circle(th, go, k, w, fps=60):
     """frames -k..n+k around the wanted piece -> a piece that ends where it begins"""
     n = len(th) - 2 * k - 1; a, b = k, k + n; tau = 2 * np.pi; dh = go[b, 0] - go[a, 0]; dh -= tau * np.round(dh / tau); d = np.array([dh, go[b, 1] - go[a, 1], go[b, 2] - go[a, 2]]); go = go - (np.arange(len(go)) - a)[:, None] / n * d; w = int(w * fps); w = min(w, k); T, G = th[a:b].copy(), go[a:b].copy()
@@ -261,6 +261,11 @@ def reach_up(F, M, fps=60):
     for d, a, b, most in (('l', .60, 1.60, .17), ('r', .35, 1.30, 1.)):
         arm = [q for q, n in enumerate(ACT) if n.startswith(d + '_') and any(c in n for c in ('uparm', 'elbow', 'lowarm', 'wrist', 'clavicle'))]; c = F.act[arm]; w = most * e((s - a) / (b - a))[:, None]; th[:, c] = gf(st[c] * (1 - w) + th[:, c] * w, 3., axis=0, mode='nearest')
     return th, go
+def waiting(F, M, fps=60):
+    """the man at the bus stop, his arms hanging as they do when he just stands; only the right one goes its own way while he shades his eyes"""
+    th, st = M['wait_all'].copy(), M['stand_th'][60]; s = np.arange(len(th)) / fps; e = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1)); up = e((s - .30) / .50) * (1 - e((s - 2.30) / .60))
+    for d, w in (('l', np.full(len(s), .22)), ('r', .22 + .78 * up)): c = F.act[[q for q, n in enumerate(ACT) if n.startswith(d + '_') and any(k in n for k in ('uparm', 'elbow', 'lowarm', 'wrist', 'clavicle'))]]; th[:, c] = gf(st[c] * (1 - w[:, None]) + th[:, c] * w[:, None], 4., axis=0, mode='nearest')
+    return F.clear(th)
 def again(name):
     """only the last step, on what the recording gave"""
     r = np.load(os.path.join(WORK, f'raw-{name}.npz')); return name, last(Fit(), r['T'], r['G'], name), r['G']
@@ -269,7 +274,8 @@ def last(F, T, G, name):
     T = F.ground(T, G, name=name); return F.room(np.concatenate([T[-20:], T, T[:20]]) if name != 'sit' else np.concatenate([(L := F.lap(T))[-20:], L, L[:20]]))[20:-20] if name == 'sit' else T
 def make(name):
     f, a, b, w = CLIPS[name]; F = Fit(); F.calm = name == 'sit'; k = int(w * 60); a0 = max(a - w, 0); th, go = F.clip(f, a0, b + w + .05); lead = int(round((a - a0) * 60)); n = int(round((b - a) * 60)); th, go = th[lead - k if lead >= k else 0:], go[lead - k if lead >= k else 0:]; th, go = th[:n + 2 * k + 1], go[:n + 2 * k + 1]
-    if name in ('walk', 'stand'): th = F.level(th)
+    if name in ('walk', 'stand', 'wait'): th = F.level(th)
+    if name == 'wait': T = last(F, th[k:k + n].copy(), go[k:k + n].copy(), name); print(name, len(T), 'frames, no round', flush=True); return name, T, go[k:k + n]
     T, G, d = circle(th, go, k, w); np.savez(os.path.join(WORK, f'raw-{name}.npz'), T=T, G=G); T = last(F, T, G, name); print(name, len(T), 'frames; closes with', np.degrees(d[0]).round(1), 'deg', (d[1:] * 100).round(1), 'cm', flush=True); return name, T, G
 if __name__ == '__main__':
     if sys.argv[1:] == ['list']: print(*sorted({v[0] + '.bvh' for v in CLIPS.values()})); sys.exit()       # the recordings needed
@@ -277,4 +283,5 @@ if __name__ == '__main__':
     want = sys.argv[1:] or list(CLIPS); p = os.path.join(WORK, 'moves.npz'); out = dict(np.load(p)) if os.path.exists(p) else {}
     with Pool(min(4, len(want))) as pool:
         for n, T, G in pool.imap_unordered(again if os.environ.get('AGAIN') else make, want): out[n + '_th'], out[n + '_go'] = T, G
+    if 'wait' in want and 'stand_th' in out: out['wait_all'] = out['wait_th']; out['wait_th'] = waiting(Fit(), out)
     np.savez(p, **out)

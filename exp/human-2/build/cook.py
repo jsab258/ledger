@@ -276,7 +276,7 @@ def jacket(names, tag='', h=.0143, rays=64):
     for k in names: Y = d0[k]['Y'][::2]; go = d0[k]['go'][::2]; th = M[k + '_th'][::2]; clips[k] = (th, go, crease(whole, place(gf, gr, whole, Y), fr.bones(th), go, fr)); fineY[k] = Y
     # how near the open edges
     u, v = whole.flat.T; nm = np.array(whole.names)[whole.vp]; x = np.where(nm == 'frontL', u, -u); fr_ = np.char.startswith(nm, 'front'); bd = (nm == 'back') | fr_; dist = np.full(len(u), 9.); dist[bd] = np.minimum(dist[bd], v[bd] + np.where(fr_[bd], .014, 0)); dist[fr_] = np.minimum(dist[fr_], x[fr_] + gr.LAP); sl = np.char.startswith(nm, 'sleeve'); dist[sl] = v[sl] + gr.Lu; col = nm == 'collar'; cv = np.zeros(len(u)); cv[:len(gr.flat)] = np.hypot(gr.flat[:, 0], gr.flat[:, 1] + gr.R) - gr.R; dist[col] = np.minimum(gr.COLLAR - cv[col], .5 * gr.Ln - np.abs((np.arctan2(u[col], v[col] + gr.R)) / gr.A) * gr.Ln + .01); poc = np.char.startswith(nm, 'pocket'); dist[poc] = gr.POCKET[3] - v[poc]
-    q = np.clip((dist - .018) / .010, 0, 1); thick = .0030 + .0021 * (1 - q * q * (3 - 2 * q)); thick[col] = .0040; thick[poc] = .0040; strips = np.where(bd, (dist < .055), np.where(sl, dist < .085, np.where(col, 1, np.where(poc, dist < .03, 0)))).astype(int)
+    q = np.clip((dist - .018) / .010, 0, 1); thick = .0030 + .0021 * (1 - q * q * (3 - 2 * q)); thick[col] = .0040; thick[poc] = .0040; strips = np.where(bd, (dist < .055) | (fr_ & (v < .20 - .55 * np.clip(x - .02, 0, 1)) & (x < .20)), np.where(sl, dist < .085, np.where(col, 1, np.where(poc, dist < .03, 0)))).astype(int)
     V, N, T, UV = button(); buttons = []
     rb = np.random.default_rng(1990)                                        # sewn on by hand, each its own way: turned, tipped, a little off the line
     for b in gr.BUTTONS:
@@ -303,7 +303,7 @@ def trousers(names, tag='', h=.0225, rays=64):
             j = over[k][f]; nj = vnormals(j, gj.T); d, i = cKDTree(j[jp]).query(H[f], distance_upper_bound=.05); m = np.isfinite(d); i = jp[np.where(m, i, 0)]; r = H[f] - j[i]; h_ = (r * nj[i]).sum(1); away = np.linalg.norm(r - nj[i] * h_[:, None], axis=1); push = np.where(m, np.clip(h_ + .007, 0, .04) * np.clip((.022 - away) / .008, 0, 1), 0); most = max(most, push.max()); X[f] -= _turn(nj[i] * push[:, None], go[f, 0])
     print('trousers pushed under the jacket by at most', round(most * 1000, 1), 'mm', flush=True)
     u, v = whole.flat.T; q = np.clip((v - .020) / .010, 0, 1); thick = .0018 + .0026 * (1 - q * q * (3 - 2 * q)); strips = (v < .055).astype(int); draw = drawn(whole, net, off, side, thick, strips); draw['mat'] = draw['mat'] + 3
-    top_ = whole.flat[:, 1][draw['corner']] > gr.VC + (9 if 'reach' in names else .20); T = draw['tri']; T = T[~top_[T].all(1)]; draw['tri'] = T                    # what the jacket always hides is not drawn
+    top_ = whole.flat[:, 1][draw['corner']] > gr.VC + (9 if {'reach', 'wait'} & set(names) else .20); T = draw['tri']; T = T[~top_[T].all(1)]; draw['tri'] = T                    # what the jacket always hides is not drawn
     W = tr.Legs(F); arm = garment.Wearer(F).arm
     def fine_at(flat, piece):
         class Q: pass

@@ -3,7 +3,7 @@ usage: sim.py jacket|trousers walk [stand reach sit] ; env: NET (cell size, m), 
 import numpy as np, os, sys, time
 import moves, garment, body
 from body import WORK
-NET = float(os.environ.get('NET', .008)); SUB = int(os.environ.get('SUB', 20)); K = 30; OPEN = ('reach',)                # K: frames of the closing blend ; movements that are no round
+NET = float(os.environ.get('NET', .008)); SUB = int(os.environ.get('SUB', 20)); K = 30; OPEN = ('reach', 'wait')                # K: frames of the closing blend ; movements that are no round
 
 def motion(F, W, name, laps=2, key='body'):
     """his skin for the lead-in and the laps, with the room under the arms; kept on disk"""

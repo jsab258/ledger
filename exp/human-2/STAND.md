@@ -1,6 +1,6 @@
 # STAND: the docker's clothes (exp/human-2)
 
-Started 26 December 2026, 11:51 UTC. Limit: 14 hours of work (a usage limit stopped everything from 13:33 to 16:41). This entry: 00:36 UTC, 27 December.
+Started 26 December 2026, 11:51 UTC. Limit: 14 hours of work (a usage limit stopped everything from 13:33 to 16:41). This entry: 01:30 UTC, 27 December.
 
 ## The three ways, on the same back and sleeve, walking under one lamp (pictures/02-three-ways.jpg, top to bottom)
 1. **Recorded cloth, chosen.** The jacket is worked out beforehand by our own cloth machine from the real cut pieces (33,500 points), then packed: a light net on the skeleton, 64 shapes for the big folds, 40 small sheets for the fine ones. In the browser only the graphics chip works. Folds start at a point, fan out and die; the hem waves; every step differs.
@@ -23,6 +23,17 @@ Started 26 December 2026, 11:51 UTC. Limit: 14 hours of work (a usage limit stop
 - Jacket against the bar pictures: 63 to 38 and 67 to 38; from behind 69 to 30 and 74 to 32. Ahead by more than ten points: yes.
 - Strips: all five recognised by both. Stills at one metre: 20 of 20 right, both. So not met.
 - What gave it away: soft airbrushed folds, clouds of one size in the wool, no grain in the dark, buttons all alike and holes drawn on, leather without grain gleaming like plastic, notches along the sleeves, a hood of leather behind the neck when both arms went up, card-stiff front corners, trouser legs piled in rings on the boots, hands always the same, hair a grey cap. All of these were worked on afterwards (second pass over everything, all cloth simulated anew).
+
+## Round 2 (00:50 to 01:28 UTC, two fresh helpers, told nothing)
+- Jacket against the bar pictures: 60 to 44 and 63 to 45; from behind 64 to 36 and 68 to 40. Ahead by more than ten points, from behind too: yes, for the second time.
+- Strips: all five recognised by both (93 to 97 percent sure). Stills at one metre: 20 of 20 right, both, though less sure than before (74 to 93 percent). So not met.
+- What gave it away in movement: the jacket answers him too little. The back is a flat panel with a ruler-straight hem, the same upright folds stay while arms and legs swing; bending over he swells it like a balloon instead of bunching it; the buttoned front is a padded barrel without a pull at the buttons; patches of shine on the yoke stay put; doubled edges from too long a shutter; a fringe of teeth along the outline; a waxy face.
+- What gave it away close up: clouds without fibres, seams without pucker, creases stamped into the leather, buttons all alike.
+
+## After round 2
+- Close up (third pass): felt of single fibres and locks, a few stray hairs, puckered yoke seam with uneven stitches, flat-felled trouser seams, every button sewn on its own way, a lens with real focus, colour fringes and colour grain.
+- Movement (fourth pass): looser jacket. The lowest button stays open, hem and front edge are softer, the machine brakes the swing far less, pulls at the buttons and slanting folds on the back are pressed in deeper, the upright ones less. Standing is now a man who waits: shifts his weight, shades his eyes, leans out and looks round (CMU 40_10, `moves.py`, `waiting`).
+- Outline: from a distance the fibres melt into a soft edge. Yoke: calmer shine, more sky on it in grey shade. Boots: darker ground beside the soles.
 
 ## Commands
 - Everything from nothing: `bash build.sh /some/folder/outside/git` (about three hours on four slow cores); the finished page is then in `<folder>/site`.

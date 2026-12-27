@@ -29,7 +29,7 @@ if __name__ == '__main__':
         if f.endswith('.js'): q = os.path.join(out, f); t = open(q).read().replace(".png'", ".webp'").replace("distance.webp", "distance.png"); open(q, 'w').write(t)
     shutil.copy(os.path.join(DIST, 'three.module.min.js'), out)
     for w in ('jacket', 'trousers'):
-        for c in ('walk', 'stand', 'reach', 'sit'):
+        for c in ('walk', 'wait', 'reach', 'sit'):
             p = os.path.join(DIST, f'{w}-{c}.bin')
             if os.path.exists(p) and not fresh(f'{w}-{c}.bin', p): print(w, c, garment(p, out, f'{w}-{c}') // 1000, 'kB', os.path.getsize(os.path.join(out, f'{w}-{c}-folds.webp')) // 1000, 'kB', flush=True)
         for s in 'cs':

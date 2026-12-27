@@ -21,7 +21,7 @@ def cut(tri, keep):
 if __name__ == '__main__':
     F = moves.Fit(); B = F.B; fr = cook.Frame(F); W_ = garment.Wearer(F); M = np.load(os.path.join(WORK, 'moves.npz')); th = M['stand_th'][0].copy()
     # no two hands hang alike: the right one half closed, the left one looser, the little finger off by itself (bend at the three joints, spread, thumb)
-    HOLD = {'r': dict(index=(.20, .56, .30, .05), middle=(.44, .66, .36, .01), ring=(.60, .74, .42, -.02), pinky=(.62, .80, .46, -.05), thumb=(-.34, .10, .02, -.06, .42, .46)), 'l': dict(index=(.10, .30, .18, .07), middle=(.27, .40, .24, .0), ring=(.40, .52, .30, -.03), pinky=(.30, .44, .30, -.13), thumb=(-.16, .0, .0, -.14, .20, .22))}
+    HOLD = {'r': dict(index=(.20, .56, .30, .05), middle=(.44, .66, .36, .01), ring=(.60, .74, .42, -.02), pinky=(.62, .80, .46, -.05), thumb=(-.34, .10, .02, -.06, .42, .46)), 'l': dict(index=(.27, .46, .26, .02), middle=(.38, .55, .31, .0), ring=(.50, .62, .36, -.01), pinky=(.55, .68, .40, -.03), thumb=(-.28, .06, .01, -.08, .34, .38))}
     for d, H in HOLD.items():
         for f, x in H.items():
             for k, y in zip(('0_ry', '0_rz', '1_ry', '1_rz', '2_rz', '3_rz') if f == 'thumb' else ('1_rz', '2_rz', '3_rz', '1_ry'), x): th[B.pn.index(f'{d}_{f}{k}')] = y
