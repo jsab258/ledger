@@ -1,6 +1,6 @@
 # STAND: the docker's clothes (exp/human-2)
 
-Started 26 December 2026, 11:51 UTC. Limit: 14 hours of work (not worked: 13:33 to 16:41, a usage limit, and 02:13 to 07:17). This entry: 09:45 UTC, 27 December.
+Started 26 December 2026, 11:51 UTC. Limit: 14 hours of work (not worked: 13:33 to 16:41, a usage limit, 02:13 to 07:17 and 09:59 to 12:11). This entry: 12:12 UTC, 27 December.
 
 ## The three ways, on the same back and sleeve, walking under one lamp (pictures/02-three-ways.jpg, top to bottom)
 1. **Recorded cloth, chosen.** The jacket is worked out beforehand by our own cloth machine from the real cut pieces (33,500 points), then packed: a light net on the skeleton, 64 shapes for the big folds, 40 small sheets for the fine ones. In the browser only the graphics chip works. Folds start at a point, fan out and die; the hem waves; every step differs.
@@ -116,7 +116,7 @@ Started 26 December 2026, 11:51 UTC. Limit: 14 hours of work (not worked: 13:33 
 - Close by the loose fibre is no brighter than the cloth (`nr`): no pale line round him. From afar it still gives wool its soft edge of light.
 - Here the weave shows, there the nap covers it; trousers without streaks; the pocket lies on top with a shadow round it.
 
-## Round 10 (09:21 to 09:35 UTC, two fresh helpers, told nothing)
+## Round 10 (09:21 to 09:43 UTC, two fresh helpers, told nothing)
 - Stills: 20 of 20 told right, both, and surer than in round 9 (80 to 92 percent on ours, on average 87). Both name the same: the weave appears in patches and vanishes again, and the twill is too coarse for the cloth. So the patches of the eleventh pass were a mistake.
 - Strips, made anew from the final state: all fifteen rows called computer-made, both (A 79 to 93 percent, 87 on average; B 78 to 96, 88 on average). "Nothing in the clothes gives it away": walking in low sun and in grey shade and turning in grey shade (A, the first time by daylight), walking by the lamp (B). Named most: no weight (hem corners like card, a back that swells or ripples, no crushing on the crate); folds like dents or dark slits (turning in low sun, the plainest of all); trouser legs that bow like hoses when he leans, without a break at the knee; the raised sleeve ends in a lump at the collar; one man and one outfit in all rows. Both had seen the jacket before and say that this is closer to one judgement than fifteen.
 - Jacket against the bar pictures, made anew from the final state: 70 to 46 and 66 to 52; from behind 65 to 37 and 63 to 43. Ahead by more than ten points, from behind too: yes. Best: heavy wool, leather yoke, seams and pockets well made. Worst: hangs stiffly, a wide box with a flat back and a straight hem in grey light; on hang alone both find the bar jacket as good or better. Both had seen our jacket in the close-ups before and said so.
@@ -130,10 +130,11 @@ Started 26 December 2026, 11:51 UTC. Limit: 14 hours of work (not worked: 13:33 
 
 ## The page (updated 27 December, last time after round 11)
 - Rounds 10 (strips, jackets) and 11 (close-ups) were made from the state the page holds, but for two things added afterwards and not judged by anyone else. In low sun the folds are drawn three tenths weaker from afar (`folds`, `hollow` in `LOOK`, `page/man.js`), so the dark slits when he turns are soft again. And under a raised arm the hem falls back towards the hip as far as there is room (`uUp` in `page/glsl.js` and `page/cloth.js`), so the corner juts out about two centimetres less. More needs the cloth cooked anew.
+- `pictures/05-whole-man.jpg` and `06-close-by.jpg` show the state of rounds 10 and 11, before those two repairs. Packing from scratch (`web.py`) gave byte for byte the live page (checked 09:54, before the last change to `man.js`); it starts by itself in the strict viewer, without an error (09:58, the final state).
 - Numbers travel as text (`text` in `build/web.py`, `unbox` in `page/lib.js`): the artifact server hands `.bin` files to the owner only, and its strict viewer refused them.
 
 ## Where it ends
-Stopped at the time limit of 14 hours of work. The first aim (jacket at least ten points ahead, from behind too) holds in every round that asked for it, but for one helper in round 5 (seven ahead over all four views, nineteen from behind). The second (nothing gives him away) holds by the lamp only, and there only for the clothes. The third (stills no better than six in ten) was never reached. What would come next, in this order:
+Stopped at the time limit of 14 hours of work. The first aim (jacket at least ten points ahead, from behind too) holds in every round that asked for it, but for one helper in round 5 (seven ahead over all four views, nineteen from behind). The second (nothing gives him away) was never met: every row was recognised; single helpers found nothing in the clothes in single rows, mostly by the lamp. The third (stills no better than six in ten) was never reached. What would come next, in this order:
 1. Cloth that remembers: folds that stay a while after a bend, a hem that bunches where it meets a seat, trousers that pull tight over seat and knee. It needs the recordings cooked with friction inside the cloth and a stiffer weft, about two hours for the machine.
 2. Accidents on the cloth, each only once: a frayed thread, a stain with an edge, lint in one place, stitches that wander; now all wear is spread evenly.
 3. More than one outfit in the close-up test: the sameness of the ten gives them away before the cloth does.
