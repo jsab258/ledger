@@ -1,14 +1,20 @@
 # Stand
 
-27 December 2026, 13:25 UTC. Began 12:15, ends 20:15 at the latest.
+27 December 2026. Began 12:15, ends 20:15 UTC at the latest. From 13:20 to 19:16 everything stood still because of a usage limit: two of the eight hours were worked.
 
 | Part | Stand |
 |---|---|
-| Notes | light (A), people (B), crowds, detail, loading (C) finished; tools, crashes, Steam, sound (D), other people's code (E), a program of our own (F) are being written |
-| Try 1, light of the whole quarter through 24 hours | works: one table lights the whole quarter at every hour with sun, sky and lamps; about 3 of 255 steps from the traced picture; the one command for his PC is being tried from an empty folder |
-| Try 2, our renderer in a program of our own with AMD's enlarger | works here with FSR 3.1.6; the one command for his PC is ready |
-| Try 3, movement for sixty people | works: sixty people cost 0.6 ms a picture, feet stay; one command ready |
-| Try 4, what sixty people cost the processor | begun |
-| GAPS.md, WAYS.md, critics, ONE-PAGE.md | not begun; from 14:00 |
+| GAPS.md | 58 gaps, one row each, 108 sources; the sums for card and processor in part 6; Backyard in part 7 |
+| WAYS.md | three ways, the weeks reckoned openly, what would change the recommendation |
+| ONE-PAGE.md | for the owner, under 400 words |
+| `critics` | two fresh critics, two rounds each, every point answered; a third short round is running |
+| Try 1, light of the whole quarter through 24 hours | works; `tries/light-town/LIGHT.bat`, one hour, no hands |
+| Try 2, our renderer in a program of our own with AMD's enlarger | works with a small street and AMD's older version; `tries/own-program/FSR-TEST.bat`, ten minutes |
+| Try 3, movement for sixty people | works on flat ground; `tries/walkers/WALK.bat`, five minutes of his eyes |
+| Try 4, what sixty people cost the processor; the drawing on a second thread in Chrome | works with plain figures; `tries/crowd/CROWD.bat`, three minutes |
+| Try 5, the first start with two switches | the test runs; only his PC can answer; `tries/first-start/FIRST-START.bat ADDRESS` |
+| Notes | A light, B people, C crowds and loading, D tools and Steam, E Backyard and others, F our own program |
 
-Next: try 4, then GAPS.md as soon as D, E and F are in.
+**Not done, and why:** Unreal 5.9 itself was not opened (no graphics card here). The light with cells of half a metre was not run to the end in one command. Nothing here was measured on an RX 6700; every such number is older, from the owner's PC, or marked E. The wishes that nobody could answer stand in ASK-X.md.
+
+**Next:** the stress test of 28 December should time processor and card APART, at 1920 x 1080 and 3440 x 1440. Then the ready commands above, in the order of ONE-PAGE.md.

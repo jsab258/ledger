@@ -10,11 +10,26 @@ Figures of plain tubes with 56 bones each, two sun shadows, our renderer (three.
 | 60 of 2 parts each | 361 | 4.3 to 4.4 ms |
 | **three levels: 4 of 8 parts, 16 of 2, the 40 far ones in ONE order** with their walk ready in a small picture | **196** | **1.8 to 2.2 ms** |
 
-Measured here on 27 December 2026 in Chrome 159 on a cloud processor (Xeon at 2.1 GHz, slower than his), without a graphics card. So three levels save about three quarters, and the share stays the same on another processor; the milliseconds do not.
+Measured here on 27 December 2026 in Chrome 159 on a cloud processor (Xeon at 2.1 GHz, slower than his), without a graphics card. So three levels save about three quarters. The milliseconds will be others on his processor; the share should stay about the same (our expectation, only one processor was measured).
+
+## And the whole drawing on a second thread, inside Chrome
+
+Second doubtful claim: "In a browser everything has to run in one thread, so a busy street must stutter."
+
+The same sixty people, while the game itself reckons for 6 ms a picture (`thread.html`, `drawer.mjs`; the canvas is handed to a worker, which afterwards gets only 240 numbers a picture):
+
+| Way | the game's thread, ms a picture | 95 of 100 under | longest wait of the game |
+|---|---|---|---|
+| everything in one thread, people as today | 15.4 | 27.8 | 430 ms |
+| **drawing in a second thread, people as today** | **6.0** | **6.1** | **22 ms** |
+| everything in one thread, three levels | 8.1 | 9.3 | 389 ms |
+| **drawing in a second thread, three levels** | **6.0** | **6.1** | **21 ms** |
+
+So the game no longer waits for the drawing at all. The drawing itself does not get cheaper (9.4 and 2.4 ms); it must still be done within the 16.7 ms, which today's people leave room for only alone. The price is up to one picture more between pad and screen, not measured here. The long waits in one thread come partly from the processor playing the card here; on his PC they will be shorter.
 
 ## On his PC, one command
 
-`CROWD.bat`, about two minutes: opens Chrome, measures the three ways and an empty square at 1920 x 1080 and 3440 x 1440, processor and card apart, and writes `work\RESULT.txt`.
+`CROWD.bat`, about three minutes: opens Chrome, first measures one thread against two (`work\THREADS.txt`), then the three ways and an empty square at 1920 x 1080 and 3440 x 1440, processor and card apart (`work\RESULT.txt`).
 
 Pass for the three levels: at most 3 ms on the processor. The card's time is a floor only: plain bodies (30,000, 8,000 and 2,000 corners), no hair, no skin light; real people cost more, so it must stay well under 6 ms.
 

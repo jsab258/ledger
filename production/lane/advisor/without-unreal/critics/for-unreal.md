@@ -1,0 +1,26 @@
+# The critic who argued FOR Unreal
+
+A fresh helper, 27 December 2026, told to find where the files are unfair to Unreal, what they forgot and what has no source. Their words, shortened; behind each arrow what was done.
+
+## Round one, 19:23 to 19:34 UTC
+
+**Gaps missing.** (1) Keeping 60 when it gets heavy: a picture size that follows the time. (2) Pictures in between. (3) Running, kerbs, steps, over a wall. (4) Into and out of a car, other cars that drive. (5) Marks that stay. (6) For the builder: movement from one film or a sentence. (7) For the builder: why a picture is late. → rows 45 to 56.
+
+**Claims with a wrong or missing source.**
+1. Row 3: the shadow times were measured with virtual shadows OFF. → mended after reading P1-RESULTS again.
+2. Row 14: "0.7 ms dearer" is half the finding; together with virtual shadows 0.4 cheaper. → mended.
+3. "60.5", "664 of 1,500", "6.6 GB" stand in `what-we-have/B-place-and-machine.md`, line 97, not in P1. → source M10.
+4. Row 21: Epic's sentence on ten full people was cut; it goes on "but hundreds of instanced characters at a distance". → whole sentence.
+5. The match to the last digit does not break in Unreal as long as our own car sums stay: 46 of 46 files the same. → WAYS mended.
+6. Rows 38, 39: one user's card, in the editor, not in finished games. → mended.
+7. Row 19: Epic's AI door exists since 5.8; the fair race was Roblox, Unity, web, without Unreal. → mended.
+8. "3 to 5 months" had no reckoning behind it. → WAYS has a table of weeks now; it speaks more for Unreal than the first version did.
+9. AMD's pages now name the RX 6000 for FSR 4. → opened, doubt struck.
+
+**Unfair or too strong.** Shipped Unreal games were tested in woods at top settings on the bigger sister card, Fortnite at High makes 95; two different yardsticks for late pictures; "Unreal has the same trouble with enlarging" was wrong, it has its own method; the sum left out the processor, the voice, hair, water, cars; card times mixed with whole pictures; "six gaps closed on the first day" is about a dozen; "none of the tests leads to Unreal" makes the page impossible to refute. → all mended; ONE-PAGE now says when Unreal comes back.
+
+**Verdict:** "No, not today: touch, crowds, surfaces and the town remain the same work there, and the owner would wait months for a picture they already have. But the files show 'Unreal is not proven better', not 'Unreal is ruled out'."
+
+## Round two, 19:37 to 19:43 UTC
+
+Missing: what stands behind a house is drawn all the same. → row 58. Wrong: traffic runs in the driving build already (row 47); finished shaders reach Steam buyers by way of the Xbox app (row 18); 5.9's second movement system (row 42); Teryon Crisis moved its simulation, not its drawing (row 45); only languages are "ready" (row 54); the City Sample page names only a key for cars (row 25). Unfair: Unreal's sum was charged with twenty full people and the voice, ours with levels and none; the 6,240 commits include months before Unreal; "about the same work" hid a fifth less. → all mended, part 6 has an Unreal table on equal terms.
