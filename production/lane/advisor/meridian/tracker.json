@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-27T22:26+01:00",
+ "updated": "2026-12-27T22:41+01:00",
  "headline": "The experiments come first. When they are done, the plan is thought through again with what they have shown. The night can be played meanwhile.",
  "jobs": [
   {
@@ -115,25 +115,25 @@
   },
   {
    "where": "pc",
-   "state": "running",
+   "state": "waiting",
    "steps": [],
    "name": "Hands",
    "what": "Two people hand something over so that nobody laughs.",
    "slot": "Mon",
    "fit": "The hardest one, so it comes early.",
-   "at": "2026-12-27T22:30",
-   "news": "Started tonight instead of Monday, to use what is left of the week."
+   "news": "Brought forward from Monday to use what is left of the week. Until midnight the PC is yours.",
+   "wait": "00:00 tonight"
   },
   {
    "where": "pc",
-   "state": "running",
+   "state": "waiting",
    "steps": [],
    "name": "The man's clothes, finished",
    "what": "Your verdict: the best so far, but they shake. First films of real clothes are measured, then ours the same way; then the shaking, the weight and the wear are mended.",
    "slot": "Mon",
    "fit": "After the man's clothes and the stress test.",
-   "at": "2026-12-27T22:30",
-   "news": "Started tonight instead of Monday. Films of real clothes first."
+   "news": "Brought forward from Monday to use what is left of the week. Until midnight the PC is yours.",
+   "wait": "00:00 tonight"
   },
   {
    "where": "pc",
