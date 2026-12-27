@@ -14,7 +14,7 @@ export const first = (W) => { plan(W, W.now + 33, 'seen.look', { key: 'look' });
 const near = (W, D, p, at) => { const w = where(W, D, p); return alive(W, p) && w.at && !w.kept && !w.side && !asleep(W, D, p) && (w.at === at || (outdoors(D, at) && outdoors(D, w.at) && metres(D, w.at, at) <= 25)); };
 // the step a person shows, and what it is about; null when there is nothing to show
 export function step(W, D, p) {
-  const me = D.roles.me, t = D.people[p].temper, h = (W.holds[p] ?? []).filter((q) => { const x = W.deeds[q.d]; return x.by === me && q.how !== 'did' && !q.hush && q.who >= 2 && W.now - x.m < 21 * DAY; }).sort((a, b) => W.deeds[b.d].sev * b.sure * b.who - W.deeds[a.d].sev * a.sure * a.who || (a.d < b.d ? -1 : 1))[0]; if (refuses(W, p)) return { step: 'refuse', d: h?.d }; if (!h) return null;
+  const me = D.roles.me, t = D.people[p].temper, h = (W.holds[p] ?? []).filter((q) => { const x = W.deeds[q.d]; return x.by === me && q.how !== 'did' && !q.hush && q.who >= 2 && W.now - x.m < 21 * DAY && W.now - x.m > 90; }).sort((a, b) => W.deeds[b.d].sev * b.sure * b.who - W.deeds[a.d].sev * a.sure * a.who || (a.d < b.d ? -1 : 1))[0]; if (refuses(W, p)) return { step: 'refuse', d: h?.d }; if (!h) return null;
   const x = W.deeds[h.d], told = !['saw', 'felt'].includes(h.how), hurt = x.on === p || tie(D, p, x.on) >= 0.6; if (h.who === 2 || (told && h.sure < 0.5)) return { step: 'notice', d: h.d };
   if (!told && hurt && t.nerve >= 0.6 && W.regard[p] < 0.25) return { step: 'confront', d: h.d }; if (W.fear[p] >= 0.3 || (t.nerve < 0.35 && x.sev >= 0.35)) return { step: 'avoid', d: h.d }; if (t.mouth >= 0.6) return { step: 'comment', d: h.d }; return { step: told ? 'notice' : 'watch', d: h.d };
 }

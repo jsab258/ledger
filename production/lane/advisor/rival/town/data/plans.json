@@ -31,7 +31,7 @@
     "p": "{who} has put {pence:gbp} on the table before {to} at {at}, the first week with {head:nm}, and wants an answer {hour:dh}"},
    {"id": "drives", "day": 2, "h": [700, 1140], "who": "second", "to": "man", "stay": 10,
     "t": "{to} gets out of {who's} car at {at} and does not look round.",
-    "p": "{to.he} has got out of {who's} car at {at}, and did not look round"}
+    "p": "[?own:{to.he}][!own:{to}] has got out of {who's} car at {at}, and did not look round"}
   ],
   "takes": "{man:nm} has gone over to {head:nm}, with everything he knows.", "takes_f": "{man:nm} has gone over to {head:nm}, with everything she knows.",
   "stays": "{man:nm} has told {who} no at {at}, and pushed the money back across."},

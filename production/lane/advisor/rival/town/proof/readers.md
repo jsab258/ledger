@@ -1,8 +1,8 @@
 # Three fresh readers (condition 8)
 
 Three helpers who knew nothing of the build each read three days in a row out of a life, told dry, and nothing else. The days were drawn by lot
-before anybody had read them: the life is `sha1('rival|reader|N|life') mod 100 + 1`, the first day `sha1('rival|reader|N|day') mod 47 + 1`, always the
-ordinary Frank. Command: `node run.mjs <life> ordinary <from> <to>`. Each was asked for YES or NO first, then marks, then every contradiction.
+before anybody had read them: the life is the first eight digits of `sha1('rival|reader|N|life')` mod 99, plus 1; the first day was drawn the same way
+(1, 27 and 34; the exact words of that second draw were not written down at the time, so it cannot be repeated). Always the ordinary Frank. Command: `node run.mjs <life> ordinary <from> <to>`. Each was asked for YES or NO first, then marks, then every contradiction.
 
 | reader | life, days | wants the next day | go on | because of me | surprise | no repeats | people |
 |---|---|---|---|---|---|---|---|

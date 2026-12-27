@@ -18,7 +18,7 @@ import * as Cr from './crew.js';
 import * as L from './law.js';
 import * as R from './rivals.js';
 const r2 = (x) => Math.round(x * 100) / 100, st = (W, k) => W.rivals.firms[k], rowOf = (D, id) => D.plans.plans.find((r) => r.id === id), me0 = (D) => D.roles.me;
-export const start = (W) => { W.foe = { k: null, head: null, since: 0, plan: null, n: 0, next: 0, sore: 0, rode: {}, heard: {}, met: {}, lost: [], done: [], away: {} }; };
+export const start = (W) => { W.foe = { k: null, head: null, since: 0, plan: null, n: 0, next: 0, sore: {}, rode: {}, heard: {}, met: {}, lost: [], done: [], away: {} }; };
 export const first = (W, D) => plan(W, D.plans.first_day * DAY + 515, 'foe.day', { key: 'day' });
 
 const cur = (W, n) => (W.foe.plan?.n === n ? W.foe.plan : null);
@@ -54,14 +54,15 @@ function lay(W, D, k) {
   if (!l.length) { x.next = W.now + DAY; return; }
   const [r, prize] = l[Math.floor(chance(W, `foe|${x.n + 1}|${k}`) * l.length)], at = (dayOf(W.now) + r.days) * DAY + r.hour, P = { n: ++x.n, id: r.id, k, head: f.head, ...prize, at, made: [], known: [], whole: false, eased: 0, guard: null, watch: null, law: false, out: [], due: null };
   const wore = worn(W, D, k); if (r.id === 'witness') P.place = D.roles.station; if (!P.place) P.place = awakeAt(W, D, P.man, at) ?? D.roles.caff;
-  P.e = note(W, { r: 'foe.plan', k: 'foe.plans', who: f.head, to: f.lieutenant === f.head ? null : f.lieutenant, at: where(W, D, f.head).at, n: { firm: k, ...facts(P), worn: wore || undefined }, b: [wore ? f.tableE ?? f.answerE : f.hitE ?? f.e, x.done.at(-1)?.e], v: 1 }); if (wore) { use(W, 'foe.worn'); R.endTerms(W, k); } x.plan = P; if (x.k !== k) { x.k = k; x.since = W.now; x.sore = 0; } x.head = f.head; use(W, 'foe.plan.' + r.id);
+  P.e = note(W, { r: 'foe.plan', k: 'foe.plans', who: f.head, to: f.lieutenant === f.head ? null : f.lieutenant, at: where(W, D, f.head).at, n: { firm: k, ...facts(P), worn: wore || undefined }, b: [wore ? f.tableE ?? f.answerE : f.hitE ?? f.e, x.done.at(-1)?.e], v: 1 }); if (wore) { use(W, 'foe.worn'); R.endTerms(W, k); } x.plan = P; if (x.k !== k) { x.k = k; x.since = W.now; } x.head = f.head; use(W, 'foe.plan.' + r.id);
   P.due = promise(W, { at, what: 'blow', who: f.lieutenant, to: me0(D), place: P.place, from: P.e, asks: true, run: 'foe.blow', a: { n: P.n } }); plan(W, at - 80, 'foe.goes', { key: P.n, n: P.n });
   r.steps.forEach((s, i) => { const m = (dayOf(W.now) + s.day) * DAY + s.h[0] + Math.round(chance(W, `foe|${P.n}|${i}`) * (s.h[1] - s.h[0])); plan(W, Math.max(m, W.now + 70) - 50, 'foe.sends', { key: `${P.n}|${i}`, n: P.n, i, m: Math.max(m, W.now + 70), t: 0 }); });
   // whoever is new to him, and sure of himself, tells him to his face
   if (!x.met[f.head] && !r.hidden) plan(W, W.now + 120, 'foe.seeks', { key: P.n, n: P.n, t: 0 });
 }
+const sorer = (W, k, n) => { W.foe.sore[k] = (W.foe.sore[k] ?? 0) + n; };
 // it is over, one way or the other
-function over(W, P, how, e) { const x = W.foe; x.done.push({ id: P.id, k: P.k, how, m: W.now, e }); x.plan = null; if (how === 'broken') x.sore++; x.next = W.now + (how === 'taken' ? 1.6 : 0.8) * DAY; use(W, 'foe.' + how); }
+function over(W, P, how, e) { const x = W.foe; x.done.push({ id: P.id, k: P.k, how, m: W.now, e }); x.plan = null; if (how === 'broken') sorer(W, P.k, 1); x.next = W.now + (how === 'taken' ? 1.6 : 0.8) * DAY; use(W, 'foe.' + how); }
 export function calledOff(W, D, why, b) { const P = W.foe.plan; if (!P) return; const f = st(W, P.k), h = alive(W, f.head) ? f.head : null, e = note(W, { r: 'foe.off', k: 'foe.off', who: h, at: null, n: { ...facts(P), why }, lifts: P.due, b: [P.e, b ?? f.answerE], v: 1 }); over(W, P, 'off', e); }
 // money that was paid for something else holds a firm back from a new plan, but not from one it has begun, unless it was paid since
 const gone = (W, D, P) => { const f = st(W, P.k), x = W.log[W.index[f.answerE]], s0 = still(W, P.k), s = s0 === 'hold' && !(x?.k === 'pays.firm' && x.m > W.log[W.index[P.e]].m) ? null : s0; if (!s) return false; calledOff(W, D, s); return true; };
@@ -119,7 +120,7 @@ export const RUN = {
 // ---- what the head asks for letting it be, and what stands against what at the hour ----
 const owes = (W, D, P) => { const c = W.firm.cars.find((q) => q.id === P.car); return P.id === 'debt' ? owed(W, me0(D), 'landlord').reduce((z, d) => z + d.pence, 0) : c?.terms ? Math.min(rowOf(D, 'paper').weeks, c.terms.left) * c.terms.week : 0; };
 const squares = (W, D, P, e) => { if (P.id === 'debt') { for (const d of owed(W, me0(D), 'landlord')) strike(W, d.id, e); return; } const c = W.firm.cars.find((q) => q.id === P.car), n = rowOf(D, 'paper').weeks; if (c?.terms) F.setCar(W, P.car, 'terms', c.terms.left > n ? { ...c.terms, left: c.terms.left - n } : undefined); };
-const priceOf = (W, D, P) => Math.max(D.plans.price_least, Math.round((W.foe.heard[P.k] ?? 1) * (D.rivals.firms[P.k].pence * D.plans.price_times * (1 + 0.25 * W.foe.sore) + 0.1 * (W.firm.weeks.at(-1)?.in ?? 0)) / 500) * 500);
+const priceOf = (W, D, P) => Math.max(D.plans.price_least, Math.round((W.foe.heard[P.k] ?? 1) * (D.rivals.firms[P.k].pence * D.plans.price_times * (1 + 0.25 * (W.foe.sore[P.k] ?? 0)) + 0.1 * (W.firm.weeks.at(-1)?.in ?? 0)) / 500) * 500);
 const hookOn = (W, D, k) => (W.holds[me0(D)] ?? []).find((h) => h.who === 4 && W.deeds[h.d].sev >= 0.3 && !W.foe.used?.includes(h.d) && R.firmOf(W, D, W.deeds[h.d].by) === k);
 function odds(W, D, P, l, mine) { const a = mine.reduce((s, p) => s + C.might(W, D, p), 0) + (mine.includes(me0(D)) ? C.menace(W, D, { men: mine.length - 1 }) : 0.1), b = l.reduce((s, p) => s + C.might(W, D, p), 0) + 0.08 * P.made.length; return r2(clamp(a / (a + b) + 0.12 + 0.25 * P.eased, 0.1, 0.92)); }
 const canPay = (W, D) => onHim(W) + (W.me.where.at === D.roles.office ? W.money.tin + W.money.night : 0);
@@ -143,13 +144,13 @@ const saysIt = (W, D, P, d, b) => { (W.foe.used ??= []).push(d); const e = note(
 function tellOf(W, D, P, e, here) { if (here) return; const l = teller(W, D, P, P.place, P.man && where(W, D, P.man).at === P.place ? P.man : null); W.wordTo?.(W, D, { e, p: l ?? (P.id === 'man' && where(W, D, P.man).at ? P.man : null), then: { run: 'foe.loses', a: { at: e } } }); }
 function ends(W, D, P, why, b, by) {
   const here = W.me.where.at === P.place && W.me.where.act !== 'asleep' && !Me.held(W), l = P.out.find((p) => alive(W, p) && where(W, D, p).at === P.place), e = note(W, { r: 'foe.broken', k: 'foe.broken', who: rowOf(D, P.id).word && where(W, D, P.man).at === P.place ? P.man : l ?? null, to: here ? me0(D) : null, at: rowOf(D, P.id).word && where(W, D, P.man).at === P.place ? P.place : l ? P.place : null, n: { ...facts(P), why, second: P.out[0] }, settles: P.due, b: [...b, by, ...(P.eased ? [P.easedE] : [])], here: here ? [me0(D)] : undefined, v: 2 }); tellOf(W, D, P, e, here || !P.known.length && !P.whole); if (P.man && alive(W, P.man)) like(W, P.man, 0.06, e); if (P.back != null) GIVE[P.id](W, D, P, e); over(W, P, 'broken', e);
-  for (const p in W.foe.away) plan(W, W.now + 300, 'foe.returns', { key: p, p, b: e, why: 'broken' }); if (W.foe.sore >= 1 && here) for (const p of peopleAt(W, D, P.place).filter((q) => q !== me0(D) && !theirs(W, P.k).includes(q)).slice(0, 4)) { F.nameHim(W, D, p); like(W, p, 0.02, e); }
+  for (const p in W.foe.away) plan(W, W.now + 300, 'foe.returns', { key: p, p, b: e, why: 'broken' }); if (W.foe.sore[P.k] >= 1 && here) for (const p of peopleAt(W, D, P.place).filter((q) => q !== me0(D) && !theirs(W, P.k).includes(q)).slice(0, 4)) { F.nameHim(W, D, p); like(W, p, 0.02, e); }
 }
 const GIVE = { rank: (W, D, P) => { const h = { ...(W.firm.heldRank ?? {}) }; delete h[P.prize]; F.setFirm(W, 'heldRank', h); const c = W.firm.cars.find((q) => !q.his && q.rank === D.roles.rank_home); if (c) F.setCar(W, c.id, 'rank', P.prize); }, shop: (W, D, P, e) => H.giveRound(W, P.prize, W.foe.lost[P.back].round, e) };
 const TAKE = {
   rank: (W, D, P) => { F.setFirm(W, 'heldRank', { ...(W.firm.heldRank ?? {}), [P.prize]: W.now + 14 * DAY }); for (const c of W.firm.cars) if (c.rank === P.prize) F.setCar(W, c.id, 'rank', D.roles.rank_home); },
   man: (W, D, P, e) => { const p = P.man; if (W.crew.men[p]) Cr.lose(W, D, p, 'poached', e); else F.unseat(W, p); like(W, p, -0.15, e); for (const h of (W.holds[p] ?? []).filter((q) => q.who === 4 && W.deeds[q.d].by === me0(D) && !M.has(W, P.head, q.d)).slice(-4)) M.learn(W, D, P.head, { d: h.d, how: 'told', from: p, at: null, sure: 0.9, who: 4, hop: (h.hop ?? 0) + 1, e }); },
-  witness: (W, D, P, e) => { const x = W.deeds[P.about]; if (x.signedBy?.includes(P.man)) return; M.addTo(W, P.about, 'signedBy', P.man); promise(W, { at: W.now + 4, what: 'statement', who: P.man, to: D.roles.custody, place: D.roles.station, from: e, run: 'law.sign', a: { p: P.man, d: P.about } }); },
+  witness: (W, D, P, e) => { const x = W.deeds[P.about]; if (x.signedBy?.includes(P.man)) return; M.addTo(W, P.about, 'signedBy', P.man); promise(W, { at: W.now + 4, what: 'statement', who: P.man, to: D.roles.custody, place: D.roles.station, from: e, run: 'law.sign', a: { p: P.man, d: P.about, paid: true } }); },
   friend: (W, D, P, e) => { const p = P.man; like(W, p, -0.08, e); W.foe.away[p] = e; keep(W, D, p, D.n.gone_to, D.plans.friend_away_days * DAY, 'out of the town'); plan(W, W.now + D.plans.friend_away_days * DAY - 5, 'foe.returns', { key: p, p, b: e, why: 'time' }); },
   name: (W, D, P, e) => { const v = P.man; like(W, v, -0.35, e); refuse(W, v, W.now + 10 * DAY, e); for (const q of peopleAt(W, D, P.place).filter((z) => z !== v && z !== me0(D) && !R.firmOf(W, D, z)).slice(0, 5)) like(W, q, -0.05, e); },
   trap: (W, D, P, e) => { const d = Dd.newDeed(W, D, { k: 'crate', by: me0(D), on: null, at: P.place, sev: 0.4, e }); L.custody(W, D, { d, e, o: P.out[0] }); },
@@ -183,7 +184,7 @@ export const ANSWER = {
   foe: (W, D, ask, o, b) => { const P = cur(W, ask.a.n); if (!P) return; const e = say(W, D, P, o.id, [ask.a.e, b], { man2: o.a?.p, pence: o.id === 'make ready' ? rowOf(D, P.id).ready_cost || undefined : undefined }); use(W, 'foe.answers.' + o.id.split(' ').join('')); P.why = e; if (o.id === 'go and ask') { const at = awakeAt(W, D, P.head, W.now + 20); Me.clearSteps(W); Me.steps(W, [...(at ? [{ go: at }] : []), { run: 'foe.tohead', a: { n: P.n, b: e } }]); return; } if (o.id === 'see to it himself') { const at = awakeAt(W, D, P.man, W.now + 15); Me.clearSteps(W); Me.steps(W, [...(at ? [{ go: at }] : []), { run: 'foe.sees', a: { n: P.n, b: e } }]); return; } DOING[o.id]?.(W, D, P, o, e); },
   foeface: (W, D, ask, o, b) => {
     const P = cur(W, ask.a.n); if (!P) return; Me.stay(W, 8, 'hears it out'); const p = P.head, e = note(W, { r: 'foe.faces', k: 'foe.face', who: p, to: me0(D), at: ask.at, n: { firm: P.k, ...facts(P), how: o.id, price: ask.a.pence, his: ask.a.his, hidden: rowOf(D, P.id).hidden }, b: [P.e, ask.a.b, b], v: 2 }); use(W, 'foe.faces'); P.known.push(-1);
-    if (o.id === 'pay to be left alone') { paysOff(W, D, P, ask.a.pence, [e]); return; } if (o.id === 'say what he knows of them') { saysIt(W, D, P, o.a.d, [e]); return; } if (o.id === 'say that it is his') { W.foe.sore += 0.5; for (const q of peopleAt(W, D, ask.at).filter((z) => z !== me0(D) && !R.firmOf(W, D, z)).slice(0, 3)) F.nameHim(W, D, q); use(W, 'foe.defied'); } plan(W, W.now + 14, 'foe.asks', { key: P.n, n: P.n, e, t: 0 });
+    if (o.id === 'pay to be left alone') { paysOff(W, D, P, ask.a.pence, [e]); return; } if (o.id === 'say what he knows of them') { saysIt(W, D, P, o.a.d, [e]); return; } if (o.id === 'say that it is his') { sorer(W, P.k, 0.5); for (const q of peopleAt(W, D, ask.at).filter((z) => z !== me0(D) && !R.firmOf(W, D, z)).slice(0, 3)) F.nameHim(W, D, q); use(W, 'foe.defied'); } plan(W, W.now + 14, 'foe.asks', { key: P.n, n: P.n, e, t: 0 });
   },
   foeword: (W, D, ask, o, b) => {
     const P = cur(W, ask.a.n), p = ask.who, me = me0(D); if (!P) return; Me.stay(W, 12, 'talks it over'); const h = o.id, t = D.people[p].temper; let n = {}, pays = null;
