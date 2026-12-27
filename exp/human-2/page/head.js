@@ -8,7 +8,7 @@ const FIT = (() => { const A = DIRS.map(basis), N = Array.from({ length: 9 }, (_
 const row = (B, k, m) => m.set(B[k * 12], B[k * 12 + 1], B[k * 12 + 2], B[k * 12 + 3], B[k * 12 + 4], B[k * 12 + 5], B[k * 12 + 6], B[k * 12 + 7], B[k * 12 + 8], B[k * 12 + 9], B[k * 12 + 10], B[k * 12 + 11], 0, 0, 0, 1);
 export class Head {
   static async make(r, st, bones, o = {}) {
-    const h = new Head(), auto = r.info.autoReset, m = h.m = new Man(r, { sheet: o.sheet ?? 1024, shadow: st.ns, samples: 0 }); h.r = r; h.st = st; r.info.autoReset = auto; m.L = {}; m.addp = { c: new THREE.Camera() }; m.now = {}; m.turnSky = () => h.sky(); await m.load('./head/', o.tick);
+    const h = new Head(), auto = r.info.autoReset, m = h.m = new Man(r, { sheet: o.sheet ?? 1024, shadow: st.ns, samples: 0 }); h.r = r; h.st = st; r.info.autoReset = auto; m.L = {}; m.addp = { c: new THREE.Camera() }; m.now = {}; m.turnSky = () => h.sky(); m.U.uHI = { value: new M4() }; await m.load('./head/', o.tick);
     m.U.tSh.value = st.shadow.texture; m.U.uEnvK = m.U.uEnvK; const e = m.meta.eye.centres; h.A = new M4().makeTranslation(-(e[0][0] + e[1][0]) / 2, o.eyes[1] - (e[0][1] + e[1][1]) / 2 + (o.up ?? 0), o.eyes[2] - (e[0][2] + e[1][2]) / 2 + (o.fore ?? 0)); h.kh = bones.indexOf('c_head'); h.kb = bones.indexOf('c_spine3');
     h.Mb = new M4(); h.Mw = new M4(); h.In = new M4(); h.life = new Life(o.seed ?? 58); m.scene.matrixWorldAutoUpdate = m.dark.matrixWorldAutoUpdate = m.sheetScene.matrixWorldAutoUpdate = false; h.quiet = false; st.guests.push(h); return h;
   }
@@ -16,7 +16,7 @@ export class Head {
   pose(B, t = 0, still = .5) {
     const m = this.m, L = this.life; if (t < L.t) this.life = new Life(58); this.life.step(Math.max(t - this.life.t, 0)); const l = this.life; m.w = { ...l.w }; m.open = l.wide; m.pose([0, 0, 0], l.gaze); m.breathe?.(l.breath);
     row(B, this.kb, this.Mb).multiply(this.A); row(B, this.kh, this.Mw); const turn = new M4().makeRotationFromEuler(new THREE.Euler(-l.head[1] * still, l.head[0] * still, -l.head[2] * still, 'YXZ')), j = m.meta.head; const pivot = new M4().makeTranslation(...j).multiply(turn).multiply(new M4().makeTranslation(-j[0], -j[1], -j[2])); this.Mw.multiply(this.A).multiply(pivot);
-    this.In.copy(this.Mb).invert(); m.head.multiplyMatrices(this.In, this.Mw); this.centre = new V3(0, .27, .03).applyMatrix4(this.Mw); this.dirtySheet = true;
+    this.In.copy(this.Mb).invert(); m.head.multiplyMatrices(this.In, this.Mw); m.U.uHI.value.copy(m.head).invert(); this.centre = new V3(0, .27, .03).applyMatrix4(this.Mw); this.dirtySheet = true;
   }
   sky() { const m = this.m, sh = this.st.L.sh, go = (M, out) => { const e = new V3(), v = DIRS.map(d => { e.copy(d).transformDirection(M); const y = basis(e), q = [0, 0, 0]; for (let i = 0; i < 9; i++) for (let j = 0; j < 3; j++) q[j] += sh[i * 3 + j] * y[i]; return q; }); for (let i = 0; i < 9; i++) { const q = [0, 0, 0]; for (let d = 0; d < 24; d++) for (let j = 0; j < 3; j++) q[j] += FIT[i][d] * v[d][j] * TAN; out[i].set(...q); } }; go(this.Mb, m.U.uLb.value); go(this.Mw, m.U.uLh.value); }
   prepare() {

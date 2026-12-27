@@ -13,7 +13,7 @@ async function run(old) {
   // what has to come first, with real progress
   let sizes = {}; try { sizes = await (await fetch('sizes.json')).json(); } catch { } const first = Object.entries(sizes).filter(([n]) => /^(limbs|distance|seat|boot|knit|detail|wool|yoke|drill|jacket-[cs]|trousers-[cs]|head\/)/.test(n) || n.includes('-' + clip(V.does) + '.') || n.startsWith(V.light)).reduce((s, [, b]) => s + b, 0) || 4e7; let got = 0; const tick = n => { got += n; document.querySelector('#bar i').style.width = Math.min(100, 100 * got / first) + '%'; };
   const man = new Docker(r, { shadow: 2048 }); await man.start(tick); await Promise.all([man.light(V.light), man.wear(clip(V.does), undefined, tick), man.wearHead({ tick })]); say('Dressing him'); await new Promise(q => setTimeout(q, 30));
-  let now = clip(V.does), t = now === 'walk' ? 5.3 : 0, life = 0, dark = 1, goal = null, head = null, lit = V.light, busy = false; await man.pose(now, t, 0);
+  let now = clip(V.does), t = now === 'walk' ? 5.3 : 0, life = 0, dark = 1, goal = null, head = null, lit = V.light, busy = false; man.far = V.dist; await man.pose(now, t, 0);
   // the rest while he already walks
   (async () => { for (const c of ['stand', 'sit', 'reach', 'walk']) { const l = $('d-' + c).parentNode; l.dataset.wait = 1; await man.wear(clip(c)).catch(() => { }); delete l.dataset.wait; } })();
   // hands on
@@ -27,7 +27,7 @@ async function run(old) {
     t += dt; life += dt;
   };
   let last = performance.now(); const loop = async () => {
-    const a = performance.now(), dt = Math.min((a - last) / 1000, .1); beat += (Math.min(a - last, 2000) - beat) * .08; last = a; await step(dt); const [w, h] = size(); const c0 = performance.now(); await man.pose(now, SPAN[now] ? swing(t, SPAN[now]) : t, life); const pl = man.at; let d = head === null ? 0 : ((pl.h - head + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; head = head === null ? pl.h : head + d * Math.min(1, dt * 1.8);
+    const a = performance.now(), dt = Math.min((a - last) / 1000, .1); beat += (Math.min(a - last, 2000) - beat) * .08; last = a; await step(dt); const [w, h] = size(); const c0 = performance.now(); man.far = V.dist; await man.pose(now, SPAN[now] ? swing(t, SPAN[now]) : t, life); const pl = man.at; let d = head === null ? 0 : ((pl.h - head + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; head = head === null ? pl.h : head + d * Math.min(1, dt * 1.8);
     const k = (4 - V.dist) / 3, cam = man.camera({ yaw: V.yaw + (head - pl.h) * 180 / Math.PI, pitch: V.pitch, dist: V.dist, fov: 36 * Math.min(1.5, Math.max(1, .8 * h / w + .45)), look: (now === 'sit' ? .80 : .91) + k * (now === 'sit' ? .2 : .30) }, w, h); const ask = Q && asked.length < 4 ? g.createQuery() : null; if (ask) g.beginQuery(Q.TIME_ELAPSED_EXT, ask);
     man.st.begin(); for (let i = 0; i < n; i++) man.st.sample(cam); const E = man.st.L.exposure; man.st.L.exposure = E * dark * dark; man.st.show(null); man.st.L.exposure = E; if (ask) { g.endQuery(Q.TIME_ELAPSED_EXT); asked.push(ask); } cpu += (performance.now() - c0 - cpu) * .08;
     while (asked.length && g.getQueryParameter(asked[0], g.QUERY_RESULT_AVAILABLE)) { const q = asked.shift(); if (!g.getParameter(Q.GPU_DISJOINT_EXT)) { const ms = g.getQueryParameter(q, g.QUERY_RESULT) / 1e6; chip += (ms - chip) * (chip ? .1 : 1); } g.deleteQuery(q); }

@@ -35,6 +35,18 @@ Started 26 December 2026, 11:51 UTC. Limit: 14 hours of work (a usage limit stop
 - Movement (fourth pass): looser jacket. The lowest button stays open, hem and front edge are softer, the machine brakes the swing far less, pulls at the buttons and slanting folds on the back are pressed in deeper, the upright ones less. Standing is now a man who waits: shifts his weight, shades his eyes, leans out and looks round (CMU 40_10, `moves.py`, `waiting`).
 - Outline: from a distance the fibres melt into a soft edge. Yoke: calmer shine, more sky on it in grey shade. Boots: darker ground beside the soles.
 
+## Round 3 (02:03 to 07:19 UTC with a pause from 02:13 to 07:17, two fresh helpers, told nothing)
+- Jacket: ours 70 and 74, "our-jacket" 48 and 50; from behind ours 64 and 76, "our-jacket" 36 and 38. Holds for the third time.
+- Strips: all fifteen rows called computer-made by both. "Nothing in the clothes gives it away": sitting by the lamp (both), sitting in grey shade (one); "nearly convince": turning by the lamp, sitting in grey shade. Named most: folds that stay the same whatever he does, a back that stays flat, a hem like a ruler, an open front corner that sticks out like card; outside the clothes hair like a printed cap and waxy skin.
+- Stills: 20 of 20 told right, both. Named most: stray hairs all of one size, creases that look laid on top, leather without grain, no nap.
+
+## After round 3 (fifth pass)
+- Wool has nap: tufts three to eight millimetres long, measured against photographs at one metre (`paint.py`, `felt`). Hardly any lint, no etched creases, grain on the yoke. The navy is faded, with rubbed-in dust where loads were carried.
+- Folds that come and go count more than those that stay (`keep`, `swing` in `page/man.js`), and none runs on evenly (`v7` in `page/glsl.js`).
+- The hem runs unevenly by a few millimetres, its corners curl (`cook.py`, `hemline`); the open corner is weighted (`CORNER=5` in `build.sh`).
+- The head's hair has locks from a distance (`build/head.py`).
+- The camera stands across the light, not with it (`spin` in `page/shot.html`): with the sun behind the camera no fold shows.
+
 ## Commands
 - Everything from nothing: `bash build.sh /some/folder/outside/git` (about three hours on four slow cores); the finished page is then in `<folder>/site`.
 - One part again, in `build/` with `HUMAN_WORK`, `HUMAN_OUT` and `PYTHONPATH` set as in `build.sh`: `python sim.py jacket walk` (cloth), `python cook.py jacket walk` (packing), `python paint.py tiles jacket trousers` (surfaces), `python lights.py low-sun` (light), `python web.py <folder>/site` (page).

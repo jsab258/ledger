@@ -155,6 +155,16 @@ def calm(g, times, by=.5):
     from scipy.sparse import csr_matrix, identity, diags
     e = np.sort(np.concatenate([g.T[:, [0, 1]], g.T[:, [1, 2]], g.T[:, [2, 0]]]), 1); e, c = np.unique(e, axis=0, return_counts=True); rim = np.zeros(g.n, bool); rim[e[c == 1].ravel()] = True; keep = (c == 1) | ~(rim[e[:, 0]] | rim[e[:, 1]])
     i = np.concatenate([e[keep, 0], e[keep, 1], e[~keep, 0], e[~keep, 1]]); j = np.concatenate([e[keep, 1], e[keep, 0], e[~keep, 1], e[~keep, 0]]); free = ~rim[i] | (np.concatenate([c[keep], c[keep], c[~keep], c[~keep]]) == 1); W = csr_matrix((np.ones(free.sum()), (i[free], j[free])), (g.n, g.n)); d = np.asarray(W.sum(1)).ravel(); A = diags(np.where(d > 0, 1 - by, 1.)) + diags(np.where(d > 0, by / np.maximum(d, 1), 0)) @ W; return A.tocsr().astype(np.float32), times
+def tamed(g, Y, v0=.27, wide=.24, lean=.40):
+    """the open lower front may lean out with the thigh, but it hangs: past some twenty degrees it is held back, softly, and what it loses in reach it gains in length downwards"""
+    from scipy.spatial import cKDTree
+    names = list(g.names); Y = np.array(Y, np.float32); flat, w = g.flat, g.w
+    for n in ('frontL', 'frontR'):
+        c = np.where(g.vp == names.index(n))[0]; u = flat[c, 0] * (1 if n == 'frontL' else -1); v = flat[c, 1]; e = u - u.min(); k = c[(v < v0) & (e < wide)]; ek, vk = (flat[k, 0] * (1 if n == 'frontL' else -1)) - u.min(), flat[k, 1]; top = c[cKDTree(flat[c]).query(np.stack([flat[k, 0], np.full(len(k), v0)], 1))[1]]
+        part = np.clip(1 - ek / wide, 0, 1); part = (part * part * (3 - 2 * part))[None]; L = (lean * (v0 - vk) + .003)[None]
+        for a in range(0, len(Y), 64):
+            y = Y[a:a + 64]; d = y[:, w[k]] - y[:, w[top]]; q = d.copy(); q[..., 1] = 0; out = np.maximum(np.linalg.norm(q, axis=-1), 1e-6); by = (L * np.tanh(out / L) - out) * part; move = q * (by / out)[..., None]; down = -np.sqrt(np.maximum(d[..., 1] ** 2 + out ** 2 - (out + by) ** 2, 0)); move[..., 1] = np.where(d[..., 1] < 0, down - d[..., 1], 0); y[:, w[k]] += move
+    return Y
 def place(gf, gr, whole, Y):
     """light net's points for every frame, from the fine cloth"""
     k, w = locate(gf, gr); T = gf.T[k]; first = np.zeros(gr.n, int); cnt = np.bincount(gr.w, minlength=gr.n); out = np.zeros((len(Y), whole.n, 3), np.float32); pl = []
@@ -237,6 +247,13 @@ def again(what, whole, draw, names, cnt, Xh, Nh, occ, rays, B, sleeve, fr, say):
     if sleeve.any(): [b.a.__setitem__(k, (v, {})) for k, v in hems(whole, names, cnt, Xh, B, fr).items()]
     if os.environ['SKYONLY'] != 'hems': m, d = skies(whole, draw, names, cnt, Xh, Nh, occ, rays, say); b.meta.update(ks=len(d['sky_shapes']), sky=m); [b.a.__setitem__(k, (v, {})) for k, v in d.items()]
     b.a['d_tri'] = (draw['tri'].astype(np.uint16), {}); say(p, b.save(p) // 1000, 'kB;', len(draw['tri']), 'triangles drawn')
+def hemline(rest, whole, seed=58):
+    """years on hooks and in the rain: the hem runs a few millimetres up and down and in and out, its front corners are rounded and curl a little"""
+    r = np.random.default_rng(seed); names = list(whole.names); own = np.isin(whole.vp, [names.index(q) for q in ('back', 'frontL', 'frontR', 'pocket0', 'pocket1') if q in names]); v = np.full(len(rest), 9.); v[whole.w[own]] = whole.flat[own, 1]; e = np.full(len(rest), 9.); fr = np.isin(whole.vp, [names.index(q) for q in ('frontL', 'frontR')]); k_ = whole.w[fr]; x = whole.flat[fr, 0]
+    edge = {i: (x[whole.vp[fr] == i] * (1 if names[i] == 'frontL' else -1)).min() for i in set(whole.vp[fr])}; e[k_] = [a * (1 if names[i] == 'frontL' else -1) - edge[i] for a, i in zip(x, whole.vp[fr])]
+    c = rest[v < .5].mean(0); phi = np.arctan2(rest[:, 0] - c[0], rest[:, 2] - c[2]); wave = lambda lo, hi, rms: (lambda K, P, G: rms * (G[:, None] * np.cos(K[:, None] * phi + P[:, None])).sum(0) / np.sqrt((G ** 2).sum() / 2))(np.arange(lo, hi), r.uniform(0, 7, hi - lo), 1 / np.sqrt(np.arange(lo, hi)))
+    up, out = wave(2, 15, .0050), wave(6, 17, .0055); f = lambda h: np.clip(1 - v / h, 0, 1); corner = np.clip(1 - np.hypot(np.maximum(v, 0), np.maximum(e, 0)) / .045, 0, 1); rad = np.stack([np.sin(phi), 0 * phi, np.cos(phi)], 1); rest = rest.copy()
+    rest[:, 1] += up * f(.10) + .010 * corner ** 1.5; rest += rad * (out * f(.12) - .012 * corner)[:, None]; print('hemline: up and down', np.round(np.abs(up[v < .01]).max() * 1e3, 1), 'mm at most; corner points', int((corner > .5).sum()), flush=True); return rest
 def encode(what, fr, whole, net, draw, off, side, clips, fine, sleeve, arms, occ, fine_at, rays=64, extra=None):
     """clips: {name: (th, go, X world (frames, n, 3))} at 30 a second ; fine(name, f) -> fine cloth's points and normals ; writes the box"""
     t0 = time.time(); names = list(clips); say = lambda *a: print(f'{time.time() - t0:.0f}s', *a, flush=True); H = {k: home(X, go) for k, (th, go, X) in clips.items()}; n = whole.n
@@ -246,6 +263,7 @@ def encode(what, fr, whole, net, draw, off, side, clips, fine, sleeve, arms, occ
     for k, (th, go, X) in clips.items():
         Q, T = fr.bones(th); M = mats(Q, T); B[k] = (Q, T); A = np.einsum('nk,fnkij->fnij', ww, M[:, wi]); q = np.linalg.solve(A[..., :3], (H[k] - A[..., 3])[..., None])[..., 0]; D.append(q.reshape(len(q), -1))
     D = np.concatenate(D); first = np.arange(n); cnt = [len(clips[k][0]) for k in names]; cut = np.cumsum([0] + cnt); m, U, c = pca(D, min(KP, len(D) - 1), 'places (m)'); rest = m.reshape(n, 3)
+    if what == 'jacket': rest = hemline(rest, whole)
     # as the browser will see them (half floats), and the frames that go with them
     scale = np.abs(U).max(1); Uh = (U / scale[:, None]).astype(np.float16); ch = (c * scale).astype(np.float32); Xh, Nh, Th = [], [], []
     for a, k in enumerate(names):
@@ -273,7 +291,7 @@ def encode(what, fr, whole, net, draw, off, side, clips, fine, sleeve, arms, occ
 def jacket(names, tag='', h=.0143, rays=64):
     F = moves.Fit(); fr = Frame(F); M = np.load(os.path.join(WORK, 'moves.npz')); gr = garment.Jacket(h); d0 = {k: np.load(os.path.join(WORK, f'jacket-{k}.npz')) for k in names}; gf = garment.Jacket(float(d0[names[0]]['net'])); whole = Whole(gr, h, [Patch(gr, 'frontL', 1, h), Patch(gr, 'frontR', -1, h)]); net = Net(whole); off, side = atlas(whole)
     clips, fineY = {}, {}
-    for k in names: Y = d0[k]['Y'][::2]; go = d0[k]['go'][::2]; th = M[k + '_th'][::2]; clips[k] = (th, go, crease(whole, place(gf, gr, whole, Y), fr.bones(th), go, fr)); fineY[k] = Y
+    for k in names: Y = tamed(gf, d0[k]['Y'][::2]); go = d0[k]['go'][::2]; th = M[k + '_th'][::2]; clips[k] = (th, go, crease(whole, place(gf, gr, whole, Y), fr.bones(th), go, fr)); fineY[k] = Y
     # how near the open edges
     u, v = whole.flat.T; nm = np.array(whole.names)[whole.vp]; x = np.where(nm == 'frontL', u, -u); fr_ = np.char.startswith(nm, 'front'); bd = (nm == 'back') | fr_; dist = np.full(len(u), 9.); dist[bd] = np.minimum(dist[bd], v[bd] + np.where(fr_[bd], .014, 0)); dist[fr_] = np.minimum(dist[fr_], x[fr_] + gr.LAP); sl = np.char.startswith(nm, 'sleeve'); dist[sl] = v[sl] + gr.Lu; col = nm == 'collar'; cv = np.zeros(len(u)); cv[:len(gr.flat)] = np.hypot(gr.flat[:, 0], gr.flat[:, 1] + gr.R) - gr.R; dist[col] = np.minimum(gr.COLLAR - cv[col], .5 * gr.Ln - np.abs((np.arctan2(u[col], v[col] + gr.R)) / gr.A) * gr.Ln + .01); poc = np.char.startswith(nm, 'pocket'); dist[poc] = gr.POCKET[3] - v[poc]
     q = np.clip((dist - .018) / .010, 0, 1); thick = .0030 + .0021 * (1 - q * q * (3 - 2 * q)); thick[col] = .0040; thick[poc] = .0040; strips = np.where(bd, (dist < .055) | (fr_ & (v < .20 - .55 * np.clip(x - .02, 0, 1)) & (x < .20)), np.where(sl, dist < .085, np.where(col, 1, np.where(poc, dist < .03, 0)))).astype(int)
