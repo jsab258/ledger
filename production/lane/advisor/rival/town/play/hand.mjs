@@ -12,7 +12,7 @@ import { begin, next, answer, save, load } from '../rules/town.js';
 import { DAY, dayOf, minOf, wday, hhmm, weather, NAMES } from '../rules/time.js';
 import { gbp } from '../rules/purse.js';
 import { teller, line, hanging, DULL, AWAY } from '../tell.mjs';
-import { say, cap, mins, risky, stands } from './say.mjs';
+import { say, cap, mins, risky, stands, nearby, adds } from './say.mjs';
 const OUT = fileURLToPath(new URL('../out/hand/', import.meta.url)), SKY = { dry_overcast: 'dry and grey', drizzle: 'drizzle', rain: 'rain' };
 // the small questions of a ride answer themselves the plain way; what weighs something is put to him
 const SMALL = { talker: 'let them talk', face: 'give his name', hurry: 'thirty', wait: 'wait', runner: 'let them go' };
@@ -64,7 +64,7 @@ function freeWords(W, D, t, o) {
   let r = H.free[o.do + (n.nobody ? '.alone' : '')] ?? H.free[o.do]; if (!r) return { label: o.id, cost: mins(f.mins) || 'nothing', danger: risky(H, f), bare: true };
   if (o.do === 'deeds.go') { const w = H.deeds[a.row]; n.deed_words = w ? F(w) : a.row; n.risk = risky(H, f); n.heat = ''; n.on = a.on; } if (o.do === 'deeds.shed') n.shed_words = { cut: 'have his hair cut', shave: 'have his face shaved', coat: 'get rid of the coat he was seen in', beard: 'have his face shaved' }[a.how] ?? `change how he looks: ${o.id}`; if (o.do === 'asked.round' && a.note) r = [r[0] + ', with a ten-pound note', r[1] + ', and £10', r[2]];
   n.pence_gain = n.gain; const g = { gain: gbp(n.gain) }; const G = (s) => F(s.replace(/\{gain\}/g, g.gain).replace(/\{(deed_words|risk|heat|mins|stands|brings|asker|who_sells|terms|terms2|shed_words|side_words|side_risk|k_firm|a_firm|b_firm|item|id|k|what|head|prize)\}/g, (_, k) => n[k] ?? ''));
-  const [l, c, d] = r.map(G); return { label: l, cost: c, danger: f.late ? `${/^nothing/.test(d) ? '' : tidy(d) + '; '}he has to be indoors by ten, and somebody may knock` : d };
+  const [l, c, d0] = r.map(G), l1 = nearby(W, D, t, o), d = l1 ? adds(d0, l1) : d0; return { label: l, cost: c, danger: f.late ? `${/^nothing/.test(d) ? '' : tidy(d) + '; '}he has to be indoors by ten, and somebody may knock` : d };
 }
 function menuFree(W, D, t, S, a) {
   const by = (k) => a.opts.filter((o) => o.do === k), opt = (o, extra = {}) => ({ id: o.id, ...freeWords(W, D, t, o), ...extra }), l = [], used = new Set(), take = (o, x) => { if (!o || used.has(o.id)) return; used.add(o.id); l.push(opt(o, x)); };

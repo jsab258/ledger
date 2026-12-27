@@ -13,6 +13,9 @@ export function risky(H, f, more = true) { let w = H.risk[0][1]; for (const [k, 
 // what a row of a scene moves in money, if it moves any
 const money = (l) => { let p = 0, thing = null; for (const d of l ?? []) { if (d[0] === 'pay') p -= d[1]; if (d[0] === 'get') p += d[1]; if (d[0] === 'loot') thing = d[1]; } return [p, thing]; };
 const costs = (H, f, r, who) => { const l = [], [p, thing] = money(r?.do), [w] = money(r?.try?.win?.do); if (f.mins) l.push(mins(f.mins)); if (p) l.push(p < 0 ? gbp(-p) : `brings ${gbp(p)}`); else if (w) l.push(w < 0 ? gbp(-w) : `may bring ${gbp(w)}`); else if ((f.gain ?? 0) >= 400) l.push('may bring something'); if (thing) l.push(`brings ${thing}`); const d = risky(H, f) + (r?.try ? '; it can go wrong' : '') + ((f.warm ?? 0) <= -0.02 ? '; ' + (who ? H.extra.coldp : H.extra.cold) : (f.warm ?? 0) >= 0.03 ? '; ' + (who ? H.extra.warmp : H.extra.warm) : ''); return [l.join(', ') || 'costs nothing', d]; };
+// what the one who stands by him has said beforehand about such an answer
+export const nearby = (W, D, t, o) => (o?.near && o.near !== 'said' && W.near?.p && !W.near.lost ? t.fill({ m: W.now, who: W.near.p, to: null, n: {} }, D.near.words[o.near]).trim() : '');
+export const adds = (d, l) => (!d || /^nothing/.test(d) ? l : `${d.trim().replace(/[.;: ]+$/, '')}; ${l}`);
 export function say(W, D, t, ask, S = {}) {
   const H = D.hand, me = D.roles.me, a = ask.a ?? {}, X = t.X, K = H.kinds[ask.kind] ?? {}, who = ask.who ?? null, d = a.d && W.deeds[a.d], n = { ...a }, e0 = a.e && W.log[W.index[a.e]], first = (l) => (Array.isArray(l) ? l[0] : l), him = (p, k = 'him') => (p ? t.pron(p, k) : 'them');
   const at = ask.at ?? W.me.where.at, E = (o = {}) => ({ m: W.now, who: who ?? n.whose ?? null, to: me, at, n: { ...n, ...o } }), f = (s, o) => t.fill(E(o), first(s) ?? '').replace(/ +/g, ' ').trim(), deed = (id, self) => t.deed(id, 'noun', true, self ?? null), hook = (o) => o?.a?.d && t.deed(o.a.d, 'did');
@@ -71,7 +74,7 @@ export function say(W, D, t, ask, S = {}) {
   }
   if (!q && K.w) q = f(K.w); if (!m && K.m) m = f(K.m); if (typeof rows === 'string') rows = H.kinds[rows].o;
   return done(ask.opts.map((o) => { const r = rows && find(rows, ask.kind === 'send' && o.a ? 'send' : o.id), x = { risk: risky(H, o.f ?? {}), risk0: risky(H, o.f ?? {}, false), mins: mins(o.f?.mins), gain: gbp(Math.abs(o.f?.gain ?? 0)), pay: gbp(Math.abs(o.f?.gain ?? 0)), hurt: (o.f?.hurt ?? 0) >= 0.08 ? 'he may be hurt' : 'little danger', id: o.id, ...ex(o) }; if (!r) { const [c, g] = costs(H, o.f ?? {}, null, who); return { id: o.id, label: o.id, cost: c, danger: f(g), bare: true }; } const [l, c, g] = r.map((s) => f(f(s, x), x)); return { id: o.id, label: l, cost: c, danger: g }; }));
-  function done(opts, w) { if (w) q = w; return { who, q: cap(q.trim()), m: cap((m ?? '').trim()), opts }; }
+  function done(opts, w) { if (w) q = w; return { who, q: cap(q.trim()), m: cap((m ?? '').trim()), opts: opts.map((o) => { const l = nearby(W, D, t, ask.opts.find((z) => z.id === o.id)); return l ? { ...o, danger: adds(o.danger, l) } : o; }) }; }
 }
 const bigGoal = (D, x) => { const r = D.big.rows.find((q) => q.id === x.row); return Math.round((r.cash ? x.worth : x.worth * 0.33) / 1000) * 1000; };
 const num = (n) => ['no', 'one', 'two', 'three', 'four', 'five', 'six'][n] ?? String(n);

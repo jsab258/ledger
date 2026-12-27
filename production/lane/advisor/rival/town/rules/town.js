@@ -47,7 +47,7 @@ export function alongside(W, D, until, later, kept) { for (let ev; (ev = R.nextE
 // run on until something is asked; null means the seven weeks are over
 export function next(W, D) {
   for (let guard = 0; guard < 200000; guard++) {
-    if (W.ask) return W.ask; if (W.over) return null; const ev = R.nextEvent(W), t = Math.min(ev ? ev.at : 1e12, W.me.until); if (t >= END) { R.setNow(W, END); W.over = true; for (const m of EXTRA) m.last?.(W, D); return null; }
+    if (W.ask) { W.minds?.(W, D, W.ask); return W.ask; } if (W.over) return null; const ev = R.nextEvent(W), t = Math.min(ev ? ev.at : 1e12, W.me.until); if (t >= END) { R.setNow(W, END); W.over = true; for (const m of EXTRA) m.last?.(W, D); return null; }
     if (ev && ev.at <= W.me.until) { R.takeEvent(W); R.setNow(W, Math.max(W.now, ev.at)); Me.arrive(W); const f = RUN[ev.run]; if (!f) throw new Error('no rule for ' + ev.run); f(W, D, ev.a); settleFresh(W, D); W.watch?.(W, ev); continue; }
     R.setNow(W, Math.max(W.now, W.me.until)); Me.arrive(W); const s = Me.nextStep(W);
     if (s) { const m = s.must ? null : pressed(W, D, s); if (m) { R.use(W, 'me.breaksoff'); Me.clearSteps(W); Me.steps(W, [{ go: m.place, must: true }, { run: 'heads.hold', a: { at: m.at } }]); continue; } if (s.go) { const w = s.how || W.me.lift ? 0 : Me.fetch(W, D, s.go); if (w) { Me.stay(W, w, 'waits for the car'); Me.brought(W); Me.first(W, s); } else Me.go(W, D, s.go, s.how); } else if (s.stay != null) Me.stay(W, s.stay, s.why); else if (s.run) { RUN[s.run](W, D, s.a ?? {}); settleFresh(W, D); } continue; }
@@ -61,7 +61,7 @@ export function next(W, D) {
   throw new Error(`the loop turns without end at ${dayOf(W.now)} ${W.now}`);
 }
 export function answer(W, D, id) {
-  const ask = W.ask, o = ask.opts.find((x) => x.id === id); if (!o) throw new Error(`no such answer: ${id} to ${ask.kind}`); R.put(W, null); let key = `choice:${Math.round(W.now)}.${ask.kind}.${id}`; W.choices.push([Math.round(W.now), ask.kind, id]);
+  const ask = W.ask, o = ask.opts.find((x) => x.id === id); if (!o) throw new Error(`no such answer: ${id} to ${ask.kind}`); R.put(W, null); let key = `choice:${Math.round(W.now)}.${ask.kind}.${id}`; W.choices.push([Math.round(W.now), ask.kind, id]); W.chose?.(W, D, ask, o, key);
   const t = wayOf(ask, o); W.tried[t] = (W.tried[t] ?? 0) + 1; if (ask.kind === 'free') { DO[o.do](W, D, o.a, key); } else { const f = ANSWER[ask.kind]; if (!f) throw new Error('nobody takes the answer to ' + ask.kind); f(W, D, ask, o, key); } settleFresh(W, D); return W;
 }
 export const save = (W) => pack(W);

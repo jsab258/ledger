@@ -1,0 +1,3076 @@
+{
+ "why": "The one who stands by him: who it may be, what is done for him and asked of him week by week, the line that is said aloud once, and the ways in which he can lose that one. The rows are read by the same rules as data/threads.json; rules/near.js decides which of them comes when.",
+ "n": {
+  "from": [
+   1,
+   1020
+  ],
+  "wait": [
+   0.15,
+   1.6
+  ],
+  "line": [
+   1.4,
+   2.6
+  ],
+  "every": [
+   3.2,
+   2.4
+  ],
+  "reckon": [
+   19,
+   33
+  ],
+  "last": 44,
+  "greed": 0.5,
+  "mouth": 0.95,
+  "kinds": [
+   "regular",
+   "minor"
+  ],
+  "roles": [
+   "caff_keeper",
+   "ironmonger",
+   "paper_shop",
+   "cleaner",
+   "nurse",
+   "accountant",
+   "barber",
+   "fishwife",
+   "undertaker_marker"
+  ],
+  "zones_off": [
+   "z_north_road_edge"
+  ],
+  "floor": 0.42,
+  "misses": 2,
+  "after": [
+   6,
+   4
+  ],
+  "late": 1.6,
+  "anywhere": 0.5
+ },
+ "spots": [
+  "office",
+  "flat",
+  "rank_home",
+  "caff"
+ ],
+ "visits": {
+  "near.enemy": [
+   930,
+   1200
+  ],
+  "near.word": [
+   560,
+   1140
+  ]
+ },
+ "weigh": {
+  "hurts": {
+   "base": 0.5,
+   "nerve": -0.6,
+   "law": 0.5
+  },
+  "robs": {
+   "law": 0.7,
+   "shop": 0.3
+  },
+  "sells": {
+   "base": 0.15,
+   "grudge": 0.7,
+   "mouth": -0.3
+  },
+  "squeezes": {
+   "base": 0.2,
+   "shop": 0.35,
+   "nerve": -0.3,
+   "grudge": 0.2
+  },
+  "known": 0.5,
+  "luck": 0.6
+ },
+ "first": [
+  "near.uncle",
+  "near.bag",
+  "near.light",
+  "near.slate"
+ ],
+ "gifts": [
+  "near.tin",
+  "near.queue",
+  "near.slips",
+  "near.sleeve",
+  "near.stove",
+  "near.iodine",
+  "near.list",
+  "near.boots",
+  "near.goodword",
+  "near.lamp"
+ ],
+ "wants": [
+  "near.patch",
+  "near.grave",
+  "near.letter",
+  "near.wardrobe",
+  "near.chest",
+  "near.year",
+  "near.ladder"
+ ],
+ "reckon": [
+  "near.enemy",
+  "near.word",
+  "near.offer"
+ ],
+ "words": {
+  "asks": "if {who} hears of it, {who.he} will ask him about it",
+  "goes": "if {who} hears of it, {who.he} goes for good",
+  "hers": "{who} will know of it at once, and {who.he} goes for good",
+  "again": "after that {who.he} will not come any more",
+  "line": {
+   "hurts": "What {who.he} will not put up with is that he beats people, or frightens them.",
+   "robs": "What {who.he} will not put up with is that he takes from people who live here.",
+   "sells": "What {who.he} will not put up with is that he gives people away.",
+   "squeezes": "What {who.he} will not put up with is that he goes from door to door for money, or breaks what belongs to people."
+  },
+  "gone": {
+   "lied": "{who} does not come any more. It was the lie; {who.he} had said beforehand that {who.he} would not stand for one.",
+   "said so": "{who} does not come any more. Frank knew it when he said it.",
+   "crossed it": "{who} does not come any more. Frank knew it when he did it.",
+   "left alone": "{who} does not come any more, and looks past him on the street.",
+   "let her sign": "{who} does not come any more. The statement lies in the file, with a name on every page.",
+   "let go": "{who} is gone from the Hook. It was Frank who said that {who.he} should go.",
+   "said nothing": "{who} is gone from the Hook. One word would have been enough.",
+   "killed": "{who} is dead, and it was Frank.",
+   "asked too often": "{who} does not ask any more, and does not come any more either."
+  },
+  "after": {
+   "": "On the step of the office lies a parcel without a name. In it is his shirt, washed and ironed, and a button has been sewn on. He knows the thread.",
+   "let go": "A card comes from Harrogate, with a picture of a garden. The accounts were in a terrible state, writes {who}, and the plates are all of one kind.",
+   "said nothing": "A card comes from Harrogate, with a picture of a garden. {who} has addressed it to the office, and not to him."
+  },
+  "stood": "{who} has stood by him for the whole of the seven weeks, and is there on the last evening too, with a plate, covered with another plate.",
+  "lost": {
+   "lied": "Frank had lied to {who.him}, and {who.he} had said beforehand what would come of it",
+   "said so": "Frank had told {who.him} that this was how he lived",
+   "crossed it": "Frank had crossed the line that {who.he} had drawn, and had known where it was",
+   "left alone": "Frank had said that it was not his affair when they stood at {who.his} door",
+   "let her sign": "Frank had let {who.him} put {who.his} name to a thing that was not so",
+   "let go": "Frank had told {who.him} to go, and had carried {who.his} bag",
+   "said nothing": "{who.he} had asked Frank for a word, and he had not said it",
+   "killed": "{who.he} is dead, and it was Frank",
+   "asked too often": "{who.he} had asked Frank for an hour once too often"
+  }
+ },
+ "deeds": {
+  "hurts": [
+   "beating",
+   "mug",
+   "holdup",
+   "threat",
+   "struckofficer",
+   "killing",
+   "shooting",
+   "runover",
+   "struck",
+   "held"
+  ],
+  "robs": [
+   "pocket",
+   "mug",
+   "holdup",
+   "house",
+   "till",
+   "case",
+   "shoplift",
+   "brick",
+   "radio",
+   "carlift"
+  ],
+  "sells": [
+   "named",
+   "plant"
+  ],
+  "squeezes": [
+   "squeeze",
+   "threat",
+   "window",
+   "tyres",
+   "fire"
+  ]
+ },
+ "acts": [
+  [
+   "deeds.go",
+   "row",
+   "beating",
+   "beating"
+  ],
+  [
+   "deeds.go",
+   "row",
+   "threat",
+   "threat"
+  ],
+  [
+   "deeds.go",
+   "row",
+   "mug",
+   "mug"
+  ],
+  [
+   "deeds.go",
+   "row",
+   "holdup",
+   "holdup"
+  ],
+  [
+   "deeds.go",
+   "row",
+   "shooting",
+   "shooting"
+  ],
+  [
+   "deeds.go",
+   "row",
+   "fire",
+   "fire"
+  ],
+  [
+   "deeds.go",
+   "row",
+   "pocket",
+   "pocket"
+  ],
+  [
+   "deeds.go",
+   "row",
+   "house",
+   "house"
+  ],
+  [
+   "deeds.go",
+   "row",
+   "till",
+   "till"
+  ],
+  [
+   "deeds.go",
+   "row",
+   "case",
+   "case"
+  ],
+  [
+   "deeds.go",
+   "row",
+   "shoplift",
+   "shoplift"
+  ],
+  [
+   "deeds.go",
+   "row",
+   "brick",
+   "brick"
+  ],
+  [
+   "deeds.go",
+   "row",
+   "radio",
+   "radio"
+  ],
+  [
+   "deeds.go",
+   "row",
+   "carlift",
+   "carlift"
+  ],
+  [
+   "deeds.go",
+   "row",
+   "plant",
+   "plant"
+  ],
+  [
+   "deeds.go",
+   "row",
+   "squeeze",
+   "squeeze"
+  ],
+  [
+   "deeds.go",
+   "row",
+   "window",
+   "window"
+  ],
+  [
+   "deeds.go",
+   "row",
+   "tyres",
+   "tyres"
+  ],
+  [
+   "kept.take",
+   "",
+   "",
+   "held"
+  ],
+  [
+   "send",
+   "verb",
+   "hit",
+   "window"
+  ],
+  [
+   "send",
+   "verb",
+   "hurt",
+   "beating"
+  ],
+  [
+   "send",
+   "verb",
+   "lean on",
+   "threat"
+  ],
+  [
+   "send",
+   "verb",
+   "frame",
+   "plant"
+  ],
+  [
+   "asked.brings",
+   "",
+   "",
+   "named"
+  ],
+  [
+   "asked",
+   "id",
+   "sell the name",
+   "named"
+  ],
+  [
+   "asked",
+   "id",
+   "give the name",
+   "named"
+  ],
+  [
+   "head",
+   "id",
+   "strike",
+   "beating"
+  ],
+  [
+   "head",
+   "id",
+   "threat",
+   "threat"
+  ],
+  [
+   "arrest",
+   "id",
+   "hit him",
+   "struckofficer"
+  ],
+  [
+   "witness",
+   "id",
+   "frighten them",
+   "threat"
+  ],
+  [
+   "cellvisit",
+   "id",
+   "frighten them",
+   "threat"
+  ],
+  [
+   "stop",
+   "id",
+   "a threat",
+   "threat"
+  ],
+  [
+   "side",
+   "id",
+   "hurt him",
+   "beating"
+  ],
+  [
+   "side",
+   "id",
+   "take it",
+   "shoplift"
+  ],
+  [
+   "street",
+   "id",
+   "rob him",
+   "pocket"
+  ],
+  [
+   "drawer",
+   "id",
+   "pull it open",
+   "shoplift"
+  ],
+  [
+   "hisman",
+   "id",
+   "goes and fetches him",
+   "beating"
+  ],
+  [
+   "sign",
+   "id",
+   "the back of his hand",
+   "struck"
+  ],
+  [
+   "bignight",
+   "id",
+   "go in and hold them down",
+   "holdup"
+  ],
+  [
+   "guns",
+   "id",
+   "back at them",
+   "shooting"
+  ],
+  [
+   "share",
+   "id",
+   "lean on them for it",
+   "squeeze"
+  ],
+  [
+   "interview",
+   "id",
+   "another name",
+   "named"
+  ],
+  [
+   "detective",
+   "id",
+   "another name",
+   "named"
+  ],
+  [
+   "side",
+   "id",
+   "give Ellis their names",
+   "named"
+  ],
+  [
+   "card",
+   "id",
+   "goes in swinging",
+   "beating"
+  ],
+  [
+   "card",
+   "id",
+   "puts him down",
+   "beating"
+  ],
+  [
+   "card",
+   "id",
+   "puts him out",
+   "beating"
+  ],
+  [
+   "card",
+   "id",
+   "holds the cage",
+   "holdup"
+  ],
+  [
+   "card",
+   "id",
+   "the window",
+   "case"
+  ],
+  [
+   "card",
+   "id",
+   "the back door in the alley",
+   "case"
+  ],
+  [
+   "card",
+   "id",
+   "the clock and the tray",
+   "case"
+  ],
+  [
+   "card",
+   "id",
+   "puts his shoulder to the front",
+   "till"
+  ],
+  [
+   "card",
+   "id",
+   "lets the air out, all four",
+   "tyres"
+  ],
+  [
+   "card",
+   "id",
+   "one windscreen",
+   "tyres"
+  ],
+  [
+   "card",
+   "id",
+   "puts his bumper to it",
+   "window"
+  ]
+ ],
+ "rows": [
+  {
+   "id": "near.uncle",
+   "kind": "near",
+   "n": "a plate",
+   "who": {
+    "age": [
+     50,
+     99
+    ]
+   },
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      480,
+      1330
+     ],
+     "t": "{who} has a plate with {who.him}, covered with another plate, and tied up in a cloth. For years Mickey drove {who.him} to the Infirmary on Thursdays, and never wrote it down. {who.He} has not come to say thank you, {who.he} says; it is too late for that. {who.He} wants to see whether the nephew eats.",
+     "o": [
+      {
+       "id": "eat",
+       "l": "eat, and let {who.him} sit down",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 20,
+        "tag": "kind",
+        "warm": 0.1
+       },
+       "t": "{who} sits there with {who.his} coat on, and looks at everything. When the plate is empty {who.he} ties it up again. There will be one on most days, {who.he} says; he only has to bring the plates back.",
+       "do": [
+        [
+         "like",
+         0.12
+        ]
+       ]
+      },
+      {
+       "id": "stand",
+       "l": "eat standing up, and thank {who.him}",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 6,
+        "tag": "plain",
+        "warm": 0.05
+       },
+       "t": "It was only what was left over, {who} says. On the next day it is again what was left over.",
+       "do": [
+        [
+         "like",
+         0.07
+        ]
+       ]
+      },
+      {
+       "id": "nobody",
+       "l": "say that he needs nobody to cook for him",
+       "g": "it cools {who.him} a little; {who.he} will come again all the same",
+       "f": {
+        "mins": 2,
+        "tag": "cold",
+        "warm": -0.04
+       },
+       "t": "{who} puts it down, and goes. In the evening he eats it cold.",
+       "do": [
+        [
+         "like",
+         -0.03
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "near.bag",
+   "kind": "near",
+   "n": "a kettle",
+   "who": {
+    "age": [
+     0,
+     49
+    ]
+   },
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      480,
+      1330
+     ],
+     "t": "{who} saw him come off the ferry with one bag, and has thought about it since. {who.He} came to the Hook like that {who.self}, in a wet November, and somebody stood in a door and told {who.him} which house to try. {who.He} has brought a kettle, because there cannot be one in that office, and a quarter of tea.",
+     "o": [
+      {
+       "id": "on",
+       "l": "put it on, and let {who.him} sit down",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 20,
+        "tag": "kind",
+        "warm": 0.1
+       },
+       "t": "The kettle whistles too early, and on one note. {who} tells him which people on the Hook pay at once, which of them pay on Fridays, and which tell him about their mothers. {who.He} will look in, {who.he} says.",
+       "do": [
+        [
+         "like",
+         0.12
+        ]
+       ]
+      },
+      {
+       "id": "take",
+       "l": "take the kettle, and thank {who.him}",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 4,
+        "tag": "plain",
+        "warm": 0.05
+       },
+       "t": "{who} shows him the trick with the lid. {who.He} will look in, {who.he} says, on account of the kettle.",
+       "do": [
+        [
+         "like",
+         0.07
+        ]
+       ]
+      },
+      {
+       "id": "manage",
+       "l": "say that he manages",
+       "g": "it cools {who.him} a little; {who.he} will come again all the same",
+       "f": {
+        "mins": 2,
+        "tag": "cold",
+        "warm": -0.04
+       },
+       "t": "{who} leaves it on the counter. One can see that he manages, {who.he} says.",
+       "do": [
+        [
+         "like",
+         -0.03
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "near.light",
+   "kind": "near",
+   "n": "a flask",
+   "who": {
+    "works_late": true
+   },
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      1140,
+      1700
+     ],
+     "t": "{who} works while other people sleep, and has seen the light in the cab office at an hour at which nobody lights a lamp for pleasure. In Mickey's time it was on every night; since he died it had been dark. {who.He} has a flask with {who.him}. Whoever is up at such an hour needs something hot, {who.he} says; that has nothing to do with liking anybody.",
+     "o": [
+      {
+       "id": "drink",
+       "l": "drink it with {who.him}",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 15,
+        "tag": "kind",
+        "warm": 0.1
+       },
+       "t": "It is soup. {who} tells him who is about at night on the Hook, and why; there are nine of them, and he is the tenth. {who.He} will look in again.",
+       "do": [
+        [
+         "like",
+         0.12
+        ]
+       ]
+      },
+      {
+       "id": "flask",
+       "l": "take the flask, and give it back in the morning",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 3,
+        "tag": "plain",
+        "warm": 0.05
+       },
+       "t": "In the morning the flask stands washed on the step. In the evening it is full again.",
+       "do": [
+        [
+         "like",
+         0.07
+        ]
+       ]
+      },
+      {
+       "id": "asked",
+       "l": "say that he has not asked for it",
+       "g": "it cools {who.him} a little; {who.he} will come again all the same",
+       "f": {
+        "mins": 2,
+        "tag": "cold",
+        "warm": -0.04
+       },
+       "t": "Nobody asks for it, {who} says, and leaves it there.",
+       "do": [
+        [
+         "like",
+         -0.03
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "w": 1.6
+  },
+  {
+   "id": "near.slate",
+   "kind": "near",
+   "n": "a slate",
+   "who": {
+    "shop": true
+   },
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      480,
+      1330
+     ],
+     "t": "{who} has put a loaf, a piece of cheese and six eggs into a bag for him. It goes on the slate, {who.he} says. Mickey's slate was never wiped, because he was always going to do it on Saturday; and whoever has the office has the slate.",
+     "o": [
+      {
+       "id": "sit",
+       "l": "sit down on a crate, and eat half of it there",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 20,
+        "tag": "kind",
+        "warm": 0.1
+       },
+       "t": "{who} eats the other half. There is a way of getting through a winter here, {who.he} says, and it is not to do it alone. {who.He} will look in.",
+       "do": [
+        [
+         "like",
+         0.12
+        ]
+       ]
+      },
+      {
+       "id": "month",
+       "l": "take the bag, and say that he will pay at the end of the month",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 3,
+        "tag": "plain",
+        "warm": 0.05
+       },
+       "t": "That is what Mickey always said, {who} says, and seems content with it.",
+       "do": [
+        [
+         "like",
+         0.07
+        ]
+       ]
+      },
+      {
+       "id": "pay",
+       "l": "pay for it at once",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 3,
+        "tag": "pay",
+        "gain": -180
+       },
+       "t": "{who} counts it twice, and pushes ten pence back to him. One does not pay everything at once here, {who.he} says. It sounds like advice.",
+       "do": [
+        [
+         "give",
+         180
+        ],
+        [
+         "like",
+         0.03
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "w": 1.3
+  },
+  {
+   "id": "near.line.hurts",
+   "kind": "near",
+   "n": "no hands on people",
+   "who": {},
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      480,
+      1330
+     ],
+     "t": "{who} sits down, which {who.he} does not do otherwise, and says it only once. For six years {who.he} lived with somebody whose cuffs told {who.him} in the morning what sort of night it had been. {who.He} does not ask Frank what he does. But if {who.he} hears that he beats people, or frightens them, {who.he} will not come any more.",
+     "o": [
+      {
+       "id": "word",
+       "l": "give {who.him} his word",
+       "g": "from now on it counts, and {who.he} will know when it is broken",
+       "f": {
+        "mins": 6,
+        "tag": "open",
+        "warm": 0.06
+       },
+       "t": "{who} nods, as one nods at a receipt. Then {who.he} puts a key on the table, without a label. It is for {who.his} back door.",
+       "do": [
+        [
+         "like",
+         0.06
+        ],
+        [
+         "near",
+         "word"
+        ]
+       ]
+      },
+      {
+       "id": "cannot",
+       "l": "say that he cannot promise it",
+       "g": "{who.he} will remember that he said so",
+       "f": {
+        "mins": 5,
+        "tag": "plain",
+        "warm": 0.01
+       },
+       "t": "{who} looks at him for a while. That is at least an answer, {who.he} says. {who.He} will come for as long as {who.he} hears nothing.",
+       "do": [
+        [
+         "near",
+         "heard"
+        ]
+       ]
+      },
+      {
+       "id": "business",
+       "l": "say that it is his own business",
+       "g": "it cools {who.him}; but {who.he} has said it, and it stands",
+       "f": {
+        "mins": 2,
+        "tag": "cold",
+        "warm": -0.08
+       },
+       "t": "{who} takes {who.his} coat. It is his business, {who.he} says; and where {who.he} spends {who.his} evenings is {who.hers}.",
+       "do": [
+        [
+         "like",
+         -0.1
+        ],
+        [
+         "near",
+         "heard"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "near.line.robs",
+   "kind": "near",
+   "n": "nothing from people here",
+   "who": {},
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      480,
+      1330
+     ],
+     "t": "{who} says it while {who.he} is drying a cup. What goes astray on the docks has always gone astray, and {who.he} has never asked where the sugar came from. But whoever takes from people here, out of their tills and pockets and drawers, takes it from {who.him} too. If {who.he} hears that of Frank, {who.he} will not come any more.",
+     "o": [
+      {
+       "id": "word",
+       "l": "give {who.him} his word",
+       "g": "from now on it counts, and {who.he} will know when it is broken",
+       "f": {
+        "mins": 6,
+        "tag": "open",
+        "warm": 0.06
+       },
+       "t": "{who} nods, as one nods at a receipt. Then {who.he} puts a key on the table, without a label. It is for {who.his} back door.",
+       "do": [
+        [
+         "like",
+         0.06
+        ],
+        [
+         "near",
+         "word"
+        ]
+       ]
+      },
+      {
+       "id": "cannot",
+       "l": "say that he cannot promise it",
+       "g": "{who.he} will remember that he said so",
+       "f": {
+        "mins": 5,
+        "tag": "plain",
+        "warm": 0.01
+       },
+       "t": "{who} looks at him for a while. That is at least an answer, {who.he} says. {who.He} will come for as long as {who.he} hears nothing.",
+       "do": [
+        [
+         "near",
+         "heard"
+        ]
+       ]
+      },
+      {
+       "id": "business",
+       "l": "say that it is his own business",
+       "g": "it cools {who.him}; but {who.he} has said it, and it stands",
+       "f": {
+        "mins": 2,
+        "tag": "cold",
+        "warm": -0.08
+       },
+       "t": "{who} takes {who.his} coat. It is his business, {who.he} says; and where {who.he} spends {who.his} evenings is {who.hers}.",
+       "do": [
+        [
+         "like",
+         -0.1
+        ],
+        [
+         "near",
+         "heard"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "near.line.sells",
+   "kind": "near",
+   "n": "no names",
+   "who": {},
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      480,
+      1330
+     ],
+     "t": "{who} has something to say, and looks at the door first. {who's} brother sat for two years because somebody at a counter had said a name, for ten pounds. {who.He} can live with most things. But if {who.he} hears that Frank gives people away, for money or for his own peace, {who.he} will not come any more.",
+     "o": [
+      {
+       "id": "word",
+       "l": "give {who.him} his word",
+       "g": "from now on it counts, and {who.he} will know when it is broken",
+       "f": {
+        "mins": 6,
+        "tag": "open",
+        "warm": 0.06
+       },
+       "t": "{who} nods, as one nods at a receipt. Then {who.he} puts a key on the table, without a label. It is for {who.his} back door.",
+       "do": [
+        [
+         "like",
+         0.06
+        ],
+        [
+         "near",
+         "word"
+        ]
+       ]
+      },
+      {
+       "id": "cannot",
+       "l": "say that he cannot promise it",
+       "g": "{who.he} will remember that he said so",
+       "f": {
+        "mins": 5,
+        "tag": "plain",
+        "warm": 0.01
+       },
+       "t": "{who} looks at him for a while. That is at least an answer, {who.he} says. {who.He} will come for as long as {who.he} hears nothing.",
+       "do": [
+        [
+         "near",
+         "heard"
+        ]
+       ]
+      },
+      {
+       "id": "business",
+       "l": "say that it is his own business",
+       "g": "it cools {who.him}; but {who.he} has said it, and it stands",
+       "f": {
+        "mins": 2,
+        "tag": "cold",
+        "warm": -0.08
+       },
+       "t": "{who} takes {who.his} coat. It is his business, {who.he} says; and where {who.he} spends {who.his} evenings is {who.hers}.",
+       "do": [
+        [
+         "like",
+         -0.1
+        ],
+        [
+         "near",
+         "heard"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "near.line.squeezes",
+   "kind": "near",
+   "n": "no Fridays",
+   "who": {},
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      480,
+      1330
+     ],
+     "t": "{who} counts it out on {who.his} fingers. For five years {who.he} paid a man every Friday, so that nothing should happen to {who.him}; he always asked after {who.his} health. If {who.he} hears that Frank goes from door to door like that, or breaks what belongs to people, {who.he} will not come any more.",
+     "o": [
+      {
+       "id": "word",
+       "l": "give {who.him} his word",
+       "g": "from now on it counts, and {who.he} will know when it is broken",
+       "f": {
+        "mins": 6,
+        "tag": "open",
+        "warm": 0.06
+       },
+       "t": "{who} nods, as one nods at a receipt. Then {who.he} puts a key on the table, without a label. It is for {who.his} back door.",
+       "do": [
+        [
+         "like",
+         0.06
+        ],
+        [
+         "near",
+         "word"
+        ]
+       ]
+      },
+      {
+       "id": "cannot",
+       "l": "say that he cannot promise it",
+       "g": "{who.he} will remember that he said so",
+       "f": {
+        "mins": 5,
+        "tag": "plain",
+        "warm": 0.01
+       },
+       "t": "{who} looks at him for a while. That is at least an answer, {who.he} says. {who.He} will come for as long as {who.he} hears nothing.",
+       "do": [
+        [
+         "near",
+         "heard"
+        ]
+       ]
+      },
+      {
+       "id": "business",
+       "l": "say that it is his own business",
+       "g": "it cools {who.him}; but {who.he} has said it, and it stands",
+       "f": {
+        "mins": 2,
+        "tag": "cold",
+        "warm": -0.08
+       },
+       "t": "{who} takes {who.his} coat. It is his business, {who.he} says; and where {who.he} spends {who.his} evenings is {who.hers}.",
+       "do": [
+        [
+         "like",
+         -0.1
+        ],
+        [
+         "near",
+         "heard"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "near.tin",
+   "kind": "near",
+   "n": "a tin",
+   "who": {
+    "me_poor": true,
+    "can": 1500
+   },
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      480,
+      1330
+     ],
+     "t": "{who} puts a tea tin down in front of him. There are fifteen pounds in it, in coins, and a button. It is lent and not given, {who.he} says; but there is no day written on the lid.",
+     "o": [
+      {
+       "id": "take",
+       "l": "take it",
+       "g": "he owes it to {who.him}; {who.he} will not ask for it",
+       "f": {
+        "mins": 6,
+        "tag": "plain",
+        "gain": 900
+       },
+       "t": "Frank counts it out in piles of ten. {who} takes the tin and the button home again.",
+       "do": [
+        [
+         "get",
+         1500
+        ],
+        [
+         "owing",
+         1500
+        ],
+        [
+         "like",
+         0.02
+        ]
+       ]
+      },
+      {
+       "id": "five",
+       "l": "take five of it",
+       "g": "he owes it to {who.him}; {who.he} will not ask for it",
+       "f": {
+        "mins": 6,
+        "tag": "plain",
+        "gain": 300,
+        "warm": 0.02
+       },
+       "t": "{who} finds that sensible, and does not say so.",
+       "do": [
+        [
+         "get",
+         500
+        ],
+        [
+         "owing",
+         500
+        ],
+        [
+         "like",
+         0.04
+        ]
+       ]
+      },
+      {
+       "id": "manage",
+       "l": "say that he will manage",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 2,
+        "tag": "mild",
+        "warm": 0.01
+       },
+       "t": "{who} puts the lid on. The tin stands behind {who.his} stove, {who.he} says, on the left; only so that he knows.",
+       "do": [
+        [
+         "like",
+         0.02
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "w": 2.5
+  },
+  {
+   "id": "near.queue",
+   "kind": "near",
+   "n": "a queue",
+   "who": {
+    "knows": true
+   },
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      480,
+      1330
+     ],
+     "t": "{who} has stood in a queue for a quarter of an hour, and has listened. That is what queues are for, {who.he} says. They were talking about him.",
+     "o": [
+      {
+       "id": "ask",
+       "l": "ask what was said",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 10,
+        "tag": "open",
+        "know": 1,
+        "warm": 0.02
+       },
+       "t": "{who} tells it in the right order, and leaves out what {who.he} thinks of it.",
+       "do": [
+        [
+         "tells"
+        ],
+        [
+         "like",
+         0.02
+        ]
+       ]
+      },
+      {
+       "id": "imagine",
+       "l": "say that he can imagine it",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 2,
+        "tag": "plain"
+       },
+       "t": "{who} says that he cannot."
+      }
+     ]
+    }
+   },
+   "w": 2
+  },
+  {
+   "id": "near.slips",
+   "kind": "near",
+   "n": "three slips",
+   "who": {},
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      1020,
+      1290
+     ],
+     "t": "{who} has sat beside the telephone in the office since four o'clock, because somebody had to. There are three slips, in a hand that has learnt to write on lines. On the last it says in capitals that the lady has been waiting before and did not like it.",
+     "o": [
+      {
+       "id": "three",
+       "l": "drive all three of them, one after the other",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 45,
+        "tag": "work",
+        "gain": 780,
+        "warm": 0.02
+       },
+       "t": "They are on time. The lady says that it can be done, then.",
+       "do": [
+        [
+         "found",
+         780
+        ],
+        [
+         "like",
+         0.03
+        ]
+       ]
+      },
+      {
+       "id": "lady",
+       "l": "drive the lady first, and leave the others",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 18,
+        "tag": "work",
+        "gain": 300
+       },
+       "t": "She gives him ten pence over, and counts it out for him.",
+       "do": [
+        [
+         "found",
+         310
+        ],
+        [
+         "like",
+         0.01
+        ]
+       ]
+      },
+      {
+       "id": "later",
+       "l": "hang them up for tomorrow",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 1,
+        "tag": "cold"
+       },
+       "t": "In the morning {who.he} has hung them up a little further to the left, where one runs into them."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "near.sleeve",
+   "kind": "near",
+   "n": "a sleeve",
+   "who": {},
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      480,
+      1330
+     ],
+     "t": "{who} has noticed his sleeve. {who.He} has thread with {who.him}, two kinds, and neither of them is the right colour. He has to stand still for it, and cannot go to the telephone.",
+     "o": [
+      {
+       "id": "still",
+       "l": "stand still",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 15,
+        "tag": "kind",
+        "warm": 0.05
+       },
+       "t": "It takes longer than a sleeve needs. {who} tells him meanwhile who had the rooms over the office before Mickey, and why they left.",
+       "do": [
+        [
+         "like",
+         0.05
+        ]
+       ]
+      },
+      {
+       "id": "off",
+       "l": "take the jacket off, and go on working",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 4,
+        "tag": "plain",
+        "warm": 0.02
+       },
+       "t": "{who} sews it at the counter. The seam will outlast the jacket.",
+       "do": [
+        [
+         "like",
+         0.03
+        ]
+       ]
+      },
+      {
+       "id": "only",
+       "l": "say that it is only a sleeve",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 1,
+        "tag": "cold"
+       },
+       "t": "It begins with the sleeve, {who} says.",
+       "do": [
+        [
+         "like",
+         -0.01
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "near.stove",
+   "kind": "near",
+   "n": "a stove",
+   "who": {
+    "age": [
+     35,
+     99
+    ]
+   },
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      480,
+      1330
+     ],
+     "t": "{who} has had a man in for the office stove. It had been blocked since the spring; there was a whole nest in the pipe. {who.He} has paid the man, and does not want to talk about that.",
+     "o": [
+      {
+       "id": "four",
+       "l": "give {who.him} the four pounds all the same",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 4,
+        "tag": "pay",
+        "gain": -400,
+        "warm": 0.03
+       },
+       "t": "{who} takes them, and puts them into the box for the lifeboat on the counter.",
+       "do": [
+        [
+         "give",
+         400
+        ],
+        [
+         "like",
+         0.03
+        ]
+       ]
+      },
+      {
+       "id": "sit",
+       "l": "sit down at the stove with {who.him}",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 20,
+        "tag": "kind",
+        "warm": 0.06
+       },
+       "t": "It draws. {who} says nothing for ten minutes, and then that Mickey used to sit just there, and never stayed longer than one cigarette.",
+       "do": [
+        [
+         "like",
+         0.06
+        ]
+       ]
+      },
+      {
+       "id": "cars",
+       "l": "say thank you, and see to the cars",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 2,
+        "tag": "plain",
+        "warm": 0.02
+       },
+       "t": "The office is warm in the mornings from now on. Two of the drivers come earlier, and give other reasons for it.",
+       "do": [
+        [
+         "like",
+         0.02
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "near.iodine",
+   "kind": "near",
+   "n": "iodine",
+   "who": {
+    "me_hurt": true
+   },
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      480,
+      1330
+     ],
+     "t": "{who} has a small brown bottle with {who.him}, and a roll of lint. {who.He} does not ask how it came about. {who.He} says that it will hurt, and that he should hold on to the table.",
+     "o": [
+      {
+       "id": "hold",
+       "l": "hold on to the table",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 15,
+        "tag": "kind",
+        "warm": 0.05
+       },
+       "t": "It hurts. {who} ties the end in with two fingers, as somebody does who has done it often. Then {who.he} washes the cup out, and goes.",
+       "do": [
+        [
+         "like",
+         0.05
+        ]
+       ]
+      },
+      {
+       "id": "nothing",
+       "l": "say that it is nothing",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 2,
+        "tag": "cold",
+        "warm": -0.02
+       },
+       "t": "Then he can roll up his sleeve himself, {who} says, and leaves the bottle there.",
+       "do": [
+        [
+         "like",
+         -0.01
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "w": 3
+  },
+  {
+   "id": "near.list",
+   "kind": "near",
+   "n": "a list",
+   "who": {
+    "age": [
+     45,
+     99
+    ]
+   },
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      480,
+      1330
+     ],
+     "t": "{who} has written down for him who used to ride with Mickey, and on which day, as far as {who.he} remembers it. It is a page and a half. Three of them are dead, and have a small cross; {who.he} did not want to leave them out.",
+     "o": [
+      {
+       "id": "ring",
+       "l": "ring up the living",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 30,
+        "tag": "work",
+        "gain": 700,
+        "warm": 0.02
+       },
+       "t": "Nine of them did not know that there was a Mickey's again. Two of them want a cab today.",
+       "do": [
+        [
+         "found",
+         720
+        ],
+        [
+         "like",
+         0.03
+        ]
+       ]
+      },
+      {
+       "id": "hang",
+       "l": "hang it up beside the telephone",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 3,
+        "tag": "plain",
+        "gain": 200
+       },
+       "t": "The dispatcher reads it through, and gets out a pencil. The crosses stay.",
+       "do": [
+        [
+         "found",
+         240
+        ],
+        [
+         "like",
+         0.02
+        ]
+       ]
+      },
+      {
+       "id": "drawer",
+       "l": "put it in the drawer",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 1,
+        "tag": "cold"
+       },
+       "t": "{who} sees him do it.",
+       "do": [
+        [
+         "like",
+         -0.02
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "near.boots",
+   "kind": "near",
+   "n": "a pair of boots",
+   "who": {},
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      480,
+      1330
+     ],
+     "t": "{who} has seen the water come out of his left shoe. On {who.his} stairs there is a pair of boots that nobody has worn for four years. They are one size too large, and {who.he} has put newspaper into the toes.",
+     "o": [
+      {
+       "id": "on",
+       "l": "put them on",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 4,
+        "tag": "plain",
+        "warm": 0.04
+       },
+       "t": "They are good boots. {who} listens to them go down the street for longer than one needs to.",
+       "do": [
+        [
+         "like",
+         0.05
+        ]
+       ]
+      },
+      {
+       "id": "whose",
+       "l": "ask whose they were",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 20,
+        "tag": "kind",
+        "warm": 0.06
+       },
+       "t": "They belonged to somebody who went out one morning for paraffin. {who} laces up the left one {who.self}.",
+       "do": [
+        [
+         "like",
+         0.07
+        ]
+       ]
+      },
+      {
+       "id": "dry",
+       "l": "say that shoes dry",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 1,
+        "tag": "cold",
+        "warm": -0.02
+       },
+       "t": "{who} puts them down beside the door. They stand there until he takes them.",
+       "do": [
+        [
+         "like",
+         -0.01
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "near.goodword",
+   "kind": "near",
+   "n": "a good word",
+   "who": {},
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      480,
+      1330
+     ],
+     "t": "{who} has talked to {q:nm} about him. It took an hour, and {who.he} would rather not do it a second time. {q.He} does not like Frank any better for it, {who.he} says; but {q.he} will say good morning.",
+     "o": [
+      {
+       "id": "first",
+       "l": "go over, and say good morning first",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 15,
+        "tag": "open",
+        "warm": 0.06
+       },
+       "t": "{q:nm} is so surprised that {q.he} says it twice.",
+       "do": [
+        [
+         "likeq",
+         0.16
+        ],
+        [
+         "like",
+         0.03
+        ]
+       ]
+      },
+      {
+       "id": "thank",
+       "l": "thank {who.him}",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 3,
+        "tag": "plain",
+        "warm": 0.03
+       },
+       "t": "{who} says that it was no trouble. It was, and {who.he} says it so that he hears that.",
+       "do": [
+        [
+         "likeq",
+         0.08
+        ],
+        [
+         "like",
+         0.03
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "two": {
+    "cold": true
+   },
+   "w": 1.4
+  },
+  {
+   "id": "near.lamp",
+   "kind": "near",
+   "n": "a letter to the council",
+   "who": {
+    "law": [
+     0.35,
+     1
+    ]
+   },
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      480,
+      1330
+     ],
+     "t": "{who} has written to the council about the lamp in front of the office: two pages, with the dates on which it did not burn. {who.He} has signed it with his name, because it is his lamp. Now {who.he} thinks that he ought to know about it.",
+     "o": [
+      {
+       "id": "read",
+       "l": "read it, and post it",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 10,
+        "tag": "lawful",
+        "warm": 0.04
+       },
+       "t": "On the Thursday after it burns. Nobody at the council can say why it went so quickly.",
+       "do": [
+        [
+         "like",
+         0.05
+        ],
+        [
+         "street",
+         0.01
+        ]
+       ]
+      },
+      {
+       "id": "own",
+       "l": "sign it himself, underneath",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 5,
+        "tag": "open",
+        "warm": 0.03
+       },
+       "t": "{who} compares the two signatures. The upper one is better.",
+       "do": [
+        [
+         "like",
+         0.04
+        ]
+       ]
+      },
+      {
+       "id": "no",
+       "l": "say that he likes it dark",
+       "g": "it cools {who.him}",
+       "f": {
+        "mins": 1,
+        "tag": "shady",
+        "warm": -0.04
+       },
+       "t": "{who} takes the letter back. {who.He} has thought so, {who.he} says.",
+       "do": [
+        [
+         "like",
+         -0.05
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "near.patch",
+   "kind": "near",
+   "n": "a patch of ground",
+   "who": {
+    "age": [
+     52,
+     99
+    ]
+   },
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      540,
+      900
+     ],
+     "t": "{who} has a patch at the allotments, and a back that will not bend any more. It has to be turned over before the frost. For somebody who can dig it is an hour's work, and for {who.him} a week's.",
+     "o": [
+      {
+       "id": "dig",
+       "l": "go with {who.him}, and dig",
+       "g": "it is an hour",
+       "f": {
+        "mins": 70,
+        "tag": "kind",
+        "warm": 0.1
+       },
+       "t": "The soil is black and heavy. {who} sits on a bucket, and finds everything that he has left out. He gets a cabbage for it.",
+       "do": [
+        [
+         "go",
+         "allotments"
+        ],
+        [
+         "like",
+         0.09
+        ]
+       ],
+       "back": true
+      },
+      {
+       "id": "send",
+       "l": "send one of the drivers with a spade",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 4,
+        "tag": "send",
+        "gain": -300
+       },
+       "t": "The driver does it in forty minutes. It has been dug, {who} says. That is all that {who.he} says about it.",
+       "do": [
+        [
+         "cost",
+         300
+        ],
+        [
+         "like",
+         0.01
+        ]
+       ]
+      },
+      {
+       "id": "no",
+       "l": "say that he has no time today",
+       "g": "{who.he} does not ask often",
+       "f": {
+        "mins": 1,
+        "tag": "cold",
+        "warm": -0.05
+       },
+       "t": "{who} nods. {who.He} does a row of it {who.self} in the afternoon, and is seen doing it.",
+       "do": [
+        [
+         "near",
+         "miss"
+        ],
+        [
+         "like",
+         -0.05
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "near.grave",
+   "kind": "near",
+   "n": "three quarters of an hour",
+   "who": {
+    "age": [
+     40,
+     99
+    ]
+   },
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      540,
+      980
+     ],
+     "t": "{who} asks whether he has three quarters of an hour, and a cab that does not need to talk. {who.He} will say where to when they are there.",
+     "o": [
+      {
+       "id": "drive",
+       "l": "drive {who.him}, and not ask",
+       "g": "it is the better part of an hour",
+       "f": {
+        "mins": 45,
+        "tag": "kind",
+        "warm": 0.1
+       },
+       "t": "It is a small stone, behind the chapel, without a year on it. {who} pulls out what is growing there, and puts it in {who.his} pocket. On the way back {who.he} tells him who it was.",
+       "do": [
+        [
+         "go",
+         "chapel"
+        ],
+        [
+         "like",
+         0.1
+        ]
+       ],
+       "back": true
+      },
+      {
+       "id": "where",
+       "l": "ask where to first",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 45,
+        "tag": "plain",
+        "warm": 0.04
+       },
+       "t": "To the chapel, says {who}, as if it were a place like any other. He waits at the wall, with his back to it.",
+       "do": [
+        [
+         "go",
+         "chapel"
+        ],
+        [
+         "like",
+         0.05
+        ]
+       ],
+       "back": true
+      },
+      {
+       "id": "no",
+       "l": "say that the cab is wanted elsewhere",
+       "g": "{who.he} does not ask often",
+       "f": {
+        "mins": 1,
+        "tag": "cold",
+        "warm": -0.05
+       },
+       "t": "{who} walks. He sees {who.him} from the car, on the way back, with earth on {who.his} hands.",
+       "do": [
+        [
+         "near",
+         "miss"
+        ],
+        [
+         "like",
+         -0.05
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "near.letter",
+   "kind": "near",
+   "n": "a letter",
+   "who": {},
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      480,
+      1330
+     ],
+     "t": "{who} has had a letter since Tuesday, and has not opened it. The writing is that of {who.his} sister, who has not written for eleven years. {who.He} asks whether he can stay here while {who.he} does it.",
+     "o": [
+      {
+       "id": "stay",
+       "l": "stay, and look out of the window",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 25,
+        "tag": "kind",
+        "warm": 0.09
+       },
+       "t": "It is two pages. {who} reads them twice. She wants to know where their father's watch is, {who.he} says; and then {who.he} laughs, for the first time since Frank has known {who.him}.",
+       "do": [
+        [
+         "like",
+         0.09
+        ]
+       ]
+      },
+      {
+       "id": "aloud",
+       "l": "offer to read it out",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 20,
+        "tag": "open",
+        "warm": 0.06
+       },
+       "t": "He reads it slowly, because of the handwriting. There is nothing in it but a watch and the weather. {who} says that it is a good letter.",
+       "do": [
+        [
+         "like",
+         0.07
+        ]
+       ]
+      },
+      {
+       "id": "no",
+       "l": "say that it has waited since Tuesday",
+       "g": "{who.he} does not ask often",
+       "f": {
+        "mins": 1,
+        "tag": "cold",
+        "warm": -0.05
+       },
+       "t": "{who} puts it back into {who.his} pocket, and says that it can wait until next Tuesday, then.",
+       "do": [
+        [
+         "near",
+         "miss"
+        ],
+        [
+         "like",
+         -0.05
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "near.wardrobe",
+   "kind": "near",
+   "n": "a wardrobe",
+   "who": {
+    "hook": true
+   },
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      600,
+      1230
+     ],
+     "t": "There is a wardrobe on {who's} stairs. It has been there since ten o'clock. It will not go up, and it will not go down any more either, and {who.he} has been climbing over it all day.",
+     "o": [
+      {
+       "id": "jacket",
+       "l": "take his jacket off, and see to it",
+       "g": "it is the better part of an hour",
+       "f": {
+        "mins": 45,
+        "tag": "kind",
+        "warm": 0.09
+       },
+       "t": "It takes two people, one door off its hinges and a word that {who} has not heard in {who.his} house before. Then it stands. {who} puts one coat in it, so that it is not empty.",
+       "do": [
+        [
+         "go",
+         "home"
+        ],
+        [
+         "like",
+         0.09
+        ]
+       ]
+      },
+      {
+       "id": "two",
+       "l": "send two of the drivers",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 4,
+        "tag": "send",
+        "gain": -500
+       },
+       "t": "They get it up. There is a scratch on it, and {who} shows it to him on the next day, without saying anything.",
+       "do": [
+        [
+         "cost",
+         500
+        ],
+        [
+         "like",
+         0.02
+        ]
+       ]
+      },
+      {
+       "id": "no",
+       "l": "say that a wardrobe keeps",
+       "g": "{who.he} does not ask often",
+       "f": {
+        "mins": 1,
+        "tag": "cold",
+        "warm": -0.05
+       },
+       "t": "{who} climbs over it for two more days. Then somebody else helps {who.him}.",
+       "do": [
+        [
+         "near",
+         "miss"
+        ],
+        [
+         "like",
+         -0.05
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "near.chest",
+   "kind": "near",
+   "n": "a photograph of the chest",
+   "who": {
+    "age": [
+     45,
+     99
+    ]
+   },
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      540,
+      930
+     ],
+     "t": "{who} has to go to the Infirmary, for a photograph of {who.his} chest, and would rather not sit there alone. {who.He} says it as if it were a question of the fare.",
+     "o": [
+      {
+       "id": "sit",
+       "l": "sit there with {who.him}",
+       "g": "it is an hour and a half",
+       "f": {
+        "mins": 85,
+        "tag": "kind",
+        "warm": 0.12
+       },
+       "t": "They sit under a clock for fifty minutes. {who} holds {who.his} hat with both hands. It is nothing, the doctor says, or nothing new. On the way back {who.he} talks without stopping.",
+       "do": [
+        [
+         "go",
+         "infirmary"
+        ],
+        [
+         "like",
+         0.13
+        ]
+       ],
+       "back": true
+      },
+      {
+       "id": "wait",
+       "l": "drive {who.him}, and wait in the car",
+       "g": "it is an hour",
+       "f": {
+        "mins": 55,
+        "tag": "plain",
+        "warm": 0.05
+       },
+       "t": "{who} comes out with {who.his} coat buttoned wrongly. It is nothing, {who.he} says. He could have come in, {who.he} says; there were chairs.",
+       "do": [
+        [
+         "go",
+         "infirmary"
+        ],
+        [
+         "like",
+         0.05
+        ]
+       ],
+       "back": true
+      },
+      {
+       "id": "no",
+       "l": "say that one of the drivers will take {who.him}",
+       "g": "{who.he} does not ask often",
+       "f": {
+        "mins": 1,
+        "tag": "cold",
+        "warm": -0.05
+       },
+       "t": "One of the drivers takes {who.him}. It is nothing, he says when he comes back, or nothing new.",
+       "do": [
+        [
+         "near",
+         "miss"
+        ],
+        [
+         "like",
+         -0.05
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "near.year",
+   "kind": "near",
+   "n": "a year today",
+   "who": {},
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      1020,
+      1310
+     ],
+     "t": "It is a year today, {who} says, and does not say what. {who.He} only asks whether he is staying for a while.",
+     "o": [
+      {
+       "id": "stay",
+       "l": "stay",
+       "g": "it is an hour",
+       "f": {
+        "mins": 60,
+        "tag": "kind",
+        "warm": 0.09
+       },
+       "t": "They talk about the drains, and about a horse that once walked into the chapel. When {who.he} gets up {who.he} says that it was a good year for the most part.",
+       "do": [
+        [
+         "like",
+         0.1
+        ]
+       ]
+      },
+      {
+       "id": "cup",
+       "l": "stay for one cup of tea",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 15,
+        "tag": "plain",
+        "warm": 0.04
+       },
+       "t": "{who} drinks slowly. He notices it when his own cup has been empty for some time.",
+       "do": [
+        [
+         "like",
+         0.04
+        ]
+       ]
+      },
+      {
+       "id": "no",
+       "l": "say that he is expected",
+       "g": "{who.he} does not ask often",
+       "f": {
+        "mins": 1,
+        "tag": "cold",
+        "warm": -0.05
+       },
+       "t": "He is always expected, {who} says. It is not a reproach; {who.he} has only noticed it.",
+       "do": [
+        [
+         "near",
+         "miss"
+        ],
+        [
+         "like",
+         -0.05
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "near.ladder",
+   "kind": "near",
+   "n": "a ladder",
+   "who": {},
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      560,
+      1200
+     ],
+     "t": "{who} and {q:nm} have not spoken since the summer, on account of a ladder. {who.He} asks Frank to give {q.him} something from {who.him}. It is the ladder.",
+     "o": [
+      {
+       "id": "carry",
+       "l": "carry the ladder across",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 25,
+        "tag": "kind",
+        "warm": 0.07
+       },
+       "t": "{q:nm} looks at the ladder for a long time, and then holds the door open for it. On the next day the two of them are seen on the same side of the street.",
+       "do": [
+        [
+         "like",
+         0.08
+        ],
+        [
+         "likeq",
+         0.05
+        ]
+       ]
+      },
+      {
+       "id": "self",
+       "l": "say that {who.he} should carry it over {who.self}",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 6,
+        "tag": "open",
+        "warm": 0.02
+       },
+       "t": "{who} says that this is easy to say for somebody who has no ladder. In the evening {who.he} goes all the same.",
+       "do": [
+        [
+         "like",
+         0.03
+        ]
+       ]
+      },
+      {
+       "id": "no",
+       "l": "say that he carries no ladders",
+       "g": "{who.he} does not ask often",
+       "f": {
+        "mins": 1,
+        "tag": "cold",
+        "warm": -0.05
+       },
+       "t": "The ladder stands at {who.his} door until it rains into the wood.",
+       "do": [
+        [
+         "near",
+         "miss"
+        ],
+        [
+         "like",
+         -0.05
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "two": {
+    "near": 900,
+    "other": true
+   }
+  },
+  {
+   "id": "near.face",
+   "kind": "near",
+   "n": "a question",
+   "who": {},
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      430,
+      1410
+     ],
+     "t": "{who} does not sit down. {who.He} has heard that {deed:did}[?own:, and that was done to {who.him}]. [?word:Frank had given {who.him} his word. ]{who.He} does not want to hear at the counter whether it is so; {who.he} wants to hear it from him.",
+     "o": [
+      {
+       "id": "last",
+       "l": "say that it is so, and that it was the last time",
+       "g": "next time {who.he} will not ask, {who.he} will go",
+       "f": {
+        "mins": 12,
+        "tag": "open",
+        "warm": 0.02
+       },
+       "t": "{who} looks for a long time at the calendar behind him. Then {who.he} sits down after all. Next time {who.he} will not ask, {who.he} says.",
+       "do": [
+        [
+         "near",
+         "strike"
+        ],
+        [
+         "like",
+         -0.04
+        ]
+       ]
+      },
+      {
+       "id": "lie",
+       "l": "say that it was not him",
+       "g": "if {who.he} does not believe him, {who.he} goes for good",
+       "f": {
+        "mins": 6,
+        "tag": "sly",
+        "risk": 0.05,
+        "near": 0.5
+       },
+       "try": {
+        "what": "lie",
+        "of": "p"
+       },
+       "win": {
+        "t": "{who} wants to believe him, and that is how {who.he} does it. {who.He} asks no more about it.",
+        "do": [
+         [
+          "near",
+          "denied"
+         ]
+        ]
+       },
+       "lose": {
+        "t": "{who} waits until he has finished. {who.He} knows who saw it, and {who.he} knows what he had on. [?key:{who.He} asks for the key back, and he gives it to {who.him}. ]{who.He} shuts the door behind {who.him} without any noise.",
+        "do": [
+         [
+          "near",
+          "goes",
+          "lied"
+         ]
+        ]
+       }
+      },
+      {
+       "id": "so",
+       "l": "say that this is how he lives",
+       "g": "then {who.he} goes, and does not come back",
+       "f": {
+        "mins": 5,
+        "tag": "cold",
+        "near": 1
+       },
+       "t": "That is at least the truth, {who} says. [?key:{who.He} asks for the key back, and he gives it to {who.him}. ]{who.He} takes the two cups with {who.him} that belong to {who.him}. The third one stays.",
+       "do": [
+        [
+         "near",
+         "goes",
+         "said so"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "near.leaves",
+   "kind": "near",
+   "n": "the key",
+   "who": {},
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      430,
+      1410
+     ],
+     "t": "{who} has {who.his} coat on. {who.He} has heard that {deed:did}, and does not ask this time whether it is so. [?word:Frank had given {who.him} his word, and {who.he} had told him what would come of it.][!word:{who.He} had told Frank what would come of it.] [?key:{who.He} wants the key to {who.his} back door.][!key:{who.He} has only come to say it.]",
+     "o": [
+      {
+       "id": "right",
+       "l": "say that {who.he} is right",
+       "g": "{who.he} goes; that has been settled",
+       "f": {
+        "mins": 5,
+        "tag": "open"
+       },
+       "t": "It does not help, and {who} tells him so. But {who.he} is glad to have heard it. From the window he sees {who.him} cross over to the other side.",
+       "do": [
+        [
+         "near",
+         "goes",
+         "crossed it"
+        ]
+       ]
+      },
+      {
+       "id": "silent",
+       "l": "say nothing",
+       "g": "{who.he} goes; that has been settled",
+       "f": {
+        "mins": 4,
+        "tag": "cold"
+       },
+       "t": "{who} waits as long as it takes to button a coat. Then {who.he} goes. It is quiet in the office, and the telephone rings.",
+       "do": [
+        [
+         "near",
+         "goes",
+         "crossed it"
+        ]
+       ]
+      },
+      {
+       "id": "owes",
+       "l": "ask what he owes {who.him}",
+       "g": "{who.he} goes; that has been settled",
+       "f": {
+        "mins": 5,
+        "tag": "pay"
+       },
+       "t": "{who} thinks about it. Two plates, {who.he} says. He finds one of them.",
+       "do": [
+        [
+         "near",
+         "goes",
+         "crossed it"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "near.enemy",
+   "kind": "near",
+   "n": "somebody at the door",
+   "who": {},
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      1050,
+      1290
+     ],
+     "t": "{q:nm} has been at {who's} door, one of the men who have something against Frank. He was polite. He asked whether {who.he} knew for whom {who.he} was cooking, and looked at the stove while he said it. In an hour or two he is coming again, unless Frank has paid by then what he thinks right. {who} tells it as one tells the weather. {who.He} has not slept.",
+     "o": [
+      {
+       "id": "pay",
+       "l": "pay what he wants",
+       "g": "it costs £60, and they know now where he can be hurt",
+       "f": {
+        "mins": 20,
+        "tag": "pay",
+        "gain": -6000,
+        "risk": 0.05,
+        "warm": 0.03
+       },
+       "t": "{q:nm} counts it, and wishes {who} a good winter. Nobody comes that evening. {who} knows what it cost; somebody has told {who.him}.",
+       "do": [
+        [
+         "payq",
+         6000
+        ],
+        [
+         "like",
+         0.04
+        ],
+        [
+         "near",
+         "stands"
+        ]
+       ]
+      },
+      {
+       "id": "stairs",
+       "l": "sit on {who's} stairs, and wait for {q.him}",
+       "g": "it may come to blows",
+       "f": {
+        "mins": 75,
+        "tag": "bold",
+        "risk": 0.25,
+        "hurt": 0.4,
+        "warm": 0.1
+       },
+       "do": [
+        [
+         "go",
+         "home"
+        ]
+       ],
+       "try": {
+        "what": "threat",
+        "of": "q",
+        "plus": []
+       },
+       "win": {
+        "t": "They sit on the stairs with the light off, {who} two steps above him. After an hour {q:nm} comes, strikes a match, and sees who is sitting there. He has mistaken the house, he says. He does not mistake it again.",
+        "do": [
+         [
+          "like",
+          0.12
+         ],
+         [
+          "scareq",
+          0.1
+         ],
+         [
+          "near",
+          "stands"
+         ]
+        ]
+       },
+       "lose": {
+        "t": "There are two of them, and the stairs are narrow. Nobody gets past him. Afterwards {who} washes his face with the good towel, and says that he is to sit still, and that {who.he} has not been so angry since the war.",
+        "do": [
+         [
+          "hurtme"
+         ],
+         [
+          "like",
+          0.14
+         ],
+         [
+          "near",
+          "stands"
+         ]
+        ]
+       }
+      },
+      {
+       "id": "man",
+       "l": "put somebody at {who.his} door",
+       "g": "it costs £20, and a man who is paid for it looks at the clock",
+       "f": {
+        "mins": 10,
+        "tag": "send",
+        "gain": -2000,
+        "risk": 0.1,
+        "warm": -0.01
+       },
+       "t": "The man takes a chair and a flask with him, and goes over. {who} says that {who.he} would have liked it better to know him.",
+       "do": [
+        [
+         "cost",
+         2000
+        ],
+        [
+         "near",
+         "stands"
+        ],
+        [
+         "near",
+         "night"
+        ]
+       ],
+       "to": "night"
+      },
+      {
+       "id": "not",
+       "l": "say that it is not his affair",
+       "g": "then {who.he} goes, and does not come back",
+       "f": {
+        "mins": 2,
+        "tag": "cold",
+        "near": 1
+       },
+       "t": "{who} looks at him as if he had said it in another language. Then {who.he} goes home, and puts a chair under the handle of the door. {who.He} does not come any more.",
+       "do": [
+        [
+         "near",
+         "goes",
+         "left alone"
+        ]
+       ]
+      }
+     ]
+    },
+    "night": {
+     "how": "holds"
+    },
+    "quiet": {
+     "how": "news",
+     "wait": [
+      0.35,
+      0.5
+     ],
+     "t": "Nobody has been at {who's} door. The man whom Frank paid stood there until two. {who} brought him out a chair, and says that he was a friendly man.",
+     "do": [
+      [
+       "likeby",
+       0.02
+      ]
+     ],
+     "to": "end:done"
+    },
+    "glass": {
+     "how": "news",
+     "wait": [
+      0.35,
+      0.5
+     ],
+     "t": "The man whom Frank paid went home at midnight. Half an hour later there was a stone on {who's} kitchen floor, and glass in the sink. {who.He} had swept it up by the time Frank heard of it.",
+     "do": [
+      [
+       "likeby",
+       -0.06
+      ]
+     ],
+     "to": "end:done"
+    }
+   },
+   "two": {
+    "presser": true
+   }
+  },
+  {
+   "id": "near.word",
+   "kind": "near",
+   "n": "a statement",
+   "who": {
+    "law0": true
+   },
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      540,
+      1230
+     ],
+     "t": "The detective has been sitting at {who's} table. She wanted to know where Frank was on the evening of {deed:deed}, and {who.he} said: here, with me. {who.He} had said it before {who.he} had thought about it. In an hour {who.he} is to go over and sign it. {who.He} has never put {who.his} name to anything that was not so.",
+     "o": [
+      {
+       "id": "truth",
+       "l": "tell {who.him} to say how it was",
+       "g": "the police then have one thing more against him",
+       "f": {
+        "mins": 8,
+        "tag": "open",
+        "risk": 0.4,
+        "heat": 0.1,
+        "warm": 0.1
+       },
+       "t": "{who} takes {who.his} bag, and goes to the station on foot. It takes ten minutes. The detective tears up a sheet of paper, and writes on another.",
+       "do": [
+        [
+         "near",
+         "noalibi"
+        ],
+        [
+         "like",
+         0.12
+        ],
+        [
+         "near",
+         "stands"
+        ]
+       ]
+      },
+      {
+       "id": "sign",
+       "l": "let {who.him} sign it",
+       "g": "it helps him with the police; but then {who.he} goes, and does not come back",
+       "f": {
+        "mins": 3,
+        "tag": "sly",
+        "risk": -0.25,
+        "near": 1
+       },
+       "t": "{who} goes over and signs it, on every page, in {who.his} best hand. Then {who.he} comes back once more. That was what {who.he} could do for Mickey, {who.he} says, and for his nephew; and now there is nothing left.",
+       "do": [
+        [
+         "near",
+         "alibi"
+        ],
+        [
+         "near",
+         "goes",
+         "let her sign"
+        ]
+       ]
+      },
+      {
+       "id": "self",
+       "l": "ring up the detective himself, before {who.he} has to go",
+       "g": "it is on him then, and not on {who.him}",
+       "f": {
+        "mins": 12,
+        "tag": "open",
+        "risk": 0.45,
+        "heat": 0.15,
+        "warm": 0.16
+       },
+       "t": "{who.He} must have mistaken the evening, he tells the detective. He was not there. Where he was he does not say either. For a while there is nothing on the line; then one can hear that she puts the cap on her pen.",
+       "do": [
+        [
+         "near",
+         "noalibi"
+        ],
+        [
+         "like",
+         0.18
+        ],
+        [
+         "near",
+         "stands"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "near.offer",
+   "kind": "near",
+   "n": "a place elsewhere",
+   "who": {},
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      840,
+      1090
+     ],
+     "t": "{who} has had a letter, and has it with {who.him}. A cousin in Harrogate has a boarding house, and needs somebody who gets up early and can do accounts. There is a room with it, with a window on to a garden. A coach goes this evening. {who.He} has packed a bag, and has told nobody. {who.He} asks Frank what he says to it, and looks at {who.his} hands.",
+     "o": [
+      {
+       "id": "stay",
+       "l": "ask {who.him} to stay, and give {who.him} the Sunday evenings",
+       "g": "an hour on every Sunday, to the end; and if he lets it slip, {who.he} goes after all",
+       "f": {
+        "mins": 10,
+        "tag": "open",
+        "warm": 0.12
+       },
+       "t": "{who} folds up the letter until it is quite small. Sundays, {who.he} says. At seven, then; and he need not bring anything.",
+       "do": [
+        [
+         "like",
+         0.12
+        ],
+        [
+         "near",
+         "sundays"
+        ],
+        [
+         "near",
+         "stands"
+        ]
+       ]
+      },
+      {
+       "id": "match",
+       "l": "pay {who.him} what the place would bring",
+       "g": "it costs £45",
+       "f": {
+        "mins": 6,
+        "tag": "pay",
+        "gain": -4500,
+        "warm": 0.05
+       },
+       "t": "{who} does not like it, and takes it. It is for the coal, {who.he} says. The bag is unpacked again, and the letter lies on the windowsill.",
+       "do": [
+        [
+         "give",
+         4500
+        ],
+        [
+         "like",
+         0.03
+        ],
+        [
+         "near",
+         "stands"
+        ]
+       ]
+      },
+      {
+       "id": "coach",
+       "l": "say that {who.he} should go, and drive {who.him} to the coach",
+       "g": "then {who.he} is gone; it would be a good place for {who.him}",
+       "f": {
+        "mins": 45,
+        "tag": "kind",
+        "warm": 0.1,
+        "near": 1
+       },
+       "t": "He carries {who.his} bag. It is not heavy. {who} has the window seat, and does not wave, because {who.he} is holding the plate with both hands. He sees that only when the coach has turned the corner.",
+       "do": [
+        [
+         "like",
+         0.1
+        ],
+        [
+         "near",
+         "goes",
+         "let go"
+        ]
+       ]
+      },
+      {
+       "id": "own",
+       "l": "say that {who.he} must know that {who.self}",
+       "g": "then {who.he} goes, and does not come back",
+       "f": {
+        "mins": 3,
+        "tag": "cold",
+        "near": 1
+       },
+       "t": "Yes, {who} says, {who.he} must. An hour later the shutters are closed at {who.his} house. {who.He} has left the key with a neighbour, and nothing for him.",
+       "do": [
+        [
+         "near",
+         "goes",
+         "said nothing"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "near.sunday",
+   "kind": "near",
+   "n": "Sunday at seven",
+   "who": {},
+   "s": {
+    "1": {
+     "how": "comes",
+     "face": 2,
+     "h": [
+      1110,
+      1260
+     ],
+     "t": "It is Sunday, and seven o'clock. {who} has not brought anything, and has put on another collar all the same.",
+     "o": [
+      {
+       "id": "sit",
+       "l": "sit with {who.him} for an hour",
+       "g": "it is an hour",
+       "f": {
+        "mins": 60,
+        "tag": "kind",
+        "warm": 0.09
+       },
+       "t": "They sit. {who} tells him about people who have been dead for a long time as if they lived round the corner. At eight {who.he} gets up. One should stop while there is something left to tell, {who.he} says.",
+       "do": [
+        [
+         "like",
+         0.07
+        ]
+       ]
+      },
+      {
+       "id": "half",
+       "l": "stay for a quarter of an hour",
+       "g": "nothing to fear",
+       "f": {
+        "mins": 15,
+        "tag": "plain",
+        "warm": 0.03
+       },
+       "t": "{who} tells the short version.",
+       "do": [
+        [
+         "like",
+         0.02
+        ]
+       ]
+      },
+      {
+       "id": "no",
+       "l": "say that it does not suit him today",
+       "g": "{who.he} does not ask often",
+       "f": {
+        "mins": 1,
+        "tag": "cold",
+        "warm": -0.05
+       },
+       "t": "{who} looks at the clock, and then at him. {who.He} says that there is another Sunday next week.",
+       "do": [
+        [
+         "near",
+         "miss"
+        ],
+        [
+         "like",
+         -0.05
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -44,6 +44,10 @@
   }
  },
  "words": {
+  "own": [
+   "{who} is standing at {who.his} own door, and has been waiting for him.",
+   "{who} opens the door to him, and does not let him go again at once."
+  ],
   "comes": [
    "{who} comes up to him at {place:pl}.",
    "{who} is standing at {place:pl}, and has been waiting for him.",
@@ -1667,7 +1671,8 @@
        "to": "end:alone",
        "t": "{who} waits a little, and goes."
       }
-     ]
+     ],
+     "face": true
     }
    }
   },
@@ -2161,7 +2166,8 @@
        "to": "end:a new coat",
        "t": "{who} is glad of that answer, and is seen in a new coat a week later."
       }
-     ]
+     ],
+     "face": true
     },
     "3b": {
      "how": "comes",
@@ -2731,7 +2737,8 @@
        "to": "end:sleeps again",
        "t": "{who} wraps it up again, and is glad. The story goes round without the name of {q:nm} in it."
       }
-     ]
+     ],
+     "face": true
     },
     "3b": {
      "how": "comes",
@@ -2788,7 +2795,8 @@
        "to": "end:went away",
        "t": "[?sold:{who} carries it {who.self}.][!sold:They stand at the rail until the bell goes.]"
       }
-     ]
+     ],
+     "face": true
     }
    }
   },
@@ -3630,7 +3638,8 @@
        "to": "end:kept the rooms",
        "t": "{who} knows better, and says so to other people."
       }
-     ]
+     ],
+     "face": true
     },
     "3b": {
      "how": "comes",
@@ -4503,7 +4512,8 @@
        "to": "end:eight boxes",
        "t": "{who} says that this was the wrong answer, and is pleased with it for days."
       }
-     ]
+     ],
+     "face": true
     },
     "3b": {
      "how": "comes",
@@ -5602,7 +5612,8 @@
       ],
       "t": "It has three pages, and most of it is true."
      }
-    ]
+    ],
+    "face": true
    },
    "regular": {
     "how": "comes",
@@ -7319,7 +7330,8 @@
        ],
        "t": "{who} says that it was only a question."
       }
-     ]
+     ],
+     "face": true
     }
    }
   },
@@ -7407,7 +7419,8 @@
         ]
        }
       }
-     ]
+     ],
+     "face": true
     }
    }
   },
@@ -10405,7 +10418,9 @@
        ],
        "t": "{who} sees that. {who.He} asks whether he would have change for a five."
       }
-     ]
+     ],
+     "face": true,
+     "spot": "office"
     }
    }
   },
@@ -10585,7 +10600,8 @@
        ],
        "t": "{who} waits a moment for a question."
       }
-     ]
+     ],
+     "face": true
     }
    }
   },
@@ -10687,7 +10703,8 @@
        ],
        "t": "{who} has a torch."
       }
-     ]
+     ],
+     "face": true
     }
    }
   },
@@ -11399,7 +11416,8 @@
        ],
        "t": "{who} says that he had thought so. The seat beside {who.him} has a coat on it all evening."
       }
-     ]
+     ],
+     "face": true
     }
    }
   },
@@ -11494,7 +11512,8 @@
        ],
        "t": "{who} asks whether he would have moved the one on the left. He would have. It would have been wrong."
       }
-     ]
+     ],
+     "face": true
     }
    }
   },
@@ -11923,7 +11942,8 @@
        ],
        "t": "It comes at twenty to seven, and has never been fuller."
       }
-     ]
+     ],
+     "face": true
     }
    }
   },
@@ -12014,7 +12034,8 @@
        ],
        "t": "{who} says that it is seven."
       }
-     ]
+     ],
+     "face": true
     }
    }
   },
@@ -12086,7 +12107,9 @@
        ],
        "t": "{who} says that it might be one."
       }
-     ]
+     ],
+     "face": true,
+     "spot": "office"
     }
    }
   },

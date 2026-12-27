@@ -313,6 +313,7 @@
   "lines": {
     "thread.in": ["{who} is standing there, and gets in.", "{who} has been standing at the door since a quarter to, and gets in.", "{who} gets in, and does not say much at first."],
     "thread.vain": "{who} waits for him {at}[?said:, as they had agreed][!said:, in vain][?said:, and he does not come].",
+    "near.visit": "[?what=word:{who} sits at {to's} table, and wants to know where Frank was on the evening of {deed:deed}.][?what=enemy:{who} stands at {to's} door, asks {to.him} whether {to.he} knows for whom {to.he} cooks, and says that he will look in again.]",
     "thread.breaks": "{who} [?w=glass:puts a stone through a window that belongs to {to}][?w=hits:is waiting at the door for {to}, and hits out][?w=step:leaves something on {to's} doorstep].",
     "thread.heard": ["On the way he hears that {deed:did}.", "The talk in the back is about something else: {deed:did}."],
     "thread.envelope": "On the counter lies an envelope with {pence:gbp} in it, from somebody who once could not pay a ride.",
@@ -718,6 +719,7 @@
     "weekly": "[?out:Frank pays {pence:gbp} a week for {what}.][!out:{who} brings {pence:gbp} for {what}.]",
     "weekly.stops": "No more money for {what}.",
     "fenced": "Frank sells {what} to {to} for {pence:gbp}.[?hot: {to.He} has heard where it comes from, and pays by that.]",
+    "till.short": "What is in the till is counted twice, and is not enough for {what}. Another time, he is told.",
     "will.not.buy": ["Nobody at {at} will have {what} in the shop this week. It has been talked about.", "The counter takes {what} back to him with one finger. It is known where it was before."],
     "sells.goods": "{who} sells {what} to {to} for {pence:gbp}.",
     "shop.costs": "",
