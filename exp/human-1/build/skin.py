@@ -270,7 +270,7 @@ def hair_zones(s):
     x, y, z = s.Pf[..., 0], s.Pf[..., 1], s.Pf[..., 2]; ax = np.abs(x); wob = noise(s.P, s.m, 9, 71, 3); w2 = noise(s.P, s.m, 22, 72, 2)
     # wreath: from the temples round the back, bare on top
     top = 354 + 11 * sstep(20, -70, z) + 4.5 * w2 + 3.5 * wob + 8 * sstep(70, 30, ax) * sstep(-40, -90, z); front = 57 + .38 * (np.minimum(y, 332) - 300) - 36 * sstep(326, 360, y) + 4.4 * wob + 4.0 * w2
-    side = sstep(top + 13, top - 22, y) * sstep(front + 9, front - 15, z)
+    side = sstep(top + 15, top - 26, y) * sstep(front + 11, front - 23, z)
     nape = 222 + 10 * sstep(0, 60, ax) + 2.5 * wob; ear = np.clip(s.grp('left_ear', .45) + s.grp('right_ear', .45), 0, 1)
     low = np.clip(sstep(314, 325, y) + sstep(-2, -12, z) * sstep(nape - 14, nape + 24, y) + sstep(262, 280, y + 2 * wob) * sstep(12, 18, z + 1.2 * wob), 0, 1)
     wreath = side * low * (1 - np.clip((ear - .12) * 3, 0, 1))
@@ -309,7 +309,7 @@ def colour(s, o, Z, seed=9, log=print):
     part = np.exp(-((y - (233.6 - .0008 * s.Pf[..., 0] ** 2)) / 1.5) ** 2) * lips; lips = o['red']; roll = np.clip(blur(lips, 1.1, md) - lips, 0, 1) * (y < 233); h -= .16 * roll; me -= .14 * roll; h = h * (1 - lips) + lips * (.62 + .50 * part + .13 * N(2.4, 97, 2) + .08 * N(.9, 101, 2) + .09 * o['lipc']); me = me * (1 - .5 * lips) + lips * (.33 + .50 * part + .06 * N(3.1, 102, 2) + .05 * o['lipc'])
     rim = np.exp(-(o['edge'] / 1.15) ** 4) * m; h = h * (1 - .8 * rim) + .8 * rim * .74; me = me * (1 - .85 * rim) + .85 * rim * .13; ho = np.clip(1.5 * blur(o['hole'], 1.5, md), 0, 1); h += .5 * ho; me += 1.5 * ho + .5 * o['hole']
     h = h + .55 * o['sock']; h = np.clip(h, .05, 2.4); me = np.clip(me, .04, 3.2)
-    base = np.array([.815, .690, .600], np.float32); c = base * np.exp(-(me[..., None] * MEL + h[..., None] * HEM)); c *= 1 - (.34 * ears * np.clip(-o['ear_h'] / 2.2, 0, 1))[..., None] * np.array([.8, 1, 1.05], np.float32)      # hollows of the ear
+    base = np.array([.815, .690, .600], np.float32); c = base * np.exp(-(me[..., None] * MEL + h[..., None] * HEM)); c *= 1 - (.46 * ears * np.clip(-o['ear_h'] / 2.6, 0, 1))[..., None] * np.array([.8, 1, 1.05], np.float32)      # hollows of the ear
     c *= 1 + lips[..., None] * np.array([-.10, -.085, .12], np.float32)                # rose, not orange
     # the shadow of shaved hair under the skin, and shaved ends as dots: grey ones pale, dark ones dark
     be = np.clip(Z['beard'] + .8 * Z['tash'], 0, 1); wr = Z['wreath']; c *= 1 - be[..., None] * np.array([.265, .210, .160], np.float32) * (.85 + .22 * N(7, 98)[..., None]); c *= 1 - wr[..., None] * np.array([.34, .32, .29], np.float32)

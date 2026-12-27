@@ -53,17 +53,23 @@ def build(g, I, log=print):
         else: T.append((tn, jaw(tn, a), 1.0))
         return solve(T + brow + eyes + [(G['left_ear'], 0, .3), (G['right_ear'], 0, .3)], lam)
     V = dict(AA=mouth(9.5, -.6, .2, 1.3, 1.5, tongue=([0, -.4, -1.0], [0, -.6, .5])), EH=mouth(6.0, 2.2, -.3, 1.4, 1.5, tongue=([0, -.8, 0], [0, .6, .5])), EE=mouth(2.4, 4.8, -1.0, 1.3, 1.9, tongue=([0, -.5, 0], [0, 1.6, 1.5]), pt=.8), OH=mouth(6.8, -5.4, 4.2, 1.3, 1.2, tongue=([0, -.2, -3.0], [0, 1.0, -1.5]), pt=.62), OO=mouth(3.2, -8.6, 6.8, .6, .2, pt=.5), MB=mouth(.8, .2, -.6, -.7, 0, press=2.2, roll=1.1, pt=.5), FV=mouth(1.8, .6, -.4, 1.6, -3.4, roll=1.4, pt=.6), SS=mouth(1.2, 2.0, -.3, 1.0, 1.9, tongue=([0, 1.5, -.5], [0, 1.0, 0]), pt=.8), SH=mouth(2.6, -5.2, 5.2, 1.4, 1.7, pt=.6), TH=mouth(3.6, .6, .2, 1.2, 1.0, tongue=([0, 5.0, 3.5], [0, 2.5, 2.0]), pt=.8), RR=mouth(3.0, -4.2, 3.2, .9, .7, pt=.65), press=mouth(-.2, .8, -.9, -.4, -.4, press=2.4, roll=1.8, pt=.5))
+    # for the open sounds the tongue lies low and broad in the jaw, and the throat is seen above it
+    top = np.clip((P[tn, 1] - 224) / 14, .25, 1); back = np.clip((P[tn, 2] - 44) / 22, 0, 1)
+    for k, low_ in dict(AA=9.5, EH=6.0, OH=7.5, OO=2.0, EE=1.0, FV=2.0).items():
+        m = np.zeros_like(P); m[tn, 1] = -low_ * top * back; m[tn, 0] = .014 * low_ * P[tn, 0] * back; more[k] = m
     out.update(V); names = list(out); E = np.stack([out[n] for n in names]); D = np.einsum('mk,kva->mva', E, B); [D.__setitem__(names.index(k), D[names.index(k)] + v) for k, v in more.items()]; cs = cords(g, full); names += list(cs); D = np.concatenate([D, np.stack(list(cs.values()))]); log('largest shift mm', {n: float(np.round(np.linalg.norm(D[i], axis=1).max(), 1)) for i, n in enumerate(names)}); return names, E, D / 1000, bare, rim
 def cords(g, P):
-    """from the bone behind the ear to the pit of the throat: the muscle that turns the head, and the hollow it leaves behind it"""
-    import form, mesh; ids = np.where(g.groups['skin'] > 0)[0]; re = np.full(g.V, -1); re[ids] = np.arange(len(ids)); q = re[g.quads[(g.groups['skin'] > 0)[g.quads].all(1)]]; N = np.zeros_like(P); N[ids] = mesh.normals(P[ids], q); out = {}; ear = np.maximum(g.groups['left_ear'], g.groups['right_ear'])
+    """from the bone behind the ear slantwise to the pit of the throat: the muscle that turns the head, steep in front, with the hollow before it"""
+    import form, mesh; from scipy.spatial import cKDTree
+    ids = np.where(g.groups['skin'] > 0)[0]; re = np.full(g.V, -1); re[ids] = np.arange(len(ids)); q = re[g.quads[(g.groups['skin'] > 0)[g.quads].all(1)]]; N = np.zeros_like(P); N[ids] = mesh.normals(P[ids], q); out = {}; ear = np.maximum(g.groups['left_ear'], g.groups['right_ear'])
+    dn, nn = cKDTree(P[ids]).query(P[ids], k=24); ww = np.exp(-(dn / 3.2) ** 2); ww /= ww.sum(1, keepdims=True); p = P[ids]; a = np.arctan2(p[:, 0], p[:, 2] - 5); f = lambda x, m, b: np.exp(-((x - m) / b) ** 2)
     for s, n in ((1, 'cordL'), (-1, 'cordR')):
-        k = [np.array(ids)[((P[ids, 2] - z) ** 2 + (P[ids, 1] - y) ** 2 + 1e4 * (N[ids, 0] * s < .1) + 1e4 * (ear[ids] > .2)).argmin()] for z, y in ((-2, 228), (8, 208), (22, 188), (37, 170), (47, 156), (54, 142))]; c = form.way(P[k]); c = np.stack([np.interp(np.linspace(0, len(c) - 1, len(c) * 8), np.arange(len(c)), c[:, i]) for i in range(3)], 1); d2 = ((P[:, None] - c[None]) ** 2).sum(2); j = d2.argmin(1); d = np.sqrt(d2.min(1)); t = np.gradient(c, axis=0)[j]; t /= np.linalg.norm(t, axis=1, keepdims=True); side = ((P - c[j]) * np.cross(N, t)).sum(1) * s; sg = np.sign(side); w = np.sin(np.pi * np.clip(j / len(c) * .80 + .09, 0, 1)) ** .9 * (g.groups['skin'] > 0) * (1 - np.clip(ear * 2, 0, 1)); dd = d * sg
-        out[n] = N * ((5.2 * np.exp(-(dd / 5.6) ** 2) - 2.8 * np.exp(-((dd - 13) / 7) ** 2) - 1.8 * np.exp(-((dd + 13) / 7) ** 2)) * w)[:, None]
-        # laid smoothly over the skin: the outline of the neck may not ripple
-        from scipy.spatial import cKDTree; dd_, nn_ = cKDTree(P[ids]).query(P[ids], k=24); ww = np.exp(-(dd_ / 3.5) ** 2); ww /= ww.sum(1, keepdims=True); o_ = out[n][ids]
-        for _ in range(3): o_ = (o_[nn_] * ww[..., None]).sum(1)
-        out[n][ids] = o_ * 1.12
+        k = [ids[((57 * (a - s * np.radians(w))) ** 2 + (p[:, 1] - y) ** 2 + 1e4 * (N[ids, 0] * s < 0) + 1e4 * (ear[ids] > .2)).argmin()] for w, y in ((100, 237), (84, 222), (68, 205), (54, 188), (41, 172), (29, 157), (19, 144))]
+        c = form.way(P[k]); c = np.stack([np.interp(np.linspace(0, len(c) - 1, len(c) * 8), np.arange(len(c)), c[:, i]) for i in range(3)], 1); d2 = ((P[:, None] - c[None]) ** 2).sum(2); j = d2.argmin(1); d = np.sqrt(d2.min(1)); t = np.gradient(c, axis=0)[j]; t /= np.linalg.norm(t, axis=1, keepdims=True)
+        dd = d * np.sign(((P - c[j]) * np.cross(N, t)).sum(1) * s); u = j / len(c); w = np.interp(u, [0, .15, .75, 1], [.45, 1, 1, .7]) * (g.groups['skin'] > 0) * (1 - np.clip(ear * 2, 0, 1)); b = np.interp(u, [.12, .32], [.25, 1])
+        o = N * ((5.6 * np.where(dd < 0, f(dd, 0, 4.4), f(dd, 0, 8.5)) - b * (3.8 * f(dd, -11.5, 6) + 1.7 * f(dd, 18, 8))) * w)[:, None]; o_ = o[ids]
+        for _ in range(2): o_ = (o_[nn] * ww[..., None]).sum(1)          # laid smoothly over the skin: the outline of the neck may not ripple
+        out[n] = 0 * o; out[n][ids] = o_ * 1.12
     return out
 if __name__ == '__main__':
     g = man.load(); I = man.identity(g); names, E, D, bare, rim = build(g, I); np.savez_compressed(os.path.join(man.WORK, 'moves.npz'), names=names, E=E, D=D.astype(np.float32), bare=bare.astype(np.float32), rim=rim.astype(np.float32))

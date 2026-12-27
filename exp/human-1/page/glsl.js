@@ -69,7 +69,7 @@ vec3 bump(vec3 N,out vec3 T,out vec3 B,float k){ T=normalize(vT-N*dot(vT,N));B=c
 vec3 around(vec3 N,vec3 n){ vec3 e=irr(N,vK.z),f=irr(n,vK.z); return (vE+vC*uBounce)*clamp(f/max(e,vec3(1e-4)),vec3(.3),vec3(2.2)); }
 `;
 export const SKIN_SHEET = SKIN_COMMON + `out vec4 o; void main(){ vec3 N=normalize(vN),T,B; vec3 n=bump(N,T,B,.85); vec3 L=toKey(vP); float nl=dot(n,L); float s=nl>-.1?solid(vP,N,ign(gl_FragCoord.xy),.0007)*throughHair(vP):0.;
- vec3 E=around(N,n)+uKeyC.rgb*(max(nl,0.)*s); float d=flesh(vP,N); E+=uKeyC.rgb*seep(d*.75)*clamp(.3-dot(N,L),0.,1.)*.8*throughHair(vP); o=vec4(E,1.); }`;
+ vec3 E=around(N,n)+uKeyC.rgb*(max(nl,0.)*s); float d=flesh(vP,N); E+=uKeyC.rgb*seep(d*.75)*clamp(.3-dot(N,L),0.,1.)*.8*throughHair(vP); E+=uKeyC.rgb*vC*uBounce/max(uLh[0]*.886,vec3(1e-4))*.30; o=vec4(E,1.); }`;          // the last term: sunlit skin lights the skin beside it, so the shadow behind an ear is red and never black
 export const SKIN_F = SKIN_COMMON + `in float vR; uniform float uMouth; uniform mat4 uHead; uniform sampler2D tE1,tE2,tE3,tE4; uniform vec3 uEye; uniform vec4 uDbg; layout(location=0) out vec4 o;
 void main(){ vec3 N=normalize(vN),T,B; vec3 V=normalize(uEye-vP); vec3 n=bump(N,T,B,1.); float rnd=ign(gl_FragCoord.xy);
  vec4 al=texture(tAlb,vU); vec3 alb=al.rgb*al.rgb*(al.rgb*.305306+.682171)+al.rgb*.012523; vec4 mt=texture(tMat,vU); float rough=mt.r,cav=mt.g,wet=mt.b;
@@ -77,11 +77,11 @@ void main(){ vec3 N=normalize(vN),T,B; vec3 V=normalize(uEye-vP); vec3 n=bump(N,
  vec3 E0=around(N,n)+uKeyC.rgb*(max(nl,0.)*s);
  vec3 E1=texture(tE1,vU).rgb,E2=texture(tE2,vU).rgb,E3=texture(tE3,vU).rgb,E4=texture(tE4,vU).rgb;
  vec3 E=E0*vec3(.30,.72,.93)+E1*vec3(.13,.23,.055)+E2*vec3(.12,.03,.01)+E3*vec3(.36,.015,.005)+E4*vec3(.09,.005,0.);
- E=mix(E0,E,uSk.y); cav=clamp(1.-(1.-cav)*clamp(1.+1.9*(vK.w-1.),.45,2.),0.,1.); vec3 c=alb*E/PI*mix(1.,cav,.35); if(vU.x>.86&&vU.y>.90) c+=vec3(.235,.074,.062)*uLh[0]*sqrt(max(uMouth,0.))*exp(-max(.1262-dot(vP-uHead[3].xyz,uHead[2].xyz),0.)*21.);
+ E=mix(E0,E,uSk.y); cav=clamp(1.-(1.-cav)*clamp(1.+1.9*(vK.w-1.),.45,2.),0.,1.); vec3 c=alb*E/PI*mix(1.,cav,.35); if(vU.x>.86&&vU.y>.90) c+=vec3(.170,.050,.042)*uLh[0]*sqrt(max(uMouth,0.))*exp(-max(.1262-dot(vP-uHead[3].xyz,uHead[2].xyz),0.)*21.);
  // shine: two layers of oil, broken by the grain
  vec3 dx=dFdx(n),dy=dFdy(n); float va=min(.25*(dot(dx,dx)+dot(dy,dy))*2.,.16); float ao=vK.x*cav; float nv=max(dot(n,V),.02);
  float r1=sqrt(clamp(rough*rough*rough*rough+va,0.,1.)),r2=sqrt(clamp(rough*rough*rough*rough*.16+va,0.,1.)); vec3 H=normalize(L+V); float nh=max(dot(n,H),0.),vh=max(dot(V,H),0.),nL=max(nl,0.);
- float F=.032+.968*pow(1.-vh,5.); float sp=mix(ggx(nh,r1)*vis(nv,nL,r1),ggx(nh,r2)*vis(nv,nL,r2),.22+.4*wet)*F*nL*s; c+=uKeyC.rgb*sp*mt.a*2.*cav;
+ float F=.032+.968*pow(1.-vh,5.); float sp=mix(ggx(nh,r1)*vis(nv,nL,r1),ggx(nh,r2)*vis(nv,nL,r2),.12+.48*wet)*F*nL*s; c+=uKeyC.rgb*sp*mt.a*1.7*cav;
  vec3 R=reflect(-V,n); float so=clamp(pow(nv+ao,exp2(-16.*rough-1.))-1.+ao,0.,1.); so*=clamp(1.+1.3*dot(R,N),0.,1.); float rr=sqrt(sqrt(clamp(rough*rough*rough*rough+va,0.,1.))); vec2 eb=envB(nv,rr); { vec2 e2=envB(nv,rr*.62); c+=(env(R,rr)*(.034*eb.x+eb.y*.95)*.72+env(R,rr*.62)*(.034*e2.x+e2.y*.95)*(.42+.35*wet))*so*mt.a*2.35; }
  c*=1.-.74*smoothstep(.2,.95,vR);      // where the two lids meet it is dark
  if(uDbg.x>.5){ c=uDbg.x<1.5?vec3(.18)*E0/PI*2.5:uDbg.x<2.5?alb:uDbg.x<3.5?n*.5+.5:vec3(rough); }
@@ -97,7 +97,8 @@ void main(){ vec3 N=normalize(vN),V=normalize(uEye-vP),L=toKey(vP); if(dot(N,V)<
  // the light that comes in between the lips: less the deeper, and redder every time it strikes
  if(w>3.5&&w<4.5){ alb=vec3(.50,.215,.175); E=vE*3.4+vC*vec3(.6,.30,.24)+uLh[0]*vec3(.60,.545,.50)*min(.78+2.*vK.x,1.3); op=1.; sp=.09*vK.x; }
  else if(tooth){ alb=w>4.5?vec3(.33,.20,.125):vec3(.80,.690,.560)*mix(vec3(.22,.160,.115),vec3(1.),vR)*mix(vec3(.62,.40,.34),vec3(1.),smoothstep(.05,.45,side)); E=E*op+kb*(.4+.6*nz)+uLh[0]*mix(vec3(.88,.67,.52),vec3(.93,.78,.66),op)*(.10+.90*side)*mix(.50,1.,nz)*(.92+.43*op); a=.10; sp=w>4.5?0.:.085*(.25+.75*side)*op; op=1.; }
- else { alb=w<2.5?vec3(.42,.150,.130):vec3(.44,.180,.158); bool tg=w<2.5; E=E*(tg?.80:1.)+kb+uLh[0]*vec3(.86,.56,.50)*((tg?.15:.42)+(tg?1.75:1.6)*exp(-dp*46.))*mix(tg?.50:.80,1.,clamp(N.y*.6+nz*.7,0.,1.)); a=.17; sp=.055*far; }
+ else { bool gum=w<2.5; float mid=dot(pl,uHead[0].xyz); alb=gum?vec3(.42,.150,.130):mix(vec3(.47,.185,.160),vec3(.50,.265,.230),clamp(N.y*1.3-.2,0.,1.))*(1.-.30*exp(-mid*mid/3.2e-6)*clamp(N.y*1.5,0.,1.))*(.82+.36*lumps(vec2(mid,dp)*1.4+9.));   // the back of the tongue is coated and greyer, with a furrow along the middle
+  E=E*(gum?.80:.9)+kb+uLh[0]*vec3(.86,.58,.52)*(gum?.15+1.75*exp(-dp*46.):.16+2.9*exp(-dp*50.))*mix(gum?.50:.30,1.,clamp(N.y*.55+nz*.62,0.,1.)); a=gum?.17:.24; sp=(gum?.055:.13)*far; }
  E=E*op+uKeyC.rgb*nl*s; vec3 c=alb*E/PI; vec3 H=normalize(L+V); float nv=max(dot(N,V),.05); c+=uKeyC.rgb*ggx(max(dot(N,H),0.),a)*vis(nv,max(nl,1e-3),a)*.045*nl*s+env(reflect(-V,N),a)*sp; o=vec4(c,1.);  if(tooth) o.rgb=mix(vec3(.215,.066,.055)*.8*uLh[0]*sqrt(max(uOpen,0.))*exp(-dp*21.),o.rgb,smoothstep(.07,.30,side)); }`;
 // ---- depth from the light
 export const SHADE_V = HEAD + POINTS + `uniform mat4 uVP; uniform vec3 uKeyP,uKeyD; in vec3 position; out float vZ; void main(){ vec3 P=skinP(gl_VertexID); vZ=dot(P-uKeyP,uKeyD); gl_Position=uVP*vec4(P,1.); }`;
