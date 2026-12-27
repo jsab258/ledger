@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-27T20:56+01:00",
+ "updated": "2026-12-27T22:26+01:00",
  "headline": "The experiments come first. When they are done, the plan is thought through again with what they have shown. The night can be played meanwhile.",
  "jobs": [
   {
@@ -50,7 +50,8 @@
    "what": "A second, very different person. Out of it come a builder that makes a person from a sheet, and a skill that says how.",
    "slot": "2",
    "wait": "after the lips",
-   "fit": "She shows what in the way is general and what was only him."
+   "fit": "She shows what in the way is general and what was only him.",
+   "news": "Her face is chosen: number 4."
   },
   {
    "where": "cloud",
@@ -60,7 +61,8 @@
    "what": "Rita's clerk: the first young face, dressed for a Friday night in 1990. A fresh session makes her with nothing but the builder and the skill.",
    "slot": "3",
    "wait": "after Rita",
-   "fit": "The proof that it can be repeated, and the true hours for each further person."
+   "fit": "The proof that it can be repeated, and the true hours for each further person.",
+   "news": "Her face is chosen: 2b. Her figure: number 2, with smaller breasts."
   },
   {
    "where": "cloud",
@@ -113,33 +115,25 @@
   },
   {
    "where": "pc",
-   "state": "waiting",
-   "steps": [],
-   "name": "Mandy's face",
-   "what": "Rita is chosen: number 4. Mandy is number 2, made fresher: three versions.",
-   "fit": "Before her session, after Rita.",
-   "news": "20:55: 2a, 2b and 2c are on the picture page.",
-   "wait": "for your choice of 2a, 2b or 2c"
-  },
-  {
-   "where": "pc",
-   "state": "waiting",
+   "state": "running",
    "steps": [],
    "name": "Hands",
    "what": "Two people hand something over so that nobody laughs.",
    "slot": "Mon",
-   "wait": "18:00, until Thursday",
-   "fit": "The hardest one, so it comes early."
+   "fit": "The hardest one, so it comes early.",
+   "at": "2026-12-27T22:30",
+   "news": "Started tonight instead of Monday, to use what is left of the week."
   },
   {
    "where": "pc",
-   "state": "waiting",
+   "state": "running",
    "steps": [],
    "name": "The man's clothes, finished",
    "what": "Your verdict: the best so far, but they shake. First films of real clothes are measured, then ours the same way; then the shaking, the weight and the wear are mended.",
-   "wait": "18:00 to Friday morning, by turns with the others",
    "slot": "Mon",
-   "fit": "After the man's clothes and the stress test."
+   "fit": "After the man's clothes and the stress test.",
+   "at": "2026-12-27T22:30",
+   "news": "Started tonight instead of Monday. Films of real clothes first."
   },
   {
    "where": "pc",

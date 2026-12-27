@@ -15,3 +15,4 @@
 - Face: no likeness of a real person; judged blind against photographs of the time, as with the docker.
 - The same comparing by program as in rita-1/NOTES.md (his Ok, 27 December 15:45): against her approved face sheet, one view and one light kept back.
 - FACE (27 December, 20:46): number 2 of the six, RealVisXL, fresher. 20:55 shown as 2a, 2b, 2c (picture page, #mandy); his choice open. Made from the painted picture of number 2 by a second, light pass (denoise .42 to .45, "mid twenties", little make-up; 2b and 2c with the cheeks 40 percent of the way to the rounder head). She is 24: a clearly grown woman, never younger than her mid twenties in look. The head is bent to the chosen picture with rita-1/faces/tohead.py.
+- FACE CHOSEN (27 December, 22:22): 2b (rose lipstick, slightly fuller cheeks). Pictures: faces/mandy-2b-front.jpg and mandy-2b-side.jpg. Bend her head (rita-1/faces/mandy.npz, index 1) to them with tohead.py before her session.

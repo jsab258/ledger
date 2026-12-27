@@ -1,6 +1,6 @@
 model: claude-opus-5-6
 effort: max
-not before: 2026-12-28 18:00
+not before: 2026-12-27 22:30
 
 /goal Finish the docker's jacket and trousers, so that they move like cloth on a man. Met only when (1) nothing shakes: by the measure below our cloth lies within the spread of the real films, in walk, turn, bend and sit; (2) it has weight: when he bends or sits the trousers pull tight over seat and knee, the hem bunches, the back does not swell, and a crease stays a while afterwards; (3) wear and dirt are accidents, each only once; (4) in two separate rounds two fresh helpers each, told nothing, watch FILMS (60 pictures a second, picture after picture, four seconds and longer), ours among real ones of the same size and light: none names shaking, sliding or floating, and three of four put it ahead of the film of today's state; (5) PLAY.bat, FILM.mp4, REPORT.md stand. Or at Friday 1 January, 06:30; or at PRICE: 5 points: then the best, and what still gives it away. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, note, end. Nobody answers; you decide.
 
@@ -14,6 +14,6 @@ WHY. The owner, 27 December, at the page of exp/human-2: "it shakes with every s
 
 Speed: today 10 thousandths of a second a picture for one man on this PC. Quality comes first; write down what each step costs.
 
-TURNS. Monday 18:00 to 23:00 films and the building in the background; 23:00 to 7:00 the stress test is alone on this PC: nothing of yours computes then. Afterwards by ..\WINDOW.txt, behind hands and movement; most of this needs no window. A visible game window of the owner comes before all.
+HOURS. You start tonight: at most 3.7 points before Monday 13:00; then save, note, rest. Nothing of yours computes Monday 13:10 to 18:00 and 23:00 to 7:00. The card by ..\WINDOW.txt, behind hands and movement; most of this needs no window. A visible game window of the owner comes before all.
 
 HOUSE. ..\HOUSE-RULES.md binds. Three helpers at most. Long work runs in the background; end the turn. This folder stays under 15 GB; films and frames go as soon as they are measured, the real ones leave nothing behind but numbers. 15 GB free on C:, 5 GB of memory. npm and pip packages, ffmpeg, yt-dlp. Nothing paid, no accounts. Stop only your own programs, by number; delete only what you made, never through a link. Never open a folder named keys. No children, drink, gambling. Change nobody else's folder. Push nothing.
