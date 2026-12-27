@@ -1,17 +1,8 @@
 {
  "shape": 2,
- "updated": "2026-12-27T00:55+01:00",
+ "updated": "2026-12-27T01:02+01:00",
  "headline": "The experiments come first. When they are done, the plan is thought through again with what they have shown. The night can be played meanwhile.",
  "jobs": [
-  {
-   "where": "cloud",
-   "state": "running",
-   "steps": [],
-   "name": "A man without MetaHuman",
-   "what": "Head, skin, hair and wool made in code; he breathes, looks about and speaks one line. Then fresh judges hold him against our Ron and the MetaHuman.",
-   "at": "2026-12-26T10:50",
-   "news": "00:08: the open mouth, cheeks and back teeth done anew after the sixth round of judges."
-  },
   {
    "where": "cloud",
    "state": "running",
@@ -44,9 +35,9 @@
    "state": "waiting",
    "steps": [],
    "name": "Without Unreal",
-   "what": "Can we match Unreal without it, and what is missing. Up to two days of work.",
+   "what": "Can we match Unreal without it, and what is missing. Eight hours at most.",
    "slot": "1",
-   "wait": "Sunday, as soon as you paste it; alone, because it needs most of what is left of the week",
+   "wait": "now, as soon as you paste it",
    "fit": "Before office and cab: it may change how rooms and light are made."
   },
   {
@@ -56,8 +47,8 @@
    "name": "Lips that move with speech",
    "what": "For recorded and live voices, on the new man.",
    "slot": "2",
-   "wait": "Thursday 31 December, 04:00",
-   "fit": "After the man, before Rita, so that she gets them too."
+   "wait": "Sunday, once the clothes are finished",
+   "fit": "The man is finished, so they can begin. Before Rita, so that she gets them too."
   },
   {
    "where": "cloud",
@@ -66,8 +57,8 @@
    "name": "Rita",
    "what": "A second, very different person made the same way, to learn what each further person costs.",
    "slot": "3",
-   "wait": "Thursday, if the man wins his blind comparison",
-   "fit": "The man is judged on Monday, against our Ron and the MetaHuman."
+   "wait": "Thursday",
+   "fit": "The man won his comparison, so she shows what the next, very different person costs."
   },
   {
    "where": "cloud",
@@ -237,6 +228,14 @@
    "wait": "once you like a look"
   },
   {
+   "where": "cloud",
+   "state": "done",
+   "steps": [],
+   "name": "A man without MetaHuman",
+   "what": "In still pictures sixteen fresh judges all put him ahead of our Ron and of the MetaHuman: 57 to 77 points in the last two rounds, the MetaHuman 30 to 39, Ron 12 to 19. When he speaks, the wide open mouth is still a flat dark hole. Nobody knows yet how fast he runs on your card.",
+   "at": "2026-12-27T00:38"
+  },
+  {
    "where": "pc",
    "state": "done",
    "steps": [
@@ -357,7 +356,7 @@
   },
   {
    "at": "2026-12-31T04:00",
-   "what": "A new week on the third account: lips and Rita, then the office and the cab"
+   "what": "A new week on the third account: Rita, then the office and the cab"
   },
   {
    "at": "2027-01-01T07:00",
