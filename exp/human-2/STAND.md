@@ -108,7 +108,7 @@ Started 26 December 2026, 11:51 UTC. Limit: 14 hours of work (a usage limit stop
 
 ## Round 9 (09:10 to 09:30 UTC, two fresh helpers, told nothing)
 - Stills: 20 of 20 told right, both (65 to 88 percent on ours, on average 76; in round 7 it was 84). Both say the ten look like one outfit and that this alone made them surer. Named most: a thin pale line round the outline, streaks in the trousers at one angle, a weave equally crisp everywhere, a pocket flat as if drawn on.
-- STRIPS9
+- Strips: all fifteen rows called computer-made, both, but less surely than in round 8 (A: 80 percent on average instead of 93; B: 84 instead of 90). "Nothing in the clothes gives it away" for walking by the lamp (both) and turning by the lamp (A). Named most: hem corners and fronts that jut out like card (raised arm, bending, the tail in mid-stride); a back too smooth, whose folds are gone without trace afterwards; when he sits, the jacket clings to the back like rubber.
 - Jacket: ours 64, "our-jacket" 52 (behind 62 : 44), A; 63 : 50 (behind 67 : 44), B. Best: heavy wool with leather on top, in the sun long soft folds from the yoke; worst: in grey light the back is flat like a board, the buttoned front a smooth shell.
 
 ## After round 9 (eleventh pass)
@@ -121,8 +121,21 @@ Started 26 December 2026, 11:51 UTC. Limit: 14 hours of work (a usage limit stop
 - STRIPS10
 - JACKETS10
 
-## After round 10 (last pass, not judged again)
+## After round 10 (last pass)
 - The patches are out, the twill is finer (30 ribs to 8 cm instead of 23, `felt` in `build/paint.py`), even over the whole jacket.
+- The tail drops back when a leg swings out from under it, and the front corner stays by the belly when he bends (`kb` and `uLean` in `places`, `page/glsl.js`; the lean of the trunk is reckoned in `hang`, `page/cloth.js`).
+
+## Round 11 (09:33 to 09:37 UTC, close-ups of the final state only, two fresh helpers, told nothing)
+- Stills: 20 of 20 told right, both (68 to 90 percent on ours, on average 77 and 83). Named most: one even speckle over all the cloth, folds that look embossed instead of pulled by seams and weight, hairline seams, clean outlines against an evenly blurred background, nothing accidental on the cloth. Both say that all ten show one outfit and that this made them surer.
+
+## Where it ends
+Stopped at the time limit of 14 hours of work. The first aim (jacket at least ten points ahead, from behind too) holds in every round that asked for it, but for one helper in round 5 (seven ahead over all four views, nineteen from behind). The second (nothing gives him away) holds by the lamp only, and there only for the clothes. The third (stills no better than six in ten) was never reached. What would come next, in this order:
+1. Cloth that remembers: folds that stay a while after a bend, a hem that bunches where it meets a seat, trousers that pull tight over seat and knee. It needs the recordings cooked with friction inside the cloth and a stiffer weft, about two hours for the machine.
+2. Accidents on the cloth, each only once: a frayed thread, a stain with an edge, lint in one place, stitches that wander; now all wear is spread evenly.
+3. More than one outfit in the close-up test: the sameness of the ten gives them away before the cloth does.
+4. A less waxy head and hands (the head comes from exp/human-1).
+
+Known snag: getting up from the crate (after 5.8 seconds of that recording) is not shown, because there the loose jacket catches in the crook of the left arm.
 
 ## Commands
 - Everything from nothing: `bash build.sh /some/folder/outside/git` (about three hours on four slow cores); the finished page is then in `<folder>/site`.
