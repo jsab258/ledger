@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-27T13:27+01:00",
+ "updated": "2026-12-27T13:40+01:00",
  "headline": "The experiments come first. When they are done, the plan is thought through again with what they have shown. The night can be played meanwhile.",
  "jobs": [
   {
@@ -22,6 +22,15 @@
    "fit": "Before office and cab: it may change how rooms and light are made.",
    "at": "2026-12-27T13:15",
    "news": "13:16: started, eight hours at most."
+  },
+  {
+   "where": "cloud",
+   "state": "waiting",
+   "steps": [],
+   "name": "The docker again, by a stranger",
+   "what": "A fresh session on another account gets only the written recipe and the free bases, no code and no picture of him. Eight hours at most.",
+   "wait": "until you start it; best before Thursday",
+   "fit": "Shows whether the way can be written down, or lives only in the code. That decides what Rita's session gets."
   },
   {
    "where": "cloud",

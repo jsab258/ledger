@@ -1,0 +1,21 @@
+/goal Build one man for the browser (three.js) who looks as real from half a metre as a photograph, by the method in the attached RECIPE.md. Met only when two fresh helpers, told nothing, put pictures of him clearly ahead of both men in bar.jpg, and human.html and REPORT.md below are handed over. Or after 8 hours of work: then hand over the best and say what still gives him away. Print the clock every turn. Nobody answers questions; you decide.
+
+THIS IS A TEST of the recipe: can a session that knows nothing else follow it and arrive? So use what is attached, free tools from pip and npm, and your own head. Do not look on the web or on GitHub for a finished build of this kind, or for whoever wrote the recipe. General reading (how skin scatters light, how hair shines, faces, anatomy) is fine.
+
+ATTACHED. RECIPE.md (read all of it first), head.npz and body.npz (the free bases, explained there), bar.jpg (two men to beat, not to copy). If one is missing, say so at once and stop.
+
+THE MAN. Invented, nobody's likeness: a dock worker of 58, bald on top, short grey hair at the sides, heavy grey moustache, stubble by the evening, weathered pale skin, pale eyes. Head, neck and shoulders in a plain dark wool jumper with a round neck. He does not speak; he breathes, blinks, looks about, turns his head.
+
+HOW YOU WORK. Where the recipe gives a number, start with it. Where you see a better way, take it and write it down. Say what is in a picture before you say whether it is good, and compare part by part with free photographs of real men of his age (for your eyes only, never in the page). "Finished" is the first draft: then one fresh critic, once more over everything, one round with the two helpers, repairs, a last round, stop. Helpers get single unlabelled pictures of the same size, his mixed with the two from bar.jpg cut apart: first what gives each away, then points from 0 (plainly computer) to 100 (a photograph). At most two helpers at a time.
+
+THIS MACHINE has no graphics card: pictures come slowly but right. He must stay light enough for a game: under 150,000 triangles without the hair, sheets of 4096 at most.
+
+SAVE. Keep a file STAND.md: what stands, what is next, the exact commands. If a limit stops you, go on from it as soon as somebody writes "continue".
+
+HOUSE. Nothing paid, no accounts, no keys. Only material a sold product may use. No real person's likeness, no alcohol, no gambling.
+
+HAND OVER.
+1. human.html, one single file under 30 MB with everything inside it (three.js too), which opens by a double click without the internet and without a server. It starts by itself: drag to turn the camera, a slider from three metres to half a metre, one button for the three lights (low sun, grey shade, street lamp at night), milliseconds a picture in a corner. For the people who test it, window.human offers: set({light: 0 to 2, distance: metres, side: degrees round him, turn: degrees of his head, blink: 0 to 1, look: [sideways, up] in degrees}), which holds him still in that state; still(samples), which draws a finished picture and resolves when it is ready; play(seconds), which shows his own life at that second, always the same.
+2. REPORT.md, one page: the points of each round; the hours for each part; where the recipe was wrong, unclear or silent, line by line; where you left it and why; what still gives him away.
+
+Last message: both files, the points, the hours.
