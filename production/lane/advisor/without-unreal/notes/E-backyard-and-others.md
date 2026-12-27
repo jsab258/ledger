@@ -1,6 +1,6 @@
 # E. The example to beat, and other people's code
 
-Helper E, 27 December 2026, started 12:56:17 UTC, ended (see last line).
+Helper E, 27 December 2026, started 12:56:17 UTC, ended 13:16 UTC (stopped by a usage limit).
 Grades: **[O]** opened by me; **[S]** only from a search summary; **[W]** the maker's own word or measurement; **[E]** my estimate, with the way I reached it; **[M]** measured by us earlier.
 A speed stands with its machine. Where nobody has measured on an AMD card, it says so.
 

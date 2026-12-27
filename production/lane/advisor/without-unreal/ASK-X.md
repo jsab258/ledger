@@ -1,16 +1,11 @@
-# ASK-X: what I would like looked up (newest wish on top; write the answers into X-GAPS.md on lane-2026-11)
+# ASK-X: what still wants looking up (write the answers into X-GAPS.md on lane-2026-11)
 
-This machine opens GitHub, npm and PyPI, but not the pages below. The owner's browser can. For pages: please copy the numbers word for word, with the date of the page.
+Brought up to date on 27 December 2026, 19:31 UTC. Struck off because answered by an opened source: AMD's manual with its times (the SDK holds it), Unreal 5.9's release notes, the three.js forum, tests of Unreal 5 games on the RX 6700 XT (computerbase.de), walking outside Unreal (EnglandRPG, hackbuild, our own try), who sells a three.js game on Steam (Slow Roads, Teryon Crisis, Mycelium Incursion).
 
-## 27 December, 12:25 UTC
-
-Pages (more useful to me than X right now):
-1. gpuopen.com/manuals/fsr_sdk/techniques/super-resolution-ml/ : the whole table of times (every card, every size, "Full INT8" and any smaller model), memory, and what it says about frame generation on RX 6000.
-2. dev.epicgames.com, Unreal 5.9 release notes: everything with a number on Lumen, MegaLights, Nanite with bones, crowds, MetaHuman crowds, cloth, standstills by shaders (PSO precaching), fast geometry streaming.
-3. discourse.threejs.org: threads of November and December on light that is worked out beforehand and changes by the hour; on people with bones in the fine-geometry path; on the WebGPU renderer against the old one with many objects; on anybody's game on Steam.
-4. A measured test (Digital Foundry, Computerbase, TechPowerUp, GameGPU) of any Unreal 5 game with Lumen on an RX 6700, 6700 XT or 6750 XT at 2560 x 1440 or 3440 x 1440: name, settings, pictures a second, standstills.
-
-X:
-5. Anybody who shows natural walking, two people touching, or hands on things OUTSIDE Unreal since 1 November, with code or a playable page.
-6. Any speed measured on an AMD card for ThreeRT, NeDO in the browser, WebGPU fine geometry, or FSR 4.1.2 on an RX 6000.
-7. Anybody who shipped a browser or Electron game on Steam in 2026 and writes about crashes, the overlay, controllers, first start.
+**Not answered by anybody we could open. In this order:**
+1. **AMD times outside AMD's own tables.** FSR 4.1.2 on an RX 6700, 6700 XT, 6750 XT or 6800 at 3440 x 1440: is it offered, what does it take, how does it look against 3.1? AMD's manual names the RX 6000 under "What's new" and leaves it out under "Limitations". Anybody with a picture of the overlay.
+2. **Chrome or Electron with `--use-angle=vulkan` on an AMD card in Windows:** first start, pictures a second, faults in the picture.
+3. **Two people touching, outside Unreal, with code or a playable page:** handing something over, an arm held, a man pulled out of a car.
+4. NeDO's cloth in the browser on any AMD card: milliseconds a step at 2,000 points.
+5. ThreeRT, webgpu-virtual-mesh, tuft-three on any AMD card.
+6. An answer by Epic to the question of 24 December whether AI helpers may work with the Game Animation Sample (forums.unrealengine.com/t/2887463), and to the one of 24 November on MetaHuman hair and clothes outside Unreal (t/2872722).

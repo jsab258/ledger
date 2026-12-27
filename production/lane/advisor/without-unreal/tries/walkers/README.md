@@ -2,7 +2,7 @@
 
 Doubtful claim: "Good walking for twenty near and sixty in view needs Unreal's motion matching."
 
-Motion matching means: a few minutes of a recorded person are cut into moments; ten times a second the program looks for the moment that fits best to where he wants to go and how he moves now, and changes over softly. Unreal has it built in (PoseSearch). Here it is written in plain JavaScript, about 500 lines with everything, no library.
+Motion matching means: a few minutes of a recorded person are cut into moments; ten times a second the program looks for the moment that fits best to where he wants to go and how he moves now, and changes over softly. Unreal has it built in (PoseSearch). Here it is written in plain JavaScript, about 54,000 characters in eight files, no library.
 
 ## What was found here (27 December 2026)
 

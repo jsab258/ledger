@@ -26,7 +26,7 @@ Seven quarters at 1 m: about 650 MB, or one after the other from disk.
 
 ## On his PC, one command
 
-`LIGHT.bat --coarse` (cells of 1 m, first time about five minutes) or `LIGHT.bat` (0.5 m, longer, not tried to the end here). It works the light out, opens the quarter in Chrome with the hour running, and times the picture with the table and with one flat light instead, five places, four hours, at 3440 x 1440. Result in `work\RESULT.txt`.
+`LIGHT.bat` (cells of 1 m, first time about five minutes) or `LIGHT.bat --fine` (0.5 m, longer, not tried to the end here). It works the light out, opens the quarter in Chrome with the hour running, and times the picture with the table and with one flat light instead, five places, four hours, at 3440 x 1440. Result in `work\RESULT.txt`.
 
 Pass: the table costs at most 1.0 ms at its dearest place.
 
