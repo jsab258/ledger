@@ -193,7 +193,7 @@ RT2-10 memory.street
 2.6.2 law.stop
 2.6.3 law.arrest
 WI-P07 law.withdrawn
-2.6.4 law.custody
+2.6.4 law.custody bars.call bars.sits bars.wall
 WI-P03 law.pockets
 2.6.5 law.stage1 law.stage2 law.stage3
 2.6.6 beat.guncall beat.armed

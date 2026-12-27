@@ -7,6 +7,7 @@ before anybody had read them: the life is the first eight digits of `sha1('rival
 | reader | life, days | wants the next day | go on | because of me | surprise | no repeats | people |
 |---|---|---|---|---|---|---|---|
 | 1 | life 70, days 1 to 3 | YES | 6 | 6 | 5 | 3 | 4 |
+| 2 | life 33, days 27 to 29 | YES | 6 | 7 | 5 | 4 | 4 |
 
 ## Reader 1 (27 December, 00:39 to 00:43)
 
@@ -17,3 +18,13 @@ Read `reader-1-days.txt`, made from commit eee35577a.
 - Repeats: "Nobody sees him" four times, two dogs, five debtors. Thirty names, of whom three are somebody.
 - Missed most: an opponent. "The Widow runs the docks and rides in my cab twice, and I get 'who talked' and a look in the mirror."
 - Eighteen things that did not fit; each is answered at the end of this file.
+
+## Reader 2 (27 December, 01:49 to 01:58)
+
+Read `reader-2-days.txt`, made from commit 0c8bd6e5a.
+
+- Decided by: "I robbed Brigham on Saturday and by Monday the pawnbroker had given him my name: what I do travels through this town without me, and I want to be there when it lands." And by the warning that his men will be tried this week: "people to lose, not only money".
+- Made more wanted: "One of them asks what a go is." Made less: "She lets it be": the woman who runs the docks folds because her man once beat a rival.
+- Repeats: two people play the same blackmail a day apart, six summonses in three days. Over forty names, mostly job titles.
+- Missed most: a reckoning with the driver who had given him away and then asked for his help.
+- Twenty-two things that did not fit; each is answered at the end of this file.
