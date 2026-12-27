@@ -94,6 +94,18 @@ Started 26 December 2026, 11:51 UTC. Limit: 14 hours of work (a usage limit stop
 - Cloth drawn in and pulled sideways at the buttons, loose threads at worn edges, a few old splashes.
 - Inside its edges the jacket is faced with its own wool (`li` in `page/glsl.js`); before, a light lining peeped through as a dotted line.
 
+## Round 8 (08:56 to 09:12 UTC, two fresh helpers, told nothing)
+- Stills: 20 of 20 told right, both (72 to 90 percent on ours; three of ours came nearest to passing). Named most: the weave runs unchanged over the folds, folds like clay, seams and buttonholes that look drawn.
+- Strips: all fifteen rows called computer-made, both (82 to 97 percent). "Nothing in the clothes gives it away" for walking by the lamp (both), turning by the lamp (A), standing by the lamp (the coat, B). Named most: dark patches on the back in grey shade that read as stains; hems and fronts that stand off like card and are black inside; the yoke with the same two shiny dents at every step; no strain in trousers when he bends; waxy head and hands, seen sooner than the cloth.
+- Jacket: ours 66, "our-jacket" 49 (behind 66 : 43), A; 66 : 44 (behind 71 : 35), B. Best: heavy wool, distinct from the leather; worst: stiff, the back falls like a board, buttons draw no folds.
+
+## After round 8 (tenth pass)
+- The weave crowds into the valleys and opens over the ridges (`mw` in `page/glsl.js`); the valleys of the fine folds are drawn sharper (`uQ` in `page/cloth.js`).
+- Holes and thread in the buttons show in the sun too; buttonholes worked, not cut; seams pucker more.
+- Trousers in a coarser twill with uneven dye (`twill` in `build/paint.py`).
+- From afar the folds are drawn 2.4 instead of 2.9 times as strong; in grey shade the hollows are lighter: no more stains.
+- The inside of an open jacket is lighter; the yoke has fewer dents.
+
 ## Commands
 - Everything from nothing: `bash build.sh /some/folder/outside/git` (about three hours on four slow cores); the finished page is then in `<folder>/site`.
 - One part again, in `build/` with `HUMAN_WORK`, `HUMAN_OUT` and `PYTHONPATH` set as in `build.sh`: `python sim.py jacket walk` (cloth), `python cook.py jacket walk` (packing), `python paint.py tiles jacket trousers` (surfaces), `python lights.py low-sun` (light), `python web.py <folder>/site` (page).
