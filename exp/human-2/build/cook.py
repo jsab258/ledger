@@ -150,14 +150,20 @@ class Whole:
         s.g = g; s.names = list(g.names); flat = [g.flat]; tri = [g.tri]; T = [g.T]; piece = [g.piece]; vp = [g.vp]; w = [g.w]; nf, n = len(g.flat), g.n; s.base = n; s.patches = patches
         for i, p in enumerate(patches): flat.append(p.flat); tri.append(p.T + nf); T.append(p.T + n); piece.append(np.full(len(p.T), len(s.names))); vp.append(np.full(p.n, len(s.names))); w.append(np.arange(p.n) + n); s.names.append(f'pocket{i}'); nf += p.n; n += p.n
         s.flat, s.tri, s.T, s.piece, s.vp, s.w, s.n = [*map(np.concatenate, (flat, tri, T, piece, vp, w)), n]; s.ROWS = [list(r) for r in g.ROWS]; s.ROWS[-1 if len(g.ROWS) < 2 else 1] += [f'pocket{i}' for i in range(len(patches))]
+def calm(g, times, by=.5):
+    """evens out what is finer than the light net: folds it cannot follow would turn into notches along the outline. The slopes on the sheet still show them. A free edge is evened out along itself, so that it does not draw in"""
+    from scipy.sparse import csr_matrix, identity, diags
+    e = np.sort(np.concatenate([g.T[:, [0, 1]], g.T[:, [1, 2]], g.T[:, [2, 0]]]), 1); e, c = np.unique(e, axis=0, return_counts=True); rim = np.zeros(g.n, bool); rim[e[c == 1].ravel()] = True; keep = (c == 1) | ~(rim[e[:, 0]] | rim[e[:, 1]])
+    i = np.concatenate([e[keep, 0], e[keep, 1], e[~keep, 0], e[~keep, 1]]); j = np.concatenate([e[keep, 1], e[keep, 0], e[~keep, 1], e[~keep, 0]]); free = ~rim[i] | (np.concatenate([c[keep], c[keep], c[~keep], c[~keep]]) == 1); W = csr_matrix((np.ones(free.sum()), (i[free], j[free])), (g.n, g.n)); d = np.asarray(W.sum(1)).ravel(); A = diags(np.where(d > 0, 1 - by, 1.)) + diags(np.where(d > 0, by / np.maximum(d, 1), 0)) @ W; return A.tocsr().astype(np.float32), times
 def place(gf, gr, whole, Y):
     """light net's points for every frame, from the fine cloth"""
     k, w = locate(gf, gr); T = gf.T[k]; first = np.zeros(gr.n, int); cnt = np.bincount(gr.w, minlength=gr.n); out = np.zeros((len(Y), whole.n, 3), np.float32); pl = []
     for p in whole.patches:
         class Q: pass
         q = Q(); q.flat = p.flat; q.vp = np.full(p.n, gf.names.index(p.piece)); q.names = gf.names; pk, pw = locate(gf, q); pl.append((p, gf.T[pk], pw))
-    a = whole.base
+    a = whole.base; A, times = calm(gf, int(round((.55 * gr.h) ** 2 / (.25 * gf.h ** 2))))
     for f, y in enumerate(Y):
+        for _ in range(times): y = A @ y
         x = (y[T] * w[..., None]).sum(1); o = np.stack([np.bincount(gr.w, x[:, c], gr.n) for c in range(3)], 1) / cnt[:, None]; out[f, :a] = o; b = a
         if pl: nr = vnormals(y, gf.T)
         for p, pt_, pw in pl:
@@ -270,9 +276,12 @@ def jacket(names, tag='', h=.0143, rays=64):
     for k in names: Y = d0[k]['Y'][::2]; go = d0[k]['go'][::2]; th = M[k + '_th'][::2]; clips[k] = (th, go, crease(whole, place(gf, gr, whole, Y), fr.bones(th), go, fr)); fineY[k] = Y
     # how near the open edges
     u, v = whole.flat.T; nm = np.array(whole.names)[whole.vp]; x = np.where(nm == 'frontL', u, -u); fr_ = np.char.startswith(nm, 'front'); bd = (nm == 'back') | fr_; dist = np.full(len(u), 9.); dist[bd] = np.minimum(dist[bd], v[bd] + np.where(fr_[bd], .014, 0)); dist[fr_] = np.minimum(dist[fr_], x[fr_] + gr.LAP); sl = np.char.startswith(nm, 'sleeve'); dist[sl] = v[sl] + gr.Lu; col = nm == 'collar'; cv = np.zeros(len(u)); cv[:len(gr.flat)] = np.hypot(gr.flat[:, 0], gr.flat[:, 1] + gr.R) - gr.R; dist[col] = np.minimum(gr.COLLAR - cv[col], .5 * gr.Ln - np.abs((np.arctan2(u[col], v[col] + gr.R)) / gr.A) * gr.Ln + .01); poc = np.char.startswith(nm, 'pocket'); dist[poc] = gr.POCKET[3] - v[poc]
-    q = np.clip((dist - .018) / .010, 0, 1); thick = .0032 + .0030 * (1 - q * q * (3 - 2 * q)); thick[poc] = .0045; strips = np.where(bd, (dist < .055), np.where(sl, dist < .085, np.where(col, 1, np.where(poc, dist < .03, 0)))).astype(int)
+    q = np.clip((dist - .018) / .010, 0, 1); thick = .0030 + .0021 * (1 - q * q * (3 - 2 * q)); thick[col] = .0040; thick[poc] = .0040; strips = np.where(bd, (dist < .055), np.where(sl, dist < .085, np.where(col, 1, np.where(poc, dist < .03, 0)))).astype(int)
     V, N, T, UV = button(); buttons = []
-    for b in gr.BUTTONS: i = np.where(nm == 'frontL')[0]; c = i[np.argmin(np.linalg.norm(whole.flat[i] - [0, b], axis=1))]; d = np.r_[np.array([0, b]) - whole.flat[c], 0]; buttons.append((c, (V + d + [0, 0, thick[c] / 2 + .0008], N, T, UV)))
+    rb = np.random.default_rng(1990)                                        # sewn on by hand, each its own way: turned, tipped, a little off the line
+    for b in gr.BUTTONS:
+        i = np.where(nm == 'frontL')[0]; c = i[np.argmin(np.linalg.norm(whole.flat[i] - [0, b], axis=1))]; d = np.r_[np.array([rb.uniform(-.002, .002), b + rb.uniform(-.003, .003)]) - whole.flat[c], 0]; turn, tip, to = rb.uniform(0, np.pi), np.radians(rb.uniform(4, 13)), rb.uniform(0, 2 * np.pi); ca, sa = np.cos(turn), np.sin(turn); Rz = np.array([[ca, -sa, 0], [sa, ca, 0], [0, 0, 1.]]); k = np.array([np.cos(to), np.sin(to), 0]); Kx = np.array([[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]]); Rt = np.eye(3) + np.sin(tip) * Kx + (1 - np.cos(tip)) * Kx @ Kx; R = Rt @ Rz
+        buttons.append((c, (V @ R.T + d + [0, 0, thick[c] / 2 + .0010], N @ R.T, T, UV)))
     draw = drawn(whole, net, off, side, thick, strips, buttons); z = gr.zones()['yoke']; m0 = draw['mat'] == 0; ci = draw['corner']; draw['mat'][m0 & (ci < len(z)) & z[np.minimum(ci, len(z) - 1)]] = 1; sleeve = np.zeros(whole.n, bool); sleeve[whole.w[sl]] = True; W = garment.Wearer(F)
     def fine_at(flat, piece):
         class Q: pass

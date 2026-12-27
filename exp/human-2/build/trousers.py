@@ -4,7 +4,7 @@ import pattern as pt, garment, body
 from body import WORK
 from garment import unit, sm
 from scipy.spatial import cKDTree
-DRILL = dict(mass=.46, stretch=2600., shear=120., bend=float(os.environ.get('BEND', 2.3e-5)))
+DRILL = dict(mass=.46, stretch=2600., shear=120., bend=float(os.environ.get('BEND', 4.6e-5)))
 
 class Trousers:
     VC, TOP, WF, WB, EF, EB = .772, .250, .268, .292, .048, .098          # crotch level above the hem, waistband above that, half widths of front and back at the hip, crotch points

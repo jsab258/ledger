@@ -255,11 +255,11 @@ def worn_in(F, M, n=270, low=.35, high=1.72):
     for i, ph in ((46, 0.), (36, .5)): bend = low + (high - low) * (.5 - .5 * np.cos(2 * np.pi * 2.5 * t + ph)); base[:, i] = st[0, i] * (1 - w) + bend * w
     return F.clear(base), np.repeat(M['stand_go'][:1], n, 0)
 def reach_up(F, M, fps=60):
-    """he stands with his arms hanging, then both hands go up: the recorded man lowering his hands (2.36 to 1.42 s, on flat feet), run backwards and calmer; before that his arms come out of the standing man's. Not a round: the page plays it there and back"""
+    """he stands with his arms hanging, then one hand goes up as to a high shelf and the other only follows a little: the recorded man lowering his hands (2.36 to 1.42 s, on flat feet), run backwards and calmer; before that his arms come out of the standing man's. Not a round: the page plays it there and back"""
     r, g, st = M['reach_th'] if 'reach_all' not in M else M['reach_all'], M['reach_go'] if 'reach_all_go' not in M else M['reach_all_go'], M['stand_th'][60]; e = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1)); s = np.arange(int(3.05 * fps)) / fps
     at = np.interp(s, [0, .35, 1.10, 1.55, 2.05, 2.45, 3.05], [2.42, 2.38, 2.20, 1.90, 1.60, 1.44, 1.42]); at = gf(at, 5., mode='nearest'); k = at * fps; i = np.floor(k).astype(int); u = (k - i)[:, None]; th = r[i] * (1 - u) + r[i + 1] * u; go = g[i] * (1 - u) + g[i + 1] * u
-    for d, a, b in (('l', .50, 1.35), ('r', .35, 1.30)):
-        arm = [q for q, n in enumerate(ACT) if n.startswith(d + '_') and any(c in n for c in ('uparm', 'elbow', 'lowarm', 'wrist', 'clavicle'))]; c = F.act[arm]; w = e((s - a) / (b - a))[:, None]; th[:, c] = gf(st[c] * (1 - w) + th[:, c] * w, 3., axis=0, mode='nearest')
+    for d, a, b, most in (('l', .60, 1.60, .17), ('r', .35, 1.30, 1.)):
+        arm = [q for q, n in enumerate(ACT) if n.startswith(d + '_') and any(c in n for c in ('uparm', 'elbow', 'lowarm', 'wrist', 'clavicle'))]; c = F.act[arm]; w = most * e((s - a) / (b - a))[:, None]; th[:, c] = gf(st[c] * (1 - w) + th[:, c] * w, 3., axis=0, mode='nearest')
     return th, go
 def again(name):
     """only the last step, on what the recording gave"""

@@ -155,7 +155,8 @@ FOLDS = dict(
     back=[(-.215, .445, -.262, 0, .012, .019, .010, 1), (-.120, .462, -.150, 0, .012, .018, -.008, 1), (-.035, .36, -.050, 0, .008, .016, .006, 1), (.070, .455, .060, 0, .011, .018, .009, 1), (.165, .460, .195, 0, .013, .019, -.010, 1), (.235, .42, .285, 0, .010, .018, .006, 1),
           (-.290, .395, -.165, .20, .008, .013, .010, 0), (.290, .40, .155, .235, .008, .013, -.012, 0), (.300, .345, .210, .16, .005, .012, .006, 0), (-.300, .095, -.130, .170, .0035, .014, .008, 0), (.300, .120, .150, .205, .003, .014, -.008, 0),
           (.070, .628, .228, .535, .0042, .0075, .006, 0), (.100, .588, .232, .500, .0036, .007, -.005, 0), (-.060, .610, -.215, .548, .0042, .0075, -.007, 0), (-.110, .528, -.235, .560, .0034, .007, .006, 0), (-.17, .60, -.222, .50, .003, .007, .004, 0), (-.055, .548, .070, .532, .0022, .010, .006, 0), (.02, .60, .12, .615, .002, .009, -.004, 0)],
-    front=[(.255, .44, .288, 0, .010, .017, .008, 1), (.170, .470, .188, .235, .007, .016, -.008, 0), (.062, .41, .060, .25, .004, .014, .005, 0), (.292, .40, .165, .275, .007, .013, .010, 0), (.100, .612, .216, .530, .0040, .0075, .006, 0), (.115, .562, .222, .505, .0032, .007, -.005, 0)],
+    front=[(.255, .44, .288, 0, .010, .017, .008, 1), (.170, .470, .188, .235, .007, .016, -.008, 0), (.062, .41, .060, .25, .004, .014, .005, 0), (.292, .40, .165, .275, .007, .013, .010, 0), (.100, .612, .216, .530, .0040, .0075, .006, 0), (.115, .562, .222, .505, .0032, .007, -.005, 0),
+                  (.016, .312, .120, .342, .0030, .008, .004, 0), (.016, .300, .095, .276, .0026, .007, -.004, 0), (.016, .200, .135, .226, .0034, .009, .005, 0), (.016, .188, .088, .160, .0026, .007, -.003, 0), (.016, .424, .080, .446, .0022, .007, .003, 0), (.016, .086, .105, .112, .0030, .009, .004, 0)],      # last six: the pull at the buttons
     sleeve=[(-.100, -.105, .085, -.048, .008, .011, .006, 0), (-.105, -.132, .100, -.106, .007, .010, -.005, 0), (-.100, -.155, .090, -.178, .008, .011, .006, 0), (-.085, -.178, .070, -.234, .007, .011, -.006, 0), (-.150, .040, .015, -.068, .006, .014, .010, 0), (.160, .035, .035, -.062, .007, .014, -.010, 0),
             (-.080, -.240, .072, -.278, .006, .010, .005, 0), (.092, -.292, -.035, -.340, .005, .009, -.005, 0), (.040, .120, .110, .020, .005, .012, .006, 0)])
 def pressed_in(g, E, fa, fb, much=float(os.environ.get('FOLD', 1.35))):
@@ -178,20 +179,22 @@ def job(path, g, X, wear, bx, first, sub=20, warm=0, buttons=(1, 2, 3, 4), th0=N
     # the collar was pressed into its shape with steam: its rest is that shape, not the flat piece
     c = tz['collar']; c = c if c.any() else np.zeros(len(T), bool); m0, m1, m2 = (g.mould[g.tri[c][:, k]] for k in range(3)); a1, a2 = m1 - m0, m2 - m0; E0 = np.stack([e1[c], e2[c]], 2); F0 = np.einsum('nij,njk->nik', np.stack([a1, a2], 2), np.linalg.inv(E0)); C = np.einsum('nji,njk->nik', F0, F0); w_, V_ = np.linalg.eigh(C); U = np.einsum('nij,nj,nkj->nik', V_, np.sqrt(np.maximum(w_, 1e-6)), V_); e1, e2 = e1.copy(), e2.copy(); e1[c] = np.einsum('nij,nj->ni', U, e1[c]); e2[c] = np.einsum('nij,nj->ni', U, e2[c])
     det = e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]; A = np.abs(det) / 2; Dm = np.stack([e2[:, 1], -e2[:, 0], -e1[:, 1], e1[:, 0]], 1) / det[:, None]        # inverse of [e1 e2]
-    dbl = tz['hem'] | tz['cuff'] | tz['facing'] | tz['collar']; rho = cloth['mass'] * (1 + .9 * dbl + float(os.environ.get('HEAVY', 0)) * (tz['hem'] | tz['facing']) + .55 * tz['yoke'] + .9 * tz['pocket']); m = np.bincount(T.ravel(), np.repeat(rho * A / 3, 3), g.n)
+    fl_ = np.char.startswith(np.array(g.names)[g.piece], 'front') & (not hasattr(g, 'cut')); soft = np.where(fl_, .12 + .88 * np.clip((f[..., 1].mean(1) - .05) / .16, 0, 1), 1.)      # below the last button the front edge has gone limp
+    dbl = tz['hem'] | tz['cuff'] | tz['facing'] | tz['collar']; rho = cloth['mass'] * (1 + .9 * dbl + float(os.environ.get('HEAVY', .5)) * (tz['hem'] | tz['facing']) + .55 * tz['yoke'] + .9 * tz['pocket']); m = np.bincount(T.ravel(), np.repeat(rho * A / 3, 3), g.n)
     kst = cloth['stretch'] * (1 + 1. * dbl + 1. * tz['yoke']); ksh = cloth['shear'] * (1 + 1. * dbl + .8 * tz['yoke'] + 3 * tz['collar']); ts = np.stack([1 / (kst * A), 1 / (kst * .8 * A), 1 / (ksh * A)], 1)
     E, fa, fb = hinges(T); ed = np.zeros(len(E)); L3 = np.stack([np.linalg.norm(e1, axis=1), np.linalg.norm(e2 - e1, axis=1), np.linalg.norm(e2, axis=1)], 1)
     for q in range(3): p, r = T[fa][:, q], T[fa][:, (q + 1) % 3]; on = (p == E[:, 0]) & (r == E[:, 1]); ed[on] = L3[fa[on], q]
-    B_ = cloth['bend'] * bendk * np.where(tz['collar'], 7. / bendk, 1 + float(os.environ.get('DBL', 2.2)) * dbl + float(os.environ.get('FACE', 1.6)) * tz['facing'] + float(os.environ.get('YOKE', -.15)) * tz['yoke'] + 1.2 * tz['pocket']); seam = g.piece[fa] != g.piece[fb]; Bh = (B_[fa] + B_[fb]) / 2 * np.where(seam, 2.2, 1); kb = 3 * Bh * ed * ed / (A[fa] + A[fb])
+    B_ = cloth['bend'] * bendk * np.where(tz['collar'], 7. / bendk, 1 + float(os.environ.get('DBL', 2.2)) * dbl * soft + float(os.environ.get('FACE', 1.6)) * tz['facing'] * soft + float(os.environ.get('YOKE', .5)) * tz['yoke'] + 1.2 * tz['pocket']); seam = g.piece[fa] != g.piece[fb]; Bh = (B_[fa] + B_[fb]) / 2 * np.where(seam, 2.2, 1); kb = 3 * Bh * ed * ed / (A[fa] + A[fb])
     on = c[fa] & c[fb]; Q = np.zeros((g.n, 3)); cc = z['collar']; Q[g.w[cc]] = g.mould[cc]; pressed = np.zeros(len(E)); pressed[on] = angle(Q, E[on])
     FL = pressed_in(g, E, fa, fb)
     if th0 is not None and tz['collar'].any():                                     # wear creases the sleeves and a little the body; hem and front edges hang straight, the collar keeps the shape it was pressed into
         nm_ = np.array(g.names)[g.piece[fa]]; mid = g.flat[g.tri[fa]].mean(1); keep = np.where(np.char.startswith(nm_, 'sleeve'), 1., .6 * np.clip((mid[:, 1] - .12) / .15, 0, 1) * np.where(np.char.startswith(nm_, 'front'), np.clip((np.abs(mid[:, 0]) - .05) / .06, 0, 1), 1)); th0 = np.where(on, pressed, th0 * keep + FL)
-    elif th0 is not None: th0 = th0 + FL
+    elif th0 is not None: low = g.flat[g.tri[fa]].mean(1)[:, 1]; th0 = (th0 + FL) * (.22 + .78 * np.clip((low - .10) / .18, 0, 1))      # the old creases of a trouser leg fade above the boot: there it slides and breaks anew with every step
     if th0 is None:
         th0 = pressed + FL
         if rest0 is not None: th0 = th0 + np.where(on, 0, rest0(E))
     rub = np.where(wear.hand > .5, .5, 1.)                                       # how much his skin and what he wears there grips: hands slide, the jacket's lining slides over the trousers
+    if hasattr(wear, 'bP'): rub[-len(wear.bP):] = .25                            # greased boots: a trouser leg slides down over them
     if tz['collar'].any(): rub = np.where(wear.leg > .5, float(os.environ.get('SLIDE', .35)), rub)
     pins, pw = [], []
     fL, fR = (np.where(z['name'] == n)[0] for n in ('frontL', 'frontR'))
