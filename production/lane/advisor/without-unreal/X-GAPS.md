@@ -228,3 +228,7 @@ RezAIT00, https://x.com/RezAIT00/status/2136837820169773061 (26 Dec), code https
 4. **ARDY** (https://github.com/nv-tlabs/ardy , new version of 15 October, 30 pictures a second): makes movement along a path with key poses; NVIDIA measured it on an RTX 4090; its text part needs an account. Still too heavy live on his card, as noted on 7 October.
 5. naurk_dev (20 Nov, see section 7): motion matching beside a state machine, playable, https://naurk.itch.io/gam-project .
 Not found: anybody who shows natural walking in a three.js game of his own made with Opus 5.6. The posts "eight repositories make you a studio" show nothing playable.
+
+## Added 27 December, 09:58: our own man, measured
+
+Branch exp/human-1 (HOW.md, REPORT.md, pictures): a head and shoulders in three.js, skin and 94,000 hairs grown by code, 26 MB. In still pictures all 32 fresh judges put him ahead of our MetaHuman in Unreal (last round 63 to 76 against 34 to 39). On the owner's PC (RX 6700) he takes 10 ms a picture, speaking, from very near; window size not known; no work on speed yet. Not solved: speaking, long or curled hair, dark skin, body and hands. Branch exp/human-2: his jacket with recorded folds. Both belong into GAPS.md as our number today.
