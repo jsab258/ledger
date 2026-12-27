@@ -1,17 +1,8 @@
 {
  "shape": 2,
- "updated": "2026-12-27T08:16+01:00",
+ "updated": "2026-12-27T09:13+01:00",
  "headline": "The experiments come first. When they are done, the plan is thought through again with what they have shown. The night can be played meanwhile.",
  "jobs": [
-  {
-   "where": "cloud",
-   "state": "running",
-   "steps": [],
-   "name": "A man without MetaHuman",
-   "what": "Head, skin, hair and wool made in code; he breathes, looks about and speaks one line.",
-   "at": "2026-12-26T10:50",
-   "news": "02:59: thirteen rounds of judges. Stills passed every time, speaking never. Silent since then, probably at the five-hour limit."
-  },
   {
    "where": "cloud",
    "state": "running",
@@ -19,7 +10,7 @@
    "name": "The man's clothes",
    "what": "The docker's jacket, trousers and boots on the same man, with recorded folds.",
    "at": "2026-12-26T12:51",
-   "news": "03:09: ahead of the comparison jackets twice, but every judge still tells him from a real man. Silent since then, probably at the five-hour limit."
+   "news": "08:19: won its third round against the comparison jackets; runs until about 11:00."
   },
   {
    "where": "mac",
@@ -37,7 +28,7 @@
    "name": "Without Unreal",
    "what": "Can we match Unreal without it, and what is missing. Eight hours at most.",
    "slot": "1",
-   "wait": "as soon as the man or his clothes are finished; you have the prompt",
+   "wait": "now, as soon as you paste it",
    "fit": "Before office and cab: it may change how rooms and light are made."
   },
   {
@@ -47,7 +38,7 @@
    "name": "Lips that move with speech",
    "what": "For recorded and live voices, on the new man.",
    "slot": "2",
-   "wait": "once the man and his clothes are finished",
+   "wait": "when the clothes are finished, about 11:00",
    "fit": "Before Rita, so that she gets them too."
   },
   {
@@ -57,7 +48,7 @@
    "name": "Rita",
    "what": "A second, very different person. Out of it come a builder that makes a person from a sheet, and a skill that says how.",
    "slot": "3",
-   "wait": "Thursday, if the man stays ahead",
+   "wait": "Thursday",
    "fit": "She shows what in the way is general and what was only him."
   },
   {
@@ -236,6 +227,14 @@
    "name": "Same picture, faster",
    "what": "Runs that make the game quicker and leave the picture as it is.",
    "wait": "once you like a look"
+  },
+  {
+   "where": "cloud",
+   "state": "done",
+   "steps": [],
+   "name": "A man without MetaHuman",
+   "what": "In still pictures all thirty-two fresh judges put him ahead of the MetaHuman and of our Ron: 63 to 76 points in the last round, the MetaHuman 34 to 39, Ron 14. Turning, looking about and blinking hold. Speaking does not: the wide open mouth, and a moustache that hardly moves. His speed on your card is unknown.",
+   "at": "2026-12-27T09:04"
   },
   {
    "where": "pc",
