@@ -24,7 +24,7 @@
 | Crowds, surfaces, loading, first start, tools (14 to 22) | 6 to 11 | 3 to 6: surfaces are the same work |
 | People: walking, touch, cloth, hair, faces (23 to 32) | 5 to 8 | 4 to 6; walking only if Epic allows AI helpers near its clips [46] |
 | Sound, pad, Steam, crashes, saves (33 to 43) | 4 to 6 | 2 to 3 |
-| Second thread, talk, traffic, guns, stairs, marks, weaker PCs, doors and chairs, hidden things, 119 different people (45 to 59) | 11 to 18 | 5 to 8 |
+| Second thread, talk, traffic, guns, stairs, marks, weaker PCs, doors and chairs, hidden things, 119 different people, ropes, many sounds (45 to 61) | 11 to 18 | 5 to 8 |
 | Moving: shapes 1 to 2, brick, setts, tar and glass as Unreal materials 3 to 4, our people 3 to 4, rules, car and talk joined 1 to 2, menus 1 to 2 | none | 9 to 14 |
 | **Together** | **33 to 54** | **25 to 40** |
 
@@ -51,7 +51,7 @@
 
 **3. Unreal.** (a) Two to three and a half months until the whole quarter stands there again; one street could be judged after days. (b) His card: high settings hold 60 on our 48 m street with a few people and the voice, drawn small; at full size the title screen took 15.1 ms [M6]; with top settings big Unreal games run at 30 to 44 a second at 2560 x 1440 on the bigger sister of his card, measured mostly in woods, while Fortnite at High reaches 95 [2, 32]. (c) "Allows usage with AI: No" on the walking clips; the question to Epic is three days old [46]. (d) What works in the editor may fail in the finished game: an AI-built New York could not be packaged at all (`notes/E`). (e) Our own history, above.
 
-**Fair to Unreal.** Towns with people have shipped on Unreal and on big studios' own engines; we found none on three.js. It has lamps, clean edges, mirrors, its own enlarger, traffic and a picture size that follows the load on the first day. If AMD's file failed us, Unreal would still have its own method. For a small, slow, beautiful game on strong cards it would be the better answer. Our own numbers are from 5.8; **5.9 is untested here.**
+**Fair to Unreal.** Towns with people have shipped on Unreal and on big studios' own engines (general knowledge, not looked up today); we found none on three.js. It has lamps, clean edges, mirrors, its own enlarger, traffic and a picture size that follows the load on the first day. If AMD's file failed us, Unreal would still have its own method. For a small, slow, beautiful game on strong cards it would be the better answer. Our own numbers are from 5.8; **5.9 is untested here.**
 
 ## The steps, and what would change the recommendation
 
@@ -60,7 +60,7 @@
 3. **Way 2a, if AMD's file takes at most 4.5 ms on his card** and the stress test shows that the card is a brake. By our sum it will be, so this is the likely way, not a spare. First proof: our real street in a bare window, enlarged on the card without a trip through main memory (every call for it exists in open code, `notes/F`, part 1): 2 to 3 days of preparation, one evening on his PC.
 4. **Way 2b only if** 2a works and the processor is still the brake. Then stand on Wicked Engine (MIT, DirectX 12, already hands FSR 2 what FSR 4 wants) and not on an empty page (`notes/E`, E4).
 
-**What would send us to Unreal.** If one of the two brakes stays after its cure, the processor after the three levels and the second thread, or the card after AMD's enlarger, the same scene goes into Unreal 5.9 before anything else is decided: one wet street at night, twenty people near and forty farther, High, packaged, 2 to 3 days E, nothing to pay. Pass: 60 pictures a second in the middle, 99 of 100 under 25 ms, card memory under 8.5 GB with the voice. If it passes there and not with us, Unreal is the right way, and the shapes, rules and voices go along. **The critic who argued for Unreal would do this test in any case**, before the recommendation counts as settled. We kept it for the case that a brake stays: if both cures hold, that street could not change much, because what Unreal then still has ahead is less work, and two or three days cannot measure that. The owner may decide otherwise; it costs nothing but the days.
+**What would send us to Unreal.** If one of the two brakes stays after its cure, the processor after the three levels and the second thread, or the card after AMD's enlarger, the same scene goes into Unreal 5.9 before anything else is decided: one wet street at night, twenty people near and forty farther, High, packaged, 2 to 3 days E, nothing to pay. Pass: 60 pictures a second in the middle, 99 of 100 under 25 ms, card memory under 8.5 GB with the voice. If it passes there and not with us, Unreal is the right way, and the shapes, rules and voices go along. **The critic who argued for Unreal would do this test in any case**, before the recommendation counts as settled. We kept it for the case that a brake stays: if both cures hold, we expect that street to change little, because what Unreal then still has ahead is less work (E, a judgement). It would still give a first hint of the working speed there, and the first look at a wet night with sixty people in 5.9. The owner may decide otherwise; it costs nothing but the days.
 
 ## Three questions from X-GAPS.md, answered
 

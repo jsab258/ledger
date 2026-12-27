@@ -12,7 +12,7 @@
 | Try 2, our renderer in a program of our own with AMD's enlarger | works with a small street and AMD's older version; `tries/own-program/FSR-TEST.bat`, ten minutes |
 | Try 3, movement for sixty people | works on flat ground; `tries/walkers/WALK.bat`, five minutes of his eyes |
 | Try 4, what sixty people cost the processor; the drawing on a second thread in Chrome | works with plain figures; `tries/crowd/CROWD.bat`, three minutes |
-| Try 6, people who step round each other on a narrow pavement | the sum is passed with circles; `tries/step-round`, needs nothing from him. Not yet under the walking figures of try 3 |
+| Try 6, people who step round each other on a narrow pavement | the sum is passed with circles (`tries/step-round`); under the walking figures of try 3 most step aside, 2 to 5 of 100 close meetings still touch |
 | Try 5, the first start with two switches | the test runs; only his PC can answer; `tries/first-start/FIRST-START.bat ADDRESS` |
 | Notes | A light, B people, C crowds and loading, D tools and Steam, E Backyard and others, F our own program |
 

@@ -4,7 +4,7 @@
 
 **What we tried today, in rough form**
 - One table holds the quarter's light for every hour, with plain houses and no rooms. It looks almost like the exact picture.
-- Sixty wooden figures walk our pavements with feet that hardly slide.
+- Sixty wooden figures walk our pavements; feet hardly slide, most step aside.
 - A small street of ours ran outside the browser. AMD's program for enlarging pictures worked on it, in its older version.
 
 **What speaks for Unreal?** On paper it is faster on your card than our browser window and needs a quarter less work: 25 to 40 weeks for one session, ours 33 to 54. Ours may match that speed as its own Windows program with AMD's enlarger: 36 to 61 weeks.

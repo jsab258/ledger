@@ -16,6 +16,8 @@ Pass, set before the run in GAPS.md: no two bodies overlap by 5 cm, nobody stuck
 
 **What it says.** The ready library is the wrong tool for a narrow pavement, at least with the settings we gave it (three tries, no long tuning): people brake for each other and lose more than a third of their speed. A rule of about thirty lines does it: everybody reckons when they would touch somebody and turns aside early. The formula is published (Karamouzas, Skinner and Guy, "Universal power law governing pedestrian interactions", 2014; the paper itself was not opened today, the formula is from memory and was tested only by this sum).
 
+**Under real steps** (`../walkers`): much better than before, not passed; 2 to 5 of 100 close meetings still touch, because a walking man cannot shift his line as quickly as a circle.
+
 **What it does not say.** Circles are not bodies: nobody turns a shoulder, no feet are laid on it, nobody walks in pairs, stands talking or steps off the kerb. Sixty on one such strip is denser than our streets will be. Whether it looks like people, only eyes can say.
 
     node round.mjs 60 2 10
