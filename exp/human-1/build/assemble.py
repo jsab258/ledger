@@ -54,7 +54,7 @@ if __name__ == '__main__':
     np.savez(os.path.join(man.WORK, 'zones.npz'), H=H.astype(np.float32), **{k: a.astype(np.float32) for k, a in Z.items()}, lids=o['lids'], lips=o['lips'], ears=o['ears'], mm=s.md)
     # mesh
     P1 = sk.L1 @ v; N1 = mesh.normals(P1, sk.q1); vid, uvv, qs = body.split(sk.q1, sk.uv1, sk.n1); nv = len(vid)
-    low = skin.blur(mesh.fill(o['big'] + o['wr'], s.m).astype(np.float32), .9, s.md); disp = at(low, uvv) / 1000
+    low = skin.coarse(s, mesh.fill(o['big'] + o['wr'], s.m).astype(np.float32)); disp = at(low, uvv) / 1000
     first = np.full(sk.n1, -1); first[vid[::-1]] = np.arange(nv)[::-1]; disp = disp[first][vid]                        # both sides of the seam move alike
     nb, A, B, T = body.neighbours(sk.q1, vid, sk.n1, P1, N1, uvv, qs); log('neighbours', nv)
     # teeth, gums, tongue: extra points at the end of the same lists

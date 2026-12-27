@@ -121,6 +121,9 @@ def _pores(h, col, pts, r, a, el, dirx, diry, scale, R):
 
 def blur(a, mm, sc): return cv2.GaussianBlur(a, (0, 0), max(mm / sc, .3), borderType=cv2.BORDER_REPLICATE)
 def sstep(a, b, x): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
+def coarse(s, a):
+    """the part of the relief that the points themselves carry. the sides of the neck have few points: only broad forms there, or its outline turns ragged"""
+    P = s.Pf; w = np.degrees(np.arctan2(np.abs(P[..., 0]), P[..., 2] - 5)); k = blur((sstep(48, 66, w) * sstep(250, 236, P[..., 1])).astype(np.float32), 3, s.md); return blur(a, .9, s.md) * (1 - k) + blur(a, 8., s.md) * k
 
 class Sheet:
     def __init__(s, g, sk, v, R):
@@ -312,11 +315,12 @@ def colour(s, o, Z, seed=9, log=print):
     base = np.array([.815, .690, .600], np.float32); c = base * np.exp(-(me[..., None] * MEL + h[..., None] * HEM)); c *= 1 - (.46 * ears * np.clip(-o['ear_h'] / 2.6, 0, 1))[..., None] * np.array([.8, 1, 1.05], np.float32)      # hollows of the ear
     c *= 1 + lips[..., None] * np.array([-.10, -.085, .12], np.float32)                # rose, not orange
     # the shadow of shaved hair under the skin, and shaved ends as dots: grey ones pale, dark ones dark
-    be = np.clip(Z['beard'] + .8 * Z['tash'], 0, 1); wr = Z['wreath']; c *= 1 - be[..., None] * np.array([.265, .210, .160], np.float32) * (.85 + .22 * N(7, 98)[..., None]); c *= 1 - wr[..., None] * np.array([.34, .32, .29], np.float32)
+    be = np.clip(Z['beard'] + .8 * Z['tash'], 0, 1); wr = Z['wreath']; c *= 1 - be[..., None] * np.array([.150, .118, .090], np.float32) * (.90 + .08 * N(7, 98)[..., None]); c *= 1 - wr[..., None] * np.array([.34, .32, .29], np.float32)
     k_ = .20 * o['bare'][..., None]; c = c * (1 - k_) + blur(c, 2.6, md) * k_ * np.array([1.02, .975, .985], np.float32) * (1 + .05 * N(1.1, 131, 2)[..., None])
-    dots = _scatter(np.clip(be * .75 + wr * .8, 0, 1).astype(np.float64), .62 / md, 501, R); n = len(dots); r = np.random.default_rng(501); dk = np.zeros((R, R)); lt = np.zeros((R, R)); d0 = np.zeros((R, R)); one = np.ones((R, R)); k = r.random(n) < .42
-    _pores(d0, dk, dots[k], np.full(k.sum(), .115), np.full(k.sum(), .06), 1.2, s.dy.astype(np.float64), -s.dx.astype(np.float64), s.scale.astype(np.float64), R); _pores(d0, lt, dots[~k], np.full((~k).sum(), .10), np.full((~k).sum(), .06), 1.2, s.dy.astype(np.float64), -s.dx.astype(np.float64), s.scale.astype(np.float64), R)
-    c *= 1 - .46 * dk[..., None].astype(np.float32); c += .05 * lt[..., None].astype(np.float32); c = np.clip(c, .004, .9)
+    q_ = blur(c, 6.0, md); f_ = blur(c, .9, md); c = c + (q_ - f_) * (.55 * blur(np.clip(Z['beard'], 0, 1), 2.5, md) * (1 - np.clip(lips * 1.5, 0, 1)))[..., None]          # under the stubble the skin is even: grain, not clouds
+    dots = _scatter(np.clip(be * .85 + wr * .8, 0, 1).astype(np.float64), .62 / md, 501, R); n = len(dots); r = np.random.default_rng(501); dk = np.zeros((R, R)); lt = np.zeros((R, R)); d0 = np.zeros((R, R)); one = np.ones((R, R)); k = r.random(n) < .42
+    _pores(d0, dk, dots[k], r.lognormal(np.log(.15), .22, k.sum()), np.full(k.sum(), .06), 1.2, s.dy.astype(np.float64), -s.dx.astype(np.float64), s.scale.astype(np.float64), R); _pores(d0, lt, dots[~k], r.lognormal(np.log(.13), .22, (~k).sum()), np.full((~k).sum(), .06), 1.2, s.dy.astype(np.float64), -s.dx.astype(np.float64), s.scale.astype(np.float64), R)
+    c *= 1 - .62 * dk[..., None].astype(np.float32); c += .085 * lt[..., None].astype(np.float32); c = np.clip(c, .004, .9)
     # oil and roughness
     oil = np.clip(.9 * s.bump(.5, .70, .10, .06) + 1.0 * s.bump(.5, .57, .025, .07) + .55 * B(.565, .555, .03, .03) + .85 * s.bump(.5, .80, .20, .09) + .35 * s.bump(.5, .40, .04, .03), 0, 1)
     ro = .545 - .150 * oil - .05 * ears - .13 * lips - .03 * lids + .03 * o['neck'] + .030 * N(6, 99) + .035 * N(1.4, 100, 2); ro += .06 * np.clip(o['pore'], 0, 1); ro = ro * (1 - rim) + .24 * rim - .05 * lips; ro = np.clip(ro, .22, .80)

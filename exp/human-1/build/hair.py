@@ -14,7 +14,7 @@ class Head:
         h.g = g = man.load(); h.I = man.identity(g); h.sk = sk = man.Skin(g); h.full = g.bind(h.I); v = h.full[sk.ids]; h.s = s = skin.Sheet(g, sk, v, R); h.R = R
         z = np.load(os.path.join(man.WORK, 'zones.npz')); h.Z = {k: z[k] for k in z.files}; import cv2
         H = z['H']; H = cv2.resize(H, (R, R)) if H.shape[0] != R else H; h.Z = {k: (cv2.resize(a, (R, R)) if a.ndim == 2 and a.shape[0] != R else a) for k, a in h.Z.items()}
-        low = blur(H, .9, s.md); h.low = low
+        low = skin.coarse(s, H); h.low = low
         p2 = sk.L2 @ v; n2 = mesh.normals(p2, sk.q2); vid, uvv, _ = body.split(sk.q2, sk.uv2, sk.n2); d = np.zeros(sk.n2); d[vid] = h.at(low, uvv); h.V = p2 * 1000 + n2 * d[:, None]; h.N = n2; h.tree = cKDTree(h.V)
         P1 = sk.L1 @ v; vid, uvv, qs = body.split(sk.q1, sk.uv1, sk.n1); h.anchor = P1[vid] * 1000; h.atree = cKDTree(h.anchor); h.nv = len(vid); h.aN = mesh.normals(P1, sk.q1)[vid]
         h.quads1, h.P1 = sk.q1, P1; h.rng = np.random.default_rng(58)
@@ -129,10 +129,10 @@ def make(h):
     ef = lambda p, nn: turn(tang(np.stack([np.sign(p[:, 0]) * .6, one(len(p), -.3), one(len(p), .8)], 1), nn), nn, a5); P = grow(h, P0, N0, ef, r.uniform(2, 6, n), 7, r.normal(.9, .25, n), r.uniform(1, 3, n), 52, stiff=.8, curl=.2, low=.2); put('ear', P, r.uniform(.014, .026, n), shade(mix(r, n, [(.8, .02, .2), (.2, .3, .6)]), one(n, 0), r), shadow=0)
     # ---- the evening's stubble
     be = np.clip(Z['beard'], 0, 1); P0, N0, uv, ij = h.roots(112 * be ** .7 * (1 - .75 * tash) * (1 - .25 * sstep(0, 1, N(8, 561))) + 26 * np.clip(blur(tash, 2.5, s.md) - tash, 0, 1), 61); n = len(P0); a6 = (N(14, 562) * .7)[ij] + r.normal(0, .28, n)
-    sf = lambda p, nn: turn(tang(np.stack([.30 * np.sign(p[:, 0]) * sstep(4, 30, np.abs(p[:, 0])), one(len(p), -1) * np.where(p[:, 1] < 200, -.2, 1), one(len(p), .0)], 1), nn), nn, a6); L = r.lognormal(np.log(.82), .34, n) * (.7 + .3 * be[ij]); P = grow(h, P0, N0, sf, L, 3, r.normal(.62, .2, n).clip(.15, 1.3), one(n, 1), 62, stiff=.8, curl=.05, low=.02)
-    chin = sstep(40, 10, np.abs(P0[:, 0])) * sstep(228, 205, P0[:, 1]); m = mix(r, n, [(.13, .20, .34), (.45, .34, .58), (.42, .56, .86)]) * (1 - .10 * chin); put('stubble', P, r.normal(.031, .008, n).clip(.016, .048), shade(m, one(n, .02), r), shadow=1)
+    sf = lambda p, nn: turn(tang(np.stack([.30 * np.sign(p[:, 0]) * sstep(4, 30, np.abs(p[:, 0])), one(len(p), -1) * np.where(p[:, 1] < 200, -.2, 1), one(len(p), .0)], 1), nn), nn, a6); L = r.lognormal(np.log(1.02), .36, n) * (.7 + .3 * be[ij]); P = grow(h, P0, N0, sf, L, 3, r.normal(.62, .2, n).clip(.15, 1.3), one(n, 1), 62, stiff=.8, curl=.05, low=.02)
+    chin = sstep(40, 10, np.abs(P0[:, 0])) * sstep(228, 205, P0[:, 1]); m = mix(r, n, [(.13, .20, .34), (.45, .34, .58), (.42, .56, .86)]) * (1 - .10 * chin); put('stubble', P, r.normal(.041, .009, n).clip(.022, .060), shade(m, one(n, .02), r), shadow=1)
     # ---- the down on the skin that only shows against the light
-    ok = s.m * (1 - np.clip(Z['lips'] * 2, 0, 1)) * (1 - np.clip(Z['lids'] * 1.6, 0, 1)) * (1 - np.clip(tash * 2, 0, 1)) * (1 - np.clip(thin * 1.5, 0, 1)) * sstep(.16, .20, s.v); P0, N0, uv, ij = h.roots(ok * (13 + 14 * scalp), 71); n = len(P0); a7 = (N(20, 571) * .9)[ij] + r.normal(0, .35, n)
+    ok = s.m * (1 - np.clip(Z['lips'] * 2, 0, 1)) * (1 - np.clip(Z['lids'] * 1.6, 0, 1)) * (1 - np.clip(tash * 2, 0, 1)) * (1 - np.clip(thin * 1.5, 0, 1)) * sstep(.16, .20, s.v); ok = ok * (1 - .92 * sstep(48, 66, np.degrees(np.arctan2(ax, z - 5))) * sstep(250, 236, y)); P0, N0, uv, ij = h.roots(ok * (13 + 14 * scalp), 71); n = len(P0); a7 = (N(20, 571) * .9)[ij] + r.normal(0, .35, n)
     ff = lambda p, nn: turn(tang(np.stack([.35 * np.sign(p[:, 0]), one(len(p), -1) * sstep(345, 325, p[:, 1]) + .1, -.8 * sstep(330, 350, p[:, 1])], 1), nn), nn, a7); P = grow(h, P0, N0, ff, r.lognormal(np.log(1.7), .35, n), 4, r.normal(.6, .22, n).clip(.1, 1.3), one(n, 1.2), 72, stiff=.75, curl=.2, low=.05); put('down', P, r.uniform(.006, .012, n), shade(r.uniform(.02, .2, n), one(n, .05), r), shadow=0)
     return G
 

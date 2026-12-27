@@ -63,6 +63,7 @@ void main(){ int i=gl_VertexID; ivec2 c=cc(i); vec4 kd=texelFetch(tKind,c,0); vM
  vE=vec3(0.);vC=vec3(0.); for(int k=0;k<9;k++){vec3 l=mix(uLb[k],uLh[k],h);vE+=l*t[k];vC+=l*b[k];} vE=max(vE,vec3(0.));vC=max(vC,vec3(0.));
  float sh=texelFetch(tRest,c,0).x>0.?uShut.x:uShut.y,un=kd.z>.5?0.:kd.w*sh; vR=kd.z>.5?kd.w:kd.y>1.5?sh:0.; vE=mix(vE,irr(normalize(vN),h)*.78,un);       // a shut lid comes out of its fold into the light
  vK=vec4(mix(clamp(a0.x/.886227,0.,1.),.78,un),a4.z,h,mix(1.+(texelFetch(tNrm0,c,0).w/max(texelFetch(tNrm,c,0).w,1e-12)-1.)*(1.+2.2*smoothstep(.320,.334,texelFetch(tRest,c,0).y)),.62,un));      // a raised brow folds the forehead deeply
+ if(kd.z<.5) vM=un;
  gl_Position=uSheet>.5?vec4(uv*2.-1.,0.,1.):uVP*vec4(vP,1.); }`;
 const SKIN_COMMON = HEAD + NOISE + SH + ENV + `in vec3 vP,vN,vT,vE,vC; in vec4 vK; in vec2 vU; uniform sampler2D tNml,tAlb,tMat; uniform vec4 uSk; uniform vec3 uBounce;
 vec3 bump(vec3 N,out vec3 T,out vec3 B,float k){ T=normalize(vT-N*dot(vT,N));B=cross(N,T); vec2 g=texture(tNml,vU).xy*2.-1.; g*=abs(g)*uSk.x*k*clamp(1.+2.5*(vK.w-1.),.15,2.5); return normalize(N+T*g.x+B*g.y); }
@@ -70,14 +71,20 @@ vec3 around(vec3 N,vec3 n){ vec3 e=irr(N,vK.z),f=irr(n,vK.z); return (vE+vC*uBou
 `;
 export const SKIN_SHEET = SKIN_COMMON + `out vec4 o; void main(){ vec3 N=normalize(vN),T,B; vec3 n=bump(N,T,B,.85); vec3 L=toKey(vP); float nl=dot(n,L); float s=nl>-.1?solid(vP,N,ign(gl_FragCoord.xy),.0007)*throughHair(vP):0.;
  vec3 E=around(N,n)+uKeyC.rgb*(max(nl,0.)*s); float d=flesh(vP,N); E+=uKeyC.rgb*seep(d*.75)*clamp(.3-dot(N,L),0.,1.)*.8*throughHair(vP); E+=uKeyC.rgb*vC*uBounce/max(uLh[0]*.886,vec3(1e-4))*.30; o=vec4(E,1.); }`;          // the last term: sunlit skin lights the skin beside it, so the shadow behind an ear is red and never black
-export const SKIN_F = SKIN_COMMON + `in float vR; uniform float uMouth; uniform mat4 uHead; uniform sampler2D tE1,tE2,tE3,tE4; uniform vec3 uEye; uniform vec4 uDbg; layout(location=0) out vec4 o;
+export const SKIN_F = SKIN_COMMON + `in float vR,vM; 
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y);}
+// the skin of a shut lid: thin, laid in fine folds along the edge, one long fold above. p in mm, y up from the edge
+float crepe(vec2 p){ float w=2.4*vn(p*vec2(.15,.30)+3.)+.7*vn(p*vec2(.55,1.)+17.),f=0.; for(int k=0;k<2;k++){ float d=k<1?1.25:.74,a=abs(fract(p.y/d+w*(k<1?1.:-1.5)+(k<1?.05:-.13)*p.x)-.5)*2.; f+=pow(1.-a,2.6)*smoothstep(.22,.72,vn(p*vec2(.24,.9)+float(k)*41.+31.))*(k<1?1.:.55); }
+ float x=p.x>30.?p.x-57.:p.x,l=p.y-8.6+.012*x*x+.8*vn(vec2(p.x*.2,5.)); f+=1.5*exp(-l*l/.16); l=p.y-6.3+.016*x*x+1.3*vn(vec2(p.x*.16,9.)); return f+.8*exp(-l*l/.12)*smoothstep(.35,.6,vn(vec2(p.x*.22,2.))); }
+uniform float uMouth; uniform mat4 uHead; uniform sampler2D tE1,tE2,tE3,tE4; uniform vec3 uEye; uniform vec4 uDbg; layout(location=0) out vec4 o;
 void main(){ vec3 N=normalize(vN),T,B; vec3 V=normalize(uEye-vP); vec3 n=bump(N,T,B,1.); float rnd=ign(gl_FragCoord.xy);
+ float cr=0.; if(vM>.02){ vec3 q=(vP-uHead[3].xyz)*mat3(uHead)*1000.; float lx=abs(q.x)-33.3; vec2 lp=vec2(lx+(q.x>0.?0.:57.),q.y-300.9-.0065*(lx+3.)*(lx+3.)); cr=crepe(lp)*smoothstep(.2,1.4,lp.y)*vM; vec3 ax=dFdx(vP),ay=dFdy(vP),r1=cross(ay,n),r2=cross(n,ax); float dt=dot(ax,r1),h_=-cr*.00016; n=normalize(abs(dt)*n-sign(dt)*(dFdx(h_)*r1+dFdy(h_)*r2)); }
  vec4 al=texture(tAlb,vU); vec3 alb=al.rgb*al.rgb*(al.rgb*.305306+.682171)+al.rgb*.012523; vec4 mt=texture(tMat,vU); float rough=mt.r,cav=pow(mt.g,clamp(1.+2.5*(vK.w-1.),.4,2.2)),wet=mt.b;
  vec3 L=toKey(vP); float nl=dot(n,L),s=dot(N,L)>-.15?solid(vP,N,rnd,.0006)*throughHair(vP):0.;
  vec3 E0=around(N,n)+uKeyC.rgb*(max(nl,0.)*s);
  vec3 E1=texture(tE1,vU).rgb,E2=texture(tE2,vU).rgb,E3=texture(tE3,vU).rgb,E4=texture(tE4,vU).rgb;
  vec3 E=E0*vec3(.30,.72,.93)+E1*vec3(.13,.23,.055)+E2*vec3(.12,.03,.01)+E3*vec3(.36,.015,.005)+E4*vec3(.09,.005,0.);
- E=mix(E0,E,uSk.y); cav=clamp(1.-(1.-cav)*clamp(1.+1.9*(vK.w-1.),.45,2.),0.,1.); vec3 c=alb*E/PI*mix(1.,cav,.35); if(vU.x>.86&&vU.y>.90) c+=vec3(.170,.050,.042)*uLh[0]*sqrt(max(uMouth,0.))*exp(-max(.1262-dot(vP-uHead[3].xyz,uHead[2].xyz),0.)*21.);
+ E=mix(E0,E,uSk.y); cav=clamp(1.-(1.-cav)*clamp(1.+1.9*(vK.w-1.),.45,2.),0.,1.); vec3 c=alb*E/PI*mix(1.,cav,.35)*(1.-vec3(.20,.27,.27)*min(cr,1.2)); if(vU.x>.86&&vU.y>.90) c+=vec3(.170,.050,.042)*uLh[0]*sqrt(max(uMouth,0.))*exp(-max(.1262-dot(vP-uHead[3].xyz,uHead[2].xyz),0.)*21.);
  // shine: two layers of oil, broken by the grain
  vec3 dx=dFdx(n),dy=dFdy(n); float va=min(.25*(dot(dx,dx)+dot(dy,dy))*2.,.16); float ao=vK.x*cav; float nv=max(dot(n,V),.02);
  float r1=sqrt(clamp(rough*rough*rough*rough+va,0.,1.)),r2=sqrt(clamp(rough*rough*rough*rough*.16+va,0.,1.)); vec3 H=normalize(L+V); float nh=max(dot(n,H),0.),vh=max(dot(V,H),0.),nL=max(nl,0.);

@@ -52,11 +52,16 @@ def build(g, I, log=print):
         if tongue is not None: T += [(G[k], jaw(G[k], a) + np.array(t, float), w) for k, t, w in (('tongue_tip', tongue[0], 2.2), ('tongue_middle', tongue[1], 1.8))]          # it lies in the jaw; what is given is where it goes from there
         else: T.append((tn, jaw(tn, a), 1.0))
         return solve(T + brow + eyes + [(G['left_ear'], 0, .3), (G['right_ear'], 0, .3)], lam)
-    V = dict(AA=mouth(9.5, -.6, .2, 1.3, 1.5, tongue=([0, -.4, -1.0], [0, -.6, .5])), EH=mouth(6.0, 2.2, -.3, 1.4, 1.5, tongue=([0, -.8, 0], [0, .6, .5])), EE=mouth(2.4, 4.8, -1.0, 1.3, 1.9, tongue=([0, -.5, 0], [0, 1.6, 1.5]), pt=.8), OH=mouth(6.8, -5.4, 4.2, 1.3, 1.2, tongue=([0, -.2, -3.0], [0, 1.0, -1.5]), pt=.62), OO=mouth(3.2, -8.6, 6.8, .6, .2, pt=.5), MB=mouth(.8, .2, -.6, -.7, 0, press=2.2, roll=1.1, pt=.5), FV=mouth(1.8, .6, -.4, 1.6, -3.4, roll=1.4, pt=.6), SS=mouth(1.2, 2.0, -.3, 1.0, 1.9, tongue=([0, 1.5, -.5], [0, 1.0, 0]), pt=.8), SH=mouth(2.6, -5.2, 5.2, 1.4, 1.7, pt=.6), TH=mouth(3.6, .6, .2, 1.2, 1.0, tongue=([0, 5.0, 3.5], [0, 2.5, 2.0]), pt=.8), RR=mouth(3.0, -4.2, 3.2, .9, .7, pt=.65), press=mouth(-.2, .8, -.9, -.4, -.4, press=2.4, roll=1.8, pt=.5))
+    V = dict(AA=mouth(9.5, -.6, .2, 2.5, 1.5, tongue=([0, -.4, -1.0], [0, -.6, .5])), EH=mouth(6.0, 2.2, -.3, 2.4, 1.5, tongue=([0, -.8, 0], [0, .6, .5])), EE=mouth(2.4, 5.2, -1.0, 2.1, 1.9, tongue=([0, -.5, 0], [0, 1.6, 1.5]), pt=.8), OH=mouth(6.8, -6.4, 4.2, 2.2, 1.2, tongue=([0, -.2, -3.0], [0, 1.0, -1.5]), pt=.62), OO=mouth(3.2, -8.6, 6.8, .6, .2, pt=.5), MB=mouth(.8, .2, -.6, -.7, 0, press=2.2, roll=1.1, pt=.5), FV=mouth(1.8, .6, -.4, 1.6, -3.4, roll=1.4, pt=.6), SS=mouth(1.2, 2.0, -.3, 1.0, 1.9, tongue=([0, 1.5, -.5], [0, 1.0, 0]), pt=.8), SH=mouth(2.6, -5.2, 5.2, 1.4, 1.7, pt=.6), TH=mouth(3.6, .6, .2, 1.2, 1.0, tongue=([0, 5.0, 3.5], [0, 2.5, 2.0]), pt=.8), RR=mouth(3.0, -4.2, 3.2, .9, .7, pt=.65), press=mouth(-.2, .8, -.9, -.4, -.4, press=2.4, roll=1.8, pt=.5))
     # for the open sounds the tongue lies low and broad in the jaw, and the throat is seen above it
     top = np.clip((P[tn, 1] - 224) / 14, .25, 1); back = np.clip((P[tn, 2] - 44) / 22, 0, 1)
     for k, low_ in dict(AA=9.5, EH=6.0, OH=7.5, OO=2.0, EE=1.0, FV=2.0).items():
         m = np.zeros_like(P); m[tn, 1] = -low_ * top * back; m[tn, 0] = .014 * low_ * P[tn, 0] * back; more[k] = m
+    # the cheek goes with the sound: hollow when the jaw drops, full when the corners go out; and the skin the moustache hangs over swings with the corner
+    ax, sg, y = np.abs(P[:, 0]), np.sign(P[:, 0]), P[:, 1]; hold = np.zeros(len(P)); [hold.__setitem__(slice(None), np.maximum(hold, g.groups[n] > .5)) for n in ('upper_teeth', 'lower_teeth', 'tongue', 'teeth', 'gums') if n in g.groups]; fr = np.clip((P[:, 2] - 20) / 35, 0, 1); fr = fr * fr * (3 - 2 * fr) * (1 - hold); at = lambda x0, y0, rx, ry: np.exp(-((ax - x0) / rx) ** 2 - ((y - y0) / ry) ** 2) * fr
+    hollow, end, full_ = at(49, 238, 14, 21), at(35, 224, 13, 14), at(43, 259, 13, 11)
+    for k, (h_, ex, ey, f_) in dict(AA=(6.0, -3.4, -1.4, 0), EH=(4.2, -.6, -.4, .5), OH=(3.4, -4.6, -.6, 0), EE=(-.6, 2.6, 1.8, 2.0), OO=(1.0, -2.4, -.4, 0), SS=(0, 1.2, .6, .6), RR=(1.6, -2.0, 0, 0), SH=(1.6, -2.2, 0, 0), FV=(0, -.4, -1.2, 0)).items():
+        m = more.get(k, np.zeros_like(P)); m = m + np.stack([sg * (ex * end - h_ * hollow), ey * end + .7 * f_ * full_, -.40 * h_ * hollow + f_ * full_], 1); more[k] = m
     out.update(V); names = list(out); E = np.stack([out[n] for n in names]); D = np.einsum('mk,kva->mva', E, B); [D.__setitem__(names.index(k), D[names.index(k)] + v) for k, v in more.items()]; cs = cords(g, full); names += list(cs); D = np.concatenate([D, np.stack(list(cs.values()))]); log('largest shift mm', {n: float(np.round(np.linalg.norm(D[i], axis=1).max(), 1)) for i, n in enumerate(names)}); return names, E, D / 1000, bare, rim
 def cords(g, P):
     """from the bone behind the ear slantwise to the pit of the throat: the muscle that turns the head, steep in front, with the hollow before it"""
@@ -66,9 +71,10 @@ def cords(g, P):
     for s, n in ((1, 'cordL'), (-1, 'cordR')):
         k = [ids[((57 * (a - s * np.radians(w))) ** 2 + (p[:, 1] - y) ** 2 + 1e4 * (N[ids, 0] * s < 0) + 1e4 * (ear[ids] > .2)).argmin()] for w, y in ((100, 237), (84, 222), (68, 205), (54, 188), (41, 172), (29, 157), (19, 144))]
         c = form.way(P[k]); c = np.stack([np.interp(np.linspace(0, len(c) - 1, len(c) * 8), np.arange(len(c)), c[:, i]) for i in range(3)], 1); d2 = ((P[:, None] - c[None]) ** 2).sum(2); j = d2.argmin(1); d = np.sqrt(d2.min(1)); t = np.gradient(c, axis=0)[j]; t /= np.linalg.norm(t, axis=1, keepdims=True)
-        dd = d * np.sign(((P - c[j]) * np.cross(N, t)).sum(1) * s); u = j / len(c); w = np.interp(u, [0, .15, .75, 1], [.45, 1, 1, .7]) * (g.groups['skin'] > 0) * (1 - np.clip(ear * 2, 0, 1)); b = np.interp(u, [.12, .32], [.25, 1])
-        o = N * ((6.2 * np.where(dd < 0, f(dd, 0, 3.9), f(dd, 0, 6.2)) - b * (4.4 * f(dd, -10.5, 5.5) + 2.0 * f(dd, 15, 7))) * w)[:, None]; o_ = o[ids]
-        for _ in range(2): o_ = (o_[nn] * ww[..., None]).sum(1)          # laid smoothly over the skin: the outline of the neck may not ripple
+        dd = d * np.sign(((P - c[j]) * np.cross(N, t)).sum(1) * s); u = j / len(c); w = np.interp(u, [0, .20, .52, .8, 1], [.20, .42, 1, 1, .7]) * (g.groups['skin'] > 0) * (1 - np.clip(ear * 2, 0, 1)); b = np.interp(u, [.12, .32], [.25, 1])
+        sb, sf = np.interp(u, [0, .25, .62], [12, 9, 3.9]), np.interp(u, [0, .25, .62], [14, 11, 6.2])          # broad and flat below the ear, a cord only towards the throat
+        o = N * ((6.2 * np.where(dd < 0, f(dd, 0, sb), f(dd, 0, sf)) - b * (4.4 * f(dd, -10.5, 5.5) + 2.0 * f(dd, 15, 7))) * w)[:, None]; o_ = o[ids]
+        for _ in range(3): o_ = (o_[nn] * ww[..., None]).sum(1)          # laid smoothly over the skin: the outline of the neck may not ripple
         out[n] = 0 * o; out[n][ids] = o_ * 1.12
     return out
 if __name__ == '__main__':
