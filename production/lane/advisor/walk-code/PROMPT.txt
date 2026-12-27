@@ -1,0 +1,21 @@
+/goal Write a person's movement as code, so well that nobody can tell it from a recording of a real person. No recording is ever played: every joint comes from formulas you wrote. Met only when, in two separate rounds, two fresh helpers each, told nothing, watch ten pairs of films (60 pictures a second, the same grey figure, camera, path and speed: one moved by your code, one by a recording of a real person) and pick yours as the real one at least four times in ten; and all of MEASURE holds; and the page and the branch below stand. Or after 16 hours of work: then the best, and what still gives him away. Print clock and hours every turn. Nobody answers; you decide.
+
+THE IDEA is the owner's: you cannot make a film, but you can write code that draws one, and then the movement stands in the code and can be taken out. So first make the most lifelike film of a person you can: he stands about, sets off, walks slowly, walks, turns while walking and while standing, stops, runs, steps up a kerb, climbs stairs, goes through a door, looks round. Then take the movement out and make it live: a player steers him, third person, pad or keyboard.
+
+WHY. LEDGER is a crime game in a British port town, October 1990, in the browser (three.js). Our man is moved by recorded clips: every clip is good, the joins are bad, "animations still suck". A run of 22 December was free in its way and chose recordings too. Code has no joins. You may not choose recordings.
+
+WAY. First hour: from first principles, by yourself. How does a body do this: where is the weight, what leads, what lags, what is never the same twice? Only then read github.com/PabloMesquida/three-procedural-locomotion (MIT, the same idea) and github.com/SamG-Coder/EnglandRPG, docs/engineering/movement.md (measured times and angles). Take what is better than yours, beat the rest. The danger is known: correct and dead. The owner on another such walk: "not bad but just the legs". So judge the upper body with the legs covered: arms, shoulders against hips, the head going first, hands that hang, breath, small uneven things.
+
+MEASURE, by program, against ten or more real people (CMU recordings, mirrored on GitHub; as a ruler only, never in the result): each joint's curve over a stride inside the spread of those people, at slow, normal and fast; planted feet slide under 1 cm; starts, stops and turns take as long as theirs; the pad is obeyed within a tenth of a second; under 0.3 thousandths of a second a person. Walk 1.6 m a second, slow 0.9, run 5.5.
+
+HOW GOOD WORK IS MADE HERE. "Finished" is the first draft: then a fresh critic, then once more over everything. Judge film at true speed, never stills: a jacket of ours passed every judge that way and shook with every step. From behind at 3 metres, from the side, from the front. What is wrong after three tweaks is thrown out and built anew. After every third hour somebody fresh looks at the whole.
+
+THREE PEOPLE from one code, each from a short sheet of numbers: Frank, 32; Ron, 58, heavy; Rita, 56. A helper must tell them apart as grey figures. And show it on a second skeleton of other proportions, by one table of joints.
+
+THIS MACHINE may have no graphics card: step at a fixed 60 a second and film frame by frame, small and plain.
+
+SAVE every hour to a new branch exp/walk-code of github.com/jsab258/ledger (fetch blob-filtered, it is large): code, STAND.md (what stands, what is next, exact commands), films under 5 MB. Touch no other branch. Two helpers at a time.
+
+HOUSE. Nothing paid, no accounts, no keys. Only code a sold game may use (CREDITS.md). No child, no alcohol.
+
+END. A private artifact page: he walks at once; pad, keyboard, touch; three people; one button changes between your code and a real recording of the same walk. METHOD.md, how it joins our game. REPORT.md, half a page in plain words: the points of both rounds, what still gives him away, doors and hands, hours. Last message: the link.

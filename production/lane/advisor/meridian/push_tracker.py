@@ -28,7 +28,7 @@ def faults(t):
         f.append("the parts add up to %d, not %d: a part was lost or counted twice (or change parts_total)" % (counted, t["parts_total"]))
     running = {i for j in t["jobs"] if j["state"] == "running" for i in j["steps"]}
     for j in t["jobs"]:
-        if j["state"] not in JOB or j["where"] not in ("pc", "mac", "cloud", "later"):
+        if j["state"] not in JOB or j["where"] not in ("pc", "mac", "cloud", "main", "later"):
             f.append("job %s: state or place unknown" % j["name"])
         if j["state"] in ("waiting", "paused") and not j.get("wait") or j["state"] in ("running", "done") and not j.get("at"):
             f.append("job %s: say what it waits for (wait) or since when (at)" % j["name"])

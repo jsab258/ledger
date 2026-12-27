@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-27T23:54+01:00",
+ "updated": "2026-12-28T00:54+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -43,7 +43,7 @@
    "id": "move",
    "q": "Do people move and use their hands naturally?",
    "state": "open",
-   "answer": "Not answered yet. Both tests run this week."
+   "answer": "Not answered yet. Three tests run this week, one of them your own idea."
   },
   {
    "id": "speak",
@@ -256,6 +256,16 @@
    "start": "2026-12-28T23:00"
   },
   {
+   "where": "main",
+   "state": "waiting",
+   "steps": [],
+   "name": "Movement written as code",
+   "what": "Your idea: Opus writes a person's movement as formulas, without any recording, sixteen hours with one goal. Fresh judges must take it for a real recording at least four times in ten.",
+   "wait": "on your main account, until Tuesday early morning",
+   "q": "move",
+   "start": "2026-12-28T13:20"
+  },
+  {
    "where": "pc",
    "state": "waiting",
    "steps": [],
@@ -264,7 +274,8 @@
    "wait": "until Thursday evening, by turns with the hands",
    "fit": "Before the guns, so that Frank with a gun is made only once.",
    "q": "move",
-   "start": "2026-12-29T07:00"
+   "start": "2026-12-29T07:00",
+   "news": "It also tries the result of your idea on Frank, as a fourth way."
   },
   {
    "where": "pc",

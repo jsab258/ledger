@@ -1,0 +1,6 @@
+# Movement written as code: one long run (his word, 28 December 2026, 00:51: "Lets run it tomorrpw afternoon in parallel to what is planned already")
+
+- PROMPT.txt: the order, under 4,000 characters. Start: Monday 28 December, about 13:20, after the main account's new week. In the cloud, on the MAIN account (the third is closed until Thursday; the PC belongs to the test runs until 18:00 and to the stress test at night). 16 hours of work, so it ends before Tuesday's job "movement" (07:00), which then takes its result as a fourth way (SOLVED.md, movement 12).
+- Price by the driving run (21.4 hours, about 28 points with the mending): 15 to 20 points. All orders of the week: about 54 points, with this one 70 to 74.
+- He had the idea before: 21 December, 22:45; that run (movement-oneshot-2026-12-21, on his PC on 22 and 23 December) was free in its way and chose recordings: "a lot better", then "still weak in general". This time recordings are forbidden.
+- Start without a paste: the job "cloudtest" tries it in the night (claude --cloud from his PC). If it works, the starter begins the run by itself at 13:20. If not, he gets the prompt in full at about 13:15 for one paste (new cloud session, main account, Opus 5.6, max, repository ledger).
