@@ -106,6 +106,24 @@ Started 26 December 2026, 11:51 UTC. Limit: 14 hours of work (a usage limit stop
 - From afar the folds are drawn 2.4 instead of 2.9 times as strong; in grey shade the hollows are lighter: no more stains.
 - The inside of an open jacket is lighter; the yoke has fewer dents.
 
+## Round 9 (09:10 to 09:30 UTC, two fresh helpers, told nothing)
+- Stills: 20 of 20 told right, both (65 to 88 percent on ours, on average 76; in round 7 it was 84). Both say the ten look like one outfit and that this alone made them surer. Named most: a thin pale line round the outline, streaks in the trousers at one angle, a weave equally crisp everywhere, a pocket flat as if drawn on.
+- STRIPS9
+- Jacket: ours 64, "our-jacket" 52 (behind 62 : 44), A; 63 : 50 (behind 67 : 44), B. Best: heavy wool with leather on top, in the sun long soft folds from the yoke; worst: in grey light the back is flat like a board, the buttoned front a smooth shell.
+
+## After round 9 (eleventh pass)
+- Soft upright folds down the back, narrow in the valleys, wandering with the step (last block in `places`, `page/glsl.js`).
+- Close by the loose fibre is no brighter than the cloth (`nr`): no pale line round him. From afar it still gives wool its soft edge of light.
+- Here the weave shows, there the nap covers it; trousers without streaks; the pocket lies on top with a shadow round it.
+
+## Round 10 (09:21 to 09:35 UTC, two fresh helpers, told nothing)
+- Stills: 20 of 20 told right, both, and surer than in round 9 (80 to 92 percent on ours, on average 87). Both name the same: the weave appears in patches and vanishes again, and the twill is too coarse for the cloth. So the patches of the eleventh pass were a mistake.
+- STRIPS10
+- JACKETS10
+
+## After round 10 (last pass, not judged again)
+- The patches are out, the twill is finer (30 ribs to 8 cm instead of 23, `felt` in `build/paint.py`), even over the whole jacket.
+
 ## Commands
 - Everything from nothing: `bash build.sh /some/folder/outside/git` (about three hours on four slow cores); the finished page is then in `<folder>/site`.
 - One part again, in `build/` with `HUMAN_WORK`, `HUMAN_OUT` and `PYTHONPATH` set as in `build.sh`: `python sim.py jacket walk` (cloth), `python cook.py jacket walk` (packing), `python paint.py tiles jacket trousers` (surfaces), `python lights.py low-sun` (light), `python web.py <folder>/site` (page).

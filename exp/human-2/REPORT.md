@@ -14,7 +14,8 @@
 | 6 | 65 : 48 (68 : 40) | 68 : 53 (72 : 47) | all recognised | 20 of 20, both |
 | 7 | not asked | not asked | not shown | 20 of 20, both |
 | 8 | 66 : 49 (66 : 43) | 66 : 44 (71 : 35) | all recognised | 20 of 20, both |
-ROUND9
+| 9 | 64 : 52 (62 : 44) | 63 : 50 (67 : 44) | STRIPS9 | 20 of 20, both |
+ROUND10
 
 So the first aim is met, the second and third are not.
 
