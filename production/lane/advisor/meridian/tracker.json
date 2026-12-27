@@ -1,17 +1,8 @@
 {
  "shape": 2,
- "updated": "2026-12-27T13:16+01:00",
+ "updated": "2026-12-27T13:20+01:00",
  "headline": "The experiments come first. When they are done, the plan is thought through again with what they have shown. The night can be played meanwhile.",
  "jobs": [
-  {
-   "where": "cloud",
-   "state": "running",
-   "steps": [],
-   "name": "The man's clothes",
-   "what": "The docker's jacket, trousers and boots on the same man, with recorded folds.",
-   "at": "2026-12-26T12:51",
-   "news": "13:16: goes on, close to its end."
-  },
   {
    "where": "mac",
    "state": "running",
@@ -228,6 +219,15 @@
    "name": "Same picture, faster",
    "what": "Runs that make the game quicker and leave the picture as it is.",
    "wait": "once you like a look"
+  },
+  {
+   "where": "cloud",
+   "state": "done",
+   "steps": [],
+   "name": "The man's clothes",
+   "what": "The docker's jacket, trousers and boots on the same man, with recorded folds.",
+   "at": "2026-12-27T13:14",
+   "news": "The jacket won every round against our jacket so far. Moving in daylight and from very near, he is still told from real."
   },
   {
    "where": "pc",
