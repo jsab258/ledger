@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-27T12:42+01:00",
+ "updated": "2026-12-27T12:49+01:00",
  "headline": "The experiments come first. When they are done, the plan is thought through again with what they have shown. The night can be played meanwhile.",
  "jobs": [
   {
@@ -86,11 +86,11 @@
    "where": "mac",
    "state": "waiting",
    "steps": [],
-   "name": "A week you play yourself",
-   "what": "The town as rules on a page: you are Frank for one week and choose from lists. Then five changes to the town itself.",
+   "name": "The town, second round",
+   "what": "Fewer and bigger crimes, a law that finishes, a story for an honest Frank, somebody to lose, endings that depend on how he was played.",
    "slot": "1",
-   "wait": "your start on the Mac; first version this evening, second Monday 19:30",
-   "fit": "Shows whether the choices matter before anybody writes the lines."
+   "wait": "your start on the Mac; ends Monday 19:30",
+   "fit": "Mends what its own report calls dull, before anybody writes the lines."
   },
   {
    "where": "mac",
@@ -99,7 +99,7 @@
    "name": "Ordinary days",
    "what": "600 to 800 everyday lines for 17 people.",
    "slot": "2",
-   "wait": "after you have played the week"
+   "wait": "after the second round of the town"
   },
   {
    "where": "pc",
