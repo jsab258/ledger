@@ -3,7 +3,7 @@
 // Owns: regard, fear, knows, calls, shut, close.
 import { clamp } from './time.js';
 import { use } from './record.js';
-export const start = (W, D) => { W.regard = {}; W.fear = {}; W.knows = {}; W.calls = {}; W.shut = {}; W.close = {}; for (const p of D.ids) { W.regard[p] = D.people[p].regard; W.fear[p] = 0; W.calls[p] = 0; } for (const p of D.roles.firm) { W.knows[p] = { m: 0, how: 'works for him' }; W.calls[p] = 2; } };
+export const start = (W, D) => { W.regard = {}; W.fear = {}; W.knows = {}; W.calls = {}; W.shut = {}; W.close = {}; for (const p of D.ids) { W.regard[p] = D.people[p].regard; W.fear[p] = 0; W.calls[p] = 0; } for (const p of D.roles.firm) { W.knows[p] = { m: 0, how: 'works for him' }; W.calls[p] = 2; } W.knows[D.roles.heir] = { m: 0, how: 'is of his family' }; };
 // regard: small steps, slower the nearer the end of the scale
 export function like(W, p, by, why) { if (W.regard[p] == null || !by) return 0; const was = W.regard[p], room = by > 0 ? 1 - was : was + 1; W.regard[p] = Math.round(clamp(was + by * Math.min(1, room + 0.25), -1, 1) * 1000) / 1000; use(W, 'bonds.regard'); (W.close[p] ??= []).push([W.now, Math.round((W.regard[p] - was) * 1000) / 1000, why]); if (W.close[p].length > 14) W.close[p].shift(); return W.regard[p] - was; }
 export const scare = (W, D, p, by) => { if (W.fear[p] == null || !by) return; W.fear[p] = Math.round(clamp(W.fear[p] + by * (1.2 - D.people[p].temper.nerve)) * 1000) / 1000; use(W, 'bonds.fear'); W.scared?.(p, by); };

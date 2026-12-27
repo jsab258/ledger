@@ -8,6 +8,9 @@ before anybody had read them: the life is the first eight digits of `sha1('rival
 |---|---|---|---|---|---|---|---|
 | 1 | life 70, days 1 to 3 | YES | 6 | 6 | 5 | 3 | 4 |
 | 2 | life 33, days 27 to 29 | YES | 6 | 7 | 5 | 4 | 4 |
+| 3 | life 27, days 34 to 36 | YES | 6 | 7 | 6 | 3 | 4 |
+
+Three of three want the next day.
 
 ## Reader 1 (27 December, 00:39 to 00:43)
 
@@ -28,3 +31,13 @@ Read `reader-2-days.txt`, made from commit 0c8bd6e5a.
 - Repeats: two people play the same blackmail a day apart, six summonses in three days. Over forty names, mostly job titles.
 - Missed most: a reckoning with the driver who had given him away and then asked for his help.
 - Twenty-two things that did not fit; each is answered at the end of this file.
+
+## Reader 3 (27 December, 02:39 to 02:45)
+
+Read `reader-3-days.txt`, made from commit cf5118743.
+
+- Decided by: "On Monday I accept a chair in a room with all three heads, and the same night I send a man to hurt the Widow's man. That trouble is big, I made it myself, and I want to see Tuesday morning."
+- Made more wanted: "something each of them wants, or come with his coat on". Made less: "puts half on the table and promises the rest for Friday": a man with six cars haggles over £8.50 and wins another appointment.
+- Repeats: every noon somebody wants money, and small money: £125, £16, £17, £13. Forty-odd names, a handful with a gesture.
+- Missed most: "An enemy who hits back. Frank robs, threatens, runs a man down and confesses, and in three days nobody lays a hand on him; they make appointments."
+- Twenty things that did not fit; each is answered at the end of this file.

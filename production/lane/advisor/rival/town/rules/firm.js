@@ -62,7 +62,7 @@ export const shiftOf = (D, p, m) => minOf(m) >= 480 && minOf(m) < 1080;
 // ---- how high he stands ----
 export function holdings(W, D) { const h = W.hold, f = h ? Object.keys(h.fronts).length : 0, r = h ? Object.keys(h.rounds).length : 0, p = h ? Object.values(h.posts).filter((q) => q.man).length : 0; return { cars: W.firm.cars.length, men: W.crew ? Object.keys(W.crew.men).length : 0, fronts: f, rounds: r, posts: p, desk: W.firm.desk, contract: !!h?.contract?.on }; }
 function climb(W, D) {
-  const h = holdings(W, D), n = W.name, act2 = dayOf(W.now) >= 6; let to = n.rung; if (n.rung === 1 && act2 && (h.cars >= 3 || h.men >= 1 || dayOf(W.now) >= 11)) to = 2; if (n.rung === 2 && h.cars >= 5 && h.desk && h.fronts >= 1 && h.rounds >= 1 && h.contract) to = 3; if (n.rung === 3 && h.fronts >= 2 && h.rounds >= 2 && h.posts >= 3) to = 4; if (to === n.rung) return;
+  const h = holdings(W, D), n = W.name, act2 = dayOf(W.now) >= 6; let to = n.rung; if (n.rung === 1 && act2 && (h.cars >= 3 || h.men >= 1 || dayOf(W.now) >= 11)) to = 2; if (to === 2 && h.cars >= 5 && h.desk && h.fronts >= 1 && h.rounds >= 1 && h.contract) { to = 3; use(W, 'firm.rung3'); } if (to === 3 && h.fronts >= 2 && h.rounds >= 2 && h.posts >= 3) to = 4; if (to === n.rung) return;
   n.rung = to; n.m = W.now; n.e = note(W, { r: 'firm.rung', k: 'rung', who: D.roles.me, n: { rung: to, ...Object.fromEntries(Object.entries(h).filter(([, v]) => v)) }, c: ['firm'], b: W.firm.why?.length ? W.firm.why : ['row:number:rungs'], v: 2 }); use(W, 'firm.rung' + to);
 }
 // ---- the guns: a fact in the town's memory, never of what nobody saw or heard ----

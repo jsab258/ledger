@@ -11,7 +11,7 @@ export const start = (W) => { W.deeds = {}; W.holds = {}; W.fresh = []; W.traces
 export const has = (W, p, d) => (W.holds[p] ?? []).find((h) => h.d === d);
 export const about = (W, D, p, who, least = 0) => (W.holds[p] ?? []).filter((h) => h.who >= least && W.deeds[h.d].by === who);
 // a deed enters the world: what, by whom, on whom, where, how grave (0 to 1) and which entry it is
-export function deed(W, x) { let id = `${x.k}.${x.by}.${x.on ?? x.at}.${Math.round(W.now)}`; while (W.deeds[id]) id += "'"; W.deeds[id] = { id, k: x.k, by: x.by, on: x.on ?? null, at: x.at, m: W.now, sev: x.sev, lvl: x.lvl ?? 1, e: x.e, men: x.men ?? [], loss: x.loss ?? 0, thing: x.thing ?? null, manner: x.manner ?? 1, wash: 0, kind: x.kind ?? null }; return id; }
+export function deed(W, x) { let id = `${x.k}.${x.by}.${x.on ?? x.at}.${Math.round(W.now)}`; while (W.deeds[id]) id += "'"; W.deeds[id] = { id, k: x.k, by: x.by, on: x.on ?? null, at: x.at, m: W.now, sev: x.sev, lvl: x.lvl ?? 1, e: x.e, men: x.men ?? [], loss: x.loss ?? 0, thing: x.thing ?? null, manner: x.manner ?? 1, wash: 0, kind: x.kind ?? null, ...(x.took ? { took: x.took } : {}) }; return id; }
 const KEEP = ['d', 'how', 'from', 'at', 'm', 'sure', 'who', 'hop'];
 // a person comes to hold something, or to hold it better. What he had before stays as the way he came to it.
 export function learn(W, D, p, h) {

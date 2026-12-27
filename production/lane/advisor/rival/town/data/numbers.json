@@ -256,6 +256,21 @@
     "bill_huxtable"
    ],
    "why": "who is hired when somebody sends two men: the pen, the boats and the boxing club"
+  },
+  {
+   "key": "hits_back",
+   "value": { "nerve": 0.6, "law": 0.45, "sev": 0.4, "come": 1.05, "write": 0.6, "again": 0.35, "vain": 0.6, "things": 0.5 },
+   "why": "chosen after the third fresh reader, 27 December, who missed an enemy who hits back: whoever has the nerve and no love of the law, and every man of a rival firm, comes himself for a middling hurt sooner than he sends word; again: how much more so once he was refused, lied to or threatened; vain: how much less after each evening on which he waited for nothing, and things: how much more he then goes for the car or the window instead"
+  },
+  {
+   "key": "least_asked",
+   "value": 2000,
+   "why": "chosen: nobody makes an appointment over less than twenty pounds"
+  },
+  {
+   "key": "blood_price",
+   "value": 11000,
+   "why": "chosen: what a hurt body asks for, times how grave it was; a broken arm is worth about two weeks' wages"
   }
  ]
 }

@@ -36,6 +36,11 @@ export function send(W, D, p, place, at, stay, why, latest = 90) {
     for (let L = arr; L >= W.now; L -= 5) { const w = where(W, D, p, L); if (!w.at) continue; if (L + legs(D, w.at, place) <= arr) { if (!clear(W, p, L, arr + stay)) break; put(W, p, { leave: L, from: arr, to: arr + stay, at: place, why }); use(W, 'people.errand'); return arr; } } }
   return null;
 }
+// he breaks off where he stands and goes on from there, by car if there is one to be had
+export function onward(W, D, p, place, at, stay, why, latest = 30) {
+  const e = (W.errands[p] ?? []).find((k) => k.from <= W.now && k.to > W.now); if (!alive(W, p) || !e || e.at === place) return null; const to = e.to, arr = Math.max(at, W.now + Math.min(legs(D, e.at, place), 4 + minutes(D, e.at, place, 'car'))); if (arr > at + latest) return null; e.to = W.now;
+  if (!clear(W, p, W.now, arr + stay)) { e.to = to; return null; } put(W, p, { leave: W.now, from: arr, to: arr + stay, at: place, why }); use(W, 'people.onward'); return arr;
+}
 // an errand that has him there already is made longer; one that came to nothing is taken back, and only that one
 export function stretch(W, p, place, m, until) { for (const e of W.errands[p] ?? []) if (e.at === place && e.from <= m && e.to > m) { if (e.to >= until) return true; if (!clear(W, p, e.to + 1, until)) return false; e.to = until; use(W, 'people.longer'); return true; } return false; }
 export const withdraw = (W, p, place, arr) => { W.errands[p] = (W.errands[p] ?? []).filter((e) => !(e.at === place && e.from === arr)); };
