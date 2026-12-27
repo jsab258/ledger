@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-27T13:40+01:00",
+ "updated": "2026-12-27T19:29+01:00",
  "headline": "The experiments come first. When they are done, the plan is thought through again with what they have shown. The night can be played meanwhile.",
  "jobs": [
   {
@@ -11,7 +11,7 @@
    "what": "Fewer and bigger crimes, a law that finishes, a story for an honest Frank, somebody to lose, endings that depend on how he was played.",
    "fit": "Mends what its own report calls dull, before anybody writes the lines.",
    "at": "2026-12-27T12:55",
-   "news": "12:55: started."
+   "news": "17:51: four of five changes stand. The fifth, answers that count, is next."
   },
   {
    "where": "cloud",
@@ -21,7 +21,7 @@
    "what": "Can we match Unreal without it, and what is missing. Eight hours at most.",
    "fit": "Before office and cab: it may change how rooms and light are made.",
    "at": "2026-12-27T13:15",
-   "news": "13:16: started, eight hours at most."
+   "news": "14:18: three tries work (light for a whole quarter, our own program, sixty people walking). Nothing saved since then, so it probably waits for a continue."
   },
   {
    "where": "cloud",
@@ -110,6 +110,16 @@
    "slot": "Mon",
    "wait": "13:10 to Friday evening",
    "fit": "Runs beside the others, because it needs no game window."
+  },
+  {
+   "where": "pc",
+   "state": "running",
+   "steps": [],
+   "name": "Faces for Rita and Mandy",
+   "what": "Six invented faces each, on heads we can build. Two picture models paint the same twelve heads.",
+   "at": "2026-12-27T17:29",
+   "fit": "You choose a face before their sessions start.",
+   "news": "19:03: the first model's twelve are on the picture page. The second model is painting."
   },
   {
    "where": "pc",
