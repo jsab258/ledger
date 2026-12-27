@@ -4,14 +4,15 @@
 
 | Part | Stand |
 |---|---|
-| GAPS.md | 59 gaps, one row each with what the best would be and a test with a pass line, 110 sources; the sums for card and processor in part 6; Backyard in part 7 |
+| GAPS.md | 61 gaps, one row each with what the best would be and a test with a pass line, 112 sources; the sums for card and processor in part 6; Backyard in part 7 |
 | WAYS.md | three ways, the weeks reckoned openly, what would change the recommendation |
 | ONE-PAGE.md | for the owner, under 400 words |
-| `critics` | two fresh critics, three rounds each; the last points of both are mended, but nobody read the text again after that |
+| `critics` | two fresh critics, three rounds and a last look each. Both: no gap missing that would change the judgement. Their last points are mended; nobody read the text again after that. One demand was not adopted: the critic for Unreal would build the test street in Unreal in any case (WAYS.md, at the end of the steps) |
 | Try 1, light of the whole quarter through 24 hours | works; `tries/light-town/LIGHT.bat`, one hour, no hands |
 | Try 2, our renderer in a program of our own with AMD's enlarger | works with a small street and AMD's older version; `tries/own-program/FSR-TEST.bat`, ten minutes |
 | Try 3, movement for sixty people | works on flat ground; `tries/walkers/WALK.bat`, five minutes of his eyes |
 | Try 4, what sixty people cost the processor; the drawing on a second thread in Chrome | works with plain figures; `tries/crowd/CROWD.bat`, three minutes |
+| Try 6, people who step round each other on a narrow pavement | the sum is passed with circles; `tries/step-round`, needs nothing from him. Not yet under the walking figures of try 3 |
 | Try 5, the first start with two switches | the test runs; only his PC can answer; `tries/first-start/FIRST-START.bat ADDRESS` |
 | Notes | A light, B people, C crowds and loading, D tools and Steam, E Backyard and others, F our own program |
 

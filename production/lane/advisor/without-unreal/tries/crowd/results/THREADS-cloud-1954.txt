@@ -1,0 +1,8 @@
+Cloud processor (Xeon, 2.1 GHz), no graphics card, 27 December 2026, 19:54:20 to 19:54:39 UTC, nothing else running. Command: node crowd.mjs --here --threads
+
+| way | people | the game thread, ms a picture (6 of them its own work) | 95 of 100 under | drawing, ms | pictures a second | longest wait of the game, ms |
+|---|---|---|---|---|---|---|
+| everything in one thread | as today: 60 of 8 parts | 17 | 26.3 | 11 | 15 | 478 |
+| drawing in a second thread | as today: 60 of 8 parts | 6 | 6.3 | 11.3 | 14 | 21 |
+| everything in one thread | three levels: 4 of 8 parts, 16 of 2, 40 in one order | 8.4 | 10.8 | 2.4 | 22 | 447 |
+| drawing in a second thread | three levels: 4 of 8 parts, 16 of 2, 40 in one order | 6 | 6.2 | 2.7 | 23 | 23 |

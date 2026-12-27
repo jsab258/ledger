@@ -10,7 +10,7 @@ A fresh helper, 27 December 2026. Their words, shortened; behind each arrow what
 
 **Too strong.** Worst first: "with AMD's program it should just fit" left out the processor, where no enlarger helps; the 30 to 44 pictures a second are the bigger card at top settings, our own figure at High was 66; by the same sum Unreal stands at the edge too, not beyond it; ONE-PAGE gave Unreal's price and hid ours; "clean with AMD's enlarger" was never seen; the wooden figures were not named as such. → all mended.
 
-**Verdict:** "'Nothing found so far forces Unreal' stands; 'yes, without Unreal' at 60, full size, on a wet night with twenty people near does not yet. The honest answer today is 'probably yes, decided by tests 1 and 2'." → ONE-PAGE says "Probably yes".
+**Verdict:** "'Nothing found so far forces Unreal' stands; 'yes, without Unreal' at 60, full size, on a wet night with twenty people near does not yet. The honest answer today is 'probably yes, decided by tests 1 and 2'. The case against Unreal is also weaker than written, since our own figures for his card at High were left out." → ONE-PAGE says "Probably yes"; the figures at High stand in WAYS and in part 6. (An earlier form of this file had left the last sentence out.)
 
 Checked and run again by the critic: the walkers' cost 0.60 ms (report 0.63); the walkers' report "is honest".
 
@@ -22,4 +22,8 @@ Missing: people who use the place, doors, chairs, counters. → row 57. Not an e
 
 ## Round three, 19:44 to 19:46 UTC
 
-**"Gaps still missing: none missing."** The second-thread result was run again in a copy and holds (15.4 to 6.0 ms, longest wait 21 ms), but the report had left out that the pictures themselves did not come faster here. → report, row 45 and WAYS say so. Also mended: which marks were missing in the processor table; Unreal's night figure is for a dry night, ours for a wet one, and how it was reckoned; row 58; the source of the Unreal dates; our own 33 to 54 weeks named on ONE-PAGE. This critic did not read the text again after these last changes.
+**"Gaps still missing: none missing."** The second-thread result was run again in a copy and holds (15.4 to 6.0 ms, longest wait 21 ms), but the report had left out that the pictures themselves did not come faster here. → report, row 45 and WAYS say so. Also mended: which marks were missing in the processor table; Unreal's night figure is for a dry night, ours for a wet one, and how it was reckoned; row 58; the source of the Unreal dates; our own 33 to 54 weeks named on ONE-PAGE.
+
+## Last look, 19:50 to 19:55 UTC
+
+**"None missing. Row 59 is a real gap that I had not named."** Found: the files behind the crowd figures had been written over at 19:46 by a quick check that ran while another sum kept all cores busy (15.4 and 3.7 ms where the report says 8.4 to 9.5 and 1.8 to 2.5). → both measured again with nothing else running, raw results filed beside the report. "Only a program of our own draws level" forgot the spare enlarger inside the browser. → GAPS, part 6 and WAYS. Twenty full people at night are 16 to 20 ms in Unreal, not 19. → mended. ONE-PAGE named our own program's speed without its price. → 36 to 61 weeks stand there. Checked and right: the sums of weeks and of the card, the MetaHuman quote, the licences, both enlargers in three.js, the Unreal dates. Nobody read the text again after that.

@@ -1,0 +1,11 @@
+Cloud processor (Xeon, 2.1 GHz), no graphics card, 27 December 2026, 19:54:39 to 19:54:54 UTC, nothing else running. Command: node crowd.mjs --here
+
+ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+| people | picture | drawing orders | processor ms | 95 of 100 under | card ms | people alone: processor, card |
+|---|---|---|---|---|---|---|
+| nobody | 96 x 40 | 1 | 0.2 | 0.4 | - | 0.00, - |
+| as today: 60 of 8 parts | 96 x 40 | 1441 | 11.3 | 25.6 | - | 11.10, - |
+| 60 of 2 parts | 96 x 40 | 361 | 5.5 | 22.9 | - | 5.30, - |
+| three levels: 4 of 8 parts, 16 of 2, 40 in one order | 96 x 40 | 196 | 2.5 | 4.7 | - | 2.30, - |
+
+PASS for the three levels: at most 3 ms on the processor and, with real hair and skin added later, room for 6 ms on the card.
