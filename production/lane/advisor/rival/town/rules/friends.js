@@ -1,0 +1,30 @@
+// Somebody worth being honest for. Four people could stand by him at the end, and whether one does is read off five things: he has
+// called on them three times; they hold one true thing out of his own mouth that could cost him; no lie of his stands between them that
+// they have found out; their door was not shut at the last; and they do not know of a death by his hand. To confide is a risk: whoever
+// talks may pass it on, and whoever minds the law is not the same afterwards.
+// Owns: friend.
+import { DAY } from './time.js';
+import { note, use, plan, put } from './record.js';
+import { where, alive, asleep } from './people.js';
+import { like, refuse, refuses } from './bonds.js';
+import * as M from './memory.js';
+import * as Me from './me.js';
+export const start = (W) => { W.friend = { told: {}, seen: {}, asked: {}, at: null }; };
+const his = (W, D) => Object.values(W.deeds).filter((x) => x.by === D.roles.me);
+// what lies on his mind that this one does not know: the heaviest first
+const onMind = (W, D, p) => his(W, D).filter((x) => x.sev >= 0.15 && W.now - x.m < 25 * DAY && x.on !== p && M.has(W, p, x.id)?.who !== 4 && !(W.friend.told[p] ?? []).includes(x.id)).sort((a, b) => b.sev - a.sev || b.m - a.m)[0] ?? null;
+const lied = (W, D, p) => (W.holds[p] ?? []).find((h) => { const x = W.deeds[h.d]; return h.lied && h.who === 4 && h.sure >= 0.5 && x.by === D.roles.me && !x.settled && W.now - h.m < 14 * DAY; }) ?? null;
+const killed = (W, D, p) => (W.holds[p] ?? []).find((h) => { const x = W.deeds[h.d]; return h.who === 4 && h.sure >= 0.75 && x.by === D.roles.me && x.sev >= 1; }) ?? null;
+// the five things, for one of the four; the first that fails is why he is not there
+export function stands(W, D, p) { const s = W.friend.seen[p] ?? 0, t = (W.friend.told[p] ?? []).length, why = !alive(W, p) ? 'dead' : where(W, D, p).kept ? 'away' : killed(W, D, p) ? 'killing' : lied(W, D, p) ? 'lie' : refuses(W, p) ? 'door' : s < D.n.close_calls ? 'seldom' : !t ? 'untold' : null; return { p, seen: s, told: t, why, d: (killed(W, D, p) ?? lied(W, D, p))?.d }; }
+export const close = (W, D) => { const l = D.roles.close.map((p) => stands(W, D, p)); W.friend.at = l.filter((q) => !q.why).sort((a, b) => (W.regard[b.p] ?? 0) - (W.regard[a.p] ?? 0) || (a.p < b.p ? -1 : 1))[0]?.p ?? null; return l; };
+export const WIRE = {
+  // he has sat with one of them; when there is something on his mind, it lies on his tongue
+  calledOn: (W, D, p, e) => { if (!D.roles.close.includes(p)) return; W.friend.seen[p] = (W.friend.seen[p] ?? 0) + 1; use(W, 'friends.seen'); if (W.regard[p] < 0.25 || W.friend.asked[p] > W.now - 9 * DAY || !(onMind(W, D, p)?.sev >= ((W.friend.told[p] ?? []).length >= 2 ? 0.6 : 0))) return; plan(W, W.now + 1, 'friends.tongue', { key: p, p, e }); },
+  confided: (W, D, p, d) => { if (D.roles.close.includes(p)) (W.friend.told[p] ??= []).push(d); },
+};
+export const RUN = { 'friends.tongue': (W, D, a) => { const p = a.p, x = onMind(W, D, p), t = D.people[p].temper; if (!x || W.ask || !W.me.where.at || Me.held(W) || where(W, D, p).at !== W.me.where.at || asleep(W, D, p)) return; W.friend.asked[p] = W.now; put(W, { kind: 'confide', who: p, at: W.me.where.at, a: { p, d: x.id, e: a.e }, opts: [{ id: 'tells the truth about it', f: { warm: 0.07, risk: 0.04 + 0.25 * x.sev * Math.max(0, t.law - 0.25) + 0.15 * x.sev * t.mouth, tag: 'open' } }, { id: 'says that it is nothing', f: { tag: 'plain' } }] }); } };
+export const ANSWER = { confide: (W, D, ask, o, b) => {
+  const { p, d, e: e0 } = ask.a, me = D.roles.me, x = W.deeds[d], t = D.people[p].temper; if (o.id !== 'tells the truth about it') { note(W, { r: 'friends.keeps', k: 'keeps.it.in', who: me, to: p, at: ask.at, n: { about: x.on ?? undefined }, b: [e0, b], v: 1 }); use(W, 'friends.keeps'); return; }
+  const e = note(W, { r: 'friends.confides', k: 'confides', who: me, to: p, at: ask.at, n: { deed: d }, knows: [d], b: [e0, x.e, b], v: 2 }); M.learn(W, D, p, { d, how: 'told', from: me, at: ask.at, sure: 0.95, who: 4, hop: 1, e }); (W.friend.told[p] ??= []).push(d); use(W, 'friends.confides'); Me.stay(W, 15, 'tells somebody the truth');
+  if (t.mouth < 0.7 || W.regard[p] >= 0.55) M.hush(W, p, d, e); else use(W, 'friends.risk'); const shock = x.sev * Math.max(0, t.law - 0.2) * 0.35 + (x.sev >= 1 ? 0.4 : 0); like(W, p, 0.08 - shock, e); if (x.sev >= 1 && W.regard[p] < 0.1) { refuse(W, p, W.now + 30 * DAY, e); use(W, 'friends.lost'); } } };

@@ -23,10 +23,11 @@ export const emptied = (W, place, pence) => { const k = `${place}|${dayOf(W.now)
 // every repeated way of making money teaches somebody: a better lock, less in the till, somebody sitting up
 export const teach = (W, on) => { const g = (W.guard[on] ??= { n: 0, m: 0 }); g.n++; g.m = W.now; use(W, 'things.learner'); return g.n; };
 export const guarded = (W, on) => { const g = W.guard[on]; return g ? Math.max(0, g.n - Math.floor((W.now - g.m) / (10 * DAY))) : 0; };
+export const broken = (W, place, m = W.now) => W.broken[place]?.until > m;
 export const breakIt = (W, place, what, days) => { W.broken[place] = { what, until: W.now + days * DAY, m: W.now }; use(W, 'things.broken'); }; export const mendIt = (W, place) => { delete W.broken[place]; };
 // what stays: every matter that ends leaves one thing changed in the town
 export const scar = (W, D, x) => { W.scars.push({ m: W.now, at: x.at ?? null, who: x.who ?? null, what: x.what, e: x.e }); use(W, 'things.scar'); };
-export const OFFERS = [(W, D) => { if (W.nextWord(W) - W.now < 50) return []; const l = {}; for (const t of held(W, D.roles.me)) { const b = buyer(D, t.what); if (t.owner !== b.p) (l[b.r] ??= { ...b, worth: 0 }).worth += t.worth; } return Object.values(l).filter((b) => isOpen(D, b.at, W.now + 20) && alive(W, b.p) && !refuses(W, b.p)).map((b) => ({ id: b.r === 'fence' ? 'sell to the fence' : 'sell to the ' + b.r, do: 'things.fence', a: { f: b.p, at: b.at }, f: { mins: 25, gain: Math.round(b.worth * 0.3), risk: 0.04, heat: 0.05, tag: 'fence' } })); }];
+export const OFFERS = [(W, D) => { if (W.nextWord(W) - W.now < 50) return []; const l = {}; for (const t of held(W, D.roles.me)) { const b = buyer(D, t.what); if (t.owner !== b.p) (l[b.r] ??= { ...b, worth: 0 }).worth += t.worth; } return Object.values(l).filter((b) => isOpen(D, b.at, W.now + 20) && alive(W, b.p) && !refuses(W, b.p) && !(W.holds[b.p] ?? []).some((h) => { const x = W.deeds[h.d]; return h.who === 4 && x.by === D.roles.me && x.on === b.p && x.sev >= 0.3 && W.now - x.m < 10 * DAY; })).map((b) => ({ id: b.r === 'fence' ? 'sell to the fence' : 'sell to the ' + b.r, do: 'things.fence', a: { f: b.p, at: b.at }, f: { mins: 25, gain: Math.round(b.worth * 0.3), risk: 0.04, heat: 0.05, tag: 'fence' } })); }];
 export const DO = { 'things.fence': (W, D, a, b) => Me.steps(W, [{ go: a.at }, { run: 'things.sold', a: { f: a.f, b } }]) };
 export const RUN = {
   // other people sell what they have taken, and to the same counter

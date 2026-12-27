@@ -19,7 +19,7 @@ export function start(W, D) {
 export const bookOpen = (W) => !!W.flags?.book_his || W.now > 3 * DAY + 720;
 export function first(W, D) {
   for (const [who, pence] of D.roles.debts) owe(W, { who, to: D.roles.me, what: 'money', pence, why: 'the debt book', from: 'row:number:debts' });
-  rentDue(W, D, 4); plan(W, 4 * DAY + 1050, 'firm.week', { key: 'week' });
+  rentDue(W, D, 4); plan(W, 4 * DAY + 1050, 'firm.week', { key: 'week' }); W.firm.cars[0].on = { day: 3, night: 6 }; plan(W, (Math.floor((W.now - 40) / 60) + 1) * 60 + 40, 'firm.clock', { key: 'clock' });
 }
 const fridays = (W) => { let d = dayOf(W.now) + 1; while (d % 7 !== 4) d++; return d; };
 // ---- the rent ----
@@ -38,7 +38,7 @@ function payRent(W, D, a, pence, by) {
 // a missed Friday: a word on Monday; two: a letter and a fortnight's notice on the flat; three: the flat is let. The office stays his.
 function ladder(W, D, e) {
   const n = W.firm.missed; use(W, 'firm.missedrent'); if (n === 1) plan(W, (dayOf(W.now) + 3) * DAY + 630, 'firm.agentsays', { key: 'rent', e });
-  if (n === 2) { const l = note(W, { r: 'firm.missedrent', k: 'letter', who: D.roles.rent_agent, to: D.roles.me, n: { letter: 'letter_notice_to_quit', about: 'a fortnight to quit the flat' }, b: [e], v: 2 }); W.firm.quit = W.now + 14 * DAY; promise(W, { at: W.firm.quit, what: 'the flat', who: D.roles.rent_agent, to: D.roles.me, place: D.roles.flat, from: l, run: 'firm.quit' }); W.tellHim?.(W, D, l); }
+  if (n === 2) { const l = note(W, { r: 'firm.missedrent', k: 'letter', who: D.roles.rent_agent, to: D.roles.me, n: { letter: 'letter_notice_to_quit', about: 'the agent gives him a fortnight to quit the flat' }, b: [e], v: 2 }); W.firm.quit = W.now + 14 * DAY; promise(W, { at: W.firm.quit, what: 'the flat', who: D.roles.rent_agent, to: D.roles.me, place: D.roles.flat, from: l, run: 'firm.quit' }); W.tellHim?.(W, D, l); }
 }
 // ---- the count: what the book will stand ----
 export function safe(W, D) {
@@ -75,13 +75,14 @@ const side = (W, D, p) => (p === D.roles.me || D.roles.firm.includes(p) || W.cre
 // ---- the day's takings, one car at a time ----
 export function settleDay(W, D) {
   const F = W.firm, wd = wday(W.now), w = weather(D, W.seed, W.now), base = ({ dry_overcast: 0.95, drizzle: 1.1, rain: 1.25 }[w] ?? 1) * (Me.held(W) && !W.lent ? 0.88 : 1), shut = W.hold?.licence?.until > W.now; let half = 0, rode = 0; if (Me.held(W) && !W.lent) note(W, { r: 'firm.held', k: 'runs.it', who: alive(W, D.roles.window) ? D.roles.window : D.roles.right_hand, to: D.roles.me, at: null, b: [W.log.findLast((e) => ['arrested', 'wakes', 'on.remand'].includes(e.k))?.id], v: 1 });
-  for (const c of F.cars) { if (c.his) continue; if (c.off > W.now) continue; const good = F.ranks[c.rank] >= 5 && c.rank !== D.roles.rank_home || W.name.rung >= 2 && F.ranks[c.rank] >= 5, wk = (good ? D.t['econ.car_week_takings_good_rank_pounds'] : D.t['econ.car_week_takings_dead_rank_pounds']) * P + (W.hold?.contract?.on ? D.t['econ.car_contract_extra_pounds'] * P : 0); const there = {}; for (const s of ['day', 'night']) if (c[s]) there[c[s]] = Math.max(there[c[s]] ?? 0, atWheel(W, D, c, s)); const on = [c.day, c.night].filter((p) => p && works(W, p) && there[p] > 0); for (const p in there) if (there[p] < 0.5) use(W, 'firm.away'); if (!on.length || shut) { c.idle = (c.idle ?? 0) + 1; continue; }
+  for (const c of F.cars) { if (c.his) continue; if (c.off > W.now) { c.on = null; continue; } const good = F.ranks[c.rank] >= 5 && c.rank !== D.roles.rank_home || W.name.rung >= 2 && F.ranks[c.rank] >= 5, wk = (good ? D.t['econ.car_week_takings_good_rank_pounds'] : D.t['econ.car_week_takings_dead_rank_pounds']) * P + (W.hold?.contract?.on ? D.t['econ.car_contract_extra_pounds'] * P : 0); const there = {}; for (const s of ['day', 'night']) if (c[s]) there[c[s]] = Math.max(there[c[s]] ?? 0, atWheel(W, D, c, s)); c.on = null; const on = [c.day, c.night].filter((p) => p && works(W, p) && there[p] > 0); for (const p in there) if (there[p] < 0.5) use(W, 'firm.away'); if (!on.length || shut) { c.idle = (c.idle ?? 0) + 1; continue; }
     const beside = F.cars.filter((q) => !q.his && q.rank === c.rank && q.off <= W.now).length, crowd = beside > 2 ? 2 / beside + 0.15 : 1, desk = F.desk && on.includes(c.night) ? 1.12 : 1; if (crowd < 1) use(W, 'firm.crowded'); if (desk > 1) use(W, 'firm.desk'); const take = Math.round((wk / 7) * base * crowd * desk * (W.cab.word ?? 1) * (0.75 + 0.5 * chance(W, `car|${c.id}|${dayOf(W.now)}`)) * (on.reduce((s, p) => s + there[p], 0) / Math.max(1, [c.day, c.night].filter(Boolean).length)) * (F.heatOn > W.now ? 0.75 : 1) / 10) * 10, mine = Math.round(take * D.t['econ.driver_share']), cost = Math.round((D.t['econ.car_costs_per_week_pounds'] * P) / 7) + F.tax; c.week = (c.week ?? 0) + mine; half += mine - cost; rode += take; F.since.drivers += take;
     move(W, { r: 'firm.takings', k: 'takings', who: on[0], to: D.roles.me, n: { car: c.id, takes: take, half: mine, cost, hours: Math.round(12 * on.reduce((s, p) => s + there[p], 0)) }, b: [`row:tune:econ.car_week_takings_dead_rank_pounds`, F.taxE], c: ['firm'], v: 0 }, [['town', 'tin', Math.max(0, mine - cost)], ...on.map((p) => ['town', 'p:' + p, Math.round(mine / on.length)])]); use(W, 'firm.takings'); if (good) use(W, 'firm.goodrank'); }
   const own = W.cab.took - (F.lastTook ?? 0); F.lastTook = W.cab.took; F.since.own += own; for (const c of F.cars) if (F.ranks[c.rank] < 5 || (c.rank !== D.roles.rank_home && F.ranks[c.rank] === undefined)) { F.ranks[c.rank] = (F.ranks[c.rank] ?? 0) + (c.off > W.now ? 0 : 1); if (F.ranks[c.rank] === 5) { note(W, { r: 'firm.rank', k: 'rank.won', who: D.roles.me, at: null, n: { place: c.rank }, b: [F.boardE], v: 2 }); use(W, 'firm.rank'); } }
   climb(W, D); dial(W, D); if (wd === 6) use(W, 'firm.sunday');
 }
 export const RUN = {
+  'firm.clock': (W, D) => { plan(W, W.now + 60, 'firm.clock', { key: 'clock' }); const x = minOf(W.now), s = x >= 360 && x < 1080 ? 'day' : 'night'; for (const c of W.firm.cars) { const p = c[s]; if (!p || !alive(W, p) || c.off > W.now) continue; const w = where(W, D, p); if ((w.at === c.rank && !w.kept) || /wheel|car one|night car/.test(w.act ?? '')) (c.on ??= { day: 0, night: 0 })[s]++; } },
   'firm.rent': (W, D, a) => {
     const due = rentOf(W, D) + arrears(W, D), here = W.me.where.at === D.roles.office && W.me.where.act !== 'asleep', agent = where(W, D, a.agent).at === D.roles.office, can = W.money.tin + W.money.pocket;
     if (!here || !agent) { const bk = where(W, D, D.roles.bookkeeper).at === D.roles.office && alive(W, D.roles.bookkeeper) ? D.roles.bookkeeper : D.roles.dispatcher; payRent(W, D, a, agent ? W.money.tin : Math.min(W.money.tin, due), bk); use(W, 'firm.rent.without'); return; }
@@ -112,17 +113,17 @@ export const DO = {
   'firm.arrears': (W, D, a, b) => Me.steps(W, [{ go: D.roles.agent }, { run: 'firm.arrears', a: { b } }]),
 };
 // a car more, a driver more
-export function addCar(W, D, c, e) { const id = ['car three', 'car four', 'car five', 'car six', 'car seven', 'car eight'].find((k) => !W.firm.cars.some((q) => q.id === k)) ?? 'car ' + (W.firm.cars.length + 1); W.firm.cars.push({ id, rank: D.roles.rank_home, off: 0, thin: 0, ...c, e }); W.firm.why = [e]; use(W, 'firm.car'); return id; }
+export function addCar(W, D, c, e) { const id = ['car three', 'car four', 'car five', 'car six', 'car seven', 'car eight'].find((k) => !W.firm.cars.some((q) => q.id === k)) ?? 'car ' + (W.firm.cars.length + 1); W.firm.cars.push({ id, rank: D.roles.rank_home, off: 0, thin: 0, m: W.now, ...c, e }); W.firm.why = [e]; use(W, 'firm.car'); return id; }
 export const drives = (W, p) => W.firm.cars.find((q) => q.day === p || q.night === p) ?? null;
 // the hours at the wheel: six to six by day, six to six by night, at the rank the board gives the car
 const SHIFT = { day: { as: 'wheel', a: 360, b: 1080 }, night: { as: 'wheel', a: 1080, b: 360 } };
 const shift = (W, D, c) => { for (const s of ['day', 'night']) if (c[s] && !(c[s] === D.roles[s + '_driver'] && c.rank === D.roles.rank_home && !W.duty[c[s]])) duty(W, D, c[s], { ...SHIFT[s], at: c.rank }); };
 export function seat(W, D, p, e) { const own = drives(W, p); if (own) return own.id; const c = W.firm.cars.find((q) => !q.his && !q.day) ?? W.firm.cars.find((q) => !q.his && !q.night); if (!c) return null; if (!c.day) c.day = p; else c.night = p; c.thin = 0; W.leavesPost?.(W, D, p, e); shift(W, D, c); use(W, 'firm.driver'); return c.id; }
 export const setRank = (W, D, c, rank) => { c.rank = rank; shift(W, D, c); };
-// how much of his twelve hours a driver was really at the wheel, out of the record of where he was
-export function atWheel(W, D, c, s) { const p = c[s], d0 = dayOf(W.now - 60) * DAY, h = s === 'day' ? [6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17] : [0, 1, 2, 3, 4, 5, 18, 19, 20, 21, 22, 23]; let n = 0, k = 0; for (const x of h) { const m = d0 + x * 60 + 40; if (m > W.now) continue; k++; const w = where(W, D, p, m); if (w.at === c.rank && !w.kept || /wheel|car one|night car/.test(w.act ?? '')) n++; } return k ? n / k : 0; }
+// how much of his twelve hours a driver was really at the wheel: somebody looks at twenty to every hour (firm.clock)
+export const atWheel = (W, D, c, s) => Math.min(1, (c.on?.[s] ?? 0) / (s === 'day' ? 11 : 12));
 export const unseat = (W, p) => { for (const c of W.firm.cars) { if (c.day === p) c.day = null; if (c.night === p) c.night = null; } if (onDuty(W, p)?.as === 'wheel') duty(W, null, p, null); }; export const empty = (W) => W.firm.cars.some((c) => !c.his && (!c.day || !c.night) && !(c.day || c.night)) || W.firm.cars.some((c) => !c.his && !c.day);
-export const loseCar = (W, D, id, e) => { W.firm.cars = W.firm.cars.filter((c) => c.id !== id || c.his); use(W, 'firm.carlost'); void e; };
+export const loseCar = (W, D, id, e) => { const c0 = W.firm.cars.find((c) => c.id === id && !c.his); if (c0) for (const p of [c0.day, c0.night]) if (p) unseat(W, p); W.firm.cars = W.firm.cars.filter((c) => c.id !== id || c.his); use(W, 'firm.carlost'); void e; };
 // what one more car would bring him in a week, after half, fuel and the licence, on the best rank he may use
 export const oneMore = (W, D) => { const good = D.roles.ranks.some((r) => r !== D.roles.rank_home && W.firm.ranks[r] >= 5 && W.firm.cars.filter((c) => c.rank === r).length < 2); return Math.round(((good ? D.t['econ.car_week_takings_good_rank_pounds'] : D.t['econ.car_week_takings_dead_rank_pounds']) * D.t['econ.driver_share'] - D.t['econ.car_costs_per_week_pounds'] + (W.hold?.contract?.on ? D.t['econ.car_contract_extra_pounds'] / 2 : 0)) * P); };
 export const setFirm = (W, k, v) => { W.firm[k] = v; }; export const setCar = (W, id, k, v) => { const c = W.firm.cars.find((q) => q.id === id); if (c) c[k] = v; };

@@ -24,7 +24,7 @@
     { "id": "base", "aim": "base", "when": "night", "how": "break", "ways": ["bar", "back"], "mins": 20, "sev": 0.6, "lvl": 2, "quiet": 0.7, "gain": { "thing": "cases with another firm's mark", "worth": [15000, 40000] }, "want": "blood", "rung": 2, "every": 9, "load": true },
     { "id": "lead", "aim": "store", "only": ["chapel", "ruin"], "when": "night", "how": "break", "ways": ["roof"], "mins": 45, "sev": 0.5, "lvl": 2, "quiet": 0.7, "gain": { "thing": "sheet lead", "worth": [4000, 9000] }, "want": "thing", "every": 14, "load": true },
     { "id": "plant", "aim": "person", "when": "crowd", "how": "slip", "mins": 5, "sev": 0.4, "lvl": 2, "quiet": 0.75, "uses": "hot", "want": "blood", "spite": true, "rung": 2, "every": 9 },
-    { "id": "shooting", "aim": "person", "when": "any", "how": "shoot", "mins": 2, "sev": 0.95, "lvl": 3, "open": true, "arm": "gun", "want": "blood", "spite": true, "rung": 3, "every": 20, "fear": 0.7 },
+    { "id": "shooting", "aim": "person", "when": "any", "how": "shoot", "mins": 2, "sev": 0.95, "lvl": 3, "open": true, "arm": "gun", "want": "blood", "spite": true, "rung": 2, "every": 20, "fear": 0.7 },
     { "id": "runover", "aim": "person", "when": "never", "how": "drive", "mins": 1, "sev": 0.6, "lvl": 3, "open": true, "named_by_car": true, "want": "money", "every": 1 },
     { "id": "killing", "aim": "person", "when": "never", "how": "fight", "mins": 1, "sev": 1, "lvl": 3, "open": true, "want": "blood", "every": 1, "fear": 0.6 },
     { "id": "struckofficer", "aim": "person", "when": "never", "how": "fight", "mins": 2, "sev": 0.85, "lvl": 3, "open": true, "want": "law", "every": 1 }

@@ -268,6 +268,11 @@
    "why": "chosen: nobody makes an appointment over less than twenty pounds"
   },
   {
+   "key": "close_calls",
+   "value": 3,
+   "why": "BLUEPRINT-03 3.2.5 and RT2-04: called on at least three times, one true confidence, no lie unforgiven, no shut door, no killing known"
+  },
+  {
    "key": "week_money",
    "value": { "principal": 18000, "firm": 11000, "regular": 14000, "minor": 13000, "rival_man": 15000, "officer": 23000, "head": 60000, "shop": 0.2, "saved": 14 },
    "why": "chosen, not measured: a week's money in 1990 for a labourer, a clerk, a constable; a shopkeeper keeps a fifth of the till; whoever is careful has put by up to fourteen weeks of it"

@@ -11,7 +11,8 @@ export const start = (W) => { W.deeds = {}; W.holds = {}; W.fresh = []; W.traces
 export const has = (W, p, d) => (W.holds[p] ?? []).find((h) => h.d === d);
 export const about = (W, D, p, who, least = 0) => (W.holds[p] ?? []).filter((h) => h.who >= least && W.deeds[h.d].by === who);
 // a deed enters the world: what, by whom, on whom, where, how grave (0 to 1) and which entry it is
-export function deed(W, x) { let id = `${x.k}.${x.by}.${x.on ?? x.at}.${Math.round(W.now)}`; while (W.deeds[id]) id += "'"; W.deeds[id] = { id, k: x.k, by: x.by, on: x.on ?? null, at: x.at, m: W.now, sev: x.sev, lvl: x.lvl ?? 1, e: x.e, men: x.men ?? [], loss: x.loss ?? 0, thing: x.thing ?? null, manner: x.manner ?? 1, wash: 0, kind: x.kind ?? null, ...(x.took ? { took: x.took } : {}) }; return id; }
+export const nameOf = (W, k, by, on, at) => { let id = `${k}.${by}.${on ?? at}.${Math.round(W.now)}`; while (W.deeds[id]) id += "'"; return id; };
+export function deed(W, x) { const id = nameOf(W, x.k, x.by, x.on, x.at); W.deeds[id] = { id, k: x.k, by: x.by, on: x.on ?? null, at: x.at, m: W.now, sev: x.sev, lvl: x.lvl ?? 1, e: x.e, men: x.men ?? [], loss: x.loss ?? 0, thing: x.thing ?? null, manner: x.manner ?? 1, wash: 0, kind: x.kind ?? null, ...(x.took ? { took: x.took } : {}) }; return id; }
 const KEEP = ['d', 'how', 'from', 'at', 'm', 'sure', 'who', 'hop'];
 // a person comes to hold something, or to hold it better. What he had before stays as the way he came to it.
 export function learn(W, D, p, h) {
@@ -45,12 +46,12 @@ export function perceive(W, D, id, o = {}) {
 }
 // whoever owns what was taken goes to look after his things sooner or later, and finds them gone
 const missed = (W, D, id, day) => { const x = W.deeds[id]; if (x?.on && D.people[x.on] && x.loss > 0 && x.at) plan(W, (dayOf(W.now) + day) * DAY + 510 + Math.round(chance(W, `missed|${id}|${day}`) * 240), 'memory.goes', { key: id, d: id, n: day }); };
-const gone = (W, D, p, d) => { const x = W.deeds[d], e = note(W, { r: 'memory.missed', k: 'found', who: p, at: x.at, n: { deed: d, own: true }, b: [x.e], v: 1 }); use(W, 'memory.missed'); learn(W, D, p, { d, how: 'found', from: p, at: x.at, sure: 0.7, who: x.mark ? 2 : 0, e }); };
+const gone = (W, D, p, d) => { const x = W.deeds[d], e = note(W, { r: 'memory.missed', k: 'found', who: p, at: x.at, n: { deed: d, own: true }, c: ['d:' + d], b: [x.e], v: 1 }); use(W, 'memory.missed'); learn(W, D, p, { d, how: 'found', from: p, at: x.at, sure: 0.7, who: x.mark ? 2 : 0, e }); };
 export const RUN = { 'memory.goes': (W, D, a) => { const x = W.deeds[a.d], p = x?.on; if (!x || !alive(W, p) || has(W, p, a.d) || a.n > 5) return; const w = where(W, D, p); if (w.at === x.at) { gone(W, D, p, a.d); return; } const arr = w.kept || D.place[x.at].off ? null : send(W, D, p, x.at, W.now + 10, 12, 'sees to what is his', 300); if (arr == null) { plan(W, W.now + DAY, 'memory.goes', { ...a, key: a.d, n: a.n + 1 }); return; } plan(W, arr + 3, 'memory.missed', { key: a.d, d: a.d }); },
   'memory.missed': (W, D, a) => { const x = W.deeds[a.d]; if (x && alive(W, x.on) && where(W, D, x.on).at === x.at && !has(W, x.on, a.d)) gone(W, D, x.on, a.d); },
   'memory.street': (W, D, a) => { const x = W.deeds[a.d]; if (!x) return; let best = null, bd = 1e9; for (const p of D.ids) { const w = where(W, D, p); if (!w.at || p === x.by || x.men.includes(p) || asleep(W, D, p) || has(W, p, a.d) || !alive(W, p)) continue; const d = metres(D, w.at, x.at) * (D.roles.officers.includes(p) ? 0.5 : 1); if (d < bd) { bd = d; best = p; } } if (best && bd <= 160) { const e = note(W, { r: 'memory.street', k: 'street.tells', to: best, at: where(W, D, best).at, n: { deed: a.d }, c: ['p:' + best], b: [x.e], v: 0 }); learn(W, D, best, { d: a.d, how: 'told', from: 'street', at: where(W, D, best).at, sure: a.sure, who: a.who === 3 && x.by === D.roles.me && W.name?.rung >= 2 ? 4 : a.who, hop: 1, e }); } },
-  // an unseen deed is found by whoever's round brings him there next
-  'memory.find': (W, D, a) => { const x = W.deeds[a.d], t = W.traces[a.d]; if (!x || !t || t.done) return; const w = where(W, D, a.who); if (w.at !== x.at || !alive(W, a.who)) { trace(W, D, a.d); return; } t.done = W.now; const e = note(W, { r: 'memory.find', k: 'found', who: a.who, at: x.at, n: { deed: a.d }, b: [x.e], v: 1 }); learn(W, D, a.who, { d: a.d, how: 'found', from: a.who, at: x.at, sure: 0.6, who: x.mark ? 2 : 0, e }); if (x.on === D.roles.me) W.harmTold?.(W, D, a.who, a.d, e); use(W, 'memory.find'); },
+  // an unseen deed is found by whoever is there next with his eyes open; it is looked at every quarter of an hour, for three days
+  'memory.find': (W, D, a) => { const x = W.deeds[a.d], t = W.traces[a.d]; if (!x || !t || t.done) return; a = { ...a, who: finder(W, D, x) }; if (!a.who) { if (W.now < t.m + 3 * DAY) plan(W, W.now + 15, 'memory.find', { key: a.d, d: a.d }); return; } t.done = W.now; const e = note(W, { r: 'memory.find', k: 'found', who: a.who, at: x.at, n: { deed: a.d }, c: ['d:' + a.d], b: [x.e], v: 1 }); learn(W, D, a.who, { d: a.d, how: 'found', from: a.who, at: x.at, sure: 0.6, who: x.mark ? 2 : 0, e }); if (x.on === D.roles.me) W.harmTold?.(W, D, a.who, a.d, e); use(W, 'memory.find'); },
   'memory.talk': (W, D) => { talk(W, D); plan(W, W.now + 30, 'memory.talk', { key: 'talk' }); } };
 export const untrace = (W, id) => { if (W.traces[id]) W.traces[id].done = W.now; };
 // marks a deed carries, set by whoever finds them out, written only here
@@ -59,7 +60,9 @@ export const heardOf = (W, d, p) => { W.heardTalk[`${d}|${p}`] = W.now; };
 export const markHold = (W, p, d, k, v) => { const h = has(W, p, d); if (h) h[k] = v; };
 // whom a person holds to blame: the hand that did it, or the man who sent it when they know whose man it was
 export const blames = (W, D, p, x) => (x.sent && x.by !== x.sent && (W.knows[p] || (D.people[p] && level(D, p) === 1)) && W.hisMan?.(W, D, x.by) ? x.sent : x.by);
-function trace(W, D, id) { const x = W.deeds[id], p0 = D.place[x.at]; if (!p0) return; for (let t = W.now + 5; t < W.now + 3 * DAY; t += 15) { for (const p of [x.on, ...D.ids]) { if (!p || p === x.by || x.men.includes(p) || !D.people[p] || p === D.roles.me) continue; const w = where(W, D, p, t); if (w.at === x.at && !w.kept && alive(W, p) && !(asleep(W, D, p, t) && isDark(D, t) && t < W.now + 60)) { W.traces[id] = { who: p, at: t }; plan(W, t, 'memory.find', { key: id, d: id, who: p }); return; } } } }
+function trace(W, D, id) { const x = W.deeds[id]; if (!D.place[x.at]) return; W.traces[id] = { m: W.now }; plan(W, W.now + 5, 'memory.find', { key: id, d: id }); }
+// who stands there now with his eyes open: the one it was done to before anybody else
+const finder = (W, D, x) => [x.on, ...D.ids].find((p) => { if (!p || p === x.by || x.men.includes(p) || !D.people[p] || p === D.roles.me || !alive(W, p)) return false; const w = where(W, D, p); return w.at === x.at && !w.kept && !asleep(W, D, p); }) ?? null;
 // how long the town still talks of a kind of deed, in days
 export const cools = (D, x) => (x.sev >= 1 ? 999 : x.sev >= 0.7 ? 7 : x.lvl >= 2 ? D.t['cool.break_in_game_days'] : x.sev >= 0.4 ? D.t['cool.lift_game_days'] : D.t['cool.scuffle_game_days']);
 const FEAR = 0.5;
