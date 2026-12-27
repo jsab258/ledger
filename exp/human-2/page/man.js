@@ -1,7 +1,7 @@
 // The whole man: clothes, hands, boots, head, crate, on the quay. One set of clothes a movement; only one movement is worn at a time.
 import * as THREE from './three.module.min.js'; import { readBox } from './lib.js'; import { Garment, open } from './cloth.js'; import { Stage } from './stage.js'; import { picture } from './pics.js'; import * as G from './glsl.js'; import { Place, Seat } from './place.js'; import { Limbs } from './limbs.js'; import { Head } from './head.js';
 const u = v => ({ value: v });
-export const LOOK = { 'low-sun': { exposure: 2.15, contrast: 1.07, saturation: 1., white: [.85, 1, 1.29] }, 'grey-shade': { exposure: 2.2, contrast: 1.13, saturation: .84, white: [1.02, 1, .96] }, 'street-lamp': { exposure: 5.6, contrast: 1.05, saturation: 1., fill: 2.2 } };
+export const LOOK = { 'low-sun': { exposure: 2.15, contrast: 1.07, saturation: 1., white: [.85, 1, 1.29], grain: .008 }, 'grey-shade': { exposure: 2.2, contrast: 1.13, saturation: .84, white: [1.02, 1, .96], grain: .009 }, 'street-lamp': { exposure: 5.6, contrast: 1.05, saturation: 1., fill: 2.2, grain: .013 } };
 // where on the quay he does it (metres, and a turn in degrees); under the lamp he stands so that it falls on his back
 export const SHIFT = { walk: [-.08, -.10], stand: [-.28, .05], reach: [.27, -.05], sit: [-.17, .13], 'street-lamp walk': [-.95, .55], 'street-lamp stand': [-.10, .22, 241.7], 'street-lamp reach': [-.23, .70, 247] };
 export const CLOTHES = { jacket: { tiles: ['wool.png', 'yoke.png'], size: [.08, .07], fuzz: .16, nap: .8, grain: .5, fold: .8 }, trousers: { tiles: ['drill.png', 'yoke.png'], size: [.07, .07], fuzz: .05, nap: .7, grain: .5, fold: .5 } };
