@@ -1,17 +1,16 @@
 {
  "shape": 2,
- "updated": "2026-12-27T13:07+01:00",
+ "updated": "2026-12-27T13:16+01:00",
  "headline": "The experiments come first. When they are done, the plan is thought through again with what they have shown. The night can be played meanwhile.",
  "jobs": [
   {
    "where": "cloud",
-   "state": "paused",
+   "state": "running",
    "steps": [],
    "name": "The man's clothes",
    "what": "The docker's jacket, trousers and boots on the same man, with recorded folds.",
    "at": "2026-12-26T12:51",
-   "news": "10:56: all saved. The jacket won every round against our jacket so far; moving in daylight and from very near, the judges still see a computer's work.",
-   "wait": "your go after 13:10: the five hours ran out just before 11:00, a few minutes from its end"
+   "news": "13:16: goes on, close to its end."
   },
   {
    "where": "mac",
@@ -25,13 +24,13 @@
   },
   {
    "where": "cloud",
-   "state": "waiting",
+   "state": "running",
    "steps": [],
    "name": "Without Unreal",
    "what": "Can we match Unreal without it, and what is missing. Eight hours at most.",
-   "slot": "1",
-   "wait": "Sunday 13:10, when the five hours begin anew",
-   "fit": "Before office and cab: it may change how rooms and light are made."
+   "fit": "Before office and cab: it may change how rooms and light are made.",
+   "at": "2026-12-27T13:15",
+   "news": "13:16: started, eight hours at most."
   },
   {
    "where": "cloud",
@@ -39,7 +38,7 @@
    "steps": [],
    "name": "Lips that move with speech",
    "what": "For recorded and live voices, on the new man.",
-   "slot": "2",
+   "slot": "1",
    "wait": "Thursday 31 December, after the reset",
    "fit": "So that you have room on that account until then. Before Rita, so that she gets them too."
   },
@@ -49,7 +48,7 @@
    "steps": [],
    "name": "Rita",
    "what": "A second, very different person. Out of it come a builder that makes a person from a sheet, and a skill that says how.",
-   "slot": "3",
+   "slot": "2",
    "wait": "after the lips",
    "fit": "She shows what in the way is general and what was only him."
   },
@@ -59,7 +58,7 @@
    "steps": [],
    "name": "Mandy, 24",
    "what": "Rita's clerk: the first young face, dressed for a Friday night in 1990. A fresh session makes her with nothing but the builder and the skill.",
-   "slot": "4",
+   "slot": "3",
    "wait": "after Rita",
    "fit": "The proof that it can be repeated, and the true hours for each further person."
   },
@@ -69,7 +68,7 @@
    "steps": [],
    "name": "Mickey's office",
    "what": "One room at the best quality we can reach.",
-   "slot": "5",
+   "slot": "4",
    "wait": "after Mandy",
    "fit": "After the light and the small things."
   },
@@ -79,7 +78,7 @@
    "steps": [],
    "name": "The cab",
    "what": "One car at the best quality we can reach.",
-   "slot": "6",
+   "slot": "5",
    "wait": "after the office",
    "fit": "Last: nothing else waits for it."
   },
