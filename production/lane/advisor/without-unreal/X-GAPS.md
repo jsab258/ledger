@@ -220,7 +220,7 @@ RezAIT00, https://x.com/RezAIT00/status/2136837820169773061 (26 Dec), code https
 5. **Live talk in a Madrid street** (PhotoGarrido, https://x.com/PhotoGarrido/status/2136924805639151618 , 26 Dec): very early; a small local model was too slow on his machine, so he pays now and has capped it at 2 dollars a day. We are further.
 6. **Bodies that come apart** (Osmg900, https://x.com/Osmg900/status/2136879709401313626 , 26 Dec; s&box, 120 pictures a second by his word, machine not named): not our tone and another engine. Our guns need how a man hit moves, not this.
 
-## Added 27 December, 01:35: movement, a round of its own on X (six searches, posts from 15 November on; his question of 01:24)
+## Added 27 December, 01:27: movement, a round of its own on X (six searches, posts from 15 November on; his question of 01:24)
 
 1. **MotionBricks fills the gap between two clips.** Atomic0111, https://x.com/Atomic0111/status/2132008759522447574 (13 Dec): two key poses and two Mixamo clips, the model makes everything in between, on the processor, in Blender. By his own words weak at complicated poses, good at the seams. We had tried it only as a maker of whole movements, never for seams, and seams are our weak spot. His add-on is not needed, the model is NVIDIA's (https://huggingface.co/nvidia/motionbricks ).
 2. **A learned walk in the browser, to try by hand:** https://motionsynth.sweriko.com (three.js, WebGPU; code https://github.com/sweriko/ai4anim-webgpu , README read, not run; seen through https://x.com/_thegb_/status/2136243347098312911 , 25 Dec). It is Meta's and Starke's neural motion matching: one net walks, turns and stops a man live. Not for a game that is sold; the way may be learned from it, with our own clips.
