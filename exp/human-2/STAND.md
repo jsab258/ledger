@@ -85,6 +85,15 @@ Started 26 December 2026, 11:51 UTC. Limit: 14 hours of work (a usage limit stop
 - Rounder valleys (`uQ` in `page/cloth.js`), folds from afar half as strong as in round 6.
 - Buttons catch the sky. Shorter fibres along the outline.
 
+## Round 7 (08:47 to 08:49 UTC, two fresh helpers, told nothing; broken off after the stills because the cloth was changed at once)
+- Stills: 20 of 20 told right, both (78 to 91 percent on ours). Named most: cloth too smooth to show a weave, stepped edges of the sun's shadow, buttons that sit on the cloth without any pull, one even grain over everything, no fraying or dirt in particular places.
+
+## After round 7 (ninth pass)
+- The coarse twill of the wool shows at one metre and follows every fold; no two yarns took the dye alike (`felt` in `build/paint.py`).
+- A hazy low sun: the edge of its shadow is ten times softer (`uShK` in `page/stage.js`), so the net no longer shows in it.
+- Cloth drawn in and pulled sideways at the buttons, loose threads at worn edges, a few old splashes.
+- Inside its edges the jacket is faced with its own wool (`li` in `page/glsl.js`); before, a light lining peeped through as a dotted line.
+
 ## Commands
 - Everything from nothing: `bash build.sh /some/folder/outside/git` (about three hours on four slow cores); the finished page is then in `<folder>/site`.
 - One part again, in `build/` with `HUMAN_WORK`, `HUMAN_OUT` and `PYTHONPATH` set as in `build.sh`: `python sim.py jacket walk` (cloth), `python cook.py jacket walk` (packing), `python paint.py tiles jacket trousers` (surfaces), `python lights.py low-sun` (light), `python web.py <folder>/site` (page).
