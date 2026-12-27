@@ -213,3 +213,7 @@ The Meridian page (production/lane/advisor/meridian/tracker.json) is his list of
 ## The experiments come before the plan (his word, 27 December 2026, 00:19)
 
 "The one shots and experiments etc we defined today take precedence over the old Plan. But among them, they should be planned properly. When theyre done we can reassess whats still pending in the Plan and rethink and replan it." So until they are done nothing of the old plan is started or put on a list beside them; the advisor orders them among each other by what stands on what, and changes nothing he has decided when he only asks a question.
+
+## Judges: two rounds, then stop (measured 27 December 2026)
+
+The man without MetaHuman had sixteen rounds of two fresh judges. The averages of the first five rounds and the last five are the same (low sun 70, front 68, near 66); only the side view gained (60 to 67). Films, pictures and waiting for them took 4.2 of 14.1 hours. So an order names two rounds, a new way in between if a fault stays, and an end. Whole account: branch exp/human-1, exp/human-1/HOW.md.
