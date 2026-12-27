@@ -232,3 +232,8 @@ Not found: anybody who shows natural walking in a three.js game of his own made 
 ## Added 27 December, 09:58: our own man, measured
 
 Branch exp/human-1 (HOW.md, REPORT.md, pictures): a head and shoulders in three.js, skin and 94,000 hairs grown by code, 26 MB. In still pictures all 32 fresh judges put him ahead of our MetaHuman in Unreal (last round 63 to 76 against 34 to 39). On the owner's PC (RX 6700) he takes 10 ms a picture, speaking, from very near; window size not known; no work on speed yet. Not solved: speaking, long or curled hair, dark skin, body and hands. Branch exp/human-2: his jacket with recorded folds. Both belong into GAPS.md as our number today.
+
+## 27 December, 13:08, by the advisor: results of our own since the last entry
+- Clothes (branch exp/human-2, REPORT.md): folds worked out beforehand and played back by the graphics chip, 38,700 triangles, 3 thousandths of a second a picture; live cloth 25. Ahead of our earlier jacket in every blind round; moving in daylight and at one metre still told from real every time. Another garment about 5 hours, the same clothes on another body about 3, another movement half an hour.
+- Bodies: Meta's MHR for men; MakeHuman (CC0) for women, because it has sliders for each measure of a woman's figure (production/lane/advisor/mandy-1). Open: one skeleton for all.
+- The town as rules (branch pc2/rival-1, REPORT.md): 119 people, seven weeks in two seconds in plain JavaScript, a save of 1.4 MB. So nothing of the simulation asks for Unreal.

@@ -1,17 +1,8 @@
 {
  "shape": 2,
- "updated": "2026-12-27T12:49+01:00",
+ "updated": "2026-12-27T13:07+01:00",
  "headline": "The experiments come first. When they are done, the plan is thought through again with what they have shown. The night can be played meanwhile.",
  "jobs": [
-  {
-   "where": "pc",
-   "state": "running",
-   "steps": [],
-   "name": "Room on drive C",
-   "what": "Measures the whole drive, deletes our own dead films, copies and models, and adds a small daily size check.",
-   "at": "2026-12-27T12:26",
-   "news": "12:24: 23.6 GB free at the start."
-  },
   {
    "where": "cloud",
    "state": "paused",
@@ -21,6 +12,16 @@
    "at": "2026-12-26T12:51",
    "news": "10:56: all saved. The jacket won every round against our jacket so far; moving in daylight and from very near, the judges still see a computer's work.",
    "wait": "your go after 13:10: the five hours ran out just before 11:00, a few minutes from its end"
+  },
+  {
+   "where": "mac",
+   "state": "running",
+   "steps": [],
+   "name": "The town, second round",
+   "what": "Fewer and bigger crimes, a law that finishes, a story for an honest Frank, somebody to lose, endings that depend on how he was played.",
+   "fit": "Mends what its own report calls dull, before anybody writes the lines.",
+   "at": "2026-12-27T12:55",
+   "news": "12:55: started."
   },
   {
    "where": "cloud",
@@ -86,19 +87,9 @@
    "where": "mac",
    "state": "waiting",
    "steps": [],
-   "name": "The town, second round",
-   "what": "Fewer and bigger crimes, a law that finishes, a story for an honest Frank, somebody to lose, endings that depend on how he was played.",
-   "slot": "1",
-   "wait": "your start on the Mac; ends Monday 19:30",
-   "fit": "Mends what its own report calls dull, before anybody writes the lines."
-  },
-  {
-   "where": "mac",
-   "state": "waiting",
-   "steps": [],
    "name": "Ordinary days",
    "what": "600 to 800 everyday lines for 17 people.",
-   "slot": "2",
+   "slot": "1",
    "wait": "after the second round of the town"
   },
   {
@@ -238,6 +229,15 @@
    "name": "Same picture, faster",
    "what": "Runs that make the game quicker and leave the picture as it is.",
    "wait": "once you like a look"
+  },
+  {
+   "where": "pc",
+   "state": "done",
+   "steps": [],
+   "name": "Room on drive C",
+   "what": "Measures the whole drive, deletes our own dead films, copies and models, and adds a small daily size check.",
+   "at": "2026-12-27T12:50",
+   "news": "142 GB of our own leftovers deleted, 165 GB free. The size is now measured every day."
   },
   {
    "where": "mac",
