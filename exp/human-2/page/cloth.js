@@ -33,7 +33,7 @@ export class Garment {
       const late = c.late = new Float32Array(n * 2); let a = 0, b = 0; for (let i = -n; i < n; i++) { const f = (i + n) % n, g = (f + 1) % n; let d = c.go[g * 3] - c.go[f * 3]; d -= 2 * Math.PI * Math.round(d / 2 / Math.PI); if (g === 0) d = 0; a += (fwd(f, L) - fwd(f, R) - a) * .24; b += (d * 30 - b) * .20; if (i >= 0) { late[f * 2] = a; late[f * 2 + 1] = b; } }
     }
     const f = ((t * 30) % c.n + c.n) % c.n, a = Math.floor(f), b = (a + 1) % c.n, s = f - a, g = k => c.late[a * 2 + k] * (1 - s) + c.late[b * 2 + k] * s, v = (c.late[b * 2] - c.late[a * 2]) * 30, leg = g(0), turn = Math.max(-1.6, Math.min(1.6, g(1))), U = this.p1.m.uniforms;
-    U.uHang.value.set(.027 * leg, .0040 * v, -.016 * (Math.abs(leg) - .25), -.07 * leg - .10 * turn); U.uWave.value.set(.005 + .009 * Math.abs(leg), 2.6 * leg + 1.2 * turn, 0, much);
+    U.uHang.value.set(.027 * leg, .0040 * v, -.016 * (Math.abs(leg) - .25), -.07 * leg - .10 * turn); U.uWave.value.set(.005 + .009 * Math.abs(leg), 2.6 * leg + 1.2 * turn, Math.abs(leg), much);
   }
   // heavy cloth in a recording swings a little less than the eye expects: how far it stands from its own middle position in this movement, times `more`, is added again
   lively(c, t, k) {

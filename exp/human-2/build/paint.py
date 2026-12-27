@@ -79,10 +79,10 @@ def fluff(S, mm, rng, where, thick, much=1.):
     """what wool catches in years: mostly specks one hardly sees, now and then a thread or a hair; every size and strength once, heaped where it rubs"""
     out = np.zeros((S, S), np.float32); p = np.clip(where * thick, 0, None).ravel(); p = p / p.sum(); o = 16
     for i in range(int(330 * much)):
-        L = float(np.clip(.7 * rng.pareto(1.25) + .5, .5, 34)); q = rng.choice(len(p), p=p) if i % 3 else rng.choice(np.flatnonzero(where.ravel())); y, x = divmod(int(q), S); n = max(int(L / 1.6) + 2, 2); a = rng.uniform(0, 2 * np.pi); bend = rng.normal(0, rng.choice([.05, .25, .8]), n).cumsum() * .5; st = L / mm / n; X = x + np.cumsum(np.cos(a + bend)) * st; Y = y + np.cumsum(np.sin(a + bend)) * st
+        L = float(np.clip(.7 * rng.pareto(1.35) + .5, .5, 19)); q = rng.choice(len(p), p=p) if i % 3 else rng.choice(np.flatnonzero(where.ravel())); y, x = divmod(int(q), S); n = max(int(L / 1.6) + 2, 2); a = rng.uniform(0, 2 * np.pi); bend = rng.normal(0, rng.choice([.3, .6, 1.0]), n).cumsum() * .5; st = L / mm / n; X = x + np.cumsum(np.cos(a + bend)) * st; Y = y + np.cumsum(np.sin(a + bend)) * st
         m = np.zeros((S, S), np.uint8) if L > 12 else None; pts = np.round(np.stack([X, Y], 1) * o).astype(np.int32).reshape(-1, 1, 2); x0, y0 = int(X.min()) - 3, int(Y.min()) - 3; w, h = int(X.max()) - x0 + 4, int(Y.max()) - y0 + 4
         if x0 < 0 or y0 < 0 or x0 + w > S or y0 + h > S: continue
-        c = np.zeros((h * 4, w * 4), np.uint8); cv2.polylines(c, [np.round((np.stack([X - x0, Y - y0], 1) * 4) * o).astype(np.int32).reshape(-1, 1, 2)], False, 255, max(1, int(round(rng.uniform(.10, .45) / mm * 4))), cv2.LINE_AA, 4); c = cv2.resize(c, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255 * float(np.clip(rng.lognormal(-1.0, .85), .06, 1.5)); out[y0:y0 + h, x0:x0 + w] = np.maximum(out[y0:y0 + h, x0:x0 + w], c)
+        c = np.zeros((h * 4, w * 4), np.uint8); cv2.polylines(c, [np.round((np.stack([X - x0, Y - y0], 1) * 4) * o).astype(np.int32).reshape(-1, 1, 2)], False, 255, max(1, int(round(rng.uniform(.10, .45) / mm * 4))), cv2.LINE_AA, 4); c = cv2.resize(c, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255 * float(np.clip(rng.lognormal(-1.0, .85), .06, 1.5)) * (1. if L < 6 else .62); out[y0:y0 + h, x0:x0 + w] = np.maximum(out[y0:y0 + h, x0:x0 + w], c)
     return out * where
 def slopes_of(h, mm):
     gx = cv2.Sobel(h, cv2.CV_32F, 1, 0, ksize=3, scale=1 / 8) / mm; gy = cv2.Sobel(h, cv2.CV_32F, 0, 1, ksize=3, scale=1 / 8) / mm; return gx, gy
