@@ -269,8 +269,13 @@
   },
   {
    "key": "blood_price",
-   "value": 11000,
+   "value": { "pence": 11000, "kinds": ["knockdown", "runover", "beating", "shooting", "mug", "fire"] },
    "why": "chosen: what a hurt body asks for, times how grave it was; a broken arm is worth about two weeks' wages"
+  },
+  {
+   "key": "paper_price",
+   "value": 20000,
+   "why": "blueprint 02, bribes: fifty for a constable on the road, two hundred for a man inside the station, eight hundred for the detective"
   }
  ]
 }

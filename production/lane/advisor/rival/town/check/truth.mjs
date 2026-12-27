@@ -38,7 +38,7 @@ export function truth(D, seed, style, o = {}) {
     if (!carried) say('told by nobody and no entry carries it', T); }
   // whoever speaks or acts about a deed must hold it by then
   function act(W, e) { const d = e.n?.deed; if (!d || !W.deeds[d] || !e.who || e.who === me || !D.people[e.who]) return; count.acts++; const x = W.deeds[d]; if (x.by === e.who || x.on === e.who || x.men.includes(e.who)) return; const h = heldAt(e.who, d, W.now + 1); if (!h) say('acts on what he does not hold', `${e.id} (${e.r}) about ${d}`); }
-  const W = (o.live ?? live)(D, seed, style, { watch, learned }), end = W.now, lv = `${style} ${seed}`;
+  const W = (o.live ?? live)(D, seed, style, { watch, learned, decide: o.decide }), end = W.now, lv = `${style} ${seed}`; o.after?.(W);
   // ---- one body, one place: between two places there is always the time the way takes ----
   for (const p in claims) { const l = claims[p].sort((a, b) => a[0] - b[0]); for (let i = 1; i < l.length; i++) { const [a, x] = l[i - 1], [b, y] = l[i]; if (x === y) continue; const t = b - a, n = need(x, y, 'car'); if (t + 2 < n) say('in two places', `${p}: ${x} at ${a} (${l[i - 1][2]}), ${y} at ${b} (${l[i][2]}), the way takes ${n} by car`); } }
   // ---- his own hours: one unbroken line, and every way takes its time ----

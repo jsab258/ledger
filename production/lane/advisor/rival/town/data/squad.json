@@ -1,5 +1,5 @@
 { "why": "A killing asked into: LH-01 to LH-15, CS-27, CS-44 and 2.6.6, in the town's own hours. Pounds are given in pence. A sum with no note stands in the blueprint part named.",
-  "days": 7, "at": 480, "visits": 4, "visits_other": 2, "again_days": 3, "reward": 500000, "reward_day": 2, "word_day": 3, "word_due_day": 5, "word_pence": 20000,
+  "days": 7, "at": 480, "visits": 4, "visits_other": 2, "again_days": 3, "reward": 500000, "reward_day": 2, "word_day": 3, "word_due_day": 5, "word_pence": 20000, "cordon": 150,
   "charge": 4, "question": 2, "naming": 3, "lower": 1, "lower_most": 2, "weapon": 2, "coat": 1, "blood": 2, "account": 1, "admission": 3, "interference": 1,
   "hold_hours": 14, "committal_days": 8, "trial_days": 7, "appeal_days": 7,
   "points_chance": 0.8, "afraid": 0.35, "plants_chance": 0.6, "wavers": 0.5,

@@ -198,7 +198,7 @@ WI-P03 law.pockets
 2.6.5 law.stage1 law.stage2 law.stage3
 2.6.6 beat.guncall beat.armed
 2.6.7 fares.speed
-2.6.8 law.bribe law.bought law.honest
+2.6.8 law.bribe law.bought law.honest law.slip law.slips law.detective.bought
 WI-P08 beat.threat beat.words
 2.6.9 law.charge law.search
 2.6.10 law.report
