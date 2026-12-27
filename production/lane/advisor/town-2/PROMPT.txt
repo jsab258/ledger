@@ -10,9 +10,9 @@ THE FIVE CHANGES
 5. ANSWERS THAT COUNT. The same seed played honest, careful and brutal ends in three different towns, in money, friends, streets and ending: a fresh reader given thirty endings, unmarked, says for 24 of them how he was played.
 And small things that repeat (who did it, the wireless is gone again): no kind of matter more than twice a week unless it grows out of the last one.
 
-BY HAND: play/hand.mjs shows one choice at a time, only what Frank sees, hears or knows, each answer with its time, its money and the danger he can see, in words; it takes a number and goes on; driving, eating, sleeping and waiting are one step. It is for the helpers and for you: play whole weeks with it yourself before anybody else does.
+BY HAND: play/hand.mjs shows one choice at a time, only what Frank sees, hears or knows, each answer with its time, its money and the danger he can see, in words; it takes a number and goes on; driving, eating, sleeping and waiting are one step. Play whole weeks with it yourself before the helpers do.
 
-HOW. Rules, not cases: a new thing grows out of temper, purse, knowledge and hours, never out of a name. One change at a time: build, run all lives, read three days yourself, mend, commit. What no reader notices goes out again. "Finished" is the first draft: then a fresh critic told to break it, then once more over everything. Write no spoken lines: an answer is a move out of the lists with its sum and hour. No crime names a real person; no children, no drink, no gambling.
+HOW. Rules, not cases: a new thing grows out of temper, purse, knowledge and hours, never out of a name. One change at a time: build, run all lives, read three days yourself, mend, commit. "Finished" is the first draft: then a fresh critic told to break it, then once more over everything. Write no spoken lines. No crime names a real person; no children, no drink, no gambling.
 
 THIS MACHINE is somebody's work laptop. Stay inside your folder, read nothing else on it, install nothing: git and node are enough. ONE helper at a time. After every change commit and push to pc2/town-2 only, with STAND.md (what stands, what is next, exact commands). If a limit or the owner stops you, go on from STAND.md. No keys, nothing paid.
 
