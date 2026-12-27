@@ -1,0 +1,24 @@
+model: claude-sonnet-5-6
+effort: medium
+
+C: on this PC had 280 GB free on 24 December, 09:50, and 23.7 GB on 27 December, 12:14. The owner: "Cant be needing all that was added? I told you no bloat." Nothing else of ours runs before Monday 28 December 13:10. Forty minutes, no helper. PRICE: 0.5 points.
+
+Read ..\HOUSE-RULES.md, ..\room\REPORT.md, ..\DELETE-LIST.md and block "room2" in ..\SOLVED.md. Never open a folder named keys. Never follow a link or junction, neither in measuring nor in deleting (check every folder before you remove it).
+
+1. MEASURE (start from ..\housekeeping-1\sizes.ps1). SIZES.md: what filled the 256 GB, in GB: every folder of ledger-work with its largest parts; the page file, hiberfil and swapfile; AppData\Local\Temp; caches of Chrome, npm, pip, conda; the other large folders on C: by name and size only, not opened further. What is ours, what is the owner's or Windows'. The sum must come within 10 GB of what is used, or say what is missing.
+
+2. DELETE what is ours and dead, largest first, each checked by eye before it goes:
+- the test players' films and frames in evening\.claude\worktrees\night\plays (53 GB on 26 December; mend4 has ended) and in every other job folder; keep pictures and films that a REPORT.md, READY.md or VERDICT names, and all text files;
+- test browsers' profiles and caches (.chrome, .chrome-*, chrome-*, chrome-profile, ShaderCache, GPUPersistentCache) of ended jobs, except what a PLAY.bat needs to start;
+- builds in evening\builds and in the other job folders beyond the newest three that start; always keep 1226-1910_mend4d, 1226-1009_book4, 1226-0634_lies8;
+- whole copies of the game (assets, mocap, game, cw, ue, venv) inside ended jobs (people, window, kiln, moves, hook, testers, words, words2, mend, mend2, mend3, live) that are twins of ..\game, ..\evening or ..\old: compare by content first, a file that differs or stands only there stays;
+- models of ended jobs that can be fetched again and that no waiting job names: pictures\models (21 GB; models-a stays, the job trellis draws with it), ear\models, ear\tools\train, ear\tools\llama-rocm2. Search every file in ..\inbox and its block in SOLVED.md first; what one of them needs stays;
+- points of ..\DELETE-LIST.md, keeping what its last column says.
+NEVER: any folder played or marks, any night_*.jsonl or pad_last20min.jsonl, old\driving\builds\played-22-dec, old\driving\ue, anything named in a file in ..\inbox, the evening's working copy itself (its code, tools, git), voices3, look2\app, clothes, anything on F:, anything outside ledger-work, anything of the owner's. In doubt leave it and list it with its size.
+Everything deleted goes into ..\old\DELETED.md: what, GB, why, how to get it back.
+
+3. PROVE that nothing broke: ..\evening\PLAY.bat starts its build and the first picture stands (close it again, only your own window); look2's PLAY.bat too.
+
+4. SO THAT IT DOES NOT COME BACK: a small script without Claude, called by ..\starter\starter.mjs once a day at 19:00 and whenever a job ends: it writes ..\SIZES.json (free on C:, ledger-work in all, each job folder, films, builds) and, when ledger-work is over 120 GB or a job over 15, a line ROOM.txt into that job's folder. Keep a copy of starter.mjs, try the new one on a copy, and look afterwards that status.json is still renewed every minute.
+
+REPORT.md, twelve lines, plain words: what had filled the disk, what went, how much is free now, what is left that only the owner can decide (name and GB). Nobody answers; you decide.

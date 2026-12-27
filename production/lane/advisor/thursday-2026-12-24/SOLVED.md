@@ -425,6 +425,12 @@ Blueprint: 1.1, 5.2, FIT-G4, in lane-2026-11, production/lane/blueprint.
 HOUSE-RULES.md binds. Known: on 23 December the page file grew by up to 19 GB when memory ran short and gave it back later (10-MAN-REPORT.md).
 Blueprint: 9.x (BLUEPRINT-09-machinery.md), in lane-2026-11, production/lane/blueprint.
 
+## room2 (job 44, 27 December)
+
+HOUSE-RULES.md binds. Known sizes: 25 December 02:20 ledger-work 114.6 GB (old 33, ear 26.9, people 14.7, window 10.2, kiln 9.2, voices 5.7, moves 5.4, game 5.3), C: 192 GB free. 26 December 14:02 (room\REPORT.md): 53 GB of play films in evening\.claude\worktrees\night\plays left because mend4 ran; the page file had grown from 20 to 30 GB; look2 23 GB of frames, 13.2 deleted. 27 December: pictures\models 21 GB (models-a 9 GB is needed by trellis), evening\builds holds 21 builds (the rule says three).
+Every job copied the whole game into its own folder; that is the pattern, not one culprit.
+Blueprint: 9.x (BLUEPRINT-09-machinery.md), in lane-2026-11, production/lane/blueprint.
+
 ## program (job 40, 30 December)
 
 1. Our renderer is three.js on WebGL (one WebGLRenderer), drawn at about 1920 and enlarged; page parts (sheets, menus, lines) lie on top as HTML. It runs from a small node server in Chrome's app window. Nobody here ever tried a program of our own, FSR 4 or a second renderer: no lessons of ours, only leads.
