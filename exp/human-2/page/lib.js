@@ -14,6 +14,11 @@ export async function unz(buf) {
   const d = new DataView(buf); if (d.getUint32(0, true) !== 0x5a4e414d) return buf; const h = d.getUint32(4, true), j = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 8, h))), base = 8 + h, z = new Uint8Array(await new Response(new Blob([new Uint8Array(buf, base)]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()), out = new Uint8Array(base + z.length); out.set(new Uint8Array(buf, 0, base));
   for (const a of Object.values(j.arrays)) { const k = TYPES[a.t].BYTES_PER_ELEMENT, n = a.n; for (let b = 0; b < k; b++) for (let i = 0, s = a.o + b * n, o = base + a.o + b; i < n; i++, o += k) out[o] = z[s + i]; } return out.buffer;
 }
+// the same box written as text (build/web.py): that kind of file every server hands out
+export async function unbox(url, tick) {
+  const s = JSON.parse(new TextDecoder().decode(await grab(await fetch(url.replace(/\.bin$/, '.json')), tick))).box; if (Uint8Array.fromBase64) return Uint8Array.fromBase64(s).buffer;
+  const b = atob(s), o = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) o[i] = b.charCodeAt(i); return o.buffer;
+}
 export async function grab(r, tick) {
   if (!r.ok) throw new Error(r.url + ' ' + r.status); if (!r.body || !tick) return r.arrayBuffer();
   const rd = r.body.getReader(), parts = []; let n = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; tick(value.length); }

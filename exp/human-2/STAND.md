@@ -1,6 +1,6 @@
 # STAND: the docker's clothes (exp/human-2)
 
-Started 26 December 2026, 11:51 UTC. Limit: 14 hours of work (a usage limit stopped everything from 13:33 to 16:41). This entry: 01:30 UTC, 27 December.
+Started 26 December 2026, 11:51 UTC. Limit: 14 hours of work (not worked: 13:33 to 16:41, a usage limit, and 02:13 to 07:17). This entry: 09:45 UTC, 27 December.
 
 ## The three ways, on the same back and sleeve, walking under one lamp (pictures/02-three-ways.jpg, top to bottom)
 1. **Recorded cloth, chosen.** The jacket is worked out beforehand by our own cloth machine from the real cut pieces (33,500 points), then packed: a light net on the skeleton, 64 shapes for the big folds, 40 small sheets for the fine ones. In the browser only the graphics chip works. Folds start at a point, fan out and die; the hem waves; every step differs.
@@ -107,7 +107,7 @@ Started 26 December 2026, 11:51 UTC. Limit: 14 hours of work (a usage limit stop
 - The inside of an open jacket is lighter; the yoke has fewer dents.
 
 ## Round 9 (09:10 to 09:30 UTC, two fresh helpers, told nothing)
-- Stills: 20 of 20 told right, both (65 to 88 percent on ours, on average 76; in round 7 it was 84). Both say the ten look like one outfit and that this alone made them surer. Named most: a thin pale line round the outline, streaks in the trousers at one angle, a weave equally crisp everywhere, a pocket flat as if drawn on.
+- Stills: 20 of 20 told right, both (65 to 88 percent on ours, on average 76; in round 7 it was 86). Both say the ten look like one outfit and that this alone made them surer. Named most: a thin pale line round the outline, streaks in the trousers at one angle, a weave equally crisp everywhere, a pocket flat as if drawn on.
 - Strips: all fifteen rows called computer-made, both, but less surely than in round 8 (A: 80 percent on average instead of 93; B: 84 instead of 90). "Nothing in the clothes gives it away" for walking by the lamp (both) and turning by the lamp (A). Named most: hem corners and fronts that jut out like card (raised arm, bending, the tail in mid-stride); a back too smooth, whose folds are gone without trace afterwards; when he sits, the jacket clings to the back like rubber.
 - Jacket: ours 64, "our-jacket" 52 (behind 62 : 44), A; 63 : 50 (behind 67 : 44), B. Best: heavy wool with leather on top, in the sun long soft folds from the yoke; worst: in grey light the back is flat like a board, the buttoned front a smooth shell.
 
@@ -118,8 +118,8 @@ Started 26 December 2026, 11:51 UTC. Limit: 14 hours of work (a usage limit stop
 
 ## Round 10 (09:21 to 09:35 UTC, two fresh helpers, told nothing)
 - Stills: 20 of 20 told right, both, and surer than in round 9 (80 to 92 percent on ours, on average 87). Both name the same: the weave appears in patches and vanishes again, and the twill is too coarse for the cloth. So the patches of the eleventh pass were a mistake.
-- STRIPS10
-- JACKETS10
+- Strips, made anew from the final state: all fifteen rows called computer-made, both (A 79 to 93 percent, 87 on average; B 78 to 96, 88 on average). "Nothing in the clothes gives it away": walking in low sun and in grey shade and turning in grey shade (A, the first time by daylight), walking by the lamp (B). Named most: no weight (hem corners like card, a back that swells or ripples, no crushing on the crate); folds like dents or dark slits (turning in low sun, the plainest of all); trouser legs that bow like hoses when he leans, without a break at the knee; the raised sleeve ends in a lump at the collar; one man and one outfit in all rows. Both had seen the jacket before and say that this is closer to one judgement than fifteen.
+- Jacket against the bar pictures, made anew from the final state: 70 to 46 and 66 to 52; from behind 65 to 37 and 63 to 43. Ahead by more than ten points, from behind too: yes. Best: heavy wool, leather yoke, seams and pockets well made. Worst: hangs stiffly, a wide box with a flat back and a straight hem in grey light; on hang alone both find the bar jacket as good or better. Both had seen our jacket in the close-ups before and said so.
 
 ## After round 10 (last pass)
 - The patches are out, the twill is finer (30 ribs to 8 cm instead of 23, `felt` in `build/paint.py`), even over the whole jacket.
@@ -127,6 +127,10 @@ Started 26 December 2026, 11:51 UTC. Limit: 14 hours of work (a usage limit stop
 
 ## Round 11 (09:33 to 09:37 UTC, close-ups of the final state only, two fresh helpers, told nothing)
 - Stills: 20 of 20 told right, both (68 to 90 percent on ours, on average 77 and 83). Named most: one even speckle over all the cloth, folds that look embossed instead of pulled by seams and weight, hairline seams, clean outlines against an evenly blurred background, nothing accidental on the cloth. Both say that all ten show one outfit and that this made them surer.
+
+## The page (updated 27 December, last time after round 11)
+- The final state is what rounds 10 (strips, jackets) and 11 (close-ups) were made from; the page holds the same.
+- Numbers travel as text (`text` in `build/web.py`, `unbox` in `page/lib.js`): the artifact server hands `.bin` files to the owner only, and its strict viewer refused them.
 
 ## Where it ends
 Stopped at the time limit of 14 hours of work. The first aim (jacket at least ten points ahead, from behind too) holds in every round that asked for it, but for one helper in round 5 (seven ahead over all four views, nineteen from behind). The second (nothing gives him away) holds by the lamp only, and there only for the clothes. The third (stills no better than six in ten) was never reached. What would come next, in this order:
