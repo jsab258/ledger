@@ -5,7 +5,7 @@ import path from 'node:path'; import { Worker, isMainThread, parentPort, workerD
 import { loadTown } from '../load.mjs'; import { live } from '../run.mjs'; import { STYLES } from '../play/franks.mjs'; import { known, fits } from './fits.mjs';
 const TABLE = known();
 // the plain numbers a rule may name as its cause when nobody did anything: a debt that runs, a meal, a week of liking, his rung, the brief's Friday
-const NUMBERS = ['debts', 'meal', 'regard', 'troubles', 'rungs', 'own', 'cap', 'brief', 'trespass', 'talk', 'drops_off', 'week_money'];
+const NUMBERS = ['debts', 'meal', 'regard', 'troubles', 'rungs', 'own', 'cap', 'brief', 'trespass', 'talk', 'drops_off', 'week_money', 'loiter'];
 const SPEED = { foot: 2.8, bike: 10, car: 18 }, STREETS = 1.25, OFF = 14, MINE = ['pocket', 'dirty', 'tin', 'night', 'bank'];
 export function truth(D, seed, style, o = {}) {
   const bad = {}, say = (k, t) => { const b = (bad[k] ??= { n: 0, ex: [] }); b.n++; if (b.ex.length < (o.max ?? 6)) b.ex.push(t); }, me = D.roles.me, isP = (p) => !!D.people[p] || p === me, count = { claims: 0, holds: 0, acts: 0, dues: 0, causes: 0, pays: 0, hours: 0 };

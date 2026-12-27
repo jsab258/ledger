@@ -23,7 +23,7 @@ const close = (W, due, by, how) => { const d = W.dues[due]; if (!d || d.by) retu
 export function promise(W, d) { let id = `due.${Math.round(d.at)}.${d.what}.${d.who}`; while (W.dues[id]) id += "'"; W.dues[id] = { id, at: Math.round(d.at), what: d.what, who: d.who, to: d.to ?? null, place: d.place ?? null, from: d.from, a: d.a ?? null, asks: !!d.asks, mt: d.mt ?? null }; plan(W, d.at, d.run, { due: id, ...(d.a ?? {}) }); return id; }
 export const openDue = (W, id) => W.dues[id] && !W.dues[id].by;
 // the agenda: ordered by minute, then by content, so that the order never depends on what else was planned
-export function plan(W, at, run, a = {}) { const e = { at: Math.max(Math.round(at), W.now), run, a, key: `${run}|${a.key ?? a.due ?? a.mt ?? a.who ?? ''}` }; let i = W.agenda.length; while (i > 0 && (W.agenda[i - 1].at > e.at || (W.agenda[i - 1].at === e.at && W.agenda[i - 1].key > e.key))) i--; W.agenda.splice(i, 0, e); }
+export function plan(W, at, run, a = {}) { use(W, 'record.plan'); const e = { at: Math.max(Math.round(at), W.now), run, a, key: `${run}|${a.key ?? a.due ?? a.mt ?? a.who ?? ''}` }; let i = W.agenda.length; while (i > 0 && (W.agenda[i - 1].at > e.at || (W.agenda[i - 1].at === e.at && W.agenda[i - 1].key > e.key))) i--; W.agenda.splice(i, 0, e); }
 export const drop = (W, test) => { W.agenda = W.agenda.filter((e) => !test(e)); };
 export const nextEvent = (W) => W.agenda[0]; export const takeEvent = (W) => W.agenda.shift();
 export const chance = (W, key) => rnd(`${W.seed}|${key}`);

@@ -1,30 +1,32 @@
-# Each part of ../PARTS.csv: the rules that carry it (any of them), or "-" and one honest line why the town has no rule for it.
-# A rule ending in * stands for every rule that begins so. "check:" names a program that proves it over the hundred lives.
-1.1.1 me.walk
+# Each part of ../PARTS.csv: the rules that carry it, or "-" and one honest line why the town has no rule for it. The first rule
+# named is the one without which the part is not there: it alone decides whether the part was met. The others are further
+# pieces of it, and each is counted by itself. A rule ending in * stands for every rule that begins so. "check:" names a program
+# that proves it over the hundred lives. After " | " stands what of the part is missing.
+1.1.1 me.walk contest.run
 1.1.2 - a camera; there is no picture here
 1.1.3 contest.way.back contest.way.roof contest.way.bar contest.way.pick contest.way.glass
 1.1.4 deeds.carry fares.parcel deeds.stow
-1.1.5 contest.hide deeds.gap
+1.1.5 contest.hide contest.hideshop deeds.gap memory.sight
 1.1.6 contest.tail
-1.1.7 deeds.gap deeds.case
+1.1.7 deeds.case crowd.stands memory.stoodthere | whether he sits, smokes or leans is not told apart
 1.1.8 contest.vault
 FIT-G4 me.walk
-1.2.1 me.drive
+1.2.1 - how a car answers the wheel is hands and picture; here a drive costs its minutes by road (me.drive)
 1.2.2 - a camera; there is no picture here
-1.2.3 contest.drive
-1.2.4 contest.wreck
+1.2.3 cars.getin cars.nodoor | only when somebody runs after him; else it takes no minute of its own
+1.2.4 firm.offroad contest.wreck firm.mended life.nods
 DRV-REP fares.drivingname
 1.2.5 cars.hit
-1.2.6 contest.tailcar fares.tailed
+1.2.6 fares.tailed contest.tailcar
 1.2.7 fares.named
 1.2.8 me.passenger
-1.2.9 cars.paint cars.mended firm.mended
+1.2.9 firm.mended cars.paint cars.mended
 1.2.10 deeds.is.carlift
-1.2.11 phone.horn
+1.2.11 phone.horn | it brings a fare out, and wakes a street at night; nobody steps aside for it
 GV-01 gear.boot
-GV-03 contest.knowsway
-FIT-G2 me.drive
-FIT-F05 contest.wreck
+GV-03 contest.knowsway me.findsway
+FIT-G2 fares.speed fares.plate cars.stops
+FIT-F05 - a measurement on a prototype; here a car is wrecked only in a chase, on a hurry fare or by a man asleep at the wheel
 FIT-P04 cars.hit
 1.3.1 contest.fight
 1.3.2 contest.care.careful contest.care.careless contest.care.plain
@@ -33,34 +35,34 @@ FIT-P04 cars.hit
 CS-08 contest.grab contest.floor
 CS-13 deeds.behind
 1.3.5 contest.ground contest.thing contest.stairs
-1.3.6 contest.weapon
+1.3.6 contest.thing contest.breaks contest.thrown contest.weapon
 1.3.7 body.harm
-1.3.8 contest.two contest.crowd contest.mates
+1.3.8 contest.crowd contest.mates contest.two
 1.3.9 fate.wakes
 CS-16 fate.death
 CS-17 deeds.heavier bonds.fear
 CS-19 law.charge law.stage1 law.stage2 law.stage3
 CS-20 matters.move.deed matters.move.dark matters.move.men
-CS-21 crew.verb.hurt crew.verb.lean crew.verb.hit
+CS-21 crew.verb.lean crew.verb.hurt crew.verb.hit crew.toofar
 1.3.10 contest.gunfight
 1.3.11 body.marks
-CS-22 deeds.fire
+CS-22 deeds.fire aid.fire
 1.3.12 contest.kind.*
 CS-24 me.skill
-CS-27 squad.case
+CS-27 squad.case squad.asks fate.lies
 CS-28 check:save
-CS-29 beat.lie contest.thing
+CS-29 contest.low beat.lie contest.thing
 CS-30 seen.backsdown
 CS-31 body.part.*
 CS-32 hold.buy.kit law.stopfind
-CS-33 hands.search
+CS-33 hands.search hands.list | what a constable carries is on the list; nobody has taken his notebook yet
 CS-35 contest.stairs contest.low
 CS-36 rivals.gun
 CS-37 contest.cover
-CS-38 contest.press contest.flank
+CS-38 contest.moves contest.press contest.flank
 CS-39 contest.pinned
 CS-40 contest.orders
-CS-41 contest.hunted
+CS-41 contest.hunted contest.points
 CS-42 contest.givesup
 CS-43 firm.dial3
 CS-44 beat.guncall beat.armed
@@ -69,90 +71,90 @@ CS-46 contest.gunfight
 RT-09 deeds.heavier
 RT-10 deeds.shoot
 RT-11 body.lvl1 body.lvl2 body.lvl3
-RT2-11 hands.over hands.finish
+RT2-11 hands.over hands.after hands.finish
 RT2-12 contest.fall
 RT2-13 hands.robbed heads.robbed
 WI-P15 fate.third
-RT2-14 rivals.gun hold.gun
+RT2-14 hold.gun rivals.disarm rivals.shows
 FIT-P17 contest.kind.*
-FIT-P18 contest.two
+FIT-P18 contest.two | the figures themselves are held by check/sums.mjs
 1.4.1 seen.notice
 1.4.2 deeds.dark
 1.4.3 memory.noise
 CS-12 memory.sight
 1.4.4 deeds.giveaway
-1.4.5 heads.reach
+1.4.5 law.stopped law.reached
 1.4.7 seen.manners
 1.4.8 deeds.stone
 1.5.1 contest.run
-1.5.2 fares.chase
+1.5.2 contest.after fares.chase
 1.5.3 contest.drive
-1.5.4 deeds.chase
-RT2-22 deeds.caught law.chase
+1.5.4 deeds.chase law.chase
+RT2-22 law.chase deeds.caught
 FIT-G3 contest.edge
-FIT-F03 contest.lost
-FIT-F04 contest.run contest.drive
+FIT-F03 contest.far contest.unseen
+FIT-F04 - a measurement of other games; how long a chase lasts here stands under DP5-C02
 DP5-C01 contest.run contest.drive
-DP5-C02 contest.run contest.drive
-DP5-C03 contest.lost deeds.search
-WI-P10 contest.hide
-1.6.1 contest.way.*
+DP5-C02 contest.drive contest.run | measured by check/sums.mjs: half the chases on foot are over in forty seconds, half of those by car in seventy-five
+DP5-C03 contest.hunted deeds.search
+WI-P10 contest.hideshop contest.points contest.hide
+1.6.1 contest.way.* deeds.drawer
 1.6.2 contest.search
-1.6.3 things.fence
-1.6.4 deeds.front
+1.6.3 deeds.is.shoplift things.hot things.toohot things.fence
+1.6.4 hold.debt deeds.front
 1.6.5 jobs.mind
 1.6.6 gear.ready
-1.6.7 gear.rid
+1.6.7 gear.rid deeds.shed hands.water life.notlikethat
 1.6.8 phone.box
 1.6.9 deeds.stow gear.ready
 1.6.10 me.coat
 1.6.11 deeds.case
-1.6.12 gear.torch gear.beam
+1.6.12 gear.beam gear.torch
 1.6.13 deeds.is.pocket
 WI-P05 deeds.is.mug deeds.is.shoplift
 1.6.14 deeds.damage
 1.6.15 deeds.is.holdup
 WI-P12 deeds.early
-RT2-19 phone.box phone.call phone.wolf
+RT2-19 phone.call phone.wolf phone.box
 1.7.1 crew.order
-1.7.2 crew.verb.*
+1.7.2 crew.send crew.verb.*
 1.7.3 firm.board
 1.7.4 people.beside crew.along
 RT-08 crew.verb.*
-4.1.1 me.zone.parade_quay_street
+4.1.1 - a street as it looks; its shops, its hours and who is in it at which hour are kept
 4.1.4 me.off
 FIT-G1 me.drive
-4.2.1 me.zone.quay_road_landing
-4.2.4 hands.water gear.rid
-4.3.1 life.count
+4.2.1 - a quay as it looks; the landing by night, its boats and who holds it are kept
+4.2.4 hands.water contest.ground
+4.3.1 life.count firm.board fares.radio
 4.3.2 life.sleep
-4.3.3 life.eat things.till
+4.3.3 things.till life.eat deeds.nothour
 4.3.7 law.custody
 4.3.8 fate.wakes
-FIT-P52 contest.search
+FIT-P52 deeds.drawer | in shops, when nobody stands at the counter
 4.5.1 me.traffic
 4.5.2 deeds.is.radio deeds.is.tyres deeds.is.carlift
-4.6.1 cars.stranger memory.cabatdoor cars.paint
+4.6.1 - what cars look like
 4.7 deeds.dark fares.night
 4.8 people.weather
 6.1.1 record.ask
 6.1.2 - subtitles; nothing is spoken here
-6.1.3 pages.belief
-6.1.4 pages.cues
-6.1.5 pages.hour
-6.2.1 pages.people
-6.2.2 pages.daybook
-6.2.3 pages.open
-6.2.4 pages.money
-6.2.5 pages.reading
-6.2.6 pages.holdings
-6.2.7 pages.arrangements
-6.2.8 pages.claims
-6.3 pages.map
-6.5 record.first
-6.7 life.call
+6.1.3 pages.belief | written under a question; our Franks see it and do not decide by it
+6.1.4 pages.cues | in words, at the head of the Ledger (node ledger.mjs)
+6.1.5 pages.hour | in words, at the head of the Ledger
+6.2.1 pages.people | our Franks look up there how somebody stood to them, and stay away from a shut face
+6.2.2 pages.daybook | the days as they are told are this page
+6.2.3 pages.open | our Franks do not begin what would make them late
+6.2.4 pages.money | our Franks drive and sell more when Friday is not covered
+6.2.5 pages.reading | our Franks lie low by it: the more eyes on what they did, the longer
+6.2.6 pages.holdings | a page to read; our Franks do not decide by it
+6.2.7 pages.arrangements | a page to read; our Franks do not decide by it
+6.2.8 contest.lie heads.hook pages.claims
+6.3 pages.map | a page to read; our Franks do not decide by it
+6.5 - hints on a screen; the first time of every kind of choice is marked (record.first), and no hint is given
+6.7 - a screen to type on; every talk is a choice of moves here
 RT-14 - typed talk; the brief asks for moves out of lists and no spoken line
-6.9 pages.way
+6.9 me.findsway pages.way
 6.10 street.letter
 6.11.1 - a practice yard for hands and eyes; it needs the picture
 6.11.2 - a practice yard for hands and eyes; it needs the picture
@@ -165,7 +167,7 @@ RT-14 - typed talk; the brief asks for moves out of lists and no spoken line
 2.1.4 people.street
 2.1.5 - how bodies step round each other; it needs the picture
 2.1.6 days.day
-FIT-G10 deeds.nothour
+FIT-G10 deeds.nothour things.till
 2.2.1 memory.saw
 2.2.2 memory.recognised
 2.2.3 memory.sight
@@ -174,7 +176,7 @@ WI-P09 memory.woken
 2.2.5 deeds.giveaway
 2.2.6 seen.trespass
 RT2-03 bonds.knows
-2.2.7 seen.camcorder
+2.2.7 seen.camcorder seen.tape | the camcorder only; the bank has no camera here
 2.3.1 memory.hold
 2.3.2 memory.doubt
 2.4.1 memory.told
@@ -183,8 +185,8 @@ RT2-03 bonds.knows
 2.4.4 heads.ask
 2.4.5 street.paper
 2.5.1 law.sets
-2.5.2 heads.reach
-2.5.3 contest.mates deeds.mates
+2.5.2 law.stopped law.reached law.boot
+2.5.3 crowd.runs crowd.gathers contest.mates deeds.mates
 2.5.4 law.edge
 2.5.5 memory.find
 GV-02 memory.shed
@@ -198,35 +200,35 @@ WI-P03 law.pockets
 2.6.5 law.stage1 law.stage2 law.stage3
 2.6.6 beat.guncall beat.armed
 2.6.7 fares.speed
-2.6.8 law.bribe law.bought law.honest law.slip law.slips law.detective.bought law.friday law.friday.missed
-WI-P08 beat.threat beat.words
+2.6.8 law.bought law.slips law.slip law.friday law.friday.missed law.honest law.bribe law.detective.bought
+WI-P08 beat.words beat.lie beat.threat beat.challenged
 2.6.9 law.charge law.search
-2.6.10 law.report
+2.6.10 law.report law.appeal law.likeness
 2.6.11 law.interview
 RT-13 law.weigh
 RT2-02 law.struck beat.cornered
 LH-01 squad.comes
 LH-02 squad.pair squad.account squad.comes
 LH-03 squad.asks
-LH-04 squad.lead squad.heads
+LH-04 squad.lead squad.asks squad.heads
 LH-05 law.nobuy law.dropped.by
 LH-06 squad.charge
-LH-07 squad.remand squad.visit
+LH-07 squad.remand squad.visit law.remand
 LH-08 squad.bribe
 LH-09 squad.collapses squad.committal
 LH-10 squad.plaque squad.leaves
 LH-11 squad.givesup
-LH-13 squad.comes law.struck
+LH-13 deeds.heavier law.struck squad.comes
 LH-15 matters.sell
 RT2-16 fares.plate
 RT2-17 beat.checkpoint
 FIT-G5 law.beat_*
 2.7.1 life.count
 2.7.2 firm.nighttin
-2.7.3 firm.wash hold.wash
+2.7.3 firm.wash hold.wash firm.wash.heat
 2.7.4 firm.rent
 2.7.5 things.till
-2.7.6 things.fence
+2.7.6 things.fence things.hot things.toohot things.theirs
 2.7.7 firm.flows
 2.7.8 hold.buy
 GD-07 firm.week
@@ -242,7 +244,7 @@ FIT-F24 firm.week
 2.8.1 hold.debt
 2.8.2 hold.debt.pays
 2.9.1 story.arranged
-2.9.2 story.arranged
+2.9.2 story.arranged rivals.press.*
 RT2-01 hold.contract
 2.10.1 rivals.climb
 2.10.2 rivals.eyes
@@ -255,29 +257,29 @@ RT2-07 rivals.climb
 WI-P13 rivals.trucebroken rivals.truce
 RT2-08 rivals.feud
 2.10.5 rivals.ally
-2.10.6 rivals.fall
+2.10.6 rivals.fall rivals.loose
 2.11.1 crew.hire
-2.11.2 crew.breaks crew.holds
+2.11.2 crew.sign crew.leaned crew.breaks crew.holds crew.refuses
 2.11.3 crew.fate.*
 WI-P01 crew.struck
 WI-P14 crew.grudge
 2.11.4 crew.pay
 2.12.1 firm.name
 2.12.2 firm.rung
-2.12.3 story.softkey
+2.12.3 life.notlikethat story.softkey hold.licence
 2.12.4 seen.greets
 RT-07 heads.hook heads.how.hook
 2.13 firm.dial1
 RT-12 firm.dial3
 2.14 matters.push
 2.14.1 matters.plan
-2.14.2 story.heir
+2.14.2 story.heir crew.standin
 2.15.1 firm.car
 2.15.2 firm.rankwon
 2.15.3 firm.crowded
-RT2-06 story.verdict.straight
+RT2-06 firm.mended firm.offroad | no car is lost for good, the office and its phone cannot be taken
 WI-P04 firm.held
-2.16 fate.missed fate.death
+2.16 fate.death fate.lies fate.funeral fate.missed
 RT2-05 fate.out
 WI-P02 crew.standin story.heir
 2.17 hold.front hold.rackets
@@ -294,10 +296,10 @@ WI-P11 aid.visit
 2.19 things.scar
 5.2.6 seen.shows
 5.3.2 - a look of surfaces; there is no picture here
-5.3.3 contest.wet
+5.3.3 - the look of a wet street; that wet stones slow a run and wet roads a car is kept (contest.wet)
 5.4.1 - daylight on a picture; the hours of light and dark are kept
-5.4.2 deeds.dark
-5.5.1 memory.noise
+5.4.2 - lamps on a picture; who can be known under which light is kept (memory.sight)
+5.5.1 - steps to listen to; how far a noise carries is kept (memory.noise)
 5.5.2 memory.noise
 5.5.3 - street sound to listen to; how far a noise carries is kept
 5.5.4 memory.rainhush
@@ -310,7 +312,7 @@ WI-P11 aid.visit
 FIT-P09 - music to listen to
 5.8.2 - cut scenes; what they would show is in the record
 5.8.3 story.show
-GV-06 deeds.scene
+GV-06 check:told
 5.9 - smoke, sparks and spray; that a place burns is kept
 5.12.1 - the look of wet stone; there is no picture here
 5.12.2 - the look of light on film; there is no picture here
@@ -319,33 +321,33 @@ GV-06 deeds.scene
 5.12.5 - the look of dirt; there is no picture here
 5.12.6 - the look of shadows; there is no picture here
 5.12.8 - the look of air; there is no picture here
-7.1 story.day1
+7.1 check:pace
 7.3 firm.week
 GD-03 story.lapse
 7.6 heads.answer
 7.8 check:save
 7.9 fate.wakes
-7.11 life.wait
-7.12 record.ask
-GD-02 story.director
+7.11 life.wait heads.wait | an hour at the most at one go, then he is asked again
+7.12 check:pace
+GD-02 people.street street.happening
 FIT-F32 street.happening
 7.13 record.entry
-RT-18 record.ask
+RT-18 record.ask | the town stands still while he is asked, and only then
 RT2-20 fares.talk
-CLK-01 story.day1
+CLK-01 story.card.S03
 CLK-02 fares.wrinkle.hurry
 CLK-03 people.errand
-CLK-04 jobs.offer
-CLK-05 days.week
+CLK-04 check:data
+CLK-05 - how many real minutes an evening lasts; what is open and shut at which hour is kept
 CLK-06 days.date
 CLK-07 firm.week
 7.18 check:pace
-AX-10 record.ask
+AX-10 - a pause when the player looks away; it belongs to the machine
 8.8 check:data
 RT-15 - live talk; no line is typed or spoken here
 8.10 - bodies that bump and fall; it needs the picture
 8.11.1 - how much a browser can carry; it belongs to the picture
-8.11.2 record.entry
+8.11.2 record.plan
 8.11.3 - how a browser stores it; here a save is one text and it is checked
 8.12.1 - which machine does what; it belongs to the finished game
 8.12.2 - how one spoken line travels; no line is spoken here
@@ -362,13 +364,13 @@ RT-15 - live talk; no line is typed or spoken here
 9.13.3 check:lives
 9.14 - an order of building; paper, not a rule of the town
 7.18-FF fate.wakes story.miss
-G01 rivals.tale crew.word heads.how.lie
+G01 hearsay.himself hearsay.comes rivals.tale
 G02 memory.overheard
 G03 memory.weighed
-G04 purse.debt
+G04 purse.debt law.bought
 G05 heads.hook heads.how.hook
 G07 bonds.regard
-G08 fate.funeral matters.move.stronger kept.missed deeds.mates
+G08 deeds.mates contest.mates fate.funeral matters.move.stronger kept.missed
 G09 people.day
 G10 deeds.byothers
 G11 memory.recognised
@@ -376,11 +378,11 @@ G12 memory.sight
 G13 things.owner
 G14 contest.way.*
 G15 law.stage1 law.stage2 law.stage3
-G16 law.sawhim beat.words law.honest
+G16 people.duty beat.words law.honest law.sawhim
 G17 kept.held kept.theirs
 G18 aid.fire
 G19 body.harm
-G20 firm.name
+G20 firm.takings fares.none fares.goodrank firm.crowded firm.name
 G21 hold.away
 G22 story.flag
 G23 people.street
@@ -389,9 +391,9 @@ G26 bonds.regard
 G28 check:pace
 3.1.1 story.act1
 3.1.7 story.director story.heir story.lapse
-3.2.2 life.friend
+3.2.2 fares.radio crew.standin firm.driver
 3.2.3 fares.met
-3.2.5 life.friend
+3.2.5 friends.seen friends.confides friends.keeps friends.risk
 3.2.6 - one person finished in face and voice; here all of them have hours, ties, temper and matters, none has a face
 3.2.7 life.call
 3.4.1 fares.met fares.named
@@ -411,7 +413,7 @@ GD-08 jobs.offer
 3.6.2 memory.weighed
 3.6.3 - written lines for the street; the brief asks for none
 3.6.4 - written lines for the street; the brief asks for none
-3.6.5 matters.open
+3.6.5 record.ask matters.open
 3.6.6 record.ask
 3.6.8 - how he speaks; he answers here by moves out of lists
 FIT-F19 - how many written lines an hour; the brief asks for none

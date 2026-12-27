@@ -306,6 +306,14 @@
    "key": "paper_price",
    "value": 20000,
    "why": "blueprint 02, bribes: fifty for a constable on the road, two hundred for a man inside the station, eight hundred for the detective"
-  }
- ]
+  },
+    { "key": "loiter", "value": { "metres": 35, "friend": 0.25, "costs": 0.02 }, "why": "blueprint 1.1.7: a man who stands about at night without a reason draws a second look, and a neighbour says so; 35 metres is as far as a shape is seen" },
+    { "key": "runs_off", "value": { "armed": 0.5, "bare": 0.35 }, "why": "blueprint 2.5.3: whoever has little nerve flees, sooner if he has seen a weapon" },
+    { "key": "gathers", "value": { "mouth": 0.4, "nerve": 0.45, "metres": 90 }, "why": "blueprint 2.5.3: after a seen deed at least one gathers; whoever carries news from a mouth of 0.4 and has the nerve to go and look" },
+    { "key": "fetches", "value": { "else": 0.33, "medals and rings": 0.22, "a wristwatch": 0.22, "a carriage clock": 0.24, "a carriage clock and a tray of rings": 0.23, "a clock and a wireless": 0.36, "a car wireless": 0.4, "four transistor radios": 0.4, "a crate of car radios": 0.4, "a car": 0.2 }, "why": "blueprint 2.7.6: about a third of the shop price, a fifth for jewellery up to two fifths for a wireless or a video recorder; the scrap yard gives a fifth for a car" },
+    { "key": "hot_goods", "value": { "days": 5, "times": 0.7, "not_at": 0.55, "not_for": 2 }, "why": "blueprint 2.7.6: the buyer pays less for goods he reads as hot, and refuses the worst of them; the days and the share are chosen" },
+    { "key": "nearest", "value": 0.4, "why": "chosen: whom an enemy takes for his nearest friend is seen from outside, and is not always the one who likes him best" },
+    { "key": "finds_way", "value": 3, "why": "blueprint 6.9: ten places found unaided in three minutes each; a house he has never been to takes three minutes more, the first time" },
+    { "key": "drawer", "value": [{"id":"a spare key","key":true},{"id":"a key with a paper label","key":true},{"id":"an unpaid bill"},{"id":"letters tied with string"},{"id":"a photograph"},{"id":"some coins","pence":200},{"id":"some coins","pence":200},{"id":"half a packet of cigarettes"}], "why": "What an ordinary drawer holds, never worth more than two pounds (BLUEPRINT-04, FIT-P52)." }
+  ]
 }

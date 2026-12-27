@@ -1,5 +1,6 @@
 { "why": "What the street puts into a fight (1.3.5, CS-08, CS-28 to CS-35): what is at hand by the kind of place, and where a man can be backed against something. The sum is contest.js.",
   "hand": { "yard": "a tyre iron", "scrap_yard": "a length of pipe", "caff": "a chair", "snooker_hall": "a cue", "fish_dock": "a fish box", "dock": "a fish box", "landing": "a rope's end", "stall": "a kettle", "chip_shop": "a pan", "alley": "a dustbin lid", "home": "a poker", "garage": "a spanner", "warehouse": "a crate lid", "launderette": "a mop", "street": "a bottle", "else": "a bottle" },
+  "breaks": ["a chair", "a cue", "a fish box", "a crate lid", "a bottle", "a mop"],
   "ground": { "landing": "the edge of the quay", "dock": "the edge of the quay", "fishing_spot": "the edge of the quay", "yard": "a wall at his back", "warehouse": "a doorway", "stall": "the counter", "ruin": "loose brick", "waste_ground": "loose brick", "cab_rank": "the side of a car", "lock_ups": "a door at his back" },
   "stairs": ["home", "flat", "boarding_house", "cab_office", "snooker_hall", "warehouse"],
   "part": [["the ribs", 0.3], ["the hand", 0.2], ["the knee", 0.18], ["the eye", 0.17], ["the head", 0.15]] }

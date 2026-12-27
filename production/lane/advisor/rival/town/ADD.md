@@ -3,8 +3,9 @@
 This page is all you need. You write one row and four short forms of words, and run a few commands. No rule file has to be opened.
 Work in this folder (`town`). Only `node` is needed. What the commands write goes into `out/`, which nobody keeps.
 
-A **deed** is something somebody does to somebody else: a theft, a break-in, a beating, a fire. The rules do not know any kind by name.
-They read its row: what it is aimed at, when it can be done, how it is done, what it brings, how grave it is. From that they work out who
+A **deed** is something somebody does to somebody else: a theft, a break-in, a beating, a fire. What the rules do with a deed they read out of
+its row, not out of its name (a few make deeds of their own, such as the threat that lies in an answer, and know those by name; yours needs
+none of that): what it is aimed at, when it can be done, how it is done, what it brings, how grave it is. From that they work out who
 sees it, who is hurt by it, what that person does next, what the police make of it and what the goods bring.
 
 ## Step 1: one row in `data/deeds.json`
@@ -27,7 +28,7 @@ These must be there:
 | `sev` | how grave the town thinks it, 0 to 1 | shoplifting 0.2, radio 0.3, break-in 0.5, robbery 0.8, killing 1 |
 | `lvl` | how the law files it | 1 petty, 2 crime, 3 grave |
 | `want` | what the one who is hurt wants for it | `money`, `thing` (his own goods back), `blood`, `law`, `pride`, `ground` |
-| `every` | days before Frank would do the same kind again | 2 to 20; a hold-up 3, a trick 12 |
+| `every` | days before Frank would do the same kind again | 2 to 20; a hold-up 7, a trick 12 |
 
 A **trick** (`"how": "trick"`, with `aim` `person`) is only tried on somebody who does not know the one who does it, and never on anybody who
 has had it done to him or has heard of it. The greedy bite; whoever minds the law seldom does. If it comes off, nobody has noticed anything:
