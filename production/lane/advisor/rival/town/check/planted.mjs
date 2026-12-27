@@ -1,6 +1,6 @@
-// Does the truth program see a lie? node check/planted.mjs: twelve lies, one to a life, each put in on the tenth day, and each must be found.
+// Does the truth program see a lie? node check/planted.mjs: twenty lies, one to a life, each put in on the tenth day, and each must be found.
 import { loadTown } from '../load.mjs'; import { truth } from './truth.mjs';
-import { where, keep } from '../rules/people.js'; import { note, promise } from '../rules/record.js'; import { learn, deed } from '../rules/memory.js'; import { set } from '../rules/me.js';
+import { where, keep } from '../rules/people.js'; import { note, promise } from '../rules/record.js'; import { learn, deed } from '../rules/memory.js'; import { set } from '../rules/me.js'; import { like, scare } from '../rules/bonds.js';
 const D = loadTown(), me = D.roles.me, base = { r: 'plant', k: 'plant', b: ['row:number:meal'] }, far = (at) => D.ids.map((p) => D.people[p].home).concat(Object.keys(D.place)).find((a) => D.place[a]?.xy && D.place[at]?.xy && Math.hypot(D.place[a].xy[0] - D.place[at].xy[0], D.place[a].xy[1] - D.place[at].xy[1]) > 300);
 const someone = (W, n = 0) => D.ids.filter((p) => p !== me && where(W, D, p).at && !where(W, D, p).kept && !W.along[p])[n], mine = (W) => Object.keys(W.deeds).find((d) => W.deeds[d].by === me) ?? deed(W, { k: 'window', by: me, on: null, at: D.roles.rank_home, sev: 0.3, lvl: 1, e: base.b[0] });
 const LIES = {
@@ -15,6 +15,15 @@ const LIES = {
   'no cause': (W) => { note(W, { ...base, who: me, b: [] }); },
   'a cause that is nowhere': (W) => { note(W, { ...base, who: me, b: ['12.nothing.nobody.'] }); },
   'a gap in his hours': (W) => { W.me.segs.push({ a: W.me.until + 20, b: W.me.until + 40, at: W.me.segs.at(-1).at ?? W.me.segs.at(-1).to, why: 'x' }); set(W, 'until', W.me.until + 40); },
+  // the critic's: he put these in, and the program of that day let them pass
+  'feels what nothing brought him': (W) => { const e = W.log.find((x) => x.k === 'deed.done')?.id ?? W.log[3].id; for (const p of D.ids) if (p !== me) like(W, p, -0.6, e, true); },
+  'afraid of him for nothing': (W) => { for (const p of D.ids) if (p !== me) scare(W, D, p, 0.8); },
+  'a cause that cannot bring this': (W) => { for (const e of W.log) if (e.m > 8 * 1440 && e.m < 9 * 1440) e.b = [W.log[0].id]; },
+  'somebody paid what he had not': (W) => { const p = 'p:' + someone(W, 9); note(W, { ...base, k: 'paid', who: me, at: null, n: { pence: 500000, pay: [[p, 'pocket', 500000]] } }); W.money[p] -= 500000; W.money.pocket += 500000; },
+  'speaks to him from where he is not': (W) => { const p = D.ids.find((q) => q !== me && where(W, D, q).act === 'asleep' && D.place[where(W, D, q).at]?.off) ?? D.ids.find((q) => q !== me && D.place[where(W, D, q).at]?.off); W.ask = { kind: 'favour', who: p, at: W.me.where.at, a: {}, opts: [{ id: 'x', f: {} }] }; },
+  'a kind of thing no rule brings': (W) => { note(W, { ...base, k: 'dies', who: null, to: me, v: 3 }); },
+  'the dead feel': (W) => { const p = D.ids[7], e = W.log[5].id; W.dead[p] = { m: W.now - 3000, by: null, e, d: null, at: D.people[p].home }; like(W, p, 0.5, e, true); },
+  'he is dead': (W) => { W.dead[me] = { m: W.now, by: null, e: base.b[0], d: null, at: null }; },
   'the dead act': (W) => { const p = someone(W, 5); W.dead[p] = { m: W.now - 500, by: null, e: base.b[0], d: null, at: where(W, D, p).at }; note(W, { ...base, who: p, at: null }); },
 };
 let miss = 0; for (const [k, f] of Object.entries(LIES)) { let done = false; const r = truth(D, 3, 'ordinary', { where, max: 2, plant: (W) => { if (done || W.now < 10 * 1440 + 700 || W.ask) return; done = true; f(W); } }), ok = done && !!r.bad[k]; if (!ok) miss++; console.log(`${ok ? 'found ' : 'MISSED'} ${k}: ${r.bad[k]?.ex[0] ?? Object.keys(r.bad).join(', ')}`.slice(0, 190)); }

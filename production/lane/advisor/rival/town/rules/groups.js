@@ -28,4 +28,5 @@ import * as Asked from './asked.js';
 import * as Foe from './foe.js';
 import * as Bars from './bars.js';
 import * as Talked from './talked.js';
-export const EXTRA = [Things, Law, Beat, Call, Squad, Deeds, Matters, Asked, Heads, Fate, Firm, Crew, Hold, Rivals, Jobs, Story, Street, Days, Seen, Gear, Hands, Aid, Phone, Kept, Trade, Cars, Foe, Bars, Talked];
+import * as Hearsay from './hearsay.js';
+export const EXTRA = [Things, Law, Beat, Call, Squad, Deeds, Matters, Asked, Heads, Fate, Firm, Crew, Hold, Rivals, Jobs, Story, Street, Days, Seen, Gear, Hands, Aid, Phone, Kept, Trade, Cars, Foe, Bars, Talked, Hearsay];

@@ -18,13 +18,13 @@ const MODS = [Mem, Fares, Life, ...EXTRA], RUN = {}, DO = {}, ANSWER = {}, OFFER
 // two groups that answer to the same word would silently undo each other: that is refused at the door
 const join = (all, more, what) => { for (const k in more ?? {}) { if (all[k] && all[k] !== more[k]) throw new Error(`two rules for one ${what}: ${k}`); all[k] = more[k]; } };
 for (const m of MODS) { join(RUN, m.RUN, 'run'); join(DO, m.DO, 'do'); join(ANSWER, m.ANSWER, 'answer'); OFFERS.push(...(m.OFFERS ?? [])); }
-for (const m of [...MODS]) if (m.settleDay) DAILY.push(m.settleDay); const WAITS = MODS.map((m) => m.waits).filter(Boolean);
+for (const m of [...MODS]) if (m.settleDay) DAILY.push(m.settleDay); DAILY.push(Purse.settleDay); const WAITS = MODS.map((m) => m.waits).filter(Boolean);
 const END = 49 * DAY;
 // what a life carries besides its state: a few ways in for rule files that must not know each other
 const wire = (W, D) => { const q = Fares.question(D), def = (k, v) => Object.defineProperty(W, k, { value: v, enumerable: false, configurable: true, writable: true }); def('ask0', (w, a, e, p) => q(w, a, e, p, W)); def('nextWord', (w) => nextWord(w)); def('mustBe', (w) => mustBe(w)); def('etaTo', (w, place) => Me.eta(w, D, place)); def('debtOf', (w, d) => Purse.owe(w, d)); const mine = new Set(); for (const m of EXTRA) for (const k in m.WIRE ?? {}) { if (mine.has(k)) throw new Error('two rules for one wire: ' + k); mine.add(k); def(k, m.WIRE[k]); } };
 export function begin(D, seed, o = {}) {
   const W = { seed, off: o.off ?? [], without: o.without ?? null, over: false, choices: [], tried: {} }; const m0 = o.from ?? 9 * 60 + 10; R.start(W, m0); P.start(W, D); Bonds.start(W, D); Purse.start(W, D); Mem.start(W, D); Body.start(W, D); Me.start(W, D); Fares.start(W, D); for (const m of EXTRA) m.start?.(W, D); wire(W, D);
-  R.plan(W, W.now + 20, 'memory.talk', { key: 'talk' }); R.plan(W, DAY - 1, 'town.day', { key: 'day' }); for (const m of EXTRA) m.first?.(W, D); return W;
+  R.plan(W, W.now + 20, 'memory.talk', { key: 'talk' }); R.plan(W, DAY - 1, 'town.day', { key: 'day' }); Purse.first(W, D); for (const m of EXTRA) m.first?.(W, D); return W;
 }
 RUN['town.day'] = (W, D) => { for (const f of DAILY) f(W, D); Bonds.settle(W); if (W.now + DAY < END) R.plan(W, W.now + DAY, 'town.day', { key: 'day' }); };
 // the next hour he has given his word for
@@ -55,7 +55,7 @@ export function next(W, D) {
     if (WAITS.some((f) => f(W, D))) continue;
     // somebody who keeps choosing what takes no time stands about for five minutes
     const c = W.choices, k = c.length; if (k > 9 && c[k - 9][0] === Math.round(W.now) && c[k - 9][1] === 'free') { Me.stay(W, 5, 'stands about'); continue; }
-    Mem.faceAgain(W, D); settleFresh(W, D); R.put(W, { kind: 'free', at: W.me.where.at, opts: offers(W, D) });
+    Mem.faceAgain(W, D); settleFresh(W, D); if (Life.weary(W, D)) continue; R.put(W, { kind: 'free', at: W.me.where.at, opts: offers(W, D) });
   }
   throw new Error(`the loop turns without end at ${dayOf(W.now)} ${W.now}`);
 }

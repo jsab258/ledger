@@ -1,17 +1,31 @@
 // Three levels of people. Those with a card of their own act; the other named ones live their routine, carry talk and lend a
 // hand to someone they are tied to; everybody else is the street: counted by zone and hour, seen, and never remembered.
 // Where a person is follows from his routine, his errands and where he is kept: it is worked out, never set by hand.
-// Owns: errands, kept (custody, hospital, away, dead), along (whoever goes about with him).
+// Owns: errands, kept (custody, hospital, away, dead), along (whoever goes about with him), duty.
 import { DAY, dayOf, minOf, wday, band, pick, weather, clamp } from './time.js';
 import { minutes, metres, outdoors } from './map.js';
 import { chance, use } from './record.js';
-export const start = (W) => { W.errands = {}; W.kept = {}; W.along = {}; };
+export const start = (W) => { W.errands = {}; W.kept = {}; W.along = {}; W.duty = {}; };
+// work he gives a person: a car by day, a car by night, a post to stand at. From that day it takes the place of those hours of
+// that person's own routine; the rest of the day stays his own.
+const DUTY = new Map(), H6 = 360, H18 = 1080;
+function dutyRows(D, p, q, d) {
+  const key = `${p}|${q.as}|${q.at}|${q.a}|${q.b}|${d}`; let l = DUTY.get(key); if (l) return l; const own = D.day[p][d], home = D.people[p].home, at = (x) => { let i = own.length - 1; while (i > 0 && own[i].m > x) i--; return own[i]; }, A = q.a, B = q.b, act = q.as === 'post' ? 'stands at his post' : 'at the wheel';
+  if (B > A) { l = [...own.filter((r) => r.m < A && !(q.as !== 'post' && r.m > 0 && r.at !== home)), { m: A, at: q.at, act }, ...(B - A > 420 ? [{ m: A + 390, at: q.rest, act: 'his break' }, { m: A + 435, at: q.at, act }] : []), { m: B, at: at(B).at, act: at(B).act }, ...own.filter((r) => r.m > B)]; if (l[0].m > 0) l.unshift({ m: 0, at: home, act: 'home' }); }
+  else l = [{ m: 0, at: q.at, act: act + ' (the night)' }, { m: B, at: home, act: 'asleep' }, { m: Math.max(B + 480, 840), at: at(Math.max(B + 480, 840)).at, act: at(Math.max(B + 480, 840)).act }, ...own.filter((r) => r.m > Math.max(B + 480, 840) && r.m < A), { m: A, at: q.at, act: act + ' (the night)' }];
+  DUTY.set(key, l); return l;
+}
+const dutyAt = (W, p, m) => { const l = W.duty[p]; if (l) for (let i = l.length - 1; i >= 0; i--) if (m >= l[i].from && (l[i].to == null || m < l[i].to)) return l[i]; return null; };
+export const onDuty = (W, p) => { const l = W.duty[p]?.at(-1); return l && l.to == null ? l : null; };
+// one piece of work a person: a new one ends the old one. It begins at the next midnight, so that nobody is moved in the middle of a day.
+export function duty(W, D, p, q) { const l = (W.duty[p] ??= []), z = l.at(-1), from = (dayOf(W.now) + 1) * DAY; if (z && z.to == null) { if (q && z.as === q.as && z.at === q.at && z.a === q.a) return; z.to = from; if (z.from >= from) l.pop(); } if (q) { l.push({ from, to: null, rest: D.roles.caff, ...q }); use(W, 'people.duty'); } }
+const rowsOf = (W, D, p, m) => { const q = W.duty[p] ? dutyAt(W, p, m) : null; return q ? dutyRows(D, p, q, wday(m)) : D.day[p][wday(m)]; };
 export const level = (D, p) => (['principal', 'firm', 'rival_man', 'officer'].includes(D.people[p]?.kind) ? 1 : D.people[p] ? 2 : 3);
 const how = (D, a, b) => (metres(D, a, b) <= 200 ? 'foot' : 'bike');
 export const legs = (D, a, b) => minutes(D, a, b, how(D, a, b));
 // the routine's place at minute m, or null while he is on his way to it
-function routine(D, p, m) { const l = D.day[p][wday(m)], x = minOf(m); let i = l.length - 1; while (i > 0 && l[i].m > x) i--; const now = l[i], back = i ? l[i - 1] : D.day[p][(wday(m) + 6) % 7].at(-1), since = x - now.m, t = back.at === now.at ? 0 : legs(D, back.at, now.at); return since < t ? { at: null, to: now.at, from: back.at, act: 'on the way' } : { at: now.at, act: now.act }; }
-const plain = (D, p, m) => { const r = routine(D, p, m); return r.at ?? r.to; };
+function routine(W, D, p, m) { const l = rowsOf(W, D, p, m), x = minOf(m); let i = l.length - 1; while (i > 0 && l[i].m > x) i--; const now = l[i], back = i ? l[i - 1] : m >= DAY ? rowsOf(W, D, p, m - DAY).at(-1) : D.day[p][(wday(m) + 6) % 7].at(-1), since = x - now.m, t = back.at === now.at ? 0 : legs(D, back.at, now.at); return since < t ? { at: null, to: now.at, from: back.at, act: 'on the way' } : { at: now.at, act: now.act }; }
+const plain = (W, D, p, m) => { const r = routine(W, D, p, m); return r.at ?? r.to; };
 export function keptAt(W, p, m = W.now) { const k = W.kept[p]; if (!k) return null; for (let i = k.length - 1; i >= 0; i--) if (m >= k[i].from && m < k[i].to) return k[i]; return null; }
 export function where(W, D, p, m = W.now) {
   if (p === D.roles.me) return W.me ? W.me.where : { at: null };
@@ -19,8 +33,8 @@ export function where(W, D, p, m = W.now) {
   const v = W.lent; if (v && m >= v.from && m < v.until && v.at[p] !== undefined) return { at: v.at[p], act: 'in an evening of its own' };
   const k = keptAt(W, p, m); if (k) return { at: k.at, act: k.why, kept: true };
   const s = W.along[p]; if (s && m >= s.from && m < s.to) return m >= W.now ? { ...W.me.where, side: true } : { at: null, to: W.me.where.at, act: 'with him' };
-  const l = W.errands[p]; if (l) for (let i = l.length - 1; i >= 0; i--) { const e = l[i]; if (m >= e.from && m < e.to) return { at: e.at, act: e.why, errand: true }; if (m >= e.leave && m < e.from) return { at: null, to: e.at, act: 'on the way', errand: true }; if (m >= e.to && m < e.to + 1500) { const to = plain(D, p, m); if (m < e.to + legs(D, e.at, to)) return { at: null, to, act: 'on the way' }; break; } }
-  return routine(D, p, m);
+  const l = W.errands[p]; if (l) for (let i = l.length - 1; i >= 0; i--) { const e = l[i]; if (m >= e.from && m < e.to) return { at: e.at, act: e.why, errand: true }; if (m >= e.leave && m < e.from) return { at: null, to: e.at, act: 'on the way', errand: true }; if (m >= e.to && m < e.to + 1500) { const to = plain(W, D, p, m); if (m < e.to + legs(D, e.at, to)) return { at: null, to, act: 'on the way' }; break; } }
+  return routine(W, D, p, m);
 }
 // every named person lives the coming day by a routine of his own
 export const daily = (W, D) => { use(W, 'people.day', D.ids.filter((p) => alive(W, p) && !where(W, D, p, W.now + 1).kept).length); };
@@ -65,7 +79,7 @@ export function street(W, D, place, m = W.now) { const p = D.place[place]; if (!
 export { DAY, dayOf, pick, clamp, outdoors };
 // carried by a cab: he leaves with it, arrives with it, and stays where it put him down until his own hours call him on
 export function ride(W, D, p, leave, arr, place, stay, why) { if (!clear(W, p, leave, arr + stay)) return false; put(W, p, { leave, from: arr, to: arr + stay, at: place, why }); use(W, 'people.ride'); return true; }
-export function until(D, p, place, m) { const l = D.day[p][wday(m)], x = minOf(m); for (const r of l) if (r.m >= x - 30 && r.m <= x + 100 && r.at === place) return Math.max(5, r.m - x + 5); return 40; }
+export function until(W, D, p, place, m) { const l = rowsOf(W, D, p, m), x = minOf(m); for (const r of l) if (r.m >= x - 30 && r.m <= x + 100 && r.at === place) return Math.max(5, r.m - x + 5); return 40; }
 // at his side: from the place they are both in, for some hours; then he goes his own way from wherever they stand
 export function join(W, D, p, until) { const w = where(W, D, p); if (w.at !== W.me.where.at || !w.at || w.kept || !clear(W, p, W.now, until)) return false; W.along[p] = { from: W.now, to: until }; use(W, 'people.beside'); return true; }
 export function part(W, D, p, at = W.me.where.at) { const s = W.along[p]; if (!s) return; delete W.along[p]; if (at) put(W, p, { leave: W.now, from: W.now, to: W.now, at, why: 'parts from him' }); }

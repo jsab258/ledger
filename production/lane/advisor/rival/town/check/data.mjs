@@ -18,7 +18,7 @@ for (const r of D.deeds.rows) { if (!/^[a-z]+$/.test(r.id ?? '')) row(r, 'the id
 for (const k in D.tell.deeds) for (const f in D.tell.deeds[k]) for (const m of D.tell.deeds[k][f].matchAll(/\{([^}]*)\}/g)) if (!/^(by|on|on's|who|to|to's|at|pence:gbp|worth:gbp|thing|way~ways|who\.(he|him|his)|to\.(he|him|his)|[a-z]+(:[a-z]+)?)$/.test(m[1])) say(`words for ${k}: {${m[1]}} is not known`);
 for (const w of D.rivals.loose) for (const r of w.rows) if (!had.has(r)) say(`rivals.json, loose: no deed ${r}`); for (const r of D.crew.own.rows) if (!had.has(r)) say(`crew.json, own: no deed ${r}`);
 console.log(`${D.ids.length} people, ${Object.keys(D.place).length} places, ${D.rides.length} rides, ${D.happen.length} happenings, ${D.side.length} side stories, ${D.jobs.length} jobs, ${D.cal.length} days`);
-const W = { seed: 1, kept: {}, errands: {}, along: {}, uses: {}, met: {}, last: {}, kinds: {}, log: [], now: 0 }; let t = Date.now(), n = 0, way = 0;
+const W = { seed: 1, kept: {}, errands: {}, along: {}, duty: {}, uses: {}, met: {}, last: {}, kinds: {}, log: [], now: 0 }; let t = Date.now(), n = 0, way = 0;
 for (let m = 0; m < 1440 * 7; m += 30) for (const p of D.ids) { n++; if (!P.where(W, D, p, m).at) way++; }
 console.log(`${n} looks at where people are, ${way} of them on the way, ${Date.now() - t} ms`);
 W.now = 1440 + 600; console.log('Tuesday 10:00 at the caff:', P.at(W, D, D.roles.caff).join(', ')); console.log('at the office:', P.at(W, D, D.roles.office).join(', '), '| weather', T.weather(D, 1, W.now), '| street', P.street(W, D, D.roles.rank_home));

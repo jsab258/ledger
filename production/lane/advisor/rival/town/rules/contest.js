@@ -4,10 +4,11 @@ import { clamp, light, weather, wetness, isDark } from './time.js';
 import { metres } from './map.js';
 import { chance, use } from './record.js';
 import { state, marks, part } from './body.js';
+import { tired } from './me.js';
 const sig = (x) => 1 / (1 + Math.exp(-x)), r2 = (x) => Math.round(x * 100) / 100;
 export const CARE = { careless: -1.45, plain: 0.1, careful: 1.32 }; // one man against one as good: 19, 52 and 79 in a hundred
 const KIND = { boxer: 1.15, brawler: 1, big_man: 1.22, knife_man: 1, wiry: 0.95 };
-export function might(W, D, p) { const x = D.people[p], me = p === D.roles.me, sore = part(W, p) === 'the hand' ? 0.86 : 1, base = sore * me ? 0.95 + 0.25 * (W.me.skill.hand ?? 0) : (KIND[x.fights] ?? 0.72) * (x.age >= 60 ? 0.75 : 1) * (x.sex === 'f' && !x.fights ? 0.8 : 1); if (x.fights) use(W, 'contest.kind.' + x.fights); return base * [1, 0.9, 0.7, 0.4, 0][state(W, p)]; }
+export function might(W, D, p) { const x = D.people[p], me = p === D.roles.me, sore = part(W, p) === 'the hand' ? 0.86 : 1, base = sore * me ? 0.95 + 0.25 * (W.me.skill.hand ?? 0) : (KIND[x.fights] ?? 0.72) * (x.age >= 60 ? 0.75 : 1) * (x.sex === 'f' && !x.fights ? 0.8 : 1); if (x.fights) use(W, 'contest.kind.' + x.fights); if (me && tired(W) > 0) use(W, 'contest.tired'); return base * (me ? 1 - 0.3 * tired(W) : 1) * [1, 0.9, 0.7, 0.4, 0][state(W, p)]; }
 const ARM = { none: 0, stick: 0.7, blade: 1.1, gun: 2.6 };
 // will he stand? each step up the ladder, each man more, a thing shown; watched or cornered he stands longer
 export function folds(W, D, p, o) { const r = weighsUp(W, D, p, o); if (o.shown === 'gun' && r.yes) use(W, 'contest.givesup'); return r; }
@@ -25,7 +26,7 @@ export function fight(W, D, o) {
   return { p: r2(p), won, parts: parts.map(([a, b]) => [a, r2(b)]), secs, harm: { loser: lost, winner }, dead, beats };
 }
 // coming up behind a man in the dark: put out, noticed, or neither
-export function creep(W, D, o) { const lit = o.lit ?? light(D, W.now, o.at), p = clamp(0.62 * (1.15 - lit) + 0.12 * (W.me.skill.quiet ?? 0) + (o.care === 'careful' ? 0.12 : o.care === 'careless' ? -0.3 : 0), 0.05, 0.75), r = chance(W, `creep|${o.key}`), seen = clamp(0.13 + (lit - 0.12) * 0.5 + (o.care === 'careless' ? 0.3 : 0), 0.05, 0.8); use(W, 'contest.creep'); return { p: r2(p), seen: r2(seen), out: r < p, noticed: r >= p && r < p + seen * (1 - p) + 0.1 }; }
+export function creep(W, D, o) { const lit = o.lit ?? light(D, W.now, o.at), p = clamp(0.62 * (1.15 - lit) - 0.15 * tired(W) + 0.12 * (W.me.skill.quiet ?? 0) + (o.care === 'careful' ? 0.12 : o.care === 'careless' ? -0.3 : 0), 0.05, 0.75), r = chance(W, `creep|${o.key}`), seen = clamp(0.13 + (lit - 0.12) * 0.5 + (o.care === 'careless' ? 0.3 : 0), 0.05, 0.8); use(W, 'contest.creep'); return { p: r2(p), seen: r2(seen), out: r < p, noticed: r >= p && r < p + seen * (1 - p) + 0.1 }; }
 // getting in: a way, a tool, minutes, noise, and what it leaves on the door
 export const WAYS = { key: { mins: 1, noise: 0, mark: 0 }, pick: { mins: 6, noise: 2, mark: 0, sure: 0.75 }, back: { mins: 4, noise: 6, mark: 1, sure: 0.9 }, bar: { mins: 2, noise: 'noise.reach_day_m.forced_door', mark: 1 }, glass: { mins: 2, noise: 'noise.reach_day_m.broken_glass', mark: 1 }, roof: { mins: 8, noise: 4, mark: 0, sure: 0.8 }, open: { mins: 0, noise: 0, mark: 0 } };
 export const loudness = (D, way) => (typeof WAYS[way].noise === 'string' ? D.t[WAYS[way].noise] : WAYS[way].noise);

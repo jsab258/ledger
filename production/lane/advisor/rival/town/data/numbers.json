@@ -268,6 +268,31 @@
    "why": "chosen: nobody makes an appointment over less than twenty pounds"
   },
   {
+   "key": "week_money",
+   "value": { "principal": 18000, "firm": 11000, "regular": 14000, "minor": 13000, "rival_man": 15000, "officer": 23000, "head": 60000, "shop": 0.2, "saved": 14 },
+   "why": "chosen, not measured: a week's money in 1990 for a labourer, a clerk, a constable; a shopkeeper keeps a fifth of the till; whoever is careful has put by up to fourteen weeks of it"
+  },
+  {
+   "key": "drops_off",
+   "value": 30,
+   "why": "chosen: after thirty hours on his feet a man falls asleep where he sits; from the twentieth on he may nod at the wheel"
+  },
+  {
+   "key": "rank_rides",
+   "value": { "dead": 40, "good": 65, "hours": 108, "ride": 20 },
+   "why": "BLUEPRINT-02 2.7.4 (economy pass 4b): a car has 40 rides in its week on a dead rank and 65 on a good one from rung 2; 108 hours are its two drivers, six days of nine hours each; 20 minutes are the ride itself and the way back"
+  },
+  {
+   "key": "least_head",
+   "value": 7500,
+   "why": "chosen: the head of a firm does not send for a man over twenty pounds"
+  },
+  {
+   "key": "buyers",
+   "value": { "a car": ["car_dealer", "car_lot"], "sheet lead": ["scrap", "scrap_yard"], "else": ["fence", "fence_shop"] },
+   "why": "blueprint cast and map: the used-car dealer at the gate end of the north road, the scrap dealer with his scales, and the pawnbroker for the rest"
+  },
+  {
    "key": "blood_price",
    "value": { "pence": 11000, "kinds": ["knockdown", "runover", "beating", "shooting", "mug", "fire"] },
    "why": "chosen: what a hurt body asks for, times how grave it was; a broken arm is worth about two weeks' wages"
