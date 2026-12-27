@@ -12,3 +12,10 @@ On his PC there are folders for Sunshine, Tailscale and Parsec (seen by name on 
 
 Not while jobs measure (Mon 28 Dec 13:10 to 18:00, nights 23 to 7 up to Fri 1 Jan); no restart of the PC while jobs run. Bring it up ONCE: in the morning summary of Saturday 2 January, when he plays anyway.
 Sources: https://github.com/moonlight-stream/moonlight-docs/wiki/Setup-Guide , https://docs.lizardbyte.dev/projects/sunshine/master/md_docs_2configuration.html , https://tailscale.com/docs/install/android
+
+## Every day, once it stands (his question, 27 December 23:44: "or whatever we have ready to test at any point in time")
+
+Box on, Moonlight, his PC, one of two tiles, play, quit the session. Nothing to change on the PC when a new build lands:
+- Tile LEDGER = C:\Users\Jafar\ledger-work\evening\PLAY.bat; it always starts the newest build (the jobs keep it so).
+- Tile TESTS = TO BUILD at the setup, a small job: one page for the controller that lists what waits for him (from the tracker's "play" and the jobs' own start files), newest first, one line each on what to look for, one button starts it. We keep the list.
+To check at the setup: the PC locked or the monitor off (black picture?), sound moves to the television, a game started over the stream counts as "visible window of the owner" for the jobs, the start file closes the game when he quits, a keyboard at the box for typed talk, buttons shown as PlayStation.
