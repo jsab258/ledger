@@ -5,11 +5,16 @@
 // Owns: friend.
 import { DAY } from './time.js';
 import { note, use, plan, put } from './record.js';
-import { where, alive, asleep } from './people.js';
+import { where, alive, asleep, send, free } from './people.js';
 import { like, refuse, refuses } from './bonds.js';
 import * as M from './memory.js';
 import * as Me from './me.js';
-export const start = (W) => { W.friend = { told: {}, seen: {}, asked: {}, at: null }; };
+export const start = (W) => { W.friend = { told: {}, seen: {}, asked: {}, at: null, sunday: {} }; };
+// The last Sunday, when the books are closed. The story has nothing more to say; but whoever likes him looks in, one after another,
+// first the one who stood by him, and asks for nothing. He can sit down with them, or have a fare waiting. To some nobody comes.
+export const first = (W, D) => plan(W, (D.cal.length - 1) * DAY + 625, 'friends.sunday', { key: 'sunday', i: 0, n: 0 });
+const moved = (W, p, s) => (W.close[p] ?? []).filter((q) => q[1] * s > 0 && q[2]).sort((a, b) => (b[1] - a[1]) * s || b[0] - a[0])[0];
+const guests = (W, D) => D.ids.filter((p) => p !== D.roles.me && alive(W, p) && !where(W, D, p).kept && !refuses(W, p) && !W.friend.sunday[p] && W.regard[p] >= D.n.looks_in && moved(W, p, 1)).map((p) => [D.roles.close.includes(p) && !stands(W, D, p).why ? 1 : 0, W.regard[p], p]).sort((a, b) => b[0] - a[0] || b[1] - a[1] || (a[2] < b[2] ? -1 : 1)).map((q) => q[2]);
 const his = (W, D) => Object.values(W.deeds).filter((x) => x.by === D.roles.me);
 // what lies on his mind that this one does not know: the heaviest first
 const onMind = (W, D, p) => his(W, D).filter((x) => x.sev >= 0.15 && W.now - x.m < 25 * DAY && x.on !== p && M.has(W, p, x.id)?.who !== 4 && !(W.friend.told[p] ?? []).includes(x.id)).sort((a, b) => b.sev - a.sev || b.m - a.m)[0] ?? null;
@@ -23,8 +28,21 @@ export const WIRE = {
   calledOn: (W, D, p, e) => { if (!D.roles.close.includes(p)) return; W.friend.seen[p] = (W.friend.seen[p] ?? 0) + 1; use(W, 'friends.seen'); if (W.regard[p] < 0.25 || W.friend.asked[p] > W.now - 9 * DAY || !(onMind(W, D, p)?.sev >= ((W.friend.told[p] ?? []).length >= 2 ? 0.6 : 0))) return; plan(W, W.now + 1, 'friends.tongue', { key: p, p, e }); },
   confided: (W, D, p, d) => { if (D.roles.close.includes(p)) (W.friend.told[p] ??= []).push(d); },
 };
-export const RUN = { 'friends.tongue': (W, D, a) => { const p = a.p, x = onMind(W, D, p), t = D.people[p].temper; if (!x || W.ask || !W.me.where.at || Me.held(W) || where(W, D, p).at !== W.me.where.at || asleep(W, D, p)) return; W.friend.asked[p] = W.now; put(W, { kind: 'confide', who: p, at: W.me.where.at, a: { p, d: x.id, e: a.e }, opts: [{ id: 'tells the truth about it', f: { warm: 0.07, risk: 0.04 + 0.25 * x.sev * Math.max(0, t.law - 0.25) + 0.15 * x.sev * t.mouth, tag: 'open' } }, { id: 'says that it is nothing', f: { tag: 'plain' } }] }); } };
-export const ANSWER = { confide: (W, D, ask, o, b) => {
+export const RUN = {
+  'friends.sunday': (W, D, a) => { const at = W.me.where.at, me = D.roles.me, l = guests(W, D), again = () => plan(W, W.now + 25, 'friends.sunday', { ...a, key: 'sunday', n: a.n + 1 });
+    if (!l.length) { if (Object.keys(W.friend.sunday).length) return; if (W.now % DAY < 1140) return again(); const low = [D.roles.close, D.ids].map((l) => l.map((q) => [moved(W, q, -1), q]).filter((q) => q[0]).sort((x, y) => x[0][1] - y[0][1])[0]).find(Boolean); if (!low) return; if (!at) return again(); note(W, { r: 'friends.nobody', k: 'nobody.looks.in', who: me, at, c: ['p:' + low[1]], b: [low[0][2]], v: 1 }); use(W, 'friends.nobody'); return; }
+    if (a.i > 3) return; if (!at || W.ask || D.place[at].off || Me.held(W) || Me.BUSY.test(W.me.where.act ?? '')) return again();
+    // the first of them who can be there before he drives on
+    let arr = null; const p = l.find((q) => !asleep(W, D, q) && (arr = where(W, D, q).at === at ? W.now : free(W, q) ? send(W, D, q, at, W.now + 2, 50, 'looks in on him', 30) : null) != null); if (!p) return again(); plan(W, arr, 'friends.looksin', { ...a, key: p, p, at }); },
+  'friends.looksin': (W, D, a) => { const p = a.p, me = D.roles.me, b = [moved(W, p, 1)?.[2]]; if (where(W, D, p).at !== a.at) { plan(W, W.now + 25, 'friends.sunday', { key: 'sunday', i: a.i, n: a.n + 1 }); return; }
+    if (W.me.where.at !== a.at || W.ask || Me.held(W) || Me.BUSY.test(W.me.where.act ?? '')) { note(W, { r: 'friends.sunday', k: 'finds.him.out', who: p, at: a.at, n: { of: me }, b, v: 0 }); plan(W, W.now + 25, 'friends.sunday', { key: 'sunday', i: a.i, n: a.n + 1 }); return; }
+    W.friend.sunday[p] = W.now; plan(W, W.now + 150, 'friends.sunday', { key: 'sunday', i: a.i + 1, n: 0 });
+    const e = note(W, { r: 'friends.sunday', k: 'looks.in', who: p, to: me, at: a.at, n: { stands: D.roles.close.includes(p) && !stands(W, D, p).why ? true : undefined, nth: a.i }, b, v: 2 }); use(W, 'friends.sunday'); Me.cut(W);
+    put(W, { kind: 'sunday', who: p, at: a.at, a: { p, e, nth: a.i }, opts: [{ id: 'sits down with', f: { warm: 0.3, tag: 'kind' } }, { id: 'has a fare waiting', f: { gain: 400, tag: 'plain' } }] }); },
+  'friends.tongue': (W, D, a) => { const p = a.p, x = onMind(W, D, p), t = D.people[p].temper; if (!x || W.ask || !W.me.where.at || Me.held(W) || where(W, D, p).at !== W.me.where.at || asleep(W, D, p)) return; W.friend.asked[p] = W.now; put(W, { kind: 'confide', who: p, at: W.me.where.at, a: { p, d: x.id, e: a.e }, opts: [{ id: 'tells the truth about it', f: { warm: 0.07, risk: 0.04 + 0.25 * x.sev * Math.max(0, t.law - 0.25) + 0.15 * x.sev * t.mouth, tag: 'open' } }, { id: 'says that it is nothing', f: { tag: 'plain' } }] }); } };
+export const ANSWER = {
+  sunday: (W, D, ask, o, b) => { const { p, e: e0 } = ask.a, sits = o.id === 'sits down with', e = note(W, { r: 'friends.sits', k: sits ? 'sits.with' : 'fare.waiting', who: D.roles.me, to: p, at: ask.at, n: { nth: ask.a.nth }, b: [e0, b], v: 1 }); like(W, p, sits ? 0.05 : -0.03, e); use(W, 'friends.sits'); if (sits) Me.stay(W, 40, 'sits with somebody'); },
+  confide: (W, D, ask, o, b) => {
   const { p, d, e: e0 } = ask.a, me = D.roles.me, x = W.deeds[d], t = D.people[p].temper; if (o.id !== 'tells the truth about it') { note(W, { r: 'friends.keeps', k: 'keeps.it.in', who: me, to: p, at: ask.at, n: { about: x.on ?? undefined }, b: [e0, b], v: 1 }); use(W, 'friends.keeps'); return; }
   const e = note(W, { r: 'friends.confides', k: 'confides', who: me, to: p, at: ask.at, n: { deed: d }, knows: [d], b: [e0, x.e, b], v: 2 }); M.learn(W, D, p, { d, how: 'told', from: me, at: ask.at, sure: 0.95, who: 4, hop: 1, e }); (W.friend.told[p] ??= []).push(d); use(W, 'friends.confides'); Me.stay(W, 15, 'tells somebody the truth');
   if (t.mouth < 0.7 || W.regard[p] >= 0.55) M.hush(W, p, d, e); else use(W, 'friends.risk'); const shock = x.sev * Math.max(0, t.law - 0.2) * 0.35 + (x.sev >= 0.8 ? 0.4 : 0); like(W, p, 0.08 - shock, e); if (x.sev >= 0.8 && W.regard[p] < 0.2) { refuse(W, p, W.now + 30 * DAY, e); use(W, 'friends.lost'); } } };

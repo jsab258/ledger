@@ -8,6 +8,8 @@ export const start = (W, D) => { W.me = { where: { at: D.roles.landing, act: 'of
 export const steps = (W, l) => { W.me.steps.push(...l); }; export const clearSteps = (W) => { W.me.steps = []; W.me.plan = null; };
 // what follows at once from what he has just done goes before whatever else he had in mind
 export const soon = (W, l) => { W.me.steps.unshift(...l); };
+// what he is at when nobody can come up to him: asleep, in somebody's house, or keeping out of sight
+export const BUSY = /asleep|inside|at it|out of sight|the gap|off the boat|stands still|his breath|a drawer|inner door|after a runner|dark/;
 export const nextStep = (W) => W.me.steps.shift(); export const first = (W, s) => { W.me.steps.unshift(s); };
 const seg = (W, s) => { const l = W.me.segs, z = l.at(-1); if (z && z.at === s.at && z.b === s.a && z.why === s.why && s.at) z.b = s.b; else l.push(s); };
 // where he is just now is the stretch this minute belongs to; where he ends is the last one laid down

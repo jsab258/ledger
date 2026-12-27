@@ -316,6 +316,8 @@
     { "key": "finds_way", "value": 3, "why": "blueprint 6.9: ten places found unaided in three minutes each; a house he has never been to takes three minutes more, the first time" },
     { "key": "drawer", "value": [{"id":"a spare key","key":true},{"id":"a key with a paper label","key":true},{"id":"an unpaid bill"},{"id":"letters tied with string"},{"id":"a photograph"},{"id":"some coins","pence":200},{"id":"some coins","pence":200},{"id":"half a packet of cigarettes"}], "why": "What an ordinary drawer holds, never worth more than two pounds (BLUEPRINT-04, FIT-P52)." },
     { "key": "brakes_30mph_m", "value": 9.5, "why": "BLUEPRINT-01, 1.2.1: dry braking from thirty miles an hour takes 8 to 11 metres, wet 1.3 to 1.6 times as much" },
-    { "key": "quiet_hours", "value": 7, "why": "BLUEPRINT-02 (7.1): something every ninety minutes of his day; when for so many hours nobody has come to him with anything, the next one with a question does not wait" }
+    { "key": "quiet_hours", "value": 7, "why": "BLUEPRINT-02 (7.1): something every ninety minutes of his day; when for so many hours nobody has come to him with anything, the next one with a question does not wait" },
+    { "key": "sides_week", "value": 4, "why": "32 side stories over seven weeks: 32 / 7 = 4.6; without a bound two in three are gone after three weeks and the last ones are empty" },
+    { "key": "looks_in", "value": 0.4, "why": "the same warmth that lets somebody lie for him or stand surety (bonds): below it nobody crosses the town for nothing" }
   ]
 }

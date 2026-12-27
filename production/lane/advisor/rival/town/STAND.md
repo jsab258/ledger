@@ -9,16 +9,17 @@ What it is like, what never happens in it and where it is dull stands on one pag
 call, a lamp at the window and a man at the station who can be paid; 24 kinds of deed from rows; matters and the hour they come to a head; feuds between
 others; people who ask him who it was; the beaten and the dead; crew; what he owns; three rival firms and an enemy with a plan; the county squad; the
 story's 65 cards; the street, letters, the evening paper; jobs that somebody offers him; ambulance and fire, the telephone, clothes, tools and guns; a
-person held a night; cars; the pages he reads; an ending that reads what he did; a save that is small and exact.
+person held a night; cars; the pages he reads; an ending that reads what he did, and a last Sunday on which whoever still
+likes him looks in; a save that is small and exact.
 
-| Condition | Checked by | Last result (27 December, 10:02) |
+| Condition | Checked by | Last result (27 December, 11:44) |
 |---|---|---|
 | 1 | `lives.mjs` | 100 lives of 49 days, five unlike Franks, no crash; one life about two seconds |
 | 2 | `same.mjs`, `check/wednesday.mjs` | the old Wednesday the same to the letter with the town's rules off; on, every difference carries the name of its rule |
-| 3 | `check/rules.mjs` | 418 rows: an ordinary Frank meets 333, 16 are held by a program, 7 only the others meet, 1 nobody met, 61 have no rule and say why; forty by lot: 34 (asked: 32) |
-| 4 | `check/truth.mjs`, `check/planted.mjs` | 100 lives, 382,671 entries, 531,129 causes, 211,273 pieces of knowledge, 185,998 payments, 19,684 hours set: 99 lives without a fault; 23 of 23 planted lies found |
-| 5 | `check/without.mjs`, `check/tenth.mjs`, `check/care.mjs` | 40 deeds taken out, 40 change the week, 40 without one loose end, 6 of 6 leaks on purpose found; the tenth deed costs 106 in 100 of the first (asked: 34); careless robots caught 57 times in 100 (asked: more than 50), careful ones get away 81 in 100 (asked: 67) |
-| 6 | `check/names.mjs`, `check/writers.mjs`, `check/save.mjs` | 0 of 3,124 lines name a person or a place; 0 of 1,075 fields have two writers; the biggest save after 49 days is 1.41 MB, and 100 of 100 lives go on from it to the letter |
+| 3 | `check/rules.mjs` | 418 rows: an ordinary Frank meets 331, 16 are held by a program, 8 only the others meet, 2 nobody met, 61 have no rule and say why; forty by lot: 34 (asked: 32) |
+| 4 | `check/truth.mjs`, `check/planted.mjs` | 100 lives, 384,978 entries, 534,678 causes, 211,940 pieces of knowledge, 186,911 payments, 19,490 hours set: 100 lives without a fault; 23 of 23 planted lies found |
+| 5 | `check/without.mjs`, `check/tenth.mjs`, `check/care.mjs` | 130 deeds taken out, one at a time: 129 change the week (the last was a back door that held, at night, unseen), and all 130 leave no loose end; 6 of 6 leaks on purpose found; the tenth deed costs 97 in 100 of the first (asked: 34); careless robots caught 56 times in 100 (asked: more than 50), careful ones get away 80 in 100 (asked: 67) |
+| 6 | `check/names.mjs`, `check/writers.mjs`, `check/save.mjs` | 0 of 3,148 lines name a person or a place; 0 of 1,106 fields have two writers; the biggest save after 49 days is 1.42 MB, and 100 of 100 lives go on from it to the letter |
 | 7 | a fresh helper | done: 15 minutes with ADD.md alone, no rule file opened (`proof/add.md`) |
 | 8 | three fresh readers | done: three of three want the next day (`proof/readers.md`, with what became of every point they made) |
 
