@@ -1,55 +1,67 @@
 # Three whole ways
 
-27 December 2026. Marks as in GAPS.md: [M] measured by us, [T] tried here today, E our estimate, W the maker's word, S only a search summary, [12] a source in GAPS.md. "Weeks" are weeks of one AI session at work; several can run side by side, but there is only one PC to test on.
+27 December 2026, mended after two critics (their reports: `critics`). Marks as in GAPS.md: [M] measured by us, [T] tried here today, E our estimate, W the maker's word, S only a search summary, [12] a source in GAPS.md. "Weeks" are weeks of one AI session; several can run side by side, but there is one PC to test on and one pair of eyes.
 
-**Recommendation: stay with our renderer. Sell it inside a browser core of our own with a fixed version. Take the step to a Windows program without a browser when two tests on his PC say so, and keep the drawing code ready for it. Do not go to Unreal.**
+**Recommendation: stay with our renderer; sell it inside a browser core of our own (Electron), renewed about twice a year. Go on to a Windows program without a browser when two tests on his PC say so. Do not move to Unreal now. This is "probably", not "surely": nobody has yet shown a wet night with twenty people near him at 60, in any of the three ways.**
 
 ## Side by side
 
 | | 1. Stay in the browser | 2. Our own Windows program | 3. Unreal 5.9 |
 |---|---|---|---|
-| What it is | three.js as today. For the sale packed with its own fixed Chrome core (Electron), so that Steam, pad and saves work | The same game without a browser. **2a** our three.js drawing on ANGLE, the part of Chrome that talks to the card, plus AMD's enlarger. **2b** the drawing written anew for DirectX 12 or Vulkan | The game drawn by Epic's engine, rules and car carried over in C++ |
-| Work still to do | all rows of GAPS.md: 22 to 35 weeks E (light and weather 7 to 11, crowds, surfaces, loading 6 to 11, people 5 to 7, everything round it 4 to 6) | the same, plus **2a** 3 to 7 weeks E: window, pad, sound, a see-through layer for our HTML menus, handing pictures to AMD's file on the card, the drawing on a second thread (every call for it exists in open code, `notes/F`). **2b** two to three months E on top | 3 to 5 months E to stand where we stand, then the same people, touch, surfaces, sound and town as in the other two; light, edges, enlarging, Steam (2 to 3 weeks) saved |
-| What it runs at today on his PC | quarter without people 110 to 126 a second; one finished street 66 to 103; eight people at 1920 x 1080 enlarged 58 to 60 [M1 to M3] | not measured; one command is ready. Here: same picture dot for dot, AMD's enlarger ran on our pictures [T2] | 48 m of street at 55 per cent size: High 8.3 ms, everything up with the voice on the card 16.0; packaged 60.5 a second with 664 of 1,500 pictures late; 6.6 GB at the peak [M6] |
-| What is thrown away | nothing | **2a** little: the menus and papers stay HTML in a see-through window over the picture, as Threedog Native (MIT) does with Microsoft's WebView2 (`notes/F`, part 4). **2b** the drawing code too (about 545,000 characters [M7]); shapes, light table, people, rules stay | drawing code, 344,000 characters of shape code, the baked light (96 MB) [M7], our own man and his hair, the recorded clothes, all menus. The match to the last digit between our two versions of the rules breaks, because Unreal's vehicle and physics sums are done in lower precision [M7] |
+| What it is | three.js as today. For the sale packed with its own Chrome core (Electron), so that Steam, pad and saves work | The same game without a browser. **2a** our three.js drawing on ANGLE, the part of Chrome that talks to the card, plus AMD's enlarger. **2b** the drawing written anew for DirectX 12 or Vulkan | The game drawn by Epic's engine, rules and car carried over in C++ |
+| Work still to do, E, reckoned below | 29 to 48 weeks | **2a** 3 to 7 weeks more. **2b** two to three months more on top | 23 to 37 weeks, 9 to 14 of them only to stand where we stand |
+| What it runs at today on his PC | quarter without people 110 to 126 a second [M2]; one finished street 66 to 103 at full size [M1]; eight people at 1920 x 1080 enlarged 58 to 60 [M3] | not measured; one command is ready. Here a small street of ours drew the same dot for dot, and AMD's older enlarger ran on its pictures [T2] | 48 m of street at 55 per cent size with the voice on the card: High 9.5 ms a picture (card 8.3), everything up 16.0 (card 13.3). At full size, title screen: High 15.1, everything up 26.3 [M6]. Packaged 14 December: 60.5 a second, worst picture 23.5 ms, 664 of 1,500 over 16.7; 6.6 GB [M10] |
+| What is thrown away | nothing | **2a** little: menus and papers stay HTML in a see-through window over the picture, as Threedog Native (MIT) does (`notes/F`, part 4). **2b** the drawing code too (about 545,000 characters [M7]); shapes, light table, people, rules stay | drawing code, the baked light (96 MB) [M7], our own man's skin and hair, the recorded clothes, the menus; the shapes can be handed over as files. The match to the last digit between our two versions of the rules stays if our own car sums stay: under Unreal's settings they came out the same, bit for bit, in 46 of 46 files [M7] |
 | Money | Steam 100 dollars, signing about 120 a year (`notes/D`) | the same | the same, and 5 per cent above a million dollars [88 S] |
+
+## How the weeks were reckoned (all E)
+
+| Part (rows of GAPS.md) | Ours | Left to do in Unreal |
+|---|---|---|
+| Light, weather, water, edges, finish (1 to 13) | 7 to 11 | 2 to 3: fit it to his card and to Britain 1990 |
+| Crowds, surfaces, loading, first start, tools (14 to 22) | 6 to 11 | 3 to 6: surfaces are the same work |
+| People: walking, touch, cloth, hair, faces (23 to 32) | 5 to 8 | 4 to 6; walking only if Epic allows AI helpers near its clips [46] |
+| Sound, pad, Steam, crashes, saves (33 to 43) | 4 to 6 | 2 to 3 |
+| Second thread, talk, traffic, guns, stairs, marks, weaker PCs (45 to 56) | 7 to 12 | 3 to 5 |
+| Moving: shapes 1 to 2, brick, setts, tar and glass as Unreal materials 3 to 4, our people 3 to 4, rules, car and talk joined 1 to 2, menus 1 to 2 | none | 9 to 14 |
+| **Together** | **29 to 48** | **23 to 37** |
+
+**So on paper Unreal does not need more work than we do, perhaps a fifth less.** That is no reason against it, and it is said here plainly. The table takes for granted that a week there brings as much as a week here. Our own record says otherwise: one 48-metre street after 6,240 commits, 39.7 minutes for one finished package, against 53 minutes in the middle from a fault he names to its cure [M7]. Unreal 5.9's door for AI helpers is new, better and marked Experimental [36]; we have never opened it.
 
 ## What a player would see
 
 | | 1. Browser | 2. Own program | 3. Unreal |
 |---|---|---|---|
 | Standing in a street by day | the same in all three, if surfaces and ground are as good; that work is equal everywhere | same | same |
-| Walking along railings and wires | some crawling stays | **clean, with AMD's enlarger** | clean, a little soft |
-| A wet night with twenty people near | at full size about 33 pictures a second; at 60 only at 1920 x 1080, stretched | **60, enlarged by AMD's file**, by our sum with one millisecond to spare | 60 only with settings at High and a small picture enlarged. Shipped Unreal games with a town run at 30 to 44 a second at 2560 x 1440 on the bigger sister of his card [32] |
+| Walking along railings and wires | some crawling stays | hoped cleaner with AMD's enlarger; **not seen by us yet** | clean, a little soft |
+| A wet night with twenty people near | at full size perhaps 33 pictures a second; at 60 only at 1920 x 1080, stretched, and only when the processor's part is cured | about 60 on paper, if AMD's enlarger and the three levels of people both hold | by the same sum 15 ms by day and 19 at night on the card at High, enlarged: also on the edge (GAPS.md, part 6) |
 | A shop window | the street in it, not every passer-by | the same, later perhaps all | everybody, when traced rays are on, for 3 to 4 ms more [M6] |
-| Hair close by | good, dear | good and cheap (single hairs by compute, as Indiana Jones does [60]) | good, dear for near heads [59] |
-| Walking, touching, falling | our recordings, our touches | the same | Epic's clips for walking and getting up, if Epic allows AI helpers near them [46]; touches are our work there too |
-| First start | under 40 s hoped for, 268 today | the same as in the browser at first: ordinary ANGLE refuses finished shaders on another card; shipping them needs an ANGLE we build ourselves (`notes/F`, part 3) or way 2b | under a minute by Epic, 5 to 10 minutes in the newest big game [31, 32] |
+| Hair close by | good, dear | good and cheap later (single hairs by compute, as Indiana Jones does [60]) | good, dear for near heads [59] |
+| Walking, touching, falling | our recordings, our touches | the same | Epic's clips for walking, climbing, shoving and getting up, if Epic allows it [46]; handing over, holding, clothes are our work there too |
+| First start | under 40 s hoped for, 268 today | the same at first; ordinary ANGLE refuses finished shaders on another card (`notes/F`, part 3) | under a minute by Epic [31]; seconds where the shop ships finished shaders, not yet on Steam (`notes/C`, C5) |
 | Overlay, achievements | with Electron yes | yes | yes |
 
 ## Risks
 
-**1. Browser.** (a) *No enlarger.* Our sum says that a wet night with people does not fit at his full size (GAPS.md, part 5). (b) *The processor.* Three.js is slow with many people; the cure is known and measured by others, not by us [42]. (c) *Chrome changes every two weeks* and three.js has begun to drop parts of our renderer [16, 20]; a fixed core and a fixed three.js cure both. (d) Nobody has sold a town with people this way. Slow Roads, an empty landscape in three.js, sells well [87 S].
+**1. Browser.** (a) **The processor.** Everything runs in one thread, and with sixty people as built today it does not fit (GAPS.md, part 6). Three levels of people cut that part to a quarter in our try [T4]; a second thread for the drawing takes the rest off the game. Neither is in the game yet. (b) No enlarger. (c) Chrome changes every two weeks and three.js has begun to drop parts of our renderer [16, 20]; a fixed three.js and a core renewed twice a year answer that. (d) Nobody has sold a town with people this way. Slow Roads, an empty landscape in three.js, sells well [87 S].
 
-**2. Own program.** (a) **Leaving the browser does not make the game's own reckoning faster by itself. Here it became about three times slower** (10.1 against 3.1 ms for 776 drawing orders, a processor playing the card), because Chrome hands the orders to a second process and goes on [T2]. About half of that is ANGLE's work, half three.js's own (measured, `notes/F`, part 2). So the whole drawing has to move to a second thread, which works in the browser too and should be done first, whatever way is chosen. (b) Chrome works round 225 known driver faults [20]; we would have to find them ourselves. (c) FSR 4 on the RX 6000 is named in one place of AMD's manual and missing in another [18]. (d) For 2b: EnglandRPG, 198,000 lines in nine days by an AI after weeks of preparation, does not hold 60 on an RTX 5080 W [41]. Writing an engine is possible; writing a fast one is the work.
+**2. Own program.** (a) **Leaving the browser does not make the game's own reckoning faster by itself. Here it became about three times slower** (10.1 against 3.1 ms for 776 drawing orders, a processor playing the card), because Chrome hands the orders to a second process and goes on [T2]. About half of that is ANGLE's work, half three.js's own (`notes/F`, part 2). So the second thread comes first, in every way. (b) Chrome works round 225 known driver faults [20]; we would have to find them ourselves. (c) AMD's enlarger is offered for his kind of card [99], but its speed and its look on our picture are untested. (d) For 2b: EnglandRPG, 198,000 lines in nine days by an AI after weeks of preparation, does not hold 60 on an RTX 5080 W [41]. Writing an engine is possible; writing a fast one is the work.
 
-**3. Unreal.** (a) Our own history: one 48-metre street after 6,240 commits, one finished package 39.7 minutes [M7]; 5.9's door for AI helpers is new and better, and marked Experimental [36]. (b) His card: top settings are 30-picture settings there [32]. (c) "Allows usage with AI: No" on the walking clips, unanswered [46]. (d) What works in the editor may fail in the finished game: an AI-built New York could not be packaged at all (`notes/E`). (e) Three to five months without a better picture for the owner to see.
+**3. Unreal.** (a) Two to three and a half months without a better picture for the owner to see. (b) His card: high settings hold 60 on an empty street, drawn small or even at full size (15.1 ms) [M6]; with top settings big Unreal games run at 30 to 44 a second at 2560 x 1440 on the bigger sister of his card, measured mostly in woods, while Fortnite at High reaches 95 [2, 32]. (c) "Allows usage with AI: No" on the walking clips; the question to Epic is three days old [46]. (d) What works in the editor may fail in the finished game: an AI-built New York could not be packaged at all (`notes/E`). (e) Our own history, above.
 
-**Fair to Unreal.** It is the only one of the three on which towns with people have shipped. It gives lamps, clean edges, mirrors and loading on the first day. For a small, slow, beautiful game on strong cards it would be the better answer. If he bought a card of the RTX 5080 class and were content with 60 there, reason (b) would fall.
+**Fair to Unreal.** It is the only one of the three on which towns with people have shipped. It has lamps, clean edges, mirrors, its own enlarger, traffic and a picture size that follows the load on the first day. If AMD's file failed us, Unreal would still have its own method. For a small, slow, beautiful game on strong cards it would be the better answer. Our records speak about 5.6 to 5.8; **5.9 is untested here.**
 
 ## The steps, and what would change the recommendation
 
-1. **Now:** stay in Chrome; run the five tests of ONE-PAGE.md.
-2. **January:** Electron with a fixed core (3 to 5 days). It is needed for Steam in any case. And the whole drawing on a second thread (1 to 2 weeks E), which frees the game's reckoning in every way.
-3. **Way 2a, if both are true:** AMD's file is offered on his card and takes at most 4.5 ms, and the stress test shows that people do not fit at full size. First proof, one evening: our street in a bare window, enlarged on the card, faster than Chrome at full size. Others are on the same road and may be read: Ignis (BSD-3-Clause) packs a browser's drawing part into a program; Threedog Native (MIT) runs three.js on DirectX 12 with FSR 3 in its code; neither names a run on an AMD card W, and neither can enlarge a picture of our kind of renderer (`notes/F`, part 4).
+1. **Now:** the five tests of ONE-PAGE.md.
+2. **January:** the drawing on a second thread (1 to 2 weeks E), three levels of people, Electron (3 to 5 days). All three are needed in ways 1 and 2 alike.
+3. **Way 2a, if both are true:** AMD's file takes at most 4.5 ms on his card, and the stress test shows that the card, not the processor, is the brake. First proof: our real street in a bare window, enlarged on the card without a trip through main memory (every call for it exists in open code, `notes/F`, part 1): 2 to 3 days of preparation, one evening on his PC.
 4. **Way 2b only if** 2a works and the processor is still the brake. Then stand on Wicked Engine (MIT, DirectX 12, already hands FSR 2 what FSR 4 wants) and not on an empty page (`notes/E`, E4).
 
-**What would send us to Unreal:** Epic says yes to AI helpers near its clips, AND our own walk on our own bodies still loses against it with fresh judges after 90 hours, AND the owner accepts a smaller picture or 30 a second. All three, not one.
-
-**What would not:** AMD's enlarger failing. On this card Unreal has the same trouble: at full size its top settings took 26 ms on our empty street [M6].
+**What would send us to Unreal.** If sixty people do not fit, neither on the processor after the three levels nor on the card with AMD's enlarger, the same scene goes into Unreal 5.9 before anything else is decided: one wet street at night, twenty people near and forty farther, High, packaged, 2 to 3 days E, nothing to pay. Pass: 60 pictures a second in the middle, 99 of 100 under 25 ms, card memory under 8.5 GB with the voice. If it passes there and not with us, Unreal is the right way, and the shapes, rules and voices go along.
 
 ## Three questions from X-GAPS.md, answered
 
-- *What would EnglandRPG's engine cost on an RX 6700 with prepared light?* It draws only by rays, so without them no renderer is left; as it stands 50 to 90 ms, if it started, and it asks for an NVIDIA card (`notes/E`, E2).
+- *What would EnglandRPG's engine cost on an RX 6700 with prepared light?* It draws only by rays, so without them no renderer is left; as it stands 50 to 90 ms E, if it started, and it asks for an NVIDIA card (`notes/E`, E2).
 - *What does an engine of our own bring over three.js at our size?* Not a better picture. It brings processor time (110 people in 3.8 to 5.6 ms on a Ryzen 9800X3D W [41]), AMD's enlarger, traced rays, and later shaders shipped ready.
-- *Live cloth near, recorded folds far?* Recorded folds for everybody; live cloth for one person at most, if NeDO's own example runs under 3 ms on his card; we reckon 6 to 12 (GAPS.md, row 27).
+- *Live cloth near, recorded folds far?* Recorded folds for everybody; live cloth for one person at most, if NeDO's own example runs under 3 ms on his card; we reckon 6 to 12 E (GAPS.md, row 27).

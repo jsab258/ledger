@@ -4,6 +4,8 @@ Doubtful claim: "Our drawing code only runs in a browser, and AMD's FSR 4 cannot
 
 ## What was found here (27 December 2026, a machine without a graphics card)
 
+**"Our street" here is a small stand-in** (`street.mjs`: boxes, made-up brick, ordinary three.js materials, a few people with bones). The game's own ground, skin, hair and sky were not drawn; they use the same renderer, but that is a conclusion, not a test.
+
 1. **Our renderer draws without a browser, unchanged.** three.js 0.187.0 in Node on ANGLE (npm `gl` 10.0.0-rc.3, BSD-2-Clause, 19 December 2026), the same ANGLE that Chrome carries. The same picture from Node and from Chrome 159: largest difference 0 of 255. `node draw-node.mjs`, `node draw-chrome.mjs`, `node compare.mjs`.
 2. **It hands over what AMD's enlarger wants**: colour before the film curve, depth, and how far every point moved since the last picture, people's bones included (`motion.mjs`, 60 lines, works on every material of our kind through one hook).
 3. **AMD's signed files run in a small Windows program of our own** (`fsr/fsrtest.cpp`, Vulkan). Under Wine with a stand-in for the card they enlarged our own 32 pictures. Against a picture drawn four times as fine: from half size 23.3 dB, merely stretched 21.9; from two thirds 24.9, stretched 22.7; drawn at full size without smoothing 28.2.

@@ -10,4 +10,6 @@ Pass, with the game's address: first start under 40 seconds, second under 10, st
 
 **Tried here (27 December 2026):** the whole run works in Chrome 159 with a processor playing the card: 8 starts, 26 shaders counted, the slowest listed. The seconds measured here (6 to 7) say nothing about his PC, because here every way goes through the same stand-in.
 
+If Vulkan passes, once more after "reset shader cache" in AMD's own program, because the driver keeps a store of its own. Read the last column: it names the way the picture was really drawn.
+
 Not shown: anything about the real 268 seconds. That is what the test is for.
