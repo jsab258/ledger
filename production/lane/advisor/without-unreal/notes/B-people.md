@@ -125,7 +125,7 @@ The bar in everyday touch is held by own engines with years of capture, not by U
 
 **3 A player notices** a jacket that slides like rubber, or a stiff board; not whether folds are recorded or live.
 
-**4 How we close it: keep recorded folds for all; add live cloth for one at most.** Recorded folds beat our earlier jacket already and cost 3 ms on a machine without a card; on the RX 6700 far less (est. under 0.2 ms, 38,700 triangles). Live NeDO only for the nearest person's coat or skirt: est. 6 to 12 ms on the RX 6700 at 5 steps (from the M5 figures, assuming similar raw speed), too dear today; at 1,000 points and 3 steps perhaps 2 to 3 ms. With motion matching the walk no longer repeats, so folds must be stored by pose, not by clip: est. 30 h.
+**4 How we close it: keep recorded folds for all; add live cloth for one at most.** Recorded folds beat our earlier jacket already. Their cost on the RX 6700 has never been measured (est. under 0.2 ms for 38,700 triangles; the "3 ms" in our own files is an allowance, not a measurement). Live NeDO only for the nearest person's coat or skirt: est. 6 to 12 ms on the RX 6700 at 5 steps (from the M5 figures, assuming similar raw speed), too dear today; at 1,000 points and 3 steps perhaps 2 to 3 ms. With motion matching the walk no longer repeats, so folds must be stored by pose, not by clip: est. 30 h.
 
 **5 Smallest test.** NeDO-Web-Sim's own torso case on his PC in Chrome, 3 hours. Pass: 2,000 points under 3 ms a picture while the game's picture runs; else drop live cloth.
 
