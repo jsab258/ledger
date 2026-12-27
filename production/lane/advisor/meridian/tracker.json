@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-27T01:04+01:00",
+ "updated": "2026-12-27T01:12+01:00",
  "headline": "The experiments come first. When they are done, the plan is thought through again with what they have shown. The night can be played meanwhile.",
  "jobs": [
   {
@@ -64,10 +64,20 @@
    "state": "waiting",
    "steps": [],
    "name": "Rita",
-   "what": "A second, very different person made the same way, to learn what each further person costs.",
+   "what": "A second, very different person. Out of it come a builder that makes a person from a sheet, and a skill that says how.",
    "slot": "3",
    "wait": "Thursday, if the man stays ahead",
-   "fit": "She shows what the next, very different person costs."
+   "fit": "She shows what in the way is general and what was only him."
+  },
+  {
+   "where": "cloud",
+   "state": "waiting",
+   "steps": [],
+   "name": "Mandy, 24",
+   "what": "Rita's clerk: the first young face, dressed for a Friday night in 1990. A fresh session makes her with nothing but the builder and the skill.",
+   "slot": "4",
+   "wait": "after Rita",
+   "fit": "The proof that it can be repeated, and the true hours for each further person."
   },
   {
    "where": "cloud",
@@ -75,8 +85,8 @@
    "steps": [],
    "name": "Mickey's office",
    "what": "One room at the best quality we can reach.",
-   "slot": "4",
-   "wait": "Friday 1 January",
+   "slot": "5",
+   "wait": "after Mandy",
    "fit": "After the light and the small things."
   },
   {
@@ -85,8 +95,8 @@
    "steps": [],
    "name": "The cab",
    "what": "One car at the best quality we can reach.",
-   "slot": "5",
-   "wait": "Friday 1 January",
+   "slot": "6",
+   "wait": "after the office",
    "fit": "Last: nothing else waits for it."
   },
   {
@@ -357,7 +367,7 @@
   },
   {
    "at": "2026-12-31T04:00",
-   "what": "A new week on the third account: Rita, then the office and the cab"
+   "what": "A new week on the third account: Rita, then Mandy, then the office and the cab"
   },
   {
    "at": "2027-01-01T07:00",
