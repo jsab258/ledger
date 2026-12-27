@@ -5,7 +5,7 @@ Only material a sold game may use. No photograph is in the page or in this branc
 | What | From | Terms |
 | --- | --- | --- |
 | The body (shape, bones, how the flesh follows the joints, hands) | Momentum Human Rig, Meta: https://github.com/facebookresearch/MHR | Apache 2.0 |
-| The movements (walk and turn, stand, reach, sit) | Carnegie Mellon motion capture, as BVH: https://github.com/una-dinosauria/cmu-mocap | free for research and commercial projects |
+| The movements (walk and turn, stand and wait, reach, sit) | Carnegie Mellon motion capture, as BVH: https://github.com/una-dinosauria/cmu-mocap | free for research and commercial projects |
 | three.js 0.188 (draws the page) | https://github.com/mrdoob/three.js | MIT |
 | Head, skin, hair, eyes, the jumper about his neck | our own, branch exp/human-1, state f9d27385 (its head shape: Google GNM head, Apache 2.0) | see that branch |
 | The quay, its houses, boats, crate and three lights | our own, built by code (`build/quay.py`, `build/place.py`) and rendered with Blender | ours |

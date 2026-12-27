@@ -61,6 +61,18 @@ Started 26 December 2026, 11:51 UTC. Limit: 14 hours of work (a usage limit stop
 - The part of the trouser folds that never changes counts half (`keep` in `page/man.js`).
 - The newest head of exp/human-1 (state f9d27385); wind and sun in its skin, calmer locks in its hair (`build/head.py`), hands to match.
 
+## Round 5 (08:09 to 08:22 UTC, two fresh helpers, told nothing)
+- Jacket: ours 62 and 65, "our-jacket" 55 and 54; from behind ours 66 and 62, "our-jacket" 47 and 45. Ahead again, but one helper gave only seven points more over all four views: the narrower cut had lost its folds ("too smooth, sleeves like stuffed tubes").
+- Strips: all fifteen rows called computer-made by both (70 to 95 percent). "Nothing in the clothes gives it away": standing by the lamp (both), walking and turning by the lamp (one each), reaching by the lamp (one, for the jacket). Named most: wool that shines like satin on a grey day, a black round shape under the hem as he sits down, the front corner that sticks out, clothes that bunch too little when he sits or bends.
+- Stills: 20 of 20 told right, both (78 to 95 percent). Named most: one nap laid evenly over everything, looking stamped in low sun; hems and cuffs without thickness; trousers without a crease; buttons without thread.
+
+## After round 5 (seventh pass)
+- Folds count for more from afar (`fold`, `keep`, `swing` in `page/man.js`): the smooth box has become a worn jacket again.
+- Grey shade: a fold in wool is a dark valley, hardly a bright ridge (`qf` in `page/glsl.js`). The satin is gone.
+- Under a hem that rides up the seat of the trousers shows, not a black jumper (`page/limbs.js`).
+- Every free edge is a roll a few millimetres thick (`roll` in `build/paint.py`); frayed threads where it is worn; nap that changes from place to place (`nk` in `page/glsl.js`); thread in the buttons; creases at the back of the knee, cracks in the yoke.
+- The front corner may lean out less (`tamed` in `build/cook.py`). Skin less glossy (`build/head.py`).
+
 ## Commands
 - Everything from nothing: `bash build.sh /some/folder/outside/git` (about three hours on four slow cores); the finished page is then in `<folder>/site`.
 - One part again, in `build/` with `HUMAN_WORK`, `HUMAN_OUT` and `PYTHONPATH` set as in `build.sh`: `python sim.py jacket walk` (cloth), `python cook.py jacket walk` (packing), `python paint.py tiles jacket trousers` (surfaces), `python lights.py low-sun` (light), `python web.py <folder>/site` (page).
