@@ -3,7 +3,7 @@
 import { NP, J } from './skel.js';
 import { freeArm } from './apart.js';
 import { qmul, qinv, qrot, qexp, qbasis, yawq, norm, cross, dot, add, sub, mul, mix, mad, dist, len, smooth, minjerk, clamp, wrap, rng, qslerp } from './math.js';
-import { person, seq, move, root, headAt, handAt, at, jp, jq, face, fwd, left, spot, glide, calmed, trim, thingPath, pathAt, gaze, finish, form, HAND, F60, gauss, chain, sitting, lowerSeat, calm, nudge, burden, hung, graft, toy, kneel, swell } from './make.js';
+import { person, seq, move, root, headAt, handAt, at, jp, jq, face, fwd, left, spot, glide, calmed, trim, thingPath, pathAt, gaze, finish, form, HAND, F60, gauss, chain, sitting, lowerSeat, calm, nudge, burden, hung, graft, toy, kneel, swell, quick } from './make.js';
 import { ACTS, furniture, seatFor, together, towards, holdFront, hold2, dip, against } from './acts.js';
 import { roomFor, join, out, held, clasp, calmOf, nurse, bearingOf, beside, seatAt, settle, attends } from './acts2.js';
 import { reach, idle, calmTrack } from './reach.js';
@@ -72,7 +72,10 @@ ACTS.place = (lib, r) => r.whom && (isSpot(r.to) || BODY[r.to]) ? slip(lib, r, f
 // ---- carry: up from one place, some steps, down at another
 ACTS.carry = (lib, r) => { const P = person(lib, r.who), rnd = rng(r.seed), A = workAt(P, r, r.from), C = workAt(P, r, r.to), sp = (1.04 - .12 * A.heavy) * pace(r), opt = { both: A.two, side: P.side, rnd, load: A.two && r.thing.kg > 3 };
   const ra = reach(lib, P, { ...opt, h: A.hc, hold: A.two ? .16 + .12 * A.heavy : .22 + .1 * A.heavy, pre: .45, post: .06, leave: 'stay', aside: A.hangs && A.h < .3, speed: sp }), rc = reach(lib, P, { ...opt, h: C.hc, hold: .28, pre: .05, post: .8, step: 0, free: true, aside: C.hangs && C.h < .3, speed: sp }), w = pick(A.two ? WALK.two : [...WALK.one, ...WALK.two], rnd), mirror = w.hands ? (w.hands === 'R') !== (P.side === 1) : rnd() < .5;
-  const pw = seq(lib, P.off, [{ src: w.src, from: w.from, to: w.to, mirror, speed: sp * (.97 + .06 * rnd()) }], 0), a = trim(ra.tr, 0, Math.min(ra.tr.T, ra.home + 6)), c0 = Math.max(0, rc.set - 4), c = trim(rc.tr, c0, rc.tr.T), tr = chain([a, pw, c], 0, [.6, .6]), n = a.T + pw.T - c0;
+  let pw = seq(lib, P.off, [{ src: w.src, from: w.from, to: w.to, mirror, speed: sp * (.97 + .06 * rnd()) }], 0), endA = Math.min(ra.tr.T, ra.home + 6), c0 = Math.max(0, rc.set - 4);
+  // nobody stands still between lifting and walking: the first step begins while the back still comes up, the hand goes out as the last step ends
+  { const V = quick(ra.tr); let top = 0; for (let t = ra.off + 6; t < endA; t++) { top = Math.max(top, V[t]); if (t > ra.off + 16 && V[t] < Math.max(.2, .45 * top) && V[t] < V[t - 1]) { endA = t; break; } } const G = quick(pw), lift = Math.min(...[0, 1].map(s => pw.plants[s][0]?.a > 2 ? 0 : pw.plants[s][0]?.b ?? 0)); let g = 0; while (g < Math.min(30, lift - 4) && G[g] < .3) g++; if (g > 3) pw = trim(pw, g, pw.T); const R = quick(rc.tr); let e = c0; while (e < rc.on - 34 && R[e] < .14) e++; c0 = e; }
+  const a = trim(ra.tr, 0, endA), c = trim(rc.tr, c0, rc.tr.T), tr = chain([a, pw, c], 0, [.6, .6]), n = a.T + pw.T - c0;
   return moveThing(lib, r, P, tr, { place: r.from, h: A.h, set: ra.set, on: ra.on, off: ra.off, home: ra.home }, { place: r.to, h: C.h, set: rc.set + n, on: rc.on + n, off: rc.off + n, home: rc.home + n }); };
 
 // ---- sit down, get up

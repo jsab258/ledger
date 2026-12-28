@@ -22,8 +22,8 @@ const bare = m => ({ T: m.T, bodies: m.bodies.map(({ off, girth, pose, fingers, 
 const told = m => { const g = m.gauge || {}; return { hand: g.hand, slide: g.slide, inside: g.inside?.d, things: Math.max(g.things?.d || 0, g.edge?.d || 0), over: g.over?.length || 0, pull: g.pull, tries: m.tries, fault: m.fault, from: [...new Set((m.tracks || []).flatMap(t => t.srcs || []))] }; };
 export async function serve(q, say) { try {
   if (q.type === 'open') return await open(say);
-  if (q.type === 'make') { const t0 = performance.now(), m = make(lib, q.row, { time: 1400 }); last = m; const W = told(m); W.from = W.from.map(id => ({ id, what: lib.C.has(id) ? lib.C.get(id).what : lib.C.has(id + 'a') ? lib.C.get(id + 'a').what : '' })); return say({ type: 'made', n: q.n, m: bare(m), told: { ...W, ms: performance.now() - t0 } }); }
-  if (q.type === 'near' && last) { const r = nearestReal(lib, last); return say({ type: 'near', n: q.n, ...r }); }
+  if (q.type === 'make') { const t0 = performance.now(), m = make(lib, q.row, { time: 1400 }); last = m; m.act = q.row.act; const W = told(m); W.from = W.from.map(id => ({ id, what: lib.C.has(id) ? lib.C.get(id).what : lib.C.has(id + 'a') ? lib.C.get(id + 'a').what : '' })); return say({ type: 'made', n: q.n, m: bare(m), told: { ...W, ms: performance.now() - t0 } }); }
+  if (q.type === 'near' && last) { const r = nearestReal(lib, last, last.act); return say({ type: 'near', n: q.n, ...r }); }
   if (q.type === 'break' && last) return say({ type: 'broken', n: q.n, ...broken(last, q.t, q.into) });
 } catch (e) { say({ type: 'no', n: q.n, text: e.message || String(e), of: q.type }); } }
 // the movement up to picture t, and from there whatever each body does instead. A thing that is held goes along with its hand
