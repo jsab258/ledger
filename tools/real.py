@@ -23,10 +23,34 @@ def quat(R):
 def mat(q):
     x, y, z, w = np.moveaxis(q, -1, 0)
     return np.stack([1-2*(y*y+z*z), 2*(x*y-z*w), 2*(x*z+y*w), 2*(x*y+z*w), 1-2*(x*x+z*z), 2*(y*z-x*w), 2*(x*z-y*w), 2*(y*z+x*w), 1-2*(x*x+y*y)], -1).reshape(q.shape[:-1] + (3, 3))
+def clean(x, lim, scale):
+    """single pictures the measuring got wrong (a marker lost for a sixtieth of a second): put back on the curve through their neighbours"""
+    x = x.copy(); n = 0; T = len(x); f = lambda i: (-x[i - 2] + 4 * x[i - 1] + 4 * x[i + 1] - x[i + 2]) / 6
+    if T < 6: return x, 0
+    for _ in range(T // 6):
+        d = np.zeros(T); d[2:-2] = np.linalg.norm(x[2:-2] - (-x[:-4] + 4 * x[1:-3] + 4 * x[3:-1] - x[4:]) / 6, axis=1) * scale; i = int(d.argmax())
+        if d[i] < lim: break
+        x[i] = f(i); n += 1
+    for i in (1, 0):                                                                                             # the first and last picture have no neighbours on one side
+        for a, b, c, e in ((i, i + 1, i + 2, i + 3), (T - 1 - i, T - 2 - i, T - 3 - i, T - 4 - i)):
+            g = 3 * x[b] - 3 * x[c] + x[e]
+            if np.linalg.norm(x[a] - g) * scale > 3.5 * lim: x[a] = g; n += 1
+    return x, n
+def soft(x, s=0.8):
+    """the light smoothing every motion studio gives its recordings: nothing below 5 beats a second is touched, what is faster than 10 is trembling of the markers"""
+    if len(x) < 9: return x
+    k = np.exp(-0.5 * (np.arange(-4, 5) / s) ** 2); k /= k.sum(); y = np.concatenate([2 * x[:1] - x[4:0:-1], x, 2 * x[-1:] - x[-2:-6:-1]]); return sum(w * y[i:len(y) - 8 + i] for i, w in enumerate(k))
+HAND = Rx(np.radians(3.0)) @ Rz(np.radians(0.0))                                                                  # a hand that hangs: in line with the forearm, hardly bent
+CLEANED = {}
 def canon(clip):
     d = read(clip); q = d['pos'][:, 0]; c = max([i + 1 for i in range(min(6, len(q) - 1)) if np.linalg.norm(q[i + 1] - q[i]) > 0.2] or [0])      # a first picture out of place
     if c: d = {**d, 'pos': d['pos'][c:], 'turn': d['turn'][c:]}
-    N = {n: i for i, n in enumerate(d['names'])}; G = d['turn']; P0 = d['pos']; o = d['offset']; T = len(P0); L = lambda n: np.linalg.norm(o[N[n]])
+    N = {n: i for i, n in enumerate(d['names'])}; G = d['turn'].copy(); P0 = d['pos'].copy(); r, m = clean(P0[:, 0], 0.005, 1.0); P0 = P0 + (soft(r) - P0[:, 0])[:, None]
+    for n, i in N.items():
+        x, q = clean(G[:, i].reshape(len(G), 9), 2.2 if n in ('Hips', 'LowerBack', 'Spine', 'Spine1', 'Neck', 'Neck1', 'Head', 'LeftShoulder', 'RightShoulder') else 5.0, 57.3 / 2 ** .5)
+        x = soft(x); U, _, V = np.linalg.svd(x.reshape(-1, 3, 3)); G[:, i] = U @ V; m += q
+    CLEANED[clip] = m
+    o = d['offset']; T = len(P0); L = lambda n: np.linalg.norm(o[N[n]])
     leg = (L('LeftLeg') + L('RightLeg') + L('LeftFoot') + L('RightFoot')) / 2; Ht = leg / 0.487           # his height, from his legs
     k = Ht / 1.80; off = np.zeros((25, 3)); Q = np.zeros((T, 25, 3, 3)); ank = 0.040 * Ht + 0.012
     mid = (o[N['LeftUpLeg']] + o[N['RightUpLeg']]) / 2                                                          # the root sits in the middle of the hip joints
@@ -40,7 +64,10 @@ def canon(clip):
         # arms
         e = np.array([0, 0.87, -0.5]) * z; e /= np.linalg.norm(e); y = np.array([-1.0 * z, 0, 0]); B = np.stack([e, y, np.cross(e, y)], 1)
         Q[:, J['arm' + s]] = G[:, N[S + 'Arm']] @ B; Q[:, J['fore' + s]] = G[:, N[S + 'ForeArm']] @ B
-        C = Rz(np.radians(90 * z)); Q[:, J['hand' + s]] = G[:, N[S + 'FingerBase']] @ C; Q[:, J['fing' + s]] = Q[:, J['hand' + s]] @ Rz(np.radians(-38.0 * z)) @ Rx(-0.1)
+        C = Rz(np.radians(90 * z)); Hn = G[:, N[S + 'FingerBase']] @ C
+        # the suit guesses the hands: they stand off by 16 degrees and the left bends otherwise than the right by up to 45. The twist and the movement are kept, the crooked middle position is put straight
+        rel = np.swapaxes(Q[:, J['fore' + s]], 1, 2) @ Hn; U, _, V = np.linalg.svd(rel.mean(0)); M = U @ V; tw = np.arctan2(M[0, 2] - M[2, 0], M[0, 0] + M[2, 2]); Hn = Q[:, J['fore' + s]] @ Ry(tw) @ HAND @ M.T @ rel
+        Q[:, J['hand' + s]] = Hn; Q[:, J['fing' + s]] = Q[:, J['hand' + s]] @ Rz(np.radians(-38.0 * z)) @ Rx(-0.1)
         off[J['arm' + s]] = o[N[S + 'Arm']]; off[J['fore' + s]] = [0, -L(S + 'ForeArm'), 0]; off[J['hand' + s]] = [0, -max(L(S + 'Hand') + 0.030 * Ht, 0.138 * Ht), 0]; off[J['fing' + s]] = [0, -0.056 * Ht, 0]
         Q[:, J['clav' + s]] = G[:, N[S + 'Shoulder']]
     th = 0.085 * Ht                                                                                              # the piece of the chest that got lost when these files were made

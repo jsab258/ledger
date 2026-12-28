@@ -8,6 +8,7 @@ LAB = {'hip': ('HipAngles', 0, 1, None), 'kne': ('KneeAngles', 0, 1, 0), 'ank': 
 def lab(lo, hi):
     A = json.load(open(H + '/../ref/people/AGES.json')); P = np.load(H + '/../ref/people/people.npz'); v = np.array([p['speed'] for p in A['people']]); i = np.where((v >= lo) & (v < hi))[0]; n = list(P['angles']); c = P['curves']; o = {}
     for k, (a, pl, sg, _) in LAB.items(): o[k] = c[i, n.index(a), pl] * sg
+    fp = -c[i, n.index('FootProgressAngles'), 0]; o['fpi'] = fp - fp[:, 18:26].mean(1, keepdims=True)                     # sole against the ground, flat = 0
     o['hip'] = c[i, n.index('HipAngles'), 0] - c[i, n.index('PelvisAngles'), 0]                       # thigh against the plumb line, as the ruler measures it
     o['arm'] = c[i, n.index('ShoulderAngles'), 0] + 0 * c[i, n.index('ThoraxAngles'), 0]; o['up'] = P['sacrum_up'][i] * 100; o['side'] = -P['sacrum_side'][i] * 100
     return {k: q[~np.isnan(q).any(1)] for k, q in o.items()}, len(i)
