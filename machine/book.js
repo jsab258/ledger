@@ -53,7 +53,7 @@ export const REACH = [
   { src: '70_04', hands: 'R', from: .9, set: 1.4, on: 2.15, off: 2.4, home: 3.1, to: 3.9, low: 1, aside: 1 },
   { src: '70_04', hands: 'R', from: 10.6, set: 11.1, on: 12.25, off: 12.55, home: 13.4, to: 13.9, low: 1, aside: 1 } ];
 // walks with a load: from standing to standing, most of them with a turn
-export const WALK = { two: [{ src: '143_11', from: 2.5, to: 3.82 }, { src: '143_13', from: 1.5, to: 3.05 }, { src: '62_20', from: 3.45, to: 4.7 }], one: [{ src: '143_10', from: 1.8, to: 2.95, hands: 'L' }] };
+export const WALK = { two: [{ src: '143_11', from: 2.5, to: 3.82 }, { src: '143_13', from: 1.5, to: 3.05 }, { src: '62_20', from: 3.45, to: 4.7 }], one: [{ src: '143_10', from: 1.8, to: 2.95, hands: 'L' }, { src: '70_01', from: 2.95, to: 5.15, hands: 'L', pace: 1.22 }, { src: '70_01', from: 2.2, to: 4.4, hands: 'L', pace: 1.22 }, { src: '70_01', from: 2.55, to: 4.75, hands: 'L', pace: 1.22 }, { src: '70_01', from: 3.3, to: 5.5, hands: 'L', pace: 1.22 }] };
 // from standing into walking: 'go' the first step begins, any time from 'a' to 'b' may be the seam
 export const WALKIN = [{ src: '143_10', from: .1, a: .5, b: .98 }, { src: '143_11', from: .65, a: 1.05, b: 1.6 }, { src: '86_09', from: 0, a: .8, b: 3.3 }];
 // from a fast step into standing: any time from 'a' to 'b' may be the seam. Sideways, backwards, forwards
