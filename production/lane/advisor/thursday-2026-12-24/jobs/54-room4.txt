@@ -1,0 +1,16 @@
+model: claude-sonnet-5-6
+effort: medium
+not before: 2026-12-28 18:57
+
+Three deletions outside ledger-work, allowed by the owner by name on 28 December, 18:55 ("A"). Exactly these three, nothing beside them, nothing in doubt. PRICE: 0.2 points, no helper, end before 20:50. Nobody answers; you decide only downwards: where something is not as described here, leave it and write it down.
+
+Read ..\HOUSE-RULES.md, ..\room3\OUTSIDE.md, ..\room3\outside.txt and block "room4" in ..\SOLVED.md first. room3 is still at work beside you: it touches nothing outside ledger-work, you touch nothing inside it but your own folder and ..\old\DELETED.md. Never open a folder named keys. Never follow a link or junction: list all of them below each place first; a link itself stays.
+
+1. C:\actions-runner-ledger\_work, 12.1 GB: what the Unreal build machine worked in, last filled on 14 December. The runner program itself (everything beside _work) stays and goes on running. First see that no build is running (no Runner.Worker, nothing written in _work today); if one is, leave it all. Then look what in there exists nowhere else: every git checkout with "git status" and "git log --branches --not --remotes" (reading only). Anything not on GitHub stays. ledger-local\tools\ai-tester\play.py and tools\runner name this folder: if the newest finished Unreal game that starts lies only here, that one stays too, and you say how big it is. The rest goes.
+2. C:\Users\Jafar\ledger-imagegen\models, 6.2 GB, two picture models of August: write name, size and address where they are fetched again into REPORT.md, then they go. The rest of that folder stays.
+3. C:\Users\Jafar\.claude\projects\C--Users-Jafar-ledger-local, 12.4 GB: session records of LEDGER's autumn. Only records (*.jsonl and the folder of the same name beside it) whose last change is older than 21 December 2026 go. What was written since then stays, every folder called "memory" with all in it stays, and no other folder in .claude is touched or opened. You do not read the records; before they go, write number, dates and sum into REPORT.md, not what stands in them.
+
+BEFORE each deletion write the list with sizes into your folder; AFTER it measure again. Then see that the nightly backup still finds its things (python C:\Users\Jafar\ledger-local\tools\backup-to-dropbox.py --dry-run) and that the runner still runs.
+Everything into ..\old\DELETED.md: what, GB, why ("the owner's A, 28 December, 18:55"), how to get it back or that it is gone for good.
+
+REPORT.md, five lines, plain words: what went, what stayed and why, how much is free on C:. No settings, no scheduled tasks, no installs. If a safety check refuses something, do not go round it: write it down and go on with the next.

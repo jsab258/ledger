@@ -590,3 +590,10 @@ Blueprint: 9 (machinery), in lane-2026-11, production/lane/blueprint.
 1. The job "whole" made the table (209 rows) and was walked three times by fresh helpers: 13, 3 and 4 new kinds. It may not start a fourth helper, so you are the fourth, in a job of its own. It has ended (STOP lies there): its files are yours to change.
 2. The owner has its page since 17:20. What you find new comes to him in the evening summary, three things at most.
 Blueprint: 8 to 11, in lane-2026-11, production/lane/blueprint; canon.md above all.
+
+## room4 (job 54, 28 December, 18:57)
+
+1. The owner was asked with names and sizes: the working files of the Unreal build machine (12 GB), two old picture models (6 GB), the records of the autumn sessions (12 GB, "these can't be brought back"). His answer, 18:55: "A", all three. Nothing else outside ledger-work is allowed.
+2. Two links in actions-runner-ledger point back at C:\actions-runner-ledger itself: never through them. Links in ledger-local lead to F:\LedgerTools.
+3. Unreal rests while the prototype is made; whether it comes back is decided on 3 January. So the last Unreal game that starts must not be lost if it stands only there.
+Blueprint: 9 (machinery), in lane-2026-11, production/lane/blueprint.
