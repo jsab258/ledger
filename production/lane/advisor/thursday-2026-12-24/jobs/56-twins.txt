@@ -1,0 +1,16 @@
+model: claude-opus-5-6
+effort: medium
+not before: 2026-12-29 07:05
+
+Join the big files that lie two to five times in ledger-work into one file each (hard links): about 33 GB by broom's count, without deleting anything and without any game or program noticing. PRICE: 0.5 points, no helper, end before 11:00. Nobody answers; you decide only downwards: in doubt a file stays as it is.
+
+Read ..\HOUSE-RULES.md, ..\broom\NOTES.md (19:55) and block "twins" in ..\SOLVED.md first. broom's list: ..\broom\work\dup.mjs.
+
+1. WHICH. Only files over 1 MB that nobody writes into again: models (.safetensors, .onnx, .pth, .pt, .bin, .gguf, .ckpt), Unreal content (.uasset, .umap, .ubulk, .pak), fetched archives, programs of packages (.dll, .exe, .node, .wasm), recorded sound and finished pictures and .glb of builds that no job is working on. Left out, whole: every folder named keys, played, marks, ready, night, .git, save*, evening's build that he plays (what PLAY LEDGER.bat and PLAY TONIGHT start), driving\builds\played-22-dec, old\bin, everything in a job folder that is running now or stands in ..\inbox, copy, broom and starter, and everything that a program writes (logs, .json, .db, .npy, .blend, .fn, films).
+2. SAME means every byte: size first, then SHA-256 of the whole file, both read today. Same name is not needed.
+3. HOW. For each group one file stays, the others become hard links to it: link under a new name beside the old one, compare, then rename over it; so at no moment is a file missing. Never through a junction. Same disk only. Note time stamps: the broom judges by them; keep the newest of the group. Every step in joined.tsv, so that undo.mjs can turn any link back into a copy of its own; try undo on five.
+4. TELL THE BROOM AND THE COPY. ..\starter\broom.mjs measures sizes: a linked file must count once in ledger-work's sum, or the gate stays shut for nothing (GATE.json, wholeGB). See whether it does; if not, mend it there, old version beside it. The nightly Dropbox copy (ledger-local\tools\backup-to-dropbox.py) reads files and needs nothing.
+5. RULE. One line in HOUSE-RULES 2: a file with more than one name is never written into, but replaced; and how one sees it.
+6. TRY. Each folder touched that has a start .bat: does its program still start and load (no window on his screen; one test browser, processor drawing)? One picture model loads. Then measure again.
+
+REPORT.md, five lines, plain words: GB before and after, free on C:, what was tried, what was left out and why. Nothing is deleted. No settings, no installs, push nothing. If a safety check refuses something, do not go round it: write it down and go on with the next.

@@ -612,3 +612,11 @@ Blueprint: 9 (machinery), in lane-2026-11, production/lane/blueprint.
 3. The films are examples and yardsticks. The advisor fetches ready\ at 21:20 and hands them to the run in the cloud; they go onto no public page.
 4. Which movements the game lacks most: ..\movebook\PAGE.md and MOVEMENTS.md ("Ten nobody has a way for").
 Blueprint: 5.2, in lane-2026-11, production/lane/blueprint.
+
+## twins (job 56, 29 December, 07:05)
+
+1. broom found on 28 December 4,359 repeated files over 1 MB, 33.5 GB, by name and size only (old 8.5, evening 7.7, window 5.9, people 3.7). It did not join them: the danger is that whoever writes into a linked file changes all of them. So only files nobody writes into.
+2. The gate held all new jobs over 120 GB; the advisor set it to 140 on 28 December, 20:55, until you are done. When the folder stands under 110 you set "wholeGB" in ..\GATE.json back to 120.
+3. movement starts at the same time and has the card and most of the processor: you work at low priority, reading is all you do.
+4. His recordings are never touched, not even joined.
+Blueprint: 9 (machinery), in lane-2026-11, production/lane/blueprint.
