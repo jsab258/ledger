@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-28T18:53+01:00",
+ "updated": "2026-12-28T19:30+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -229,7 +229,7 @@
    "fit": "Runs beside the others, because it needs no game window.",
    "q": "speak",
    "start": "2026-12-28T13:10",
-   "news": "You, on the 24 lines: all pretty flat, and Ron's boss sounds like any other word. So it starts with Ron alone, before the other three.",
+   "news": "Your first six picks on Ron: the new voices six times, today's voice never. Three lines are still open.",
    "at": "2026-12-28T13:02"
   },
   {
@@ -276,7 +276,8 @@
    "wait": "on your main account, until about 05:00 on Tuesday",
    "q": "move",
    "start": "2026-12-28T13:20",
-   "at": "2026-12-28T13:03"
+   "at": "2026-12-28T13:03",
+   "news": "19:18: walks, turns, runs, takes stairs, a kerb and a door. A program that tells real walkers from ours was right 9 times of 10 at first, now 7 of 10; 5 would be guessing."
   },
   {
    "where": "main",
@@ -288,7 +289,8 @@
    "wait": "on your main account, until about 22:00",
    "q": "move",
    "start": "2026-12-28T13:25",
-   "at": "2026-12-28T13:05"
+   "at": "2026-12-28T13:05",
+   "news": "19:25: 16 kinds of acts. The first exam with ten unseen acts was passed only just: one of two judges still saw through eight of ten. The second exam follows tonight."
   },
   {
    "where": "pc",
@@ -568,7 +570,7 @@
    "q": "game",
    "start": "2026-12-28T16:55",
    "at": "2026-12-28T16:55",
-   "news": "C: from 24 to 95 GB free by 18:50."
+   "news": "The folder is at 134 GB (from about 200), C: has 100 GB free (from 24)."
   },
   {
    "where": "pc",
@@ -1688,7 +1690,7 @@
  "needs": [
   {
    "title": "Listen to Ron",
-   "text": "Nine short lines, two minutes. Which one sounds like a man talking to you?",
+   "text": "Six of nine lines are done. The last three ask which of two men sounds like a real person.",
    "url": "https://claude.ai/artifact/LzxQdwAjLTtnJMt8zjDcqD",
    "link_text": "Open the voices"
   }
