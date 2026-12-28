@@ -12,7 +12,7 @@ export function piece(C, off, p) {
   let pl = plantsOf(m).map(L => L.filter(q => q.b >= from && q.a < to).map(q => ({ a: Math.max(0, q.a - from), b: Math.min(to - 1, q.b) - from, x: q.x, z: q.z, yaw: q.yaw, cutA: q.a < from, cutB: q.b >= to })));
   if (p.mirror) pl = [pl[1], pl[0]].map(L => L.map(q => ({ ...q, x: -q.x, yaw: -q.yaw }))); pl = pl.map(L => L.map(q => ({ ...q, x: a[0] + (q.x - a[0]) * k, z: a[1] + (q.z - a[1]) * k })));
   if (p.speed && p.speed !== 1) { const n = Math.max(2, Math.round(s.T / p.speed)), P2 = new Float64Array(n * NP); for (let t = 0; t < n; t++) { const u = Math.min(s.T - 1.0001, t * (s.T - 1) / (n - 1)), i = Math.floor(u), f = u - i; mixPose(s.pose, i * NP, s.pose, (i + 1) * NP, f, P2, t * NP); } const g = (n - 1) / (s.T - 1); s.pose = P2; s.T = n; pl = pl.map(L => L.map(q => ({ ...q, a: Math.round(q.a * g), b: Math.round(q.b * g) }))); }
-  s.plants = pl; return s;
+  s.plants = pl; s.still = p.still; return s;
 }
 export function mixPose(A, a, B, b, f, O, o) { for (let k = 0; k < 3; k++) O[o + k] = A[a + k] + (B[b + k] - A[a + k]) * f; for (let j = 0; j < NJ; j++) { const i = 3 + 4 * j; let d = 0; for (let k = 0; k < 4; k++) d += A[a + i + k] * B[b + i + k]; const s = d < 0 ? -1 : 1; let l = 0; for (let k = 0; k < 4; k++) { const x = A[a + i + k] * (1 - f) + s * f * B[b + i + k]; O[o + i + k] = x; l += x * x; } l = 1 / Math.sqrt(l); for (let k = 0; k < 4; k++) O[o + i + k] *= l; } }
 export function movePiece(s, yaw, c, p) { place(s, yaw, c, p); const sn = Math.sin(yaw), cs = Math.cos(yaw); for (const L of s.plants) for (const q of L) { const x = q.x - c[0], z = q.z - c[1]; q.x = p[0] + cs * x + sn * z; q.z = p[1] - sn * x + cs * z; q.yaw = wrap(q.yaw + yaw); } return s; }
@@ -28,10 +28,15 @@ function fit(m, tm, n, tn) {
 // how unlike are two moments (for choosing seams): turn of joints weighted, and feet
 const SW = (() => { const w = new Float64Array(NJ).fill(1); for (const n of ['LeftToeBase', 'RightToeBase', 'LeftHand', 'RightHand', 'Neck', 'Neck1', 'Head']) w[J[n]] = .3; for (const n of ['LeftUpLeg', 'RightUpLeg', 'LeftLeg', 'RightLeg']) w[J[n]] = 1.6; w[0] = 0; return w; })();
 export function unlike(A, a, B, b) { let s = 0; for (let j = 1; j < NJ; j++) { const i = 3 + 4 * j; let d = 0; for (let k = 0; k < 4; k++) d += A[a + i + k] * B[b + i + k]; s += SW[j] * (1 - Math.min(1, d * d)); } const ua = qrot(qinv(yawq(heading(getq(A, a + 3)))), qrot(getq(A, a + 3), [0, 1, 0])), ub = qrot(qinv(yawq(heading(getq(B, b + 3)))), qrot(getq(B, b + 3), [0, 1, 0])); return s + 1.5 * ((ua[0] - ub[0]) ** 2 + (ua[2] - ub[2]) ** 2) + 3 * (A[a + 1] - B[b + 1]) ** 2; }
+// a calm piece brings only its small life: how the body stood before (or stands afterwards) stays, as far as it is not too unlike
+function stay(p, tp, q, tq) { let dy = q.pose[tq * NP + 1] - p.pose[tp * NP + 1]; dy *= 1 - smooth((Math.abs(dy) - .05) / .06); const D = []; for (let j = 0; j < NJ; j++) { const o = 3 + 4 * j, d = qlog(qmul(qinv(getq(p.pose, tp * NP + o)), getq(q.pose, tq * NP + o))), th = Math.hypot(...d), k = 1 - smooth((th - .25) / .45); D.push(k * th < 1e-3 ? null : qexp(d.map(x => x * k))); }
+  for (let t = 0; t < p.T; t++) { p.pose[t * NP + 1] += dy; D.forEach((d, j) => { if (d) { const o = t * NP + 3 + 4 * j; putq(p.pose, o, qmul(getq(p.pose, o), d)); } }); } }
 // pieces -> one track. main: index of the piece that is already placed; blends[i]: seconds the seam after piece i takes to run out
 export function chain(pieces, main = 0, blends = []) {
   for (let i = main + 1; i < pieces.length; i++) if (!pieces[i].fixed) fit(pieces[i - 1], pieces[i - 1].T - 1, pieces[i], 0);
   for (let i = main - 1; i >= 0; i--) if (!pieces[i].fixed) fit(pieces[i + 1], 0, pieces[i], pieces[i].T - 1);
+  for (let i = main + 1; i < pieces.length; i++) if (pieces[i].still) stay(pieces[i], 0, pieces[i - 1], pieces[i - 1].T - 1);
+  for (let i = main - 1; i >= 0; i--) if (pieces[i].still) stay(pieces[i], pieces[i].T - 1, pieces[i + 1], 0);
   const T = pieces.reduce((s, p) => s + p.T, 0), off = pieces[0].off, pose = new Float64Array(T * NP), at = []; let t0 = 0; for (const p of pieces) { pose.set(p.pose, t0 * NP); at.push(t0); t0 += p.T; }
   // seams, running forward: what differs (place and speed) is added to the later piece and dies away
   for (let i = 1; i < pieces.length; i++) { const s = at[i], n = Math.max(4, Math.round((blends[i - 1] ?? .5) * 60)), A = (s - 1) * NP, B = s * NP, h = 1 / 60, X = [], V = [];

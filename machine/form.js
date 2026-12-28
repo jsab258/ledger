@@ -1,7 +1,7 @@
 // Bends a ground movement to what the row asks: hands to their things, feet on their spots, balance, gaze.
 // The whole body gives way first (bend.js), softly over time; the last centimetres are closed limb by limb.
 import { NJ, NP, J, fk } from './skel.js';
-import { qmul, qinv, qrot, qlog, qexp, qslerp, clamp, smooth, minjerk, norm, sub, dist, qfromto } from './math.js';
+import { qmul, qinv, qrot, qlog, qexp, qslerp, clamp, smooth, minjerk, norm, sub, dist, qfromto, yawq, heading } from './math.js';
 import { Bender, N, closeLimb } from './bend.js';
 import { footWay } from './track.js';
 const getq = (a, i) => [a[i], a[i + 1], a[i + 2], a[i + 3]];
@@ -11,25 +11,28 @@ const ARMJ = [[J.LeftArm, J.LeftForeArm, J.LeftHand], [J.RightArm, J.RightForeAr
 const PART = (() => { const a = new Int8Array(N); for (let j = 0; j < NJ; j++) { const g = j <= 8 ? 0 : j <= 14 ? 1 : j <= 18 ? 2 : 3; for (let k = 0; k < 3; k++) a[3 + 3 * j + k] = g; } return a; })();
 export const gauss = (D, T, n, sig) => { const w = Math.ceil(sig * 2.6), K = []; let s = 0; for (let d = -w; d <= w; d++) { const g = Math.exp(-d * d / 2 / sig / sig); K.push(g); s += g; } const O = new Float64Array(D.length); for (let t = 0; t < T; t++) for (let d = -w; d <= w; d++) { const u = clamp(t + d, 0, T - 1) * n, g = K[d + w] / s, o = t * n; for (let i = 0; i < n; i++) O[o + i] += g * D[u + i]; } return O; };
 const stiffs = new Map(); const looser = (S, w) => { w = Math.round(w * 40) / 40; let m = stiffs.get(S); if (!m) stiffs.set(S, m = new Map()); if (m.has(w)) return m.get(w); const M = new Float64Array(N * N), c = i => i < 3 ? w : (j => j === J.Hips || j >= J.LowerBack && j <= J.Spine1 ? w : 1)((i - 3) / 3 | 0); for (let a = 0; a < N; a++) for (let b = 0; b < N; b++) M[a * N + b] = S[a * N + b] * c(a) * c(b); m.set(w, M); return M; };
+// the toes of a standing foot lie flat, whatever its heel does; in the air they are nearly straight
+function toes(out, t, f, fq, w) { const o = t * NP + 3 + 4 * f.ball, l = qlog([out[o], out[o + 1], out[o + 2], out[o + 3]]), n = Math.hypot(...l), air = qexp(l.map(x => x * (n > .3 ? .3 / n : 1))), flat = qmul(qinv(fq), yawq(heading(fq))), q = qslerp(air, flat, w); for (let k = 0; k < 4; k++) out[o + k] = q[k]; }
 /* touches: [{ side, t0, t1, a, b, l, goal(t) -> { p, q? }, s, sq, hard, ease }]
+     instead of side: j, a joint whose point l is taken along (a body that is pulled or pushed there)
      t0..t1 the hand is there; a it sets out; b it is home again; l the point of the hand (own axes) that shall be at goal.p; ease: frames over which the last centimetres come in
    opt: looks(t) -> { p, w } | null;  wishes(t, bender) more wishes while touching;  shift(t) -> [x, z] of the balance;  S: which learned spread;  soft: calm of the body's own change (frames) */
 export function form(tr, prior, touches, opt = {}) {
   const { off, T, pose } = tr, B = new Bender(off), way = opt.way || footWay(tr), F = way.F, out = new Float64Array(T * NP);
   touches = touches.map(k => ({ ...k, t0: Math.max(0, Math.round(k.t0)), t1: Math.min(T - 1, Math.round(k.t1)) })).filter(k => k.t1 >= k.t0); touches.forEach(k => { k.a = Math.max(-30, Math.min(k.t0 - 8, Math.round(k.a ?? k.t0 - 40))); k.b = Math.min(T + 30, Math.max(k.t1 + 8, Math.round(k.b ?? k.t1 + 45))); });
-  const sides = new Set(touches.map(t => t.side)), S = opt.S || prior[sides.size > 1 ? 'B' : sides.has(1) ? 'R' : 'L'];
+  const mine = touches.filter(t => t.side !== undefined), sides = new Set(mine.map(t => t.side)), S = opt.S || prior[sides.size !== 1 ? 'B' : sides.has(1) ? 'R' : 'L'];
   const wrist = (t, s) => { const o = clamp(t, 0, T - 1) * 69 + 3 * HAND[s]; return [F.P[o], F.P[o + 1], F.P[o + 2]]; };
   const com0 = new Float64Array(T * 2); { const b = new Bender(off); for (let t = 0; t < T; t++) { b.P = F.P.subarray(t * 69, t * 69 + 69); const c = b.com(); com0[2 * t] = c[0]; com0[2 * t + 1] = c[2]; } }
   // while the body bends the feet stay where the recording has them (both moved alike if their spots were moved); the legs alone take them to the exact spots afterwards
   const feetW = t => { const a = way.feet[0].shift(t), b = way.feet[1].shift(t), mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2; return way.feet.flatMap(f => { const o = t * 69 + 3 * f.j; return [{ kind: 'pos', j: f.j, p: [F.P[o] + mx, F.P[o + 1], F.P[o + 2] + mz], s: f.on[t] ? .0015 : .006 }, { kind: 'rot', j: f.j, q: getq(F.Q, t * 92 + 4 * f.j), s: f.on[t] ? .02 : .05 }]; }); };
   const comW = t => { const a = way.feet[0].shift(t), b = way.feet[1].shift(t), sh = opt.shift ? opt.shift(t) : [0, 0]; return { kind: 'com', p: [com0[2 * t] + (a[0] + b[0]) / 2 + sh[0], com0[2 * t + 1] + (a[1] + b[1]) / 2 + sh[1]], s: opt.comS || .025 }; };
-  const handW = (k, t) => { const g = k.goal(t), r = [{ kind: 'pos', j: HAND[k.side], l: k.l, p: g.p, s: k.s || .004 }]; if (g.q) r.push({ kind: 'rot', j: HAND[k.side], q: g.q, s: k.sq || .3 }); return r; };
+  const handW = (k, t) => { const g = k.goal(t), j = k.j ?? HAND[k.side], r = [{ kind: 'pos', j, l: k.l, p: g.p, s: g.s || k.s || .004 }]; if (g.q) r.push({ kind: 'rot', j, q: g.q, s: k.sq || .3 }); return r; };
   // 1. groups of touches that follow each other closely; in each, the change is solved picture by picture (every second one) with all its touches there from first to last,
   //    a touch that is not yet or no longer there pulling only as much as its hand is on the way
   const pull = (k, t) => t < k.t0 ? minjerk((t - k.a) / (k.t0 - k.a)) : t > k.t1 ? 1 - minjerk((t - k.t1) / (k.b - k.t1)) : 1;
   const D = new Float64Array(T * N), seen = new Uint8Array(T);
   // a target within easy reach is a matter of the arm and a little back; the further out, the more the whole body goes along
-  const loose = new Float64Array(T).fill(opt.trunk ?? 0); if (opt.trunk === undefined) { for (const k of touches) { const arm = [1, 2].reduce((x, i) => { const j = 3 * ARMJ[k.side][i]; return x + Math.hypot(off[j], off[j + 1], off[j + 2]); }, .1), a = 3 * ARMJ[k.side][0]; for (let t = k.t0; t <= k.t1; t++) { const g = k.goal(t), o = t * 69, d = Math.hypot(g.p[0] - F.P[o + a], g.p[1] - F.P[o + a + 1], g.p[2] - F.P[o + a + 2]) / arm; loose[t] = Math.max(loose[t], .42 + .58 * smooth((d - .78) / .34)); } } }
+  const loose = new Float64Array(T).fill(opt.trunk ?? 0); if (opt.trunk === undefined) { for (const k of touches) { if (k.side === undefined) { for (let t = k.t0; t <= k.t1; t++) loose[t] = 1; continue; } const arm = [1, 2].reduce((x, i) => { const j = 3 * ARMJ[k.side][i]; return x + Math.hypot(off[j], off[j + 1], off[j + 2]); }, .1), a = 3 * ARMJ[k.side][0]; for (let t = k.t0; t <= k.t1; t++) { const g = k.goal(t), o = t * 69, d = Math.hypot(g.p[0] - F.P[o + a], g.p[1] - F.P[o + a + 1], g.p[2] - F.P[o + a + 2]) / arm; loose[t] = Math.max(loose[t], .42 + .58 * smooth((d - .78) / .34)); } } }
   const loose2 = gauss(loose, T, 1, 9), stiff = t => { let w = Math.max(.42, loose2[t]); return w > .97 ? S : looser(S, w); };
   const on = t => touches.some(k => t >= k.t0 && t <= k.t1); let d0 = null;
   const solveAt = (t, warm) => { const w = [...feetW(t), comW(t), ...(opt.wishes ? opt.wishes(t, B) : [])]; for (const k of touches) if (t >= k.t0 && t <= k.t1) w.push(...handW(k, t)); const So = stiff(t); if (warm) { B.solve(So, pose, t * NP, w, { iters: 10, d0: warm, tol: .004 }); return Float64Array.from(B.d); }
@@ -48,10 +51,11 @@ export function form(tr, prior, touches, opt = {}) {
   // the hips sink where a leg would be too short for its spot
   { const need = new Float64Array(T); let any = false; for (let t = 0; t < T; t++) { B.solve(S, pose, t * NP, [], { d0: D2.subarray(t * N, t * N + N) }); way.feet.forEach((f, s) => { const [a, b, c] = LEGJ[s], l = Math.hypot(off[3 * b], off[3 * b + 1], off[3 * b + 2]) + Math.hypot(off[3 * c], off[3 * c + 1], off[3 * c + 2]), dx = B.P[3 * a] - f.P[3 * t], dz = B.P[3 * a + 2] - f.P[3 * t + 2], y = B.P[3 * a + 1] - f.P[3 * t + 1], m = l * .9935, h2 = m * m - dx * dx - dz * dz, dr = y - Math.sqrt(Math.max(h2, .01)); if (dr > need[t]) { need[t] = Math.min(dr, .12); any = true; } }); }
     if (any) { const mx = new Float64Array(T); for (let t = 0; t < T; t++) for (let d = -5; d <= 5; d++) mx[t] = Math.max(mx[t], need[clamp(t + d, 0, T - 1)]); const g = gauss(mx, T, 1, 6); for (let t = 0; t < T; t++) D2[t * N + 1] -= g[t]; } }
+  const ground = way.feet.map(f => gauss(Float64Array.from(f.on), T, 1, 3));
   // 5. the last centimetres: feet exactly on their spots, hands into their goals over a good third of a second
   const miss = { hand: 0, foot: 0 }; for (let t = 0; t < T; t++) { B.solve(S, pose, t * NP, [], { d0: D2.subarray(t * N, t * N + N) }); out.set(B.q, t * NP); const P = B.P, Q = B.Q;
-    way.feet.forEach((f, s) => { miss.foot = Math.max(miss.foot, closeLimb(off, out, t * NP, P, Q, ...LEGJ[s], [f.P[3 * t], f.P[3 * t + 1], f.P[3 * t + 2]], getq(f.Q, 4 * t))); });
-    for (const side of [0, 1]) { const ks = touches.filter(k => k.side === side); if (!ks.length) continue; const h = HAND[side]; let to = [P[3 * h], P[3 * h + 1], P[3 * h + 2]], q = getq(Q, 4 * h), full = false, any = false;
+    way.feet.forEach((f, s) => { const fq = getq(f.Q, 4 * t); miss.foot = Math.max(miss.foot, closeLimb(off, out, t * NP, P, Q, ...LEGJ[s], [f.P[3 * t], f.P[3 * t + 1], f.P[3 * t + 2]], fq)); toes(out, t, f, fq, ground[s][t]); });
+    for (const side of [0, 1]) { const ks = mine.filter(k => k.side === side); if (!ks.length) continue; const h = HAND[side]; let to = [P[3 * h], P[3 * h + 1], P[3 * h + 2]], q = getq(Q, 4 * h), full = false, any = false;
       for (const k of ks) { const ea = Math.min(k.ease || 26, k.t0 - k.a), eb = Math.min(k.easeOut || 24, k.b - k.t1), u = t < k.t0 ? minjerk(1 - (k.t0 - t) / ea) : t > k.t1 ? minjerk(1 - (t - k.t1) / eb) : 1; if (u <= 0) continue; any = true; const g = k.goal(t < k.t0 ? (k.early ? t : k.t0) : t > k.t1 ? (k.late ? t : k.t1) : t); if (g.q && k.hard) q = qslerp(q, g.q, u * (k.hard === true ? 1 : k.hard)); const v = qrot(q, k.l), want = [g.p[0] - v[0], g.p[1] - v[1], g.p[2] - v[2]]; to = [0, 1, 2].map(i => to[i] + (want[i] - to[i]) * u); if (u === 1) full = true; }
       if (!any) continue; const e = closeLimb(off, out, t * NP, P, Q, ...ARMJ[side], to, q); if (full && e > miss.hand) { miss.hand = e; miss.at = t; miss.side = side; } } }
   return { off, T, pose: out, miss, way, touches, D: D2 };

@@ -6,7 +6,7 @@ export function makeThing(t) {
   const box = (w, h, d, x, y, z, v) => put(new THREE.BoxGeometry(w, h, d), x, y, z, v), cyl = (r, h, x, y, z, v, r2 = r) => put(new THREE.CylinderGeometry(r2, r, h, 20), x, y, z, v), torus = (r, a, x, y, z, v, arc = Math.PI) => { const m = put(new THREE.TorusGeometry(r, a, 8, 18, arc), x, y, z, v); return m; };
   const s = t.size || [.4, .3, .3], v = t.tone ?? .62, k = t.kind, name = t.name || k;
   if (k === 'thing') {
-    if (name === 'money' || t.like === 'money') { box(s[0], s[1], s[2], 0, 0, 0, v); box(.05, s[1] + .0006, s[2] + .0006, 0, 0, 0, v - .14); }
+    if (name === 'money' || t.like === 'money') { box(s[0], s[1], s[2], 0, 0, 0, v); box(.045, s[1] + .0008, s[2] + .0008, 0, 0, 0, v + .5); }
     else if (t.grip === 'handle') { if (t.round) { cyl(s[0] * .36, s[1], 0, 0, 0, v, s[0] / 2); const h = torus(s[0] * .46, .004, 0, s[1] / 2, 0, v * .7); h.scale.y = .55; } else { box(s[0], s[1], s[2], 0, 0, 0, v); box(s[0] + .004, .012, s[2] + .004, 0, s[1] * .22, 0, v * .72); const h = torus(.055, .009, 0, s[1] / 2 + .002, 0, v * .55); h.scale.y = .75; } }
     else if (name === 'keys' || name === 'key') { torus(.014, .002, -.028, 0, 0, .35, Math.PI * 2).rotation.x = Math.PI / 2; box(.055, .003, .012, .012, 0, .004, v); box(.05, .003, .011, .01, .004, -.006, v * .8); }
     else if (name === 'gun' || name === 'pistol') { box(.028, .034, .19, 0, .035, .03, v); box(.026, .11, .042, 0, -.02, -.03, v * 1.3); }
