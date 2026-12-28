@@ -25,7 +25,7 @@ export const lean = (q, v, w, slack) => { const r = qlog(qfromto(v, w)), a = Mat
 export const follow = (g, tr, side, slack) => t => ({ p: g.p(t), q: g.turn(t, jq(tr, t, HAND[side]), slack) });
 
 // b is turned and set so that a's hand falls on the spot: 'front', 'behind', 'left', 'right' (a stands there, seen from b)
-export const BEARING = { front: Math.PI, behind: 0, left: -Math.PI / 2, right: Math.PI / 2 };
+export const BEARING = { front: Math.PI, behind: 0, left: Math.PI / 2, right: -Math.PI / 2 };
 export function setTo(ta, tb, t, hand, place, bearing, { near = .5, far = 1.3, askew = 0 } = {}) {
   const ya = headAt(ta, t); move(tb, wrap(ya + bearing + askew - headAt(tb, t)), root(tb, t), root(tb, t)); const h = hand(t), p = place(t); let d = [h[0] - p[0], h[2] - p[2]]; const ra = root(ta, t), rb = root(tb, t); let v = [rb[0] + d[0] - ra[0], rb[1] + d[1] - ra[1]]; const n = Math.hypot(...v), m = clamp(n, near, far); if (n > .01) v = v.map(x => x * m / n); move(tb, 0, rb, [ra[0] + v[0], ra[1] + v[1]]); return m; }
 // where the hands of a would meet a spot of b: as far out as in the recording, but no further than an arm reaches up or down to it (more: what the hand adds to the arm)
