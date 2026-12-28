@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-28T22:10+01:00",
+ "updated": "2026-12-28T22:18+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -43,7 +43,7 @@
    "id": "move",
    "q": "Do people move and use their hands naturally?",
    "state": "half",
-   "answer": "Closer. Your sparring film is the best so far; since tonight a builder makes any act of one or two people on the spot. Neither is on our own people yet. Walking follows on Tuesday."
+   "answer": "Not yet. Your sparring film is the best so far. The builder of 28 December is set aside. Walking comes on Tuesday, more movement out of film too."
   },
   {
    "id": "speak",
@@ -289,7 +289,7 @@
    "q": "move",
    "start": "2026-12-28T13:25",
    "at": "2026-12-28T22:06",
-   "news": "Finished. Any act of one or two people from one line, made on the spot. In two exams judges took 17 to 20 of 20 films for real; told that ten are made, they found six and eight. Not yet: stairs, running, lying, carrying a person, three people."
+   "news": "Finished, and set aside the same evening: you found the movements bad, and you are right. The AI judges had passed nearly everything, so their praise no longer counts for anything that moves."
   },
   {
    "where": "pc",
@@ -1747,14 +1747,7 @@
    ]
   }
  ],
- "needs": [
-  {
-   "title": "Try the movement builder",
-   "text": "Five minutes on a computer: press \"Any row\" ten times. One line on what gives it away is enough.",
-   "url": "https://claude.ai/artifact/CJDxgpeYMempPK1278KPDR",
-   "link_text": "Open the builder"
-  }
- ],
+ "needs": [],
  "play": {
   "name": "The night at the window",
   "text": "Wednesday seven in the evening to Thursday nine. Do something at the pawnshop window, then talk your way out of it in your own words.",
@@ -1794,9 +1787,9 @@
      },
      {
       "name": "What hands and bodies do",
-      "state": "beside",
-      "text": "The builder: give, take, carry, sit, get up, grab, help up, push, strike. Made on the spot for any height. Tonight films teach it more.",
-      "fit": "Still on grey figures. One table of joints and true limb lengths, and it fits our people; then it joins the walking."
+      "state": "open",
+      "text": "The builder of 28 December is set aside. Tonight a program learns movement from thirteen films instead.",
+      "fit": "What your own test showed: movement taken from film looks real. Whether it becomes cheap enough, tonight shows."
      },
      {
       "name": "Small life",
