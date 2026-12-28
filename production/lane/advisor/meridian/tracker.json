@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-28T13:12+01:00",
+ "updated": "2026-12-28T14:47+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -322,12 +322,12 @@
    "where": "pc",
    "state": "waiting",
    "steps": [],
-   "name": "Light, two ways compared",
-   "what": "The same street lit in two ways, looks first.",
-   "wait": "after the small things, in the night",
+   "name": "Light two ways, and the ground",
+   "what": "The same street lit in two ways, looks first. And cobbles, asphalt and pavement where dirt and rain water gather in the joints, as in life.",
+   "wait": "through the night, after the small things",
    "fit": "Before Mickey's office, which takes the better light.",
    "q": "places",
-   "start": "2026-12-29"
+   "start": "2026-12-29T23:00"
   },
   {
    "where": "pc",

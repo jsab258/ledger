@@ -517,6 +517,17 @@ HOUSE-RULES.md binds. room2 (27 December) freed 142 GB; its lists of what stays 
 Sizes on 28 December, 02:36: old 26.4, evening 15.2, people 12.1, voices3 11.5, clothes3 8.7, kiln 8.6, pictures 8.3, window 8.0, voices 5.8, game 5.3, hands2 4.1, clothes 3.3, ear 3.2, moves 2.9, exam 2.3.
 Blueprint: 9.x (machinery).
 
+## light2 (job 48, 29 December, 23:00)
+
+1. His words: 26 December: light tried two ways, looks first; 28 December, 14:45: "yes" to the ground with height maps in the same night.
+2. ..\look2 has the street in true sizes and a whole day of light; three fresh judges: night 6.5 of 10, grey noon 5.5, low sun 5.7, dawn 5.2. What passed: pavement, kerb, brick close by, night sky, puddles at noon and night. What did not: road close to (cracks like embossing), puddles at dawn and low sun, setts in the reflection, the cab's bonnet by night, far houses. Speed 66 to 103 pictures a second. Its lessons: a first start after a change compiles for up to 268 s, start PLAY.bat once afterwards; look at a mended place at every hour it was named; draw a film in one go.
+3. Way one for a whole quarter: branch exp/without-unreal of github.com/jsab258/ledger (4562c4e), folder production/lane/advisor/without-unreal/tries/light-town (README.md first; LIGHT.bat, about five minutes the first time; result in work\RESULT.txt). On paper: 93 MB on the card for 166 houses, 3.4 % off traced light in the middle; it takes ONE of the sixteen pictures a surface may read in Chrome on Windows. Its milliseconds have never been measured on a real card.
+4. Way two: "Sanki '90" by Dariusz Wyzga (BAKED-LIGHT-2026-12-26.md): one picture of 4096 for 68 x 68 m of ground, a brightness number for each, live light only for what moves. For ONE hour. What a whole day costs nobody has shown.
+5. Ground: the way is shown by firtoz for another game, https://x.com/firtoz/status/2137466079899463801 with an article, and stands openly at learnopengl.com (Parallax Mapping) and in "Practical Parallax Occlusion Mapping" (2006). Take the way only; never fetch that game's pictures or his viewer. Mixing by height: share of each ground = painted amount + height, the highest wins softly; water = everything below a level that rises with the rain.
+6. Ours since October: wet ground is two things, dark rough stone and clear water over part of it; one even film looked like milk or polished tile. Wet asphalt .034 to .042 bright, road of look2 .035. No strips of light, no neon.
+7. Sizes of setts, flags, kerbs, falls: block "look2", 1.
+Blueprint: 4.7, 5.3.3, 5.12.2, in lane-2026-11, production/lane/blueprint.
+
 ## mend5 (job 43, 30 December)
 
 The owner, 27 December, 0:54: yes, the liar's faults are mended before his friends come on 3 January. Blocks "mend" to "mend4" bind you too.

@@ -1,0 +1,21 @@
+model: claude-opus-5-6
+effort: high
+not before: 2026-12-29 23:00
+
+/goal On twenty metres of our test street, two fronts and a doorway: (A) find out which of two ways of lighting looks more like a photograph and what each costs; (B) make a ground on which dirt and water lie where they lie in life. Met only when SIDE.jpg shows both parts beside photographs, two fresh judges who were told nothing have marked them, the cost of each stands in thousandths of a second at 3440 x 1440 on this card, PLAY.bat lets the owner walk there and switch by a button between old and new, by day, at dusk, at night and after rain, and REPORT.md (half a page, plain words) says what to take; or at Wednesday 30 December, 7:00; or at PRICE: 3 points. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, note, end. Nobody answers; you decide.
+
+LEDGER: British port town, October 1990, third person, three.js, 60 pictures a second on an AMD RX 6700 with 10 GB. It decides on Sunday whether it stays without Unreal; light and ground are half of what one sees.
+
+START. Read block "light2" in ..\SOLVED.md first, then ..\look2 (NOTES.md, REPORT.md). Copy ..\look2\app here; change nothing there.
+
+A. LIGHT, about 2 points.
+Way one is what look2 has: a table of how the light of 31 pieces of sky arrives, mixed by the hour. First, twenty minutes, whether it holds for a whole quarter: tries\light-town\LIGHT.bat of branch exp/without-unreal (how: block "light2"); its pass line is 1.0 ms at the dearest place.
+Way two: light worked out in Blender and laid on every surface as pictures (production/lane/advisor/BAKED-LIGHT-2026-12-26.md, branch lane-2026-11). Lamps and windows once; the sky for six to eight heights of the sun and mixed; the sun itself live, with its shadow. Doorways, eaves and the foot of the wall are where they differ: look there.
+Same street, same camera, same hour: grey noon, low sun, dusk, 20:00 with lamps. People and car must stand in both lights and not look pasted on.
+
+B. GROUND, one hour, about 1 point.
+Named by three judges of look2: "road close to: cracks like embossing", "puddles at dawn and low sun like paper", setts that twist in the reflection. The cure: one HEIGHT MAP for each ground, asphalt, setts, flags, and everything asks it. Dirt fills the joints first, the tops look out last. Water finds its level in the same map: joints dark and wet, hollows of the asphalt clear water with a flat mirror, tops drying first; wet stone is dark and rough, water is clear and smooth, two things, never one film. The map gives depth when the camera moves (one cheap step far off, a short search near the eye, nothing beyond ten metres) and its stones throw a small shadow under a low sun and a lamp. Three states: dry, damp, an hour after rain, and all between by one number. No shimmer when he walks (film, 60 pictures a second, not stills).
+
+THE CARD. ..\WINDOW.txt says whose turn it is: trellis has it until 03:00, you from 03:00 to 07:00 or as soon as trellis writes that it is done. Until then everything that needs no card: maps, photographs, Blender on the processor, code. A visible game window of the owner comes before all.
+
+HOUSE. ..\HOUSE-RULES.md binds. Two helpers at most, one of them never told what is ours. Long work runs in the background; end the turn. Photographs for comparing stay here and go nowhere else. 25 GB free on C:, 5 GB of memory. Only pictures and code a sold game may use (CREDITS.md). Stop only your own programs, by number; delete only what you made, never through a link. Never open a folder named keys. No children, drink, gambling. Nothing paid, no accounts, no installs. Push nothing.
