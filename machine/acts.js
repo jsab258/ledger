@@ -11,7 +11,7 @@ const UP = [0, 1, 0];
 export const ACTS = {};
 // where the piece of furniture stands for something that lies at p, seen from a person who looks along yaw y
 const stands = (kind, h, p, y, deep = .16, more = {}) => { const f = fwd(y); return { kind, h, at: [p[0] - f[0] * deep, 0, p[2] - f[2] * deep], yaw: y, ...more }; };
-export function furniture(place, p, y, t) { const pl = PLACES[place] || { h: place, kind: 'table' }, d = t ? t.size[2] / 2 : .05; if (pl.kind === 'table' || pl.kind === 'counter') return [stands(pl.kind, pl.h, p, y, Math.max(.13, d + .05))]; if (pl.kind === 'shelf') return [stands('shelf', pl.h, p, y, Math.max(.1, Math.min(.15, d + .02)), t && t.size[2] > .3 ? { d: .4 } : {})]; if (pl.kind === 'seat') return [{ kind: 'seat', h: pl.h, at: [p[0], 0, p[2]], yaw: y + Math.PI, back: true }]; if (pl.kind === 'bench') return [stands('bench', pl.h, p, y, .15)]; return []; }
+export function furniture(place, p, y, t) { const pl = PLACES[place] || { h: place, kind: 'table' }, d = t ? t.size[2] / 2 : .05; if (pl.kind === 'table' || pl.kind === 'counter') return [stands(pl.kind, pl.h, p, y, Math.max(.13, d + .05))]; if (pl.kind === 'shelf') return [stands('shelf', pl.h, p, y, Math.max(.1, Math.min(.15, d + .02)), t && t.size[2] > .3 ? { d: .4 } : {})]; if (pl.kind === 'seat') return [{ kind: 'seat', h: pl.h, at: [p[0], 0, p[2]], yaw: y, back: true }]; if (pl.kind === 'bench') return [stands('bench', pl.h, p, y, .15)]; return []; }
 
 // ---- take something up from a place / put it down at a place, with one hand or two
 function atPlace(lib, r, up) {
