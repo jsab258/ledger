@@ -14,6 +14,8 @@ STILL = dict(calm=1, uneven=0, own=0, shiver=0, even=1)
 def targets(speeds):
     T = []
     for v in speeds:
+        if v > 2.4:
+            C = people('run'); T.append({k: (np.mean([q[k] for q in C.values()], 0), np.maximum(np.std([q[k] for q in C.values()], 0), 3 if k in ('hip', 'kne', 'ank', 'fpi', 'arm', 'elb') else .1 if k == 'fwdv' else .4 if k in ('up', 'side') else 1.5)) for k in SIDED + MID}); continue
         lo, hi = (0.75, 1.08) if v < 1.05 else (1.12, 1.42) if v < 1.45 else (1.40, 1.85); L, n = lab(lo, hi); C = people((max(.6, v - .22), v + .25)); t = {}
         for k in L: t[k] = (np.mean(L[k], 0), np.maximum(np.std(L[k], 0), 0.6 if k not in ('up', 'side') else .25))
         for k in ('fpi', 'fya', 'for', 'arm', 'elb', 'aab', 'fwdv', 'trk_rol'):
