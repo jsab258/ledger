@@ -8,7 +8,7 @@ SETS = dict(run=('runBetaA runLandD runRise runSoft runMid runOffD runOffPow run
     arms=('armA armV arm0 arm0V elbow0 elbowV elbowSwing elbowSwingV armPh elbowPh', dict(arm=1.2, elb=1., **{'for': .7}, aab=.3)))
 def now(): return json.loads(subprocess.check_output(['node', '--input-type=module', '-e', f"import('{H}/../src/walker.js').then(m=>console.log(JSON.stringify(m.HOW)))"]))
 if __name__ == '__main__':
-    n, w = SETS[sys.argv[1]]; how = now(); t = time.time(); F = Fit([3.4] if sys.argv[1] == 'run' else [0.95, 1.28, 1.6], w); how, c = F.run({k: (how[k], STEP[k]) for k in n.split()}, rounds=int(sys.argv[2]) if len(sys.argv) > 2 else 6, prior=.1); print({k: round(v, 4) for k, v in how.items()}, round(time.time() - t, 1), 's')
+    n, w = SETS[sys.argv[1]]; how = now(); t = time.time(); F = Fit([3.2] if sys.argv[1] == 'run' else [0.95, 1.28, 1.6], w); how, c = F.run({k: (how[k], STEP[k]) for k in n.split()}, rounds=int(sys.argv[2]) if len(sys.argv) > 2 else 6, prior=.1); print({k: round(v, 4) for k, v in how.items()}, round(time.time() - t, 1), 's')
     for v, a, T in zip(F.sp, F.curves(how), F.T):
         print('v', v, round(a['T'], 3))
         for k in F.w: print(f'{k:5s}code', ' '.join(f'{x:6.1f}' for x in a[k][::5])); print('     want', ' '.join(f'{x:6.1f}' for x in T[k][0][::5]))
