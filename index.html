@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ledger movement machine</title>
+<meta name="claude:search" content="A tool that makes finished whole-body movement of one or two plain grey figures from a single row of choices: act, people, thing, place, will and strength. You pick, it makes the movement in the browser within two seconds and plays it on a 3D floor; one button shows the nearest real recording. Black and red-oxide page like a ship's hull. Also: animation generator, motion synthesis, mocap test bench.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--top:light-dark(#171412,#0c0a09);--hull:light-dark(#93301f,#5c1d13);--deep:light-dark(#7a2618,#43150d);--line:light-dark(#ffffff3d,#ffffff2b);--soft:#ffffffc7;--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--hull);color:var(--on);font:16px/1.5 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,b.n{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(28px,3.4vw,40px)}
+h2{font-size:26px}
+p{margin:0}
+.top{background:var(--top);padding:18px max(16px,2.4vw) 14px;display:grid;gap:12px}
+.eg{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.eg button{flex:none}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:3px;background:transparent;cursor:pointer;font-weight:500}
+button:hover{background:#ffffff1c}
+button[aria-pressed=true]{background:#fff;color:#171412;border-color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button.main{background:#fff;color:#171412;border-color:#fff;font-weight:600}
+button.main:hover{background:#f0dfd9}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,390px)}
+.see{background:var(--top);display:grid;grid-template-rows:auto auto 1fr}
+.view{position:relative;background:#bdbfc1;aspect-ratio:4/3;max-height:min(74vh,820px);width:100%}
+canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+canvas:active{cursor:grabbing}
+.tag{position:absolute;left:0;top:0;background:#171412;color:#fff;padding:6px 12px;font-weight:500;max-width:88%}
+.tag.real{background:#fff;color:#171412}
+.wait{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;color:#171412;background:#bdbfc1;padding:20px}
+.wait[hidden]{display:none}
+.bar{height:12px;width:min(320px,70vw);background:#ffffff8c;border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#93301f}
+.run{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px max(16px,2.4vw)}
+.run .t{flex:1 1 100%;order:-1;display:flex;gap:10px;align-items:center}
+.run output{min-width:92px;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:28px;accent-color:#fff;background:transparent;margin:0}
+form{padding:20px max(16px,1.6vw) 28px;display:grid;gap:14px;align-content:start}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+legend{font-weight:600;padding:0;margin-bottom:6px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+label{display:grid;gap:4px;font-size:15px}
+label span{display:flex;justify-content:space-between;gap:8px;color:var(--soft)}
+label span output{color:#fff;font-variant-numeric:tabular-nums}
+select{min-height:44px;width:100%;padding:0 10px;background:var(--deep);border:1px solid var(--line);border-radius:3px}
+select option{background:#43150d;color:#fff}
+[hidden]{display:none!important}
+.no{background:#fff;color:#7a1408;padding:10px 12px;border-radius:3px;font-weight:500}
+.act{display:flex;gap:10px;flex-wrap:wrap}.act button{flex:1 1 130px}
+.marks{background:var(--top);padding:22px max(16px,2.4vw) 28px;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.marks div{border-top:2px solid var(--line);padding-top:8px}
+.marks b.n{display:block;font-size:34px;font-variant-numeric:tabular-nums}
+.marks span{color:var(--soft);font-size:15px;display:block;line-height:1.35}
+.low{padding:28px max(16px,2.4vw) 44px;display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));max-width:1240px;margin:auto}
+.low p,.low li{max-width:66ch}.low section{display:grid;gap:10px;align-content:start}
+pre{margin:0;background:var(--deep);padding:12px;border-radius:3px;overflow-x:auto;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+ul{margin:0;padding-left:18px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.view{max-height:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Pick a row, watch the movement</h1>
+  <div class="eg" id="eg" aria-label="Examples"></div>
+</header>
+<main>
+  <div class="see">
+    <div class="view"><canvas id="c" aria-label="The movement. Drag to walk round it."></canvas><div class="tag" id="tag" hidden></div>
+      <div class="wait" id="wait"><p id="say">Fetching 172 recordings of real people</p><div class="bar" role="progressbar" aria-label="Loading"><i id="bar"></i></div></div></div>
+    <div class="run">
+      <button type="button" id="play" aria-pressed="true">Pause</button>
+      <div class="t"><input type="range" id="at" min="0" max="1" step="1" value="0" aria-label="Moment"><output id="now">0.00 s</output></div>
+      <button type="button" id="slow" aria-pressed="false">Quarter speed</button>
+      <button type="button" id="near" aria-pressed="false">Nearest real recording</button>
+      <button type="button" id="cutstand">Break off here</button>
+      <button type="button" id="cutwalk">Walk away here</button>
+    </div>
+    <section class="marks" id="marks" aria-label="Measured on this movement"></section>
+  </div>
+  <form id="f" autocomplete="off">
+    <label><span>Act</span><select id="act"></select></label>
+    <div class="two" id="onrow"><button type="button" id="onthing">On a thing</button><button type="button" id="onbody">On a person</button></div>
+    <fieldset id="who"><legend>Who does it</legend>
+      <label><span>Height<output id="who-h-o"></output></span><input type="range" id="who-h" min="1.45" max="2.05" step="0.01"></label>
+      <div class="two"><label><span>Hand</span><select id="who-hand"><option>right</option><option>left</option><option>both</option></select></label><label id="who-pose-l"><span>Way</span><select id="who-pose"></select></label></div></fieldset>
+    <fieldset id="whom"><legend>The other</legend>
+      <label><span>Height<output id="whom-h-o"></output></span><input type="range" id="whom-h" min="1.45" max="2.05" step="0.01"></label>
+      <div class="two"><label><span>Hand</span><select id="whom-hand"><option>right</option><option>left</option></select></label><label id="whom-pose-l"><span>Way</span><select id="whom-pose"></select></label></div></fieldset>
+    <div class="two"><label id="thing-l"><span>Thing</span><select id="thing"></select></label><label id="from-l"><span>From</span><select id="from"></select></label><label id="to-l"><span id="to-n">To</span><select id="to"></select></label><label id="side-l"><span>Comes from</span><select id="side"><option value="">as it suits</option><option>front</option><option>behind</option><option>left</option><option>right</option></select></label></div>
+    <label><span id="will-n">Will<output id="will-o"></output></span><input type="range" id="will" min="-1" max="1" step="0.1"></label>
+    <label><span>Strength<output id="force-o"></output></span><input type="range" id="force" min="0" max="1" step="0.1"></label>
+    <p class="no" id="no" role="alert" hidden></p>
+    <div class="act"><button type="button" class="main" id="again">Another take</button><button type="button" id="dice">Any row</button></div>
+  </form>
+</main>
+<div class="low">
+  <section><h2>This row</h2><pre id="row"></pre><div class="act"><button type="button" id="copy">Copy the row</button></div></section>
+  <section><h2>Cut from these recordings</h2><ul id="from-list"></ul></section>
+  <section><h2>How to read it</h2><p>Nothing here is a stored film. The machine makes each movement from the row, measures it, and tries again until it holds. Fingers, eyes and things are made, the bodies come from recordings of real people.</p><p>Recordings: mocap.cs.cmu.edu, funded by NSF EIA-0196217. Drawing: three.js, MIT.</p></section>
+</div>
+<script type="importmap">{"imports":{"three":"./ref/three.module.min.js"}}</script>
+<script type="module" src="./page/app.js"></script>
+</body>
+</html>
