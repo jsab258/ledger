@@ -1,0 +1,20 @@
+model: claude-opus-5-6
+effort: medium
+not before: 2026-12-28 20:14
+
+/goal Fifteen short films of ordinary people doing ordinary things lie ready in .\ready, from which a program can learn how bodies move. Met only when 15 clips stand there (12 at least), each looked at by you from first to last picture as a contact sheet, LIST.md says for each what happens, where it comes from and under which terms, and SHEET.jpg shows four pictures of every one; or at 21:20 today: then what is there. PRICE: 0.4 points. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, note, end. Nobody answers; you decide.
+
+START. Read block "clips" in ..\SOLVED.md first.
+
+WHY. Today a run rebuilt two people sparring out of one film, the best movement this game ever had. Tonight at 22:10 the same way is tried on everyday things. It needs the films by 21:20. The owner has allowed these downloads (20:08): "about 15 short clips from free stock sites".
+
+WHAT IS NEEDED, in this order (one clip each; several finds for the first five if they are good):
+1 putting on a coat or jacket, the whole man. 2 two people embracing. 3 two carry something heavy together (sofa, crate, wardrobe). 4 an argument, standing, hands with the words. 5 helping somebody up, or supporting somebody who can hardly walk. 6 dragging or carrying a person. 7 two pulling at one thing. 8 two calm people talking, standing. 9 sitting down at a table and getting up. 10 pushing a car or a heavy cart. 11 a handshake with a pat on the shoulder. 12 somebody runs and is caught or held. 13 pouring tea or coffee for somebody, seen from the side. 14 leaning, waiting, smoking or freezing in the street. 15 a shove, or a quarrel that gets rough.
+
+A GOOD CLIP: one shot without a cut, 4 to 10 seconds; the camera stands or moves gently; one to three people, whole from head to shoe for most of it (13 may be cut off at the hips); nobody hidden for long; sharp, no slow motion (or you say how slow), 25 pictures a second or more, 720 lines at least. Adults only, dressed, no children anywhere in the picture, no drink. No known faces, no film or television, nobody's private video, no gore. Real people filmed, never made by a machine (say how you know).
+
+WHERE. Sites that give films away for any use, without a login and without a key, and that let a program in: Mixkit, Coverr, Wikimedia Commons, Videvo's free part, Pexels, Pixabay and the like. Where a site stops you or asks whether you are human: leave it, take the next, never go round it. Read each site's terms once, write the sentence that matters into LIST.md with the address and the clock. Only video files, 60 MB each and 700 MB in all at most; the smallest version that has 720 lines. Check each file with ffprobe before you open it.
+
+READY. ready\NN-name.mp4, cut to the ten seconds that count (ffmpeg, new file, no sound), H.264, at most 8 MB each, 1280 pixels wide, its own pictures a second kept. LIST.md: number, name, second by second in two lines what the bodies do and where they touch, address, author if named, terms, pictures a second, speed. Order it by how useful the clip is.
+
+HOUSE. ..\HOUSE-RULES.md binds. No game window, no card; from 21:00 the PC is the owner's: at most two processor cores and 2 GB of memory. No helper. No installs beyond npm or pip packages in this folder. Nothing paid, no accounts. Push nothing. Delete the raw films when ready\ stands.

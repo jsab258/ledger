@@ -604,3 +604,11 @@ Blueprint: 8 to 11, in lane-2026-11, production/lane/blueprint; canon.md above a
 2. Two links in actions-runner-ledger point back at C:\actions-runner-ledger itself: never through them. Links in ledger-local lead to F:\LedgerTools.
 3. Unreal rests while the prototype is made; whether it comes back is decided on 3 January. So the last Unreal game that starts must not be lost if it stands only there.
 Blueprint: 9 (machinery), in lane-2026-11, production/lane/blueprint.
+
+## clips (job 55, 28 December, 20:14)
+
+1. The owner's yes, 20:08: ten short everyday clips are tried tonight as the source of movement, "about 15 short clips from free stock sites such as Pexels" may be downloaded for it.
+2. What the way needs, learned today: every body part in sight most of the time (hidden stretches are guessed), feet on a floor one can see, one shot. The first film had one still camera and 20 pictures a second.
+3. The films are examples and yardsticks. The advisor fetches ready\ at 21:20 and hands them to the run in the cloud; they go onto no public page.
+4. Which movements the game lacks most: ..\movebook\PAGE.md and MOVEMENTS.md ("Ten nobody has a way for").
+Blueprint: 5.2, in lane-2026-11, production/lane/blueprint.
