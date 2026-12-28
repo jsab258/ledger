@@ -45,6 +45,7 @@ def faults(t):
         if not re.fullmatch(r"20\d\d-\d\d-\d\d(T\d\d:\d\d)?", x.get("at", "")) or not x.get("what"):
             f.append("date %r: at is a day, or a day and a time, and what says what happens" % x)
     f += ["question %s: state is yes, no, half or open" % q["id"] for q in t["questions"] if q["state"] not in ("yes", "no", "half", "open")]
+    f += ["map, %s: state is game, beside, making, next or open" % p["name"] for g in t.get("map", {}).get("groups", []) for p in g["parts"] if p.get("state") not in ("game", "beside", "making", "next", "open") or not p.get("text")]
     for s in steps:
         if s["state"] not in STEP:
             f.append("step %s: state %s unknown" % (s["id"], s["state"]))

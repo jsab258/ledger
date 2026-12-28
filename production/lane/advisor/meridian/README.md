@@ -9,3 +9,4 @@
 8. ArtifactData set on the page's url: collection tracker, that doc_id, file_path OUT.json, no if_version. One new document; open pages change by themselves.
 9. Publish index.html again (same url, capabilities left out) only when its drawing changes. It is one file and needs no tracker.json beside it.
 10. make_steps.py belongs to the old 65 steps and is no longer used. Documents without "shape": 2 are ignored by the page, so the old build cannot spoil it.
+11. "map" (since 28 December): every part of the game in four groups. state: game (in the game he starts), beside (stands, not joined), making (a job runs), next (its job is laid or named), open. "fit": what it must fit or what comes first. Change it in the same hour in which a job ends; nothing becomes "game" before it is in the build he starts.

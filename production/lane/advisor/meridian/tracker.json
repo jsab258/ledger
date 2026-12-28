@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-28T15:37+01:00",
+ "updated": "2026-12-28T15:41+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -1623,5 +1623,170 @@
   "missing": "Known fault: people sometimes answer something you did not say.",
   "how": "On your PC, folder ledger-work, then evening: double-click PLAY."
  },
- "old": "The old list of 65 steps was stopped on 22 December with 17 done. Their work lives on in the town's rules. Driving and guns were labs on that list: the driving was made anew in one go, the gun range was never built and comes now."
+ "old": "The old list of 65 steps was stopped on 22 December with 17 done. Their work lives on in the town's rules. Driving and guns were labs on that list: the driving was made anew in one go, the gun range was never built and comes now.",
+ "map": {
+  "text": "What joins them: every person gets the same skeleton inside, and every movement is kept as joints in metres, so it fits everybody. After your decision the winners first go into one small scene: a street corner, a man and a woman talking, rain, a car going past. Only what works there together counts.",
+  "groups": [
+   {
+    "name": "People",
+    "parts": [
+     {
+      "name": "Face, skin and hair",
+      "state": "beside",
+      "text": "The docker, made without MetaHuman.",
+      "fit": "Rita shows whether his way can be repeated. Then it replaces the people of today's game."
+     },
+     {
+      "name": "The skeleton inside",
+      "state": "open",
+      "text": "Three kinds so far: today's game, the docker, and one planned for Mandy.",
+      "fit": "From Rita on, one for everybody. Movements and clothes hang on it, so it comes first."
+     },
+     {
+      "name": "Clothes",
+      "state": "making",
+      "text": "The docker's jacket, trousers and boots, being mended today.",
+      "fit": "Fit his body. They must be fitted once more to the one skeleton."
+     },
+     {
+      "name": "Feet and weight",
+      "state": "making",
+      "text": "Standing, walking, turning and running, written as code.",
+      "fit": "Works on other skeletons through one table of joints. Frank gets it first."
+     },
+     {
+      "name": "What hands and bodies do",
+      "state": "making",
+      "text": "The builder for movements: give, carry, sit, grab, help up. A film can teach it too, if your own test works.",
+      "fit": "Takes the place of the hands job and joins the walking at its beginning and end."
+     },
+     {
+      "name": "Small life",
+      "state": "open",
+      "text": "Breathing, gestures while talking, shifting weight, a glance. Only bits, in the walking and the lips.",
+      "fit": "No job yet. A proposal comes with the results of both movement runs."
+     },
+     {
+      "name": "Lips and face",
+      "state": "next",
+      "text": "On the docker's head.",
+      "fit": "Works for everybody whose head is made his way."
+     },
+     {
+      "name": "Voice",
+      "state": "making",
+      "text": "Ron first, then the constable, Ada and Rita.",
+      "fit": "The same voice for prepared and for live lines."
+     },
+     {
+      "name": "What they say and remember",
+      "state": "game",
+      "text": "In the evening you played. Mended on Wednesday."
+     }
+    ]
+   },
+   {
+    "name": "The town you see",
+    "parts": [
+     {
+      "name": "Streets and houses",
+      "state": "beside",
+      "text": "The quarter to drive through and the test street in true size.",
+      "fit": "The evening still has its own small piece of town."
+     },
+     {
+      "name": "Light, day and night",
+      "state": "beside",
+      "text": "A whole day on the test street. Two ways are compared on Tuesday night.",
+      "fit": "The better one goes into every street."
+     },
+     {
+      "name": "Ground and rain",
+      "state": "next",
+      "text": "Cobbles, asphalt and pavement where dirt and water gather in the joints.",
+      "fit": "Made on the test street, together with the light."
+     },
+     {
+      "name": "Rooms",
+      "state": "next",
+      "text": "Mickey's office, one room at full quality.",
+      "fit": "Takes the better light and the small things."
+     },
+     {
+      "name": "Cars",
+      "state": "game",
+      "text": "Driving is in the game. The cab at full quality comes last."
+     },
+     {
+      "name": "Small things",
+      "state": "next",
+      "text": "A picture goes in, an object comes out.",
+      "fit": "For the office and the streets."
+     },
+     {
+      "name": "Sound",
+      "state": "game",
+      "text": "Car, doors and street. The echo of a shot comes with the guns."
+     }
+    ]
+   },
+   {
+    "name": "What you do and what comes of it",
+    "parts": [
+     {
+      "name": "Who saw it, the police, the book",
+      "state": "game",
+      "text": "In the evening you played."
+     },
+     {
+      "name": "The whole town for seven weeks",
+      "state": "beside",
+      "text": "Runs as rules without a picture. Its second round rests on your Mac.",
+      "fit": "Joined to the evening after the new plan."
+     },
+     {
+      "name": "Fighting",
+      "state": "open",
+      "text": "Only simple blows and falls are in the game.",
+      "fit": "Needs the builder for movements first."
+     },
+     {
+      "name": "Guns",
+      "state": "next",
+      "text": "Range, menace, a fight with cover, one shot in the street.",
+      "fit": "After the walking, so that Frank with a gun is made only once."
+     },
+     {
+      "name": "The story and its endings",
+      "state": "beside",
+      "text": "Written, not yet playable.",
+      "fit": "Hangs on the whole town."
+     }
+    ]
+   },
+   {
+    "name": "The machine under it",
+    "parts": [
+     {
+      "name": "Browser or our own program",
+      "state": "open",
+      "text": "Everything runs in the browser today. The own Windows program is tried on Wednesday.",
+      "fit": "Your decision on Sunday."
+     },
+     {
+      "name": "Speed with many people",
+      "state": "making",
+      "text": "Sixty people for an hour, measured tonight.",
+      "fit": "Says how fine people, clothes and rooms may be."
+     },
+     {
+      "name": "Test runs",
+      "state": "making",
+      "text": "Kept drives and views.",
+      "fit": "Every new part is held against them, so that nothing old breaks unseen."
+     }
+    ]
+   }
+  ]
+ }
 }
