@@ -24,7 +24,7 @@ export const HOW = {
   // balance: how firmly he presses against an error, how far the pressure can go under the foot (forward, sideways on one foot, on two), how fast the plan follows him
   press: 3.0, reachF: 0.14, reachS: 0.08, follow: 9,
   // wish to path
-  tauU: 0.28, jerkTau: 0.07, accNow: 1.5, accWalk: 2.8, accRun: 6, turnW: 3.6, turnAcc: 10, turnAcc0: 9.5, headLead: 58, chestLook: 0.08, chestTurn: 0.015, kneeStandD: 3.2, stillQ: 0.45, turnMax: 2.6, turnSpot: 2.1, tauRhythm: 0.45, tauStop: 8, footAhead: 0.60, bankHip: 0.4, step1: 0.8, firstFall: 1.0, firstFar: 0.08, turnStep: 0.05, turnStep0: 0.85, twistD: 52, lost: 0.10, armNear: -0.08, armYaw: 1, armRoll: 0.5, armSide: 2.2, gird: 0.4, bnkKneeD: 12, runBank: 0.95, runBrakeP: 1.0, runGoP: 0.42, arm1: 0.85, armHold1: 0.6, armGo: 0.8, armEnd: 0.4, armEndMax: 0.16, armSee: 6, easeIn: 0.2, easeT: 0.5, step2: 0.08, leadIn: 0.16, slowFold: 0.74, penK: [[1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1]],      // the pen's beats, arm and elbow / sideways / hand
+  tauU: 0.28, jerkTau: 0.07, accNow: 1.5, accWalk: 2.8, accRun: 6, turnW: 3.6, turnAcc: 10, turnAcc0: 9.5, headLead: 58, chestLook: 0.08, chestTurn: 0.015, kneeStandD: 3.2, stillQ: 0.45, turnMax: 2.6, turnSpot: 2.1, tauRhythm: 0.45, tauStop: 8, footAhead: 0.60, bankHip: 0.4, step1: 0.8, firstFall: 1.0, firstFar: 0.08, turnStep: 0.05, turnStep0: 0.85, twistD: 52, lost: 0.10, footSoft: 0.012, armNear: -0.08, armYaw: 1, armRoll: 0.5, armSide: 2.2, gird: 0.4, bnkKneeD: 12, runBank: 0.95, runBrakeP: 1.0, runGoP: 0.42, arm1: 0.85, armHold1: 0.6, armGo: 0.8, armEnd: 0.4, armEndMax: 0.16, armSee: 6, easeIn: 0.2, easeT: 0.5, step2: 0.08, leadIn: 0.16, slowFold: 0.74, penK: [[1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1]],      // the pen's beats, arm and elbow / sideways / hand
   turnFrom: 0.7, turnThigh: -2, turnKnee: 0, runKneeIn: 0.19, glance: 34, restBody: 1.5, stirred: 0.3, rushK: 0.6, rushAt: 0.12, pivot: 1, pivOut: 0.13, pivIn: 0.3, pivBy: 0.4, yawBy: 0.7,
   // feet
   standW: 0.175, width: 0.062, toeOut: 7, copBack: -0.0809, copFront: 0.174, copOut: 0.00707, kneeLoadD: 17.4, kneeLoadV: 17.5157, kneeLoadT: 0.1688, unlockD: 5, riseMax: 1.08, pushD: 34, pushKneeD: 14, dorsiMaxD: 30, stepClear: 0.075, lowLift: 0.006, spotBow: 0.035, shoes: 0.070, kneeLeastD: 9, kneeOffPV: -0.081, foldV: -0.036, dorsiDV: -0.9693, landDV: -0.8781, slapW: 37, slapIn: 3.5, slapT: 0.035, gapY: 0.0035, turnBend: 9, turnStiff: -11, turnFold: 0.22, kneeJerkD: 3, arcA: 0.05, arcB: 0.07, arcC: 0.10, arcD: 0.42, fallW: 36.1, footIn: 0.7457, clear: 0.010, footAcc: 45, footDown: -0.10, pitchIn: -2.2,
@@ -635,7 +635,7 @@ export class Walker {
         if (!this.flat && run < 0.5 && this.walking) for (let k = 0; k < 3; k++) { ankleOf(_a, b, h, f.x, f.g, f.z, f.yaw, pit - rise * on, null); const dx = _a[0] - Hx, dy = _a[1] - Hy, dz = _a[2] - Hz, d = Math.min(Math.hypot(dx, dy, dz), b.leg * 0.9999), fx = dx * Math.sin(f.yaw) + dz * Math.cos(f.yaw), kn = Math.acos(clamp((d * d - b.thigh ** 2 - b.shin ** 2) / ac, -1, 1)), lean = Math.atan2(-fx, -dy) + Math.atan2(b.thigh * Math.sin(kn), b.shin + b.thigh * Math.cos(kn)), over = lean + pit - rise * on - h.dorsiMaxD * D2R; if (over > 0) rise += over * 0.8; else break; }
         f.rise = rise; rise *= on; pit -= rise; { const e = f.s * wrap(f.yaw - th), m = e > 0 ? h.pivOut : h.pivIn; f.twist = f.s * (h.heelInD + this.odd[i].heel) * D2R * sm(rise / 0.7) - f.s * Math.sign(e) * Math.max(0, Math.abs(e) - m * Math.tanh(Math.abs(e) / m)) * h.pivot * sm(rise / h.pivBy) * (1 - run) + (this.shv ? this.shv[18 + i] * sm(rise / 0.25) : 0); }
         f.pitch = pit; ankleOf(f.A, b, h, f.x, f.g, f.z, f.yaw, pit, f);
-        if (f.twist) { const s0 = Math.sin(f.yaw), c0 = Math.cos(f.yaw), y1 = f.yaw + f.twist, fw = (f.A[0] - f.x) * s0 + (f.A[2] - f.z) * c0 - b.ball; f.A[0] = f.x + s0 * b.ball + Math.sin(y1) * fw; f.A[2] = f.z + c0 * b.ball + Math.cos(y1) * fw; }   // the heel swings in about the ball of the foot
+        if (f.twist) { const s0 = Math.sin(f.yaw), c0 = Math.cos(f.yaw), y1 = f.yaw + f.twist, pv = b.ball + f.onToe, fw = (f.A[0] - f.x) * s0 + (f.A[2] - f.z) * c0 - pv; f.A[0] = f.x + s0 * pv + Math.sin(y1) * fw; f.A[2] = f.z + c0 * pv + Math.cos(y1) * fw; }   // the heel swings in about the ball of the foot, wherever that has rolled to
         { const l = f.s * Math.sin((f.edge || 0) * D2R * Math.min(1, this.amp / 0.6)) * b.ankle; f.A[0] += Math.cos(f.yaw) * l; f.A[2] -= Math.sin(f.yaw) * l; }   // rolled over the edge of the sole, not over the ankle
       }
     }
@@ -754,7 +754,13 @@ export class Walker {
   yLand(t = 0) { const o = this.yc, k = o ? (o[3] + (o[4] + 14 * o[3]) * t) * Math.exp(-14 * t) : 0; return k + mix(this.yNext ?? this.y, this.yRunNext ?? this.y, this.run > 0 ? sm(this.run) : 0); }
 
   leg(f, jt, hx, hy, hz) {
-    const b = this.b, P = this.P, Q = this.Q, A = f.A, a = b.thigh, c = b.shin;
+    // flesh and shoe are soft: around the moment it lands the foot takes on what it is told within a hundredth of a second, not at once
+    const O = f.O || (f.O = [f.A[0], f.A[1], f.A[2], f.pitch]), soft = this.first ? 0 : this.h.footSoft * (1 - this.run) * (f.down ? (f.landed ? 1 - sm((f.tc - 0.05) / 0.12) : 0) : sm(((f.sw || 0) - 0.78) / 0.16));
+    this.limb(f, f.A, null, jt, hx, hy, hz); if (soft < 1e-4) { O[0] = f.A[0]; O[1] = f.A[1]; O[2] = f.A[2]; O[3] = f.pitch; return; }
+    const k = 1 - Math.exp(-this.dt / soft); for (let i = 0; i < 3; i++) O[i] += (f.A[i] - O[i]) * k; O[3] += (f.pitch - O[3]) * k; this.limb(f, O, O[3] - f.pitch, jt, hx, hy, hz);
+  }
+  limb(f, A, late, jt, hx, hy, hz) {
+    const b = this.b, P = this.P, Q = this.Q, a = b.thigh, c = b.shin;
     let dx = A[0] - hx, dy = A[1] - hy, dz = A[2] - hz, d = Math.hypot(dx, dy, dz); const m = (a + c) * 0.9999; if (d > m) { const k = m / d; A[0] = hx + dx * k; A[1] = hy + dy * k; A[2] = hz + dz * k; dx *= k; dy *= k; dz *= k; d = m; }
     dx /= d; dy /= d; dz /= d;
     // the knee points between the way the pelvis faces and the way the foot points
@@ -767,13 +773,13 @@ export class Walker {
     P[3 * jt] = hx; P[3 * jt + 1] = hy; P[3 * jt + 2] = hz; P[3 * jt + 3] = Kx; P[3 * jt + 4] = Ky; P[3 * jt + 5] = Kz;
     frame(Q, jt, hx - Kx, hy - Ky, hz - Kz, lx, ly, lz); frame(Q, jt + 1, Kx - A[0], Ky - A[1], Kz - A[2], lx, ly, lz);
     // how far the shin leans forward, seen along the foot
-    const sy = Math.sin(fy), cy = Math.cos(fy), sf = (Kx - A[0]) * sy + (Kz - A[2]) * cy; f.sig = Math.atan2(sf, Ky - A[1]);
+    const sy = Math.sin(fy), cy = Math.cos(fy), sf = (Kx - A[0]) * sy + (Kz - A[2]) * cy; if (late == null) { f.sig = Math.atan2(sf, Ky - A[1]);
     if (!f.down) { f.pitch = f.dor - f.sig; f.toe *= this.toeK; }
-    f.knee = Math.acos(clamp((d * d - a * a - c * c) / (2 * a * c), -1, 1));
+    f.knee = Math.acos(clamp((d * d - a * a - c * c) / (2 * a * c), -1, 1)); }
     P[3 * jt + 6] = A[0]; P[3 * jt + 7] = A[1]; P[3 * jt + 8] = A[2];
-    { const e1 = f.down ? this.h.landEdgeD * Math.exp(-f.tc / 0.055) * (f.landed && f.hs > 0.02 ? 1 : 0) : mix(this.h.inEdgeD * bump(f.sw || 0, 1.2, 1.2), this.h.landEdgeD, sm(((f.sw || 0) - 0.55) / 0.4)); f.edge = mix(f.edge || 0, e1, 0.6); ypr(_q1, fy, -f.pitch, -f.s * f.edge * D2R * Math.min(1, this.amp / 0.6)); put(Q, jt + 2, _q1); }
+    const pitch = f.pitch + (late || 0); { const e1 = f.down ? this.h.landEdgeD * Math.exp(-f.tc / 0.055) * (f.landed && f.hs > 0.02 ? 1 : 0) : mix(this.h.inEdgeD * bump(f.sw || 0, 1.2, 1.2), this.h.landEdgeD, sm(((f.sw || 0) - 0.55) / 0.4)); if (late == null) f.edge = mix(f.edge || 0, e1, 0.6); ypr(_q1, fy, -pitch, -f.s * f.edge * D2R * Math.min(1, this.amp / 0.6)); put(Q, jt + 2, _q1); }
     const T = _v; rot(T, _q1, 0, b.ballH - b.ankle, b.ball); P[3 * jt + 9] = A[0] + T[0]; P[3 * jt + 10] = A[1] + T[1]; P[3 * jt + 11] = A[2] + T[2];
-    f.tw = f.down ? f.twist || 0 : (f.tw || 0) * this.toeK; ypr(_q2, fy - f.tw, -(f.pitch + f.toe), 0); put(Q, jt + 3, _q2);   // the heel swings in or out, the toes stay where they are planted
+    if (late == null) f.tw = f.down ? f.twist || 0 : (f.tw || 0) * this.toeK; ypr(_q2, fy - f.tw, -(pitch + f.toe), 0); put(Q, jt + 3, _q2);   // the heel swings in or out, the toes stay where they are planted
   }
 
   /** which way the knee looks: it follows the pelvis and the foot, inwards when the foot lands, outwards when it leaves */
@@ -915,13 +921,13 @@ function herm(t, a, p, b, q) { const t2 = t * t, t3 = t2 * t; return (2 * t3 - 3
 
 /** where the ankle is when a foot stands on the ground pitched: over the heel, over the ball, over the toe */
 function ankleOf(A, b, h, x, g, z, yaw, pit, f) {
-  let y, fw, toe = 0;
+  let y, fw, toe = 0, on = 0;
   if (pit >= 0) { const c = Math.cos(pit), s = Math.sin(pit); y = b.ankle * c + b.heelBack * s - h.heelSoft * sm(pit / 0.175); fw = b.heelBack * c - b.ankle * s - b.heelBack; }
   else {
     const p = -pit, m = h.toeMaxD * D2R, k = p * p / (p + m), c = Math.cos(p), s = Math.sin(p), u = b.ankle - b.ballH; y = u * c + b.ball * s; fw = u * s - b.ball * c + b.ball; toe = p;
-    if (k > 0) { const kc = Math.cos(k), ks = Math.sin(k), tl = b.toeLen; y += b.ballH * kc + tl * ks; fw += b.ballH * ks - tl * kc + tl; toe = p - k; } else y += b.ballH;
+    if (k > 0) { const kc = Math.cos(k), ks = Math.sin(k), tl = b.toeLen; y += b.ballH * kc + tl * ks; on = b.ballH * ks - tl * kc + tl; fw += on; toe = p - k; } else y += b.ballH;
   }
-  A[0] = x + Math.sin(yaw) * fw; A[1] = g + y; A[2] = z + Math.cos(yaw) * fw; if (f) f.toe = toe;
+  A[0] = x + Math.sin(yaw) * fw; A[1] = g + y; A[2] = z + Math.cos(yaw) * fw; if (f) { f.toe = toe; f.onToe = on; }
 }
 const P0 = (P, i) => P[i];
 /** ways to carry a foot over an edge, tried in this order: how soon it is level again, how far it first goes back */
