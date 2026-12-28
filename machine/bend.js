@@ -21,8 +21,8 @@ const AXIS = {}; for (const h of LIMB) AXIS[h.j] = h.ax;
 const HINGE = new Set([J.LeftLeg, J.RightLeg, J.LeftForeArm, J.RightForeArm]);
 export class Bender {
   constructor(off) { this.off = off; this.P = new Float64Array(3 * NJ); this.Q = new Float64Array(4 * NJ); this.d = new Float64Array(N); this.q = new Float64Array(NP); const M = 60; this.Jm = new Float64Array(M * N); this.JS = new Float64Array(M * N); this.A = new Float64Array(M * M); this.r = new Float64Array(M); this.s2 = new Float64Array(M); this.Jr = new Float64Array(9 * NJ); }
-  // base: pose array, at: offset; d0: change to start from or null. wishes: list. Leaves pose in this.q, change in this.d
-  solve(S, base, at, wishes, { iters = 3, d0 = null, tol = 0 } = {}) {
+  // base: pose array, at: offset; d0: change to start from or null; mean: a change that is there already and shall only be added to. wishes: list. Leaves pose in this.q, change in this.d
+  solve(S, base, at, wishes, { iters = 3, d0 = null, tol = 0, mean = null } = {}) {
     const { P, Q, d, q, Jm, JS, A, r, s2, Jr } = this, U = this.U ||= new Float64Array(9 * NJ), nz = this.nz ||= new Int16Array(60 * N), nn = this.nn ||= new Int16Array(61), last = this.last ||= new Float64Array(N); if (d0) d.set(d0); else d.fill(0); const y = heading([base[at + 3], base[at + 4], base[at + 5], base[at + 6]]), sy = Math.sin(y), cy = Math.cos(y); this.sy = sy; this.cy = cy;
     this.pose(base, at); if (!wishes.length) return q;
     const act = [0, 0, 0, 0], flex0 = LIMB.map(h => { const i = at + 3 + 4 * h.j, sg = base[i + 3] < 0 ? -1 : 1; return 2 * Math.atan2(sg * (base[i] * h.ax[0] + base[i + 1] * h.ax[1] + base[i + 2] * h.ax[2]), sg * base[i + 3]); });
@@ -45,13 +45,13 @@ export class Bender {
         else if (w.kind === 'hinge') { const a = 3 + 3 * j; for (let k = 0; k < 3; k++) Jm[m * N + a + k] = w.ax[k]; r[m] = w.v - (d[a] * w.ax[0] + d[a + 1] * w.ax[1] + d[a + 2] * w.ax[2]); s2[m] = w.s * w.s; m++; }
       }
       // which numbers each row touches; r + J d (so that the wish is about the whole change, not the step)
-      let z = 0; for (let i = 0; i < m; i++) { nn[i] = z; const o = i * N; let s = r[i]; for (let k = 0; k < N; k++) { const g = Jm[o + k]; if (g !== 0) { nz[z++] = k; s += g * d[k]; } } r[i] = s; } nn[m] = z;
+      let z = 0; for (let i = 0; i < m; i++) { nn[i] = z; const o = i * N; let s = r[i]; for (let k = 0; k < N; k++) { const g = Jm[o + k]; if (g !== 0) { nz[z++] = k; s += g * (mean ? d[k] - mean[k] : d[k]); } } r[i] = s; } nn[m] = z;
       for (let i = 0; i < m; i++) { const o = i * N; for (let k = 0; k < N; k++) JS[o + k] = 0; for (let b = nn[i]; b < nn[i + 1]; b++) { const a = nz[b], g = Jm[o + a], so = a * N; for (let k = 0; k < N; k += 4) { JS[o + k] += g * S[so + k]; JS[o + k + 1] += g * S[so + k + 1]; JS[o + k + 2] += g * S[so + k + 2]; JS[o + k + 3] += g * S[so + k + 3]; } } }
       for (let k = 0; k < m; k++) { const p = k * N, b0 = nn[k], b1 = nn[k + 1]; for (let i = k; i < m; i++) { let s = 0; const o = i * N; for (let b = b0; b < b1; b++) { const a = nz[b]; s += JS[o + a] * Jm[p + a]; } A[i * m + k] = s + (i === k ? s2[i] : 0); } }
       // Cholesky
       for (let i = 0; i < m; i++) for (let k = 0; k <= i; k++) { let s = A[i * m + k]; for (let a = 0; a < k; a++) s -= A[i * m + a] * A[k * m + a]; if (i === k) A[i * m + i] = Math.sqrt(Math.max(s, 1e-14)); else A[i * m + k] = s / A[k * m + k]; }
       for (let i = 0; i < m; i++) { let s = r[i]; for (let k = 0; k < i; k++) s -= A[i * m + k] * r[k]; r[i] = s / A[i * m + i]; } for (let i = m - 1; i >= 0; i--) { let s = r[i]; for (let k = i + 1; k < m; k++) s -= A[k * m + i] * r[k]; r[i] = s / A[i * m + i]; }
-      last.set(d); d.fill(0); for (let i = 0; i < m; i++) { const g = r[i], o = i * N; for (let k = 0; k < N; k++) d[k] += JS[o + k] * g; }
+      last.set(d); if (mean) d.set(mean); else d.fill(0); for (let i = 0; i < m; i++) { const g = r[i], o = i * N; for (let k = 0; k < N; k++) d[k] += JS[o + k] * g; }
       this.pose(base, at); if (tol) { let mx = 0; for (let k = 0; k < N; k++) { const e = Math.abs(d[k] - last[k]); if (e > mx) mx = e; } if (mx < tol) break; }
     }
     return q;
