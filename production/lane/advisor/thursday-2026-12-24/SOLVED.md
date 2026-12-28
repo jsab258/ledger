@@ -376,6 +376,7 @@ What is measured already, so that you begin behind it:
    - Memory on the card, time of the first and of the second start, ?hafif=1 in the same table.
    - A film of 30 seconds at 60 pictures a second in the size of a talk: he looks, blinks, turns. nobody\film.mp4, and six stills. Nobody of ours has seen him move yet.
    PASS LINES, fixed now: in a talk, skin, eyes and hair together 5 thousandths at most without the flesh, 1 GB on the card at most; at three metres 1.5 at most. All three hold: his way for her. Only single parts hold: name them, those are taken. None: we keep the docker's way and take only his measuring. nobody\RESULT.md, half a page, with the table; one line in REPORT.md.
+Nobody: take the newest version (92cc8d2 of 28 December or later: opens more gently on weaker computers), write down which.
 Blueprint: 8.x (TECH-PLAN.md) and 2 FIT-G9, in lane-2026-11, production/lane/blueprint.
 
 ## ruler (job 34, 28 December)
@@ -505,7 +506,7 @@ Blueprint: none.
 ## walkstart (job 46, 28 December, 08:00)
 
 1. cloudtest found the way in the night (..\cloudtest\RESULT.md): START.ps1 with hidden.ps1 and host.ps1 beside it starts a cloud session on Opus 5.6, max, auto; a text of 3,994 characters with /goal arrived whole. It starts from C:\Users\Jafar\ledger-lab, an old commit; that is known and does no harm, the order says so.
-2. The order is ..\cloudtest\walk.txt (production/lane/advisor/walk-code/PROMPT.txt on lane-2026-11). The branch exp/walk-code stood at 2d48222 before the start and holds the run's reference.
+2. The order is ..\cloudtest\walk.txt (production/lane/advisor/walk-code/PROMPT.txt on lane-2026-11). The branch exp/walk-code stood at 70ee6d1 before the start and holds the run's reference.
 Second run of the same job, from 28 December, 08:40, on the owner's yes: ..\cloudtest\pairs.txt, branch exp/two-people, which stood at 9706b67 before the start (lane-2026-11, production/lane/advisor/two-people).
 Blueprint: 5.2 (movement).
 
