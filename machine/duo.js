@@ -42,7 +42,7 @@ export const DUO = {
     { id: '22_05', by: 'a', hands: 2, of: 0, parts: [[0, .42], [1.8, 4.35]], set: -.3, on: 1.98, off: 4.12, home: 4.6, spot: 'shoulder' },
     { id: '22_06', by: 'b', hands: 2, of: 0, parts: [[0, 4.18]], set: -.3, on: .68, off: 3.92, home: 4.4, spot: 'shoulder' }] };
 // the first steps out of standing that lead best into a pose of a walk
-function walkIn(lib, m, t, mirror, rnd) { let best = null; for (const w of WALKIN) { const c = lib.C.get(w.src); for (const mir of [false, true]) for (let u = F60(w.a); u <= F60(w.b); u += 2) { const d = unlikeM(m.pose, t, c.pose, u, mir) * (1 + .35 * rnd()) + .012 * (u / 60 - w.from); if (!best || d < best.d) best = { d, w, u, mir }; } } return { src: best.w.src, from: best.w.from, to: best.u / 60, mirror: best.mir !== mirror, blend: .4 }; }
+function walkIn(lib, m, t, mirror, rnd) { let best = null; for (const w of WALKIN) { const c = lib.C.get(w.src); for (const mir of [false, true]) for (let u = F60(w.a); u <= F60(w.b); u += 2) { const d = unlikeM(m.pose, t, c.pose, u, mir) * (1 + .35 * rnd()) + .012 * (u / 60 - w.from); if (!best || d < best.d) best = { d, w, u, mir }; } } return { src: best.w.src, from: best.w.from, to: best.u / 60, mirror: best.mir !== mirror, blend: .52 }; }
 // -> { ta, tb, at(s): seconds of the recording -> picture, y: from the one who acts to the other }
 export function duo(lib, A, B, e, { mirror = false, speed = 1, pre = 0, post = 0, rnd = Math.random, parts = e.parts, walkin = 0, seated = false } = {}) {
   const wa = e.by === 'b' ? 'b' : 'a', wb = wa === 'a' ? 'b' : 'a', list = w => parts.map(([from, to]) => ({ src: e.id + w, from, to, mirror, speed, blend: .42 }));

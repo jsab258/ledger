@@ -69,6 +69,10 @@ export function thingPath(T, holds) { const path = new Float32Array(T * 7); let 
     else if (h.kind === 'path') { const o = h.f(t); p = o.p; q = o.q; if (h.settle && t < h.t + h.settle && cur) { h._p ||= cur.p; h._q ||= cur.q; const u = smooth((t - h.t + 1) / h.settle); p = mix(h._p, p, u); q = qslerp(h._q, q, u); } }
     cur = { p, q }; path.set([...p, ...q], 7 * t); } return path; }
 export const pathAt = (path, t) => { t = clamp(Math.round(t), 0, path.length / 7 - 1); return { p: [path[7 * t], path[7 * t + 1], path[7 * t + 2]], q: [path[7 * t + 3], path[7 * t + 4], path[7 * t + 5], path[7 * t + 6]] }; };
+// between two pictures
+export const pathOn = (path, t) => { const a = Math.floor(t), A = pathAt(path, a), B = pathAt(path, a + 1), u = t - a; return u ? { p: mix(A.p, B.p, u), q: qslerp(A.q, B.q, u) } : A; };
+// what lets go still goes along a little, ever slower
+export const trailing = (i, off, w = 9) => i > off ? off + w * (1 - Math.exp(-(i - off) / w)) : i;
 
 // ---- a hand that goes from one place to the next without coming home: parts [{ t, goal, over }], each begun at t and reached after 'over' pictures
 export const glide = parts => { const at = (n, i) => { const P = parts[n]; if (n === 0 || i >= P.t + P.over) return P.goal(i); const u = minjerk((i - P.t) / P.over), a = at(n - 1, Math.min(i, P.t)), b = P.goal(i); return { p: mix(a.p, b.p, u), q: a.q && b.q ? qslerp(a.q, b.q, u) : b.q || a.q }; }; return i => { let n = 0; while (n + 1 < parts.length && parts[n + 1].t <= i) n++; return at(n, i); }; };

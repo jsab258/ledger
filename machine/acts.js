@@ -2,7 +2,7 @@
 // out of recordings, places where hands have to be, looks, and what a thing does in a hand.
 import { NP, J } from './skel.js';
 import { qmul, qinv, qrot, qbasis, yawq, norm, cross, dot, add, sub, mul, mad, mix, dist, len, smooth, minjerk, clamp, wrap, rng, qslerp, hash, lerp } from './math.js';
-import { person, seq, move, root, headAt, handAt, at, jp, jq, face, fwd, left, spot, glide, calmed, trim, graft, yieldTo, pulse, thingPath, pathAt, gaze, finish, form, HAND, F60, gauss } from './make.js';
+import { person, seq, move, root, headAt, handAt, at, jp, jq, face, fwd, left, spot, glide, calmed, trim, graft, yieldTo, pulse, thingPath, pathAt, pathOn, trailing, gaze, finish, form, HAND, F60, gauss } from './make.js';
 import { reach, calmTrack } from './reach.js';
 import { PLACES, SPOTS, thing, handPoint, handTurn } from './room.js';
 import { single, restTurn, pair, carryPath } from './hold.js';
@@ -59,7 +59,7 @@ export function meet(ta, pa, tb, pb, t, { turn = 0, far = 1.2, side = .5, gap = 
 // the way from one person to the other, seen from above
 export const towards = (ta, tb, t) => { const a = root(ta, t), b = root(tb, t); return Math.atan2(b[0] - a[0], b[1] - a[1]); };
 // something heavy lands in a pair of hands: they sink and come up again
-export const dip = (kg, u) => u <= 0 ? 0 : -(.008 + .0042 * Math.min(kg, 16)) * (u / 8) * Math.exp(1 - u / 8);
+export const dip = (kg, u) => { if (u <= 0) return 0; const x = u / 11; return -(.008 + .0036 * Math.min(kg, 13)) * x * x * Math.exp(2 - 2 * x); };
 // who carries leans against the load: metres backwards for so many kilograms held in front
 export const against = (tr, kg, w) => i => { const y = headAt(tr, i), s = -.0045 * Math.min(kg, 18) * w(i); return [Math.sin(y) * s, Math.cos(y) * s]; };
 // cuts two tracks so that two given pictures fall together and both end together
@@ -86,7 +86,7 @@ ACTS.give = (lib, r) => {
   const S = s => s ? lib.prior.S : null;
   if (two) { // a box: from his belly to hers
     const cA = carryPath(ta, A, t), cB = carryPath(tb, B, t), qA = yawq(ya); path = new Float32Array(T * 7); for (let i = 0; i < T; i++) { const u = minjerk((i - setA) / (on - setA + 6)), v = minjerk((i - off + 4) / (homeB - off + 10)), c1 = cA(i), c2 = cB(i), q2 = qmul(c2.q, yawq(Math.PI)); const m = { p: M1(i), q: qA }; const p = i < take ? mix(c1.p, m.p, u) : mix(m.p, c2.p, v), q = i < take ? qslerp(c1.q, m.q, u) : qslerp(m.q, q2, v); path.set([...p, ...q], 7 * i); } path = Float32Array.from(gauss(path, T, 7, 3)); for (let i = 0; i < T; i++) path[7 * i + 1] += dip(t.kg, i - off + 3) + .3 * dip(t.kg, i - setA);
-    for (const s of [0, 1]) { const goA = i => { const b = pathAt(path, i), o = i > off ? .05 * smooth((i - off) / 14) : 0; return { p: add(b.p, qrot(b.q, add(pA[s].g, [(s ? -1 : 1) * o, 0, -sz[2] * .2]))), q: qmul(b.q, pA[s].q) }; }; touchA.push({ side: s, t0: 0, t1: off, a: -30, b: homeA, l: pA[s].l, goal: goA, sq: .3, hard: .6, late: true }); const goB = i => { const b = pathAt(path, i), o = i < take ? .06 * smooth((take - i) / 16) : 0, sg = s ? -1 : 1; const qb = qmul(b.q, yawq(Math.PI)); return { p: add(b.p, qrot(qb, [sg * (sz[0] / 2 + o), pB[s].g[1] - .02, -sz[2] * .22])), q: qmul(qb, pB[s].q) }; }; touchB.push({ side: s, t0: take + (s === sB ? 0 : 3), t1: T - 1, a: setB, b: T + 30, l: pB[s].l, goal: goB, sq: .3, hard: .6, early: true }); fA[s].push({ t: -1, shape: 'box', over: .1 }, { t: off / 60, shape: 'open', over: .25 }, { t: off / 60 + .3, shape: 'rest', over: .5 }); fB[s].push({ t: setB / 60 + .1, shape: 'open', over: .35 }, { t: take / 60 - .04, shape: 'box', over: .22 }); }
+    for (const s of [0, 1]) { const goA = i => { const b = pathOn(path, trailing(i, off)), o = i > off ? .05 * smooth((i - off) / 14) : 0; return { p: add(b.p, qrot(b.q, add(pA[s].g, [(s ? -1 : 1) * o, 0, -sz[2] * .2]))), q: qmul(b.q, pA[s].q) }; }; touchA.push({ side: s, t0: 0, t1: off, a: -30, b: homeA, l: pA[s].l, goal: goA, sq: .3, hard: .6, late: true }); const goB = i => { const b = pathAt(path, i), o = i < take ? .06 * smooth((take - i) / 16) : 0, sg = s ? -1 : 1; const qb = qmul(b.q, yawq(Math.PI)); return { p: add(b.p, qrot(qb, [sg * (sz[0] / 2 + o), pB[s].g[1] - .02, -sz[2] * .22])), q: qmul(qb, pB[s].q) }; }; touchB.push({ side: s, t0: take + (s === sB ? 0 : 3), t1: T - 1, a: setB, b: T + 30, l: pB[s].l, goal: goB, sq: .3, hard: .6, early: true }); fA[s].push({ t: -1, shape: 'box', over: .1 }, { t: off / 60, shape: 'open', over: .25 }, { t: off / 60 + .3, shape: 'rest', over: .5 }); fB[s].push({ t: setB / 60 + .1, shape: 'open', over: .35 }, { t: take / 60 - .04, shape: 'box', over: .22 }); }
     ma = form(ta, lib.prior, touchA, { looks: looksA, S: S(sitA), shift: against(ta, t.kg, i => 1 - smooth((i - off + 3) / 16)) }); mb = form(tb, lib.prior, touchB, { looks: looksB, S: S(sitB), shift: against(tb, t.kg, i => smooth((i - off + 4) / 14)) });
   } else {
     const up = drop ? .035 : 0, flat = t.grip === 'paper'; // where on the thing each hand is
