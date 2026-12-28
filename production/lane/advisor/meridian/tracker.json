@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-28T20:13+01:00",
+ "updated": "2026-12-28T20:23+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -1710,14 +1710,7 @@
    ]
   }
  ],
- "needs": [
-  {
-   "title": "Steer the walking man",
-   "text": "Halfway through his night. Pad or keys, a quay with steps and a door.",
-   "url": "https://claude.ai/artifact/Xd9gfbwpF7uo59QxUXRdd8",
-   "link_text": "Open the quay"
-  }
- ],
+ "needs": [],
  "play": {
   "name": "The night at the window",
   "text": "Wednesday seven in the evening to Thursday nine. Do something at the pawnshop window, then talk your way out of it in your own words.",
