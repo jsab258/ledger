@@ -14,7 +14,7 @@ import { WALK, SHIFT, SEAT, SIT, REACH, GROUND } from './book.js';
 import { grasp, follow, setTo, isMid, knock, between, lean, answer, lapHand } from './touch.js';
 import { unlike, lead } from './track.js';
 import { parted } from './acts2.js';
-import { skirt, skirtPath, dips } from './edge.js';
+import { skirt, skirtPath, dips, round } from './edge.js';
 const UP = [0, 1, 0], pick = (L, rnd) => L[Math.floor(rnd() * L.length)];
 
 // the thing and its furniture are shifted: the front edge stays clear of knees, toes and belly; the thing stays within the arm's reach
@@ -61,7 +61,7 @@ export function moveThing(lib, r, P, tr, A, C, o = {}) {
     if (lies) { const boxAt = (i, w) => { const hq = jq(m, i, HAND[side]); let v = hangs(hq, hq); const z = qrot(v, [0, 0, 1]), f = fwd(headAt(tr, i)); v = qmul(v, qexp([(z[0] * f[0] + z[2] * f[2] > 0 ? 1 : -1) * w * Math.PI / 2, 0, 0])); return { p: sub(handAt(m, i, side, lh), qrot(v, g.g)), q: v }; }; F = drag(m, P, T, sz, boxAt, flat0, i => (a ? smooth((i - a.off - 24) / 8) : 1) * (c ? 1 - smooth((i - (c.on - come0) - 6) / 10) : 1)); }
     const way = () => thingPath(T, [...(a ? [{ t: 0, kind: 'rest', p: a.ctr, q: a.q }] : []), { ...hh, t: a ? a.off - 4 : 0 }, ...(c ? [{ t: c.on + 6, kind: 'rest', p: c.ctr, q: c.q, settle: 5 }] : [])]); path = way();
     const held = i => i >= (a ? a.off - 1 : 0) && i <= (c ? c.on + 1 : T - 1), corners = (s, i) => { if (s !== side || !held(i)) return null; const b = pathAt(path, i), L = []; for (const x of [-.5, .5]) for (const y of [-.5, .5]) for (const z of [-.5, .5]) { const v = qrot(b.q, [x * sz[0], y * sz[1], z * sz[2]]); L.push([b.p[0] + v[0], b.p[1] + v[1], b.p[2] + v[2], .002]); } return L; }, busy = [[], []]; if (a) busy[side].push([a.on - 1, a.off]); if (c) busy[side].push([c.on - 1, c.off]); if (skirt(m, P, stood, { busy, carry: corners })) path = way(); if (g.hangs) { const swing = () => dangle(path, T, g.g, sz, i => (1 - flat(i)) * (a ? smooth((i - a.off - 1) / 12) : 1) * (c ? smooth((c.on - 3 - i) / 14) : 1)), w = i => (1 - flat(i)) * (a ? smooth((i - a.off - 2) / 18) : 1) * (c ? smooth((c.on - 4 - i) / 18) : 1); swing(); for (let n = 0; n < 2; n++) { const E = clearOfLegs(path, T, sz, [{ m, P }], w, { most: o.seated ? .3 : .15 }); if (!E) break; holdAway(m, side, E, () => 1); path = way(); swing(); } } }
-  else { skirt(m, P, stood, { busy: [0, 1].map(() => [[a ? a.on - 1 : 0, c ? c.off : T - 1]]) }); for (const s of [0, 1]) freeArm(m, P, null, null, s, a ? a.on - 12 : 0, c ? c.off + 10 : T - 1, i => { const b = pathAt(path, i); return { p: b.p, q: b.q, size: sz }; }); } // the elbows go out so far that no forearm stands in the box
+  else { for (const s of [0, 1]) round(m, P, s, i => pathAt(path, i), sz, a ? a.on : 0, c ? c.off : T - 1); skirt(m, P, stood, { busy: [0, 1].map(() => [[a ? a.on - 1 : 0, c ? c.off : T - 1]]) }); for (const s of [0, 1]) freeArm(m, P, null, null, s, a ? a.on - 12 : 0, c ? c.off + 10 : T - 1, i => { const b = pathAt(path, i); return { p: b.p, q: b.q, size: sz }; }); } // the elbows go out so far that no forearm stands in the box
   const things = [{ kind: 'thing', ...t, path }]; things.push(...stood); if (o.seated) things.push(seatFor(tr, P));
   return { T, bodies: [finish(lib, P, m, lk, fL, fR, r.seed)], things, marks: { on: a ? a.on : c.on, off: c ? c.off : a.off, holds: touches.map(q => ({ who: 0, side: q.side, t0: q.t0, t1: q.t1 })) }, solved: [m], people: [P], touches: [touches], tracks: [tr] }; }
 // a bag hangs beside the leg on a straight arm and swings a little with the step
