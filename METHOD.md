@@ -1,7 +1,7 @@
 # METHOD: how the machine joins our game, and what a new act costs
 
 ## What it is, in short
-One row of data goes in (who, whom, what thing, from where to where, standing or sitting, how willing, how strong), a finished movement of one or two whole bodies comes out, as a rule in an eighth of a second; the longest of the last five hundred took 1.6 (measured here; a phone is slower). Nobody poses anything and nobody touches the result.
+One row of data goes in (who, whom, what thing, from where to where, standing or sitting, how willing, how strong), a finished movement of one or two whole bodies comes out, as a rule in an eighth of a second; the longest of the last fifteen hundred took 1.6 (measured here; a phone is slower). Nobody poses anything and nobody touches the result.
 
 1. **Real recordings are the backbone.** `machine/book.js` says which second of which recording shows what: a reach at knee height, a step back, somebody giving way when pulled. Two people come from recordings of two people wherever there are any.
 2. **Pieces are laid foot on foot.** Where one piece ends and the next begins the same foot stands and the hips have the same speed (`track.js`, `duo.js`).

@@ -1,4 +1,4 @@
-# STAND: what stands, what is next (saved 20:50 UTC, 8.7 of 9 hours)
+# STAND: what stands, what is next (saved 20:53 UTC, 8.8 of 9 hours)
 
 **Goal:** one row of data -> finished whole-body movement of one or two touching people that strangers take for recorded people.
 
@@ -25,21 +25,21 @@ What has to be said beside the numbers:
 
 **Trials before**, with fresh judges too: money handed over by two people of unlike height was called recorded by both; then eight acts at once 9 of 16 verdicts, ten acts 10 of 20, fourteen acts 12 of 14, every act named rightly.
 
-**MEASURE on the final machine** (`tools/measure.mjs`, `tools/breaks.mjs`): 512 rows at random over all acts, new ones, at `a767e1ff`. **509 keep every limit, 3 do not**; samples of the same size earlier in the evening had up to 2 % that did not.
+**MEASURE on the final machine** (`tools/measure.mjs`, `tools/breaks.mjs`): 1534 rows at random over all acts, new ones, at `a767e1ff` (seeds 71, 72, 81, 82). **1518 keep every limit, 16 do not (1 %).** Of the 16: grab 4, pick 3, hold, pull and lead 2 each, carry, place and push 1 each.
 
 | asked | found |
 |---|---|
-| hand within 5 mm of its thing | all rows, worst 4.1 mm |
-| no body inside another | 2 rows over 1 cm (29 mm: the neck of a much taller person seized from the front; 11 mm: a hand on a seated chest). 21 more lie between 5 and 10 mm; I let that pass as touching, because the bodies are measured as plain round shapes |
-| planted feet slide under 1 cm | all rows, 95 of 100 under 8.7 mm |
-| every joint inside the spread of real people | all rows. The limit is the furthest that anybody in the recordings turned that joint |
-| in a pull hips and feet begin before the hand gives way | all pulls and all tugs of war |
+| hand within 5 mm of its thing | all rows, worst 4.5 mm |
+| no body inside another | **10 rows over 1 cm**, seven of them between people 27 cm or more apart in height; worst 12 cm, a leg through a leg when a tall one leads a short one off by the hand; next 8 cm, an arm in the chest of a tall one seized by the neck. 65 more rows lie between 5 and 10 mm; I let that pass as touching, because the bodies are measured as plain round shapes |
+| planted feet slide under 1 cm | all rows, 95 of 100 under 9 mm |
+| every joint inside the spread of real people | **5 rows outside**, by 1 to 15 %. The limit is the furthest that anybody in the recordings turned that joint |
+| in a pull hips and feet begin before the hand gives way | all 160 rows with a pull |
 | row to movement under 2 s | half within .13 s, nine of ten within .5 s, longest 1.6 s (on this computer; a phone is slower) |
 | playing under .3 thousandths of a second a person | .0008 |
 | can be broken off at any moment | 592 breaks at random moments: no jerk into walking (296) or sitting (22), 2 of 274 into standing, both two or three pictures before the break; no foot slid more than 1 cm. A break is worked out in .011 s on average, .115 s at the longest |
-| furniture (my own addition) | 1 row: a case goes 66 mm through the edge of a shelf (limit 4 cm) |
+| furniture (my own addition) | 2 rows: somebody leans 7 and 8 cm into the edge of a shelf (limit 4 cm) |
 
-A yardstick of my own that is **not** kept: in 183 of the 512 rows some joint changes its speed about a tenth harder than 999 of 1000 pictures of real people do. Most of it is in leading away, striking, pushing and taking.
+A yardstick of my own that is **not** kept: in 546 of the 1534 rows some joint changes its speed about a tenth harder than 999 of 1000 pictures of real people do. Most of it is in leading away, striking, pushing and seizing.
 
 **The page** (`index.html`, `page/`): pick act, people, thing, place, will and strength; the machine makes the movement in the browser; one button shows the nearest real recording, one breaks the movement off. `node tools/serve.mjs` shows it here.
 
@@ -59,7 +59,7 @@ Pieces of real recordings are the backbone (`book.js` says which second of which
 - **Eyes and fingers.** People look down at a thing and up again; fingers open only just before the touch.
 
 ## Next
-1. Faults left, worst first: big two-handed things (a sack) taken by or from somebody small or seated; a throat seized with both hands from the front by somebody much smaller; the striker's guard, which comes from boxing and turns a slap into a punch; somebody helped up from the ground by the hand; small things that snap level just before they are put down; a heel that stays up at the end; the forearm on the way to a high shelf in small people.
+1. Faults left, worst first: somebody small who reaches for the neck or shoulder of somebody 30 cm taller (the arm ends up in the other's chest; the tall one should bend down to it); legs that cross when a tall one leads a short one off by the hand; big two-handed things (a sack) taken by or from somebody small or seated; a throat seized with both hands from the front by somebody much smaller; the striker's guard, which comes from boxing and turns a slap into a punch; somebody helped up from the ground by the hand; small things that snap level just before they are put down; a heel that stays up at the end; the forearm on the way to a high shelf in small people.
 2. What gives everything away together: movements run from rest to rest, soles stand too still, hands land too exactly. Start and end the movement in the middle of something else (a glance, a shifted weight, a half step) before the next exam, and let a human being judge.
 3. Our own people: the table of joints and their true limb lengths (METHOD.md, "Our people"). Not begun, the game was not here.
 4. Smaller files: 16-bit turns at 30 pictures a second would bring 11 MB down to about 4.

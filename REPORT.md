@@ -14,7 +14,7 @@ In rounds 3 and 4 the judges took everything for real, so I asked the last two: 
 
 **What gives it away.** Our people start and end at rest, their soles stand too still, their hands land too exactly.
 
-**MEASURE** holds in 509 of the last 512 random rows, not in all: twice bodies are 1 and 3 cm inside each other, once a case goes through the edge of a shelf.
+**MEASURE** holds in 99 of 100 random rows, not in all: 16 of the last 1534 break a limit. In ten an arm or a leg is 1 to 12 cm inside the other's body, mostly between people of very unlike height; in five a joint turns a little further than real people's; in two somebody leans into the edge of a shelf.
 
 **Which families hold.** Well: give, take, place, pick up, carry, reach, sit, rise, hold, lead, pull, push, help up. Weaker: strike (a slap looks like a punch), grab (a throat seized is taken for a push), knock (on a door yes, on a table nobody saw what it was).
 
