@@ -57,7 +57,7 @@ export const WALK = { two: [{ src: '143_11', from: 2.5, to: 3.82 }, { src: '143_
 // from standing into walking: 'go' the first step begins, any time from 'a' to 'b' may be the seam
 export const WALKIN = [{ src: '143_10', from: .1, a: .5, b: .98 }, { src: '143_11', from: .65, a: 1.05, b: 1.6 }, { src: '86_09', from: 0, a: .8, b: 3.3 }];
 // heavy things pushed and pulled along the ground; on: the hands are there; go: it moves; off: the hands let go
-export const SHIFT = { push: [{ src: '82_06', from: .35, set: .6, on: 1.62, go: 2.0, off: 8.35, to: 9.0 }, { src: '81_05', from: .5, set: .75, on: 1.55, go: 2.0, off: 10.45, to: 11.35 }, { src: '81_06', from: .3, set: .5, on: 1.5, go: 1.9, off: 10.1, to: 10.55 }], pull: [{ src: '81_07', from: 0, set: .35, on: 1.4, go: 2.7, off: 9.7, to: 9.95 }] };
+export const SHIFT = { push: [{ src: '82_06', from: .35, set: .6, on: 1.62, go: 2.0, off: 8.35, to: 9.0 }, { src: '81_05', from: .5, set: .75, on: 1.55, go: 2.0, off: 10.45, to: 11.35 }, { src: '81_06', from: .3, set: .5, on: 1.5, go: 1.9, off: 10.1, to: 10.55 }], pull: [{ src: '81_07', from: 0, set: .3, on: .98, cut: 1.0, again: 2.95, go: 2.2, off: 9.55, to: 9.95 }] };
 // ways back from a thing: the hands go home, the feet stay, or step back, or turn away
 export const LEAVE = {
   stay: [{ src: '79_76', from: 9.2, off: 9.32, home: 9.68, to: 10.4, hands: 'B' }, { src: '79_20', from: 5.3, off: 5.42, home: 5.83, to: 6.2, hands: 'B' }, { src: '81_10', from: 12.62, off: 12.78, home: 13.2, to: 13.34, hands: 'B' }, { src: '80_01', from: 6.15, off: 6.27, home: 6.62, to: 7.05, hands: 'B' }, { src: '79_36', from: 3.56, off: 3.68, home: 4.15, to: 4.3, hands: 'R' }, { src: '80_25', from: 7.7, off: 7.86, home: 8.35, to: 9.2, hands: 'L' }],
