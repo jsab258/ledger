@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-28T16:33+01:00",
+ "updated": "2026-12-28T16:47+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -520,8 +520,9 @@
    "what": "Every movement the game needs, each once: who does it, one body or two, how it varies, where it comes from. Tested with your players' questions, drawn at random.",
    "fit": "The builder for movements is fed from it.",
    "q": "move",
-   "start": "2026-12-28T16:33",
-   "at": "2026-12-28T16:33"
+   "start": "2026-12-28T16:46",
+   "at": "2026-12-28T16:46",
+   "news": "You get the page as soon as it is ready, tonight."
   },
   {
    "where": "pc",
@@ -531,17 +532,18 @@
    "what": "Begins with what a player sees, hears and touches, and only then looks at our lists. Finds whole kinds of things nobody has planned.",
    "fit": "So that you do not have to find the holes by asking.",
    "q": "game",
-   "start": "2026-12-28T16:33",
-   "at": "2026-12-28T16:33"
+   "start": "2026-12-28T16:46",
+   "at": "2026-12-28T16:46",
+   "news": "You get the page as soon as it is ready, tonight."
   },
   {
    "where": "pc",
    "state": "waiting",
    "steps": [],
-   "name": "A second copy of everything",
-   "what": "The game you play and the work of the last week exist only once, on one disk. Tonight they get a second copy on another disk, renewed every evening.",
+   "name": "Last week's work into your Dropbox backup",
+   "what": "Your Dropbox backup runs every night and ran this morning too, but nobody had told it about the last week: the game you play, the quarter, the light, the clothes, the voices. Tonight they go in, and from then on every night.",
    "wait": "until 18:06, when the test runs are done",
-   "fit": "Before anything else can go wrong.",
+   "fit": "Uses the backup we have.",
    "q": "game",
    "start": "2026-12-28T18:06"
   },
@@ -1848,10 +1850,10 @@
       "fit": "Every new part is held against them, so that nothing old breaks unseen."
      },
      {
-      "name": "A second copy of the work",
+      "name": "The backup",
       "state": "next",
-      "text": "Everything since 24 December exists once, on one disk of your PC.",
-      "fit": "Made tonight, then every evening."
+      "text": "Your Dropbox backup runs every night. The work since 24 December was never put on its list.",
+      "fit": "Goes in tonight."
      },
      {
       "name": "Other people's PCs",
