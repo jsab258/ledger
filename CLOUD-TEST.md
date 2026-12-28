@@ -25,7 +25,7 @@ The same test was given to another cloud session, this time with a long goal tex
 - **Model:** named in the co-author line of this section's commits and in the session's chat reply, not here, for the reason given above. The model set at the start is the one that answered; it was not switched on the way.
 - **Effort:** max, the highest level.
 - **Permission mode:** auto.
-- **Allowed by a person:** nothing so far. Whether the push needs a person's yes can only be said after it; this line is completed then.
+- **Allowed by a person:** nothing, the push of this section included: the session's log holds no request for approval. What was clicked on the PC to start it cannot be seen from here.
 - **/goal:** active since 01:34 UTC. Its long text, 3,994 characters, arrived whole.
 - **https://mocap.cs.cmu.edu:** cannot be reached from this session. Its network settings do not allow the site, so the request was stopped on the way out.
 - **https://github.com/una-dinosauria/cmu-mocap:** cannot be reached from this session. The request was refused: the session's GitHub access covers only LEDGER. The refusal says a session can ask for another repository to be attached; that was not tried.
