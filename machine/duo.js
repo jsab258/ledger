@@ -9,10 +9,10 @@ import { clamp, wrap, smooth, mix, add, sub, mul, len, lerp } from './math.js';
 export const DUO = {
   pass: [
     { id: '22_13', by: 'a', hand: 0, of: 1, parts: [[1.52, 4.22]], set: 1.66, set2: 1.78, on: 2.24, off: 2.6, home: 3.2, home2: 3.3 },
-    { id: '18_01', by: 'a', hand: 1, of: 1, parts: [[0, .98], [1.42, 2.53]], set: -.2, set2: -.1, on: .74, off: 1.55, home: 2.1, home2: 2.1, walk: 1 },
-    { id: '18_01', by: 'b', hand: 1, of: 1, parts: [[0, .98], [1.42, 2.53]], set: -.2, set2: -.1, on: .74, off: 1.55, home: 2.1, home2: 2.1, walk: 1 },
-    { id: '18_02', by: 'a', hand: 1, of: 1, parts: [[0, .9], [1.62, 2.52]], set: -.2, set2: -.1, on: .66, off: 1.76, home: 2.25, home2: 2.2, walk: 1 },
-    { id: '18_02', by: 'b', hand: 1, of: 1, parts: [[0, .9], [1.62, 2.52]], set: -.2, set2: -.1, on: .66, off: 1.76, home: 2.2, home2: 2.25, walk: 1 }],
+    { id: '18_01', by: 'a', hand: 1, of: 1, parts: [[0, 2.53]], set: -.2, set2: -.1, on: .74, off: 1.55, home: 2.1, home2: 2.1, walk: 1 },
+    { id: '18_01', by: 'b', hand: 1, of: 1, parts: [[0, 2.53]], set: -.2, set2: -.1, on: .74, off: 1.55, home: 2.1, home2: 2.1, walk: 1 },
+    { id: '18_02', by: 'a', hand: 1, of: 1, parts: [[0, 1.1], [1.45, 2.52]], set: -.2, set2: -.1, on: .66, off: 1.76, home: 2.25, home2: 2.2, walk: 1 },
+    { id: '18_02', by: 'b', hand: 1, of: 1, parts: [[0, 1.1], [1.45, 2.52]], set: -.2, set2: -.1, on: .66, off: 1.76, home: 2.2, home2: 2.25, walk: 1 }],
   shake: [
     { id: '18_01', by: 'a', hand: 1, of: 1, parts: [[0, 2.53]], set: -.2, set2: -.1, on: .66, off: 1.68, home: 2.1, home2: 2.1, walk: 1 },
     { id: '18_02', by: 'a', hand: 1, of: 1, parts: [[0, 2.52]], set: -.2, set2: -.1, on: .55, off: 1.82, home: 2.25, home2: 2.2, walk: 1 }],
@@ -45,7 +45,7 @@ export const DUO = {
 function walkIn(lib, m, t, mirror, rnd) { let best = null; for (const w of WALKIN) { const c = lib.C.get(w.src); for (const mir of [false, true]) for (let u = F60(w.a); u <= F60(w.b); u += 2) { const d = unlikeM(m.pose, t, c.pose, u, mir) * (1 + .35 * rnd()) + .012 * (u / 60 - w.from); if (!best || d < best.d) best = { d, w, u, mir }; } } return { src: best.w.src, from: best.w.from, to: best.u / 60, mirror: best.mir !== mirror, blend: .52 }; }
 // -> { ta, tb, at(s): seconds of the recording -> picture, y: from the one who acts to the other }
 export function duo(lib, A, B, e, { mirror = false, speed = 1, pre = 0, post = 0, rnd = Math.random, parts = e.parts, walkin = 0, seated = false } = {}) {
-  const wa = e.by === 'b' ? 'b' : 'a', wb = wa === 'a' ? 'b' : 'a', list = w => parts.map(([from, to]) => ({ src: e.id + w, from, to, mirror, speed, blend: .42 }));
+  const wa = e.by === 'b' ? 'b' : 'a', wb = wa === 'a' ? 'b' : 'a', list = w => parts.map(([from, to]) => ({ src: e.id + w, from, to, mirror, speed, blend: .55 }));
   const begin = w => { const L = list(w); if (!walkin) return [L, 0, pre]; const m = lib.C.get(e.id + w), p = walkIn(lib, m, F60(parts[0][0]), mirror, rnd); L.unshift({ ...p, speed }); return [L, 1, Math.max(0, walkin - (p.to - p.from) / speed)]; }, [Pa, ia, pa] = begin(wa), [Pb, ib, pb] = begin(wb), la = calmed(lib, A.off, Pa, ia, pa, post, false, rnd), lb = calmed(lib, B.off, seated ? Pb.map(p => ({ ...p, seat: 1 })) : Pb, ib, pb, post, seated, rnd), ta = seq(lib, A.off, la.list, la.main), tb = seq(lib, B.off, lb.list, lb.main);
   const sa = ta.at[la.main], sb = tb.at[lb.main], n = Math.min(sa, sb), T = Math.min(ta.T - sa, tb.T - sb) + n, X = trim(ta, sa - n, sa - n + T), Y = trim(tb, sb - n, sb - n + T), at0 = parts.map((_, i) => ta.at[la.main + i] - sa + n);
   const at = s => { let i = 0; while (i + 1 < parts.length && s >= parts[i + 1][0]) i++; const u = clamp(s, parts[i][0] - 9, i + 1 < parts.length ? parts[i][1] : 1e9); return at0[i] + Math.round((u - parts[i][0]) * 60 / speed); };

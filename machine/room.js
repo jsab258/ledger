@@ -5,7 +5,7 @@ import { qrot, qmul, qinv, qbasis, norm, cross, add, sub, mul, dot, clamp } from
 // where things lie or go: height of the surface and what stands there
 export const PLACES = {
   'floor': { h: 0, kind: 'floor' }, 'low shelf': { h: .35, kind: 'shelf' }, 'chair': { h: .45, kind: 'seat' }, 'bench': { h: .45, kind: 'bench' }, 'low table': { h: .5, kind: 'table' },
-  'desk': { h: .74, kind: 'table' }, 'table': { h: .75, kind: 'table' }, 'drawer': { h: .68, kind: 'drawer' }, 'counter': { h: .96, kind: 'counter' }, 'bar': { h: 1.05, kind: 'counter' }, 'shelf': { h: 1.25, kind: 'shelf' }, 'high shelf': { h: 1.62, kind: 'shelf' },
+  'desk': { h: .7, kind: 'table' }, 'table': { h: .71, kind: 'table' }, 'drawer': { h: .68, kind: 'drawer' }, 'counter': { h: .96, kind: 'counter' }, 'bar': { h: 1.05, kind: 'counter' }, 'shelf': { h: 1.25, kind: 'shelf' }, 'high shelf': { h: 1.62, kind: 'shelf' },
   'wall': { h: 1.35, kind: 'wall' }, 'door': { h: 1.02, kind: 'door' }, 'window': { h: 1.3, kind: 'wall' }, 'pocket': { h: .92, kind: 'body' }, 'coat': { h: 1.2, kind: 'body' }, 'hand': { h: 1.05, kind: 'hand' }, 'hands': { h: 1.0, kind: 'hand' } };
 
 // size: length x, height y, depth z. grip: how a hand holds it. kg: weight
