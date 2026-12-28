@@ -19,3 +19,7 @@ Box on, Moonlight, his PC, one of two tiles, play, quit the session. Nothing to 
 - Tile LEDGER = C:\Users\Jafar\ledger-work\evening\PLAY.bat; it always starts the newest build (the jobs keep it so).
 - Tile TESTS = TO BUILD at the setup, a small job: one page for the controller that lists what waits for him (from the tracker's "play" and the jobs' own start files), newest first, one line each on what to look for, one button starts it. We keep the list.
 To check at the setup: the PC locked or the monitor off (black picture?), sound moves to the television, a game started over the stream counts as "visible window of the owner" for the jobs, the start file closes the game when he quits, a keyboard at the box for typed talk, buttons shown as PlayStation.
+
+## Friends (his words, 28 December, 23:21 to 23:25)
+
+They have weak PCs, so they would play over a stream from his PC, one at a time. "Cant expect them to install tailscale. Anyway, not urgent. My tv first." So: look for a way without Tailscale on their side (Parsec, whose folder is on his PC; whether its browser version takes a controller is not checked), only when he brings friends up again. PS5 as the receiver: no official way (looked up 28 December).
