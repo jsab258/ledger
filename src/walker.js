@@ -24,7 +24,7 @@ export const HOW = {
   // balance: how firmly he presses against an error, how far the pressure can go under the foot (forward, sideways on one foot, on two), how fast the plan follows him
   press: 3.0, reachF: 0.14, reachS: 0.08, follow: 9,
   // wish to path
-  tauU: 0.28, jerkTau: 0.07, accNow: 1.5, accWalk: 2.6, accRun: 4.2, turnW: 3.6, turnAcc: 15, turnAcc0: 9.5, headLead: 58, chestLook: 0.08, chestTurn: 0.015, kneeStandD: 3.2, stillQ: 0.45, turnMax: 3.6, turnSpot: 2.1, tauRhythm: 0.45, tauStop: 8, footAhead: 0.60, bankHip: 0.4, step1: 1.0, firstFall: 0.9, firstFar: 0.3, turnStep: 0.05, turnStep0: 0.85, twistD: 52, pivot: 1, pivOut: 0.13, pivIn: 0.3, pivBy: 0.4, yawBy: 0.7,
+  tauU: 0.28, jerkTau: 0.07, accNow: 1.5, accWalk: 2.6, accRun: 4.2, turnW: 3.6, turnAcc: 15, turnAcc0: 9.5, headLead: 58, chestLook: 0.08, chestTurn: 0.015, kneeStandD: 3.2, stillQ: 0.45, turnMax: 3.6, turnSpot: 2.1, tauRhythm: 0.45, tauStop: 8, footAhead: 0.60, bankHip: 0.4, step1: 1.0, firstFall: 0.9, firstFar: 0.3, turnStep: 0.05, turnStep0: 0.85, twistD: 52, lost: 0.10, pivot: 1, pivOut: 0.13, pivIn: 0.3, pivBy: 0.4, yawBy: 0.7,
   // feet
   standW: 0.175, width: 0.062, toeOut: 7, copBack: -0.0809, copFront: 0.174, copOut: 0.00707, kneeLoadD: 17.4, kneeLoadV: 17.5157, kneeLoadT: 0.1688, unlockD: 5, riseMax: 1.08, pushD: 34, pushKneeD: 14, dorsiMaxD: 30, stepClear: 0.075, lowLift: 0.016, spotBow: 0.035, shoes: 0.070, kneeLeastD: 9, kneeOffPV: -0.081, foldV: -0.036, dorsiDV: -0.9693, landDV: -0.8781, slapW: 37, slapIn: 3.5, slapT: 0.035, gapY: 0.0035, turnBend: 9, turnStiff: -14, turnFold: 0.22, kneeJerkD: 3, arcA: 0.05, arcB: 0.07, arcC: 0.10, arcD: 0.42, fallW: 36.1, footIn: 0.7457, clear: 0.014, footAcc: 45, footDown: -0.10, pitchIn: -2.2,
   calfD: 7, kneeHoldD: 0.9047, kneeHoldV: -13.8981, kneeHoldP: 0.331, kneeLowP: 0.37, kneeDipD: 0, dorsiLandD: 7.66, kneeSoftD: 4.0932, kneeOffD: 38.8436, kneeOffP: 0.424, kneeOffPow: 3.0004, toeMaxD: 21, toeSoft: 0.16, heelSoft: 0.011,
@@ -124,7 +124,7 @@ export class Walker {
   // ---- rhythm: how often he steps at a speed ------------------------------------------------------------
   cadence(v) { const on = this.on || 0; if (on < 0.02) return this.cad(v); return mix(this.cad(v), clamp(Math.min(v, this.vs || 9) / (this.tread || 0.3), 0.8, 2.6), sm(on * 1.2)); }
   cad(v) {                                                    // steps a second
-    if (v < 0) return 1; const L = this.b.leg, h = this.h, f = v / ((this.s.stride ?? 1) * L * (h.stepA + h.stepB * v / Math.sqrt(G * L)));
+    if (v < 0) return 1; const L = this.b.leg, h = this.h, q = (this.s.stride ?? 1) * (h.stepA + h.stepB * v / Math.sqrt(G * L)), f = v / (L * (q < 0.96 ? q : 0.96 + 0.13 * Math.tanh((q - 0.96) / 0.13)));      // a step can be only so long; faster than that he steps quicker
     const walk = Math.pow(mix(h.stepMin, h.stepMinT, this.tnq || 0) ** 4 + f ** 4, 0.25), k = Math.sqrt(0.875 / L);
     return mix(walk, (h.runStepA + h.runStepB * v) * k, this.run);
   }
@@ -260,7 +260,7 @@ export class Walker {
     this.stirFoot = null; this.step1 = 1; this.step1d = 0; const lead = 0.23 * Math.max(this.cadence(0.7), this.rate1()) / 2; if (this.pos && !this.stirred) this.shove = (this.shove || 0) + clamp(Math.hypot(this.ax, this.az) + 1.0, 0, 2) * 0.14 * (this.s.vigour ?? 1); this.stirred = false;                      // he presses into the ground this long before the foot leaves
     let p = beta - lead; if (first === 1) p -= 0.5; this.ph = p - Math.floor(p);
     this.walking = true; this.tempo = 0; if (Math.abs(this.glY || 0) > 0.15) { this.glT = Math.min(this.glT, 0.15 + 0.35 * this.rnd()); this.glHome = true; }       // he is off: the eyes go where he goes
-    this.f[first].live = true; this.f[1 - first].live = false;
+    this.f[first].live = true; { const q = this.ph + (first ? 0 : 0.5); this.f[1 - first].live = q - Math.floor(q) < 0.5; }     // the other foot has its landing behind it, or is about to
     for (const f of this.f) { f.landed = false; f.hs = 0; }
     this.newStep(this.f[first]); this.newStep(this.f[1 - first]);
     { const f = this.f[1 - first]; f.first0 = true; f.k00 = f.pk ?? 0.16; f.p00 = this.ph + (f.s > 0 ? 0 : 0.5); f.p00 -= Math.floor(f.p00); if (f.p00 > 0.6) f.p00 -= 1; this.f[first].first0 = false; f.eG = 0; }
@@ -373,6 +373,8 @@ export class Walker {
       if (!a.down) { const s = g * (1 - Math.exp(-w * 0.5 * T)), qx = ex - (a.nx - a.tx) * s, qz = ez - (a.nz - a.tz) * s, q = this.lean(qx * h.press, qz * h.press, p0x, p0z); ox = qx - q[0] / h.press; oz = qz - q[1] / h.press; }   // the foot is still on its way there
       const k = (1 - run) * (1 - Math.exp(-dt * h.follow)) / Math.max(g, 0.22), m = Math.hypot(ox, oz) * k; if (m > 1e-6) { let q = m > 2.2 * dt ? k * 2.2 * dt / m : k; const nx = this.bx + ox * q - this.cx, nz = this.bz + oz * q - this.cz, far = 0.26 + 0.05 * Math.hypot(this.ux, this.uz); if (Math.hypot(nx, nz) > far && nx * ox + nz * oz > 0) q = 0; this.bx += ox * q; this.bz += oz * q; }
     } else if (!this.walking) { const k = 1 - Math.exp(-dt / 0.35); this.bx += (mx + sx * fw - this.bx) * k; this.bz += (mz + cz * fw - this.bz) * k; }       // standing: his way begins between his feet
+    // thrown off his way: it begins anew where he is, and as fast as he really goes
+    if (this.walking && run < 0.5 && eo > h.lost) { const k = (1 - Math.exp(-dt / 0.12)) * sm((eo - h.lost) / 0.12); this.ux += (this.cvx - this.ux) * k; this.uz += (this.cvz - this.uz) * k; }
     // standing, and the weight has got away from under him: a step catches him, with the foot of the side he falls to
     this.off = eo; if (!this.walking) { this.tip = eo > 0.035 ? (this.tip || 0) + dt * (1 + 40 * eo) : 0; if (this.tip > 0.16) { this.tip = 0; this.stir = true; this.hurry = 1.9; const la = of * cs - ol * sn, fa = of * sn + ol * cs; this.stirFoot = Math.abs(la) > 0.4 * Math.abs(fa) ? (la > 0 ? 0 : 1) : (this.f[0].load < this.f[1].load ? 0 : 1); this.mend = null; } } else this.tip = 0;
     if (eo > 0.35 && run < 0.01) { const k = 1 - 0.35 / eo; this.xix -= of * k; this.xiz -= ol * k; }            // never further than a step can mend
@@ -418,11 +420,11 @@ export class Walker {
     if (p < ds) return sm(p / ds); if (p > beta - ds) return sm((beta - p) / ds); return 1;
   }
   press(t, T, beta, out) {
-    const h = this.h; let X = 0, Z = 0, W = 0, bx = 0, bz = 0, bw = -1;
+    const h = this.h, run = this.run; let X = 0, Z = 0, W = 0, bx = 0, bz = 0, bw = -1;
     for (let i = 0; i < 2; i++) {
       const f = this.f[i]; let p = f.ph + t / T, n = 0; const p0 = p; while (p >= 1) { p -= 1; n++; }
       let x, z, yaw, live = f.live;
-      if (n === 0) { if (!f.down) continue; x = f.x; z = f.z; yaw = f.yaw; }
+      if (n === 0) { if (f.down) { x = f.x; z = f.z; yaw = f.yaw; } else { if (p >= beta || run > 0.5) continue; x = f.gx; z = f.gz; yaw = f.gy0; } }      // a foot that had to leave early: the weight still goes over as it was meant to
       else {
         if (f.down && !f.live && n === 1) { x = f.x; z = f.z; yaw = f.yaw; live = true; }
         else {
