@@ -1,0 +1,1182 @@
+{
+"pairs": [
+{
+"pair": "18_01",
+"a": "18_01a",
+"b": "18_01b",
+"what": "walk, shake hands",
+"seconds": 2.5,
+"nearest_cm": 22.8,
+"nearest_at": 1.03
+},
+{
+"pair": "18_02",
+"a": "18_02a",
+"b": "18_02b",
+"what": "walk, shake hands",
+"seconds": 2.5,
+"nearest_cm": 20.6,
+"nearest_at": 1.28
+},
+{
+"pair": "18_03",
+"a": "18_03a",
+"b": "18_03b",
+"what": "A pulls B; B resists",
+"seconds": 4.9,
+"nearest_cm": 20.9,
+"nearest_at": 1.88
+},
+{
+"pair": "18_04",
+"a": "18_04a",
+"b": "18_04b",
+"what": "A pulls B; B resists",
+"seconds": 3.4,
+"nearest_cm": 20.0,
+"nearest_at": 2.35
+},
+{
+"pair": "18_05",
+"a": "18_05a",
+"b": "18_05b",
+"what": "A pulls B by the elbow; B resists",
+"seconds": 3.6,
+"nearest_cm": 5.9,
+"nearest_at": 1.62
+},
+{
+"pair": "18_06",
+"a": "18_06a",
+"b": "18_06b",
+"what": "A pulls B by the elbow; B resists",
+"seconds": 3.4,
+"nearest_cm": 15.8,
+"nearest_at": 1.5
+},
+{
+"pair": "18_07",
+"a": "18_07a",
+"b": "18_07b",
+"what": "navigate busy sidewalk; A leads the way, takes B by the arm",
+"seconds": 2.4,
+"nearest_cm": 15.3,
+"nearest_at": 0.0
+},
+{
+"pair": "18_08",
+"a": "18_08a",
+"b": "18_08b",
+"what": "conversation - explain with hand gestures",
+"seconds": 17.4,
+"nearest_cm": 61.5,
+"nearest_at": 11.92
+},
+{
+"pair": "18_09",
+"a": "18_09a",
+"b": "18_09b",
+"what": "conversation - explain with hand gestures, walk",
+"seconds": 1.9,
+"nearest_cm": 13.5,
+"nearest_at": 0.0
+},
+{
+"pair": "18_10",
+"a": "18_10a",
+"b": "18_10b",
+"what": "quarrel - angry hand gestures",
+"seconds": 15.1,
+"nearest_cm": 12.7,
+"nearest_at": 7.15
+},
+{
+"pair": "18_12",
+"a": "18_12a",
+"b": "18_12b",
+"what": "friends meet, hang out; A sits, B joins A",
+"seconds": 10.4,
+"nearest_cm": 7.8,
+"nearest_at": 9.82
+},
+{
+"pair": "18_13",
+"a": "18_13a",
+"b": "18_13b",
+"what": "run, scramble for last seat",
+"seconds": 3.9,
+"nearest_cm": 5.9,
+"nearest_at": 1.0
+},
+{
+"pair": "18_14",
+"a": "18_14a",
+"b": "18_14b",
+"what": "run, scramble for last seat",
+"seconds": 2.8,
+"nearest_cm": 14.3,
+"nearest_at": 1.98
+},
+{
+"pair": "20_02",
+"a": "20_02a",
+"b": "20_02b",
+"what": "link arms, walk",
+"seconds": 1.9,
+"nearest_cm": 5.7,
+"nearest_at": 0.0
+},
+{
+"pair": "20_03",
+"a": "20_03a",
+"b": "20_03b",
+"what": "link arms, walk",
+"seconds": 2.3,
+"nearest_cm": 8.4,
+"nearest_at": 2.25
+},
+{
+"pair": "20_04",
+"a": "20_04a",
+"b": "20_04b",
+"what": "synchronized walk",
+"seconds": 2.1,
+"nearest_cm": 26.6,
+"nearest_at": 0.12
+},
+{
+"pair": "20_05",
+"a": "20_05a",
+"b": "20_05b",
+"what": "synchronized walk",
+"seconds": 1.9,
+"nearest_cm": 34.7,
+"nearest_at": 1.9
+},
+{
+"pair": "20_06",
+"a": "20_06a",
+"b": "20_06b",
+"what": "soldiers march",
+"seconds": 2.4,
+"nearest_cm": 27.7,
+"nearest_at": 1.37
+},
+{
+"pair": "20_07",
+"a": "20_07a",
+"b": "20_07b",
+"what": "soldiers march",
+"seconds": 2.0,
+"nearest_cm": 30.4,
+"nearest_at": 0.58
+},
+{
+"pair": "20_08",
+"a": "20_08a",
+"b": "20_08b",
+"what": "zombie march",
+"seconds": 1.8,
+"nearest_cm": 26.3,
+"nearest_at": 0.32
+},
+{
+"pair": "20_10",
+"a": "20_10a",
+"b": "20_10b",
+"what": "360-degree two-person whip",
+"seconds": 4.3,
+"nearest_cm": 10.1,
+"nearest_at": 0.73
+},
+{
+"pair": "20_11",
+"a": "20_11a",
+"b": "20_11b",
+"what": "high-five, walk",
+"seconds": 1.9,
+"nearest_cm": 10.8,
+"nearest_at": 1.08
+},
+{
+"pair": "20_12",
+"a": "20_12a",
+"b": "20_12b",
+"what": "low-five, walk",
+"seconds": 2.0,
+"nearest_cm": 23.9,
+"nearest_at": 0.83
+},
+{
+"pair": "20_13",
+"a": "20_13a",
+"b": "20_13b",
+"what": "blind man's bluff",
+"seconds": 13.5,
+"nearest_cm": 22.9,
+"nearest_at": 0.0
+},
+{
+"pair": "22_01",
+"a": "22_01a",
+"b": "22_01b",
+"what": "B sits; A pulls up B",
+"seconds": 6.5,
+"nearest_cm": 12.3,
+"nearest_at": 4.22
+},
+{
+"pair": "22_02",
+"a": "22_02a",
+"b": "22_02b",
+"what": "A sits; B pulls up A",
+"seconds": 3.9,
+"nearest_cm": 11.5,
+"nearest_at": 2.23
+},
+{
+"pair": "22_03",
+"a": "22_03a",
+"b": "22_03b",
+"what": "A sits, holds face in hands; B kneels, comforts A",
+"seconds": 6.8,
+"nearest_cm": 14.7,
+"nearest_at": 5.15
+},
+{
+"pair": "22_04",
+"a": "22_04a",
+"b": "22_04b",
+"what": "B comforts A, puts one hand on A's shoulder",
+"seconds": 4.3,
+"nearest_cm": 1.4,
+"nearest_at": 2.87
+},
+{
+"pair": "22_05",
+"a": "22_05a",
+"b": "22_05b",
+"what": "A comforts B, puts both hands on B's shoulders",
+"seconds": 4.4,
+"nearest_cm": 19.2,
+"nearest_at": 0.95
+},
+{
+"pair": "22_06",
+"a": "22_06a",
+"b": "22_06b",
+"what": "B comforts A, puts both hands on A's shoulders",
+"seconds": 4.2,
+"nearest_cm": 22.9,
+"nearest_at": 0.97
+},
+{
+"pair": "22_07",
+"a": "22_07a",
+"b": "22_07b",
+"what": "A comforts B, puts one hand on B's shoulder",
+"seconds": 2.5,
+"nearest_cm": 13.2,
+"nearest_at": 0.42
+},
+{
+"pair": "22_08",
+"a": "22_08a",
+"b": "22_08b",
+"what": "hold hands, swing arms, walk",
+"seconds": 1.9,
+"nearest_cm": 10.6,
+"nearest_at": 1.15
+},
+{
+"pair": "22_09",
+"a": "22_09a",
+"b": "22_09b",
+"what": "A gives B a shoulder rub; B sits, A stands",
+"seconds": 4.5,
+"nearest_cm": 16.2,
+"nearest_at": 0.3
+},
+{
+"pair": "22_12",
+"a": "22_12a",
+"b": "22_12b",
+"what": "A stumbles into B",
+"seconds": 2.5,
+"nearest_cm": 12.1,
+"nearest_at": 0.0
+},
+{
+"pair": "22_13",
+"a": "22_13a",
+"b": "22_13b",
+"what": "A hands B a can; both lift their hand to the mouth",
+"seconds": 7.7,
+"nearest_cm": 27.8,
+"nearest_at": 2.25
+},
+{
+"pair": "22_14",
+"a": "22_14a",
+"b": "22_14b",
+"what": "alternating squats",
+"seconds": 5.9,
+"nearest_cm": 49.7,
+"nearest_at": 1.33
+},
+{
+"pair": "22_15",
+"a": "22_15a",
+"b": "22_15b",
+"what": "alternating jumping jacks",
+"seconds": 4.1,
+"nearest_cm": 17.4,
+"nearest_at": 0.98
+},
+{
+"pair": "22_16",
+"a": "22_16a",
+"b": "22_16b",
+"what": "synchronized jumping jacks",
+"seconds": 3.6,
+"nearest_cm": 20.0,
+"nearest_at": 1.22
+},
+{
+"pair": "22_17",
+"a": "22_17a",
+"b": "22_17b",
+"what": "rush up, arm wrestle",
+"seconds": 6.9,
+"nearest_cm": 22.8,
+"nearest_at": 1.95
+},
+{
+"pair": "22_18",
+"a": "22_18a",
+"b": "22_18b",
+"what": "A stares down B, leans with hands on high stool",
+"seconds": 4.5,
+"nearest_cm": 21.9,
+"nearest_at": 3.88
+},
+{
+"pair": "22_19",
+"a": "22_19a",
+"b": "22_19b",
+"what": "B stares down A, leans with hands on high stool",
+"seconds": 4.0,
+"nearest_cm": 63.5,
+"nearest_at": 2.73
+},
+{
+"pair": "22_20",
+"a": "22_20a",
+"b": "22_20b",
+"what": "violence - A picks up high stool, threatens to strike B",
+"seconds": 3.1,
+"nearest_cm": 11.6,
+"nearest_at": 1.92
+},
+{
+"pair": "22_21",
+"a": "22_21a",
+"b": "22_21b",
+"what": "conversation - B pounds high stool, points at A",
+"seconds": 3.2,
+"nearest_cm": 43.2,
+"nearest_at": 0.82
+},
+{
+"pair": "22_22",
+"a": "22_22a",
+"b": "22_22b",
+"what": "walk; B catches keys thrown by A",
+"seconds": 1.5,
+"nearest_cm": 79.9,
+"nearest_at": 1.5
+},
+{
+"pair": "22_23",
+"a": "22_23a",
+"b": "22_23b",
+"what": "walk; A catches keys thrown by B",
+"seconds": 1.8,
+"nearest_cm": 94.1,
+"nearest_at": 1.5
+},
+{
+"pair": "22_24",
+"a": "22_24a",
+"b": "22_24b",
+"what": "walk; B catches wallet thrown by A",
+"seconds": 1.8,
+"nearest_cm": 90.2,
+"nearest_at": 1.47
+},
+{
+"pair": "33_01",
+"a": "33_01a",
+"b": "33_01b",
+"what": "football - throw, catch",
+"seconds": 20.0,
+"nearest_cm": 277.5,
+"nearest_at": 2.63
+},
+{
+"pair": "33_02",
+"a": "33_02a",
+"b": "33_02b",
+"what": "football - throw, catch, jump around",
+"seconds": 10.7,
+"nearest_cm": 20.3,
+"nearest_at": 0.23
+}
+],
+"singles": [
+{
+"clip": "13_01",
+"what": "sit on high stool, stand up",
+"seconds": 19.3,
+"cut": false
+},
+{
+"clip": "13_04",
+"what": "sit on stepstool, chin in hand",
+"seconds": 20.0,
+"cut": true
+},
+{
+"clip": "13_10",
+"what": "jump up to grab, reach for, tiptoe",
+"seconds": 20.0,
+"cut": false
+},
+{
+"clip": "13_17",
+"what": "boxing",
+"seconds": 20.0,
+"cut": true
+},
+{
+"clip": "13_20",
+"what": "wash windows",
+"seconds": 20.0,
+"cut": true
+},
+{
+"clip": "13_23",
+"what": "sweep floor",
+"seconds": 20.0,
+"cut": true
+},
+{
+"clip": "13_26",
+"what": "direct traffic, wave",
+"seconds": 20.0,
+"cut": true
+},
+{
+"clip": "13_33",
+"what": "climb ladder",
+"seconds": 12.5,
+"cut": false
+},
+{
+"clip": "14_01",
+"what": "boxing",
+"seconds": 20.0,
+"cut": true
+},
+{
+"clip": "14_07",
+"what": "jump up to grab, reach for, tiptoe",
+"seconds": 18.5,
+"cut": false
+},
+{
+"clip": "14_10",
+"what": "wash windows",
+"seconds": 20.0,
+"cut": true
+},
+{
+"clip": "14_13",
+"what": "mop floor",
+"seconds": 20.0,
+"cut": true
+},
+{
+"clip": "14_28",
+"what": "sit on high stool, stand up",
+"seconds": 17.1,
+"cut": false
+},
+{
+"clip": "14_33",
+"what": "climb ladder",
+"seconds": 11.6,
+"cut": false
+},
+{
+"clip": "15_06",
+"what": "lean forward, reach for",
+"seconds": 20.0,
+"cut": true
+},
+{
+"clip": "15_07",
+"what": "lean forward, tiptoe, reach for",
+"seconds": 20.0,
+"cut": true
+},
+{
+"clip": "15_10",
+"what": "sit on high stool, stand up",
+"seconds": 20.0,
+"cut": true
+},
+{
+"clip": "26_09",
+"what": "bend, pick up",
+"seconds": 6.2,
+"cut": false
+},
+{
+"clip": "26_10",
+"what": "bend, lift",
+"seconds": 5.8,
+"cut": false
+},
+{
+"clip": "40_06",
+"what": "climb, step over, sit on, jump over stepstool",
+"seconds": 20.0,
+"cut": true
+},
+{
+"clip": "40_10",
+"what": "wait for bus",
+"seconds": 20.0,
+"cut": true
+},
+{
+"clip": "41_08",
+"what": "climb, step over, jump over, navigate around stepstool",
+"seconds": 20.0,
+"cut": true
+},
+{
+"clip": "56_02",
+"what": "vignettes - fists up, wipe window, yawn, stretch, angrily grab, smash against wall",
+"seconds": 20.0,
+"cut": true
+},
+{
+"clip": "56_03",
+"what": "vignettes - fists up, wipe window, yawn, stretch, angrily grab, smash against wall, lift open window, throw punches, skip",
+"seconds": 20.0,
+"cut": true
+},
+{
+"clip": "56_04",
+"what": "vignettes - fists up, wipe window, grab, lift open window, throw punches, yawn, stretch, walk, jump",
+"seconds": 20.0,
+"cut": true
+},
+{
+"clip": "56_06",
+"what": "vignettes - throw punches, grab, skip, yawn, stretch, leap, lift open window, walk, jump/bound",
+"seconds": 20.0,
+"cut": true
+},
+{
+"clip": "56_08",
+"what": "vignettes - lift open window, smash against wall, hop, walk, run/jog, yawn, stretch",
+"seconds": 20.0,
+"cut": true
+},
+{
+"clip": "62_01",
+"what": "bolt loosening, wrench",
+"seconds": 9.0,
+"cut": false
+},
+{
+"clip": "62_03",
+"what": "sawing, hand saw",
+"seconds": 11.5,
+"cut": false
+},
+{
+"clip": "62_07",
+"what": "hammering a nail",
+"seconds": 9.3,
+"cut": false
+},
+{
+"clip": "62_10",
+"what": "hammering sequence",
+"seconds": 16.9,
+"cut": false
+},
+{
+"clip": "62_13",
+"what": "moving a stool",
+"seconds": 10.5,
+"cut": false
+},
+{
+"clip": "62_18",
+"what": "closing a box",
+"seconds": 4.7,
+"cut": false
+},
+{
+"clip": "62_19",
+"what": "opening a box",
+"seconds": 5.5,
+"cut": false
+},
+{
+"clip": "62_20",
+"what": "closing, moving and opening a box",
+"seconds": 8.0,
+"cut": false
+},
+{
+"clip": "62_21",
+"what": "coiling a rope",
+"seconds": 20.0,
+"cut": true
+},
+{
+"clip": "70_01",
+"what": "carry 5.5lb suitcase",
+"seconds": 6.0,
+"cut": false
+},
+{
+"clip": "70_04",
+"what": "carry 19.5lb suitcase",
+"seconds": 13.9,
+"cut": false
+},
+{
+"clip": "75_17",
+"what": "medium sit",
+"seconds": 2.7,
+"cut": false
+},
+{
+"clip": "75_18",
+"what": "high sit",
+"seconds": 2.5,
+"cut": false
+},
+{
+"clip": "75_20",
+"what": "low sit",
+"seconds": 4.1,
+"cut": false
+},
+{
+"clip": "77_05",
+"what": "look around with flashlight",
+"seconds": 4.3,
+"cut": false
+},
+{
+"clip": "77_06",
+"what": "searching ground",
+"seconds": 11.3,
+"cut": false
+},
+{
+"clip": "77_08",
+"what": "investigating thing on ground with two hands",
+"seconds": 8.4,
+"cut": false
+},
+{
+"clip": "77_09",
+"what": "duck to avoid flying object",
+"seconds": 8.2,
+"cut": false
+},
+{
+"clip": "77_14",
+"what": "careful creeping",
+"seconds": 8.2,
+"cut": false
+},
+{
+"clip": "77_18",
+"what": "laying down on back, getting up, careful ready pose",
+"seconds": 7.1,
+"cut": false
+},
+{
+"clip": "77_19",
+"what": "limping, hurt right leg",
+"seconds": 8.3,
+"cut": false
+},
+{
+"clip": "77_25",
+"what": "careful walk and search",
+"seconds": 5.5,
+"cut": false
+},
+{
+"clip": "77_31",
+"what": "silent walk",
+"seconds": 17.6,
+"cut": false
+},
+{
+"clip": "79_01",
+"what": "chopping wood",
+"seconds": 4.9,
+"cut": false
+},
+{
+"clip": "79_04",
+"what": "digging",
+"seconds": 7.6,
+"cut": false
+},
+{
+"clip": "79_08",
+"what": "boxing",
+"seconds": 3.7,
+"cut": false
+},
+{
+"clip": "79_12",
+"what": "eating dinner",
+"seconds": 8.6,
+"cut": false
+},
+{
+"clip": "79_20",
+"what": "hanging a picture",
+"seconds": 6.2,
+"cut": false
+},
+{
+"clip": "79_23",
+"what": "putting on a jacket",
+"seconds": 6.1,
+"cut": false
+},
+{
+"clip": "79_25",
+"what": "moving heavy box",
+"seconds": 5.0,
+"cut": false
+},
+{
+"clip": "79_31",
+"what": "writing on a chalkboard",
+"seconds": 4.8,
+"cut": false
+},
+{
+"clip": "79_36",
+"what": "answering the phone",
+"seconds": 4.3,
+"cut": false
+},
+{
+"clip": "79_37",
+"what": "dialing phone",
+"seconds": 5.0,
+"cut": false
+},
+{
+"clip": "79_44",
+"what": "washing a window",
+"seconds": 7.1,
+"cut": false
+},
+{
+"clip": "79_55",
+"what": "sweeping",
+"seconds": 5.3,
+"cut": false
+},
+{
+"clip": "79_72",
+"what": "crying",
+"seconds": 8.0,
+"cut": false
+},
+{
+"clip": "79_73",
+"what": "scared",
+"seconds": 7.4,
+"cut": false
+},
+{
+"clip": "79_76",
+"what": "driving",
+"seconds": 10.4,
+"cut": false
+},
+{
+"clip": "79_96",
+"what": "shooting a gun",
+"seconds": 4.7,
+"cut": false
+},
+{
+"clip": "80_01",
+"what": "shaking hands",
+"seconds": 7.1,
+"cut": false
+},
+{
+"clip": "80_03",
+"what": "shooting a gun",
+"seconds": 5.5,
+"cut": false
+},
+{
+"clip": "80_05",
+"what": "digging a hole",
+"seconds": 9.7,
+"cut": false
+},
+{
+"clip": "80_08",
+"what": "picking up something",
+"seconds": 7.3,
+"cut": false
+},
+{
+"clip": "80_10",
+"what": "boxing",
+"seconds": 6.5,
+"cut": false
+},
+{
+"clip": "80_15",
+"what": "putting on a coat",
+"seconds": 10.3,
+"cut": false
+},
+{
+"clip": "80_19",
+"what": "pushing broom",
+"seconds": 15.2,
+"cut": false
+},
+{
+"clip": "80_25",
+"what": "answering a phone",
+"seconds": 9.2,
+"cut": false
+},
+{
+"clip": "80_48",
+"what": "arguing",
+"seconds": 9.6,
+"cut": false
+},
+{
+"clip": "81_05",
+"what": "push heavy object",
+"seconds": 11.4,
+"cut": false
+},
+{
+"clip": "81_06",
+"what": "push heavy box",
+"seconds": 10.6,
+"cut": false
+},
+{
+"clip": "81_07",
+"what": "pull heavy object",
+"seconds": 10.1,
+"cut": false
+},
+{
+"clip": "81_10",
+"what": "push object that is high in air",
+"seconds": 14.8,
+"cut": false
+},
+{
+"clip": "81_14",
+"what": "climb backwards off ledge",
+"seconds": 17.4,
+"cut": false
+},
+{
+"clip": "82_05",
+"what": "sitting on ground relaxing",
+"seconds": 18.7,
+"cut": false
+},
+{
+"clip": "82_06",
+"what": "Pushing on heavy object",
+"seconds": 9.1,
+"cut": false
+},
+{
+"clip": "82_16",
+"what": "bang on high object",
+"seconds": 11.1,
+"cut": false
+},
+{
+"clip": "86_01",
+"what": "jumps kicks and punches",
+"seconds": 20.0,
+"cut": true
+},
+{
+"clip": "86_09",
+"what": "walking, sitting, looking, stand up",
+"seconds": 20.0,
+"cut": true
+},
+{
+"clip": "86_12",
+"what": "walking, dragging, sweeping, dustpan, wipe window, and wipe mirror",
+"seconds": 20.0,
+"cut": true
+},
+{
+"clip": "86_13",
+"what": "walking around, walk up ladder, step down ladder",
+"seconds": 20.0,
+"cut": true
+},
+{
+"clip": "86_15",
+"what": "walking, sitting, hand motions",
+"seconds": 20.0,
+"cut": true
+},
+{
+"clip": "111_06",
+"what": "Get up from floor",
+"seconds": 12.7,
+"cut": false
+},
+{
+"clip": "111_09",
+"what": "Get up from chair",
+"seconds": 6.5,
+"cut": false
+},
+{
+"clip": "111_17",
+"what": "Pick up",
+"seconds": 4.7,
+"cut": false
+},
+{
+"clip": "111_33",
+"what": "Throwing",
+"seconds": 17.2,
+"cut": false
+},
+{
+"clip": "111_36",
+"what": "Walk and carry",
+"seconds": 12.2,
+"cut": false
+},
+{
+"clip": "113_15",
+"what": "Sit in chair and get up",
+"seconds": 8.0,
+"cut": false
+},
+{
+"clip": "113_24",
+"what": "Throw",
+"seconds": 9.2,
+"cut": false
+},
+{
+"clip": "115_01",
+"what": "Pick up box, bend from waist",
+"seconds": 3.9,
+"cut": false
+},
+{
+"clip": "115_06",
+"what": "Picking box up, bending knees",
+"seconds": 3.0,
+"cut": false
+},
+{
+"clip": "123_01",
+"what": "15.5 lbs",
+"seconds": 6.0,
+"cut": false
+},
+{
+"clip": "123_04",
+"what": "19.5 lbs",
+"seconds": 13.9,
+"cut": false
+},
+{
+"clip": "124_12",
+"what": "Underhand Toss",
+"seconds": 12.4,
+"cut": false
+},
+{
+"clip": "127_29",
+"what": "Run Duck Underneath",
+"seconds": 1.8,
+"cut": false
+},
+{
+"clip": "139_05",
+"what": "Pulling a Gun",
+"seconds": 4.3,
+"cut": false
+},
+{
+"clip": "139_06",
+"what": "Poking Around On The Ground",
+"seconds": 11.3,
+"cut": false
+},
+{
+"clip": "139_09",
+"what": "Ducking",
+"seconds": 8.2,
+"cut": false
+},
+{
+"clip": "139_14",
+"what": "Sneak Sideways",
+"seconds": 8.2,
+"cut": false
+},
+{
+"clip": "139_16",
+"what": "Get Up From Ground",
+"seconds": 5.5,
+"cut": false
+},
+{
+"clip": "139_19",
+"what": "Walk Wounded Leg",
+"seconds": 8.3,
+"cut": false
+},
+{
+"clip": "139_25",
+"what": "Giving Directions",
+"seconds": 5.5,
+"cut": false
+},
+{
+"clip": "139_29",
+"what": "Sneaking",
+"seconds": 17.5,
+"cut": false
+},
+{
+"clip": "140_01",
+"what": "Get Up Face Down",
+"seconds": 6.9,
+"cut": false
+},
+{
+"clip": "140_08",
+"what": "Get Up From Ground Laying on Back",
+"seconds": 7.5,
+"cut": false
+},
+{
+"clip": "141_10",
+"what": "Toss and Catch",
+"seconds": 4.2,
+"cut": false
+},
+{
+"clip": "141_16",
+"what": "Wave Hello",
+"seconds": 2.5,
+"cut": false
+},
+{
+"clip": "141_23",
+"what": "Shake Hands",
+"seconds": 2.1,
+"cut": false
+},
+{
+"clip": "143_10",
+"what": "Walk And Pick up Tool Box",
+"seconds": 4.8,
+"cut": false
+},
+{
+"clip": "143_11",
+"what": "Walk And Pick up Box",
+"seconds": 5.5,
+"cut": false
+},
+{
+"clip": "143_13",
+"what": "Walk and Pick up Laundry Basket",
+"seconds": 4.8,
+"cut": false
+},
+{
+"clip": "143_18",
+"what": "Sit Down And Get Up",
+"seconds": 6.3,
+"cut": false
+},
+{
+"clip": "143_20",
+"what": "Catch And Throw",
+"seconds": 5.4,
+"cut": false
+},
+{
+"clip": "143_23",
+"what": "Punching",
+"seconds": 6.8,
+"cut": false
+},
+{
+"clip": "143_24",
+"what": "Kicking",
+"seconds": 8.4,
+"cut": false
+},
+{
+"clip": "143_37",
+"what": "Climb Up And Down Ladder",
+"seconds": 4.6,
+"cut": false
+},
+{
+"clip": "144_13",
+"what": "Left_Punch_Sequence001",
+"seconds": 16.2,
+"cut": false
+},
+{
+"clip": "144_20",
+"what": "Punch_Sequence",
+"seconds": 18.9,
+"cut": false
+}
+]
+}
