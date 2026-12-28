@@ -48,7 +48,7 @@ export function pathOf(F) {
   crisp(X, Z, gauss(F.map(f => f[0]), 3), gauss(F.map(f => f[2]), 3), T);
   // hips and chest turn against each other in every stride: between the two lies the way he faces
   const yh = yh0, yc = yc0, off = yh.reduce((s, a, i) => s + wrap(yc[i] - a), 0) / n, yaw = yh.map((a, i) => { const p = Math.max(0, i - 3), q = Math.min(n - 1, i + 3), v = Math.hypot(X[q] - X[p], Z[q] - Z[p]) / (q - p) * 60; return a + 0.55 * sm((v - 0.3) / 0.4) * (wrap(yc[i] - a) - off); });
-  const Y = ends(yaw, gauss(yaw, 14), T, gate), vx = [], vz = []; for (let i = 0; i < n; i++) { const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1); vx.push((X[b] - X[a]) / (b - a) * 60); vz.push((Z[b] - Z[a]) / (b - a) * 60); }
+  const soft = gauss(yaw, 14), sharp = gauss(yaw, 7), qk = gauss(sharp.map((a, i) => sm((Math.abs(sharp[Math.min(n - 1, i + 2)] - sharp[Math.max(0, i - 2)]) * 15 - 0.9) / 1.0)), 6), Y = ends(yaw, soft.map((a, i) => a + (sharp[i] - a) * qk[i]), T, gate), vx = [], vz = []; for (let i = 0; i < n; i++) { const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1); vx.push((X[b] - X[a]) / (b - a) * 60); vz.push((Z[b] - Z[a]) / (b - a) * 60); }
   return { n, X, Z, Y, vx, vz };
 }
 /** a man who looks about him: turns the head one way, waits, the other way, back; his own times, not the recording's */
@@ -58,7 +58,7 @@ export function firstStep(F, Y) {
   const d = gauss(F.map((f, i) => (f[3 * J.footL] - f[3 * J.footR]) * Math.sin(Y[i]) + (f[3 * J.footL + 2] - f[3 * J.footR + 2]) * Math.cos(Y[i])), 1.5); for (let i = 3; i < Math.min(d.length - 3, 100); i++) { if (d[i] > 0.22 && d[i] >= d[i - 1] && d[i] > d[i + 1]) return { t: i / 60, ph: 0 }; if (d[i] < -0.22 && d[i] <= d[i - 1] && d[i] < d[i + 1]) return { t: i / 60, ph: 0.5 }; } return null;
 }
 export function follow(real, o = {}) {
-  const p = pathOf(real.F), n = p.n, v0 = Math.hypot(p.vx[0], p.vz[0]), still = v0 < 0.22, lead = o.lead ?? 0.27, leadY = o.leadY ?? 0.25, pre = 6, foot = o.free ? null : firstStep(real.F, p.Y);
+  const p = pathOf(real.F), n = p.n, v0 = Math.hypot(p.vx[0], p.vz[0]), still = v0 < 0.22, lead = o.lead ?? 0.27, leadY = o.leadY ?? 0.04, pre = 6, foot = o.free ? null : firstStep(real.F, p.Y);
   const at = (A, t) => { const i = Math.max(0, Math.min(n - 1.0001, t * 60)), k = i | 0; return A[k] + (A[Math.min(n - 1, k + 1)] - A[k]) * (i - k); };
   // he walks in at the speed the recording begins with; wherever he is then, there the path is laid
   const w = new Walker(real.body, o.sheet || {}, { seed: o.seed ?? 1, x: p.X[0] - (still ? 0 : p.vx[0] * pre), z: p.Z[0] - (still ? 0 : p.vz[0] * pre), yaw: p.Y[0], ground: o.ground && ((x, z) => o.ground(x - dx, z - dz)), how: { turnMax: 3.6, turnAcc: 15, ...(o.how || {}) } }), inp = { vx: 0, vz: 0, gait: o.gait }, out = []; let dx = 0, dz = 0;

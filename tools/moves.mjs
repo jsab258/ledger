@@ -10,7 +10,7 @@ export const MOVES = {
   stand: [12, [0, {}]], walk: [8, [0, { vz: 1.3 }]], slow: [8, [0, { vz: 0.9 }]], brisk: [8, [0, { vz: 1.6 }]], run: [6, [0, { vz: 5.5 }]], jog: [6, [0, { vz: 3 }]], walkRun: [7, [0, { vz: 1.5 }], [2.3, { vz: 5 }], [4.8, { vz: 1.5 }]],
 };
 export function act(name, { seed = 3, sheet = {}, body, lead = 5, how, ground, look } = {}) {
-  const [sec, ...W] = MOVES[name], w = new Walker(body || makeBody({ height: 1.8, ...(sheet.body || {}) }), sheet, { seed, how, ground }), inp = { vx: 0, vz: 0 }, F = [];
+  const [sec, ...W] = MOVES[name], w = new Walker(body || makeBody({ height: 1.8, ...(sheet.body || {}) }), sheet, { seed, how: how || (process.env.HOW ? JSON.parse(process.env.HOW) : undefined), ground }), inp = { vx: 0, vz: 0 }, F = [];
   Object.assign(inp, W[0][1]); if (inp.vz || inp.vx) for (let i = 0; i < lead * 60; i++) w.step(1 / 60, inp);
   for (let i = 0; i < sec * 60; i++) { const t = i / 60; for (const [a, q] of W) if (t >= a) Object.assign(inp, q); w.step(1 / 60, inp); const a = new Float32Array(NJ * 7); a.set(w.P); a.set(w.Q, NJ * 3); F.push(a); }
   return { F, w };
