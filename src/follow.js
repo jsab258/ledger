@@ -1,21 +1,37 @@
 // follow.js - the code walks the way a recorded person walked: same path, same speed, same proportions; for measuring and for the blind test.
 //   follow(real, {seed, sheet}) -> frames of the code;  real = loadReal(dir, clip)
 import { NJ, J } from './body.js'; import { Walker, wrap, sm } from './walker.js';
+const TAU = Math.PI * 2;
 const gauss = (A, s) => { const n = A.length, r = Math.ceil(3 * s), o = new Float64Array(n); for (let i = 0; i < n; i++) { let a = 0, w = 0; for (let k = -r; k <= r; k++) { const j = i + k; let v; if (j < 0) v = 2 * A[0] - A[Math.min(n - 1, -j)]; else if (j >= n) v = 2 * A[n - 1] - A[Math.max(0, 2 * n - 2 - j)]; else v = A[j]; const e = Math.exp(-k * k / (2 * s * s)); a += e * v; w += e; } o[i] = a / w; } return o; };
 /** how many pictures a stride takes: where the feet stand to each other again as before */
 export function period(F) {
   const n = F.length, d = gauss(F.map(f => { const x = f[3 * J.footL] - f[3 * J.footR], z = f[3 * J.footL + 2] - f[3 * J.footR + 2], [a, b, c, w] = [0, 1, 2, 3].map(k => f[NJ * 3 + k]), y = Math.atan2(2 * (a * c + b * w), 1 - 2 * (a * a + b * b)); return x * Math.sin(y) + z * Math.cos(y); }), 2); let best = 1e9, at = 66;
   for (let k = 38; k < Math.min(100, n * 0.7); k++) { let s = 0, c = 0; for (let i = 0; i + k < n; i++) { s += (d[i] - d[i + k]) ** 2; c++; } s /= c; if (s < best * 0.92) { best = s; at = k; } } return at;
 }
+/** at the first and last half stride there is nothing on one side to take the mean over: there the way (a gentle bow) and the sway (once and twice a stride) are told apart by least squares */
+function ends(A, B, T, gate) {
+  const n = A.length, h = Math.min(Math.round(T * 0.62), n >> 1), m = Math.min(Math.round(T * 1.3), n - 1), o = B.slice(); if (n < T * 1.1) return o;
+  for (const side of [0, 1]) {
+    const go = gate[side]; if (go < 0.01) continue; const at = side ? k => n - 1 - k : k => k; const N = 7, M = Array.from({ length: N }, () => new Float64Array(N + 1)), w0 = TAU / T, f = k => { const u = k / m; return [1, u, u * u, Math.cos(w0 * k), Math.sin(w0 * k), Math.cos(2 * w0 * k), Math.sin(2 * w0 * k)]; };
+    for (let k = 0; k <= m; k++) { const b = f(k), g = 1 - 0.75 * k / m; for (let i = 0; i < N; i++) { for (let j = 0; j < N; j++) M[i][j] += g * b[i] * b[j]; M[i][N] += g * b[i] * A[at(k)]; } }
+    for (let i = 2; i < N; i++) M[i][i] += i === 2 ? 3 : 0.4;                                              // a bow or a sway only as far as it is really there
+    for (let i = 0; i < N; i++) { let p = i; for (let r = i + 1; r < N; r++) if (Math.abs(M[r][i]) > Math.abs(M[p][i])) p = r; [M[i], M[p]] = [M[p], M[i]]; for (let r = 0; r < N; r++) if (r !== i) { const q = M[r][i] / M[i][i]; for (let j = i; j <= N; j++) M[r][j] -= q * M[i][j]; } }
+    const c = M.map((r, i) => r[N] / r[i]); for (let k = 0; k < h; k++) { const u = k / m, e = go * (1 - sm((k - h * 0.35) / (h * 0.65))); o[at(k)] = o[at(k)] * (1 - e) + (c[0] + c[1] * u + c[2] * u * u) * e; }
+  }
+  return o;
+}
 /** where the person went, how fast, which way the hips faced: the step's own sway taken out */
 export function pathOf(F) {
   // the swing of the hips belongs to the stride, not to the way: a mean over exactly one stride takes it out, and what that mean blurs is given back once
   const n = F.length, T = period(F), box = A => { const m = T / 2, o = new Float64Array(n), at = i => i < 0 ? 2 * A[0] - A[Math.min(n - 1, -i)] : i > n - 1 ? 2 * A[n - 1] - A[Math.max(0, 2 * n - 2 - i)] : A[i]; for (let i = 0; i < n; i++) { let a = 0, w = 0; for (let k = -Math.ceil(m); k <= Math.ceil(m); k++) { const e = Math.max(0, Math.min(1, m + 0.5 - Math.abs(k))); a += e * at(i + k); w += e; } o[i] = a / w; } return gauss(o, 3); };
   const level = A => { const b = box(A), r = box(A.map((x, i) => x - b[i])); return b.map((x, i) => x + r[i]); };
-  const X = level(F.map(f => f[0])), Z = level(F.map(f => f[2])), turn = j => { const o = []; let last = null; for (const f of F) { const [x, y, z, w] = [0, 1, 2, 3].map(k => f[NJ * 3 + 4 * j + k]); let a = Math.atan2(2 * (x * z + y * w), 1 - 2 * (x * x + y * y)); if (last != null) a = last + wrap(a - last); o.push(a); last = a; } return o; };
+  const turn = j => { const o = []; let last = null; for (const f of F) { const [x, y, z, w] = [0, 1, 2, 3].map(k => f[NJ * 3 + 4 * j + k]); let a = Math.atan2(2 * (x * z + y * w), 1 - 2 * (x * x + y * y)); if (last != null) a = last + wrap(a - last); o.push(a); last = a; } return o; };
+  // only where he really walks, and straight on: one stride later he faces the same way
+  const yh0 = turn(0), yc0 = turn(J.chest), gate = [0, 1].map(e => { const a = e ? n - 1 : 0, b = e ? Math.max(0, n - 1 - T) : Math.min(n - 1, T), m = (a + b) >> 1, v = Math.hypot(F[b][0] - F[a][0], F[b][2] - F[a][2]) / Math.max(1, Math.abs(b - a)) * 60, vh = Math.hypot(F[m][0] - F[a][0], F[m][2] - F[a][2]) / Math.max(1, Math.abs(m - a)) * 60, d = Math.abs(yh0[a] - yh0[b] + yc0[a] - yc0[b]) / 2; return sm((Math.min(v, vh) - 0.45) / 0.25) * (1 - sm((d - 0.12) / 0.14)); });
+  const X = ends(F.map(f => f[0]), level(F.map(f => f[0])), T, gate), Z = ends(F.map(f => f[2]), level(F.map(f => f[2])), T, gate);
   // hips and chest turn against each other in every stride: between the two lies the way he faces
-  const yh = turn(0), yc = turn(J.chest), off = yh.reduce((s, a, i) => s + wrap(yc[i] - a), 0) / n, yaw = yh.map((a, i) => { const p = Math.max(0, i - 3), q = Math.min(n - 1, i + 3), v = Math.hypot(X[q] - X[p], Z[q] - Z[p]) / (q - p) * 60; return a + 0.55 * sm((v - 0.3) / 0.4) * (wrap(yc[i] - a) - off); });
-  const Y = gauss(yaw, 14), vx = [], vz = []; for (let i = 0; i < n; i++) { const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1); vx.push((X[b] - X[a]) / (b - a) * 60); vz.push((Z[b] - Z[a]) / (b - a) * 60); }
+  const yh = yh0, yc = yc0, off = yh.reduce((s, a, i) => s + wrap(yc[i] - a), 0) / n, yaw = yh.map((a, i) => { const p = Math.max(0, i - 3), q = Math.min(n - 1, i + 3), v = Math.hypot(X[q] - X[p], Z[q] - Z[p]) / (q - p) * 60; return a + 0.55 * sm((v - 0.3) / 0.4) * (wrap(yc[i] - a) - off); });
+  const Y = ends(yaw, gauss(yaw, 14), T, gate), vx = [], vz = []; for (let i = 0; i < n; i++) { const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1); vx.push((X[b] - X[a]) / (b - a) * 60); vz.push((Z[b] - Z[a]) / (b - a) * 60); }
   return { n, X, Z, Y, vx, vz };
 }
 /** a man who looks about him: turns the head one way, waits, the other way, back; his own times, not the recording's */

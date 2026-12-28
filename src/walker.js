@@ -205,13 +205,13 @@ export class Walker {
   vStep(ws) { const on = this.on || 0; if (on < 0.01) return ws; const v = this.vs = (this.tread || 0.3) * clamp(0.85 + 0.66 * ws, 1.0, 2.1) * (this.s.vigour ?? 1); return Math.min(ws, mix(ws, v, sm(on * 1.4))); }
   /** a foot never stands half over an edge: moved along his way to the nearest place that carries the whole sole */
   settle(f, o, x, z, yaw, th) {
-    const b = this.b, u = Math.hypot(this.ux, this.uz), mx = u > 0.2 ? this.ux / u : Math.sin(th), mz = u > 0.2 ? this.uz / u : Math.cos(th), sx = Math.sin(yaw), cz = Math.cos(yaw), on = this.on || 0, late = !f.down && (f.ph - f.phOff) / (1 - f.phOff) > 0.5; let best = 1e9, bx = x, bz = z, bg = null;
-    if (late && f.ng != null && f.nx != null && Math.abs(this.ground(x, z) - f.ng) > 0.03) { x = f.nx; z = f.nz; }          // half way there the choice is made: another tread is out of reach
+    const b = this.b, u = Math.hypot(this.ux, this.uz), mx = u > 0.2 ? this.ux / u : Math.sin(th), mz = u > 0.2 ? this.uz / u : Math.cos(th), sx = Math.sin(yaw), cz = Math.cos(yaw), on = this.on || 0, halt = this.walking && Math.hypot(this.pux[16], this.puz[16]) < 0.25, late = !f.down && (f.ph - f.phOff) / (1 - f.phOff) > 0.12; let best = 1e9, bx = x, bz = z, bg = null;
+    if (late && f.ng != null && f.nx != null && Math.abs(this.ground(x, z) - f.ng) > 0.03) { x = f.nx; z = f.nz; }          // once under way the choice is made: another tread is out of reach
     for (let i = 0; i <= 34; i++) for (let sg = 1; sg >= -1; sg -= 2) {
       const d = sg * i * 0.01; if (i === 0 && sg < 0) continue; const px = x + mx * d, pz = z + mz * d, g = this.ground(px, pz), at = a => this.ground(px + sx * a, pz + cz * a) - g; let hang = 0;
       const gh = at(-b.heelBack - 0.012), gt = at(b.ball + b.toeLen + 0.018); if (gh > 0.03 || gt > 0.03 || Math.abs(at(b.ball * 0.5)) > 0.03) continue;    // heel or toe in the step, or nothing under him
       if (gh < -0.03) { if (Math.abs(at(0.045)) > 0.03) continue; hang += 0.02; } if (gt < -0.03) { if (Math.abs(at(b.ball + 0.004)) > 0.03) continue; hang += 0.01; } if (gt < 0.03 && at(b.ball + b.toeLen + 0.10) > 0.03) hang += 0.10 * (1 - 0.8 * on);
-      let c = i * 0.01 + hang; if (f.ng != null && Math.abs(g - f.ng) > 0.03) c += late ? 1 : 0.05; if (o.down) { const e = Math.abs(g - o.g); if (e > 0.27) c += 1; if (on > 0.3 && e < 0.03) c += 0.26 * on; if (on > 0.2 && u > 0.25 && (px - o.x) * mx + (pz - o.z) * mz < 0.10) c += 0.5 * sm(on * 1.6); } if (c < best) { best = c; bx = px; bz = pz; bg = g; }
+      let c = i * 0.01 + hang; if (f.ng != null && Math.abs(g - f.ng) > 0.03) c += late ? 1 : f.down ? 0.05 : 0.30; if (o.down) { const e = Math.abs(g - o.g); if (e > 0.27) c += 1; if (halt) c += e > 0.03 ? 0.30 * on : 0; else if (on > 0.3 && e < 0.03) c += 0.26 * on; if (!halt && on > 0.2 && u > 0.25 && (px - o.x) * mx + (pz - o.z) * mz < 0.10) c += 0.5 * sm(on * 1.6); } if (c < best) { best = c; bx = px; bz = pz; bg = g; }
       if (i * 0.01 > best) { i = 99; break; }
     }
     if (bg == null) bg = this.ground(x, z); f.ng = bg; _s[0] = bx; _s[1] = bz; return bg;
@@ -266,7 +266,7 @@ export class Walker {
     f.fresh = true; f.swinging = false;
     f.k0 = f.pk; f.k0d = f.pkd || 0; f.u0 = f.pu; f.u0d = f.pud || 0;
     f.down = false; f.phOff = ph; f.a0 = f.pa; f.a0d = f.pad || 0; f.r0 = f.pr; f.r0d = f.prd || 0; f.l0 = f.pl; f.l0d = f.pld || 0; f.d0 = f.pd; f.d0d = f.pdd || 0;
-    f.gx = f.x; f.gz = f.z; f.gg = f.g; f.pit0 = f.pitch; f.gy0 = f.yaw; f.plan = null; f.L0 = [f.A[0], f.A[1], f.A[2]]; f.Lv = f.Av ? [f.Av[0], f.Av[1], f.Av[2]] : [0, 0, 0]; this.newStep(f);
+    f.gx = f.x; f.gz = f.z; f.gg = f.g; f.pit0 = f.pitch; f.toe0 = f.toe || 0; f.gy0 = f.yaw; f.plan = null; f.L0 = [f.A[0], f.A[1], f.A[2]]; f.Lv = f.Av ? [f.Av[0], f.Av[1], f.Av[2]] : [0, 0, 0]; this.newStep(f);
   }
   land(f) {
     const h = this.h; this.step1d = 1; this.hurry = 0;
@@ -688,6 +688,7 @@ export class Walker {
     const sx = Math.sin(th), cz = Math.cos(th), ff = a * Math.sin(hp) + c2 * Math.sin(hp - kn); let yy = -(a * Math.cos(hp) + c2 * Math.cos(hp - kn)); { const q = yy * yy - lh * lh; yy = -Math.sqrt(Math.max(q, 0.01)); }
     f.A[0] = hx + ff * sx + lh * cz; f.A[1] = hy + yy; f.A[2] = hz + ff * cz - lh * sx;
     if (!this.flat) { const hi = this.hump(f, dgS), w = sm((Math.max(hi, Math.abs(dgS)) - 0.015) / 0.05); if (w > 0) this.over(f, s, T, X1, Y1, Z1, hi, w); else f.plan = null; }
+    const wo = f.wo = !this.flat && f.plan ? sm((Math.max(this.hump(f, dgS), Math.abs(dgS)) - 0.015) / 0.05) : 0;
     // a small step on the spot is no stride: the foot goes straight over, low, without swinging back
     const small = f.small = f.swinging ? f.small : (1 - sm((Math.hypot(f.tx - f.gx, f.tz - f.gz) - 0.16 - 0.24 * clamp(Math.abs(wrap(f.tyaw - f.gy0)) / 0.7, 0, 1) * (1 - sm((v - 0.25) / 0.3))) / 0.26)) * (1 - sm((v - 0.35) / 0.35)) * (1 - run) * (this.flat ? 1 : 1 - sm((Math.abs(dgS) - 0.015) / 0.05));
     if (small > 0) { const L = f.L0, V = f.Lv, g = s < 0.32 ? s * (1 - s / 0.32) ** 2 * T : 0, z = qui(s / 0.97), up = h.lowLift + 0.06 * Math.hypot(f.tx - f.gx, f.tz - f.gz); const O = this.f[f.s > 0 ? 1 : 0], ex = X1 - L[0], ez = Z1 - L[2], el = Math.hypot(ex, ez) || 1, sd = Math.tanh(((O.x - (L[0] + X1) / 2) * ez - (O.z - (L[2] + Z1) / 2) * ex) / el / 0.04), bw = h.spotBow * Math.min(1, el / 0.2) * bump(s, 1.3, 1.3) / el; for (let k = 0; k < 3; k++) f.A[k] = mix(f.A[k], L[k] + V[k] * g + ((k === 0 ? X1 : k === 1 ? Y1 : Z1) - L[k]) * z + (k === 0 ? -ez * sd * bw : k === 1 ? up * bump(s, 1.4, 1.6) : ex * sd * bw), small); }
@@ -699,30 +700,32 @@ export class Walker {
     // the ankle returns to square before the middle of the swing; the foot is carried by the shin
     const de = mix(h.dorsiEnd, h.runDorsiEnd, run), dt1 = (mix(h.dorsiD + h.dorsiDV * clamp(v - 1.18, -0.8, 0.9), h.runDorsiD, run) + od.dorsi) * D2R, q = clamp(s / de, 0, 1), g2 = q * q, g3 = g2 * q, Td = T * de;
     f.dor = (2 * g3 - 3 * g2 + 1) * f.d0 + (g3 - 2 * g2 + q) * Td * f.d0d * mix(h.dorsiV, h.runDorsiV, run) + (-2 * g3 + 3 * g2) * dt1 + (f.hsT + mix(k1 - u1, f.sig, sm((s - 0.7) / 0.2)) - dt1) * sm((s - 0.70) / 0.30) + h.slapIn * (1 - run) * tl * Math.exp(-tl / h.slapT) * Math.min(1, v);      // the sole is already on its way down when the heel touches
+    if (wo > 0) f.dor = mix(f.dor, mix(f.pit0 ?? f.pitch, f.hsT, sm(s / f.plan[5])) + (f.sig || 0), wo * sm(s / 0.10));
     if (small > 0) f.dor = mix(f.dor, mix(f.pit0 ?? f.pitch, f.hsT + 3 * D2R * bump(s, 2, 1.5), sm(s / 0.55)) + (f.sig || 0), small);
     // heel, ball and toe keep clear of the ground while he carries the foot past
     { const g = this.flat ? 0 : this.ground(f.A[0], f.A[2]), end = 1 - sm((s - 0.74) / 0.24), c = h.clear * sm(s / 0.30) * end; let p = f.dor - (f.sig || 0);
-      if (s > 0.1) { const kp = 0.05, qs = (c - 0.004 + b.ankle + g - f.A[1]) / (b.ball + b.toeLen), pl = qs <= -1 ? -9 : Math.asin(Math.min(qs, 0.48)), z = (pl - p) / kp; if (z > -5 && p > -1.9) { const d = kp * Math.log(1 + Math.exp(Math.min(z, 30))) * sm((p + 1.9) / 0.4) * sm((s - 0.1) / 0.22) * (1 - sm((s - 0.9) / 0.1)); f.dor += d; p += d; } }      // before the toes would touch he lifts them
-      const cp = Math.cos(p), sp = Math.sin(p), y0 = f.A[1] - b.ankle * cp - g, bl = y0 + b.ball * sp, tq = p + (f.toe || 0), low = Math.min(y0 - b.heelBack * sp, bl, bl + b.toeLen * Math.sin(tq)), k = 0.007 - 0.004 * (1 - end), z = (c - low) / k; if (z > -6) f.A[1] += k * Math.log(1 + Math.exp(Math.min(z, 30))) * sm(s / 0.12) * (1 - sm((s - 0.88) / 0.12)); }
+      if (s > 0.1 && wo < 1) { const kp = 0.05, qs = (c - 0.004 + b.ankle + g - f.A[1]) / (b.ball + b.toeLen), pl = qs <= -1 ? -9 : Math.asin(Math.min(qs, 0.48)), z = (pl - p) / kp; if (z > -5 && p > -1.9) { const d = kp * Math.log(1 + Math.exp(Math.min(z, 30))) * sm((p + 1.9) / 0.4) * sm((s - 0.1) / 0.22) * (1 - sm((s - 0.9) / 0.1)) * (1 - wo); f.dor += d; p += d; } }      // before the toes would touch he lifts them
+      const cp = Math.cos(p), sp = Math.sin(p), y0 = f.A[1] - b.ankle * cp - g, bl = y0 + b.ball * sp, tq = p + (f.toe || 0), low = Math.min(y0 - b.heelBack * sp, bl, bl + b.toeLen * Math.sin(tq)), k = 0.007 - 0.004 * (1 - end), z = (c - low) / k; if (z > -6) f.A[1] += k * Math.log(1 + Math.exp(Math.min(z, 30))) * sm(s / 0.12) * (1 - sm((s - 0.88) / 0.12)) * (1 - wo); }
     f.swinging = true; f.yawK = f.yaw + (f.tyaw - f.yaw) * sm(s); f.yawN = f.yawK + f.twist * (1 - sm(s)) + f.s * (h.whipD + od.whip) * D2R * bump(s, 1.8, 5.5) * Math.min(1, this.amp / 0.8); f.sw = s;
   }
   /** the way of a foot over an edge: first up and then forward when it climbs, first forward and then down when it descends; planned as it leaves so that heel and toe clear every edge */
   over(f, s, T, X1, Y1, Z1, hi, w) {
     const L = f.L0, V = f.Lv, b = this.b, h = this.h, up = f.tg >= f.gg - 0.01, o = _p; let q = f.plan;
     if (!q || Math.hypot(q[2] - X1, q[3] - Z1) > 0.05 || Math.abs(q[4] - Y1) > 0.03) {
-      const p0 = f.pit0 ?? f.pitch, old = q; let best = -9, D = 0, C = h.stepClear; q = f.plan = [0, C, X1, Z1, Y1];
-      for (let c = h.stepClear; c < 0.16 && best < 0.014; c += 0.03) for (let d = up ? 0 : 0.10; d < 0.37 && best < 0.014; d += 0.05) {
-        q[0] = d; q[1] = c; let m = 9; for (let t = Math.max(0.06, s); t < 0.97; t += 0.06) {
-          this.overAt(o, q, t, T, L, V, X1, Y1, Z1, up, hi, f); const y = mix(f.gy0 ?? f.tyaw, f.tyaw, sm(t)), p = mix(p0, f.hsT, sm(t / 0.75)), cp = Math.cos(p), sp = Math.sin(p), sx = Math.sin(y), cz = Math.cos(y);
-          for (let k = 0; k < 3; k++) { const a = k === 0 ? -b.heelBack : k === 1 ? b.ball : b.ball + b.toeLen * 0.8, lo = k === 2 ? b.ankle * cp - b.ball * sp - (p > 0 ? b.toeLen * 0.8 * sp : 0) : b.ankle * cp - a * sp, fw = (k === 2 && p < 0 ? b.ball * cp + b.toeLen * 0.8 : a * cp) + b.ankle * sp; const e = o[1] - lo - this.ground(o[0] + sx * fw, o[2] + cz * fw); if (e < m && (t > 0.10 || k === 0)) m = e; }
-        } if (m > best) { best = m; D = d; C = c; } }
-      q[0] = D; q[1] = C; if (!old) f.oc = [new Float64Array(5), new Float64Array(5), new Float64Array(5)];
+      const p0 = f.pit0 ?? f.pitch, old = q; let best = -9, D = 0, C = h.stepClear, U = 0; q = f.plan = [0, C, X1, Z1, Y1, q ? q[5] : 0.75, q ? q[6] : 0];
+      for (let r = q[6]; r < (up ? 6 : 3) && best < 0.012; r++) for (let c = h.stepClear; c < 0.16 && best < 0.012; c += 0.03) for (let d = up ? 0 : 0.10; d < 0.37 && best < 0.012; d += 0.05) {
+        q[0] = d; q[1] = c; q[5] = OVER_T[r]; q[7] = OVER_B[r]; let m = 9; for (let t = Math.max(0.06, s); t < 0.97; t += 0.06) {
+          this.overAt(o, q, t, T, L, V, X1, Y1, Z1, up, hi, f); const y = mix(f.gy0 ?? f.tyaw, f.tyaw, sm(t)), p = mix(p0, f.hsT, sm(t / q[5])), cp = Math.cos(p), sp = Math.sin(p), sx = Math.sin(y), cz = Math.cos(y), tq = p + (f.toe0 || 0) * Math.exp(-t * T / 0.065), jy = b.ball * sp - (b.ankle - b.ballH) * cp, jf = b.ball * cp + (b.ankle - b.ballH) * sp;
+          for (let k = 0; k < 3; k++) { const a = k === 0 ? -b.heelBack : b.ball, lo = k === 2 ? b.ballH * Math.cos(tq) - jy - b.toeLen * Math.sin(tq) : b.ankle * cp - a * sp, fw = k === 2 ? jf + b.toeLen * Math.cos(tq) + b.ballH * Math.sin(tq) : a * cp + b.ankle * sp; const e = o[1] - lo - this.ground(o[0] + sx * fw, o[2] + cz * fw); if (e < m && (t > 0.10 || k === 0)) m = e; }
+        } if (m > best + (r ? 0.004 : 0)) { best = m; D = d; C = c; U = r; } }
+      q[0] = D; q[1] = C; q[6] = U; q[5] = OVER_T[U]; q[7] = OVER_B[U]; if (!old) f.oc = [new Float64Array(5), new Float64Array(5), new Float64Array(5)];
     }
     this.overAt(o, q, s, T, L, V, X1, Y1, Z1, up, hi, f); for (let k = 0; k < 3; k++) f.A[k] = mix(f.A[k], carry(f.oc[k], o[k], this.dt, 0.02, 16), w);
   }
   overAt(o, q, s, T, L, V, X1, Y1, Z1, up, hi, f) {
     const g = s < 0.32 ? s * (1 - s / 0.32) ** 2 * T : 0, d = q[0], z = up ? qui((s - d) / (0.95 - d)) : qui(s / (1.02 - d)), top = f.gg + Math.max(hi, f.tg - f.gg, 0) + this.b.ankle + q[1] * (up ? 1 : 0.55);
-    o[0] = L[0] + V[0] * g + (X1 - L[0]) * z; o[2] = L[2] + V[2] * g + (Z1 - L[2]) * z;
+    const bk = q[7] ? q[7] * bump(s, 0.7, 2.4) : 0, dx = X1 - L[0], dz = Z1 - L[2], dl = bk ? bk / (Math.hypot(dx, dz) || 1) : 0;      // toes close to the riser: first back and up
+    o[0] = L[0] + V[0] * g * (q[7] ? 0.3 : 1) + dx * (z - dl); o[2] = L[2] + V[2] * g * (q[7] ? 0.3 : 1) + dz * (z - dl);
     o[1] = up ? spline3(s, L[1], V[1] * T, 0.56, Math.max(top, L[1] + 0.02), Y1, -0.22 * T) : spline3(s, L[1], V[1] * T * 0.6, 0.30 + d * 0.4, Math.max(top, L[1] - 0.01), Y1, -0.45 * T);
   }
   /** the highest thing between where the foot left and where it goes, above where it left */
@@ -894,6 +897,8 @@ function ankleOf(A, b, h, x, g, z, yaw, pit, f) {
   A[0] = x + Math.sin(yaw) * fw; A[1] = g + y; A[2] = z + Math.cos(yaw) * fw; if (f) f.toe = toe;
 }
 const P0 = (P, i) => P[i];
+/** ways to carry a foot over an edge, tried in this order: how soon it is level again, how far it first goes back */
+const OVER_T = [0.75, 0.52, 0.36, 0.95, 0.75, 0.95], OVER_B = [0, 0, 0, 0.04, 0.07, 0.10];
 
 /** slow noise with memory: damped springs knocked about at random; each channel has spread 1 */
 class Slow {
