@@ -63,8 +63,8 @@ import { mirrorPose } from './body.js';
 const tmp = new Float64Array(NP); export const unlikeM = (A, a, B, b, mir) => { if (!mir) return unlike(A, a * NP, B, b * NP); mirrorPose(B, b * NP, tmp, 0); return unlike(A, a * NP, tmp, 0); };
 // pieces with calm added before and after until the track has what is asked (seconds)
 export function calmed(lib, off, list, main, pre, post, sitting, rnd) { const C = lib.C; let L = [...list]; const get = (p, end) => { const m = C.get(p.src), t = clamp(end ? F60(p.to) - 1 : F60(p.from), 0, m.T - 1); if (!p.mirror) return [m.pose, t]; const o = new Float64Array(NP); mirrorPose(m.pose, t * NP, o, 0); return [o, 0]; };
-  let n = F60(pre); while (n > 12) { const [P, t] = get(L[0], false), c = calm(lib, off, P, t, n, sitting, true, rnd); c.blend = Math.min(.8, (L[0].to - L[0].from) * .8); L.unshift(c); main++; n -= F60(c.to - c.from); }
-  n = F60(post); while (n > 12) { const [P, t] = get(L[L.length - 1], true), c = calm(lib, off, P, t, n, sitting, false, rnd); L[L.length - 1] = { ...L[L.length - 1], blend: .9 }; L.push(c); n -= F60(c.to - c.from); }
+  let n = F60(pre); while (n > 12) { const [P, t] = get(L[0], false), c = calm(lib, off, P, t, n, sitting, true, rnd); c.blend = Math.min(.8, (L[0].to - L[0].from) * .8); if (sitting) c.seat = 1; L.unshift(c); main++; n -= F60(c.to - c.from); }
+  n = F60(post); while (n > 12) { const [P, t] = get(L[L.length - 1], true), c = calm(lib, off, P, t, n, sitting, false, rnd); if (sitting) c.seat = 1; L[L.length - 1] = { ...L[L.length - 1], blend: .9 }; L.push(c); n -= F60(c.to - c.from); }
   return { list: L, main }; }
 export const trim = (tr, a, b) => { const T = b - a, r = { ...tr, T, steps: tr.steps?.map(L => L.map(q => ({ ...q, a: q.a - a, b: q.b - a })).filter(q => q.b > 0 && q.a < T)), pose: tr.pose.slice(a * NP, b * NP), plants: tr.plants.map(L => L.filter(q => q.b >= a && q.a < b).map(q => ({ ...q, a: Math.max(0, q.a - a), b: Math.min(T - 1, q.b - a) }))), _F: null }; r.at = tr.at?.map(x => x - a); r.when = (i, s) => tr.when(i, s) - a; return r; };
 // one arm of a track taken from another track (a calm one): the arm that has nothing to do
