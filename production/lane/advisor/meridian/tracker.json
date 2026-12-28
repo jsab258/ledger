@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-28T17:17+01:00",
+ "updated": "2026-12-28T17:32+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -522,7 +522,7 @@
    "q": "move",
    "start": "2026-12-28T16:46",
    "at": "2026-12-28T16:46",
-   "news": "654 movements stand in it, 336 of them we have nothing for. Your page follows this evening."
+   "news": "730 movements stand in it: 83 are in the game, for 400 we have nothing. A last check runs. The twenty seen most often go to the builders first."
   },
   {
    "where": "pc",
@@ -534,7 +534,7 @@
    "q": "game",
    "start": "2026-12-28T16:46",
    "at": "2026-12-28T17:15",
-   "news": "209 kinds of things, 125 with nobody on them. The twelve heaviest are with you. A fresh pair of eyes goes over it once more until 19:00."
+   "news": "212 kinds of things. The heaviest holes are with you."
   },
   {
    "where": "pc",
