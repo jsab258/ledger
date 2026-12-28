@@ -1,0 +1,63 @@
+"""real.py - puts a recording of a real person onto the grey figure's joints, so that code and recording can be measured and filmed alike.
+   canon(clip) -> dict(off (25,3), P (T,25,3), Q (T,25,4), fps, clip). The ruler and the other half of the blind test; never part of the result."""
+import sys, os, numpy as np
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'ref'))
+from read import read
+NAMES = 'pelvis spine loin chest neck head crown clavL armL foreL handL fingL clavR armR foreR handR fingR thighL shinL footL toeL thighR shinR footR toeR'.split()
+J = {n: i for i, n in enumerate(NAMES)}
+PARENT = [-1, 0, 1, 2, 3, 4, 5, 3, 7, 8, 9, 10, 3, 12, 13, 14, 15, 0, 17, 18, 19, 0, 21, 22, 23]
+def Rx(a): c, s = np.cos(a), np.sin(a); return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
+def Ry(a): c, s = np.cos(a), np.sin(a); return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+def Rz(a): c, s = np.cos(a), np.sin(a); return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
+def quat(R):
+    m = R.reshape(-1, 3, 3); q = np.empty((len(m), 4)); t = m[:, 0, 0] + m[:, 1, 1] + m[:, 2, 2]
+    K = np.stack([1 + m[:, 0, 0] - m[:, 1, 1] - m[:, 2, 2], 1 - m[:, 0, 0] + m[:, 1, 1] - m[:, 2, 2], 1 - m[:, 0, 0] - m[:, 1, 1] + m[:, 2, 2], 1 + t], 1); k = K.argmax(1)
+    for c in range(4):
+        i = np.where(k == c)[0]; n = m[i]; s = np.sqrt(np.maximum(K[i, c], 1e-12)) * 2
+        if c == 3: q[i] = np.stack([(n[:, 2, 1] - n[:, 1, 2]) / s, (n[:, 0, 2] - n[:, 2, 0]) / s, (n[:, 1, 0] - n[:, 0, 1]) / s, s / 4], 1)
+        if c == 0: q[i] = np.stack([s / 4, (n[:, 0, 1] + n[:, 1, 0]) / s, (n[:, 0, 2] + n[:, 2, 0]) / s, (n[:, 2, 1] - n[:, 1, 2]) / s], 1)
+        if c == 1: q[i] = np.stack([(n[:, 0, 1] + n[:, 1, 0]) / s, s / 4, (n[:, 1, 2] + n[:, 2, 1]) / s, (n[:, 0, 2] - n[:, 2, 0]) / s], 1)
+        if c == 2: q[i] = np.stack([(n[:, 0, 2] + n[:, 2, 0]) / s, (n[:, 1, 2] + n[:, 2, 1]) / s, s / 4, (n[:, 1, 0] - n[:, 0, 1]) / s], 1)
+    q /= np.linalg.norm(q, axis=1, keepdims=True); q = q.reshape(R.shape[:-2] + (4,))
+    d = np.sign((q[1:] * q[:-1]).sum(-1)); d[d == 0] = 1; q[1:] *= np.cumprod(d, 0)[..., None]; return q
+def mat(q):
+    x, y, z, w = np.moveaxis(q, -1, 0)
+    return np.stack([1-2*(y*y+z*z), 2*(x*y-z*w), 2*(x*z+y*w), 2*(x*y+z*w), 1-2*(x*x+z*z), 2*(y*z-x*w), 2*(x*z-y*w), 2*(y*z+x*w), 1-2*(x*x+y*y)], -1).reshape(q.shape[:-1] + (3, 3))
+def canon(clip):
+    d = read(clip); N = {n: i for i, n in enumerate(d['names'])}; G = d['turn']; P0 = d['pos']; o = d['offset']; T = len(P0); L = lambda n: np.linalg.norm(o[N[n]])
+    leg = (L('LeftLeg') + L('RightLeg') + L('LeftFoot') + L('RightFoot')) / 2; Ht = leg / 0.487           # his height, from his legs
+    k = Ht / 1.80; off = np.zeros((25, 3)); Q = np.zeros((T, 25, 3, 3)); ank = 0.040 * Ht + 0.012
+    mid = (o[N['LeftUpLeg']] + o[N['RightUpLeg']]) / 2                                                          # the root sits in the middle of the hip joints
+    # legs, hips
+    for s, S, z in (('L', 'Left', 1), ('R', 'Right', -1)):
+        A = Rz(np.radians(20 * z)); off[J['thigh' + s]] = o[N[S + 'UpLeg']] - mid; off[J['shin' + s]] = [0, -L(S + 'Leg'), 0]; off[J['foot' + s]] = [0, -L(S + 'Foot'), 0]; off[J['toe' + s]] = [0, -(ank - 0.022), 0.072 * Ht]
+        Q[:, J['thigh' + s]] = G[:, N[S + 'UpLeg']] @ A; Q[:, J['shin' + s]] = G[:, N[S + 'Leg']] @ A
+        F = G[:, N[S + 'Foot']] @ A; pit = np.degrees(np.arcsin(np.clip(-F[:, 1, 2], -1, 1)))                      # + = toes down
+        an = P0[:, N[S + 'Foot']]; v = np.linalg.norm(np.gradient(an, axis=0), axis=1) * 60; still = v < max(0.25, np.percentile(v, 18)); p0 = np.median(pit[still])
+        Q[:, J['foot' + s]] = F @ Rx(np.radians(-p0))
+        # arms
+        e = np.array([0, 0.87, -0.5]) * z; e /= np.linalg.norm(e); y = np.array([-1.0 * z, 0, 0]); B = np.stack([e, y, np.cross(e, y)], 1)
+        Q[:, J['arm' + s]] = G[:, N[S + 'Arm']] @ B; Q[:, J['fore' + s]] = G[:, N[S + 'ForeArm']] @ B
+        C = Rz(np.radians(90 * z)); Q[:, J['hand' + s]] = G[:, N[S + 'FingerBase']] @ C; Q[:, J['fing' + s]] = Q[:, J['hand' + s]] @ Rz(np.radians(-38.0 * z)) @ Rx(-0.1)
+        off[J['arm' + s]] = o[N[S + 'Arm']]; off[J['fore' + s]] = [0, -L(S + 'ForeArm'), 0]; off[J['hand' + s]] = [0, -max(L(S + 'Hand') + 0.030 * Ht, 0.138 * Ht), 0]; off[J['fing' + s]] = [0, -0.056 * Ht, 0]
+        Q[:, J['clav' + s]] = G[:, N[S + 'Shoulder']]
+    th = 0.085 * Ht                                                                                              # the piece of the chest that got lost when these files were made
+    off[J['spine']] = -mid; off[J['loin']] = o[N['Spine']]; off[J['chest']] = o[N['Spine1']]; nk = o[N['Neck1']]; hd = o[N['Head']]; off[J['neck']] = np.array([0, th, 0]) + nk * 0.45; off[J['clavL']] = [0, th, 0]; off[J['clavR']] = [0, th, 0]
+    off[J['head']] = nk * 0.55 + hd * 0.95; off[J['crown']] = [0, 0.19 * k, 0.01]
+    for a, b in (('pelvis', 'Hips'), ('spine', 'LowerBack'), ('loin', 'Spine'), ('chest', 'Spine1'), ('neck', 'Neck'), ('head', 'Head'), ('crown', 'Head')): Q[:, J[a]] = G[:, N[b]]
+    # toes: flat on the ground while the ball is down and the heel is up
+    P = np.zeros((T, 25, 3)); P[:, 0] = P0[:, 0] + G[:, 0] @ mid
+    def fk(js):
+        for j in js: P[:, j] = P[:, PARENT[j]] + Q[:, PARENT[j]] @ off[j]
+    for s in 'LR': Q[:, J['toe' + s]] = Q[:, J['foot' + s]]
+    fk(range(1, 25)); low = np.minimum(P[:, J['toeL'], 1], P[:, J['toeR'], 1]); P[:, 0, 1] += 0.022 - np.percentile(low, 12); fk(range(1, 25))
+    for s in 'LR':
+        F = Q[:, J['foot' + s]]; pit = np.arcsin(np.clip(-F[:, 1, 2], -1, 1)); h = P[:, J['toe' + s], 1]; near = np.clip((0.065 - h) / 0.035, 0, 1); near = near * near * (3 - 2 * near)
+        t = np.clip(pit, 0, np.radians(42)) * near; Q[:, J['toe' + s]] = np.stack([f @ Rx(-a) for f, a in zip(F, t)])
+    return dict(clip=clip, off=off, P=P, R=Q, Q=quat(Q), fps=60, height=Ht, leg=leg, ankle=ank, heelBack=0.034 * Ht, toeLen=0.040 * Ht)
+if __name__ == '__main__':
+    import json, base64
+    for c in sys.argv[2:]:
+        d = canon(c); np.concatenate([d['P'].reshape(len(d['P']), -1), d['Q'].reshape(len(d['P']), -1)], 1).astype('f4').tofile(os.path.join(sys.argv[1], c + '.bin'))
+        json.dump(dict(clip=c, off=d['off'].ravel().tolist(), **{k: float(d[k]) for k in ('height', 'ankle', 'heelBack', 'toeLen')}, frames=len(d['P'])), open(os.path.join(sys.argv[1], c + '.json'), 'w'))
+        print(c, 'height', round(d['height'], 2), 'frames', len(d['P']))

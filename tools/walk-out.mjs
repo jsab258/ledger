@@ -1,0 +1,4 @@
+// walk-out.mjs out.bin speed seconds [height] [json of how] : the code walks straight on, frames written for the ruler
+import fs from 'fs'; import { makeBody, NJ } from '../src/body.js'; import { Walker } from '../src/walker.js';
+export function straight(v, sec, { height = 1.8, how = {}, sheet = {}, seed = 3, lead = 6, body } = {}) { const w = new Walker(body || makeBody({ height, ...(sheet.body || {}) }), sheet, { seed, how }); const n = sec * 60, A = new Float32Array(n * NJ * 7); for (let i = 0; i < lead * 60; i++) w.step(1 / 60, { vx: 0, vz: v }); for (let i = 0; i < n; i++) { w.step(1 / 60, { vx: 0, vz: v }); A.set(w.P, i * NJ * 7); A.set(w.Q, i * NJ * 7 + NJ * 3); } return A; }
+if (process.argv[1] === new URL(import.meta.url).pathname) { const [, , out, v, sec, h, how] = process.argv; fs.writeFileSync(out, Buffer.from(straight(+v, +sec, { height: +h || 1.8, how: how ? JSON.parse(how) : {} }).buffer)); }
