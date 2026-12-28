@@ -1,0 +1,712 @@
+[
+{
+"clip": "02_01",
+"person": "02",
+"what": "walk",
+"seconds": 2.9,
+"speed": 1.19,
+"top": 1.23,
+"height": 1.49,
+"joints": 38
+},
+{
+"clip": "05_01",
+"person": "05",
+"what": "walk",
+"seconds": 5.0,
+"speed": 0.93,
+"top": 1.03,
+"height": 1.47,
+"joints": 38
+},
+{
+"clip": "06_01",
+"person": "06",
+"what": "walk",
+"seconds": 4.1,
+"speed": 1.05,
+"top": 1.1,
+"height": 1.54,
+"joints": 38
+},
+{
+"clip": "07_01",
+"person": "07",
+"what": "walk",
+"seconds": 2.6,
+"speed": 1.38,
+"top": 1.41,
+"height": 1.47,
+"joints": 38
+},
+{
+"clip": "07_04",
+"person": "07",
+"what": "slow walk",
+"seconds": 3.8,
+"speed": 0.95,
+"top": 1.05,
+"height": 1.47,
+"joints": 38
+},
+{
+"clip": "07_05",
+"person": "07",
+"what": "slow walk",
+"seconds": 4.3,
+"speed": 0.97,
+"top": 1.1,
+"height": 1.48,
+"joints": 38
+},
+{
+"clip": "07_12",
+"person": "07",
+"what": "brisk walk",
+"seconds": 2.2,
+"speed": 1.92,
+"top": 2.02,
+"height": 1.48,
+"joints": 38
+},
+{
+"clip": "08_01",
+"person": "08",
+"what": "walk",
+"seconds": 2.3,
+"speed": 1.59,
+"top": 1.67,
+"height": 1.47,
+"joints": 38
+},
+{
+"clip": "08_04",
+"person": "08",
+"what": "slow walk",
+"seconds": 4.0,
+"speed": 1.06,
+"top": 1.13,
+"height": 1.5,
+"joints": 38
+},
+{
+"clip": "08_11",
+"person": "08",
+"what": "slow walk/stride",
+"seconds": 3.1,
+"speed": 1.24,
+"top": 1.34,
+"height": 1.48,
+"joints": 38
+},
+{
+"clip": "09_01",
+"person": "09",
+"what": "run",
+"seconds": 1.2,
+"speed": 3.62,
+"top": 3.7,
+"height": 1.56,
+"joints": 38
+},
+{
+"clip": "09_05",
+"person": "09",
+"what": "run",
+"seconds": 1.2,
+"speed": 3.49,
+"top": 3.6,
+"height": 1.55,
+"joints": 38
+},
+{
+"clip": "10_04",
+"person": "10",
+"what": "walk",
+"seconds": 4.6,
+"speed": 1.13,
+"top": 1.24,
+"height": 1.56,
+"joints": 38
+},
+{
+"clip": "12_01",
+"person": "12",
+"what": "walk",
+"seconds": 4.4,
+"speed": 0.91,
+"top": 0.96,
+"height": 1.43,
+"joints": 38
+},
+{
+"clip": "13_35",
+"person": "13",
+"what": "climb 3 steps",
+"seconds": 10.0,
+"speed": 0.3,
+"top": 0.56,
+"height": 2.17,
+"joints": 38
+},
+{
+"clip": "14_21",
+"person": "14",
+"what": "climb 3 steps",
+"seconds": 10.2,
+"speed": 0.29,
+"top": 0.42,
+"height": 2.11,
+"joints": 38
+},
+{
+"clip": "15_01",
+"person": "15",
+"what": "walk/wander",
+"seconds": 20.0,
+"speed": 0.89,
+"top": 1.04,
+"height": 1.53,
+"joints": 38
+},
+{
+"clip": "16_08",
+"person": "16",
+"what": "run/jog, sudden stop",
+"seconds": 2.0,
+"speed": 1.45,
+"top": 3.14,
+"height": 1.52,
+"joints": 38
+},
+{
+"clip": "16_15",
+"person": "16",
+"what": "walk",
+"seconds": 3.9,
+"speed": 1.11,
+"top": 1.14,
+"height": 1.51,
+"joints": 38
+},
+{
+"clip": "16_17",
+"person": "16",
+"what": "walk, 90-degree left turn",
+"seconds": 4.3,
+"speed": 0.91,
+"top": 1.04,
+"height": 1.51,
+"joints": 38
+},
+{
+"clip": "16_19",
+"person": "16",
+"what": "walk, 90-degree right turn",
+"seconds": 3.4,
+"speed": 0.88,
+"top": 0.99,
+"height": 1.52,
+"joints": 38
+},
+{
+"clip": "16_32",
+"person": "16",
+"what": "walk",
+"seconds": 4.8,
+"speed": 1.22,
+"top": 1.31,
+"height": 1.5,
+"joints": 38
+},
+{
+"clip": "16_33",
+"person": "16",
+"what": "slow walk, stop",
+"seconds": 2.4,
+"speed": 0.87,
+"top": 1.15,
+"height": 1.5,
+"joints": 38
+},
+{
+"clip": "16_34",
+"person": "16",
+"what": "slow walk, stop",
+"seconds": 2.9,
+"speed": 0.8,
+"top": 1.22,
+"height": 1.5,
+"joints": 38
+},
+{
+"clip": "16_35",
+"person": "16",
+"what": "run/jog",
+"seconds": 1.4,
+"speed": 2.82,
+"top": 2.87,
+"height": 1.54,
+"joints": 38
+},
+{
+"clip": "16_41",
+"person": "16",
+"what": "run/jog, 90-degree left turn",
+"seconds": 1.3,
+"speed": 1.95,
+"top": 2.51,
+"height": 1.51,
+"joints": 38
+},
+{
+"clip": "16_47",
+"person": "16",
+"what": "walk",
+"seconds": 3.5,
+"speed": 1.31,
+"top": 1.35,
+"height": 1.49,
+"joints": 38
+},
+{
+"clip": "16_57",
+"person": "16",
+"what": "run/jog, sudden stop",
+"seconds": 2.2,
+"speed": 1.16,
+"top": 2.78,
+"height": 1.49,
+"joints": 38
+},
+{
+"clip": "26_01",
+"person": "26",
+"what": "walk",
+"seconds": 7.0,
+"speed": 0.73,
+"top": 0.91,
+"height": 1.54,
+"joints": 38
+},
+{
+"clip": "27_01",
+"person": "27",
+"what": "walk",
+"seconds": 8.6,
+"speed": 0.48,
+"top": 0.68,
+"height": 1.61,
+"joints": 38
+},
+{
+"clip": "29_01",
+"person": "29",
+"what": "walk",
+"seconds": 11.0,
+"speed": 0.48,
+"top": 0.73,
+"height": 1.53,
+"joints": 38
+},
+{
+"clip": "32_01",
+"person": "32",
+"what": "walk",
+"seconds": 4.0,
+"speed": 0.73,
+"top": 0.9,
+"height": 1.34,
+"joints": 38
+},
+{
+"clip": "35_01",
+"person": "35",
+"what": "walk",
+"seconds": 3.0,
+"speed": 1.29,
+"top": 1.33,
+"height": 1.52,
+"joints": 38
+},
+{
+"clip": "35_17",
+"person": "35",
+"what": "run/jog",
+"seconds": 1.4,
+"speed": 3.18,
+"top": 3.24,
+"height": 1.55,
+"joints": 38
+},
+{
+"clip": "35_28",
+"person": "35",
+"what": "walk",
+"seconds": 3.5,
+"speed": 1.18,
+"top": 1.22,
+"height": 1.53,
+"joints": 38
+},
+{
+"clip": "36_02",
+"person": "36",
+"what": "walk forward, turn around, walk back",
+"seconds": 20.0,
+"speed": 0.46,
+"top": 0.91,
+"height": 1.55,
+"joints": 38
+},
+{
+"clip": "37_01",
+"person": "37",
+"what": "slow walk",
+"seconds": 4.3,
+"speed": 0.91,
+"top": 0.97,
+"height": 1.42,
+"joints": 38
+},
+{
+"clip": "38_01",
+"person": "38",
+"what": "walk",
+"seconds": 2.9,
+"speed": 1.23,
+"top": 1.35,
+"height": 1.44,
+"joints": 38
+},
+{
+"clip": "38_04",
+"person": "38",
+"what": "walk around, frequent turns, cyclic walk along a line",
+"seconds": 20.0,
+"speed": 1.19,
+"top": 1.4,
+"height": 1.46,
+"joints": 38
+},
+{
+"clip": "39_01",
+"person": "39",
+"what": "walk",
+"seconds": 3.1,
+"speed": 1.49,
+"top": 1.53,
+"height": 1.42,
+"joints": 38
+},
+{
+"clip": "39_11",
+"person": "39",
+"what": "walk forward, turn around, walk back",
+"seconds": 7.5,
+"speed": 0.87,
+"top": 1.17,
+"height": 1.43,
+"joints": 38
+},
+{
+"clip": "43_01",
+"person": "43",
+"what": "walk",
+"seconds": 3.5,
+"speed": 1.32,
+"top": 1.36,
+"height": 1.43,
+"joints": 38
+},
+{
+"clip": "45_01",
+"person": "45",
+"what": "walk",
+"seconds": 3.8,
+"speed": 1.11,
+"top": 1.17,
+"height": 1.54,
+"joints": 38
+},
+{
+"clip": "46_01",
+"person": "46",
+"what": "walk",
+"seconds": 5.1,
+"speed": 0.92,
+"top": 1.09,
+"height": 1.57,
+"joints": 38
+},
+{
+"clip": "47_01",
+"person": "47",
+"what": "walk forward, turn around, walk back",
+"seconds": 11.0,
+"speed": 0.89,
+"top": 1.05,
+"height": 1.54,
+"joints": 38
+},
+{
+"clip": "49_01",
+"person": "49",
+"what": "walk",
+"seconds": 5.4,
+"speed": 0.89,
+"top": 0.98,
+"height": 1.5,
+"joints": 38
+},
+{
+"clip": "55_04",
+"person": "55",
+"what": "walk",
+"seconds": 4.4,
+"speed": 1.08,
+"top": 1.17,
+"height": 1.5,
+"joints": 38
+},
+{
+"clip": "69_01",
+"person": "69",
+"what": "walk forward",
+"seconds": 3.9,
+"speed": 0.91,
+"top": 1.01,
+"height": 1.5,
+"joints": 38
+},
+{
+"clip": "69_06",
+"person": "69",
+"what": "walk and turn (repeated)",
+"seconds": 20.0,
+"speed": 0.71,
+"top": 0.88,
+"height": 1.52,
+"joints": 38
+},
+{
+"clip": "69_13",
+"person": "69",
+"what": "walk, turn in place (repeated)",
+"seconds": 20.0,
+"speed": 0.75,
+"top": 0.86,
+"height": 1.51,
+"joints": 38
+},
+{
+"clip": "69_16",
+"person": "69",
+"what": "turn in place",
+"seconds": 9.4,
+"speed": 0.1,
+"top": 0.26,
+"height": 1.53,
+"joints": 38
+},
+{
+"clip": "69_18",
+"person": "69",
+"what": "turn in place (opposite direction)",
+"seconds": 8.8,
+"speed": 0.1,
+"top": 0.17,
+"height": 1.52,
+"joints": 38
+},
+{
+"clip": "69_20",
+"person": "69",
+"what": "walk forward 90 degree right turn",
+"seconds": 4.6,
+"speed": 0.73,
+"top": 0.92,
+"height": 1.53,
+"joints": 38
+},
+{
+"clip": "69_24",
+"person": "69",
+"what": "walk forward 90 degree left turn",
+"seconds": 3.6,
+"speed": 0.96,
+"top": 1.07,
+"height": 1.51,
+"joints": 38
+},
+{
+"clip": "69_28",
+"person": "69",
+"what": "walk forward 90 degree smooth right turn",
+"seconds": 3.9,
+"speed": 0.87,
+"top": 0.91,
+"height": 1.52,
+"joints": 38
+},
+{
+"clip": "69_31",
+"person": "69",
+"what": "walk forward 90 degree smooth left turn",
+"seconds": 3.1,
+"speed": 0.96,
+"top": 0.99,
+"height": 1.52,
+"joints": 38
+},
+{
+"clip": "77_01",
+"person": "77",
+"what": "looking around",
+"seconds": 9.1,
+"speed": 0.27,
+"top": 0.53,
+"height": 1.44,
+"joints": 38
+},
+{
+"clip": "77_02",
+"person": "77",
+"what": "standing",
+"seconds": 7.8,
+"speed": 0.16,
+"top": 0.29,
+"height": 1.42,
+"joints": 38
+},
+{
+"clip": "82_08",
+"person": "82",
+"what": "stand still; casual walk forward",
+"seconds": 14.2,
+"speed": 0.05,
+"top": 0.95,
+"height": 1.39,
+"joints": 38
+},
+{
+"clip": "82_11",
+"person": "82",
+"what": "normal walk forward",
+"seconds": 5.8,
+"speed": 0.71,
+"top": 0.94,
+"height": 1.39,
+"joints": 38
+},
+{
+"clip": "82_12",
+"person": "82",
+"what": "happy or fast walk forward",
+"seconds": 3.4,
+"speed": 1.39,
+"top": 1.49,
+"height": 1.37,
+"joints": 38
+},
+{
+"clip": "82_14",
+"person": "82",
+"what": "walk forward and slow down",
+"seconds": 7.6,
+"speed": 0.41,
+"top": 1.16,
+"height": 1.39,
+"joints": 38
+},
+{
+"clip": "83_25",
+"person": "83",
+"what": "short step forward and up",
+"seconds": 4.5,
+"speed": 0.14,
+"top": 0.63,
+"height": 1.47,
+"joints": 38
+},
+{
+"clip": "83_27",
+"person": "83",
+"what": "walk forward stepping up stairs",
+"seconds": 8.2,
+"speed": 0.34,
+"top": 0.77,
+"height": 1.68,
+"joints": 38
+},
+{
+"clip": "83_28",
+"person": "83",
+"what": "walk forward stepping up stairs",
+"seconds": 7.8,
+"speed": 0.37,
+"top": 0.75,
+"height": 1.68,
+"joints": 38
+},
+{
+"clip": "83_35",
+"person": "83",
+"what": "walk forward and stepping up stairs",
+"seconds": 8.7,
+"speed": 0.43,
+"top": 0.76,
+"height": 1.81,
+"joints": 38
+},
+{
+"clip": "83_36",
+"person": "83",
+"what": "walk forward turn 90 degrees left walk forward",
+"seconds": 8.8,
+"speed": 0.51,
+"top": 1.05,
+"height": 1.33,
+"joints": 38
+},
+{
+"clip": "86_11",
+"person": "86",
+"what": "walking, stretching, walking and turning",
+"seconds": 20.0,
+"speed": 0.22,
+"top": 0.76,
+"height": 1.58,
+"joints": 38
+},
+{
+"clip": "91_04",
+"person": "91",
+"what": "Walking",
+"seconds": 18.0,
+"speed": 0.99,
+"top": 1.36,
+"height": 1.3,
+"joints": 38
+},
+{
+"clip": "91_10",
+"person": "91",
+"what": "SlowWalk",
+"seconds": 20.0,
+"speed": 0.4,
+"top": 0.65,
+"height": 1.31,
+"joints": 38
+},
+{
+"clip": "91_17",
+"person": "91",
+"what": "QuickWalk",
+"seconds": 12.7,
+"speed": 0.63,
+"top": 1.69,
+"height": 1.31,
+"joints": 38
+}
+]
