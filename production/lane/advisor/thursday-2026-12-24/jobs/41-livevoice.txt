@@ -1,6 +1,6 @@
 model: claude-opus-5-6
 effort: max
-not before: 2026-12-28 13:10
+not before: 2026-12-28 13:02
 
 /goal Experiment with engines, tools and tuning until our people speak live like good actors, without a wait, in the same voice as their recorded lines. Two halves, in this order: FIRST the best voice this PC can make, however slow; only when his ear or two rounds without gain say it is the best, THEN the same voice made fast. It works when all of this holds for Ron, constable Haigh, Ada and Rita: (1) from Enter to the first word heard under 1.5 seconds in the middle, under 2.5 in the slowest tenth, thirty answers, the evening's game open; no gap inside a sentence, two people at once, at most 5 pictures a second lost; (2) recorded and live lines mixed in one talk cannot be told apart more than six times in ten by the ear programs; (3) pace, silences, melody and the weight on words lie within the spread of the real British readers in ..\voices3; accent and likeness no worse than today's recorded lines; every word right; (4) in two evening rounds running the owner picks ours as "sounds like a person" or cannot choose between it and the reader; (5) the times of words and sounds come with the voice, for the lips. Until then go on: round after round. End otherwise only at Friday 1 January, 18:00, or at PRICE: 6 points: then the best stands ready to use, and REPORT.md says what is missing and why. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, write STAND.md, end. Nobody answers; you decide.
 
