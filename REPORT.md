@@ -10,7 +10,7 @@
 | 2 | 17 | 16 (7 and 9) |
 | 3 and 4, not asked for | 20 and 20 | 16 and 16 (8 each) |
 
-In rounds 3 and 4 the judges took everything for real, so I asked the last two: "Exactly ten are made. Which?" They found **six and eight of our ten**; guessing gives five. Seven small mends since then have been measured, but no exam has seen them.
+In rounds 3 and 4 the judges took everything for real, so I asked the last two: "Exactly ten are made. Which?" They found **six and eight of our ten**; guessing gives five. Eight small mends since then have been measured, but no exam has seen them.
 
 **What gives it away.** Our people start and end at rest, their soles stand too still, their hands land too exactly.
 
