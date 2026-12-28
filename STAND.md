@@ -1,4 +1,4 @@
-# STAND: what stands, what is next (saved 20:09 UTC, 8.0 of 9 hours)
+# STAND: what stands, what is next (saved 20:46 UTC, 8.7 of 9 hours)
 
 **Goal:** one row of data -> finished whole-body movement of one or two touching people that strangers take for recorded people.
 
@@ -13,16 +13,33 @@
 | 1 | `0ca12822` | 12 of 20 | 20 of 20 | 10 and 8 of ten | passed by the letter, weakly |
 | 2 | `9319115e` | 17 of 20 | 19 of 20 | 7 and 9 of ten | passed, naming exactly at the mark |
 | 3 (not asked for) | `64a79666` | 20 of 20 | 20 of 20 | 8 and 8 of ten | passed, naming exactly at the mark |
-| 4 (not asked for) | `0664b16d` | being judged | | | | |
+| 4 (not asked for) | `0664b16d` | 20 of 20 | 20 of 20 | 8 and 8 of ten | passed, naming exactly at the mark |
 
 What has to be said beside the numbers:
 - **Round 1.** One judge called all twenty films recorded, which says little; the other saw through eight of our ten. Only our films had things in them, the recordings were shown without. Since then the recordings are shown with what those people really had in their hands (a broom, a case, a box, a seat).
 - **Round 2.** Nobody recognised the knock on a table. The second judge wrote pictures into the maker's working folder by mistake and saw file names there (none of these films), and knew the public library the recordings come from.
 - **Round 3.** Both judges called every film recorded, ours with 79 % certainty on average, the real ones with 77 %. That shows ours look no worse than the recordings; it does not show that a more suspicious eye would miss them. Named wrongly by both: a coat taken off a chair ("a thick book") and somebody seized by the hair ("strokes the head"). Counted as right although imprecise: the slap on the cheek, which both called a punch, because the guard with both fists comes from a boxing recording. Counted strictly it would be seven and seven.
+- **Round 4.** Again both judges called every film recorded, ours with 79 % certainty on average, the real ones with 84 %. A test in which everything is called recorded tells nothing apart any more, so both were asked afterwards: "exactly ten were made, which ones?" They found six and eight of our ten; guessing gives five. **So whoever suspects something still finds us out more often than not.** What they went by: soles that do not move at all, actions that run from rest to rest, hands that land and stay exactly, the idle arm held stiffly while the other carries (mended since), a small box that turns level too fast, a heel that stays up. Named wrongly by both: the throat seized with both hands ("jumps at the other, hands on the shoulders"); by one each: the punch in the belly of a seated person ("an acted scene") and the hand on a knee ("bends down and talks"). Counted as right although loose: "touches or gives something at the knee", and "hits the upper back" for the neck.
+- **After round 4** the machine got seven small mends (hand on the side of the neck, near side of the head, a low blow at a seated person from further off, a small one hauls a tall one half beside, who shifts a foot lifts it, the swinging free arm, a step is finished before a movement breaks off). They are measured, but no exam has seen them.
+- **All judges and all pickers were AI helpers** that look at films as rows of pictures. No human being has judged yet.
 
 **Trials before**, with fresh judges too: money handed over by two people of unlike height was called recorded by both; then eight acts at once 9 of 16 verdicts, ten acts 10 of 20, fourteen acts 12 of 14, every act named rightly.
 
-**MEASURE on the final machine.** An earlier version of this evening: 124 rows at random over all acts, one of them over a limit. The last version is being measured.
+**MEASURE on the final machine** (`tools/measure.mjs`, `tools/breaks.mjs`): 512 rows at random over all acts, new ones, at `a767e1ff`. **509 keep every limit, 3 do not**; samples of the same size earlier in the evening had up to 2 % that did not.
+
+| asked | found |
+|---|---|
+| hand within 5 mm of its thing | all rows, worst 4.1 mm |
+| no body inside another | 2 rows over 1 cm (29 mm: the neck of a much taller person seized from the front; 11 mm: a hand on a seated chest). 21 more lie between 5 and 10 mm; I let that pass as touching, because the bodies are measured as plain round shapes |
+| planted feet slide under 1 cm | all rows, 95 of 100 under 8.7 mm |
+| every joint inside the spread of real people | all rows. The limit is the furthest that anybody in the recordings turned that joint |
+| in a pull hips and feet begin before the hand gives way | all pulls and all tugs of war |
+| row to movement under 2 s | half within .13 s, nine of ten within .5 s, longest 1.6 s (on this computer; a phone is slower) |
+| playing under .3 thousandths of a second a person | .0008 |
+| can be broken off at any moment | 592 breaks at random moments: no jerk into walking (296) or sitting (22), 2 of 274 into standing, both two or three pictures before the break; no foot slid more than 1 cm. A break is worked out in .011 s on average, .115 s at the longest |
+| furniture (my own addition) | 1 row: a case goes 66 mm through the edge of a shelf (limit 4 cm) |
+
+A yardstick of my own that is **not** kept: in 183 of the 512 rows some joint changes its speed about a tenth harder than 999 of 1000 pictures of real people do. Most of it is in leading away, striking, pushing and taking.
 
 **The page** (`index.html`, `page/`): pick act, people, thing, place, will and strength; the machine makes the movement in the browser; one button shows the nearest real recording, one breaks the movement off. `node tools/serve.mjs` shows it here.
 
@@ -42,9 +59,10 @@ Pieces of real recordings are the backbone (`book.js` says which second of which
 - **Eyes and fingers.** People look down at a thing and up again; fingers open only just before the touch.
 
 ## Next
-1. Faults left, worst first: big two-handed things (a sack) taken by or from somebody small or seated; a throat seized with both hands from the front by somebody much smaller; the striker's guard, which comes from boxing and turns a slap into a punch; the free arm that hardly swings while the other carries; legs crossed for a moment when turning away with something in hand.
-2. Our own people: the table of joints and their true limb lengths (METHOD.md, "Our people"). Not begun, the game was not here.
-3. Smaller files: 16-bit turns at 30 pictures a second would bring 9 MB down to about 3.
+1. Faults left, worst first: big two-handed things (a sack) taken by or from somebody small or seated; a throat seized with both hands from the front by somebody much smaller; the striker's guard, which comes from boxing and turns a slap into a punch; somebody helped up from the ground by the hand; small things that snap level just before they are put down; a heel that stays up at the end; the forearm on the way to a high shelf in small people.
+2. What gives everything away together: movements run from rest to rest, soles stand too still, hands land too exactly. Start and end the movement in the middle of something else (a glance, a shifted weight, a half step) before the next exam, and let a human being judge.
+3. Our own people: the table of joints and their true limb lengths (METHOD.md, "Our people"). Not begun, the game was not here.
+4. Smaller files: 16-bit turns at 30 pictures a second would bring 11 MB down to about 4.
 
 ## Commands
 ```
