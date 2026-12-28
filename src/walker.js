@@ -31,7 +31,7 @@ export const HOW = {
   kneeSwingD: 56.6, kneeSwingRunD: 121, runFoldAt: 0.531, runThighA: 0.448, runThighBD: 16.8, foldAt: 0.258, openAt: 0.677, kneeEndD: 6.95, kneeEndV: 1.2, thighA: 0.749, thighAV: -0.148, thighBD: -5.31, bumpA: 2.0, bumpB: 3.6, dorsiD: 2.8, dorsiEnd: 0.418, dorsiV: 0.101, land: 0.62, whipD: 7, heelInD: -5, fwdRun: 0.013, fwdRunPh: 0.38, fwdM: 0.0045, fwdPh: 0.55,
   // height; the hip joints sit this much ahead of the middle of his weight
   hipStand: -0.012, hipAhead: 0.0471,
-  kneeApexD: 10.2, kneeLandD: 11.9, apex: 0.241, apexV: 0.00512, up4: 0.0303, landR: -0.08, runLandD: 29.4, runRise: 0.0259, runSoft: 0.768, runMid: 0.192, runMidV: 0.008, runOffPow: 0.737, runOffD: 19.2, runHip: -0.0313, runLean: 6.5,
+  kneeApexD: 10.2, kneeLandD: 11.9, apex: 0.241, apexV: 0.00512, up4: 0.0303, landR: -0.08, runLandD: 29.4, runRise: 0.0259, runSoft: 0.768, runMid: 0.192, runMidV: 0.008, runOffPow: 0.737, runOffD: 19.2, runSway: -0.014, runKneeOut: 0.30, runHip: -0.0313, runLean: 6.5,
   // pelvis
   pYawD: 5.6, pYawV: 0.4, pRollD: 3.6, pPitchD: 0.9, pYawPh: 0.0, pRollPh: 0.08, pRoll3: 0.38, pPitchPh: -0.04,
   // chest
@@ -432,7 +432,7 @@ export class Walker {
     const b = this.b, h = this.h, P = this.P, Q = this.Q, th = this.th, run = this.run, e = sm(this.eng);
     const pel = this.pel, qp = _q0; ypr(qp, th + pel[0], pel[1], pel[2] + this.jolt * 0.004);
     // the pelvis carries the trunk: when the chest goes forward the hips go back
-    const back = this.backNow = 0.17 * Math.sin(this.tr[1]) * mix(1, 0.6, run), side = 0.10 * Math.sin(-this.tr[2]), sx = Math.sin(th), cz = Math.cos(th);
+    const back = this.backNow = 0.17 * Math.sin(this.tr[1]) * mix(1, 0.6, run), side = 0.10 * Math.sin(-this.tr[2]) + run * e * h.runSway * Math.sin(TAU * (this.ph + 0.04)), sx = Math.sin(th), cz = Math.cos(th);
     const ha = this.hipA(this.amp); let cx = this.cx - sx * (back - ha) - cz * side, czz = this.cz - cz * (back - ha) + sx * side;
     const fw = this.surge(this.ph) * e; cx += sx * fw; czz += cz * fw;
     // mid-hip point, then the origin of the pelvis above it
@@ -558,7 +558,7 @@ export class Walker {
     let dx = A[0] - hx, dy = A[1] - hy, dz = A[2] - hz, d = Math.hypot(dx, dy, dz); const m = (a + c) * 0.9999; if (d > m) { const k = m / d; A[0] = hx + dx * k; A[1] = hy + dy * k; A[2] = hz + dz * k; dx *= k; dy *= k; dz *= k; d = m; }
     dx /= d; dy /= d; dz /= d;
     // the knee points between the way the pelvis faces and the way the foot points
-    const fy = f.down ? f.yaw + (f.twist || 0) : f.yawN, ky = this.th + this.pel[0] * 0.4 + 0.62 * clamp(fy - this.th, -1.3, 1.3), kx = Math.sin(ky), kz = Math.cos(ky);
+    const fy = f.down ? f.yaw + (f.twist || 0) : f.yawN, ky = this.th + this.pel[0] * 0.4 + 0.62 * clamp(fy - this.th, -1.3, 1.3) + (f.down ? 0 : f.s * this.run * this.h.runKneeOut * bump(f.sw || 0, 2, 2)), kx = Math.sin(ky), kz = Math.cos(ky);
     let q = kx * dx + kz * dz, nx = kx - dx * q, ny = -dy * q, nz = kz - dz * q, nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
     const p = (a * a - c * c + d * d) / (2 * d), e = Math.sqrt(Math.max(a * a - p * p, 0));
     const Kx = hx + dx * p + nx * e, Ky = hy + dy * p + ny * e, Kz = hz + dz * p + nz * e;
