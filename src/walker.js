@@ -74,9 +74,10 @@ function person(s) {
   return o;
 }
 /** the same as pairs (cosine part, sine part), with the person's handwriting added */
+const LOSS = { pRol: 1.18, pYaw: 0.93 };      // what the legs swallow of the hips' tilt on the way, and what they add to their turn
 function writeBeats(own, gauss, size, pen) {
   const o = {}; for (const d of DOF) { const B = BEAT[d], pair = r => { const a = new Float64Array(10); r.forEach((x, i) => { if (x) { a[2 * i] = x[0] * D2R * Math.cos(x[1] * D2R); a[2 * i + 1] = -x[0] * D2R * Math.sin(x[1] * D2R); } }); return a; };
-    const q = { s: pair(B.slow), b: pair(B.brisk), r: pair(B.run), now: 0 }; for (let i = 0; i < 5; i++) { const x = own * 0.7 * B.own[i] * D2R * gauss(), y = own * 0.7 * B.own[i] * D2R * gauss(); for (const k of 'sbr') { q[k][2 * i] += x; q[k][2 * i + 1] += y; } if (pen && pen[d]) for (const k of 'sb') { q[k][2 * i] += pen[d][2 * i] * D2R; q[k][2 * i + 1] += pen[d][2 * i + 1] * D2R; } } if (size && size[d] != null) for (const k of 'sbr') for (let i = 0; i < 10; i++) q[k][i] *= size[d]; o[d] = q; } return o;
+    const q = { s: pair(B.slow), b: pair(B.brisk), r: pair(B.run), now: 0 }; for (let i = 0; i < 5; i++) { const x = own * 0.7 * B.own[i] * D2R * gauss(), y = own * 0.7 * B.own[i] * D2R * gauss(); for (const k of 'sbr') { q[k][2 * i] += x; q[k][2 * i + 1] += y; } if (pen && pen[d]) for (const k of 'sb') { q[k][2 * i] += pen[d][2 * i] * D2R; q[k][2 * i + 1] += pen[d][2 * i + 1] * D2R; } } const z = (size && size[d] != null ? size[d] : 1); for (const k of 'sbr') for (let i = 0; i < 10; i++) q[k][i] *= z * (k === 'r' ? 1 : LOSS[d] ?? 1); o[d] = q; } return o;
 }
 
 export class Walker {
