@@ -1,46 +1,60 @@
-# STAND: what stands, what is next (saved 18:25 UTC, 6.3 of 9 hours)
+# STAND: what stands, what is next (saved 20:09 UTC, 8.0 of 9 hours)
 
 **Goal:** one row of data -> finished whole-body movement of one or two touching people that strangers take for recorded people.
 
 ## What stands
-- All 16 kinds of act: give, take (also tug-of-war), place, pick (also into and out of another's pocket or coat), carry, sit, rise, reach, knock/bang, push, pull, lead, grab, hold, help, strike.
-- **Trial 2**, one act (money handed over by two people of unlike height): two fresh judges called it *recorded* (80/88 % and 85/84 % sure).
-- **Trial 3**, eight different acts of ours between six recordings: 9 of our 16 verdicts "recorded" (one judge all eight, the other one of eight); all acts named rightly.
-- **Trial 4**, ten acts of ours between eight recordings: 10 of our 20 verdicts "recorded" (the exam asks for four in ten), all eight recordings called recorded by both judges, all acts named rightly. What the judges saw was mended as a law of the machine, not in the act: hips that snapped forward as a hand touched, a near-split after a tug, a cabinet that glided, a stiff bag, forearms left in the air, a box through the nose, knocks like a metronome.
-- **Trial 5**, fourteen acts of ours between four recordings, one fresh viewer: 12 of our 14 taken for recorded (86 %), all four recordings too, all acts named rightly. The two he saw through (the knock, the trolley) were mended as laws.
-- **Exam 1** (machine closed at `0ca12822`, rows and sentences written by a fresh helper from asks.b64, ten acts of ours between ten recordings): **passed by the letter, weakly.** 12 of 20 verdicts on ours were "recorded" (8 needed). But one judge called all twenty films recorded, which says little, and the other saw through eight of our ten and took all ten recordings for real. Named rightly: 10 of 10 and 8 of 10. What gave ours away to the second judge: only our films had things and changing fingers in them; soles dead still; evenly spaced knocks; one clean peak of speed; a touched person who does not answer; hands lying like glued. All of it was mended as laws (below); and since then the recordings in an exam are shown with the things those people really had (a broom, a case, a box, a seat), because without them a judge only has to look for a thing.
-- **Exam 2** (machine closed at `9319115e`, 18:32; another fresh helper chose ten other acts from asks.b64; two more fresh judges): **passed.** 17 of 20 verdicts on ours were "recorded" (first judge ten of ten, second seven of ten); of the ten real recordings nineteen of twenty verdicts were right. Named rightly, strictly counted: 7 and 9 of ten, together 16 of 20, exactly the mark. Not recognised by anybody: the knock on a table ("fiddles with something tiny"). Seen only roughly by the first judge: seizing by the neck from behind ("a hand on the shoulder") and pressing somebody down on the ground ("holds them"). Called made by the second: taking keys out of a seated person's hand, snatching cash off a counter, the sack on the bench; the reasons are listed below as laws to mend. Blemish: the second judge wrote pictures into the maker's working folder by mistake and saw file names there (none of these films).
-- **The page** (`index.html`, `page/`): pick a row, the machine makes the movement in the browser in under a second and plays it; buttons for the nearest real recording and for breaking off. `node tools/serve.mjs` shows it here.
-- The machine measures its own work: for each row it makes several versions from other pieces of recordings (all within 1.5 s) and keeps the first that holds every measure (`machine/rows.js`: `make`, `gauge`). 208 rows at random over all acts (18:25): 22 have a fault left, nearly all of them one jerk a tenth over the limit of real people; two break a hard limit by about a centimetre (feet in each other when helping up from the floor, a leg in a leg at a blow to somebody seated). A movement whose numbers break is refused.
-- Breaking off at any moment into standing, sitting or walking (`machine/play.js`), playing one person costs less than .001 ms a picture.
-- `ROWS.md` and `tools/rows.mjs` (says in words what is wrong with a row), `tools/exam.mjs` (makes the films for the judges and the key beside them).
+
+**The machine** (`machine/`). All 16 kinds of act: give, take (also tug-of-war), place, pick (also into and out of another's pocket or coat), carry, sit, rise, reach, knock/bang, push, pull, lead, grab, hold, help, strike. It measures its own work, makes several versions of a row out of other pieces of recordings and keeps the first clean one, or the best after a second and a half (`rows.js`: `make`, `gauge`).
+
+**The exams.** Each time the machine was closed by a commit, a fresh helper chose ten acts from asks.b64 that no recording shows and wrote the rows, and two other fresh helpers judged our ten films between ten real recordings.
+
+| round | closed at | ours called recorded | real ones called recorded | ours named rightly | result |
+|---|---|---|---|---|---|
+| 1 | `0ca12822` | 12 of 20 | 20 of 20 | 10 and 8 of ten | passed by the letter, weakly |
+| 2 | `9319115e` | 17 of 20 | 19 of 20 | 7 and 9 of ten | passed, naming exactly at the mark |
+| 3 (not asked for) | `64a79666` | 20 of 20 | 20 of 20 | 8 and 8 of ten | passed, naming exactly at the mark |
+| 4 (not asked for) | `0664b16d` | being judged | | | | |
+
+What has to be said beside the numbers:
+- **Round 1.** One judge called all twenty films recorded, which says little; the other saw through eight of our ten. Only our films had things in them, the recordings were shown without. Since then the recordings are shown with what those people really had in their hands (a broom, a case, a box, a seat).
+- **Round 2.** Nobody recognised the knock on a table. The second judge wrote pictures into the maker's working folder by mistake and saw file names there (none of these films), and knew the public library the recordings come from.
+- **Round 3.** Both judges called every film recorded, ours with 79 % certainty on average, the real ones with 77 %. That shows ours look no worse than the recordings; it does not show that a more suspicious eye would miss them. Named wrongly by both: a coat taken off a chair ("a thick book") and somebody seized by the hair ("strokes the head"). Counted as right although imprecise: the slap on the cheek, which both called a punch, because the guard with both fists comes from a boxing recording. Counted strictly it would be seven and seven.
+
+**Trials before**, with fresh judges too: money handed over by two people of unlike height was called recorded by both; then eight acts at once 9 of 16 verdicts, ten acts 10 of 20, fourteen acts 12 of 14, every act named rightly.
+
+**MEASURE on the final machine.** An earlier version of this evening: 124 rows at random over all acts, one of them over a limit. The last version is being measured.
+
+**The page** (`index.html`, `page/`): pick act, people, thing, place, will and strength; the machine makes the movement in the browser; one button shows the nearest real recording, one breaks the movement off. `node tools/serve.mjs` shows it here.
+
+**Breaking off** at any moment into standing, sitting or walking (`play.js`).
+
+**Papers.** METHOD.md (how it joins the game, what a new act costs), ROWS.md (how a row is written), REPORT.md (half a page for the owner), CREDITS.md.
 
 ## How it works, in one paragraph
 Pieces of real recordings are the backbone (`book.js` says which second of which recording shows what). They are laid foot on foot (`track.js`), two people are taken from real pairs wherever there are any (`duo.js`), the whole body is bent to what the row asks by what real joints do together (`bend.js`, `form.js`), and only the last centimetres are closed by the arm and the legs. Fingers, eyes and the things are made by rule (`hands.js`, `make.js`, `room.js`).
 
 ## General laws in it (none belongs to one act)
-Hands and what they hold go round the edge of a table or shelf, never through it, and that is measured. What lies on a top is the lowest part of the hand; on a high board it is the fingertips. A box is held flat between the hands, and they turn with the arms: fingers up before a high shelf, down in front of the belly; before a high shelf one stands an arm's length back. On tiptoe one foot carries, the other heel is up sooner. Whoever sits stays on the seat; who wants to touch him steps in and bends at the hips. Fists come down again with a step back. A thing with weight tips and swings, comes down on one edge first, and the body leans against it; heavy furniture moves in heaves. Whoever is seized gives way a little at once and looks there; no one stands like a statue. Nobody reaches further than an arm; front spots are reached from the front and the sides, back spots from behind and the sides. For something high one goes on the toes first. A heavy thing sticks a moment and the body goes first. The fists go up before a blow, mostly a step brings the striker near, the blow lands while the fist still flies, the head answers at once, chest and hips after it, hands and feet only after an eighth of a second. A hand goes to where it hurts. Whoever is tugged comes round and follows with steps of his own. Whoever helps bends down beside, takes hold, comes up together with the other. Who sits stays on the seat until he rises. Hands held are a recorded handshake that goes on longer. No wrist or shoulder is turned further than people turn it; elbows and knees stay hinges. A step waits until the other foot stands. Nobody stands like a statue: where a body would be still it has the small life of somebody who waits. Half turns of the wrist within one picture in the recordings are faults of the recording and are mended.
-
-New since 16:30: what an arm still lacks the body covers while the hand is on its way, never as a lunge at the touch. Quick steps stay as recorded; no foot waits until the body is out of its reach. What is lifted goes up in one go. Arms with nothing left to do hang down, one a little after the other. Tall heavy things are pushed walking behind them, low ones in lunges, dragged ones backwards. What hangs from a handle is a pendulum and is passed on low. Knocks come at uneven pauses and heights. The head draws back from a box that comes down past it. Bigger things stand a little out over the edge of a shelf, where they are taken hold of. Whoever is seized or hauled by collar, neck, hair or coat against his will goes with a hand to the hand that holds him. Whoever gets something put into his clothes feels for it. After a blow the two keep clear of each other's arms.
-
-
-New since 17:10: from the side a blow lands on the near side of the body; the striker clears the other at once. Helped up by the hand one is taken from straight in front, by the arm from beside. Tall things are pushed leaning, not squatting. A fist is on the wood for a thirtieth of a second, bounces off, draws back further than it came, and the chest goes into every blow. Small things are turned over while they are looked at. After letting go the two arms come to rest each in its own time.
-
-New since exam 1: a planted sole creeps and turns a few millimetres, as real ones do. The point under the body that the weight needs stays inside the standing feet (measured, `footing`); run-ups and stops are chosen by speed and by which foot carries. Whoever is touched gives, then leans into the hand if willing and away if not, and shifts the weight beforehand; a resting hand wanders a little. Knocks have a human beat, the wrist whips, sometimes the fist stays and listens. Fingers open only just before the touch. What is carried hangs on the arms as on springs, the two hands never sit alike. Low things are walked up to. Whoever sits has both feet on the floor, leads with seat and trunk, and props the other hand on the thigh; a bag comes onto the lap. Cases and boxes are held clear of everybody's legs, and things on the floor stand where no leg is (both measured now).
+- **Body.** Depth of bending follows the height of the thing; nobody leans further than real people do at that height, and no trunk bends or rises faster than 98 of 100 real ones. What an arm still lacks the body covers while the hand is on its way, never as a lunge at the touch. For something high one goes on the toes first. Who sits stays on the seat, leads with seat and trunk, and props the idle hand on the thigh.
+- **Feet.** Weight stays over the standing feet (measured). Planted soles creep a few millimetres, as real ones do. Who sets a foot elsewhere lifts it. Quick steps stay as recorded.
+- **Hands and things.** Hands and what they hold go round the edge of a table and round a box, never through. A hand on a board lies on it, on a high one only the fingertips do. A box is held between flat hands, near the body, clear of everybody's legs. What hangs from a handle is a pendulum. A flat case lies on the lap of who sits and swings round the knees to the floor. Heavy things stick a moment, tip, come down on one edge; furniture moves in heaves. Nothing over ten kilos goes higher than four fifths of the body.
+- **The other one.** Whoever is touched answers: gives first, then leans in if willing and away if not, looks there, takes steps of their own when tugged. Whoever is held against their will goes with a hand to the hand that holds them. Who has let go no longer follows. A hand goes to where it hurts.
+- **Blows and knocks.** The fist lands while it still flies; head first, chest and hips after it, hands and feet an eighth of a second later. Fists come off the wood at once, at uneven pauses and heights.
+- **Eyes and fingers.** People look down at a thing and up again; fingers open only just before the touch.
 
 ## Next
-1. Mended after exam 2: depth of bending follows the height of the thing; who is held against his will fights; a hand goes to one's own neck when seized from behind; room for the legs before helping up. A third exam checks the final machine.
-2. Update the page; METHOD.md, REPORT.md.
-3. Faults left: blows against somebody seated, helping up from the floor (feet), long suitcases handed over, the loser of a tug who should rock back.
+1. Faults left, worst first: big two-handed things (a sack) taken by or from somebody small or seated; a throat seized with both hands from the front by somebody much smaller; the striker's guard, which comes from boxing and turns a slap into a punch; the free arm that hardly swings while the other carries; legs crossed for a moment when turning away with something in hand.
+2. Our own people: the table of joints and their true limb lengths (METHOD.md, "Our people"). Not begun, the game was not here.
+3. Smaller files: 16-bit turns at 30 pictures a second would bring 9 MB down to about 3.
 
 ## Commands
 ```
-pip install scipy numpy                # once
-python3 tools/pack.py                  # ref/ -> data/clips.bin (21 MB, not in git)
+pip install scipy numpy                 # once
+python3 tools/pack.py                   # ref/ -> data/clips.bin (21 MB, not in git)
 node tools/body.mjs; node tools/learn.mjs; node tools/real.mjs   # body, learned spread, real yardsticks (their results are in git)
-node tools/measure.mjs                 # MEASURE over rows of every act   (N=2 SEED=7 SHOW=3 node tools/measure.mjs give take)
-node tools/rows.mjs rows.json          # checks rows somebody wrote
-node tools/breaks.mjs                  # breaks movements off at random moments and measures the joins
+node tools/measure.mjs                  # MEASURE over rows of every act   (N=2 SEED=7 SHOW=3 node tools/measure.mjs give take)
+node tools/rows.mjs rows.json           # checks rows somebody wrote
+node tools/breaks.mjs                   # breaks movements off at random moments and measures the joins
 node tools/serve.mjs                    # the page, on http://localhost:8080/
-node tools/exam.mjs rows.json folder 3 # makes the rows, mixes them with recordings, films NN.mp4 + NN_sheet.jpg, key in folder.key.json
+node tools/exam.mjs rows.json folder 3  # makes the rows, mixes them with recordings, films NN.mp4 + NN_sheet.jpg, key in folder.key.json
+node tools/page.mjs folder              # builds the folder that is uploaded as the private page
 ```

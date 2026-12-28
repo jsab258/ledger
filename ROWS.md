@@ -47,8 +47,8 @@ One row of data makes one finished movement of one person, or of two people who 
 | `take` | `whom`, `thing` | takes the thing out of the other's hand; `will` below -0.3: the other does not let go, they tug at it until it is torn away (both standing) |
 | `place` | `whom`, small `thing`, `to` = pocket, back pocket, coat | slips the thing into the other's pocket or coat |
 | `pick` | `whom`, small `thing`, `from` = pocket, back pocket, coat | takes the thing out of the other's pocket or coat; from the back pocket it is stolen |
-| `push` | `whom`, `to` = chest, shoulder, shoulder front, back, belly | shoves the other with both hands; he staggers |
-| `pull` | `whom`, `from` = hand, wrist, forearm, elbow, arm, collar, shoulder | drags the other along by it; `will` below 0: he resists |
+| `push` | `whom`, `to` = chest, shoulder, shoulder front, back, belly | shoves the other with both hands, who staggers |
+| `pull` | `whom`, `from` = hand, wrist, forearm, elbow, arm, collar, shoulder | drags the other along by it; `will` below 0: the other resists |
 | `lead` | `whom`, `from` = hand, wrist, forearm, elbow, arm | walks off and takes the other along by it |
 | `grab` | `whom`, `to` = hand, wrist, forearm, elbow, arm, shoulder, collar, neck, throat, hair, back | seizes the other there; who.hand `both`: with both hands |
 | `hold` | `whom`, `to` = shoulder, arm, back, hand, cheek, neck, chest, knee | lays a hand there and leaves it: to comfort, to calm, to hold somebody back |
@@ -73,7 +73,7 @@ Put them into a file as a JSON list, `[ {…}, {…} ]`, and run
 node tools/rows.mjs myrows.json
 ```
 
-It says for every row whether it can be made and, if not, in words what is wrong and what would be possible instead. A row whose words are right can still be refused when it asks for something a body cannot do (a small person and a heavy box on the high shelf).
+It says for every row whether it can be made and, if not, in words what is wrong and what would be possible instead. A row whose words are right can still be refused when it asks for something a body cannot do (a small person and a heavy box on the high shelf; nothing over ten kilos goes higher than four fifths of the person's height).
 
 ## Good to know
 
