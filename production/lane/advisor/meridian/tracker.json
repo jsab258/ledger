@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-28T09:21+01:00",
+ "updated": "2026-12-28T13:12+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -214,18 +214,19 @@
   },
   {
    "where": "pc",
-   "state": "waiting",
+   "state": "running",
    "steps": [],
    "name": "Test runs, so that nothing breaks",
    "what": "Kept drives and views that every change is held against, so that nothing old breaks unseen.",
    "wait": "until 18:00 it needs the PC alone",
    "fit": "First: everything after it is held against these runs.",
    "q": "speed",
-   "start": "2026-12-28T13:10"
+   "start": "2026-12-28T13:10",
+   "at": "2026-12-28T13:02"
   },
   {
    "where": "pc",
-   "state": "waiting",
+   "state": "running",
    "steps": [],
    "name": "Live voices",
    "what": "First the best voice your PC can make, then fast. A two minute page for your ear, the first one this evening.",
@@ -233,7 +234,8 @@
    "fit": "Runs beside the others, because it needs no game window.",
    "q": "speak",
    "start": "2026-12-28T13:10",
-   "news": "You, on the 24 lines: all pretty flat, and Ron's boss sounds like any other word. So it starts with Ron alone, before the other three."
+   "news": "You, on the 24 lines: all pretty flat, and Ron's boss sounds like any other word. So it starts with Ron alone, before the other three.",
+   "at": "2026-12-28T13:02"
   },
   {
    "where": "pc",
@@ -260,35 +262,38 @@
   },
   {
    "where": "pc",
-   "state": "waiting",
+   "state": "running",
    "steps": [],
    "name": "Stress test with sixty people",
    "what": "The whole quarter with sixty people for an hour, by day and in rain. Also: how fast the man of code from X runs on your card.",
-   "wait": "through the night, it needs the PC alone",
+   "wait": "prepares now, measures from 23:00 through the night",
    "fit": "Its numbers say how fine people, clothes and rooms may be.",
    "q": "speed",
-   "start": "2026-12-28T23:00"
+   "start": "2026-12-28T23:00",
+   "at": "2026-12-28T13:02"
   },
   {
    "where": "main",
-   "state": "waiting",
+   "state": "running",
    "steps": [],
    "name": "Movement written as code",
    "what": "Your idea: Opus writes a person's movement as formulas, without any recording, sixteen hours with one goal. Fresh judges must take it for a real recording at least four times in ten.",
-   "wait": "on your main account, starts by itself, until Tuesday early morning",
+   "wait": "on your main account, until about 05:00 on Tuesday",
    "q": "move",
-   "start": "2026-12-28T13:20"
+   "start": "2026-12-28T13:20",
+   "at": "2026-12-28T13:03"
   },
   {
    "where": "main",
-   "state": "waiting",
+   "state": "running",
    "steps": [],
    "name": "A machine for movements",
    "what": "It learns from recordings of two real people and then makes any movement from one line: who, whom, what thing, where, how willingly. Nine hours. The exam: ten acts nobody has recorded, picked from your questions.",
    "fit": "Takes the place of the stopped hands. Shows whether the player can do what he wants and it still looks right.",
-   "wait": "on your main account, starts by itself",
+   "wait": "on your main account, until about 22:00",
    "q": "move",
-   "start": "2026-12-28T13:25"
+   "start": "2026-12-28T13:25",
+   "at": "2026-12-28T13:05"
   },
   {
    "where": "pc",
