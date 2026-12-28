@@ -40,6 +40,20 @@ def soft(x, s=0.8):
     """the light smoothing every motion studio gives its recordings: nothing below 5 beats a second is touched, what is faster than 10 is trembling of the markers"""
     if len(x) < 9: return x
     k = np.exp(-0.5 * (np.arange(-4, 5) / s) ** 2); k /= k.sum(); y = np.concatenate([2 * x[:1] - x[4:0:-1], x, 2 * x[-1:] - x[-2:-6:-1]]); return sum(w * y[i:len(y) - 8 + i] for i, w in enumerate(k))
+def calm(x, lim):
+    """where a limb would turn its movement by more than lim degrees from one picture to the next (no muscle does that: it is the measuring), the curve is drawn softer for a tenth of a second"""
+    T = len(x)
+    if T < 20: return x
+    m = x.reshape(-1, 3, 3)
+    for i0, i1, d in ((0, 8, 1), (T - 1, T - 9, -1)):                                                            # the first and last two pictures follow from the next six
+        i = np.arange(i0 + 2 * d, i1, d); t = np.abs(i - i0); q = np.polyfit(t, x[i], 2); g = [q[2], q[0] + q[1] + q[2]]
+        if max(np.linalg.norm(x[i0 + k * d] - g[k]) for k in (0, 1)) * 40.5 > 1.5 * lim: x = x.copy(); x[i0], x[i0 + d] = g
+    d = np.einsum('tij,tik->tjk', m[:-1], m[1:]); w = np.stack([d[:, 2, 1] - d[:, 1, 2], d[:, 0, 2] - d[:, 2, 0], d[:, 1, 0] - d[:, 0, 1]], 1) / 2 * 57.3
+    a = np.zeros(T); a[1:-1] = np.linalg.norm(np.diff(w, axis=0), axis=1); a[0], a[-1] = a[1], a[-2]; u = np.clip((a - lim * 0.6) / (lim * 0.8), 0, 1)
+    u = np.max([np.roll(np.pad(u, 4), j)[4:-4] for j in range(-4, 5)], axis=0); u = np.convolve(np.pad(u, 3, mode='edge'), np.ones(7) / 7, 'valid')[:, None]
+    k = np.exp(-0.5 * (np.arange(-7, 8) / 2.6) ** 2); k /= k.sum(); y = np.concatenate([2 * x[:1] - x[7:0:-1], x, 2 * x[-1:] - x[-2:-9:-1]]); return x + u * (sum(w0 * y[i:len(y) - 14 + i] for i, w0 in enumerate(k)) - x)
+CALM = {**{n: 1.1 for n in ('Hips', 'LowerBack', 'Spine', 'Spine1', 'LeftShoulder', 'RightShoulder')}, 'Neck': 1.3, 'Neck1': 1.3, 'Head': 1.3, 'LeftArm': 1.8, 'RightArm': 1.8, 'LeftForeArm': 2.2, 'RightForeArm': 2.2, 'LeftHand': 2.4, 'RightHand': 2.4, 'LeftFingerBase': 2.4, 'RightFingerBase': 2.4}
+CUT = {'16_34': 8}                                                                                                   # the suit had not yet found itself: trunk 16 degrees askew, upright a tenth of a second later
 LK = eval(os.environ.get('LK', '(0.25, 0.10, 0.06, 0.6, 0.006, 1)'))
 def plant(P, Q, off, ank, hb):
     """the suit lets a standing foot drift (about 5 cm a second). Studios lock it, and so is it done here: while heel or ball carries, that point stays where it is; hip, knee plane, foot angle and everything above stay as recorded"""
@@ -88,10 +102,13 @@ CLEANED = {}
 def canon(clip):
     d = read(clip); q = d['pos'][:, 0]; c = max([i + 1 for i in range(min(6, len(q) - 1)) if np.linalg.norm(q[i + 1] - q[i]) > 0.2] or [0])      # a first picture out of place
     if c: d = {**d, 'pos': d['pos'][c:], 'turn': d['turn'][c:]}
+    c = CUT.get(clip, 0); d = {**d, 'pos': d['pos'][c:], 'turn': d['turn'][c:]}
     N = {n: i for i, n in enumerate(d['names'])}; G = d['turn'].copy(); P0 = d['pos'].copy(); r, m = clean(P0[:, 0], 0.005, 1.0); P0 = P0 + (soft(r) - P0[:, 0])[:, None]
     for n, i in N.items():
         x, q = clean(G[:, i].reshape(len(G), 9), 2.2 if n in ('Hips', 'LowerBack', 'Spine', 'Spine1', 'Neck', 'Neck1', 'Head', 'LeftShoulder', 'RightShoulder') else 5.0, 57.3 / 2 ** .5)
-        x = soft(x); U, _, V = np.linalg.svd(x.reshape(-1, 3, 3)); G[:, i] = U @ V; m += q
+        x = soft(x)
+        if n in CALM and os.environ.get('SLIP') is None: x = calm(x, CALM[n])
+        U, _, V = np.linalg.svd(x.reshape(-1, 3, 3)); G[:, i] = U @ V; m += q
     CLEANED[clip] = m
     o = d['offset']; T = len(P0); L = lambda n: np.linalg.norm(o[N[n]])
     leg = (L('LeftLeg') + L('RightLeg') + L('LeftFoot') + L('RightFoot')) / 2; Ht = leg / 0.487           # his height, from his legs
