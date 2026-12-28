@@ -1,6 +1,7 @@
 // The acts of one person with things and places: pick, place, carry, sit, rise, reach, knock, push and pull heavy things;
 // and the finer ones between two: take, snatch, slip something in or out of a pocket, search, tie.
 import { NP, J } from './skel.js';
+import { freeArm } from './apart.js';
 import { qmul, qinv, qrot, qbasis, yawq, norm, cross, dot, add, sub, mul, mix, dist, len, smooth, minjerk, clamp, wrap, rng, qslerp } from './math.js';
 import { person, seq, move, root, headAt, handAt, at, jp, jq, face, fwd, left, spot, glide, calmed, trim, thingPath, pathAt, gaze, finish, form, HAND, F60, gauss, chain, sitting, lowerSeat, calm, nudge, burden, hung } from './make.js';
 import { ACTS, furniture, seatFor, together, towards, holdFront, hold2, dip, against } from './acts.js';
@@ -133,6 +134,7 @@ function shiftThing(lib, r, kind) { const P = person(lib, r.who), rnd = rng(r.se
     lk = gaze([{ t: 0, to: i => add(add(org, mul(f, ease[i] + .3)), [0, sz[1], 0]), w: .25 }, { t: off + 12, to: null }]); fin = [[], []]; touches = [0, 1].map(s => { clasp(fin[s], { open: 'open', shape: kind === 'push' ? 'flat' : 'hook' }, set, on, off, T); return { side: s, t0: on + 3 * s, t1: off - 2 * s, a: set, b: off + 40, l: l[s], goal: handG(s), sq: kind === 'pull' ? .9 : .4, early: true, late: true, hard: kind === 'pull' ? .35 : .5 }; }); m = form(tr, lib.prior, touches, { looks: lk, comS: kind === 'pull' ? .035 : .07, shift: kind === 'pull' ? i => { const w = -.09 * smooth((i - on + 4) / 20) * (1 - smooth((i - off + 30) / 40)); return [f[0] * w, f[2] * w]; } : null, wishes: t => t < on || t > off ? [] : [[J.Head, .16], [J.Spine1, .16]].flatMap(([j, r0]) => { const p = jp(tr, t, j), top = j === J.Head ? at(tr, t, j, [0, .165 * k, .015 * k]) : p; if (Math.min(p[1], top[1]) - .6 * r0 * k > sz[1]) return []; const e = Math.max(along(p) + r0 * k, along(top) + .11 * k) - s0 - ease[t]; return [{ kind: 'pos', j, l: [0, 0, 0], p: e > 0 ? sub(p, mul(f, e)) : p, s: .02 }]; }) });
     // the bent body leans further than the recorded one: the thing stands that much further off
     const S = { T, off: m.off, pose: m.pose }; let over = 0; for (let i = on - 20; i <= off; i += 4) over = Math.max(over, front(i, 0, S) - s0 - ease[i]); if (over < .006) break; ease = ease.map(x => x + over + .01); }
+  for (const s of [0, 1]) freeArm(m, P, null, null, s, on - 14, off + 16);
   const path = new Float32Array(T * 7), q = yawq(y); for (let i = 0; i < T; i++) { const p = add(org, mul(f, ease[i] + sz[2] / 2)); path.set([p[0], 0, p[2], ...q], 7 * i); }
   return { T, bodies: [finish(lib, P, m, lk, fin[0], fin[1], r.seed)], things: [{ ...t, kind: 'big', path }], marks: { on, off, give: way.findIndex(x => Math.abs(x - way[0]) > .015) }, solved: [m], people: [P], touches: [touches], tracks: [tr] }; }
 const sub2 = (a, b) => [a[0] - b[0], a[1] - b[1]];
