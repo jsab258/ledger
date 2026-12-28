@@ -1,14 +1,14 @@
-/goal Turn what you built today into a machine: a short film of ordinary people goes in, the movement of their bodies comes out, clip after clip, with little of your time. Met only when ten of the clips below are done by the SAME program, every number in MEASURE stands for each, the exam is held, one clip runs on two other bodies, and the page is saved. Or after 8 hours from now: then what stands, and an honest word whether this way is worth a hundred clips. Print clock and hours every turn. Nobody answers; you decide.
+/goal Turn what you built today into a machine: a short film of ordinary people goes in, the movement of their bodies comes out, clip after clip, with little of your time. Met only when ten of the clips are done by the SAME program, every number in MEASURE stands for each, the exam is held, one clip runs on two other bodies, and the page is saved. Or after 8 hours from now: then what stands, and an honest word whether this way is worth a hundred clips. Print clock and hours every turn. Nobody answers; you decide.
 
-WHY. Your sparring scene is the best movement our game has. The game is a British port town in 1990 where the player may do anything to anybody; it needs hundreds of movements, and for most we have nothing. Six hours for one clip is too dear. At 20 to 40 minutes a clip it changes everything.
+WHY. Your sparring scene is the best movement our game has. The game is a British port town in 1990 where the player may do anything to anybody; it needs hundreds of movements, and for most we have nothing. Six hours for one clip is too dear; 20 to 40 minutes changes everything.
 
-THE FILMS. __URL__ (your own private page: read LIST.md with the Artifact tool, then the files under clips/). Everyday things, one camera, no check cameras, one to three people. Only for learning movement: never show a picture of them on a page.
+THE FILMS. https://claude.ai/artifact/CRs6p3n3VMJZuarb1dht3e (your own private page: read LIST.md with the Artifact tool, then each clips/NAME.mp4). Thirteen, one camera, one or two people, two cut at the hips, two in slow motion: LIST.md says which. Never show a picture of them on a page. PROOF: one or two more from Harmony4D, a hug or a carry, whole bodies: the program gets one camera, the others only check it.
 
-ONLY MOVEMENT. Grey figures on a plain floor. No hair, cloth, faces, prints, light. Eyes and fingers only as far as the film shows them.
+ONLY MOVEMENT. Grey figures on a plain floor. No hair, cloth, faces, prints, light. Eyes and fingers only as the film shows them.
 
 WAY.
-1. First hour: take your tools apart. What did you do by hand today (touch times, soles, grips, hidden limbs, camera)? Make a program do it: moving camera, focal length and floor worked out from the film, people followed and told apart, touches and soles found, hidden parts filled and marked. The sheet of notes a clip may still need from your eye: ten lines at most.
-2. Clip 1 from beginning to end. Write down where the time goes. Mend the slowest step, then clips 2 and 3. If a clip still costs over 90 minutes after the third, stop at five clips and say why.
+1. First hour: take your tools apart. What did you do by hand today (touch times, soles, grips, hidden limbs, camera)? Make a program do it: moving camera, focal length and floor worked out from the film, people followed and told apart, touches and soles found, hidden parts filled and marked. What a clip still needs from your eye: ten lines at most.
+2. Clip 1 from beginning to end. Note where the time goes, mend the slowest step, then clips 2 and 3. If a clip still costs over 90 minutes after the third, stop at five clips and say why.
 3. Then the rest, two at a time in the background, in the order of LIST.md. A clip that fails is named with its cause and left; no clip is polished by hand. What is mended is mended in the program, and the clips before it are run again.
 4. ONE CLIP ON OTHER BODIES: the best clip with touching. Once with one of them 15 cm shorter, once with one 30 kg heavier: hands still meet, feet stay on the floor, nobody inside the other, the weight still goes where it went.
 
