@@ -419,7 +419,7 @@ export class Walker {
   /** he is a little faster and slower within each step */
   surge(ph) { const h = this.h; return mix(h.fwdM * Math.min(this.amp, 1.8) * Math.sin(2 * (TAU * ph - h.fwdPh)), -h.fwdRun * Math.sin(2 * (TAU * ph - h.fwdRunPh)), this.run); }
   /** how far the hip joints sit ahead of the middle of his weight: standing not at all, walking a little */
-  hipA(v) { return mix(mix(this.h.hipStand, this.h.hipAhead + this.h.hipBack + this.h.hipV * clamp(v - 1.1, -0.4, 0.6), sm(v / 0.9)), this.h.runHip, this.run); }
+  hipA(v) { return mix(mix(this.h.hipStand + (this.s.hipStand ?? 0), this.h.hipAhead + this.h.hipBack + this.h.hipV * clamp(v - 1.1, -0.4, 0.6), sm(v / 0.9)), this.h.runHip, this.run); }
   /** the hip of leg f at its landing, t seconds from now: x, z */
   hipThen(f, t, o) {
     const h = this.h, k = clamp((t + this.dt) / 0.05, 0, 23.999), i = k | 0, r = this.run; let x = mix(this.fx[i], this.fx[i + 1], k - i), z = mix(this.fz[i], this.fz[i + 1], k - i);
