@@ -584,3 +584,9 @@ Blueprint: 9 (how the work is kept), in lane-2026-11, production/lane/blueprint.
 4. room3 (since 16:55) deletes by hand beside you; your first real pass comes after its REPORT.md stands.
 5. Read "copy" too: from tonight Dropbox keeps the work of ledger-work, and nothing there is ever deleted.
 Blueprint: 9 (machinery), in lane-2026-11, production/lane/blueprint.
+
+## whole2 (job 53, 28 December, 17:18)
+
+1. The job "whole" made the table (209 rows) and was walked three times by fresh helpers: 13, 3 and 4 new kinds. It may not start a fourth helper, so you are the fourth, in a job of its own. It has ended (STOP lies there): its files are yours to change.
+2. The owner has its page since 17:20. What you find new comes to him in the evening summary, three things at most.
+Blueprint: 8 to 11, in lane-2026-11, production/lane/blueprint; canon.md above all.

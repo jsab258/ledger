@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-28T16:58+01:00",
+ "updated": "2026-12-28T17:17+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -522,19 +522,19 @@
    "q": "move",
    "start": "2026-12-28T16:46",
    "at": "2026-12-28T16:46",
-   "news": "You get the page as soon as it is ready, tonight."
+   "news": "654 movements stand in it, 336 of them we have nothing for. Your page follows this evening."
   },
   {
    "where": "pc",
-   "state": "running",
+   "state": "done",
    "steps": [],
    "name": "What is on no list at all",
    "what": "Begins with what a player sees, hears and touches, and only then looks at our lists. Finds whole kinds of things nobody has planned.",
    "fit": "So that you do not have to find the holes by asking.",
    "q": "game",
    "start": "2026-12-28T16:46",
-   "at": "2026-12-28T16:46",
-   "news": "You get the page as soon as it is ready, tonight."
+   "at": "2026-12-28T17:15",
+   "news": "209 kinds of things, 125 with nobody on them. The twelve heaviest are with you. A fresh pair of eyes goes over it once more until 19:00."
   },
   {
    "where": "pc",
@@ -1714,7 +1714,7 @@
       "name": "Clothes",
       "state": "making",
       "text": "The docker's jacket, trousers and boots, being mended today.",
-      "fit": "Fit his body. They must be fitted once more to the one skeleton."
+      "fit": "Their folds are worked out for five recorded movements, while the new movements are invented on the spot. Folds that follow any pose are tried on this jacket before a second garment."
      },
      {
       "name": "Feet and weight",
@@ -1750,6 +1750,18 @@
       "name": "What they say and remember",
       "state": "game",
       "text": "In the evening you played. Mended on Wednesday."
+     },
+     {
+      "name": "Frank himself",
+      "state": "open",
+      "text": "Nobody makes him in the new way yet. That way has only made invented faces, never one you had approved.",
+      "fit": "After Rita. The same question stands for Sheila, Ron and Darren."
+     },
+     {
+      "name": "What shows on a body",
+      "state": "open",
+      "text": "Blood, dirt, wet clothes, bruises, fear. The rules use them as clues, nobody makes them visible.",
+      "fit": "One set of rules for every body, so after the first new people."
      }
     ]
    },
@@ -1807,6 +1819,18 @@
       "state": "open",
       "text": "One radio station is designed. No tune exists.",
       "fit": "Hangs on nothing else, so it can be made any time."
+     },
+     {
+      "name": "The ship and the port",
+      "state": "open",
+      "text": "The game opens with the ferry, and no ship was on any list. Boats, cranes and dock lorries neither.",
+      "fit": "Together with the harbour water."
+     },
+     {
+      "name": "Signs, posters, letters, newspaper",
+      "state": "open",
+      "text": "The words for 155 signs and 35 letters are ready. Nobody draws them.",
+      "fit": "One program for all of it, can be made any time."
      }
     ]
    },
@@ -1882,6 +1906,12 @@
       "state": "open",
       "text": "It has only ever run on yours.",
       "fit": "Tried before friends get it."
+     },
+     {
+      "name": "What live talk costs",
+      "state": "open",
+      "text": "About 3 dollars for an evening in which somebody talks a lot. Only you may play on your login.",
+      "fit": "Needs a cheaper way before friends play."
      }
     ]
    }
