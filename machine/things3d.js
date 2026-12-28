@@ -8,6 +8,8 @@ export function makeThing(t) {
   if (k === 'thing') {
     if (name === 'money' || t.like === 'money') { box(s[0], s[1], s[2], 0, 0, 0, v); box(.045, s[1] + .0008, s[2] + .0008, 0, 0, 0, v + .5); }
     else if (t.grip === 'handle') { if (t.round) { cyl(s[0] * .36, s[1], 0, 0, 0, v, s[0] / 2); const h = torus(s[0] * .46, .004, 0, s[1] / 2, 0, v * .7); h.scale.y = .55; } else { box(s[0], s[1], s[2], 0, 0, 0, v); box(s[0] + .004, .012, s[2] + .004, 0, s[1] * .22, 0, v * .72); const h = torus(.055, .009, 0, s[1] / 2 + .002, 0, v * .55); h.scale.y = .75; } }
+    else if (name === 'pole') { cyl(.013, s[1], 0, 0, 0, v); const y = -s[1] / 2; if (t.head === 'spade') box(.2, .3, .012, 0, y + .12, 0, .4); else if (t.head === 'mop') box(.32, .035, .13, 0, y + .015, 0, .75); else if (t.head === 'broom') { box(.36, .05, .07, 0, y + .06, 0, .45); box(.36, .07, .055, 0, y + .01, 0, .6); } else if (t.head === 'axe') box(.18, .09, .03, .06, y + .04, 0, .35); }
+    else if (name === 'ball') put(new THREE.SphereGeometry(s[0] / 2, 18, 14), 0, 0, 0, v);
     else if (name === 'keys' || name === 'key') { torus(.014, .002, -.028, 0, 0, .35, Math.PI * 2).rotation.x = Math.PI / 2; box(.055, .003, .012, .012, 0, .004, v); box(.05, .003, .011, .01, .004, -.006, v * .8); }
     else if (name === 'gun' || name === 'pistol') { box(.028, .034, .19, 0, .035, .03, v); box(.026, .11, .042, 0, -.02, -.03, v * 1.3); }
     else if (name === 'hammer') { cyl(.012, .3, 0, 0, 0, v * 1.4).rotation.x = Math.PI / 2; box(.1, .03, .03, 0, 0, .14, v); }

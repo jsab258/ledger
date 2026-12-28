@@ -70,7 +70,7 @@ export const STAND = [['18_08a', 1.95, 9.8], ['40_10', .1, 4.5], ['22_13a', 4.75
 export const SIT = [['18_12a', 2.9, 10.0], ['13_04', 13.2, 17.8], ['13_04', 4.8, 7.6], ['18_12b', 6.7, 8.6], ['113_15', 2.9, 4.35]];
 // steps from standing to standing: metres forward and to the left, seconds
 export const STEP = {
-  back: [{ src: '62_18', from: 3.72, to: 4.7, m: -.48 }, { src: '62_07', from: 8.13, to: 9.15, m: -.38 }, { src: '62_03', from: .13, to: 1.25, m: -.41 }, { src: '56_04', from: 15.37, to: 16.6, m: -.47 }],
+  back: [{ src: '62_18', from: 3.72, to: 4.7, m: -.48 }, { src: '62_07', from: 8.13, to: 9.15, m: -.38 }, { src: '62_03', from: .13, to: 1.25, m: -.41 }, { src: '62_19', from: 4.36, to: 5.13, m: -.41 }, { src: '143_24', from: 5.18, to: 5.98, m: -.5 }],
   forth: [{ src: '62_19', from: .65, to: 1.62, m: .47 }, { src: '62_10', from: .4, to: 1.2, m: .5 }, { src: '62_07', from: .7, to: 1.66, m: .55 }, { src: '62_03', from: 1.3, to: 2.45, m: .77 }, { src: '18_01a', from: .05, to: .95, m: .5 }, { src: '18_05a', from: .05, to: .85, m: .65 }],
   left: [{ src: '56_03', from: 4.38, to: 5.25, m: .2 }, { src: '56_04', from: 8.0, to: 8.95, m: .31 }], right: [{ src: '13_20', from: 11.72, to: 12.5, m: -.19 }, { src: '56_06', from: 15.8, to: 16.95, m: -.29 }] };
 // sitting down and getting up. seat: height of the hip joint when seated over that when standing

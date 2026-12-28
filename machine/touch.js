@@ -4,6 +4,7 @@ import { qmul, qinv, qrot, qlog, qexp, qslerp, qfromto, qbasis, yawq, heading, n
 import { at, jp, jq, headAt, root, move, spot, HAND, fwd, left, handAt, gauss, J3 } from './make.js';
 import { SPOTS, handPoint, handTurn } from './room.js';
 import { Bender, N } from './bend.js';
+import { legLength } from './body.js';
 
 // which spot of the other is meant: sg +1 his left, -1 his right, 0 the middle
 export const isMid = name => !!SPOTS[name].mid;
@@ -23,6 +24,8 @@ export function grasp(PB, mb, name, sg, PA, side, two = false) {
 export const lean = (q, v, w, slack) => { const r = qlog(qfromto(v, w)), a = Math.hypot(...r); if (a <= slack) return q; const k = (a - slack) / a; return qmul(qexp(r.map(x => x * k)), q); };
 // goals for form(): the hand follows the body it holds
 export const follow = (g, tr, side, slack) => t => ({ p: g.p(t), q: g.turn(t, jq(tr, t, HAND[side]), slack) });
+// a hand that rests on somebody is not nailed there: it moves a little along the cloth and comes to rest again.  a, b: from when to when it lies
+export const astray = (goal, g, a, b, rnd, much = .007) => { const u = [rnd() * 6, rnd() * 6, 1.6 + rnd(), 1.2 + rnd()]; return t => { const x = goal(t), w = much * smooth((t - a - 12) / 40) * (1 - smooth((t - b + 14) / 14)); if (w < 1e-5) return x; const n = g.n(t), e = norm(cross(n, Math.abs(n[1]) > .9 ? [1, 0, 0] : [0, 1, 0])), f = cross(n, e), s = t / 60; return { ...x, p: add(x.p, add(mul(e, w * Math.sin(u[0] + s * u[2])), mul(f, w * Math.sin(u[1] + s * u[3])))) }; }; };
 
 // b is turned and set so that a's hand falls on the spot: 'front', 'behind', 'left', 'right' (a stands there, seen from b)
 export const BEARING = { front: Math.PI, behind: 0, left: Math.PI / 2, right: -Math.PI / 2 };
@@ -41,8 +44,12 @@ export function knock(tr, S, o) {
   g[0] = cy * f[0] - sy * f[2]; g[1] = f[1]; g[2] = sy * f[0] + cy * f[2]; for (let k = o.j; k >= 0; k = PARENT[k]) { const a = [p[0] - B.P[3 * k], p[1] - B.P[3 * k + 1], p[2] - B.P[3 * k + 2]], m = cross(a, f); B.cols(k, (x, y, z, c) => { g[c] += x * m[0] + y * m[1] + z * m[2]; }); }
   let s = 0; for (let a = 0; a < N; a++) { if (!g[a]) continue; for (let k = 0; k < N; k++) d[k] += S[a * N + k] * g[a]; } for (let k = 0; k < N; k++) s += d[k] * g[k]; const c = o.amp / Math.max(s, 1e-9); for (let k = 0; k < N; k++) d[k] = clamp(d[k] * c, -.75, .75);
   const near = o.j, up = (o.up || .09) * 60, back = (o.back || .5) * 60, stay = o.stay || 0, wave = (u, n) => u <= 0 ? 0 : u < n ? (o.quick ? Math.sin(Math.PI / 2 * u / n) : minjerk(u / n)) : stay + (1 - stay) * Math.exp(-(((u - n) / back) ** 1.4) * 2.2) * Math.cos((u - n) / back * 1.35);
-  for (let t = Math.max(0, t0 - 1); t < Math.min(tr.T, t0 + 60 * 3); t++) { const o2 = t * NP; for (let j = -1; j < NJ; j++) { const late = j < 0 || LEGS.has(j) ? 2.5 : HEADJ.has(j) ? (HEADJ.has(near) ? 0 : 5) : ARMS.has(j) ? (ARMS.has(near) ? 0 : 4) : j === near ? 0 : 1.5, w = wave(t - t0 - late, up * (j < 0 || LEGS.has(j) ? 1.5 : 1)); if (Math.abs(w) < 1e-4) continue;
+  const until = o.until ?? 1e9, gone = u => stay ? 1 - smooth((u - until) / 50) : 1; for (let t = Math.max(0, t0 - 1); t < (stay || o.wave ? tr.T : Math.min(tr.T, t0 + 60 * 3)); t++) { const o2 = t * NP; for (let j = -1; j < NJ; j++) { const late = j < 0 || LEGS.has(j) ? 2.5 : HEADJ.has(j) ? (HEADJ.has(near) ? 0 : 5) : ARMS.has(j) ? (ARMS.has(near) ? 0 : 4) : j === near ? 0 : 1.5, w = o.wave ? o.wave(t - late) : wave(t - t0 - late, up * (j < 0 || LEGS.has(j) ? 1.5 : 1)) * gone(t); if (Math.abs(w) < 1e-4) continue;
     if (j < 0) { tr.pose[o2] += (cy * d[0] + sy * d[2]) * w; tr.pose[o2 + 1] += d[1] * w; tr.pose[o2 + 2] += (-sy * d[0] + cy * d[2]) * w; continue; } const i = 3 + 3 * j, x = [d[i] * w, d[i + 1] * w, d[i + 2] * w]; if (Math.abs(x[0]) + Math.abs(x[1]) + Math.abs(x[2]) < 1e-5) continue; const a = o2 + 3 + 4 * j, n = qmul([tr.pose[a], tr.pose[a + 1], tr.pose[a + 2], tr.pose[a + 3]], qexp(x)); for (let k = 0; k < 4; k++) tr.pose[a + k] = n[k]; } }
   tr._F = null; return tr; }
+// nobody is a statue under a hand: the touched place gives under it at once; then who likes it leans into the hand, who does not leans away from it, and never holds quite still; let go, it comes back slowly.  o: { on, off, j, l, n: outward there, will, force, rnd }
+export function answer(tr, S, o) { const { on, off, will, force, rnd } = o, k = legLength(tr.off) / .88, a = [rnd() * 6, rnd() * 6], late = will > 0 ? .2 + .3 * rnd() : -.12 + .2 * rnd(), rise = (will > 0 ? 50 : 30) + 20 * rnd(), slow = t => 1 + .22 * Math.sin(a[0] + t / 60 * 2.3) + .12 * Math.sin(a[1] + t / 60 * 4.1), from = on + 60 * late, back = off - 6 + 8 * rnd();
+  knock(tr, S, { t: Math.max(0, on), j: o.j, l: o.l, dir: mul(o.n, -1), amp: (.004 + .009 * force) * k, wave: t => smooth((t - on) / 9) * (1 - .5 * smooth((t - on - 12) / 40)) * (1 - smooth((t - back) / 26)) });
+  const amp = (will > 0 ? .007 + .021 * will : -.01 - .032 * -will) * (o.much ?? 1) * k; if (Math.abs(amp) > .003) knock(tr, S, { t: Math.max(0, Math.min(tr.T - 1, on + 20)), j: o.j, l: o.l, dir: mul(o.n, Math.sign(amp)), amp: Math.abs(amp), wave: t => smooth((t - from) / rise) * slow(t) * (1 - smooth((t - back) / 54)) }); return tr; }
 // the way two points go when each gives way a little: share w of the second one, calmed
 export function between(pa, pb, T, w, sig = 4) { const a = new Float64Array(T * 3); for (let i = 0; i < T; i++) a.set(mix(pa(i), pb(i), w), 3 * i); const g = gauss(a, T, 3, sig); return i => { i = clamp(Math.round(i), 0, T - 1); return [g[3 * i], g[3 * i + 1], g[3 * i + 2]]; }; }
