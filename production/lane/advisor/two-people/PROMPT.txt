@@ -1,0 +1,21 @@
+/goal Build a machine that makes any movement of one person, or of two who touch each other, out of one row of data (who, whom, what thing, from where to where, standing or sitting, how willing, how strong), so that strangers take the result for recorded people. Met only when the EXAM below is passed in two rounds with different acts, all of MEASURE holds, and the page and the branch below stand. Or after 9 hours of work: then the best, and what still gives it away. Print clock and hours every turn. Nobody answers; you decide.
+
+WHY. LEDGER is a crime game in a British port town, October 1990, third person, in the browser. The owner: "full agency and the world reacts with general laws/rules. but this implies a shit ton of animations". 73 acts, 34 families, hundreds of variants. Last night a run made four, the touch first and the bodies round it. He: "not convincing at all". Hands met to the millimetre, but only the arms worked: a back like a hinge, the free arm frozen, a pull that went through neither hips nor feet.
+
+START. Fetch branch exp/two-people of this repository (nothing else, it is large) and work there. The rules this session opened with are old; only this text counts. Few websites open here; all you need is in ref/ (README.md first): 48 recordings of real PAIRS, one room, one clock; 124 of one person; our solver for the last centimetres. Cut, bend, mix, learn from recordings, write formulas, or all of it.
+
+WAY. First hour: look at pairs and singles as film. What moves first, where does the force come from, what does the other body answer, what do free arm, head and feet do? Then ONE act: money handed over by two people of unlike height, until two fresh helpers take it for recorded. Only then the machine: give, place, pick up, carry, sit, reach, grab, pull, push, hold, help up, strike. The bodies first; the solver closes the last centimetres only. A changed row (taller, seated, left hand, low shelf, unwilling) changes the whole body, not the arm. Fingers and eyes are in no recording: make them; people look down at a thing and up again.
+
+EXAM. Call it done and commit: the machine is closed. A fresh helper, told nothing of how it works, opens ref/asks.b64 (questions of our game; you never read it), picks ten acts that NO recording shows, five of them with two people touching, and writes their rows. The machine makes them, code unchanged. Two more fresh helpers, told nothing, see these and ten real recordings, mixed, same grey figures, and say of each what happens and whether it was recorded from real people. Passed: eight of ten named rightly, ours called real at least four times in ten. Failed: mend the machine, never the act; then ten new ones.
+
+MEASURE, by program: a hand within 5 mm of its thing; no body inside another; planted feet slide under 1 cm; every joint inside the spread of real people; in a pull hips and feet begin before the hand gives way. Row to finished movement under 2 seconds; playing it under 0.3 thousandths of a second a person. It can be broken off at any moment and joins standing and walking without a jerk.
+
+HOW GOOD WORK IS MADE HERE. "Finished" is the first draft: then a fresh critic, then once more over everything. Judge film at true speed, never stills. Still wrong after three tweaks: build it anew.
+
+NO GRAPHICS CARD, perhaps: film frame by frame at a fixed 60 a second, small and plain.
+
+SAVE every hour to exp/two-people: code, STAND.md (what stands, what is next, exact commands), films under 5 MB. Touch no other branch. Two helpers at a time.
+
+HOUSE. Nothing paid, no accounts, no keys. Only code a sold game may use (CREDITS.md). No child, no alcohol, no gambling.
+
+END. A private artifact page: pick act, people, thing, place, will and strength, and watch it; one button shows the nearest real recording. METHOD.md: how it joins our game, what a new act costs. REPORT.md, half a page, plain words: both exams, which families hold, whether this way can carry all 73 acts. Last message: the link.

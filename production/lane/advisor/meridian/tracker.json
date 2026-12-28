@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-28T08:33+01:00",
+ "updated": "2026-12-28T08:39+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -73,7 +73,7 @@
  "dates": [
   {
    "at": "2026-12-28T09:30",
-   "what": "Your PC is yours until 11:30",
+   "what": "Your PC is yours until 10:30",
    "you": true
   },
   {
@@ -81,8 +81,8 @@
    "what": "A new week begins on your main account"
   },
   {
-   "at": "2026-12-28T19:00",
-   "what": "Your PC is yours until 23:00. From Tuesday every evening, 21:00 to 23:00",
+   "at": "2026-12-28T21:00",
+   "what": "Your PC is yours until 23:00, and so every evening",
    "you": true
   },
   {
@@ -278,6 +278,17 @@
    "wait": "on your main account, starts by itself, until Tuesday early morning",
    "q": "move",
    "start": "2026-12-28T13:20"
+  },
+  {
+   "where": "main",
+   "state": "waiting",
+   "steps": [],
+   "name": "A machine for movements",
+   "what": "It learns from recordings of two real people and then makes any movement from one line: who, whom, what thing, where, how willingly. Nine hours. The exam: ten acts nobody has recorded, picked from your questions.",
+   "fit": "Takes the place of the stopped hands. Shows whether the player can do what he wants and it still looks right.",
+   "wait": "on your main account, starts by itself",
+   "q": "move",
+   "start": "2026-12-28T13:25"
   },
   {
    "where": "pc",
@@ -1597,12 +1608,7 @@
    ]
   }
  ],
- "needs": [
-  {
-   "title": "One long run: a builder for movements?",
-   "text": "It learns from real recordings of two people and must then make movements nobody has recorded. That is the test whether the player can do whatever he wants and it still looks right. Say yes or no in the chat."
-  }
- ],
+ "needs": [],
  "play": {
   "name": "The night at the window",
   "text": "Wednesday seven in the evening to Thursday nine. Do something at the pawnshop window, then talk your way out of it in your own words.",

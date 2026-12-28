@@ -443,6 +443,7 @@ Block "moves" binds you; the whole list of what was tried: production/lane/advis
 12. New on 28 December, 00:55, on the owner's word: a run of its own in the cloud writes a person's movement purely as code, without any recording (order: production/lane/advisor/walk-code/PROMPT.txt; branch exp/walk-code; Monday 13:20 for sixteen hours). Before you choose your way on Tuesday, read its STAND.md or REPORT.md and METHOD.md and put it on Frank as a fourth way, d, one hour like the others, on the same twenty seconds. If it is still at work, begin with a, b and c and look again after three hours. A mix is allowed: code where he walks, recordings for falling, fighting and hands. github.com/PabloMesquida/three-procedural-locomotion (MIT) is the same idea as a library; judge it once beside it.
 13. New on 28 December, 01:10, with the owner's yes: read point 10 of block "hands" and what ..\hands2 found out about it (REPORT.md, STAND.md). For you the same means: our good recordings stay, and the model fills only start, stop, turn and the step to the door, with the last pose of one clip and the first of the next as fixed poses. It belongs to way a.
 14. The owner has the PC every evening from 21:00 to 23:00 (..\WINDOW.txt, read it before every use of the card): in those two hours no card, no window; at most half the processor.
+15. A second run in the cloud since Monday, 13:25 (his yes of 28 December, 08:35): exp/two-people, a machine that makes a movement of one or two people out of one row of data, learned from 48 real pairs and 124 single recordings; its METHOD.md and STAND.md say how it joins. Everything where a hand touches a thing or a person is its business, not yours: take it over when it is better, do not build it a second time.
 Blueprint: 1.1, 5.2, FIT-G4, in lane-2026-11, production/lane/blueprint.
 
 ## room (job 39, 26 December, 13:50)
@@ -479,7 +480,7 @@ Blueprint: 8.x (TECH-PLAN.md), in lane-2026-11, production/lane/blueprint.
    b. The ruler: British novels read by our LibriVox readers are full of ", sir", ", mate", ", my dear". Cut out a hundred, measure them: the gap before the word, its height against the word before, its loudness, its length, where the voice goes at the end; at the end, in the middle, at the front of a sentence. That is a comma, in numbers.
    c. Then make it: the sentence spoken without the word, so that its own weight falls right; the word from its own take, low, short, thrown away (or sharp, when he is frightened), set in with the measured gap; against it the engine's own control of pace and projection word by word. Six lines, before and after, measured.
    d. His first evening page (today by 19:00, two minutes) is Ron alone: today's game against the new one. Only when he says it is better do the other three follow.
-   e. The owner has the PC on Monday, 28 December, 19:00 to 23:00, and from Tuesday every evening 21:00 to 23:00 (..\WINDOW.txt): no card, no model in memory in that time. Have the evening page ready by 18:50.
+   e. The owner has the PC every evening from 21:00 to 23:00, from Monday, 28 December, on (..\WINDOW.txt): no card, no model in memory in that time. Have the evening page ready by 18:50.
 Blueprint: 5.13, 3.6 and 8.x, in lane-2026-11, production/lane/blueprint.
 
 ## clothes2 (job 42, written anew 27 December, 13:30)
@@ -505,6 +506,7 @@ Blueprint: none.
 
 1. cloudtest found the way in the night (..\cloudtest\RESULT.md): START.ps1 with hidden.ps1 and host.ps1 beside it starts a cloud session on Opus 5.6, max, auto; a text of 3,994 characters with /goal arrived whole. It starts from C:\Users\Jafar\ledger-lab, an old commit; that is known and does no harm, the order says so.
 2. The order is ..\cloudtest\walk.txt (production/lane/advisor/walk-code/PROMPT.txt on lane-2026-11). The branch exp/walk-code stood at 2d48222 before the start and holds the run's reference.
+Second run of the same job, from 28 December, 08:40, on the owner's yes: ..\cloudtest\pairs.txt, branch exp/two-people, which stood at 9706b67 before the start (lane-2026-11, production/lane/advisor/two-people).
 Blueprint: 5.2 (movement).
 
 ## room3 (job 47, 28 December)
