@@ -18,9 +18,12 @@ def targets(speeds):
             C = people('run'); T.append({k: (np.mean([q[k] for q in C.values()], 0), np.maximum(np.std([q[k] for q in C.values()], 0), 3 if k in ('hip', 'kne', 'ank', 'fpi', 'arm', 'elb') else .1 if k == 'fwdv' else .4 if k in ('up', 'side') else 1.5)) for k in SIDED + MID}); continue
         lo, hi = (0.75, 1.08) if v < 1.05 else (1.12, 1.42) if v < 1.45 else (1.40, 1.85); L, n = lab(lo, hi); C = people((max(.6, v - .22), v + .25)); t = {}
         for k in L: t[k] = (np.mean(L[k], 0), np.maximum(np.std(L[k], 0), 0.6 if k not in ('up', 'side') else .25))
-        for k in ('fpi', 'fya', 'for', 'arm', 'elb', 'aab', 'fwdv', 'trk_rol'):
-            M = np.array([np.roll(q[k][:100], -6) for q in C.values()]); M = np.concatenate([M, M[:, :1]], 1); m, s = M.mean(0), np.maximum(M.std(0), .03 if k == 'fwdv' else 1.5)
+        for k in ('fpi', 'fya', 'for', 'arm', 'elb', 'aab', 'fwdv', 'trk_rol', 'anh', 'toh'):
+            M = np.array([np.roll(q[k][:100], -6) for q in C.values()]); M = np.concatenate([M, M[:, :1]], 1); m, s = M.mean(0), np.maximum(M.std(0), .03 if k == 'fwdv' else 1. if k in ('anh', 'toh') else 1.5)
             t[k] = (m, s) if k not in t else ((t[k][0] + m) / 2, np.maximum(t[k][1], s))
+        # the laboratory walks a little timidly, the recording suit bends every knee: in between, nearer to the suit where the leg swings
+        x = np.arange(101); sw = 1 / (1 + np.exp(-(x - 56) / 3.)) * 1.0; up = {'hip': .30 + .15 * sw, 'kne': .18 + .27 * sw, 'ank': .15 + .30 * sw}
+        for k, q in up.items(): M = np.array([np.roll(c[k][:100], -6) for c in C.values()]); M = np.concatenate([M, M[:, :1]], 1); q = q.copy(); q[:6] = q[:6] + (q[-1] - q[0]) * np.linspace(1, 0, 6); t[k] = (t[k][0] * (1 - q) + M.mean(0) * q, t[k][1])
         T.append(t)
     return T
 class Fit:
@@ -28,7 +31,7 @@ class Fit:
     def curves(s, how):
         out = []
         for (P, R), v in zip(s.code({**s.base, **how}, [dict(v=v, sec=s.sec) for v in s.sp], s.sheet), s.sp):
-            st = strides(signals(P, R), vmin=0.3); a = average(st) if st else None
+            st = strides(signals(P, R), vmin=0.3, hs=None if v > 2.4 else {S: contacts(P, R, S) for S in 'LR'}); a = average(st) if st else None
             if a is not None: q = P[-150:]; c = np.linalg.norm(q[2:] - 2 * q[1:-1] + q[:-2], axis=2) * 3600; a['rough'] = np.array([np.sqrt(np.mean(np.maximum(c[:, J[j + S]] / l - 1, 0) ** 2)) for j, l in (('shin', 14), ('foot', 26), ('toe', 34)) for S in 'LR'])
             out.append(a)
         return out

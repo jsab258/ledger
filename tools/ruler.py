@@ -29,6 +29,7 @@ def signals(P, R, fps=60, th=None):
         a = ypr(inv @ R[:, J['foot' + S]]); o['fpi' + S] = -a[:, 1]; o['fya' + S] = z * a[:, 0]; o['ank' + S] = o['fpi' + S] + np.arctan2(-k[:, 2], -k[:, 1]) * D
         o['arm' + S] = np.arctan2(u[:, 2], -u[:, 1]) * D; o['aab' + S] = np.arctan2(z * u[:, 0], -u[:, 1]) * D; o['elb' + S] = ang(u, f); o['for' + S] = np.arctan2(f[:, 2], -f[:, 1]) * D
         an = loc('foot' + S, 'pelvis'); o['ax' + S] = an[:, 2]; o['ay' + S] = P[:, J['foot' + S], 1]
+        for n, j in (('anh', 'foot'), ('toh', 'toe')): q = P[:, J[j + S], 1]; o[n + S] = (q - np.percentile(q, 15)) * 100
     sac = P[:, 0] + np.einsum('tij,j->ti', R[:, 0], np.array([0, 0.05, -0.115])); x = P[:, 0]; o['up'] = sac[:, 1] * 100
     y = sac; lat = np.cumsum(np.concatenate([[0], (np.diff(y[:, 0]) * (c[1:] + c[:-1]) - np.diff(y[:, 2]) * (s[1:] + s[:-1])) / 2])); o['side'] = lat * 100; o['fwdv'] = np.gradient(x[:, 0]) * fps * s + np.gradient(x[:, 2]) * fps * c
     hd = P[:, J['head']]; o['hup'] = hd[:, 1] * 100
@@ -41,14 +42,20 @@ def peaks(x, dist, prom):
     return sorted(out)
 def strikes(o, S, fps=60):
     v = np.median(o['v']); d = int(fps * (0.42 if v > 2.2 else 0.62)); return peaks(smooth(o['ax' + S], 1.2), d, 0.15)
-SIDED = ['hip', 'hab', 'kne', 'ank', 'fpi', 'fya', 'arm', 'aab', 'elb', 'for']; MID = ['pel_yaw', 'pel_pit', 'pel_rol', 'che_yaw', 'che_pit', 'che_rol', 'sho_yaw', 'sho_rol', 'trk_pit', 'trk_rol', 'tws_yaw', 'hea_yaw', 'hea_pit', 'hea_rol', 'up', 'side', 'fwdv', 'hup']
+SIDED = ['hip', 'hab', 'kne', 'ank', 'fpi', 'fya', 'arm', 'aab', 'elb', 'for', 'anh', 'toh']; MID = ['pel_yaw', 'pel_pit', 'pel_rol', 'che_yaw', 'che_pit', 'che_rol', 'sho_yaw', 'sho_rol', 'trk_pit', 'trk_rol', 'tws_yaw', 'hea_yaw', 'hea_pit', 'hea_rol', 'up', 'side', 'fwdv', 'hup']
 FLIP = {'pel_yaw', 'pel_rol', 'che_yaw', 'che_rol', 'sho_yaw', 'sho_rol', 'trk_rol', 'tws_yaw', 'hea_yaw', 'hea_rol', 'side'}
-def strides(o, fps=60, vmin=0.3, straight=True):
+def contacts(P, R, S, ankle=0.084, heel=0.0612):
+    """for the code only, whose feet are exact: the pictures in which the heel meets the ground"""
+    y = P[:, J['foot' + S], 1] + R[:, J['foot' + S]] [:, 1] @ np.array([0, -ankle, -heel]); d = y < 0.004; k = np.where(d[1:] & ~d[:-1])[0] + 1; out = []
+    for i in k:
+        if not out or i - out[-1] > 20: out.append(int(i))
+    return out
+def strides(o, fps=60, vmin=0.3, straight=True, hs=None):
     """every stride of either foot, seen as if it were the left one"""
     out = []
     for S, z in (('L', 1), ('R', -1)):
-        hs = strikes(o, S, fps); other = 'R' if S == 'L' else 'L'
-        for a, b in zip(hs[:-1], hs[1:]):
+        H1 = hs[S] if hs else strikes(o, S, fps); other = 'R' if S == 'L' else 'L'
+        for a, b in zip(H1[:-1], H1[1:]):
             T = (b - a) / fps
             if not 0.45 < T < 2.2: continue
             v = o['v'][a:b].mean()
