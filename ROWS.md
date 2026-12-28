@@ -18,7 +18,7 @@ One row of data makes one finished movement of one person, or of two people who 
 | `whom` | the other person, if there is one | the same; `pose` can also be `floor` (sits on the ground) where the table says so |
 | `thing` | the thing in hand, or the heavy thing that is moved | words below |
 | `from`, `to` | from where, to where: a place in the room, or a spot on the other's body | words below |
-| `side` | from which side the one who acts stands to the other | front, behind, left, right (only push, grab, hold, strike; leave it out and the machine takes the natural side) |
+| `side` | from which side the one who acts stands to the other (`left` and `right` are the touched person's own left and right) | front, behind, left, right (only push, grab, hold, strike; leave it out and the machine takes the natural side; a spot on the front of the body asked from behind is reached from the side) |
 | `will` | -1 to 1: how willing the one who is acted on is (or, alone, how gladly it is done) | default 0 |
 | `force` | 0 to 1: how strongly and quickly | default 0.5 |
 | `seed` | any whole number: another number gives another take of the same row | default 1 |
@@ -55,7 +55,7 @@ One row of data makes one finished movement of one person, or of two people who 
 | `help` | `whom` with pose sit or floor, `from` = hand, wrist, forearm, elbow, arm | helps the other up |
 | `strike` | `whom`, `to` = jaw, cheek, belly, chest, back, side, arm, shoulder, neck, ear | hits the other there; cheek and ear with the open hand, the rest with the fist |
 
-`whom` may sit or be on the floor for grab and hold, may sit for strike, give and take. Everybody else stands.
+`whom` may sit or be on the floor for grab and hold, may sit for strike, give and take. Everybody else stands. Whoever helps by the arm or elbow comes from beside, by the hand or wrist from the front.
 
 ## The words
 
