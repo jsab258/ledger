@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-28T00:54+01:00",
+ "updated": "2026-12-28T07:31+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -37,13 +37,13 @@
    "id": "clothes",
    "q": "Do clothes look real on a walking man?",
    "state": "half",
-   "answer": "The best so far, you said, but they shake with every step. That is mended first."
+   "answer": "The best so far, you said, but they shake with every step. The cause is found and is being mended now."
   },
   {
    "id": "move",
    "q": "Do people move and use their hands naturally?",
-   "state": "open",
-   "answer": "Not answered yet. Three tests run this week, one of them your own idea."
+   "state": "half",
+   "answer": "Two people can hand over money, push a watch across, hold a sleeve and sit down, as a first draft. Walking comes from today on."
   },
   {
    "id": "speak",
@@ -142,7 +142,8 @@
    "wait": "you start it, any time after 04:00",
    "fit": "So that you have room on that account until then. Before Rita, so that she gets them too.",
    "q": "speak",
-   "start": "2026-12-31"
+   "start": "2026-12-31",
+   "news": "New, from your find: it also learns from films of real people talking."
   },
   {
    "where": "cloud",
@@ -224,25 +225,27 @@
   },
   {
    "where": "pc",
-   "state": "waiting",
+   "state": "running",
    "steps": [],
    "name": "Hands that give and take",
    "what": "Two people hand something over so that nobody laughs.",
    "fit": "The hardest one, so it comes early.",
    "wait": "until Monday noon, then on from 18:00",
    "q": "move",
-   "start": "2026-12-28T02:00"
+   "at": "2026-12-28T02:00",
+   "news": "All four movements stand, for two pairs: money handed over, a watch pushed across the table, held by the sleeve, sitting down. Fresh judges look at them now."
   },
   {
    "where": "pc",
-   "state": "waiting",
+   "state": "running",
    "steps": [],
    "name": "Clothes that no longer shake",
    "what": "Your verdict: the best so far, but they shake. First films of real clothes are measured, then ours the same way; then the shaking, the weight and the wear are mended.",
    "fit": "After the man's clothes and the stress test.",
    "wait": "until Monday noon, then on from 18:00",
    "q": "clothes",
-   "start": "2026-12-28T02:00"
+   "at": "2026-12-28T02:00",
+   "news": "The cause is found: the man had no ankles, so every step jolted his whole body and the jacket with it. New walk and a wider jacket are being made."
   },
   {
    "where": "pc",
@@ -261,7 +264,7 @@
    "steps": [],
    "name": "Movement written as code",
    "what": "Your idea: Opus writes a person's movement as formulas, without any recording, sixteen hours with one goal. Fresh judges must take it for a real recording at least four times in ten.",
-   "wait": "on your main account, until Tuesday early morning",
+   "wait": "on your main account, starts by itself, until Tuesday early morning",
    "q": "move",
    "start": "2026-12-28T13:20"
   },
