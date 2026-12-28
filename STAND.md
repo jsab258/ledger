@@ -1,4 +1,4 @@
-# STAND: what stands, what is next (saved 20:46 UTC, 8.7 of 9 hours)
+# STAND: what stands, what is next (saved 20:50 UTC, 8.7 of 9 hours)
 
 **Goal:** one row of data -> finished whole-body movement of one or two touching people that strangers take for recorded people.
 
