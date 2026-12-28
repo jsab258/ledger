@@ -42,10 +42,15 @@ def report(mine, C, top=45):
         x = np.array([c[k] for c in C.values() if k in c]);
         if len(x) < 5: continue
         lo, md, hi = np.percentile(x, [5, 50, 95]); s = max((hi - lo) / 3.3, 1e-3); rows.append(((mine[k] - md) / s, k, mine[k], lo, md, hi, (x < mine[k]).mean()))
+    rows = [r for r in rows if r[1] not in ('level hip', 'level kne', 'level ank', 'level fpi', 'range kne')]                  # the recording suit bends these by itself
     rows.sort(key=lambda r: -abs(r[0])); print(f'{len(C)} recordings; how far out / what / code / low, middle, high of the people / share of people below')
     for r in rows[:top]: print(f'{r[0]:6.1f}  {r[1]:28s}{r[2]:8.2f}   {r[3]:7.2f}{r[4]:8.2f}{r[5]:8.2f}   {r[6]:.2f}')
     z = np.array([abs(r[0]) for r in rows]); print('mean distance', z.mean().round(2), 'share within the people', np.mean([r[3] <= r[2] <= r[5] for r in rows]).round(3)); return rows
+def many(v, seeds=8, sec=5, how=None, sheet=None):
+    from fit import Code
+    out = [life(P, R, vmin=2.2 if v > 2.3 else 0.3) for P, R in Code()(how or {}, [dict(v=v, sec=sec, seed=11 * i + 1) for i in range(seeds)], sheet or {})]; out = [q[0] for q in out if q]; return out
 if __name__ == '__main__':
-    v = float(sys.argv[1]) if len(sys.argv) > 1 else 1.25; f = sys.argv[2] if len(sys.argv) > 2 else '/tmp/w.bin'
-    if len(sys.argv) <= 2: subprocess.run(['node', H + '/walk-out.mjs', f, str(v), '5'], check=True)
-    P, R = load(f); m = life(P, R)[0]; report(m, crowd(max(0.6, v - 0.3), v + 0.35))
+    v = float(sys.argv[1]) if len(sys.argv) > 1 else 1.25; M = many(v); C = crowd('run', 0) if v > 2.3 else crowd(max(0.6, v - 0.3), v + 0.35); report({k: float(np.median([q[k] for q in M if k in q])) for k in M[0]}, C)
+    # each of these walkers for himself, and each real person against the others: the same yardstick
+    def score(m, C): z = []; [z.append((abs((m[k] - np.median(x)) / max((np.percentile(x, 95) - np.percentile(x, 5)) / 3.3, 1e-3)), np.percentile(x, 5) <= m[k] <= np.percentile(x, 95))) for k in m for x in [np.array([c[k] for c in C.values() if k in c])] if len(x) >= 5 and k not in ('level hip', 'level kne', 'level ank', 'level fpi', 'range kne')]; z = np.array(z); return z.mean(0)
+    print('walkers of the code:', np.round([score(m, C) for m in M], 2).tolist()); print('real people among themselves:', np.round(np.median([score(C[c], {q: w for q, w in C.items() if q[:2] != c[:2]}) for c in C], 0), 2).tolist())

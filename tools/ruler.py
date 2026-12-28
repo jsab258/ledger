@@ -74,6 +74,7 @@ def people(kind):
             if kind == 'run' or kind[0] <= s['v'] < kind[1]: by.setdefault(c[:2], []).append(s)
     return {p: average(st) for p, st in by.items()}
 _C = {}
+def _sigs(c): return _sig(c)
 def _sig(c):
     if c not in _C: d = canon(c); _C[c] = signals(d['P'], d['R'])
     return _C[c]
