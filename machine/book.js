@@ -74,10 +74,12 @@ export const STEP = {
 // sitting down and getting up. seat: height of the hip joint when seated over that when standing
 export const SEAT = { down: [{ src: '75_18', from: 0, to: 1.35, on: .68 }, { src: '113_15', from: 0.3, to: 4.3, on: 2.45, walk: 1 }, { src: '143_18', from: .2, to: 2.2, on: 1.45 }, { src: '143_18', from: 3.0, to: 4.75, on: 4.1 }], up: [{ src: '75_18', from: 1.05, to: 2.5, off: 1.55 }, { src: '111_09', from: .4, to: 6.5, off: 3.0 }, { src: '113_15', from: 3.0, to: 7.9, off: 4.7 }, { src: '143_18', from: 1.9, to: 3.3, off: 2.42 }, { src: '143_18', from: 4.3, to: 6.2, off: 5.0 }] };
 // blows: from rest or from a raised guard; on: the hand is as far as it goes. home: the way back, taken from another blow where the recorded one goes on striking
+// and how the fists are lowered again, with a step back
+export const DOWN = { src: '144_20', from: 16.5, home: 17.1, to: 17.95 };
 export const BLOW = [
-  { src: '79_08', hands: 'R', from: .75, set: 1.05, on: 1.35, cut: 1.37, up: 1.3, back: { src: '79_08', from: 2.64, home: 3.15, to: 3.6 } },
+  { src: '79_08', hands: 'R', from: .75, set: 1.05, on: 1.35, cut: 1.5, home: 1.47, up: 1.3 },
   { src: '79_08', hands: 'R', from: 2.28, set: 2.38, on: 2.6, cut: 3.55, home: 3.1, up: 1.3, hook: 1, hard: 1 },
-  { src: '80_10', hands: 'R', from: .7, set: .98, on: 1.21, cut: 1.24, up: 1.34, back: { src: '79_08', from: 2.64, home: 3.15, to: 3.6 } },
+  { src: '80_10', hands: 'R', from: .7, set: .98, on: 1.21, cut: 1.36, home: 1.33, up: 1.34 },
   { src: '143_23', hands: 'L', from: .1, set: .33, on: .535, cut: .98, home: .8, guard: 1 },
   { src: '143_23', hands: 'R', from: .8, set: .985, on: 1.165, cut: 1.6, home: 1.42, guard: 1, hard: 1 },
   { src: '144_20', hands: 'R', from: 1.05, set: 1.42, on: 1.67, cut: 2.05, home: 1.92, guard: 1 },
