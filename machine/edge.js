@@ -21,7 +21,7 @@ export function band(boards, T, pts, busy, { rounds = 12, slow = 13, room = .3 }
   const O = new Float64Array(T * 3), P = [], idle = .002, mu = idle * slow ** 4, W = [0, 1].map(() => new Float64Array(T).fill(idle)), Z = [0, 1, 2].map(() => new Float64Array(T)); let any = false; for (let t = 0; t < T; t++) { P.push(busy(t) ? null : pts(t)); if (!P[t]) W[0][t] = W[1][t] = 1e5; }
   for (let n = 0; n < rounds; n++) { let worst = 0;
     for (let t = 0; t < T; t++) { if (!P[t]) continue; const ox = O[3 * t], oy = O[3 * t + 1], oz = O[3 * t + 2]; let up = 0, back = 0, way = null; for (const b of boards) { let u = 0, k = 0; for (const p of P[t]) { const s = stuck(b, p[0] + ox, p[1] + oy, p[2] + oz, p[3]); if (s) { if (s.up > u) u = s.up; if (s.back > k) k = s.back; } } if (u > 0 && (!way || Math.min(u, k) > Math.min(up, back))) { up = u; back = k; way = b; } }
-      if (!way) continue; const e = Math.min(up, back); if (e > worst) worst = e; if (up <= back * 1.1) { W[1][t] = 60; Z[1][t] = oy + up; } else { W[0][t] = 60; Z[0][t] = ox - way.f[0] * back; Z[2][t] = oz - way.f[1] * back; } }
+      if (!way) continue; const e = Math.min(up, back); if (e > worst) worst = e; if (up <= back * 1.1 && up + oy < .13) { W[1][t] = 60; Z[1][t] = oy + up; } /* only what is nearly over it is lifted; all else comes out in front */ else { W[0][t] = 60; Z[0][t] = ox - way.f[0] * back; Z[2][t] = oz - way.f[1] * back; } }
     if (worst < .003) break; any = true; const X = spline(W[0], Z[0], mu), Y = spline(W[1], Z[1], mu), V = spline(W[0], Z[2], mu); for (let t = 0; t < T; t++) { O[3 * t] = X[t]; O[3 * t + 1] = Y[t]; O[3 * t + 2] = V[t]; const l = Math.hypot(X[t], V[t]); if (l > room) { O[3 * t] *= room / l; O[3 * t + 2] *= room / l; } } }
   return any ? O : null; }
 
