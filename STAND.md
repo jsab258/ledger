@@ -1,4 +1,4 @@
-# STAND: what stands, what is next (saved 17:31 UTC, 5.4 of 9 hours)
+# STAND: what stands, what is next (saved 18:25 UTC, 6.3 of 9 hours)
 
 **Goal:** one row of data -> finished whole-body movement of one or two touching people that strangers take for recorded people.
 
@@ -8,8 +8,9 @@
 - **Trial 3**, eight different acts of ours between six recordings: 9 of our 16 verdicts "recorded" (one judge all eight, the other one of eight); all acts named rightly.
 - **Trial 4**, ten acts of ours between eight recordings: 10 of our 20 verdicts "recorded" (the exam asks for four in ten), all eight recordings called recorded by both judges, all acts named rightly. What the judges saw was mended as a law of the machine, not in the act: hips that snapped forward as a hand touched, a near-split after a tug, a cabinet that glided, a stiff bag, forearms left in the air, a box through the nose, knocks like a metronome.
 - **Trial 5**, fourteen acts of ours between four recordings, one fresh viewer: 12 of our 14 taken for recorded (86 %), all four recordings too, all acts named rightly. The two he saw through (the knock, the trolley) were mended as laws.
+- **Exam 1** (machine closed at `0ca12822`, rows and sentences written by a fresh helper from asks.b64, ten acts of ours between ten recordings): **passed by the letter, weakly.** 12 of 20 verdicts on ours were "recorded" (8 needed). But one judge called all twenty films recorded, which says little, and the other saw through eight of our ten and took all ten recordings for real. Named rightly: 10 of 10 and 8 of 10. What gave ours away to the second judge: only our films had things and changing fingers in them; soles dead still; evenly spaced knocks; one clean peak of speed; a touched person who does not answer; hands lying like glued. All of it was mended as laws (below); and since then the recordings in an exam are shown with the things those people really had (a broom, a case, a box, a seat), because without them a judge only has to look for a thing.
 - **The page** (`index.html`, `page/`): pick a row, the machine makes the movement in the browser in under a second and plays it; buttons for the nearest real recording and for breaking off. `node tools/serve.mjs` shows it here.
-- The machine measures its own work: for each row it makes several versions from other pieces of recordings (all within 1.5 s) and keeps the first that holds every measure (`machine/rows.js`: `make`, `gauge`). 624 rows at random over all acts (17:05): 53 have a fault left, nearly all of them one jerk a fifth over the limit of real people; about ten break a hard limit (a centimetre inside the other, an arm in a shelf's edge). A movement whose numbers break is refused.
+- The machine measures its own work: for each row it makes several versions from other pieces of recordings (all within 1.5 s) and keeps the first that holds every measure (`machine/rows.js`: `make`, `gauge`). 208 rows at random over all acts (18:25): 22 have a fault left, nearly all of them one jerk a tenth over the limit of real people; two break a hard limit by about a centimetre (feet in each other when helping up from the floor, a leg in a leg at a blow to somebody seated). A movement whose numbers break is refused.
 - Breaking off at any moment into standing, sitting or walking (`machine/play.js`), playing one person costs less than .001 ms a picture.
 - `ROWS.md` and `tools/rows.mjs` (says in words what is wrong with a row), `tools/exam.mjs` (makes the films for the judges and the key beside them).
 
@@ -24,10 +25,12 @@ New since 16:30: what an arm still lacks the body covers while the hand is on it
 
 New since 17:10: from the side a blow lands on the near side of the body; the striker clears the other at once. Helped up by the hand one is taken from straight in front, by the arm from beside. Tall things are pushed leaning, not squatting. A fist is on the wood for a thirtieth of a second, bounces off, draws back further than it came, and the chest goes into every blow. Small things are turned over while they are looked at. After letting go the two arms come to rest each in its own time.
 
+New since exam 1: a planted sole creeps and turns a few millimetres, as real ones do. The point under the body that the weight needs stays inside the standing feet (measured, `footing`); run-ups and stops are chosen by speed and by which foot carries. Whoever is touched gives, then leans into the hand if willing and away if not, and shifts the weight beforehand; a resting hand wanders a little. Knocks have a human beat, the wrist whips, sometimes the fist stays and listens. Fingers open only just before the touch. What is carried hangs on the arms as on springs, the two hands never sit alike. Low things are walked up to. Whoever sits has both feet on the floor, leads with seat and trunk, and props the other hand on the thigh; a bag comes onto the lap. Cases and boxes are held clear of everybody's legs, and things on the floor stand where no leg is (both measured now).
+
 ## Next
-1. Exam 1 (from 17:32), mend, exam 2.
-2. Publish the page; METHOD.md, REPORT.md.
-3. Faults left: arm in the edge of the high shelf with bulky boxes, small jerks at seams when helping somebody up and leading, blows against somebody seated.
+1. Exam 2 with ten other acts (machine closed again first), mend, and once more if it fails.
+2. Update the page; METHOD.md, REPORT.md.
+3. Faults left: blows against somebody seated, helping up from the floor (feet), long suitcases handed over, the loser of a tug who should rock back.
 
 ## Commands
 ```
