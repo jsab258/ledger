@@ -482,6 +482,7 @@ Blueprint: 8.x (TECH-PLAN.md), in lane-2026-11, production/lane/blueprint.
    c. Then make it: the sentence spoken without the word, so that its own weight falls right; the word from its own take, low, short, thrown away (or sharp, when he is frightened), set in with the measured gap; against it the engine's own control of pace and projection word by word. Six lines, before and after, measured.
    d. His first evening page (today by 19:00, two minutes) is Ron alone: today's game against the new one. Only when he says it is better do the other three follow.
    e. The owner has the PC every evening from 21:00 to 23:00, from Monday, 28 December, on (..\WINDOW.txt): no card, no model in memory in that time. Have the evening page ready by 18:50.
+   f. Room (28 December, 13:42): models/small/backbone-q4_0.gguf alone takes 35.6 GB; C: fell to 47.6 GB free. One such model at a time. It goes the day it has lost against the others; if it wins, write its place and size into CREDITS.md. Under 25 GB free on C: stop loading anything.
 Blueprint: 5.13, 3.6 and 8.x, in lane-2026-11, production/lane/blueprint.
 
 ## clothes2 (job 42, written anew 27 December, 13:30)
