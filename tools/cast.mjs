@@ -1,0 +1,13 @@
+// cast.mjs : of the sixty chance persons in crowd.json, who may play in the blind test. Every one walks twenty seconds at 1.25 m/s; measured are the swing of the arms, the bend of the elbows, chest against hips, how the head hangs, how bent the knees are.
+// Left out are the stiffer ones, and whoever goes on knees bent more than people like to see. The indices go to cast.json, which someone.mjs draws from.
+import fs from 'fs'; import { Walker } from '../src/walker.js'; import { makeBody, J } from '../src/body.js'; const C = JSON.parse(fs.readFileSync(new URL('./crowd.json', import.meta.url))), b = makeBody({ height: 1.8 }), R = [];
+const D = 180 / Math.PI, rng = a => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length * 0.95)] - s[Math.floor(s.length * 0.05)]; }, mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+for (let i = 1; i < C.length; i++) {
+  const w = new Walker(b, C[i], { seed: 100 + i }), L = [], inp = { vx: 0, vz: 1.25 }, ang = (a, c, k) => { const P = w.P, d = [0, 1, 2].map(j => P[3 * c + j] - P[3 * a + j]); return k ? Math.atan2(d[2], -d[1]) * D : d; };
+  for (let t = 0; t < 1500; t++) { w.step(1 / 60, inp); if (t < 300) continue; const v = [['armL', 'foreL', 'handL'], ['armR', 'foreR', 'handR'], ['thighL', 'shinL', 'footL'], ['thighR', 'shinR', 'footR']].map(([x, y, z]) => { const p = ang(J[x], J[y]), q = ang(J[y], J[z]), c = p[0] * q[0] + p[1] * q[1] + p[2] * q[2]; return [Math.atan2(p[2], -p[1]) * D, Math.acos(Math.min(1, c / Math.hypot(...p) / Math.hypot(...q))) * D]; }); L.push([v[0][0], v[1][0], v[0][1], v[1][1], (w.tr[0] - w.pel[0]) * D, w.headP * D, v[2][1], v[3][1], w.P[3 * J.handL], w.P[3 * J.handR]]); }
+  const col = k => L.map(x => x[k]); R.push({ i, arm: (rng(col(0)) + rng(col(1))) / 2, least: Math.min(rng(col(0)), rng(col(1))), elbow: (rng(col(2)) + rng(col(3))) / 2, twist: rng(col(4)), knee: (Math.min(...col(6)) + Math.min(...col(7))) / 2, standsKnee: C[i].flat, head: C[i].headDown ?? 0, chest: C[i].chestD ?? 0 });
+}
+const z = k => { const v = R.map(r => r[k]), m = mean(v), s = Math.sqrt(mean(v.map(x => (x - m) ** 2))); return r => (r[k] - m) / s; }, za = z('arm'), zl = z('least'), ze = z('elbow'), zt = z('twist'); for (const r of R) r.live = za(r) + zl(r) + ze(r) + 0.7 * zt(r);
+const S = [...R].sort((a, c) => c.live - a.live), ok = S.filter(r => r.standsKnee < 25).slice(0, 34).map(r => r.i).sort((a, c) => a - c);
+for (const r of S) console.log(String(r.i).padStart(3), ok.includes(r.i) ? 'in ' : 'out', Object.entries(r).slice(1).map(([k, v]) => k + ' ' + v.toFixed(1).padStart(5)).join('  '));
+fs.writeFileSync(new URL('./cast.json', import.meta.url), JSON.stringify(ok) + '\n'); console.log(ok.length, 'may play');
