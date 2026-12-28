@@ -1,4 +1,4 @@
-# Stand, 28 December, hour 6.5 of 16
+# Stand, 28 December, hour 7.7 of 16
 
 What stands
 - `src/walker.js`: the walk. Stands, sets off, strolls, walks, turns (walking, half round, on the spot), stops, runs, stops out of a run, kerb, stairs up and down, door (`src/door.js`), looks round. No recording in it.
@@ -7,7 +7,7 @@ What stands
 - `index.html` + `page/`: the page. He walks at once; keyboard, pad, touch; three people and the second skeleton; compare button (code or recording). Not published yet.
 - `tools/pen.py`, `tools/person.py`: chance persons for the blind test, thrown along the ways in which recorded people differ (`tools/crowd.json`); never taken from the recording they are shown beside.
 - `METHOD.md`: how he works and how he joins the game.
-- Trials 1 and 2 (not official): `doc/TRIALS.md`. Trial 1: 10 of 10 and 0 of 10. Trial 2: 0 and 0 of 10.
+- Trials 1 to 3 (not official): `doc/TRIALS.md`. Code taken for the real one: trial 1, 10 of 10 and 0 of 10; trial 2, 0 and 0 of 10; trial 3, 1 and 2 of 10 (the run both times).
 
 Since then
 - The recordings floated one to two centimetres over the floor; they stand on it now (`tools/real.py`).
@@ -17,11 +17,13 @@ Since then
 - Setting off and stopping: his speed now follows people's to a few centimetres a second (`src/follow.js`: `crisp`), first steps as quick as theirs.
 - Standing: hips over the front of the foot as people's, livelier, looks round further, shoulders level (`tools/standing.py`).
 
+- What trial 3 named and what was done: a jerk at every push-off (the hips fell 5 mm for one picture: gone); toes slid sideways at push-off (gone); an arm that stood off the body (gone); first step without the arm (mended); a bend at a run taken upright (mended); standing stiff, leaning back on bent knees (mended).
+
 Being worked on
-- Trial 3: twenty pairs, two fresh helpers, ten each.
+- Hands hang too far out seen from behind; the head halts in its sway; the head should lead more in a turn; weight over the standing leg before the first step. Then trial 4 with new draws.
 
 Next
-1. Mend what trial 3 says. 2. Frank, Ron, Rita on top of the middle person; a helper tells them apart. 3. Two official rounds. 4. MEASURE once more, REPORT.md, publish the page.
+1. Trial 4. 2. Frank, Ron, Rita on top of the middle person; a helper tells them apart. 3. Two official rounds. 4. MEASURE once more, REPORT.md, publish the page.
 
 Commands
 - Films to look at: `node tools/shoot.mjs out.mp4 back+side 8 0:0,1.6` ; three people: `node tools/three.mjs out.mp4 front walk` ; second skeleton: `node tools/rigfilm.mjs out.mp4 fq walk`

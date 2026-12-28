@@ -91,7 +91,7 @@ if __name__ == '__main__':
         for i, k in enumerate(TR):
             if k in LV: s[LV[k]] = round(float(w['lev'][i]), 3)
         return s
-    M_ = min(12, len(s)); want = [cart(x) for x in [m] + [m + (np.clip(rng.standard_normal(M_), -1.8, 1.8) * sd[:M_]) @ Vt[:M_] * sc for n in range(N)]]; got = list(want)
+    M_ = min(12, len(s)); want = [cart(x) for x in [m] + [m + (np.clip(rng.standard_normal(M_), -1.8, 1.8) * .75 * sd[:M_]) @ Vt[:M_] * sc for n in range(N)]]; got = list(want)
     best = [1e9] * len(got); keep = list(got); gain = np.full(len(got), .8)
     for it in range(6):
         r = [beats(*q) for q in runs([job(sheet(C[n % len(C)], x)) for n, x in enumerate(got)])]
