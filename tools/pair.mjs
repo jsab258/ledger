@@ -2,9 +2,17 @@
 //   follow(real, {seed, sheet}) -> frames of the code;  real = loadReal(dir, clip)
 import { NJ, J } from '../src/body.js'; import { Walker, wrap, sm } from '../src/walker.js';
 const gauss = (A, s) => { const n = A.length, r = Math.ceil(3 * s), o = new Float64Array(n); for (let i = 0; i < n; i++) { let a = 0, w = 0; for (let k = -r; k <= r; k++) { const j = i + k; let v; if (j < 0) v = 2 * A[0] - A[Math.min(n - 1, -j)]; else if (j >= n) v = 2 * A[n - 1] - A[Math.max(0, 2 * n - 2 - j)]; else v = A[j]; const e = Math.exp(-k * k / (2 * s * s)); a += e * v; w += e; } o[i] = a / w; } return o; };
+/** how many pictures a stride takes: where the feet stand to each other again as before */
+export function period(F) {
+  const n = F.length, d = gauss(F.map(f => { const x = f[3 * J.footL] - f[3 * J.footR], z = f[3 * J.footL + 2] - f[3 * J.footR + 2], [a, b, c, w] = [0, 1, 2, 3].map(k => f[NJ * 3 + k]), y = Math.atan2(2 * (a * c + b * w), 1 - 2 * (a * a + b * b)); return x * Math.sin(y) + z * Math.cos(y); }), 2); let best = 1e9, at = 66;
+  for (let k = 38; k < Math.min(100, n * 0.7); k++) { let s = 0, c = 0; for (let i = 0; i + k < n; i++) { s += (d[i] - d[i + k]) ** 2; c++; } s /= c; if (s < best * 0.92) { best = s; at = k; } } return at;
+}
 /** where the person went, how fast, which way the hips faced: the step's own sway taken out */
 export function pathOf(F) {
-  const n = F.length, X = gauss(F.map(f => f[0]), 12), Z = gauss(F.map(f => f[2]), 12), turn = j => { const o = []; let last = null; for (const f of F) { const [x, y, z, w] = [0, 1, 2, 3].map(k => f[NJ * 3 + 4 * j + k]); let a = Math.atan2(2 * (x * z + y * w), 1 - 2 * (x * x + y * y)); if (last != null) a = last + wrap(a - last); o.push(a); last = a; } return o; };
+  // the swing of the hips belongs to the stride, not to the way: a mean over exactly one stride takes it out, and what that mean blurs is given back once
+  const n = F.length, T = period(F), box = A => { const m = T / 2, o = new Float64Array(n), at = i => i < 0 ? 2 * A[0] - A[Math.min(n - 1, -i)] : i > n - 1 ? 2 * A[n - 1] - A[Math.max(0, 2 * n - 2 - i)] : A[i]; for (let i = 0; i < n; i++) { let a = 0, w = 0; for (let k = -Math.ceil(m); k <= Math.ceil(m); k++) { const e = Math.max(0, Math.min(1, m + 0.5 - Math.abs(k))); a += e * at(i + k); w += e; } o[i] = a / w; } return gauss(o, 3); };
+  const level = A => { const b = box(A), r = box(A.map((x, i) => x - b[i])); return b.map((x, i) => x + r[i]); };
+  const X = level(F.map(f => f[0])), Z = level(F.map(f => f[2])), turn = j => { const o = []; let last = null; for (const f of F) { const [x, y, z, w] = [0, 1, 2, 3].map(k => f[NJ * 3 + 4 * j + k]); let a = Math.atan2(2 * (x * z + y * w), 1 - 2 * (x * x + y * y)); if (last != null) a = last + wrap(a - last); o.push(a); last = a; } return o; };
   // hips and chest turn against each other in every stride: between the two lies the way he faces
   const yh = turn(0), yc = turn(J.chest), off = yh.reduce((s, a, i) => s + wrap(yc[i] - a), 0) / n, yaw = yh.map((a, i) => { const p = Math.max(0, i - 3), q = Math.min(n - 1, i + 3), v = Math.hypot(X[q] - X[p], Z[q] - Z[p]) / (q - p) * 60; return a + 0.55 * sm((v - 0.3) / 0.4) * (wrap(yc[i] - a) - off); });
   const Y = gauss(yaw, 14), vx = [], vz = []; for (let i = 0; i < n; i++) { const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1); vx.push((X[b] - X[a]) / (b - a) * 60); vz.push((Z[b] - Z[a]) / (b - a) * 60); }

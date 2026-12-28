@@ -9,7 +9,7 @@ export function camera(F, view, o = {}) {
   for (let i = 0; i < n; i++) {
     const x = g(X, i, 24), z = g(Z, i, 24), y = o.flat === false ? g(Y, i, 24) - 0.95 : 0; let a = yaw ?? 0;
     if (yaw == null && o.follow) { const i0 = Math.max(0, i - 30), i1 = Math.min(n - 1, i + 30); const dx = g(X, i1, 24) - g(X, i0, 24), dz = g(Z, i1, 24) - g(Z, i0, 24); if (Math.hypot(dx, dz) > 0.15) out.a = Math.atan2(dx, dz); a = out.a ?? 0; }
-    const off = { back: Math.PI, front: 0, side: Math.PI / 2, sideR: -Math.PI / 2, q: Math.PI * 0.78, fq: Math.PI * 0.2 }[view]; const d = a + off;
+    const off = { back: Math.PI, front: 0, side: Math.PI / 2, sideR: -Math.PI / 2, q: Math.PI * 0.78, fq: Math.PI * 0.2 }[view]; if (off == null) throw new Error('no such view: ' + view); const d = a + off;
     out.push([x + Math.sin(d) * D, y + H, z + Math.cos(d) * D, x, y + L, z]);
   }
   return out;
