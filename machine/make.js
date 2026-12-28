@@ -2,7 +2,7 @@
 import { NJ, NP, J, fk } from './skel.js';
 import { qmul, qinv, qrot, qlog, qexp, qslerp, qbasis, qnorm, yawq, heading, wrap, clamp, lerp, smooth, minjerk, norm, cross, dot, sub, add, mul, mad, mix, len, dist, rng } from './math.js';
 import { makeOff, joints, headingAt, legLength, plants, HEIGHT } from './body.js';
-import { piece, chain, movePiece, unlike, footWay } from './track.js';
+import { plantsOf, piece, chain, movePiece, unlike, footWay } from './track.js';
 import { form, HAND, gauss } from './form.js';
 import { Bender, N, closeLimb } from './bend.js';
 import { fingers, eyes, SHAPE } from './hands.js';
@@ -26,7 +26,11 @@ export function spot(p, m, t, name, side = 1, two = false) { const s = SPOTS[nam
 
 // ---- tracks
 // pieces laid end to end; T(i, seconds of the recording) -> picture of the track
-export function seq(lib, off, list, main = 0) { const ps = list.map(p => piece(lib.C, off, p)), tr = chain(ps, main, list.map(p => p.blend ?? .5)); tr.list = list; tr.when = (i, s) => tr.at[i] + Math.round((s - list[i].from) * 60 / (list[i].speed || 1)); return tr; }
+// a seam lies where on both sides the same feet stand on the ground; up to a sixth of a second is given or taken for that
+const stands = (m, t, mir) => { const P = plantsOf(m), on = P.map(L => L.some(p => p.a <= t && t <= p.b)); return mir ? [on[1], on[0]] : on; };
+export function evenSeams(lib, list) { const L = list.map(p => ({ ...p })); for (let i = 0; i + 1 < L.length; i++) { const A = L[i], B = L[i + 1]; if (A.loop || B.loop || A.src === B.src && Math.abs(A.to - B.from) < .02 || A.fixed || B.fixed) continue; const a = lib.C.get(A.src), b = lib.C.get(B.src), ta = F60(A.to) - 1, tb = F60(B.from), same = (x, y) => { if (x < 0 || y < 0 || x > a.T - 2 || y > b.T - 2) return false; const p = stands(a, x, A.mirror), q = stands(b, y, B.mirror); return p[0] === q[0] && p[1] === q[1]; }; if (same(ta, tb)) continue;
+    let done = false; for (let d = 1; d <= 10 && !done; d++) for (const [x, y] of [[-d, 0], [0, d], [d, 0], [0, -d]]) if (same(ta + x, tb + y) && ta + x - F60(A.from) > 15 && F60(B.to) - tb - y > 15) { A.to = (ta + x + 1) / 60; B.from = (tb + y) / 60; done = true; break; } } return L; }
+export function seq(lib, off, list, main = 0) { list = evenSeams(lib, list); const ps = list.map(p => piece(lib.C, off, p)), tr = chain(ps, main, list.map(p => p.blend ?? .5)); tr.list = list; tr.when = (i, s) => tr.at[i] + Math.round((s - list[i].from) * 60 / (list[i].speed || 1)); return tr; }
 export const move = (tr, yaw, c, p) => { movePiece(tr, yaw, c, p); tr._F = null; return tr; };
 export const root = (tr, t) => { t = clamp(Math.round(t), 0, tr.T - 1); return [tr.pose[t * NP], tr.pose[t * NP + 2]]; };
 // the calm stretch that goes on best from a pose (or leads best up to it)

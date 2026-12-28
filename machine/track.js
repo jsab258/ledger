@@ -6,7 +6,7 @@ import { qmul, qinv, qrot, qlog, qexp, qslerp, yawq, heading, wrap, clamp, smoot
 import { cut, onto, place, headingAt, joints, plants, BALL, ANKLE, legLength } from './body.js';
 const getq = (a, i) => [a[i], a[i + 1], a[i + 2], a[i + 3]], putq = (a, i, q) => { a[i] = q[0]; a[i + 1] = q[1]; a[i + 2] = q[2]; a[i + 3] = q[3]; };
 const plantCache = new Map();
-function plantsOf(m) { const k = m.id; if (!plantCache.has(k)) plantCache.set(k, plants(m)); return plantCache.get(k); }
+export function plantsOf(m) { const k = m.id; if (!plantCache.has(k)) plantCache.set(k, plants(m)); return plantCache.get(k); }
 // one piece on this body: pose in its own room, standing places of the feet with it
 export function piece(C, off, p) {
   const m = C.get(p.src), from = Math.round(p.from * 60), to = Math.min(m.T, Math.round(p.to * 60)), s0 = cut(m, from, to, p.mirror), s = onto(s0, off, [s0.pose[0], s0.pose[2]]), k = legLength(off) / legLength(m.off), a = [s0.pose[0], s0.pose[2]];

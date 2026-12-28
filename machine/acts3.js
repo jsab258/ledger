@@ -4,12 +4,12 @@ import { NP, J } from './skel.js';
 import { qmul, qinv, qrot, qbasis, yawq, norm, cross, dot, add, sub, mul, mix, dist, len, smooth, minjerk, clamp, wrap, rng, qslerp } from './math.js';
 import { person, seq, move, root, headAt, handAt, at, jp, jq, face, fwd, left, spot, glide, calmed, trim, thingPath, pathAt, gaze, finish, form, HAND, F60, gauss, chain, sitting, lowerSeat, calm } from './make.js';
 import { ACTS, furniture, seatFor, together, towards, holdFront, hold2, dip, against } from './acts.js';
-import { join, out, held, clasp, calmOf, nurse, bearingOf, beside, seatAt } from './acts2.js';
+import { join, out, held, clasp, calmOf, nurse, bearingOf, beside, seatAt, settle } from './acts2.js';
 import { reach, idle } from './reach.js';
 import { PLACES, SPOTS, thing, handPoint, handTurn } from './room.js';
 import { single, restTurn, pair, carryPath } from './hold.js';
 import { DUO, duo, closeUp } from './duo.js';
-import { WALK, SHIFT, SEAT, SIT, REACH } from './book.js';
+import { WALK, SHIFT, SEAT, SIT, REACH, GROUND } from './book.js';
 import { grasp, follow, setTo, isMid, knock, between, lean } from './touch.js';
 import { unlike, lead } from './track.js';
 import { parted } from './acts2.js';
@@ -66,6 +66,20 @@ const sat = (lib, r, down, up) => { const P = person(lib, r.who), rnd = rng(r.se
   const lk = gaze([...(down ? [{ t: 0, to: () => ctr, w: .3 }, { t: Math.max(1, on - 34), to: null }] : [{ t: 0, to: null }]), { t: on + 40, to: i => add(face(tr, i), mul(fwd(headAt(tr, i)), 2)), w: .2 }]), m = form(tr, lib.prior, [], { looks: lk, S: lib.prior.S });
   return { T, bodies: [finish(lib, P, m, lk, [], [], r.seed)], things: [seatThing(name, seat)], marks: { on, off }, solved: [m], people: [P], touches: [[]], tracks: [tr] }; };
 ACTS.sit = (lib, r) => sat(lib, r, true, false); ACTS.rise = (lib, r) => sat(lib, r, false, true);
+
+const upright = (rnd, n) => { const a = 2 + 4 * rnd(); return { src: '18_08a', from: a, to: a + n, mirror: rnd() < .5, blend: .5 }; };
+// ---- a hand under somebody's arm while he gets up from a seat or from the ground: one bends down beside him, takes hold, and comes up with him
+export function raise(lib, r) {
+  const A = person(lib, r.who, 0), B = person(lib, r.whom, 1), rnd = rng(r.seed), sA = A.side, name = SPOTS[r.from] ? r.from : 'arm', floor = r.whom.pose === 'floor', sp = .92 + .2 * r.force + .06 * rnd(), H = r.seat || .46, sg = r.side === 'left' ? 1 : r.side === 'right' ? -1 : sA ? 1 : -1; let S;
+  if (floor) { const u = GROUND.up[0], L = [{ src: '82_05', from: 3 + 4 * rnd(), mirror: rnd() < .5 }, { src: u.src, from: u.from, to: u.to, mirror: rnd() < .5, speed: .95 + .2 * r.force, blend: 1.15 }, upright(rnd, 2.6)]; L[0].to = L[0].from + 2.2; const c = calmed(lib, B.off, L, 1, 0, 0, false, rnd), tr = seq(lib, B.off, c.list, c.main); S = { tr, off: tr.when(1, 4.5) }; } else S = satTrack(lib, B, rnd, { H, down: false, up: true, stay: 2.2, post: 2.2, speed: .93 + .12 * rnd() });
+  const g0 = grasp(B, S.tr, name, sg, A, sA), h = g0.p(Math.max(0, S.off - 34))[1], R = reach(lib, A, { h, side: sA, rnd, hold: .4 + .25 * rnd(), linger: .1, pre: .5, post: 2.4, step: rnd() < .65 ? 1 : 0, speed: sp, leave: 'stay', load: 1 });
+  let [ta, tb, n, cutA, cutB] = together(R.tr, R.leaves, S.tr, S.off - 8, 200), T = Math.min(ta.T, tb.T); const on = R.on - cutA; let top = 0, up = n; for (let t = n; t < T; t++) top = Math.max(top, tb.pose[t * NP + 1]); while (up < T - 12 && tb.pose[up * NP + 1] < .95 * top) up++;
+  const off = Math.min(T - 8, up + 8 + Math.round(16 * rnd())), set = Math.max(0, R.set - cutA); T = Math.min(T, off + 70); ta = trim(ta, 0, T); tb = trim(tb, 0, T); const G = grasp(B, tb, name, sg, A, sA);
+  settle(ta, tb, A, B, { t: on, hand: i => handAt(ta, i, sA, G.l), spot: i => G.p(i), bearing: sg * (1.25 + .45 * rnd()), near: .5, far: 1.25, askew: 0, sides: [sA], set, off, reach: .69 * A.k });
+  { const p0 = G.p(on), E = new Float64Array(T * 2); for (let i = 0; i < T; i++) { const p = G.p(clamp(i, on, off)); E[2 * i] = .6 * (p[0] - p0[0]); E[2 * i + 1] = .6 * (p[2] - p0[2]); } const g = gauss(E, T, 2, 14); lead(ta, i => [g[2 * i], g[2 * i + 1]]); }
+  const hh = join(lib, r, A, B, { ta, tb, T, on, off, set, home: off + 36, sides: [sA], name, sgOf: () => sg, placed: true, still: true, fast: true, gives: .12, SB: lib.prior.S, comS: .09 }); hh.give = S.off - cutB;
+  return out(lib, r, A, B, hh, floor ? [] : [seatAt(hh.tb, B, 0, Math.max(4, S.off - cutB - 24), true, H)]); }
+{ const byHand = ACTS.help; ACTS.help = (lib, r) => ['arm', 'elbow', 'shoulder', 'back'].includes(r.from) || r.from === 'forearm' && r.whom.pose === 'sit' ? raise(lib, r) : byHand(lib, r); }
 
 // ---- a hand on a wall, a door, a table: touched, felt along, knocked at, banged on
 const FLAT = new Set(['table', 'desk', 'counter', 'low table', 'bench', 'chair', 'bar']);
