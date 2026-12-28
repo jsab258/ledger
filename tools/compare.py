@@ -1,5 +1,6 @@
 """compare.py out.png speed [frames.bin]: the code's joint curves laid over the spread of real people."""
-import sys, os, json, numpy as np, subprocess
+import sys, os, json, signal, numpy as np, subprocess
+signal.signal(signal.SIGPIPE, signal.SIG_DFL)
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from ruler import *
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
