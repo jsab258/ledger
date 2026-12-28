@@ -23,9 +23,9 @@ export const HOW = {
   // balance: how firmly he presses against an error, how far the pressure can go under the foot (forward, sideways on one foot, on two), how fast the plan follows him
   press: 3.0, reachF: 0.14, reachS: 0.08, reachS2: 0.12, follow: 5,
   // wish to path
-  tauU: 0.28, jerkTau: 0.07, accNow: 1.5, accWalk: 2.6, accRun: 4.2, turnW: 3.6, turnAcc: 15, turnAcc0: 9.5, headLead: 26, turnMax: 3.6, turnSpot: 2.1, turnStep: 0.95, twistD: 52,
+  tauU: 0.28, jerkTau: 0.07, accNow: 1.5, accWalk: 2.6, accRun: 4.2, turnW: 3.6, turnAcc: 15, turnAcc0: 9.5, headLead: 26, turnMax: 3.6, turnSpot: 2.1, turnStep: 0.60, turnStep0: 0.85, twistD: 52,
   // feet
-  standW: 0.175, width: 0.0878, toeOut: 7, copBack: -0.0445, copFront: 0.163, copOut: 0.0117, kneeLoadD: 18.6, kneeLoadV: 4.13, kneeLoadT: 0.114, unlockD: 5, riseMax: 1.08, pushD: 34, pushKneeD: 14, dorsiMaxD: 30, stepClear: 0.075, gapY: 0.0035, turnBend: 9, turnFold: 0.22, kneeJerkD: 3, arcA: 0.05, arcB: 0.07, arcC: 0.10, arcD: 0.42, fallW: 36.1, footIn: 0.45, footDown: -0.10, pitchIn: -2.2,
+  standW: 0.175, width: 0.0878, toeOut: 7, copBack: -0.0445, copFront: 0.163, copOut: 0.0117, kneeLoadD: 18.6, kneeLoadV: 4.13, kneeLoadT: 0.114, unlockD: 5, riseMax: 1.08, pushD: 34, pushKneeD: 14, dorsiMaxD: 30, stepClear: 0.075, gapY: 0.0035, turnBend: 9, turnFold: 0.22, kneeJerkD: 3, arcA: 0.05, arcB: 0.07, arcC: 0.10, arcD: 0.42, fallW: 36.1, footIn: 0.45, footAcc: 45, footDown: -0.10, pitchIn: -2.2,
   kneeHoldD: 2.64, kneeHoldV: -5.75, kneeHoldP: 0.328, dorsiLandD: 0.71, kneeSoftD: 1.3, kneeOffD: 37.8, kneeOffP: 0.403, kneeOffPow: 1.98, toeMaxD: 42,
   // the leg in the air: knee folds, opens, gives a little before the ground; the thigh overshoots and comes back
   kneeSwingD: 63.8, kneeSwingRunD: 121, runFoldAt: 0.531, runThighA: 0.448, runThighBD: 16.8, foldAt: 0.232, openAt: 0.753, kneeEndD: 13, kneeEndV: 1.2, thighA: 0.674, thighAV: -0.151, thighBD: 2.66, bumpA: 2.0, bumpB: 3.6, dorsiD: 8.27, dorsiEnd: 0.51, dorsiV: 0.421, land: 0.62, whipD: 15, heelInD: -5, fwdRun: 0.013, fwdRunPh: 0.38, fwdM: 0.0045, fwdPh: 0.55,
@@ -130,12 +130,13 @@ export class Walker {
     const beta = this.beta(u); this.betaN = beta;
     { const q = clamp(Math.abs(this.thd) / 2.6, 0, 1), a = clamp((Math.hypot(this.ax, this.az) - 1) / 3, 0, 1) * (1 - this.run), w = 11; this.tnv = (this.tnv || 0) + (w * w * (Math.max(q, a * 0.6) - (this.tn || 0)) - 2 * w * (this.tnv || 0)) * dt; this.tn = (this.tn || 0) + this.tnv * dt; this.give = h.turnBend * this.tn;
       const qa = clamp(Math.hypot(this.ax, this.az) / 0.8 + Math.abs(this.thd) / 1.5, 0, 1); this.tnq = (this.tnq ?? 1) + (qa - (this.tnq ?? 1)) * (1 - Math.exp(-dt / 0.15)); }
+    this.thS = (this.thS || 0) + (Math.abs(this.thd) - (this.thS || 0)) * (1 - Math.exp(-dt / lin(u, 0.2, 0.05, 0.7, 0.22)));
     const f0 = this.f[0], f1 = this.f[1], run = this.run;
     const turnErr = Math.abs(wrap(this.want - this.th));
     if (!this.walking) {
       if (ws > 0.08 || turnErr > 0.45) this.setOff(beta, turnErr); else if (this.stir) { this.stir = false; this.setOff(beta, 0); }
     }
-    const rate = this.walking ? Math.hypot(this.cadence(u), h.turnStep * this.thd * (1 - this.run)) / 2 * (1 + 0.008 * this.noise.v[0] + this.tempo) : 0;
+    const rate = this.walking ? Math.hypot(this.cadence(u), lin(u, 0.2, h.turnStep0, 0.7, h.turnStep) * this.thS * (1 - this.run)) / 2 * (1 + 0.008 * this.noise.v[0] + this.tempo) : 0;
     this.rate = this.walking ? rate : 0.8;
     this.eng += clamp((this.walking ? 1 : 0) - this.eng, -dt / 0.45, dt / 0.30);
     if (this.walking) {
@@ -267,9 +268,12 @@ export class Walker {
     if (!this.flat) { g = this.settle(f, o, x, z, yaw, th); x = _s[0]; z = _s[1]; } else f.ng = 0;
     f.nx = x; f.nz = z; f.nyaw = yaw;
     if (!f.down) {                                                   // the foot in the air is led to a new place, never thrown there
-      const w = 18, q = this.dt, k = q * w * w, c = 2 * w * q; if (f.fresh) { f.fresh = false; f.tx = x; f.tz = z; f.tyaw = yaw; f.vx = f.vz = f.vq = 0; f.tg = g; f.vg = 0; }
-      f.vx += (x - f.tx) * k - c * f.vx; f.vz += (z - f.tz) * k - c * f.vz; f.vq += (yaw - f.tyaw) * k - c * f.vq; f.tx += f.vx * q; f.tz += f.vz * q; f.tyaw += f.vq * q;
-      f.vg += (g - f.tg) * k * 2.2 - c * 1.5 * f.vg; f.tg += f.vg * q;
+      const q = this.dt, M = f.mj || (f.mj = new Float64Array(6)); if (f.fresh) { f.fresh = false; f.tx = x; f.tz = z; f.tyaw = yaw; M.fill(0); f.tg = g; f.vg = 0; }
+      // with the least jerk that still gets it there in time; what cannot be reached any more is left to the next step
+      const tr = Math.max(tl, 0.085), far = 0.012 + h.footAcc * tr * tr / 5.77; let dx = x - f.tx, dz = z - f.tz, dy = clamp(wrap(yaw - f.tyaw), -far * 4, far * 4); const m = Math.hypot(dx, dz); if (m > far) { dx *= far / m; dz *= far / m; }
+      const a = 60 / (tr * tr * tr), b = 36 / (tr * tr), c = 9 / tr, D = 1 + c * q + b * q * q;   // taken a little implicitly: calm at any rate of pictures
+      M[1] = (M[1] + q * (a * dx - b * M[0])) / D; M[0] += M[1] * q; f.tx += M[0] * q; M[3] = (M[3] + q * (a * dz - b * M[2])) / D; M[2] += M[3] * q; f.tz += M[2] * q; M[5] = (M[5] + q * (a * dy - b * M[4])) / D; M[4] += M[5] * q; f.tyaw += M[4] * q;
+      { const w = 18, k = q * w * w, c = 2 * w * q; f.vg += (g - f.tg) * k * 2.2 - c * 1.5 * f.vg; f.tg += f.vg * q; }
     }
   }
 
