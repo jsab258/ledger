@@ -13,3 +13,17 @@ What gave the code away (helper two)
 - rear heel still down when the front heel lands (02)
 
 What spoke against the recordings (helper one): single pictures that jump (measuring errors, cleaned since), stiff arms with crooked wrists (the suit guesses the hands; straightened since), the same frozen stance after stopping.
+
+Unofficial trial 2 (hour 3.2 to 3.7). Ten new pairs by lot, two fresh helpers, another chance person in every pair. Code taken for the real person: helper one **0 of 10**, helper two **0 of 10**. Both were 80 to 95 % sure. They took hundreds of pictures out of the films and followed head, hips and feet from one to the next.
+
+What gave the code away (both)
+- the trunk sinks 1 to 4 cm in a tenth of a second just before the front foot is down, nearly alike at every step (seen in six films)
+- the front foot still hovers 4 to 8 cm above the ground meanwhile and is then set down in one go; real feet skim the floor, touch with the heel, and creep a little as they push off
+- turning on the spot: one shoe goes straight through the other; the foot lifts once more at the end and hangs
+- run: thrown over the highest point too sharply, caught before the foot is down
+- first step: the knee is drawn up as for a stair
+- standing: the arms float on while the feet are nailed down; the real one is quiet, and his head turns quickly, the shoulders after it
+- after a stop the heel jumps 8 mm from one picture to the next
+- arms carried wide, left and right swing alike; real arms differ from side to side
+
+Done about it (hours 3.7 to 5): height of the body and give of the knee rebuilt after the recorded people; standing rebuilt (every joint is held and only changes with an event); the foot is braked on its way down as the shin muscles do it (sole 4 degrees a picture, before up to 20); shoes keep clear of each other; a long step pulls the body down; a handwriting of its own for each arm, left and right apart; legs that differ left from right as much as people's do.

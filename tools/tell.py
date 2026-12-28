@@ -36,7 +36,7 @@ def numbers(P, R, fps=60):
         try: n = [len(strikes(o, S)) for S in 'LR']; r['steps a second'] = np.mean([1 / np.mean(np.diff(strikes(o, S)) / fps) * 2 for S in 'LR' if len(strikes(o, S)) > 1])
         except Exception: pass
     return r
-GROUPS = {'stand': '77_01 77_02 82_08 69_16 69_18'.split(), 'run': RUNS, 'turn': '16_17 16_19 69_20 69_24 69_28 69_31 83_36 38_04 69_06 69_13 36_02 47_01 39_11 15_01'.split(), 'stairs': '13_35 14_21 83_25 83_27 83_28 83_35'.split()}
+GROUPS = {'stand': '77_02 82_08 69_16 69_18'.split(), 'run': RUNS, 'turn': '16_17 16_19 69_20 69_24 69_28 69_31 83_36 38_04 69_06 69_13 36_02 47_01 39_11 15_01'.split(), 'stairs': '13_35 14_21 83_25 83_27 83_28 83_35'.split()}
 def group(g): L = [d['clip'] for d in json.load(open(H + '/../ref/LIST.json'))]; return GROUPS[g] if g in GROUPS else [c for c in L if c not in sum([GROUPS[k] for k in ('stand', 'run', 'stairs')], []) and c != '86_11'] if g == 'walk' else L
 def table(out, seeds, clips):
     A = {}; B = {}

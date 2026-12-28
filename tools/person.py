@@ -23,16 +23,17 @@ def legs(N, rng, HOW):
     """each chance person gets leg curves of his own: the middle of the recorded people and a throw of the dice along the ways in which they differ from one another; the sheet that walks like that is then sought"""
     A = recorded(); A['heh'] = np.maximum(A['heh'], 0); X = np.concatenate([A[k] / SC[k] for k in SC], 1); m = np.median(X, 0); U, sv, Vt = np.linalg.svd(X - X.mean(0), full_matrices=False); sd = sv / np.sqrt(len(X) - 1); print('ways to differ', (sd ** 2 / (sd ** 2).sum()).round(2)[:8]); out = []
     for n in range(N + 1):
-        g = np.clip(rng.standard_normal(6), -1.5, 1.5) * (n > 0); y = m + (g * sd[:6]) @ Vt[:6]; T = {k: y[i * 101:(i + 1) * 101] * SC[k] for i, k in enumerate(SC)}; T['hes'] = np.clip(T['hes'], 0, 160); T['heh'] = np.maximum(T['heh'], 0); x = {**LEG, **{k: HOW[k] for k in LH}}; mk = lambda q, v: dict(v=v, sheet={'own': 0, 'even': 1, **{k: q[k] for k in LEG}, 'how': {k: q[k] for k in LH}}, seed=3)
-        z, c = fit(x, [T], [1.18], mk, rounds=10, prior=.2, quiet=True); out.append({**{k: round(z[k], 3) for k in LEG}, 'how': {k: round(z[k], 4) for k in LH}}); print('legs', n, 'left over', round(c, 2), flush=True)
+        g = np.clip(rng.standard_normal(6), -1.5, 1.5) * (n > 0); y = m + (g * sd[:6]) @ Vt[:6]; T = {k: y[i * 101:(i + 1) * 101] * SC[k] for i, k in enumerate(SC)}; T['hes'] = np.clip(T['hes'], 0, 160); T['heh'] = np.maximum(T['heh'], 0); x = {**LEG, **{k: HOW[k] for k in LH}}; st = 1.06 * float(np.exp(.07 * np.clip(rng.standard_normal(), -1.8, 1.8) * (n > 0))); mk = lambda q, v: dict(v=v, sheet={'own': 0, 'even': 1, 'stride': st, **{k: q[k] for k in LEG}, 'how': {k: q[k] for k in LH}}, seed=3)      # recorded people take steps 6 % longer than those of the laboratory
+        z, c = fit(x, [T], [1.18], mk, rounds=10, prior=.2, quiet=True); out.append({**{k: round(z[k], 3) for k in LEG}, 'stride': round(st, 3), 'how': {k: round(z[k], 4) for k in LH}}); print('legs', n, 'left over', round(c, 2), flush=True)
     return out
 if __name__ == '__main__':
-    N = int(sys.argv[1]) if len(sys.argv) > 1 else 0; rng = np.random.default_rng(1990); HOW = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', f"import('{H}/../src/walker.js').then(m=>console.log(JSON.stringify(m.HOW)))"])); keep = os.environ.get('LEGS'); Lg = [{**{k: q[k] for k in LEG}, 'how': q['how']} for q in json.load(open(keep))[:N + 1]] if keep else legs(N, rng, HOW)        # LEGS=crowd.json: the legs as they were drawn before
+    N = int(sys.argv[1]) if len(sys.argv) > 1 else 0; rng = np.random.default_rng(1990); HOW = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', f"import('{H}/../src/walker.js').then(m=>console.log(JSON.stringify(m.HOW)))"])); keep = os.environ.get('LEGS'); Lg = [{**{k: q[k] for k in LEG}, 'stride': q['stride'], 'how': q['how']} for q in json.load(open(keep))[:N + 1]] if keep else legs(N, rng, HOW)        # LEGS=crowd.json: the legs as they were drawn before
     clips = [x for x in WALKS if x not in ('38_04 69_06 69_13 39_11 47_01 82_08 15_01'.split())]; by = {}; L = {x['clip']: x for x in json.load(open(H + '/../ref/LIST.json'))}
     for c in clips: d = canon(c); by.setdefault(L[c]['person'], []).append(who(d['P'], d['R'], cad))
     K = list(next(iter(by.values()))[0]); X = np.array([[np.nanmean([q[k] for q in v]) for k in K] for v in by.values()]); X = np.where(np.isfinite(X), X, np.nanmedian(X, 0)); m = np.median(X, 0); sd = np.minimum(X.std(0), (np.percentile(X, 84, 0) - np.percentile(X, 16, 0)) / 2 * 1.15)
     lo, hi = np.percentile(X, 6, 0), np.percentile(X, 94, 0); C = np.corrcoef(X.T) * .5; np.fill_diagonal(C, 1); w, U = np.linalg.eigh(C); C = U @ np.diag(np.maximum(w, .05)) @ U.T; Lc = np.linalg.cholesky(C)
     walk = lambda D: [who(P, R, cad) for P, R in runs([job(d) for d in D])]
+    for l in Lg: l['stride'] = float(np.log(l['stride']))
     base = {k: 0. for k in K}; b0 = {**base, **Lg[0]}; q = walk([b0] + [{**b0, k: (.25 if k in LOG else .3 if k == 'width' else 5.)} for k in K]); x0 = q[0]; G = {k: (q[1 + i][k] - x0[k]) / (.25 if k in LOG else .3 if k == 'width' else 5.) for i, k in enumerate(K)}; G['list'] = 1.
     limit = lambda k: (-1.1, 1.1) if k in LOG else (-.45, .6) if k == 'width' else (-45, 45)
     print(f'{len(by)} people'); [print(f'{k:11s} people {m[i]:7.2f} +- {sd[i]:5.2f} ({lo[i]:.2f}..{hi[i]:.2f})   code {x0[k]:7.2f}   answers {G[k]:.2f}') for i, k in enumerate(K)]
@@ -43,6 +44,6 @@ if __name__ == '__main__':
         if it == 7: break
         for z, q, x in zip(Z, g, want):
             for i, k in enumerate(K):
-                if abs(G[k]) > .25: z[k] = float(np.clip(z[k] + .7 * (x[i] - q[k]) / G[k], *limit(k)))
+                if k != 'stride' and abs(G[k]) > .25: z[k] = float(np.clip(z[k] + .7 * (x[i] - q[k]) / G[k], *limit(k)))
     out = [{**sheet(z), 'wristD': round(7.3 + 1.2 * rng.standard_normal(), 1), 'wristSideD': round(4.1 + 1.2 * rng.standard_normal(), 1)} for z in Z]
     if N: json.dump([{k: (round(v, 3) if not isinstance(v, dict) else {a: round(b, 4) for a, b in v.items()}) for k, v in p.items()} for p in out], open(H + '/crowd.json', 'w'))
