@@ -2,7 +2,7 @@
 // out of recordings, places where hands have to be, looks, and what a thing does in a hand.
 import { NP, J } from './skel.js';
 import { qmul, qinv, qrot, qbasis, yawq, norm, cross, dot, add, sub, mul, mad, mix, dist, len, smooth, minjerk, clamp, wrap, rng, qslerp, hash, lerp } from './math.js';
-import { person, seq, move, root, headAt, handAt, at, jp, jq, face, fwd, left, spot, glide, calmed, trim, graft, yieldTo, pulse, thingPath, pathAt, pathOn, trailing, gaze, finish, form, HAND, F60, gauss } from './make.js';
+import { person, seq, move, root, headAt, handAt, at, jp, jq, face, fwd, left, spot, glide, calmed, trim, graft, yieldTo, pulse, thingPath, pathAt, pathOn, trailing, gaze, finish, form, HAND, F60, gauss, toy } from './make.js';
 import { reach, calmTrack } from './reach.js';
 import { PLACES, SPOTS, thing, handPoint, handTurn } from './room.js';
 import { single, restTurn, pair, carryPath, dangle } from './hold.js';
@@ -67,7 +67,7 @@ ACTS.give = (lib, r) => {
     const offA = gA.off || [0, 0, 0], offB = gB.off || [0, 0, 0], LA = add(lA, offA), LB = drop ? lB : add(lB, offB), heavy = gA.hangs ? t.kg : 0;
     const goalA = i => ({ p: add(add(M1(i), mul(UP, up)), qrot(Q, gAt)), q: qa }), goalB = i => { const d = i < take ? smooth((take - i) / 18) : 0; return { p: add(add(M1(i), drop ? mul(UP, -.012) : qrot(Q, gBt)), add(mul(f, .05 * d), drop ? mul(UP, -.03 * d) : add(mul(outB, .02 * d), mul(UP, heavy ? dip(heavy, i - off + 2) : 0)))), q: qb }; };
     touchA.push({ side: sA, t0: on, t1: off, a: setA, b: homeA, l: LA, goal: goalA, sq: .35, ease: 30 }); touchB.push({ side: sB, t0: take, t1: off + 5, a: setB, b: homeB, l: LB, goal: goalB, sq: .35, early: true, ease: 28 });
-    if (!gB.hangs && keeps) { const k = touchB[0]; k.t1 = T - 1; k.b = T + 30; k.goal = glide([{ goal: goalB }, { t: off + 4, goal: holdFront(tb, B, sB, gB), over: 46 }]); }
+    if (!gB.hangs && keeps) { const k = touchB[0]; k.t1 = T - 1; k.b = T + 30; k.goal = toy(glide([{ goal: goalB }, { t: off + 4, goal: holdFront(tb, B, sB, gB), over: 46 }]), rng((r.seed || 1) + 43), off + 44, T, gB.upright ? .4 : 1); }
     ma = form(ta, lib.prior, touchA, { looks: looksA, S: S(sitA) }); mb = form(tb, lib.prior, touchB, { looks: looksB, S: S(sitB) });
     const hang = (m, side, base, w0) => gA.hangs ? (i, q, hq) => { const z = qrot(hq, [0, 0, 1]); return qslerp(qmul(yawq(Math.atan2(z[0], z[2])), qbasis([0, 0, 1], UP, [-1, 0, 0])), base, w0(i)); } : gA.upright ? (i, q, hq) => { const z = qrot(hq, [0, 0, 1]), v = norm(add(UP, mul(z, .3))), x = norm(cross(v, qrot(q, [0, 0, 1]))); return qslerp(qbasis(x, v, cross(x, v)), base, w0(i)); } : null;
     const nudge = i => { const u = i - take; return u > 0 && u < 24 ? .035 * Math.sin(u / 24 * Math.PI * 2) * (1 - u / 24) : 0; }; const inBoth = i => { const p = handAt(ma, i, sA, LA), q = qmul(jq(ma, i, HAND[sA]), qmul(qinv(jq(ma, take, HAND[sA])), Q)); const q2 = qmul(q, [0, 0, Math.sin(nudge(i) / 2), Math.cos(nudge(i) / 2)]); return { p: sub(p, qrot(q2, gAt)), q: q2 }; };
