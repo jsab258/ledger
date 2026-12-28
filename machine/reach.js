@@ -1,7 +1,7 @@
 // A person reaches for something at a given height, with one hand or both, standing, crouching or sitting: the nearest real reach is taken from the book.
 import { NP, J } from './skel.js';
 import { REACH, LEAVE, STAND, SIT } from './book.js';
-import { seq, calmed, calm, F60, handAt, headAt, root, trim, sitting } from './make.js';
+import { seq, calmed, calm, F60, handAt, headAt, root, trim, sitting, graft } from './make.js';
 import { legLength } from './body.js';
 import { handPoint } from './room.js';
 import { clamp, qmul, qinv, qslerp, smooth } from './math.js';
@@ -23,8 +23,13 @@ export function reach(lib, P, o) {
   const w = L[2].speed || 1, lead = (e.on - e.from) / sp, tail = (W.to - W.off) / w, back = (W.home - W.off) / w, need = pre + (e.on - e.set) / sp - lead, c = calmed(lib, P.off, L, 1, Math.max(0, need), Math.max(0, post + back - tail), false, rnd), di = c.main - 1, tr = seq(lib, P.off, c.list, c.main);
   const on = tr.at[1 + di], leaves = tr.at[2 + di] + F60((W.off - W.from) / w), off = Math.min(leaves, on + F60(hold)), set = tr.when(di, e.set), home = leaves + F60(back);
   if (one) for (const x of [[e, set, leaves], [W, leaves, home]]) if ((x[0].hands || 'B') === 'B') { idle(lib, P, tr, 1 - side, Math.max(0, set - 8), Math.min(tr.T - 1, home + 14), rnd); break; }
+  if (o.free) letHang(lib, P, tr, Math.max(leaves + 8, home - 44), Math.min(tr.T, home + F60(post)), rnd);
   const cutA = Math.max(0, set - F60(pre)), cutB = Math.min(tr.T, home + F60(post)), t2 = trim(tr, cutA, cutB); return { tr: t2, set: set - cutA, on: on - cutA, off: off - cutA, leaves: leaves - cutA, home: home - cutA, e, W, index, mirror }; }
 // an arm that has nothing to do while the recorded one was busy: it goes from how it hung before to how it hangs afterwards, with the small life of a calm person
 export function idle(lib, P, tr, side, a, b, rnd) { const js = side ? [J.RightArm, J.RightForeArm, J.RightHand] : [J.LeftArm, J.LeftForeArm, J.LeftHand], c = calmTrack(lib, P, tr, 0, 0, rnd), g = (m, t, j) => { const o = Math.min(t, m.T - 1) * NP + 3 + 4 * j; return [m.pose[o], m.pose[o + 1], m.pose[o + 2], m.pose[o + 3]]; }; for (const j of js) { const qa = g(tr, a, j), qb = g(tr, b, j), ci = qinv(g(c, a, j)), n = b - a, late = .15 * rnd(); for (let t = a + 1; t < b; t++) { const u = (t - a) / n, q = qmul(qslerp(qa, qb, smooth((u - late) / (1 - late))), qslerp([0, 0, 0, 1], qmul(ci, g(c, t, j)), smooth(Math.min(u, 1 - u) * 5))), o = t * NP + 3 + 4 * j; for (let k = 0; k < 4; k++) tr.pose[o + k] = q[k]; } } tr._F = null; return tr; }
+// how far an elbow is bent, 0 = straight
+const bent = (tr, t, side) => { const o = t * NP + 3 + 4 * (side ? J.RightForeArm : J.LeftForeArm); return 2 * Math.acos(Math.min(1, Math.abs(tr.pose[o + 3]))); };
+// arms that have nothing left to do hang down (the recorded people often kept them ready for the next thing): from picture a on, one a little after the other
+export function letHang(lib, P, tr, a, b, rnd, sides = [0, 1]) { if (b - a < 24) return tr; let c = null; const late = 4 + 10 * rnd(), first = rnd() < .5 ? 0 : 1; for (const s of sides) { let m = 0, n = 0; for (let t = Math.max(a + 20, b - 45); t < b; t += 3) { m += bent(tr, t, s); n++; } if (!n || m / n < .62) continue; c ||= calmTrack(lib, P, tr, 0, 0, rnd, true); graft(tr, s, c, Math.round(a + (s === first ? 0 : late)), tr.T, 46 + Math.round(14 * rnd())); } return tr; }
 // a calm standing track as long as the given one
-export function calmTrack(lib, P, like, a, b, rnd) { const p0 = calm(lib, P.off, like.pose, 0, like.T, false, false, rnd); const c = calmed(lib, P.off, [p0], 0, 0, Math.max(0, like.T / 60 - (p0.to - p0.from)), false, rnd); return seq(lib, P.off, c.list, 0); }
+export function calmTrack(lib, P, like, a, b, rnd, hang = false) { const p0 = calm(lib, P.off, like.pose, 0, like.T, false, false, rnd, hang); const c = calmed(lib, P.off, [p0], 0, 0, Math.max(0, like.T / 60 - (p0.to - p0.from)), false, rnd, hang); return seq(lib, P.off, c.list, 0); }
