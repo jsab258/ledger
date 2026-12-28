@@ -40,6 +40,24 @@ def soft(x, s=0.8):
     """the light smoothing every motion studio gives its recordings: nothing below 5 beats a second is touched, what is faster than 10 is trembling of the markers"""
     if len(x) < 9: return x
     k = np.exp(-0.5 * (np.arange(-4, 5) / s) ** 2); k /= k.sum(); y = np.concatenate([2 * x[:1] - x[4:0:-1], x, 2 * x[-1:] - x[-2:-6:-1]]); return sum(w * y[i:len(y) - 8 + i] for i, w in enumerate(k))
+LK = eval(os.environ.get('LK', '(0.25, 0.10, 0.06, 0.6, 0.006, 1)'))
+def plant(P, Q, off, ank, hb):
+    """the suit lets a standing foot drift (about 5 cm a second). Studios lock it, and so is it done here: while heel or ball carries, that point stays where it is; hip, knee plane, foot angle and everything above stay as recorded"""
+    T = len(P); sm = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
+    for s in 'LR':
+        f, t, sh, th = J['foot' + s], J['toe' + s], J['shin' + s], J['thigh' + s]; pts = [P[:, f] + Q[:, f] @ np.array([0, -ank, -hb]), P[:, t] + Q[:, t] @ np.array([0, -0.022, 0.0])]; V = []; W = []
+        for q in pts:
+            v = np.gradient(q, axis=0) * 60; v[:, 1] = 0; sp = np.linalg.norm(v, axis=1); fast = np.linalg.norm(np.gradient(P[:, 0], axis=0)[:, [0, 2]], axis=1) * 60; lim = np.maximum(LK[0], LK[1] * fast)
+            V.append(v); W.append((1 - sm(q[:, 1], 0.022, 0.05)) * (1 - sm(sp, 0.55 * lim, lim)) * np.exp(-sp / LK[2]) + 1e-9)
+        w = np.minimum(1, (W[0] + W[1]) / 0.25); slip = (V[0] * W[0][:, None] + V[1] * W[1][:, None]) / (W[0] + W[1])[:, None]
+        # the smoothest shift d(t) of the foot that takes the drift out while it carries: least squares over the whole recording
+        D1 = (np.eye(T, k=1) - np.eye(T, k=-1)) * 30; D1[0] = D1[-1] = 0; D2 = (np.eye(T, k=1) - 2 * np.eye(T) + np.eye(T, k=-1)) * 3600; D2[0] = D2[-1] = 0; a = w / 0.01 ** 2; N = (D1.T * a) @ D1 + D2.T @ D2 / LK[3] ** 2 + np.eye(T) / LK[4] ** 2; d = np.linalg.solve(N, -(D1.T * a) @ slip)
+        l = np.linalg.norm(d, axis=1, keepdims=True); d *= np.minimum(1, 0.045 / np.maximum(l, 1e-9)); a, b = np.linalg.norm(off[sh]), np.linalg.norm(off[f]); H, K, A = P[:, th], P[:, sh], P[:, f] + d
+        g = A - H; r = np.linalg.norm(g, axis=1); m = np.maximum(np.linalg.norm(P[:, f] - H, axis=1), (a + b) * 0.9985); far = r > m; g[far] *= (m[far] / r[far])[:, None]; r = np.minimum(r, m); A = H + g; g /= r[:, None]                 # a leg cannot get longer
+        n = K - H; n -= (n * g).sum(1, keepdims=True) * g; nl = np.linalg.norm(n, axis=1, keepdims=True); x = (a * a - b * b + r * r) / (2 * r); y = np.sqrt(np.maximum(a * a - x * x, 0)); K2 = H + g * x[:, None] + n / np.maximum(nl, 1e-6) * y[:, None]
+        def turn(u, v, R):                                                                                       # the smallest turn that brings the bone to its new direction
+            u = u / np.linalg.norm(u, axis=1, keepdims=True); v = v / np.linalg.norm(v, axis=1, keepdims=True); c = np.cross(u, v); q = np.concatenate([c, 1 + (u * v).sum(1, keepdims=True)], 1); q /= np.linalg.norm(q, axis=1, keepdims=True); return mat(q) @ R
+        Q[:, th] = turn(K - H, K2 - H, Q[:, th]); Q[:, sh] = turn(P[:, f] - K, A - K2, Q[:, sh]); P[:, t] += A - P[:, f]; P[:, sh] = K2; P[:, f] = A
 HAND = Rx(np.radians(3.0)) @ Rz(np.radians(0.0))                                                                  # a hand that hangs: in line with the forearm, hardly bent
 CLEANED = {}
 def canon(clip):
@@ -83,6 +101,8 @@ def canon(clip):
     for s in 'LR':
         F = Q[:, J['foot' + s]]; pit = np.arcsin(np.clip(-F[:, 1, 2], -1, 1)); h = P[:, J['toe' + s], 1]; near = np.clip((0.065 - h) / 0.035, 0, 1); near = near * near * (3 - 2 * near)
         t = np.clip(pit, 0, np.radians(42)) * near; Q[:, J['toe' + s]] = np.stack([f @ Rx(-a) for f, a in zip(F, t)])
+    if os.environ.get('SLIP') is None:
+        for _ in range(LK[5]): plant(P, Q, off, ank, 0.034 * Ht)
     return dict(clip=clip, off=off, P=P, R=Q, Q=quat(Q), fps=60, height=Ht, leg=leg, ankle=ank, heelBack=0.034 * Ht, toeLen=0.040 * Ht)
 if __name__ == '__main__':
     import json, base64
