@@ -1,5 +1,6 @@
 // From pieces of recordings to one unbroken ground movement of a body of any size: pieces are laid down foot on foot,
 // the seams run out softly (position and speed carried over), and every foot that stands, stands on one spot.
+import { LIMB } from './bend.js';
 import { NJ, NP, J, fk } from './skel.js';
 import { qmul, qinv, qrot, qlog, qexp, qslerp, yawq, heading, wrap, clamp, smooth } from './math.js';
 import { cut, onto, place, headingAt, joints, plants, BALL, ANKLE, legLength } from './body.js';
@@ -48,6 +49,7 @@ export function chain(pieces, main = 0, blends = []) {
     if (s < 2) continue; for (let k = 0; k < 3; k++) { const va = pose[A + k] - pose[A - NP + k], vb = pose[B + NP + k] - pose[B + k]; X.push(pose[A + k] + va - pose[B + k]); V.push(va - vb); }
     const dq = [], dv = []; for (let j = 0; j < NJ; j++) { const o = 3 + 4 * j, qa = getq(pose, A + o), qa0 = getq(pose, A - NP + o), qb = getq(pose, B + o), qb1 = getq(pose, B + NP + o), wa = qlog(qmul(qinv(qa0), qa)), wb = qlog(qmul(qinv(qb), qb1)), pred = qmul(qa, qexp(wa)); dq.push(qlog(qmul(qinv(qb), pred))); dv.push([wa[0] - wb[0], wa[1] - wb[1], wa[2] - wb[2]]); }
     const end = Math.min(T - s, n); for (let t = 0; t < end; t++) { const u = t / n, u3 = u * u * u, f = 1 + u3 * (-10 + u * (15 - 6 * u)), g = n * (u + u3 * (-6 + u * (8 - 3 * u))); const o = (s + t) * NP; for (let k = 0; k < 3; k++) pose[o + k] += X[k] * f + clampV(V[k], .03) * g; for (let j = 0; j < NJ; j++) { const i2 = o + 3 + 4 * j, x = dq[j], v = dv[j]; putq(pose, i2, qmul(getq(pose, i2), qexp([x[0] * f + clampV(v[0], .12) * g, x[1] * f + clampV(v[1], .12) * g, x[2] * f + clampV(v[2], .12) * g]))); } } }
+  if (pieces.length > 1) hinged(pose, T);
   // standing places over the seams
   const pl = [0, 1].map(side => { const L = []; pieces.forEach((p, i) => { for (const q of p.plants[side]) { const n = { a: q.a + at[i], b: q.b + at[i], x: q.x, z: q.z, yaw: q.yaw, w: i === main ? 2 : 1 }, l = L[L.length - 1]; const d = l ? Math.hypot(n.x - l.x, n.z - l.z) : 9; if (l && n.a - l.b <= 10 && at.includes(n.a) && d < .24 && Math.abs(wrap(n.yaw - l.yaw)) < .8 || l && n.a - l.b <= 8 && d < .05) { const keep = l.w >= n.w ? l : n; l.x = keep.x; l.z = keep.z; l.yaw = keep.yaw; l.w = keep.w; l.b = n.b; } else L.push(n); } }); return L; });
   // a foot that only shuffles by less than a hand's breadth without leaving the ground stays where it is
@@ -56,6 +58,8 @@ export function chain(pieces, main = 0, blends = []) {
   const steps = [0, 1].map(side => pieces.flatMap((p, i) => (p.steps?.[side] || []).map(q => ({ ...q, a: q.a + at[i], b: q.b + at[i] })))); pl.forEach((L, side) => { for (let i = 1; i < L.length; i++) { const l = L[i - 1], n = L[i], d = Math.hypot(n.x - l.x, n.z - l.z), g = n.a - l.b; if (g >= 16 || d < .025) continue; const need = Math.round(22 + 30 * Math.min(d, .5)), m = (l.b + n.a) / 2; l.b = Math.max(l.a, Math.round(m - need / 2)); n.a = Math.min(n.b, Math.round(m + need / 2)); steps[side].push({ a: l.b, b: n.a, h: .025 + .12 * d }); } });
   return { off, T, pose, plants: pl, at, steps };
 }
+// elbows and knees are hinges: what a seam has turned out of the hinge is taken away, and none bends backwards
+const SOFTLO = .03; export function hinged(pose, T) { for (let t = 0; t < T; t++) for (const h of LIMB) { const LO = h.j === J.LeftForeArm || h.j === J.RightForeArm ? .04 : -.03; const o = t * NP + 3 + 4 * h.j, sg = pose[o + 3] < 0 ? -1 : 1; let a = 2 * Math.atan2(sg * (pose[o] * h.ax[0] + pose[o + 1] * h.ax[1] + pose[o + 2] * h.ax[2]), sg * pose[o + 3]); if (a < LO + SOFTLO) a = LO + SOFTLO * Math.exp((a - LO - SOFTLO) / SOFTLO); const n = Math.sin(a / 2); pose[o] = h.ax[0] * n; pose[o + 1] = h.ax[1] * n; pose[o + 2] = h.ax[2] * n; pose[o + 3] = Math.cos(a / 2); } }
 const clampV = (x, m) => clamp(x, -m, m);
 // the way of a body is led elsewhere: e(t) -> [x, z] metres. Each foot that stands gets one shift for the whole time it stands, the body goes along evenly
 export function lead(tr, e) { const E = new Float64Array(tr.T * 2); for (let t = 0; t < tr.T; t++) E.set(e(t), 2 * t); for (const L of tr.plants) for (const p of L) { let x = 0, z = 0, n = 0; for (let t = Math.max(0, p.a); t <= Math.min(tr.T - 1, p.b); t++) { x += E[2 * t]; z += E[2 * t + 1]; n++; } if (n) { p.x += x / n; p.z += z / n; } } for (let t = 0; t < tr.T; t++) { tr.pose[t * NP] += E[2 * t]; tr.pose[t * NP + 2] += E[2 * t + 1]; } tr._F = null; return tr; }
