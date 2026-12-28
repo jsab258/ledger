@@ -44,8 +44,8 @@ function atPlace(lib, r, up) {
   return { T, bodies: [finish(lib, P, m, lk, fL, fR, r.seed)], things, marks: { on, off, contacts: touches.map(k => ({ who: 0, side: k.side, t0: k.t0, t1: k.t1 })) }, solved: [m], people: [P], touches: [touches], tracks: [tr] };
 }
 // a small thing held in front of the belly
-const holdFront = (tr, P, side, g) => i => { const y = headAt(tr, i), c = jp(tr, i, J.Hips), f = fwd(y), l = left(y), o = side ? -1 : 1; return { p: add(add(add(c, mul(f, .34 * P.k)), mul(l, o * .06 * P.k)), mul(UP, (g.upright ? .16 : .24) * P.k)), q: handTurn(side, norm(add(add(mul(f, .8), mul(l, -o * .45)), mul(UP, .25))), norm(add(mul(l, o * .85), mul(UP, g.upright ? .1 : .5)))) }; };
-const hold2 = (tr, P, side, i) => { const y = headAt(tr, i), c = jp(tr, i, J.Hips); return add(add(c, mul(fwd(y), .36 * P.k)), mul(UP, .24 * P.k)); };
+export const holdFront = (tr, P, side, g) => i => { const y = headAt(tr, i), c = jp(tr, i, J.Hips), f = fwd(y), l = left(y), o = side ? -1 : 1; return { p: add(add(add(c, mul(f, .34 * P.k)), mul(l, o * .06 * P.k)), mul(UP, (g.upright ? .16 : .24) * P.k)), q: handTurn(side, norm(add(add(mul(f, .8), mul(l, -o * .45)), mul(UP, .25))), norm(add(mul(l, o * .85), mul(UP, g.upright ? .1 : .5)))) }; };
+export const hold2 = (tr, P, side, i) => { const y = headAt(tr, i), c = jp(tr, i, J.Hips); return add(add(c, mul(fwd(y), .36 * P.k)), mul(UP, .24 * P.k)); };
 export function seatFor(tr, P, back = true) { let x = 0, y = 0, z = 0, n = 0, sx = 0, sz = 0; for (let i = 0; i < tr.T; i += 5) { const p = jp(tr, i, J.Hips), h = headAt(tr, i); x += p[0]; y += p[1]; z += p[2]; sx += Math.sin(h); sz += Math.cos(h); n++; } return { kind: 'seat', h: Math.max(.2, y / n - .095 * P.k), at: [x / n, 0, z / n], yaw: Math.atan2(sx, sz) + Math.PI, back }; }
 ACTS.pick = (lib, r) => atPlace(lib, r, true);
 ACTS.place = (lib, r) => atPlace(lib, r, false);

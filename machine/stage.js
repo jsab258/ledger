@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { Figure, NF } from './figure.js';
 import { NP } from './skel.js';
 import { makeThing } from './things3d.js';
+import { viewOf } from './view.js';
 export class Stage {
   constructor(canvas, body) {
     this.r = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true }); this.r.setPixelRatio(1); this.r.shadowMap.enabled = true; this.r.shadowMap.type = THREE.PCFShadowMap; this.body = body;
@@ -25,10 +26,9 @@ export class Stage {
     const m = this.m, T = m.T, B = m.bodies; const pts = []; const step = Math.max(1, Math.floor(T / 60)); this.track = null;
     for (let t = 0; t < T; t += step) for (const b of B) pts.push([b.pose[t * NP], b.pose[t * NP + 1], b.pose[t * NP + 2], t]);
     const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const p of pts) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], p[k]); hi[k] = Math.max(hi[k], p[k]); }
-    let yaw; const v = m.view || {}, mid = Math.floor(T * .5) * NP;
+    let yaw; const v = m.view || {};
     if (v.yaw !== undefined) yaw = v.yaw;
-    else if (B.length > 1) { const a = B[0].pose, b = B[1].pose; let dx = 0, dz = 0; for (let t = 0; t < T; t += step) { dx += b[t * NP] - a[t * NP]; dz += b[t * NP + 2] - a[t * NP + 2]; } yaw = Math.atan2(dx, dz) + Math.PI / 2 + .35; }
-    else { const a = B[0].pose, q = [a[mid + 3], a[mid + 4], a[mid + 5], a[mid + 6]], fx = 2 * (q[0] * q[2] + q[3] * q[1]), fz = 1 - 2 * (q[0] * q[0] + q[1] * q[1]); yaw = Math.atan2(fx, fz) + .85; }
+    else yaw = viewOf(m).yaw;
     this.yaw = yaw; const side = [Math.cos(yaw), -Math.sin(yaw)], dep = [Math.sin(yaw), Math.cos(yaw)]; let w0 = 1e9, w1 = -1e9, d0 = 1e9, d1 = -1e9; for (const p of pts) { const s = p[0] * side[0] + p[2] * side[1], d = p[0] * dep[0] + p[2] * dep[1]; w0 = Math.min(w0, s); w1 = Math.max(w1, s); d0 = Math.min(d0, d); d1 = Math.max(d1, d); }
     let wide = w1 - w0 + 1.25; const pitch = v.pitch ?? .16; let c = [(w0 + w1) / 2 * side[0] + (d0 + d1) / 2 * dep[0], .93, (w0 + w1) / 2 * side[1] + (d0 + d1) / 2 * dep[1]];
     const f = Math.tan(this.cam.fov * Math.PI / 360);

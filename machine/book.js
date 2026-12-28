@@ -43,14 +43,28 @@ export const REACH = [
   { src: '26_09', hands: 'R', from: .25, set: .55, on: 2.18, off: 2.42, home: 3.55, to: 5.4, low: 1 },
   { src: '26_10', hands: 'B', from: .3, set: .7, on: 2.2, off: 2.52, home: 3.75, to: 4.55, low: 1, load: 1 },
   { src: '115_01', hands: 'B', from: 0, set: .55, on: 1.08, off: 1.27, home: 1.85, to: 2.15, low: 1, bow: 1, load: 1 },
-  { src: '115_06', hands: 'B', from: .1, set: .4, on: .78, off: .86, home: 1.4, to: 1.62, low: 1, load: 1 } ];
+  { src: '115_06', hands: 'B', from: .1, set: .4, on: .78, off: .86, home: 1.4, to: 1.62, low: 1, load: 1 },
+  { src: '143_11', hands: 'B', from: 1.3, set: 1.72, on: 2.08, off: 2.22, home: 2.46, to: 2.48, low: 1, load: 1, step: 1 },
+  { src: '143_11', hands: 'B', from: 3.55, set: 3.8, on: 4.2, off: 4.42, home: 4.7, to: 5.2, low: 1, load: 1, step: 1 },
+  { src: '143_13', hands: 'B', from: .35, set: .7, on: 1.08, off: 1.2, home: 1.48, to: 1.52, low: 1, load: 1, step: 1 },
+  { src: '143_13', hands: 'B', from: 2.85, set: 3.05, on: 3.45, off: 3.7, home: 4.05, to: 4.6, low: 1, load: 1, step: 1 },
+  { src: '143_10', hands: 'L', from: .8, set: 1.1, on: 1.5, off: 1.54, home: 1.78, to: 1.82, low: 1, step: 1 },
+  { src: '143_10', hands: 'L', from: 2.75, set: 2.97, on: 3.3, off: 3.34, home: 3.6, to: 4.4, low: 1, step: 1 },
+  { src: '70_04', hands: 'R', from: .9, set: 1.4, on: 2.15, off: 2.4, home: 3.1, to: 3.9, low: 1, aside: 1 },
+  { src: '70_04', hands: 'R', from: 10.6, set: 11.1, on: 12.25, off: 12.55, home: 13.4, to: 13.9, low: 1, aside: 1 } ];
+// walks with a load: from standing to standing, most of them with a turn
+export const WALK = { two: [{ src: '143_11', from: 2.5, to: 3.82 }, { src: '143_13', from: 1.5, to: 3.05 }, { src: '62_20', from: 3.45, to: 4.7 }], one: [{ src: '143_10', from: 1.8, to: 2.95, hands: 'L' }] };
+// from standing into walking: 'go' the first step begins, any time from 'a' to 'b' may be the seam
+export const WALKIN = [{ src: '143_10', from: .1, a: .5, b: .98 }, { src: '143_11', from: .65, a: 1.05, b: 1.6 }, { src: '86_09', from: 0, a: .8, b: 3.3 }];
+// heavy things pushed and pulled along the ground; on: the hands are there; go: it moves; off: the hands let go
+export const SHIFT = { push: [{ src: '82_06', from: .35, set: .6, on: 1.62, go: 2.0, off: 8.35, to: 9.0 }, { src: '81_05', from: .5, set: .75, on: 1.55, go: 2.0, off: 10.45, to: 11.35 }, { src: '81_06', from: .3, set: .5, on: 1.5, go: 1.9, off: 10.1, to: 10.55 }], pull: [{ src: '81_07', from: 0, set: .35, on: 1.4, go: 2.7, off: 9.7, to: 9.95 }] };
 // ways back from a thing: the hands go home, the feet stay, or step back, or turn away
 export const LEAVE = {
   stay: [{ src: '79_76', from: 9.2, off: 9.32, home: 9.68, to: 10.4, hands: 'B' }, { src: '79_20', from: 5.3, off: 5.42, home: 5.83, to: 6.2, hands: 'B' }, { src: '81_10', from: 12.62, off: 12.78, home: 13.2, to: 13.34, hands: 'B' }, { src: '80_01', from: 6.15, off: 6.27, home: 6.62, to: 7.05, hands: 'B' }, { src: '79_36', from: 3.56, off: 3.68, home: 4.15, to: 4.3, hands: 'R' }, { src: '80_25', from: 7.7, off: 7.86, home: 8.35, to: 9.2, hands: 'L' }],
   back: [{ src: '62_18', from: 3.5, off: 3.62, home: 3.95, to: 4.72, hands: 'B' }, { src: '62_20', from: 6.95, off: 7.06, home: 7.42, to: 8.03, hands: 'B' }, { src: '62_10', from: 15.62, off: 15.74, home: 16.12, to: 16.85, hands: 'B' }, { src: '62_19', from: 4.3, off: 4.4, home: 4.72, to: 5.5, hands: 'B' }, { src: '62_01', from: 7.55, off: 7.66, home: 8.05, to: 9.0, hands: 'B' }],
   turn: [{ src: '62_13', from: 9.2, off: 9.3, home: 9.75, to: 10.5, hands: 'B' }, { src: '62_03', from: 10.3, off: 10.42, home: 10.8, to: 11.48, hands: 'B' }] };
 // calm stretches: standing and sitting
-export const STAND = [['18_08a', 1.95, 9.3], ['40_10', .1, 4.5], ['22_13a', 4.75, 7.6], ['26_09', 3.7, 6.1], ['56_06', .1, 2.4], ['62_07', 4.05, 6.75], ['62_10', 1.65, 4.4]];
+export const STAND = [['18_08a', 1.95, 9.8], ['40_10', .1, 4.5], ['22_13a', 4.75, 7.6], ['26_09', 3.7, 6.1], ['56_06', .1, 2.4], ['18_08a', 13.9, 16.3], ['56_08', 0, 2.2], ['56_02', 6.7, 8.5], ['111_06', 10.85, 12.65], ['22_07b', .85, 2.5], ['22_15a', 2.55, 4.1], ['80_25', 0, 1.7], ['80_08', 0, 1.5], ['79_73', 5.85, 7.35], ['139_29', 0, 1.3], ['80_48', 0, 1.3], ['80_48', 8.27, 9.5], ['80_15', 8.3, 9.1], ['80_25', 8.25, 9.15], ['79_12', 7.67, 8.5], ['62_19', 1.55, 2.35], ['33_01b', 6.67, 7.45]];
 export const SIT = [['18_12a', 2.9, 10.0], ['13_04', 13.2, 17.8], ['13_04', 4.8, 7.6], ['18_12b', 6.7, 8.6], ['113_15', 2.9, 4.35]];
 // steps from standing to standing: metres forward and to the left, seconds
 export const STEP = {
@@ -86,6 +100,6 @@ export const HIT = {
 // on the ground: sitting there, and up from it
 export const GROUND = { sit: [['82_05', .2, 12.0]], up: [{ src: '140_08', from: 2.45, off: 4.25, stand: 5.3, to: 5.95 }] };
 
-const DOUBLE = new Set(['33', '62', '75', '77', '79', '80', '115', '139', '141', '143']), TIMES = ['from', 'to', 'set', 'on', 'off', 'home', 'end', 'stays', 'cut', 'hit', 'stand'];
+const DOUBLE = new Set(['33', '62', '75', '77', '79', '80', '115', '139', '141', '143']), TIMES = ['from', 'to', 'set', 'on', 'off', 'home', 'end', 'stays', 'cut', 'hit', 'stand', 'a', 'b'];
 const stretch = e => { if (Array.isArray(e)) { if (typeof e[0] === 'string') { if (DOUBLE.has(e[0].split('_')[0])) { e[1] *= 2; e[2] *= 2; } } else e.forEach(stretch); return; } if (e.src) { if (DOUBLE.has(e.src.split('_')[0])) for (const k of TIMES) if (e[k] !== undefined) e[k] *= 2; if (e.back) stretch(e.back); return; } Object.values(e).forEach(stretch); };
-[REACH, LEAVE, STAND, SIT, STEP, SEAT, BLOW, SHOVE, HIT, GROUND].forEach(stretch);
+[REACH, LEAVE, WALK, WALKIN, STAND, SIT, STEP, SEAT, BLOW, SHOVE, HIT, GROUND].forEach(stretch);

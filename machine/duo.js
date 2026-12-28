@@ -1,6 +1,8 @@
 // Two people out of one recording, laid onto two bodies of any size: how one answers the other is the recorded answer.
 import { NP, J } from './skel.js';
 import { calmed, seq, trim, F60, move, headAt, root, handAt, jp, jq, J3, gauss, fwd, left } from './make.js';
+import { WALKIN } from './book.js';
+import { unlikeM } from './make.js';
 import { clamp, wrap, smooth, mix, add, sub, mul, len, lerp } from './math.js';
 // by: who of the recording acts (a or b).  hand: which hand he acts with (0 left, 1 right), of: with what the other is held or takes (side of the body).
 // parts: the stretches used, seconds.  set/on/off/home of the hand that acts, set2/home2 of the other's hand, give: the other gives way
@@ -19,18 +21,20 @@ export const DUO = {
     { id: '18_03', by: 'a', hand: 1, of: 1, parts: [[.15, 4.93]], set: .25, set2: .25, on: 1.0, off: 9, give: 4.0, spot: 'hand', far: 1.6 },
     { id: '18_06', by: 'a', hand: 1, of: 1, parts: [[.1, 3.4]], set: .4, on: .92, off: 9, give: 1.5, spot: 'arm', far: 1.1 },
     { id: '18_05', by: 'a', hand: 1, of: 0, parts: [[.1, 3.65]], set: .2, on: 1.05, off: 9, give: 1.6, spot: 'arm', far: 1.0, walk: 1 }],
-  lead: [{ id: '18_07', by: 'a', hand: 1, of: 0, parts: [[0, 2.4]], set: -1, on: 0, off: 9, give: 0, spot: 'arm', walk: 1 }],
+  lead: [{ id: '18_07', by: 'a', hand: 1, of: 0, parts: [[.05, 2.4]], set: -1.25, on: -.5, off: 9, give: -.4, spot: 'arm', walk: 1, walkin: 2.1 }],
   help: [
     { id: '22_01', by: 'a', hand: 1, of: 1, parts: [[.9, 6.3]], set: 1.25, set2: 1.4, on: 1.85, up: 3.25, off: 4.62, home: 5.1, home2: 5.1 },
     { id: '22_02', by: 'b', hand: 1, of: 1, parts: [[0, 3.9]], set: .15, set2: .2, on: .72, up: 1.45, off: 2.75, home: 3.3, home2: 3.3 }],
   hold: [
     { id: '22_04', by: 'b', hand: 1, of: 0, parts: [[0, 4.3]], set: .1, on: .9, off: 4.4, spot: 'shoulder' },
-    { id: '22_05', by: 'a', hands: 2, of: 0, parts: [[0, 4.35]], set: -.3, on: .55, off: 4.12, home: 4.6, spot: 'shoulder' },
+    { id: '22_05', by: 'a', hands: 2, of: 0, parts: [[0, .42], [1.8, 4.35]], set: -.3, on: 1.98, off: 4.12, home: 4.6, spot: 'shoulder' },
     { id: '22_06', by: 'b', hands: 2, of: 0, parts: [[0, 4.18]], set: -.3, on: .68, off: 3.92, home: 4.4, spot: 'shoulder' }] };
+// the first steps out of standing that lead best into a pose of a walk
+function walkIn(lib, m, t, mirror, rnd) { let best = null; for (const w of WALKIN) { const c = lib.C.get(w.src); for (const mir of [false, true]) for (let u = F60(w.a); u <= F60(w.b); u += 2) { const d = unlikeM(m.pose, t, c.pose, u, mir) * (1 + .35 * rnd()) + .012 * (u / 60 - w.from); if (!best || d < best.d) best = { d, w, u, mir }; } } return { src: best.w.src, from: best.w.from, to: best.u / 60, mirror: best.mir !== mirror, blend: .4 }; }
 // -> { ta, tb, at(s): seconds of the recording -> picture, y: from the one who acts to the other }
-export function duo(lib, A, B, e, { mirror = false, speed = 1, pre = 0, post = 0, rnd = Math.random, parts = e.parts } = {}) {
+export function duo(lib, A, B, e, { mirror = false, speed = 1, pre = 0, post = 0, rnd = Math.random, parts = e.parts, walkin = 0 } = {}) {
   const wa = e.by === 'b' ? 'b' : 'a', wb = wa === 'a' ? 'b' : 'a', list = w => parts.map(([from, to]) => ({ src: e.id + w, from, to, mirror, speed, blend: .42 }));
-  const la = calmed(lib, A.off, list(wa), 0, pre, post, false, rnd), lb = calmed(lib, B.off, list(wb), 0, pre, post, false, rnd), ta = seq(lib, A.off, la.list, la.main), tb = seq(lib, B.off, lb.list, lb.main);
+  const begin = w => { const L = list(w); if (!walkin) return [L, 0, pre]; const m = lib.C.get(e.id + w), p = walkIn(lib, m, F60(parts[0][0]), mirror, rnd); L.unshift({ ...p, speed }); return [L, 1, Math.max(0, walkin - (p.to - p.from) / speed)]; }, [Pa, ia, pa] = begin(wa), [Pb, ib, pb] = begin(wb), la = calmed(lib, A.off, Pa, ia, pa, post, false, rnd), lb = calmed(lib, B.off, Pb, ib, pb, post, false, rnd), ta = seq(lib, A.off, la.list, la.main), tb = seq(lib, B.off, lb.list, lb.main);
   const sa = ta.at[la.main], sb = tb.at[lb.main], n = Math.min(sa, sb), T = Math.min(ta.T - sa, tb.T - sb) + n, X = trim(ta, sa - n, sa - n + T), Y = trim(tb, sb - n, sb - n + T), at0 = parts.map((_, i) => ta.at[la.main + i] - sa + n);
   const at = s => { let i = 0; while (i + 1 < parts.length && s >= parts[i + 1][0]) i++; const u = clamp(s, parts[i][0] - 9, i + 1 < parts.length ? parts[i][1] : 1e9); return at0[i] + Math.round((u - parts[i][0]) * 60 / speed); };
   return { ta: X, tb: Y, at, T }; }

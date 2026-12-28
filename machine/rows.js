@@ -1,0 +1,53 @@
+// A row of data in words -> checked -> numbers -> the finished movement.
+import { ACTS } from './acts.js';
+import './acts2.js';
+import './acts3.js';
+import { PLACES, THINGS, SPOTS, thing } from './room.js';
+import { viewOf } from './view.js';
+import { gauge } from './measure.js';
+const TOPS = ['floor', 'low shelf', 'chair', 'bench', 'low table', 'desk', 'table', 'counter', 'shelf', 'high shelf'], names = f => Object.keys(THINGS).filter(n => f(thing(n)));
+const HEAVY = names(t => t.grip === 'heavy'), LIGHT = names(t => t.grip !== 'heavy'), SMALL = names(t => ['paper', 'pinch'].includes(t.grip) && t.size[0] <= .24 && t.size[1] < .05), POCKETS = ['pocket', 'back pocket', 'coat'];
+const S = 'stand', T = 'sit', F = 'floor';
+// what each act takes. who, whom: the ways they may be; thing; from, to: the words allowed there; whom2: with another person these words are allowed instead
+export const SPEC = {
+  give: { who: [S, T], whom: [S, T], thing: LIGHT },
+  take: { who: [S, T], whom: [S, T], thing: LIGHT },
+  place: { who: [S, T], thing: LIGHT, to: TOPS, on: { whom: [S], thing: SMALL, to: POCKETS } },
+  pick: { who: [S, T], thing: LIGHT, from: TOPS, on: { whom: [S], thing: SMALL, from: POCKETS } },
+  carry: { who: [S], thing: LIGHT, from: TOPS, to: TOPS },
+  sit: { who: [S], to: ['chair', 'stool', 'bench', 'sofa', 'low table', 'box'] },
+  rise: { who: [S], from: ['chair', 'stool', 'bench', 'sofa', 'low table', 'box'] },
+  reach: { who: [S], to: ['door', 'wall', 'window', 'table', 'desk', 'counter', 'shelf', 'high shelf'] },
+  knock: { who: [S], to: ['door', 'wall', 'window', 'table', 'counter'] },
+  push: { who: [S], thing: HEAVY, on: { whom: [S], to: ['chest', 'shoulder', 'shoulder front', 'back', 'belly'] } },
+  pull: { who: [S], thing: HEAVY, on: { whom: [S], from: ['hand', 'wrist', 'forearm', 'elbow', 'arm', 'collar', 'shoulder'] } },
+  lead: { who: [S], whom: [S], from: ['hand', 'wrist', 'forearm', 'elbow', 'arm'] },
+  grab: { who: [S], whom: [S, T, F], to: ['hand', 'wrist', 'forearm', 'elbow', 'arm', 'shoulder', 'collar', 'neck', 'throat', 'hair', 'back'] },
+  hold: { who: [S], whom: [S, T, F], to: ['shoulder', 'arm', 'back', 'hand', 'cheek', 'neck', 'chest', 'knee'] },
+  help: { who: [S], whom: [T, F], from: ['hand', 'wrist', 'forearm', 'elbow', 'arm'] },
+  strike: { who: [S], whom: [S, T], to: ['jaw', 'cheek', 'belly', 'chest', 'back', 'side', 'arm', 'shoulder', 'neck', 'ear'] } };
+export const SIDES = ['front', 'behind', 'left', 'right'];
+const say = (e, ok) => { throw new Error(e + (ok ? ' Possible here: ' + ok.join(', ') + '.' : '')); };
+const body = (w, name, poses) => { w = w || {}; const height = +(w.height ?? 1.72), hand = w.hand ?? 'right', pose = w.pose ?? poses[0], girth = +(w.girth ?? 1); if (!(height >= 1.45 && height <= 2.05)) say(`${name}.height must lie between 1.45 and 2.05 metres.`); if (!['left', 'right', 'both'].includes(hand)) say(`${name}.hand is unknown.`, ['left', 'right', 'both']); if (!poses.includes(pose)) say(`${name}.pose "${pose}" does not go with this act.`, poses); return { height, hand, pose, girth: Math.min(1.35, Math.max(.85, girth)) }; };
+// -> the row in numbers, or an error that says in words what is wrong
+export function check(row) { const act = row.act, s0 = SPEC[act]; if (!s0) say(`There is no act "${act}".`, Object.keys(SPEC)); const s = row.whom && s0.on ? { ...s0, thing: undefined, from: undefined, to: undefined, ...s0.on } : s0, r = { act, will: 0, force: .5, seed: 1 };
+  for (const k of Object.keys(row)) if (!['act', 'who', 'whom', 'thing', 'from', 'to', 'side', 'will', 'force', 'seed', 'note'].includes(k)) say(`Unknown field "${k}".`, ['act', 'who', 'whom', 'thing', 'from', 'to', 'side', 'will', 'force', 'seed']);
+  r.who = body(row.who, 'who', s.who); if (s.whom) { if (!row.whom) say(`"${act}" needs whom.`); r.whom = body(row.whom, 'whom', s.whom); } else if (row.whom) say(`"${act}" is done alone here.`);
+  if (s.thing) { if (!row.thing) say(`"${act}" needs a thing${s0.on && !row.whom ? ' or a person (whom)' : ''}.`, s.thing); if (!s.thing.includes(row.thing)) say(`The thing "${row.thing}" does not go with "${act}".`, s.thing); r.thing = thing(row.thing); } else if (row.thing) say(`"${act}" takes no thing here.`);
+  for (const k of ['from', 'to']) { if (s[k]) { if (!row[k]) say(`"${act}" needs "${k}".`, s[k]); if (!s[k].includes(row[k])) say(`"${k}": "${row[k]}" does not go with "${act}".`, s[k]); r[k] = row[k]; } else if (row[k] !== undefined && row[k] !== null) { if (act === 'give' || act === 'take') continue; say(`"${act}" takes no "${k}" here.`); } }
+  if (row.side !== undefined && row.side !== null) { if (!r.whom || !['push', 'grab', 'hold', 'strike', 'pick', 'place'].includes(act)) say(`"side" goes only with push, grab, hold, strike, pick, place on another person.`); if (!SIDES.includes(row.side)) say(`side "${row.side}" is unknown.`, SIDES); if (row.side !== 'front') r.side = row.side; else if (r.whom.pose !== S) r.side = 'front'; }
+  for (const [k, lo] of [['will', -1], ['force', 0]]) if (row[k] !== undefined) { const v = +row[k]; if (!(v >= lo && v <= 1)) say(`"${k}" must lie between ${lo} and 1.`); r[k] = v; } if (row.seed !== undefined) r.seed = +row.seed || 1;
+  return special(r); }
+// what does not go together
+function special(r) { const a = r.act, t = r.thing, both = r.who.hand === 'both';
+  if ((a === 'give' || a === 'take') && r.who.pose === T && r.whom.pose === T) say('Of the two who give and take at most one may sit.');
+  if (a === 'take' && r.will < -.3 && (r.who.pose !== S || r.whom.pose !== S)) say('A tug-of-war (take with will below -0.3) needs two standing people.');
+  if (t && t.grip === 'two') r.who.hand = 'both'; if (r.whom && both && ['give', 'take', 'lead', 'help', 'strike', 'pull', 'pick', 'place'].includes(a) && t?.grip !== 'two') r.who.hand = 'right';
+  if (r.whom && t?.grip === 'two') r.whom.hand = 'both'; if ((a === 'give' || a === 'take') && r.whom.hand === 'both' && t.grip !== 'two') r.whom.hand = 'right'; if (r.who.pose === T && ['pick', 'place'].includes(a) && !['table', 'desk', 'low table', 'counter', 'floor', 'chair', 'bench', 'low shelf', undefined].includes(a === 'pick' ? r.from : r.to)) say('A seated person does not reach that high.');
+  for (const w of [r.from, r.to]) if (t && PLACES[w] && !r.whom) { const top = PLACES[w].h + (t.grip === 'two' ? t.size[1] * .6 : t.grip === 'handle' ? t.size[1] + .05 : .03); if (top > 1.13 * r.who.height) say(`A person of ${r.who.height} metres cannot reach the ${w} with this thing.`); }
+  if (r.whom?.pose === F && ['back', 'collar', 'throat', 'chest', 'belly'].includes(r.to) && r.side === 'behind' && r.to !== 'back') say('From behind that place is out of reach.'); return r; }
+// The machine looks at its own work: what a finished movement falls short of (0: it holds every measure)
+export function fault(g, act) { const over = (x, lim) => x > lim ? .3 + (x - lim) / lim : 0; return 3 * over(g.hand, .005) + 1.5 * over(g.inside.d, .01) + 1.2 * over(g.things.d, .02) + 1.5 * over(g.slide, .01) + g.over.reduce((s, o) => s + .3 + 3 * (o.x - 1), 0) + g.kinks.reduce((s, k) => s + .12 + .5 * (k.x - 1), 0) + (g.pull && !g.pull.ok ? 1.5 : 0); }
+// row -> finished movement. Several are made, each from other pieces of recordings, until one holds every measure; time: how long it may look (ms)
+export function make(lib, row, { look = true, tries = 7, time = 1100 } = {}) { const r = check(row), t0 = performance.now(); let best = null, n = 0, last = 0; for (; n < (lib.real ? tries : 1); n++) { const t1 = performance.now(); if (n && t1 - t0 + 1.1 * last > time) break; let m; try { m = ACTS[r.act](lib, { ...r, who: { ...r.who }, whom: r.whom && { ...r.whom }, seed: r.seed + 1009 * n }); } catch (e) { if (n + 1 >= tries && !best) throw e; continue; } m.row = row; const g = lib.real ? gauge(m, lib.real) : null, f = g ? fault(g, r.act) : 0; m.gauge = g; m.fault = f; m.go = n; if (!best || f < best.fault) best = m; last = performance.now() - t1; if (f < .02) break; }
+  best.tries = n + 1; if (look) best.view = { yaw: viewOf(best).yaw }; return best; }
