@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-28T08:39+01:00",
+ "updated": "2026-12-28T09:21+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -359,6 +359,14 @@
    "fit": "After movement, and before everything costs double on 4 January.",
    "q": "game",
    "start": "2027-01-01T07:00"
+  },
+  {
+   "where": "later",
+   "state": "waiting",
+   "steps": [],
+   "name": "Fabrics woven from threads",
+   "what": "Tweed, donkey jacket, denim, knitwear: each woven once thread by thread, then used as the surface of our clothes.",
+   "wait": "after the clothes no longer shake"
   },
   {
    "where": "later",
