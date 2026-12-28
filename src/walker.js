@@ -19,19 +19,19 @@ const via = (v, a, fa, b, fb, c, fc) => v < b ? mix(fa, fb, clamp((v - a) / (b -
 /** What any body does. Angles in degrees where the name ends in D. Tuned against the ruler, by speed. */
 export const HOW = {
   // rhythm
-  stepK: 1.222, stepMin: 1.0, betaA: 0.593, betaB: -0.045, runBetaA: 0.306, runBetaB: -0.025, runStepA: 2.42, runStepB: 0.125,
+  stepK: 1.222, stepMin: 1.0, betaA: 0.593, betaB: -0.045, runBetaA: 0.296, runBetaB: -0.025, runStepA: 2.42, runStepB: 0.125,
   // balance: how firmly he presses against an error, how far the pressure can go under the foot (forward, sideways on one foot, on two), how fast the plan follows him
   press: 3.0, reachF: 0.14, reachS: 0.08, reachS2: 0.12, follow: 3,
   // wish to path
   tauU: 0.28, jerkTau: 0.07, accNow: 1.5, accWalk: 2.6, accRun: 4.2, turnW: 3.6, turnAcc: 15, turnAcc0: 9.5, headLead: 26, turnMax: 3.6, turnSpot: 2.1, turnStep: 0.95, twistD: 52,
   // feet
-  width: 0.0827, toeOut: 7, copBack: -0.0416, copFront: 0.173, copOut: 0.0147, kneeLoadD: 13.6, kneeLoadV: 2.98, kneeLoadT: 0.08, unlockD: 5, riseMax: 1.10, arcA: 0.05, arcB: 0.07, arcC: 0.10, arcD: 0.42, fallW: 36.1, footIn: 0.45, footDown: -0.10, pitchIn: -2.2,
+  width: 0.0827, toeOut: 7, copBack: -0.0416, copFront: 0.173, copOut: 0.0147, kneeLoadD: 13.6, kneeLoadV: 2.98, kneeLoadT: 0.08, unlockD: 5, riseMax: 1.08, gapY: 0.0035, kneeJerkD: 3, arcA: 0.05, arcB: 0.07, arcC: 0.10, arcD: 0.42, fallW: 36.1, footIn: 0.45, footDown: -0.10, pitchIn: -2.2,
   kneeHoldD: 0.0642, kneeHoldV: -3.94, kneeHoldP: 0.322, dorsiLandD: -4.71, kneeSoftD: 1.07, kneeOffD: 40.7, kneeOffP: 0.382, kneeOffPow: 1.71, toeMaxD: 42,
   // the leg in the air: knee folds, opens, gives a little before the ground; the thigh overshoots and comes back
-  kneeSwingD: 56.6, kneeSwingRunD: 122, runFoldAt: 0.52, runThighA: 0.454, runThighBD: 15.1, foldAt: 0.258, openAt: 0.677, kneeEndD: 6.95, kneeEndV: 1.2, thighA: 0.749, thighAV: -0.148, thighBD: -5.31, bumpA: 2.0, bumpB: 3.6, dorsiD: 2.8, dorsiEnd: 0.418, dorsiV: 0.101, land: 0.62, whipD: 7, heelInD: -5, fwdRun: 0.013, fwdRunPh: 0.38, fwdM: 0.0045, fwdPh: 0.55,
+  kneeSwingD: 56.6, kneeSwingRunD: 121, runFoldAt: 0.531, runThighA: 0.448, runThighBD: 16.8, foldAt: 0.258, openAt: 0.677, kneeEndD: 6.95, kneeEndV: 1.2, thighA: 0.749, thighAV: -0.148, thighBD: -5.31, bumpA: 2.0, bumpB: 3.6, dorsiD: 2.8, dorsiEnd: 0.418, dorsiV: 0.101, land: 0.62, whipD: 7, heelInD: -5, fwdRun: 0.013, fwdRunPh: 0.38, fwdM: 0.0045, fwdPh: 0.55,
   // height; the hip joints sit this much ahead of the middle of his weight
   hipStand: -0.012, hipAhead: 0.0471,
-  kneeApexD: 10.2, kneeLandD: 11.9, apex: 0.241, apexV: 0.00512, up4: 0.0303, landR: -0.08, runLandD: 32.8, runRise: 0.0211, runSoft: 1.03, runMid: 0.203, runMidV: 0.008, runMidD: 46.7, runOffD: 18.3, runHip: -0.0201, runLean: 6.5,
+  kneeApexD: 10.2, kneeLandD: 11.9, apex: 0.241, apexV: 0.00512, up4: 0.0303, landR: -0.08, runLandD: 29.4, runRise: 0.0259, runSoft: 0.768, runMid: 0.192, runMidV: 0.008, runOffPow: 0.737, runOffD: 19.2, runHip: -0.0313, runLean: 6.5,
   // pelvis
   pYawD: 5.6, pYawV: 0.4, pRollD: 3.6, pPitchD: 0.9, pYawPh: 0.0, pRollPh: 0.08, pRoll3: 0.38, pPitchPh: -0.04,
   // chest
@@ -121,7 +121,7 @@ export class Walker {
     this.ahead(wx, wz, dt);
     const u = Math.hypot(this.ux, this.uz);
     // walk or run
-    if (this.runT < 0.5 ? (ws > 2.25 && u > 1.0) : (ws < 2.05 || u < 0.9 && ws < 2.25)) this.runT = 1 - this.runT;
+    if ((this.runT < 0.5 ? (ws > 2.25 && u > 1.0) : (ws < 2.25 && u < 2.15)) && !this.f.some(f => !f.down && f.ph > 0.80)) this.runT = 1 - this.runT;
     this.run += clamp(this.runT - this.run, -dt / 0.38, dt / 0.38);
     // ---- 2. the clock of the stride, and the feet that leave and land ---------------------------------
     const ve = Math.hypot(u, 0.32 * Math.abs(this.thd));
@@ -208,7 +208,7 @@ export class Walker {
   }
   land(f) {
     const h = this.h;
-    f.down = true; f.x = f.tx; f.z = f.tz; f.g = f.tg; f.yaw = f.tyaw; f.hs = f.hsT; f.hsd = f.hsT > 0 ? h.pitchIn * Math.min(this.amp, 1.8) * (1 - 0.5 * this.run) * clamp(f.hsT / 0.2, 0, 1) : 0; f.tc = 0; f.landed = true; f.n = (f.n || 0) + 1; f.k1 = f.pk; f.k1d = clamp(f.pkd || 0, 0, 2.5); f.eG = 1.3 * (this.s.uneven ?? 1) * this.gauss(); f.pitch0 = f.pitch;
+    f.down = true; f.x = f.tx; f.z = f.tz; f.g = f.tg; f.yaw = f.tyaw; f.hs = f.hsT; f.hsd = f.hsT > 0 ? h.pitchIn * Math.min(this.amp, 1.8) * (1 - 0.5 * this.run) * clamp(f.hsT / 0.2, 0, 1) : 0; f.tc = 0; f.landed = true; f.n = (f.n || 0) + 1; f.kM = null; f.k1 = f.pk; f.k1d = clamp(f.pkd || 0, 0, 2.5); f.eG = 1.3 * (this.s.uneven ?? 1) * this.gauss(); f.pitch0 = f.pitch;
     const o = this.f[f.s > 0 ? 1 : 0];
     if (!this.first) this.strike(f);
     // stop here? the other foot would only shuffle
@@ -367,7 +367,7 @@ export class Walker {
     if (run > 0) {
       const T = 0.5 / this.rate, tc = Math.min(beta / this.rate, T * 0.94), tf = T - tc, t = pst / this.rate, ld = h.runLandD, tgx = nx.down ? nx.nx : nx.tx, tgz = nx.down ? nx.nz : nx.tz;
       const yc = reach(nx, tgx ?? nx.x, tgz ?? nx.z, nx.down ? nx.g : nx.tg, 0.07, ld); let q = st.run0;
-      if (!q || q.n !== st.n) { q = st.run0 = { n: st.n, y: this.yR ?? yc, v: this.yRv ?? -0.8 }; if (this.yR == null) q.y = yc; }
+      if (!q || q.n !== st.n) { q = st.run0 = { n: st.n, y: (this.yR ?? yc) + (this.yRv ?? 0) * (dt - Math.min(t, dt)), v: this.yRv ?? -0.8 }; if (this.yR == null) q.y = yc; }
       const yt = yc + h.runRise, vt = clamp((yc - yt) / tf + G * tf / 2, 0.1, 2.2); let yr, vr;
       if (t < tc) { const x = t / tc, x2 = x * x, x3 = x2 * x, x4 = x3 * x, x5 = x4 * x, A = -G * h.runSoft * tc * tc, at = z => 0; yr = q.y * (1 - 10 * x3 + 15 * x4 - 6 * x5) + q.v * tc * (x - 6 * x3 + 8 * x4 - 3 * x5) + A * (0.5 * x2 - x3 + 0.5 * x4) + vt * tc * (-4 * x3 + 7 * x4 - 3 * x5) + yt * (10 * x3 - 15 * x4 + 6 * x5); q.yt = yt; q.vt = vt; }
       else { const w = t - tc, x = clamp(w / tf, 0, 1), y1 = q.yt ?? yt, v1 = q.vt ?? vt; yr = y1 + v1 * w - G * w * w / 2 + (yc - (y1 + v1 * tf - G * tf * tf / 2)) * sm(x); }
@@ -444,6 +444,7 @@ export class Walker {
       const W = (f.landed ? sm((p - h.arcA) / h.arcB) * e : 1) * (f.live ? sm((h.arcD - p) / h.arcC) : 1) * (1 - run); if (W > 0) {
         const H = _h[i], L = legLen(b, this.kneeSt(f, i, p, beta)), dx = f.x - cx - H[0], dz = f.z - czz - H[2], d = f.g + b.ankle + Math.sqrt(Math.max(L * L - dx * dx - dz * dz, 0.1)) - H[1] - y; y += W * clamp(d, -0.03, 0.03);
       } } }
+    y = carry(this.yc || (this.yc = new Float64Array(5)), y, dt, mix(h.gapY, 0.009, run), 14);
     // feet that stand: rolled over heel, sole, ball, toe
     for (let i = 0; i < 2; i++) {
       const f = this.f[i];
@@ -462,14 +463,20 @@ export class Walker {
         let kd = (f.landed && f.live || f.first0 && !f.landed) && this.walking ? this.kneeSt(f, i, p, beta) / D2R : Math.max(h.kneeHoldD + this.odd[i].hold, 0.6), rise = 0;
         if (!f.landed && !f.first0 && f.live && this.walking) kd += (h.kneeOffD - kd) * Math.pow(clamp((p - h.kneeOffP) / (beta - h.kneeOffP), 0, 1.2), h.kneeOffPow);
         { const m = (this.walking ? 1 : 0) + (f.landed ? 2 : 0) + (f.live ? 4 : 0); if (f.km !== m) { if (f.km != null && f.kdL != null && !(f.km === 1 && m === 5)) f.kO = f.kdL - kd; f.km = m; } f.kO = (f.kO || 0) * Math.exp(-dt / 0.09); if (f.landed && f.tc < dt * 1.5) f.kO = 0; kd += f.kO; f.kdL = kd; }
-        if (run > 0) { const x = p / beta; kd = mix(kd, x < 0.42 ? mix(3, h.runMidD, sm((x - 0.2) / 0.22)) : h.runOffD + (h.runMidD - h.runOffD) * (0.5 + 0.5 * Math.cos(Math.PI * clamp((x - 0.42) / 0.58, 0, 1))), run); }
-        const on = this.walking && f.live ? mix(sm((p - 0.14) / 0.10), sm((p - 0.07) / 0.06), run) : 1;
+        const ac = 2 * b.thigh * b.shin;
+        if (run > 0) {                                                  // a runner's knee gives as far as the body falls into it, then it stretches in its own time and the heel comes up
+          const x = p / beta, d0 = far(pit), kr = Math.acos(clamp((d0 * d0 - b.thigh ** 2 - b.shin ** 2) / ac, -1, 1)) / D2R; if (!(f.kM > kr) && (x < 0.62 || f.kM == null)) { f.kM = kr; f.xM = x; }
+          kd = mix(kd, h.runOffD + (f.kM - h.runOffD) * Math.pow(0.5 + 0.5 * Math.cos(Math.PI * clamp((x - f.xM) / (1 - f.xM), 0, 1)), h.runOffPow), run);
+        }
+        const kc = f.kc || (f.kc = new Float64Array(5)); if (f.landed && f.tc < dt * 1.5 || run === 0) kc[0] = 0; else kd = carry(kc, kd, dt, 3, 16);
+        const on = this.walking && f.live ? mix(sm((p - 0.14) / 0.10), sm((p / beta - 0.15) / 0.2), run) : 1;
         if (on > 0) {
           let q = f.rise || 0; const D = z => far(pit - z);
-          const d0 = D(0), full = b.leg, ac = 2 * b.thigh * b.shin, ka = d0 < full ? Math.acos(clamp((d0 * d0 - b.thigh ** 2 - b.shin ** 2) / ac, -1, 1)) : -Math.sqrt(4 * full * (d0 - full) / ac), wk = h.kneeSoftD * D2R, kk = kd * D2R;
+          const d0 = D(0), full = b.leg, ka = d0 < full ? Math.acos(clamp((d0 * d0 - b.thigh ** 2 - b.shin ** 2) / ac, -1, 1)) : -Math.sqrt(4 * full * (d0 - full) / ac), wk = h.kneeSoftD * D2R, kk = this.first ? kd * D2R : Math.min(kd * D2R, f.pk + clamp(f.pkd || 0, -8, 12) * dt + h.kneeJerkD * D2R);
           if (ka < kk + 6 * wk) { const kw = kk + (ka < kk - 25 * wk ? 0 : wk * Math.log(1 + Math.exp((ka - kk) / wk))), Lw = Math.sqrt(b.thigh ** 2 + b.shin ** 2 + ac * Math.cos(kw));
             for (let k = 0; k < 4; k++) { const e0 = D(q) - Lw, g = (D(q + 0.01) - Lw - e0) / 0.01; q -= clamp(e0 / Math.min(g, -0.02), -0.25, 0.25); q = clamp(q, 0, 1.35); } rise = q; }
         }
+        if (rise > mix(h.riseMax, 1.27, run) && f.live && this.walking && p > mix(0.5, beta * 0.6, run)) { this.liftOff(f, p - this.rate * dt); this.aim(f, this.f[1 - i], beta); continue; }
         f.rise = rise; rise *= on; pit -= rise; f.twist = f.s * h.heelInD * D2R * sm(rise / 0.6);
         f.pitch = pit; ankleOf(f.A, b, h, f.x, f.g, f.z, f.yaw, pit, f);
       }
@@ -478,7 +485,7 @@ export class Walker {
     for (let i = 0; i < 2; i++) {
       const f = this.f[i]; if (!f.down) continue;
       const H = _h[i], dx = f.A[0] - (cx + H[0]), dz = f.A[2] - (czz + H[2]), rm = b.leg * 0.99998, lim = f.A[1] + Math.sqrt(Math.max(rm * rm - dx * dx - dz * dz, 0.05)) - H[1];
-      const g = y - lim, k = 0.0004; if (g > 0.002 && this.walking && f.live && f.ph > mix(0.45, beta * 0.6, run) && f.ph < 0.97) { this.liftOff(f, f.ph - this.rate * dt); continue; } // a foot he can no longer reach has left the ground if (g > -k) y -= g > k ? g : (g + k) * (g + k) / (4 * k);
+      const g = y - lim, k = 0.0004; if (g > 0.002 && this.walking && f.live && f.ph > mix(0.45, beta * 0.6, run) && f.ph < 0.97) { this.liftOff(f, f.ph - this.rate * dt); this.aim(f, this.f[1 - i], beta); continue; } // a foot he can no longer reach has left the ground if (g > -k) y -= g > k ? g : (g + k) * (g + k) / (4 * k);
     }
     const W = P; W[0] = cx; W[1] = y; W[2] = czz; Q[0] = qp[0]; Q[1] = qp[1]; Q[2] = qp[2]; Q[3] = qp[3];
     for (let i = 0; i < 2; i++) {
@@ -512,7 +519,7 @@ export class Walker {
     const th = this.th, tl2 = this.at(this.pth, tl) - this.pth[0], thl = th + tl2;
     // where the hip will be when the foot lands
     const o = _c; this.hipThen(f, tl, o); const Hx = o[0], Hz = o[1];
-    const Hy = this.yLand(f) - b.hipDrop + b.hipHalf * Math.sin((this.rollAtLanding || 0) + f.s * this.pos2()); f.pred = [Hx, Hy, Hz];
+    const Hy = this.yLand(tl) - b.hipDrop + b.hipHalf * Math.sin((this.rollAtLanding || 0) + f.s * this.pos2()); f.pred = [Hx, Hy, Hz];
     // the footprint, with the foot pitched as it will arrive
     const legA = Math.atan2(((f.tx - Hx) * Math.sin(thl) + (f.tz - Hz) * Math.cos(thl)), Hy - f.tg - b.ankle);
     const hs = clamp(mix(h.dorsiLandD * D2R + legA - h.kneeLandD * 0.5 * D2R, 0.07, run), -0.07, 0.50); f.hsT = f.hsT == null ? hs : mix(f.hsT, hs, 0.35);
@@ -543,7 +550,7 @@ export class Walker {
     f.swinging = true; f.yawN = f.yaw + f.twist * (1 - sm(s)) + (f.tyaw - f.yaw) * sm(s) + f.s * h.whipD * D2R * bp; f.sw = s;
   }
   /** height of the body at the landing of this foot, as trunk() worked it out */
-  yLand() { return mix(this.yNext ?? this.y, this.yRunNext ?? this.y, this.run > 0 ? sm(this.run) : 0); }
+  yLand(t = 0) { const o = this.yc, k = o ? (o[3] + (o[4] + 14 * o[3]) * t) * Math.exp(-14 * t) : 0; return k + mix(this.yNext ?? this.y, this.yRunNext ?? this.y, this.run > 0 ? sm(this.run) : 0); }
 
   leg(f, jt, hx, hy, hz) {
     const b = this.b, P = this.P, Q = this.Q, A = f.A, a = b.thigh, c = b.shin;
@@ -637,6 +644,13 @@ function pendulum(A, d, fa, va, lean, ref, refd, refdd, er, erd, erdd, run) {
   if (A.e < 0.03) { A.e = 0.03; if (A.ed < 0) A.ed *= -0.1; }
 }
 
+/** what would jump at a stroke is carried over: the gap is kept as an offset that dies away. o = [set, last, speed, offset, its speed] */
+function carry(o, v, dt, gap, w) {
+  if (!o[0]) { o[0] = 1; o[1] = v; o[2] = o[3] = o[4] = 0; return v; }
+  o[4] += (-w * w * o[3] - 2 * w * o[4]) * dt; o[3] += o[4] * dt; let x = v + o[3]; const p = o[1] + o[2] * dt;
+  if (Math.abs(x - p) > gap) { const y = p + (x > p ? gap : -gap); o[3] += y - x; x = y; o[4] = 0; }
+  o[2] = (x - o[1]) / dt; o[1] = x; return x;
+}
 const h00_ = s => (2 * s - 3) * s * s + 1, h10_ = s => ((s - 2) * s + 1) * s, h01_ = s => (3 - 2 * s) * s * s;
 /** 0 at both ends, 1 at its top */
 function bump(s, a, b) { const p = a / (a + b); return s <= 0 || s >= 1 ? 0 : Math.pow(s / p, a) * Math.pow((1 - s) / (1 - p), b); }
