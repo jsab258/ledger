@@ -1,4 +1,4 @@
-# Stand, 28 December, hour 5.8 of 16
+# Stand, 28 December, hour 6.5 of 16
 
 What stands
 - `src/walker.js`: the walk. Stands, sets off, strolls, walks, turns (walking, half round, on the spot), stops, runs, stops out of a run, kerb, stairs up and down, door (`src/door.js`), looks round. No recording in it.
@@ -11,14 +11,17 @@ What stands
 
 Since then
 - The recordings floated one to two centimetres over the floor; they stand on it now (`tools/real.py`).
-- `tools/judge.py`: a judge made of numbers. It learns from 38 recorded walks and the code's walks what tells them apart. At first it knew 9 of 10 walks, now 7 of 10 (5 would be guessing).
-- Rebuilt after what it said: the heel gives by a centimetre, the knee is nearly straight before the foot lands, the free foot hangs turned out, hips and small of the back sway as people's do, steps are narrower, runners carry their weight over the standing foot.
+- `tools/judge.py`: a judge made of numbers. It learns from 38 recorded walks and the code's walks what tells them apart. At first it knew 9 of 10 walks, now 5 to 6 of 10 (5 is guessing). In turns it still knows 9 of 10.
+- The legs are fitted on the very paths of the recorded people (`tools/followfit.py`).
+- Balance: he strayed metres from his way in one run out of ten; causes found and mended, `tools/stray.mjs` tests it on 852 ways.
+- Setting off and stopping: his speed now follows people's to a few centimetres a second (`src/follow.js`: `crisp`), first steps as quick as theirs.
+- Standing: hips over the front of the foot as people's, livelier, looks round further, shoulders level (`tools/standing.py`).
 
 Being worked on
-- `tools/followfit.py`: the legs are fitted on the very paths of the recorded people, slow, ordinary and brisk together.
+- Trial 3: twenty pairs, two fresh helpers, ten each.
 
 Next
-1. Fresh critic and trial 3. 2. Helper tells the three people apart. 3. Two official rounds. 4. MEASURE once more, REPORT.md, publish the page.
+1. Mend what trial 3 says. 2. Frank, Ron, Rita on top of the middle person; a helper tells them apart. 3. Two official rounds. 4. MEASURE once more, REPORT.md, publish the page.
 
 Commands
 - Films to look at: `node tools/shoot.mjs out.mp4 back+side 8 0:0,1.6` ; three people: `node tools/three.mjs out.mp4 front walk` ; second skeleton: `node tools/rigfilm.mjs out.mp4 fq walk`

@@ -59,7 +59,7 @@ export function follow(real, o = {}) {
   const p = pathOf(real.F), n = p.n, v0 = Math.hypot(p.vx[0], p.vz[0]), still = v0 < 0.22, lead = o.lead ?? 0.27, leadY = o.leadY ?? 0.25, pre = 6, foot = o.free ? null : firstStep(real.F, p.Y);
   const at = (A, t) => { const i = Math.max(0, Math.min(n - 1.0001, t * 60)), k = i | 0; return A[k] + (A[Math.min(n - 1, k + 1)] - A[k]) * (i - k); };
   // he walks in at the speed the recording begins with; wherever he is then, there the path is laid
-  const w = new Walker(real.body, o.sheet || {}, { seed: o.seed ?? 1, x: p.X[0] - (still ? 0 : p.vx[0] * pre), z: p.Z[0] - (still ? 0 : p.vz[0] * pre), yaw: p.Y[0], ground: o.ground && ((x, z) => o.ground(x - dx, z - dz)), how: o.how }), inp = { vx: 0, vz: 0, gait: o.gait }, out = []; let dx = 0, dz = 0;
+  const w = new Walker(real.body, o.sheet || {}, { seed: o.seed ?? 1, x: p.X[0] - (still ? 0 : p.vx[0] * pre), z: p.Z[0] - (still ? 0 : p.vz[0] * pre), yaw: p.Y[0], ground: o.ground && ((x, z) => o.ground(x - dx, z - dz)), how: { turnMax: 3.6, turnAcc: 15, ...(o.how || {}) } }), inp = { vx: 0, vz: 0, gait: o.gait }, out = []; let dx = 0, dz = 0;
   for (let i = 0; i < pre * 60; i++) { inp.vx = still ? 0 : p.vx[0]; inp.vz = still ? 0 : p.vz[0]; inp.face = p.Y[0]; w.step(1 / 60, inp); }
   // both begin with the same foot in front
   if (foot && !still && !o.ground) for (let i = 0; i < 90; i++) { const to = foot.ph - w.rate * foot.t, a = w.ph - to; if (a - Math.floor(a) < w.rate / 60) break; w.step(1 / 60, inp); }

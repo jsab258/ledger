@@ -32,16 +32,28 @@ def times(out):
     from moves import times as T
     def v_of(P): x = smooth(P[:, 0, 0], 5); z = smooth(P[:, 0, 2], 5); return np.hypot(np.gradient(x), np.gradient(z)) * 60
     def yaw(R, j=0): return np.unwrap(np.arctan2(R[:, j, 0, 2], R[:, j, 2, 2])) * D
+    # from standing: from 15 to 85 of 100 parts of the speed he then walks at (its middle from 1 to 2.5 s later); coming to rest: the same backwards
     def start(P):
-        v = smooth(v_of(P), 6); top = np.median(v[-30:]) if len(v) > 60 else v.max(); a = np.where(v > .15 * top)[0]; 
-        a = a[a > 0][0]; b = np.where(v[a:] > .85 * top)[0][0] + a; return (b - a) / 60
-    def stop(P): v = smooth(v_of(P), 6); top = np.median(v[:40]); b = np.where(v > .15 * top)[0][-1]; a = np.where(v[:b] > .85 * top)[0][-1]; return (b - a) / 60
+        v = smooth(v_of(P), 6); n = len(v)
+        for i in range(3, n - 70):
+            if v[i] > .3 and v[max(0, i - 40):i - 1].min() < .1 and v[i + 25:i + 70].mean() > .5:
+                top = np.median(v[i + 60:min(n, i + 150)]); a = i
+                while a > 0 and v[a] > .15 * top: a -= 1
+                return (a + 1 + np.where(v[a + 1:] > .85 * top)[0][0] - a) / 60
+    def stop(P): v = smooth(v_of(P), 6)[::-1]; return start_rev(v)
+    def start_rev(v):
+        n = len(v)
+        for i in range(3, n - 50):
+            if v[i] > .3 and v[max(0, i - 40):i - 1].min() < .12 and v[i + 25:i + 50].mean() > .5:
+                top = np.median(v[i + 40:min(n, i + 100)]); a = i
+                while a > 0 and v[a] > .15 * top: a -= 1
+                return (a + 1 + np.where(v[a + 1:] > .85 * top)[0][0] - a) / 60
     def turn(P, R):
         y = smooth(yaw(R), 5); w = np.gradient(y) * 60; k = np.abs(w).argmax(); a = b = k
         while a > 0 and abs(w[a - 1]) > 25: a -= 1
         while b < len(w) - 1 and abs(w[b + 1]) > 25: b += 1
         return (b - a) / 60, abs(y[b] - y[a])
-    rec = {'start': ['82_08'], 'stop': ['16_33', '16_34', '16_57', '82_14'], 'quarter turn walking': ['16_17', '16_19', '69_20', '69_24', '69_28', '69_31', '83_36'], 'half turn walking': ['36_02', '39_11', '47_01', '38_04', '69_06']}
+    rec = {'start': '10_04 14_21 16_32 29_01 32_01 55_04 69_01 69_06 82_08 82_11 83_36 91_04 91_10 91_17'.split(), 'stop': '16_08 16_33 16_34 16_57 26_01 82_14 83_36 91_04 91_17'.split(), 'quarter turn walking': ['16_17', '16_19', '69_20', '69_24', '69_28', '69_31', '83_36'], 'half turn walking': ['36_02', '39_11', '47_01', '38_04', '69_06']}
     mine = {'start': ['start', 'startFast'], 'stop': ['stop', 'stopFast', 'stopSlow'], 'quarter turn walking': ['turnL', 'turnR'], 'half turn walking': ['turnBack']}
     out.append('\n### How long it takes, seconds\n'); out.append('| | real people | the code |\n|---|---|---|')
     for k in rec:
@@ -49,7 +61,7 @@ def times(out):
         for c in rec[k]: d = canon(c); r.append(start(d['P']) if k == 'start' else stop(d['P']) if k == 'stop' else turn(d['P'], d['R'])[0])
         for n in mine[k]:
             for s in (3, 5, 8, 11): subprocess.run(['node', H + '/moves.mjs', '/tmp/ms.bin', n, str(s)], check=True); P, R = load('/tmp/ms.bin'); m.append(start(P[60:]) if k == 'start' else stop(P) if k == 'stop' else turn(P, R)[0])
-        out.append(f'| {k} | {min(r):.2f} to {max(r):.2f} | {min(m):.2f} to {max(m):.2f} |')
+        r = sorted(x for x in r if x); m = sorted(x for x in m if x); print(k, 'people', np.round(r, 2), 'code', np.round(m, 2)); out.append(f'| {k} | {r[0]:.2f} to {r[-1]:.2f}, middle {np.median(r):.2f} | {m[0]:.2f} to {m[-1]:.2f}, middle {np.median(m):.2f} |')
 def pad(out):
     q = json.loads(subprocess.run(['node', H + '/latency.mjs'], capture_output=True, check=True).stdout); out.append('\n### Pad to body, thousandths of a second (until any part of him has moved 1 cm or turned 2 degrees from what he would have done)\n'); out.append('| | mean | worst of 12 | what moves first |\n|---|---|---|---|'); out.extend(f"| {k} | {x['ms']} | {x['worst']} | {x['first']} |" for k, x in q['delay'].items()); out.append('\n### Cost of a person, thousandths of a second a picture\n'); out.append(', '.join(f'{k} {x}' for k, x in q['cost'].items()))
 if __name__ == '__main__':
