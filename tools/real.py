@@ -55,11 +55,34 @@ def plant(P, Q, off, ank, hb):
         # and the same for the height: a shoe that stands flat stands on the floor, not one or two centimetres above or in it (the suit's legs are not equally long)
         pit = np.degrees(np.arcsin(np.clip(-Q[:, f][:, 1, 2], -1, 1))); va = np.linalg.norm(np.gradient(P[:, f], axis=0), axis=1) * 60; wf = np.exp(-(pit / 4) ** 2) * (1 - sm(va, 0.10, 0.25)) * (1 - sm(P[:, t, 1], 0.045, 0.065)); e = wf / 0.002 ** 2; d[:, 1] = np.linalg.solve(np.diag(e) + D1.T @ D1 / 0.03 ** 2 + D2.T @ D2 / 1.2 ** 2 + np.eye(T) / 0.03 ** 2, e * (0.026 - P[:, t, 1]))
         l = np.linalg.norm(d, axis=1, keepdims=True); d *= np.minimum(1, 0.045 / np.maximum(l, 1e-9)); a, b = np.linalg.norm(off[sh]), np.linalg.norm(off[f]); H, K, A = P[:, th], P[:, sh], P[:, f] + d
-        g = A - H; r = np.linalg.norm(g, axis=1); m = np.maximum(np.linalg.norm(P[:, f] - H, axis=1), (a + b) * 0.9985); far = r > m; g[far] *= (m[far] / r[far])[:, None]; r = np.minimum(r, m); A = H + g; g /= r[:, None]                 # a leg cannot get longer
-        n = K - H; n -= (n * g).sum(1, keepdims=True) * g; nl = np.linalg.norm(n, axis=1, keepdims=True); x = (a * a - b * b + r * r) / (2 * r); y = np.sqrt(np.maximum(a * a - x * x, 0)); K2 = H + g * x[:, None] + n / np.maximum(nl, 1e-6) * y[:, None]
+        g = A - H; r = np.linalg.norm(g, axis=1); s0 = 0.75 * np.maximum(a + b - np.linalg.norm(P[:, f] - H, axis=1), 0); s1 = a + b - r; m = a + b - ((s1 + s0) / 2 + np.sqrt(((s1 - s0) / 2) ** 2 + 0.00012 ** 2) - 0.00012 * np.exp(-s0 / 0.0004)); m = np.minimum(m, (a + b) * 0.99999); g *= (m / r)[:, None]; r = m; A = H + g; g /= r[:, None]                 # a leg cannot get longer, and a knee that bends goes on bending as it was recorded
+        # a leg that is nearly straight has no plane of its own: it bends where the thigh looks
+        n = K - H; n -= (n * g).sum(1, keepdims=True) * g; zf = Q[:, th][:, :, 2] + Q[:, sh][:, :, 2]; zf = zf - (zf * g).sum(1, keepdims=True) * g; zf /= np.maximum(np.linalg.norm(zf, axis=1, keepdims=True), 1e-6); b0 = np.maximum((n * zf).sum(1, keepdims=True), 0)
+        n = n + 0.05 * np.exp(-(b0 / 0.035) ** 2) * zf; nl = np.linalg.norm(n, axis=1, keepdims=True); x = (a * a - b * b + r * r) / (2 * r); y = np.sqrt(np.maximum(a * a - x * x, 0)); K2 = H + g * x[:, None] + n / np.maximum(nl, 1e-6) * y[:, None]
         def turn(u, v, R):                                                                                       # the smallest turn that brings the bone to its new direction
             u = u / np.linalg.norm(u, axis=1, keepdims=True); v = v / np.linalg.norm(v, axis=1, keepdims=True); c = np.cross(u, v); q = np.concatenate([c, 1 + (u * v).sum(1, keepdims=True)], 1); q /= np.linalg.norm(q, axis=1, keepdims=True); return mat(q) @ R
         Q[:, th] = turn(K - H, K2 - H, Q[:, th]); Q[:, sh] = turn(P[:, f] - K, A - K2, Q[:, sh]); P[:, t] += A - P[:, f]; P[:, sh] = K2; P[:, f] = A
+def slope(P, Q):
+    """the measured room was not level everywhere: some people climb 7 cm in 4 m of flat floor. A plane through the places where a foot stood flat and still; None where he climbs steps, stands on one spot or never stands flat"""
+    pts = []
+    for s in 'LR':
+        F = Q[:, J['foot' + s]]; pit = np.degrees(np.arcsin(np.clip(-F[:, 1, 2], -1, 1))); f = P[:, J['foot' + s]]; v = np.linalg.norm(np.gradient(f, axis=0), axis=1) * 60; on = (v < 0.25) & (np.abs(pit) < 6); i = 0
+        while i < len(on):
+            if on[i]:
+                j = i
+                while j < len(on) and on[j]: j += 1
+                if j - i >= 3: t = P[i:j, J['toe' + s]].mean(0); pts.append((t[0], t[2], t[1] - 0.026, min(j - i, 20)))
+                i = j
+            i += 1
+    if len(pts) < 3: return None
+    X = np.array(pts); w = np.sqrt(X[:, 3]); far = np.ptp(X[:, :2], axis=0).max()
+    if far < 1.0: return None
+    A = np.stack([np.ones(len(X)), X[:, 0], X[:, 1]], 1); m = A[:, 1:].mean(0); B = A.copy(); B[:, 1:] -= m; k = np.ones(len(X))
+    for _ in range(12):
+        W = w * k; N = (B.T * W) @ B + np.diag([0.01, 1.0, 1.0]); c = np.linalg.solve(N, (B.T * W) @ X[:, 2]); r = X[:, 2] - B @ c; k = 1 / np.maximum(1, np.abs(r) / 0.006)
+    if np.median(np.abs(r)) > 0.012 or np.hypot(c[1], c[2]) > 0.05: return None
+    return np.array([c[0] - c[1] * m[0] - c[2] * m[1], c[1], c[2], np.median(np.abs(r))])
+SLOPE = {}
 HAND = Rx(np.radians(3.0)) @ Rz(np.radians(0.0))                                                                  # a hand that hangs: in line with the forearm, hardly bent
 CLEANED = {}
 def canon(clip):
@@ -104,7 +127,8 @@ def canon(clip):
     for s in 'LR':
         F = Q[:, J['foot' + s]]; pit = np.degrees(np.arcsin(np.clip(-F[:, 1, 2], -1, 1))); f = P[:, J['foot' + s]]; v = np.linalg.norm(np.gradient(f, axis=0), axis=1) * 60; st += list(P[(v < 0.15) & (np.abs(pit) < 5) & (P[:, J['toe' + s], 1] < np.percentile(low, 12) + 0.035), J['toe' + s], 1])
     if len(st) >= 8: lift = 0.026 - np.median(st)
-    P[:, 0, 1] += lift; fk(range(1, 25))
+    P[:, 0, 1] += lift; fk(range(1, 25)); SLOPE[clip] = sl = slope(P, Q) if os.environ.get('SLIP') is None else None
+    if sl is not None: P[:, 0, 1] -= sl[0] + sl[1] * P[:, 0, 0] + sl[2] * P[:, 0, 2]; fk(range(1, 25))
     for s in 'LR':
         F = Q[:, J['foot' + s]]; pit = np.arcsin(np.clip(-F[:, 1, 2], -1, 1)); h = P[:, J['toe' + s], 1]; near = np.clip((0.065 - h) / 0.035, 0, 1); near = near * near * (3 - 2 * near)
         t = np.clip(pit, 0, np.radians(42)) * near; Q[:, J['toe' + s]] = np.stack([f @ Rx(-a) for f, a in zip(F, t)])

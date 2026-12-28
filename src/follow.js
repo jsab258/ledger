@@ -62,15 +62,16 @@ export function follow(real, o = {}) {
   const at = (A, t) => { const i = Math.max(0, Math.min(n - 1.0001, t * 60)), k = i | 0; return A[k] + (A[Math.min(n - 1, k + 1)] - A[k]) * (i - k); };
   // he walks in at the speed the recording begins with; wherever he is then, there the path is laid
   const w = new Walker(real.body, o.sheet || {}, { seed: o.seed ?? 1, x: p.X[0] - (still ? 0 : p.vx[0] * pre), z: p.Z[0] - (still ? 0 : p.vz[0] * pre), yaw: p.Y[0], ground: o.ground && ((x, z) => o.ground(x - dx, z - dz)), how: { turnMax: 4.5, turnAcc: 25, turnSpot: 3.5, turnAcc0: 25, ...(o.how || {}) } }), inp = { vx: 0, vz: 0, gait: o.gait }, out = []; let dx = 0, dz = 0;
-  for (let i = 0; i < pre * 60; i++) { inp.vx = still ? 0 : p.vx[0]; inp.vz = still ? 0 : p.vz[0]; inp.face = p.Y[0]; w.step(1 / 60, inp); }
-  // both begin with the same foot in front
-  if (foot && !still && !o.ground) for (let i = 0; i < 90; i++) { const to = foot.ph - w.rate * foot.t, a = w.ph - to; if (a - Math.floor(a) < w.rate / 60) break; w.step(1 / 60, inp); }
-  dx = w.bx - p.X[0]; dz = w.bz - p.Z[0]; if (o.ground) dx = dz = 0;
   // the wish at any moment ahead: the recorded path, and back to it where he has strayed. He knows his way, as the person did
   // standing or going? a body that sways or leans is still standing: he sets off half a second before the hips are really under way
   const G = new Uint8Array(n); { let g = !still; for (let i = 0; i < n; i++) { const s = j => { j = Math.min(n - 1, i + j); return Math.hypot(p.vx[j], p.vz[j]); }; if (g ? s(16) < 0.12 && s(40) < 0.25 : s(o.set ?? 8) > 0.30) g = !g; G[i] = g ? 1 : 0; } } const going = t => G[Math.max(0, Math.min(n - 1, Math.round(t * 60)))];
-  let now = 0; const wish = (dt, x, z, o) => { const t = now + dt; let vx = at(p.vx, t + lead), vz = at(p.vz, t + lead), ex = at(p.X, t) + dx - x, ez = at(p.Z, t) + dz - z; const e = Math.hypot(ex, ez), sp = Math.hypot(vx, vz); if (sp < 0.12) { vx = vz = 0; if (e < 0.16) ex = ez = 0; } const k = Math.min(0.9, 0.45 / Math.max(e, 1e-3)); if (!going(t)) { o[0] = o[1] = 0; o[2] = at(p.Y, t + leadY); return; } o[0] = vx + k * ex; o[1] = vz + k * ez; o[2] = at(p.Y, t + leadY); }, W = [0, 0, 0];
+  let now = -pre, coming = true; const wish = (dt, x, z, o) => { const t = now + dt; let vx = at(p.vx, t + lead), vz = at(p.vz, t + lead), ex = coming ? 0 : at(p.X, t) + dx - x, ez = coming ? 0 : at(p.Z, t) + dz - z; const e = Math.hypot(ex, ez), sp = Math.hypot(vx, vz); if (sp < 0.12) { vx = vz = 0; if (e < 0.16) ex = ez = 0; } const k = Math.min(0.9, 0.45 / Math.max(e, 1e-3)); if (!going(t)) { o[0] = o[1] = 0; o[2] = at(p.Y, t + leadY); return; } o[0] = vx + k * ex; o[1] = vz + k * ez; o[2] = at(p.Y, t + leadY); }, W = [0, 0, 0];
   if (!o.noplan) inp.plan = wish;
+  for (let i = 0; i < pre * 60; i++) { now = still || o.ground ? -9 : i / 60 - pre - 1; inp.vx = still ? 0 : p.vx[0]; inp.vz = still ? 0 : p.vz[0]; inp.face = p.Y[0]; w.step(1 / 60, inp); }
+  // both begin with the same foot in front
+  if (foot && !still && !o.ground) for (let i = 0; i < 90; i++) { const to = foot.ph - w.rate * foot.t; let a = w.ph - to; a -= Math.floor(a); if (a < w.rate / 60) break; now = -(1 - a) / Math.max(w.rate, 0.3); w.step(1 / 60, inp); }      // he sees the bend that is coming already while he walks in
+  dx = w.bx - p.X[0]; dz = w.bz - p.Z[0]; if (o.ground) dx = dz = 0;
+  coming = false;
   for (let i = 0; i < n; i++) {
     const t = now = i / 60; wish(0, w.bx, w.bz, W); inp.vx = W[0]; inp.vz = W[1]; inp.face = W[2]; if (/looking around/.test(o.what || '')) inp.look = lookRound(t, w); w.step(1 / 60, inp);
     const a = new Float32Array(NJ * 7); a.set(w.P); a.set(w.Q, NJ * 3); for (let j = 0; j < NJ; j++) { a[3 * j] -= dx; a[3 * j + 2] -= dz; } out.push(a);

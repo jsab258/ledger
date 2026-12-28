@@ -41,3 +41,18 @@ What gave the code away
 Two faults of ours were in these films too: the toes slid sideways at push-off, and the hips fell 5 mm for one picture at every push-off. Both were found while the helpers were looking and are gone.
 
 Done about it (hours 7 to 8.3): real variety from stride to stride in arms, trunk, knees and feet, sized from 38 recorded walks; the small sink and rebound after every landing; setting off rebuilt from 15 recorded starts (the weight goes over and the chest leans before the foot leaves, the arms trail); softer knees when standing; in a turn the head leads by 17 degrees (people 18, before 8) and the knees give a little; the head tilts into the turn; the trunk is calmer when he stands.
+
+Unofficial trial 4 (films of hour 8.3, answers by hour 9.4). Ten new pairs each, two fresh helpers, another chance person in every pair. Code taken for the real person: helper one **3 of 10** (starting to walk from the side, half turn on the spot, run), helper two **4 of 10** (brisk walk from the side, half turn on the spot, two ordinary walks). Each looked for about an hour; at the end they measured in the pictures with programs of their own.
+
+Not all of these points were fairly won: four or five came from faults of the RECORDINGS' films, and those faults were ours, from the clean-up in tools/real.py:
+- the floor sloped (08_01, 07_04: the head climbs 7 to 8 cm in two seconds, the standing foot hovers)
+- knees that snapped 4 to 6 cm in one picture (69_16, 08_01, 38_01, 82_08)
+
+What gave the code away
+- at a stop hips and trunk jump 2 cm sideways in one picture; in a running turn the knee jumps 3 cm as the foot lands; in a brisk walk the leg shifts 1 cm as it lands
+- the upper body lives too little: arms swing small, stiff and even; the strides repeat too exactly
+- turning: hardly any rise and fall; the foot is set out to the side while the trunk stays square
+
+What they praised as real (each time in the recordings): the trunk turning strongly against the legs, a forearm crossing the belly, an elbow bent to 90 degrees in front, a hand flopping at the end of the back swing, one-sided habits, the head looking round first, a big first step.
+
+Done about it (hours 9.4 to 9.8). In the recordings: the floor is levelled (a plane through all places where a foot stood flat; 29 of 71 sloped by more than 6 mm a metre), a nearly straight leg bends in the plane of the thigh, a knee that bends goes on bending as it was recorded; the largest knee jump of a film fell from 28 to 10 mm (80 of 100 films). In the code every jerk of more than 3 degrees in one picture was counted and traced: 2600 in half an hour of film before, about 700 now; the worst jump of the hips fell from 44 to 3 mm. Most came from one mistake: at every lift-off the foot was led by the shin of the picture before. Brisk walkers now fling their arms as far as people do (at 1.6 m/s 40 degrees, before 29; people 45).
