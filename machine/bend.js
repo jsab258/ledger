@@ -17,11 +17,12 @@ const mirrorOf = j => { const L = [[1, 5], [2, 6], [3, 7], [4, 8], [15, 19], [16
 const D = Math.PI / 180;
 // elbows and knees turn about one axis only (so in all recordings), and not beyond these angles
 export const LIMB = [{ j: J.LeftForeArm, ax: [0, -.866, .5], lo: 6 * D, hi: 146 * D }, { j: J.RightForeArm, ax: [0, .866, -.5], lo: 6 * D, hi: 146 * D }, { j: J.LeftLeg, ax: [.94, .342, 0], lo: 2 * D, hi: 150 * D }, { j: J.RightLeg, ax: [.94, -.342, 0], lo: 2 * D, hi: 150 * D }];
+const AXIS = {}; for (const h of LIMB) AXIS[h.j] = h.ax;
 const HINGE = new Set([J.LeftLeg, J.RightLeg, J.LeftForeArm, J.RightForeArm]);
 export class Bender {
   constructor(off) { this.off = off; this.P = new Float64Array(3 * NJ); this.Q = new Float64Array(4 * NJ); this.d = new Float64Array(N); this.q = new Float64Array(NP); const M = 60; this.Jm = new Float64Array(M * N); this.JS = new Float64Array(M * N); this.A = new Float64Array(M * M); this.r = new Float64Array(M); this.s2 = new Float64Array(M); this.Jr = new Float64Array(9 * NJ); }
   // base: pose array, at: offset; d0: change to start from or null. wishes: list. Leaves pose in this.q, change in this.d
-  solve(S, base, at, wishes, { iters = 3, d0 = null } = {}) {
+  solve(S, base, at, wishes, { iters = 3, d0 = null, tol = 0 } = {}) {
     const { P, Q, d, q, Jm, JS, A, r, s2, Jr, off } = this; if (d0) d.set(d0); else d.fill(0); const y = heading([base[at + 3], base[at + 4], base[at + 5], base[at + 6]]), sy = Math.sin(y), cy = Math.cos(y); this.sy = sy; this.cy = cy;
     this.pose(base, at); if (!wishes.length) return q;
     const act = [0, 0, 0, 0], flex0 = LIMB.map(h => { const i = at + 3 + 4 * h.j, sg = base[i + 3] < 0 ? -1 : 1; return 2 * Math.atan2(sg * (base[i] * h.ax[0] + base[i + 1] * h.ax[1] + base[i + 2] * h.ax[2]), sg * base[i + 3]); });
@@ -51,8 +52,8 @@ export class Bender {
       // Cholesky
       for (let i = 0; i < m; i++) for (let k = 0; k <= i; k++) { let s = A[i * m + k]; for (let a = 0; a < k; a++) s -= A[i * m + a] * A[k * m + a]; if (i === k) A[i * m + i] = Math.sqrt(Math.max(s, 1e-14)); else A[i * m + k] = s / A[k * m + k]; }
       for (let i = 0; i < m; i++) { let s = r[i]; for (let k = 0; k < i; k++) s -= A[i * m + k] * r[k]; r[i] = s / A[i * m + i]; } for (let i = m - 1; i >= 0; i--) { let s = r[i]; for (let k = i + 1; k < m; k++) s -= A[k * m + i] * r[k]; r[i] = s / A[i * m + i]; }
-      d.fill(0); for (let i = 0; i < m; i++) { const g = r[i], o = i * N; for (let k = 0; k < N; k++) d[k] += JS[o + k] * g; }
-      this.pose(base, at);
+      const last = this.last ||= new Float64Array(N); last.set(d); d.fill(0); for (let i = 0; i < m; i++) { const g = r[i], o = i * N; for (let k = 0; k < N; k++) d[k] += JS[o + k] * g; }
+      this.pose(base, at); if (tol) { let mx = 0; for (let k = 0; k < N; k++) mx = Math.max(mx, Math.abs(d[k] - last[k])); if (mx < tol) break; }
     }
     return q;
   }
@@ -72,7 +73,7 @@ export function closeLimb(off, pose, at, P, Q, a, b, c, p, qEnd = null) {
   const v3 = j => [P[3 * j], P[3 * j + 1], P[3 * j + 2]], q4 = j => [Q[4 * j], Q[4 * j + 1], Q[4 * j + 2], Q[4 * j + 3]], S = v3(a), E = v3(b), W = v3(c), sub = (x, y) => [x[0] - y[0], x[1] - y[1], x[2] - y[2]], len = x => Math.hypot(x[0], x[1], x[2]), cr = (x, y) => [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]], dt = (x, y) => x[0] * y[0] + x[1] * y[1] + x[2] * y[2];
   const u = sub(E, S), f = sub(W, E), l1 = len(u), l2 = len(f); let D = sub(p, S), dl = len(D); const mx = (l1 + l2) * .9995, mn = Math.abs(l1 - l2) * 1.02; let miss = 0; if (dl > mx) { miss = dl - mx; D = D.map(x => x * mx / dl); dl = mx; } if (dl < mn) { miss = mn - dl; D = D.map(x => x * mn / dl); dl = mn; }
   // bend of the elbow: angle between u and f
-  let n = cr(u, f), nl = len(n); if (nl < 1e-5 * l1 * l2) { n = qrot(q4(b), a === J.LeftArm || a === J.RightArm ? [0, .87, .49] : [1, 0, 0]); nl = len(n); } n = n.map(x => x / nl); const cosNow = Math.max(-1, Math.min(1, dt(u, f) / l1 / l2)), now = Math.acos(cosNow), want = Math.acos(Math.max(-1, Math.min(1, (dl * dl - l1 * l1 - l2 * l2) / (2 * l1 * l2)))), rot = (ax, an) => { const s = Math.sin(an / 2); return [ax[0] * s, ax[1] * s, ax[2] * s, Math.cos(an / 2)]; };
+  const hg = AXIS[b]; let n = hg ? qrot(q4(b), hg) : cr(u, f); const nl = len(n) || 1; n = n.map(x => x / nl); const cu = cr(u, f), now = Math.atan2(dt(cu, n), dt(u, f)), want = Math.acos(Math.max(-1, Math.min(1, (dl * dl - l1 * l1 - l2 * l2) / (2 * l1 * l2)))), rot = (ax, an) => { const s = Math.sin(an / 2); return [ax[0] * s, ax[1] * s, ax[2] * s, Math.cos(an / 2)]; };
   const r1 = rot(n, want - now); let Qb = qmul(r1, q4(b)); const f2 = qrot(r1, f), W2 = [E[0] + f2[0], E[1] + f2[1], E[2] + f2[2]], w = sub(W2, S); // swing the whole limb
   const c0 = cr(w, D), d0 = dt(w, D), lw = len(w) * dl; let r2 = [c0[0], c0[1], c0[2], lw + d0]; const rl = Math.hypot(...r2) || 1; r2 = r2.map(x => x / rl); const Qa = qmul(r2, q4(a)); Qb = qmul(r2, Qb); const Qc = qEnd || q4(c), pa = PARENT[a], par = pa < 0 ? [0, 0, 0, 1] : q4(pa);
   const set = (j, g, pq) => { const l = qmul(qinv(pq), g), i = at + 3 + 4 * j, k = Math.hypot(...l) || 1; pose[i] = l[0] / k; pose[i + 1] = l[1] / k; pose[i + 2] = l[2] / k; pose[i + 3] = l[3] / k; }; set(a, Qa, par); set(b, Qb, Qa); set(c, Qc, Qb); return miss;
