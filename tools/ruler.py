@@ -29,8 +29,8 @@ def signals(P, R, fps=60, th=None):
         a = ypr(inv @ R[:, J['foot' + S]]); o['fpi' + S] = -a[:, 1]; o['fya' + S] = z * a[:, 0]; o['ank' + S] = o['fpi' + S] + np.arctan2(-k[:, 2], -k[:, 1]) * D
         o['arm' + S] = np.arctan2(u[:, 2], -u[:, 1]) * D; o['aab' + S] = np.arctan2(z * u[:, 0], -u[:, 1]) * D; o['elb' + S] = ang(u, f); o['for' + S] = np.arctan2(f[:, 2], -f[:, 1]) * D
         an = loc('foot' + S, 'pelvis'); o['ax' + S] = an[:, 2]; o['ay' + S] = P[:, J['foot' + S], 1]
-    x = P[:, 0]; g = lambda q, s: q - smooth(q, s); o['up'] = x[:, 1] * 100
-    lat = np.cumsum(np.concatenate([[0], (np.diff(x[:, 0]) * (c[1:] + c[:-1]) - np.diff(x[:, 2]) * (s[1:] + s[:-1])) / 2])); o['side'] = lat * 100; o['fwdv'] = np.gradient(x[:, 0]) * fps * s + np.gradient(x[:, 2]) * fps * c
+    sac = P[:, 0] + np.einsum('tij,j->ti', R[:, 0], np.array([0, 0.05, -0.115])); x = P[:, 0]; o['up'] = sac[:, 1] * 100
+    y = sac; lat = np.cumsum(np.concatenate([[0], (np.diff(y[:, 0]) * (c[1:] + c[:-1]) - np.diff(y[:, 2]) * (s[1:] + s[:-1])) / 2])); o['side'] = lat * 100; o['fwdv'] = np.gradient(x[:, 0]) * fps * s + np.gradient(x[:, 2]) * fps * c
     hd = P[:, J['head']]; o['hup'] = hd[:, 1] * 100
     return o
 def peaks(x, dist, prom):
