@@ -1,4 +1,4 @@
-# STAND: what stands, what is next (saved 20:53 UTC, 8.8 of 9 hours)
+# STAND: what stands, what is next (saved 20:54 UTC, 8.8 of 9 hours)
 
 **Goal:** one row of data -> finished whole-body movement of one or two touching people that strangers take for recorded people.
 
@@ -62,7 +62,7 @@ Pieces of real recordings are the backbone (`book.js` says which second of which
 1. Faults left, worst first: somebody small who reaches for the neck or shoulder of somebody 30 cm taller (the arm ends up in the other's chest; the tall one should bend down to it); legs that cross when a tall one leads a short one off by the hand; big two-handed things (a sack) taken by or from somebody small or seated; a throat seized with both hands from the front by somebody much smaller; the striker's guard, which comes from boxing and turns a slap into a punch; somebody helped up from the ground by the hand; small things that snap level just before they are put down; a heel that stays up at the end; the forearm on the way to a high shelf in small people.
 2. What gives everything away together: movements run from rest to rest, soles stand too still, hands land too exactly. Start and end the movement in the middle of something else (a glance, a shifted weight, a half step) before the next exam, and let a human being judge.
 3. Our own people: the table of joints and their true limb lengths (METHOD.md, "Our people"). Not begun, the game was not here.
-4. Smaller files: 16-bit turns at 30 pictures a second would bring 11 MB down to about 4.
+4. Smaller files: 16-bit turns at 30 pictures a second would bring 12 MB down to about 4.
 
 ## Commands
 ```

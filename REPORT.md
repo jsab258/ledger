@@ -16,6 +16,6 @@ In rounds 3 and 4 the judges took everything for real, so I asked the last two: 
 
 **MEASURE** holds in 99 of 100 random rows, not in all: 16 of the last 1534 break a limit. In ten an arm or a leg is 1 to 12 cm inside the other's body, mostly between people of very unlike height; in five a joint turns a little further than real people's; in two somebody leans into the edge of a shelf.
 
-**Which families hold.** Well: give, take, place, pick up, carry, reach, sit, rise, hold, lead, pull, push, help up. Weaker: strike (a slap looks like a punch), grab (a throat seized is taken for a push), knock (on a door yes, on a table nobody saw what it was).
+**Which families hold.** Well: give, take, place, pick up, carry, reach, sit, rise, hold, lead, pull, push, help up. Weaker: strike (a slap looks like a punch), grab (a throat seized is taken for hands on the shoulders), knock (on a door yes, on a table nobody saw what it was).
 
 **Can this way carry all 73 acts?** Most of them; I did not have the list and judge by kind. It carries whatever is done standing or sitting on flat ground, with hands on things or on one other person. An act close to an old one costs up to an hour, a new family one to two. It cannot do stairs, climbing, running, lying, fights on the ground, carrying a person, or three people; those need other recordings first. Before our own figures can wear it, one table of joints and their true limb lengths are missing (METHOD.md).

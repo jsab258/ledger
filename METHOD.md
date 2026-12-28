@@ -37,7 +37,7 @@ const m = make(lib, { act: 'give', who: { height: 1.86, hand: 'right', pose: 'st
 
 **When to make it.** As soon as the rules know what will happen; while the two walk up to each other there is time enough. A finished movement takes 130 to 290 KB in memory; throw it away after playing.
 
-**What has to be downloaded.** 84 of the 172 recordings are used: 11 MB as they lie here, about a third of that if turns are kept in 16 bits and 30 pictures a second (not done). The code is 440 KB unpacked and needs no graphics card and no library; three.js only draws the page.
+**What has to be downloaded.** 86 of the 172 recordings are used: 12 MB as they lie here, about a third of that if turns are kept in 16 bits and 30 pictures a second (not done). The code is 440 KB unpacked and needs no graphics card and no library; three.js only draws the page.
 
 ## What a new act costs
 Measured on this job, from the history of the branch.
