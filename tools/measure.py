@@ -6,7 +6,7 @@ JOINTS = dict(hip='thigh', kne='knee', ank='ankle', fpi='sole', arm='upper arm',
 def code(v, sec=40, seeds=(3, 5, 8)):
     st = []
     for s in seeds:
-        subprocess.run(['node', '-e', f"import('{H}/walk-out.mjs').then(m=>require('fs').writeFileSync('/tmp/ms.bin',Buffer.from(m.straight({v},{sec},{{seed:{s}}}).buffer)))"], check=True); P, R = load('/tmp/ms.bin'); st += [average(strides(signals(P, R), vmin=0.3, hs=None if v > 2.4 else {S: contacts(P, R, S) for S in 'LR'}))]
+        subprocess.run(['node', '-e', f"import('{H}/walk-out.mjs').then(m=>require('fs').writeFileSync('/tmp/ms.bin',Buffer.from(m.straight({v},{sec},{{seed:{s}}}).buffer)))"], check=True); P, R = load('/tmp/ms.bin'); st += [average(strides(signals(P, R), vmin=0.3))]
     return st
 def band(kind, labr):
     C = list(people(kind).values()); L, nl = lab(*labr) if labr else ({}, 0); return C, L, nl
@@ -15,7 +15,7 @@ def curves(out):
     for name, v, kind, labr in (('slow', 0.9, (0.6, 1.05), (0.7, 1.05)), ('ordinary', 1.28, (1.05, 1.45), (1.12, 1.42)), ('fast', 1.6, (1.38, 2.1), (1.4, 1.9)), ('run', 3.6, 'run', None)):
         C, L, nl = band(kind, labr); mine = code(v); a = average(mine); tot[name] = [len(C), nl]; r = {}
         for k in JOINTS:
-            M = np.array([np.roll(q[k][:100], 0 if kind == 'run' else -6) for q in C]); x = a[k][:100]; free = k in ('pel_pit', 'trk_pit', 'hea_pit', 'kne', 'ank', 'fpi')
+            M = np.array([np.roll(q[k][:100], 0 if kind == 'run' else -6) for q in C]); x = np.roll(a[k][:100], 0 if kind == 'run' else -6); free = k in ('pel_pit', 'trk_pit', 'hea_pit', 'kne', 'ank', 'fpi')
             lo, hi = M.min(0), M.max(0); 
             if k in L and len(L[k]): lo = np.minimum(lo, np.percentile(L[k][:, :100], 2, axis=0)); hi = np.maximum(hi, np.percentile(L[k][:, :100], 98, axis=0))
             r[k] = (np.mean((x >= lo - 1e-9) & (x <= hi + 1e-9)) * 100, float(np.maximum(np.maximum(lo - x, x - hi), 0).max()))
