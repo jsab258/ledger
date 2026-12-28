@@ -1,7 +1,7 @@
 // A hand on another person's body, and what that body does then.
 import { NJ, NP, J, PARENT } from './skel.js';
 import { qmul, qinv, qrot, qlog, qexp, qslerp, qfromto, qbasis, yawq, heading, norm, cross, dot, add, sub, mul, mix, len, dist, smooth, minjerk, clamp, wrap } from './math.js';
-import { at, jp, jq, headAt, root, move, spot, HAND, fwd, left, handAt, gauss, J3 } from './make.js';
+import { at, jp, jq, headAt, root, move, spot, HAND, fwd, left, handAt, gauss, J3, nudge } from './make.js';
 import { SPOTS, handPoint, handTurn } from './room.js';
 import { Bender, N } from './bend.js';
 import { legLength } from './body.js';
@@ -52,6 +52,10 @@ export function knock(tr, S, o) {
 export function answer(tr, S, o) { const { on, off, will, force, rnd } = o, k = legLength(tr.off) / .88, a = [rnd() * 6, rnd() * 6], late = will > 0 ? .2 + .3 * rnd() : -.12 + .2 * rnd(), rise = (will > 0 ? 50 : 30) + 20 * rnd(), slow = t => 1 + .22 * Math.sin(a[0] + t / 60 * 2.3) + .12 * Math.sin(a[1] + t / 60 * 4.1), from = on + 60 * late, back = off - 6 + 8 * rnd();
   knock(tr, S, { t: Math.max(0, on), j: o.j, l: o.l, dir: mul(o.n, -1), amp: (.004 + .009 * force) * k, wave: t => smooth((t - on) / 9) * (1 - .5 * smooth((t - on - 12) / 40)) * (1 - smooth((t - back) / 26)) });
   const amp = (will > 0 ? .007 + .021 * will : -.01 - .032 * -will) * (o.much ?? 1) * k; if (Math.abs(amp) > .003) knock(tr, S, { t: Math.max(0, Math.min(tr.T - 1, on + 20)), j: o.j, l: o.l, dir: mul(o.n, Math.sign(amp)), amp: Math.abs(amp), wave: t => smooth((t - from) / rise) * slow(t) * (1 - smooth((t - back) / 54)) }); return tr; }
+// who is held against his will works against it: uneven bursts, twisting this way and that and away from the one who holds him, each spent before the next; in between he gathers himself.
+// y(t): the way from him to the one who holds; low: he sits, so only the trunk works and is pressed down again
+export function struggle(tr, y, on, off, much, rnd, low = false) { const k = legLength(tr.off) / .88, L = []; let t = on + 8 + 12 * rnd(), side = rnd() < .5 ? -1 : 1; while (t < off - 8 && L.length < 7) { const up = 8 + 6 * rnd(), stay = 3 + 9 * rnd(), back = 15 + 13 * rnd(); L.push({ t, up, stay, back, m: much * (.55 + .7 * rnd()) * (1 - .06 * L.length), side, away: .35 + .65 * rnd(), turn: .45 + .55 * rnd() }); t += up + stay + back * (.45 + .4 * rnd()) + (rnd() < .3 ? 14 + 22 * rnd() : 0); if (rnd() < .72) side = -side; }
+  if (!L.length) return tr; return nudge(tr, i => { let x = 0, z = 0, dip = 0, lean = 0, roll = 0, twist = 0, any = false; const d = wrap(y(i) - headAt(tr, i)); for (const p of L) { const u = i - p.t; if (u < 0 || u > p.up + p.stay + p.back) continue; any = true; const w = p.m * (u < p.up ? smooth(u / p.up) : 1 - smooth((u - p.up - p.stay) / p.back)); twist += p.side * .3 * p.turn * w; roll += p.side * .07 * w; if (low) lean += .17 * p.away * w; else { x -= Math.sin(d) * .05 * p.away * w * k; z -= Math.cos(d) * .05 * p.away * w * k; x += p.side * Math.cos(d) * .022 * w * k; z -= p.side * Math.sin(d) * .022 * w * k; dip -= .014 * w * k; lean -= .1 * p.away * Math.cos(d) * w; } } return any ? { x, y: dip, z, lean, roll, twist, arms: .35 } : null; }); }
 // the way two points go when each gives way a little: share w of the second one, calmed
 export function between(pa, pb, T, w, sig = 4) { const a = new Float64Array(T * 3); for (let i = 0; i < T; i++) a.set(mix(pa(i), pb(i), w), 3 * i); const g = gauss(a, T, 3, sig); return i => { i = clamp(Math.round(i), 0, T - 1); return [g[3 * i], g[3 * i + 1], g[3 * i + 2]]; }; }
 // the other hand of somebody seated comes to rest on its own thigh and props the trunk that leans out; one that lies near there already stays where it is
