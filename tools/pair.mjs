@@ -9,6 +9,8 @@ export function pathOf(F) {
   const Y = gauss(yaw, 14), vx = [], vz = []; for (let i = 0; i < n; i++) { const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1); vx.push((X[b] - X[a]) / (b - a) * 60); vz.push((Z[b] - Z[a]) / (b - a) * 60); }
   return { n, X, Z, Y, vx, vz };
 }
+/** a man who looks about him: turns the head one way, waits, the other way, back; his own times, not the recording's */
+function lookRound(t, w) { if (!w.lr) { w.lr = []; let a = 0.3, s = w.rnd() < 0.5 ? 1 : -1; while (a < 40) { w.lr.push([a, w.rnd() < 0.25 ? 0 : s * (0.45 + 0.55 * w.rnd()), 0.05 + 0.12 * w.gauss()]); a += 0.9 + 1.7 * w.rnd(); s = -s; } } let q = [0, 0, 0.1]; for (const x of w.lr) if (t >= x[0]) q = x; return { yaw: w.th + q[1], pitch: q[2] }; }
 export function follow(real, o = {}) {
   const p = pathOf(real.F), n = p.n, v0 = Math.hypot(p.vx[0], p.vz[0]), still = v0 < 0.22, lead = o.lead ?? 0.27, leadY = o.leadY ?? 0.13, pre = 6;
   const at = (A, t) => { const i = Math.max(0, Math.min(n - 1.0001, t * 60)), k = i | 0; return A[k] + (A[Math.min(n - 1, k + 1)] - A[k]) * (i - k); };
@@ -19,7 +21,7 @@ export function follow(real, o = {}) {
   for (let i = 0; i < n; i++) {
     const t = i / 60; let vx = at(p.vx, t + lead), vz = at(p.vz, t + lead), ex = at(p.X, t) + dx - w.bx, ez = at(p.Z, t) + dz - w.bz; const e = Math.hypot(ex, ez), sp = Math.hypot(vx, vz), v0 = at(p.vx, t), v1 = at(p.vz, t);
     if (sp < 0.12) { vx = vz = 0; if (e < 0.16) ex = ez = 0; }
-    const k = Math.min(0.9, 0.45 / Math.max(e, 1e-3)); inp.vx = vx + k * ex; inp.vz = vz + k * ez; inp.face = at(p.Y, t + leadY); w.step(1 / 60, inp);
+    const k = Math.min(0.9, 0.45 / Math.max(e, 1e-3)); inp.vx = vx + k * ex; inp.vz = vz + k * ez; inp.face = at(p.Y, t + leadY); if (/looking around/.test(o.what || '')) inp.look = lookRound(t, w); w.step(1 / 60, inp);
     const a = new Float32Array(NJ * 7); a.set(w.P); a.set(w.Q, NJ * 3); for (let j = 0; j < NJ; j++) { a[3 * j] -= dx; a[3 * j + 2] -= dz; } out.push(a);
   }
   return { F: out, w, path: p };

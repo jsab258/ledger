@@ -1,6 +1,6 @@
 // shoot.mjs - films of the walker by himself, for looking at while working.
 //   node tools/shoot.mjs out.mp4 view(back|side|front|q) seconds script...   script: t:vx,vz[,face]  (from second t on, that wish)
-import { makeBody, NJ } from '../src/body.js'; import { Walker } from '../src/walker.js'; import { film } from './film.mjs';
+import { makeBody, NJ } from '../src/body.js'; import { Walker } from '../src/walker.js'; import { film } from './film.mjs'; import { GROUNDS } from './places.mjs';
 export function perform(w, sec, script, dt = 1 / 60) { const F = []; const inp = { vx: 0, vz: 0 }; for (let i = 0; i < sec * 60; i++) { const t = i * dt; for (const s of script) if (t >= s.t) Object.assign(inp, s); w.step(dt, inp); const a = new Float32Array(NJ * 7); a.set(w.P, 0); a.set(w.Q, NJ * 3); F.push(a); } return F; }
 /** camera that travels with him, smooth */
 export function camera(F, view, o = {}) {
@@ -17,6 +17,6 @@ export function camera(F, view, o = {}) {
 export function job(out, body, build, F, cam, o = {}) { const per = 6 + F[0].length, B = new Float32Array(per * F.length); F.forEach((f, i) => { B.set(cam[i], i * per); B.set(f, i * per + 6); }); return { out, w: o.w || 480, h: o.h || 640, fov: o.fov || 34, figs: [{ body, build }], frames: B, boxes: o.boxes, ...o }; }
 if (process.argv[1] === new URL(import.meta.url).pathname) {
   const [, , out, view, sec, ...sc] = process.argv; const script = sc.map(s => { const [t, r] = s.split(':'), [vx, vz, face] = r.split(',').map(Number); return { t: +t, vx, vz, ...(face != null ? { face } : {}) }; });
-  const b = makeBody({ height: 1.8 }), w = new Walker(b, {}, { seed: 3 }), F = perform(w, +sec, script);
-  await film(view.split('+').map(v => job(out.replace('.mp4', view.includes('+') ? '-' + v + '.mp4' : '.mp4'), b, {}, F, camera(F, v, { yaw: 0 }))), {});
+  const G = GROUNDS[process.env.PLACE || 'flat'], b = makeBody({ height: 1.8 }), w = new Walker(b, {}, { seed: +(process.env.SEED || 3), ground: process.env.PLACE ? G.ground : undefined }), F = perform(w, +sec, script);
+  await film(view.split('+').map(v => job(out.replace('.mp4', view.includes('+') ? '-' + v + '.mp4' : '.mp4'), b, {}, F, camera(F, v, { yaw: 0, flat: process.env.PLACE ? false : undefined, dist: +(process.env.DIST || 3.2) }), { boxes: G.boxes })), {});
 }
