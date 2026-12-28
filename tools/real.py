@@ -52,6 +52,8 @@ def plant(P, Q, off, ank, hb):
         w = np.minimum(1, (W[0] + W[1]) / 0.25); slip = (V[0] * W[0][:, None] + V[1] * W[1][:, None]) / (W[0] + W[1])[:, None]
         # the smoothest shift d(t) of the foot that takes the drift out while it carries: least squares over the whole recording
         D1 = (np.eye(T, k=1) - np.eye(T, k=-1)) * 30; D1[0] = D1[-1] = 0; D2 = (np.eye(T, k=1) - 2 * np.eye(T) + np.eye(T, k=-1)) * 3600; D2[0] = D2[-1] = 0; a = w / 0.01 ** 2; N = (D1.T * a) @ D1 + D2.T @ D2 / LK[3] ** 2 + np.eye(T) / LK[4] ** 2; d = np.linalg.solve(N, -(D1.T * a) @ slip)
+        # and the same for the height: a shoe that stands flat stands on the floor, not one or two centimetres above or in it (the suit's legs are not equally long)
+        pit = np.degrees(np.arcsin(np.clip(-Q[:, f][:, 1, 2], -1, 1))); va = np.linalg.norm(np.gradient(P[:, f], axis=0), axis=1) * 60; wf = np.exp(-(pit / 4) ** 2) * (1 - sm(va, 0.10, 0.25)) * (1 - sm(P[:, t, 1], 0.045, 0.065)); e = wf / 0.002 ** 2; d[:, 1] = np.linalg.solve(np.diag(e) + D1.T @ D1 / 0.03 ** 2 + D2.T @ D2 / 1.2 ** 2 + np.eye(T) / 0.03 ** 2, e * (0.026 - P[:, t, 1]))
         l = np.linalg.norm(d, axis=1, keepdims=True); d *= np.minimum(1, 0.045 / np.maximum(l, 1e-9)); a, b = np.linalg.norm(off[sh]), np.linalg.norm(off[f]); H, K, A = P[:, th], P[:, sh], P[:, f] + d
         g = A - H; r = np.linalg.norm(g, axis=1); m = np.maximum(np.linalg.norm(P[:, f] - H, axis=1), (a + b) * 0.9985); far = r > m; g[far] *= (m[far] / r[far])[:, None]; r = np.minimum(r, m); A = H + g; g /= r[:, None]                 # a leg cannot get longer
         n = K - H; n -= (n * g).sum(1, keepdims=True) * g; nl = np.linalg.norm(n, axis=1, keepdims=True); x = (a * a - b * b + r * r) / (2 * r); y = np.sqrt(np.maximum(a * a - x * x, 0)); K2 = H + g * x[:, None] + n / np.maximum(nl, 1e-6) * y[:, None]
@@ -97,7 +99,12 @@ def canon(clip):
     def fk(js):
         for j in js: P[:, j] = P[:, PARENT[j]] + Q[:, PARENT[j]] @ off[j]
     for s in 'LR': Q[:, J['toe' + s]] = Q[:, J['foot' + s]]
-    fk(range(1, 25)); low = np.minimum(P[:, J['toeL'], 1], P[:, J['toeR'], 1]); P[:, 0, 1] += 0.022 - np.percentile(low, 12); fk(range(1, 25))
+    fk(range(1, 25)); low = np.minimum(P[:, J['toeL'], 1], P[:, J['toeR'], 1]); lift = 0.022 - np.percentile(low, 12); st = []
+    # the files know no floor. It lies where the sole is while the foot stands flat and still (the ball of our shoe 2.6 cm above it); who never stands flat is set down by his lowest ball
+    for s in 'LR':
+        F = Q[:, J['foot' + s]]; pit = np.degrees(np.arcsin(np.clip(-F[:, 1, 2], -1, 1))); f = P[:, J['foot' + s]]; v = np.linalg.norm(np.gradient(f, axis=0), axis=1) * 60; st += list(P[(v < 0.15) & (np.abs(pit) < 5) & (P[:, J['toe' + s], 1] < np.percentile(low, 12) + 0.035), J['toe' + s], 1])
+    if len(st) >= 8: lift = 0.026 - np.median(st)
+    P[:, 0, 1] += lift; fk(range(1, 25))
     for s in 'LR':
         F = Q[:, J['foot' + s]]; pit = np.arcsin(np.clip(-F[:, 1, 2], -1, 1)); h = P[:, J['toe' + s], 1]; near = np.clip((0.065 - h) / 0.035, 0, 1); near = near * near * (3 - 2 * near)
         t = np.clip(pit, 0, np.radians(42)) * near; Q[:, J['toe' + s]] = np.stack([f @ Rx(-a) for f, a in zip(F, t)])
