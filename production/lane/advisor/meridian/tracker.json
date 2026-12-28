@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-28T19:30+01:00",
+ "updated": "2026-12-28T19:41+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -229,7 +229,7 @@
    "fit": "Runs beside the others, because it needs no game window.",
    "q": "speak",
    "start": "2026-12-28T13:10",
-   "news": "Your first six picks on Ron: the new voices six times, today's voice never. Three lines are still open.",
+   "news": "You picked: the new voices beat today's six times out of six, the real reader beat them three out of three. You: sounds too young. Ron is 58, his voice came from a man of 38. Age comes next, tomorrow evening's round is about it.",
    "at": "2026-12-28T13:02"
   },
   {
@@ -1687,14 +1687,7 @@
    ]
   }
  ],
- "needs": [
-  {
-   "title": "Listen to Ron",
-   "text": "Six of nine lines are done. The last three ask which of two men sounds like a real person.",
-   "url": "https://claude.ai/artifact/LzxQdwAjLTtnJMt8zjDcqD",
-   "link_text": "Open the voices"
-  }
- ],
+ "needs": [],
  "play": {
   "name": "The night at the window",
   "text": "Wednesday seven in the evening to Thursday nine. Do something at the pawnshop window, then talk your way out of it in your own words.",
@@ -1753,8 +1746,8 @@
      {
       "name": "Voice",
       "state": "making",
-      "text": "Ron first, then the constable, Ada and Rita. Seven of 119 people have a voice, and our free voices are young, while 64 of the people are over 45.",
-      "fit": "The same voice for prepared and for live lines."
+      "text": "Ron first. The new way beats today's, a real reader still beats it. He sounds too young: our free voices are 18 to 38, and 64 of 119 people are over 45.",
+      "fit": "An older voice comes first, then the same voice for prepared and for live lines."
      },
      {
       "name": "What they say and remember",
