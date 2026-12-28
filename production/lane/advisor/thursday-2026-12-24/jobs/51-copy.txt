@@ -1,0 +1,19 @@
+model: claude-sonnet-5-6
+effort: medium
+not before: 2026-12-28 18:06
+
+/goal Everything LEDGER has made on this PC since 24 December and that cannot be fetched again lies a second time on another disk, and a program of ours renews that copy every evening in minutes. Met only when the copy stands, twenty files drawn at random are the same byte for byte, the evening he plays starts from the copy, COPY.ps1 has run a second time in under ten minutes, and REPORT.md (ten lines) says what is copied, how big it is and what is left out; or at 20:50 today; or at PRICE: 0.4 points. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, note, end. Nobody answers; you decide.
+
+WHY. Every order said "Push nothing". So the game he plays, the quarter, the light, the clothes, the voices exist once, on drive C:. If that disk dies, a week is gone.
+
+START. Read block "copy" in ..\SOLVED.md.
+
+DO
+1. Look which disks this PC has and whether F: is another physical disk than C: (Get-PhysicalDisk, Get-Partition). If it is not, take one that is, and say so. At least 100 GB must stay free there.
+2. Make F:\LedgerBackup\ledger-work and copy with robocopy: only new and changed files, never /MIR, never /PURGE, never /MOVE, not through links (/XJ). NOTHING IS EVER DELETED on that disk, that is his word. A file that changed is first kept as it was under F:\LedgerBackup\older\DATE, if it is text or code.
+3. What goes: everything in ledger-work that people or programs of ours made, his recordings (marks, played, pad_last20min.jsonl, night_*.jsonl) first of all, and what the newest build needs to start; the parts of old\ that FOLDERS.md calls needed.
+   What stays: voice and picture models and packages that can be fetched again (write each with its address and version into FETCH-AGAIN.md), node_modules, venv, browser profiles (.chrome*, chrome-profile), tmp, single frames of films, every folder named keys, anything outside ledger-work.
+4. A small parcel for a place outside this house: only our own text and code (no pictures, sounds, films, models; not a file over 2 MB), as ONE file ..\copy\CODE.zip, 60 MB at most, with a list of its contents. Before packing search the text for anything that looks like a key, a token or a password; a file that holds one stays out and is named, without what it holds. You send it nowhere; the advisor fetches it.
+5. COPY.ps1 does 2 to 4 again by one command, writes COPIED.json (clock, files, GB, errors) and takes a folder's name if only that one is to be copied.
+
+HOUSE. ..\HOUSE-RULES.md binds. Copy at low priority, one thread, for others work beside you; from 20:55 the PC is his. Stop only your own programs. No settings, no scheduled tasks of Windows, no installs, no accounts, nothing paid, push nothing. If a safety check refuses something, do not go round it: write it down.

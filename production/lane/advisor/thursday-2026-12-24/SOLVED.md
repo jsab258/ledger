@@ -538,3 +538,39 @@ The owner, 27 December, 0:54: yes, the liar's faults are mended. Changed by him 
 5. The ruler (block "ruler") has recorded the night on Monday: hold your build against it at the end, name beforehand what you change.
 6. The approved buttons stay (blueprint/controls/CHANGE-2026-12-25.md).
 Blueprint: 1.5, 2.6.3, 5.12, in lane-2026-11, production/lane/blueprint.
+
+## movebook (job 49, 28 December, 16:40)
+
+Branch lane-2026-11 of github.com/jsab258/ledger; fetch single files from raw.githubusercontent.com/jsab258/ledger/lane-2026-11/... BP = production/lane/blueprint, ADV = production/lane/advisor.
+1. What Frank does: BP/data/verbs.json and BP/VERB-BOOK.md (73 acts, about 34 families, about 20 with two bodies).
+2. What players ask: BP/questions/QUESTIONS.csv and QUESTIONS-WHOLEGAME.csv, column "animation" (925 judged: 703 need none, 222 need one). The rest was never judged for it: judge it.
+3. What the rules need: production/lane/build-plan/work/UNREAL-NEEDS.md (rule by rule; it says itself that it "waits on a prop-animation list per routine", which nobody ever made).
+4. Fights: BP/combat/census-work/MERGED.md, M075 (about 70 movements with weapons, 25 things to hand) and C063 (about 14 pairs, 28 with facings). Guns: the CS rows of BLUEPRINT-01.
+5. What people do all day: BP/data/routines.json (118 people, 813 entries, 286 different descriptions), data/crowd.json, data/timetables.json, data/happenings.json (63), data/fares.json (40), data/side-stories, data/jobs.
+6. What was priced on 26 December: ADV/long-plan-2026-12-25/ITEMS.csv, rows 1.0b, 1.1d, 1.1e, 2.7, 3.10, 4.6, 5.7, 6.8; the thirty-six by name: its folder critics, plan-critic-I1.md.
+7. What we have: ADV/what-we-have/A-people.md (3a standing, 3b looking and reacting), the four recordings and fifty-odd clips in the evening (..\evening), ..\hands2\METHOD.md (grips worth keeping, "only the arm lives", why), ..\moves. In the cloud now: branch exp/walk-code (walking, starting, turning, kerb, stairs, door, looking round) and exp/two-people (builder; first: hand over, pick up, put down). Their orders: ADV/walk-code, ADV/two-people.
+8. How the big studios do it: production/research/lane/aaa-studies, 07-animation.md; BLUEPRINT-05, 5.2.1 to 5.2.9 ("Gestures and glances for live lines are not designed beyond that").
+9. Recordings we may use: CMU (pairs too: handing over, pulling at an elbow, sitting down together), 100STYLE (one man, 100 manners). Which ones lie on this PC: ..\hands2, ..\old\movement\mocap.
+10. Not in this game: children, drink, gambling, horses. Pubs stand, boarded or serving food.
+Blueprint: 1 (hands), 5.2, 2.14, in lane-2026-11, production/lane/blueprint, binds you.
+
+## whole (job 50, 28 December, 16:40)
+
+Same places as above. The lists we have, and what each was made for:
+1. BP/INVENTORY.md, 23 November: "everything the game needs made, counted", but for the small browser game of that month. No row for movements, for clothes of anybody but Frank, for voices ("not in this count"), for surfaces, effects, music.
+2. BP/BLUEPRINT-STATUS.json: 526 parts (1 measured, 229 decided, 55 pending, 42 unmeasured), 761 gaps in BLUEPRINT-11. Made for RULES. BP/DEPTH-AUDIT.md: 39 areas, rules again.
+3. ADV/long-plan-2026-12-25/ITEMS.csv: 133 pieces with points, made on 26 December, before the first man at the new quality was measured. Its prices for people, rooms, cars and clothes are therefore guesses of an older quality.
+4. exp/without-unreal, production/lane/advisor/without-unreal/GAPS.md: 61 technical gaps against Unreal, with what we have today; part 6 reckons a wet night with sixty people at 33 pictures a second at full size.
+5. BP/checklist-check: what an experienced player would notice (126 small basics missing in November).
+6. ADV/meridian/tracker.json, "map": 24 parts and how they fit.
+What the advisor found today in a quick look, so that you go beyond it (check it, do not trust it):
+a) the game he plays existed only on one disk (job "copy" is on it); b) no list of movements (job "movebook"); c) nobody has measured what the tenth of anything costs: a man 14 hours, the next like him about 4, Rita about 8 (exp/human-1, HOW.md), a garment 5, the same on another body 3 (exp/human-2), against 119 people, about 30 kinds of tops, 64 rooms with 460 things, 11 kinds of cars; d) the new man, the new clothes, the new light, the new ground and a room have never stood in one picture; tonight's stress test uses the older, simpler people; e) seven of 119 people have a voice, 64 are over 45, our free voices are 18 to 38 years old; f) about 60 staged scenes, none tried: camera, places, looks, who moves when; g) no job for smoke, steam, fire, harbour water, marks that stay, ropes and washing; h) no tune of the one radio station exists; 113 sounds made, nobody has listened to them; i) it has never run on another PC.
+Blueprint: 8, 9, 10 and 11, in lane-2026-11, production/lane/blueprint; canon.md above all.
+
+## copy (job 51, 28 December, 18:06)
+
+1. ..\FOLDERS.md says what of old\ is still needed. The game he plays starts from ..\evening\PLAY.bat (a git working copy with its assets; nothing of it since 24 December, 22:14, is anywhere else). ..\SIZES.json has every folder's size (197 GB in all at 13:51; 40 of them voice models of livevoice, 11 of voices3, 28 clothes3: mostly things worked out again by a program).
+2. room3 (18:05) makes room on C: beside you: copy what it is about to delete only if a report names it.
+3. His rule of 24 December: "please don't delete anything on F:". F:\LedgerTools is other work: do not write there. F:\LedgerTools has a folder named keys: never open it.
+4. The repository is public; other people's pictures and code must never go there. That is why CODE.zip goes to nobody but the advisor.
+Blueprint: 9 (how the work is kept), in lane-2026-11, production/lane/blueprint.

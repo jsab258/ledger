@@ -1,0 +1,17 @@
+model: claude-opus-5-6
+effort: high
+not before: 2026-12-28 16:33
+
+/goal One book of every movement LEDGER needs, each movement once, so that nobody finds a gap by chance any more. Met only when MOVEMENTS.json and MOVEMENTS.md hold them all, a fresh helper who did not write it has drawn 40 player questions, 20 routines and 10 scenes at random and every movement they need stands in the book (what he found missing is added, and he draws 40 new ones, until two or fewer are missing), and PAGE.md, one page for the owner, gives the big groups with their numbers; or at 23:00 today; or at PRICE: 1 point. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, note, end. Nobody answers; you decide.
+
+WHY. Today the owner asked "Do we have a full inventory of which movement is needed?" We have pieces in a dozen places and no list. Two runs in the cloud are building walking as code and a builder for movements between two people; what they are given next comes from your book. LEDGER: British port town, October 1990, third person, the player may do anything to anybody, the town answers by general rules. What he praises is attention to detail as in GTA VI: breathing, the chest while talking, small gestures.
+
+START. Read block "movebook" in ..\SOLVED.md: it names every place where pieces lie. Reading only: fetch single files, never clone the whole repository; until ..\WINDOW.txt or ..\ruler says that the ruler is done (18:00 at the latest) run nothing heavy, it is measuring.
+
+ONE MOVEMENT is one row: a plain name; who does it (Frank, anybody, a trade); one body, two, more; what it touches; how it begins and ends; the VARIATIONS it must stand (height, weight, age, standing or sitting, willing or not, wet ground, something in the other hand), as rules and not as further rows; where it is needed (act, rule, question number, routine, scene); how often a player sees it and from how near; what we have already, with file, and whether the owner has judged it; and by which way it is to be made: walking code, builder, recording (name it, CMU, 100STYLE, what lies here), out of a film, or by hand. "Hand over" is one row whether it is money or a letter.
+
+DO NOT FORGET, for these are what was missing: small life (breathing, weight shifted, scratching, looking round, waiting, listening, nodding, hands while talking by mood, laughing, coughing, cold and rain); how somebody takes in what happens to him or near him; the work of 118 people hour by hour as something one can watch; eating, drinking tea, smoking; carrying alone and by two; doors, stairs, chairs, counters, telephones, cars from outside and inside; being hurt, drunk never; animals; a crowd at a fight, a funeral, a match, a market; faces and eyes as far as they belong to a movement.
+
+THEN count. How many rows, how many of them with two bodies, how many we have, how many each way gives; which twenty come first, by how often and how near they are seen, not by how easy; which ten nobody has a way for.
+
+HOUSE. ..\HOUSE-RULES.md binds. Two helpers at most, Sonnet for the counting. No game window, no card, no installs, 5 GB of memory. Never open a folder named keys. Children, drink and gambling do not exist in this game. Nothing paid, push nothing, change nobody else's folder. PAGE.md: plain words, no file names, no jargon, no dashes between words, forty lines at most.

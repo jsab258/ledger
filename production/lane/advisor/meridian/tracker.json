@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-28T15:41+01:00",
+ "updated": "2026-12-28T16:33+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -511,6 +511,50 @@
    "name": "What you say in your own words",
    "what": "A Yes counts, people answer what you said, and you can take something back. Our 132 cases went from 88 wrong to none. But six fresh players still found faults; one of them would hand it to a friend.",
    "q": "speak"
+  },
+  {
+   "where": "pc",
+   "state": "running",
+   "steps": [],
+   "name": "The book of movements",
+   "what": "Every movement the game needs, each once: who does it, one body or two, how it varies, where it comes from. Tested with your players' questions, drawn at random.",
+   "fit": "The builder for movements is fed from it.",
+   "q": "move",
+   "start": "2026-12-28T16:33",
+   "at": "2026-12-28T16:33"
+  },
+  {
+   "where": "pc",
+   "state": "running",
+   "steps": [],
+   "name": "What is on no list at all",
+   "what": "Begins with what a player sees, hears and touches, and only then looks at our lists. Finds whole kinds of things nobody has planned.",
+   "fit": "So that you do not have to find the holes by asking.",
+   "q": "game",
+   "start": "2026-12-28T16:33",
+   "at": "2026-12-28T16:33"
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "A second copy of everything",
+   "what": "The game you play and the work of the last week exist only once, on one disk. Tonight they get a second copy on another disk, renewed every evening.",
+   "wait": "until 18:06, when the test runs are done",
+   "fit": "Before anything else can go wrong.",
+   "q": "game",
+   "start": "2026-12-28T18:06"
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "Everything in one picture",
+   "what": "The new man in his new clothes, new light, new ground, rain and a car in one street, walking. Only to see how fast it runs and whether it fits together.",
+   "wait": "for light, ground, clothes and walking",
+   "fit": "Without it you would decide on Sunday from pieces that never stood together.",
+   "q": "speed",
+   "start": "2027-01-02"
   }
  ],
  "parts_total": 1040,
@@ -1664,7 +1708,7 @@
       "name": "Small life",
       "state": "open",
       "text": "Breathing, gestures while talking, shifting weight, a glance. Only bits, in the walking and the lips.",
-      "fit": "No job yet. A proposal comes with the results of both movement runs."
+      "fit": "Counted tonight in the book of movements. A proposal comes with the results of both movement runs."
      },
      {
       "name": "Lips and face",
@@ -1675,7 +1719,7 @@
      {
       "name": "Voice",
       "state": "making",
-      "text": "Ron first, then the constable, Ada and Rita.",
+      "text": "Ron first, then the constable, Ada and Rita. Seven of 119 people have a voice, and our free voices are young, while 64 of the people are over 45.",
       "fit": "The same voice for prepared and for live lines."
      },
      {
@@ -1726,7 +1770,19 @@
      {
       "name": "Sound",
       "state": "game",
-      "text": "Car, doors and street. The echo of a shot comes with the guns."
+      "text": "Car, doors and street are in the game. 113 more sounds are made and nobody has listened to them."
+     },
+     {
+      "name": "Smoke, steam, fire, harbour water",
+      "state": "open",
+      "text": "Only rain and puddles so far. Nothing of the rest has been made.",
+      "fit": "One proposal for all of it comes after the light on Wednesday."
+     },
+     {
+      "name": "Music",
+      "state": "open",
+      "text": "One radio station is designed. No tune exists.",
+      "fit": "Hangs on nothing else, so it can be made any time."
      }
     ]
    },
@@ -1761,6 +1817,12 @@
       "state": "beside",
       "text": "Written, not yet playable.",
       "fit": "Hangs on the whole town."
+     },
+     {
+      "name": "Scenes of the story",
+      "state": "open",
+      "text": "About sixty are written. None has been played by people in a place, with a camera.",
+      "fit": "Needs movements, faces and voices first. Then one is tried before the rest is made."
      }
     ]
    },
@@ -1784,6 +1846,18 @@
       "state": "making",
       "text": "Kept drives and views.",
       "fit": "Every new part is held against them, so that nothing old breaks unseen."
+     },
+     {
+      "name": "A second copy of the work",
+      "state": "next",
+      "text": "Everything since 24 December exists once, on one disk of your PC.",
+      "fit": "Made tonight, then every evening."
+     },
+     {
+      "name": "Other people's PCs",
+      "state": "open",
+      "text": "It has only ever run on yours.",
+      "fit": "Tried before friends get it."
      }
     ]
    }
