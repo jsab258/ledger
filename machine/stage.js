@@ -25,6 +25,8 @@ export class Stage {
     // look square to the line between two people, or from three quarters before one; far enough that all of it stays in the picture
     const m = this.m, T = m.T, B = m.bodies; const pts = []; const step = Math.max(1, Math.floor(T / 60)); this.track = null;
     for (let t = 0; t < T; t += step) for (const b of B) pts.push([b.pose[t * NP], b.pose[t * NP + 1], b.pose[t * NP + 2], t]);
+    // big things that are moved belong into the picture as well as the people
+    const big = (m.things || []).filter(t => t.path && t.size && Math.max(t.size[0], t.size[2]) > .45).map(t => ({ p: t.path, r: .45 * Math.hypot(t.size[0], t.size[2]), n: t.path.length / 7 })), at = (g, t) => 7 * Math.min(g.n - 1, t); for (const g of big) for (let t = 0; t < T; t += step) { const o = at(g, t), x = g.p[o], z = g.p[o + 2]; pts.push([x + g.r, .9, z, t], [x - g.r, .9, z, t], [x, .9, z + g.r, t], [x, .9, z - g.r, t]); }
     const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const p of pts) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], p[k]); hi[k] = Math.max(hi[k], p[k]); }
     let yaw; const v = m.view || {};
     if (v.yaw !== undefined) yaw = v.yaw;
@@ -33,8 +35,8 @@ export class Stage {
     let wide = w1 - w0 + 1.25; const pitch = v.pitch ?? .16; let c = [(w0 + w1) / 2 * side[0] + (d0 + d1) / 2 * dep[0], .93, (w0 + w1) / 2 * side[1] + (d0 + d1) / 2 * dep[1]];
     const f = Math.tan(this.cam.fov * Math.PI / 360);
     if (wide > 3.6) { // long ways: the camera goes along, slowly
-      const n = Math.ceil(T / 10) + 1, C = []; for (let i = 0; i < n; i++) { const t = Math.min(T - 1, i * 10); let x = 0, z = 0; for (const b of B) { x += b.pose[t * NP] / B.length; z += b.pose[t * NP + 2] / B.length; } C.push([x, z]); }
-      const S = C.map((_, i) => { let x = 0, z = 0, s = 0; for (let k = -12; k <= 12; k++) { const w = Math.exp(-k * k / 40), c = C[Math.max(0, Math.min(n - 1, i + k))]; x += c[0] * w; z += c[1] * w; s += w; } return [x / s, z / s]; }); this.track = S; let sp = 0; for (let t = 0; t < T; t += step) { const g = S[Math.min(n - 1, Math.round(t / 10))]; for (const b of B) sp = Math.max(sp, Math.abs((b.pose[t * NP] - g[0]) * side[0] + (b.pose[t * NP + 2] - g[1]) * side[1])); } wide = Math.min(wide, 2 * sp + 1.5); }
+      const n = Math.ceil(T / 10) + 1, C = []; for (let i = 0; i < n; i++) { const t = Math.min(T - 1, i * 10); let x = 0, z = 0; const all = B.length + .8 * big.length; for (const b of B) { x += b.pose[t * NP] / all; z += b.pose[t * NP + 2] / all; } for (const g of big) { const o = at(g, t); x += .8 * g.p[o] / all; z += .8 * g.p[o + 2] / all; } C.push([x, z]); }
+      const S = C.map((_, i) => { let x = 0, z = 0, s = 0; for (let k = -12; k <= 12; k++) { const w = Math.exp(-k * k / 40), c = C[Math.max(0, Math.min(n - 1, i + k))]; x += c[0] * w; z += c[1] * w; s += w; } return [x / s, z / s]; }); this.track = S; let sp = 0; for (let t = 0; t < T; t += step) { const g = S[Math.min(n - 1, Math.round(t / 10))]; for (const b of B) sp = Math.max(sp, Math.abs((b.pose[t * NP] - g[0]) * side[0] + (b.pose[t * NP + 2] - g[1]) * side[1])); for (const q of big) { const o = at(q, t); sp = Math.max(sp, Math.abs((q.p[o] - g[0]) * side[0] + (q.p[o + 2] - g[1]) * side[1]) + q.r - .35); } } wide = Math.min(wide, 2 * sp + 1.5); }
     this.dist = v.dist ?? Math.max(1.02 / f, wide / 2 / f / this.cam.aspect) + Math.max(0, (d1 - d0) / 2) * .8; this.pitch = pitch; this.c = c; this.place(0);
   }
   place(t) { let c = this.c; if (this.track) { const i = Math.min(this.track.length - 1.001, t / 10), k = Math.floor(i), f = i - k, a = this.track[k], b = this.track[k + 1] || a; c = [a[0] + (b[0] - a[0]) * f, .93, a[1] + (b[1] - a[1]) * f]; }
