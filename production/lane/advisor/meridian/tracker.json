@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-28T08:17+01:00",
+ "updated": "2026-12-28T08:33+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -72,12 +72,17 @@
  ],
  "dates": [
   {
+   "at": "2026-12-28T09:30",
+   "what": "Your PC is yours until 11:30",
+   "you": true
+  },
+  {
    "at": "2026-12-28T13:10",
    "what": "A new week begins on your main account"
   },
   {
    "at": "2026-12-28T19:00",
-   "what": "Your PC is yours until 22:30",
+   "what": "Your PC is yours until 23:00. From Tuesday every evening, 21:00 to 23:00",
    "you": true
   },
   {
@@ -1594,8 +1599,8 @@
  ],
  "needs": [
   {
-   "title": "Two people: one long run for the hands?",
-   "text": "Start from real recordings of two people instead of calculating them. Watch the film in our chat (two-real-people-28-dec), then say yes or no there. It would run this afternoon, beside the walking."
+   "title": "One long run: a builder for movements?",
+   "text": "It learns from real recordings of two people and must then make movements nobody has recorded. That is the test whether the player can do whatever he wants and it still looks right. Say yes or no in the chat."
   }
  ],
  "play": {
