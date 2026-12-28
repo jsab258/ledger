@@ -1,7 +1,7 @@
 // Two people out of one recording, laid onto two bodies of any size: how one answers the other is the recorded answer.
 import { NP, J } from './skel.js';
 import { calmed, seq, trim, F60, move, headAt, root, handAt, jp, jq, J3, gauss, fwd, left } from './make.js';
-import { WALKIN } from './book.js';
+import { WALKIN, STOP } from './book.js';
 import { unlikeM } from './make.js';
 import { clamp, wrap, smooth, mix, add, sub, mul, len, lerp } from './math.js';
 // by: who of the recording acts (a or b).  hand: which hand he acts with (0 left, 1 right), of: with what the other is held or takes (side of the body).
@@ -41,8 +41,16 @@ export const DUO = {
     { id: '22_04', by: 'b', hand: 1, of: 0, parts: [[0, 4.3]], set: .1, on: .9, off: 4.4, spot: 'shoulder' },
     { id: '22_05', by: 'a', hands: 2, of: 0, parts: [[0, .42], [1.8, 4.35]], set: -.3, on: 1.98, off: 4.12, home: 4.6, spot: 'shoulder' },
     { id: '22_06', by: 'b', hands: 2, of: 0, parts: [[0, 4.18]], set: -.3, on: .68, off: 3.92, home: 4.4, spot: 'shoulder' }] };
+// where the feet stand to the hips, and how fast the hips go, both seen along the way the body faces
+export function gait(m, t, mir) { const F = J3(m), y = headAt(m, t), c = Math.cos(y), s = Math.sin(y), sg = mir ? -1 : 1, turn = (x, z) => [sg * (c * x - s * z), s * x + c * z], P = (u, j, k) => F.P[clamp(u, 0, m.T - 1) * 69 + 3 * j + k], B = [J.LeftToeBase, J.RightToeBase], v = turn((P(t + 4, 0, 0) - P(t - 4, 0, 0)) * 7.5, (P(t + 4, 0, 2) - P(t - 4, 0, 2)) * 7.5), feet = B.map(j => ({ at: turn(P(t, j, 0) - P(t, 0, 0), P(t, j, 2) - P(t, 0, 2)), w: Math.hypot(P(t + 2, j, 0) - P(t - 2, j, 0), P(t + 2, j, 2) - P(t - 2, j, 2)) < .02 ? 1 : .15 })); return { v, feet: mir ? [feet[1], feet[0]] : feet }; }
+// how badly a moment of one recording goes over into a moment of another: pose, speed, and how the hips stand over the foot that carries them
+export function seam(m, t, g, c, u, mir) { const h = gait(c, u, mir), W = [0, 1].map(i => g.feet[i].w * h.feet[i].w), dx = [0, 1].map(k => (W[0] * (g.feet[0].at[k] - h.feet[0].at[k]) + W[1] * (g.feet[1].at[k] - h.feet[1].at[k])) / (W[0] + W[1])); const wide = [0, 1].reduce((s, k) => s + (g.feet[0].at[k] - g.feet[1].at[k] - h.feet[0].at[k] + h.feet[1].at[k]) ** 2, 0) * Math.sqrt(W[0] * W[1]); /* both feet stand, but further apart: one would have to step */ return unlikeM(m.pose, t, c.pose, u, mir) + 9 * wide + 14 * (dx[0] ** 2 + dx[1] ** 2) + 1.1 * ((g.v[0] - h.v[0]) ** 2 + (g.v[1] - h.v[1]) ** 2); }
 // the first steps out of standing that lead best into a pose of a walk
-function walkIn(lib, m, t, mirror, rnd) { let best = null; for (const w of WALKIN) { const c = lib.C.get(w.src); for (const mir of [false, true]) for (let u = F60(w.a); u <= F60(w.b); u += 2) { const d = unlikeM(m.pose, t, c.pose, u, mir) * (1 + .35 * rnd()) + .012 * (u / 60 - w.from); if (!best || d < best.d) best = { d, w, u, mir }; } } return { src: best.w.src, from: best.w.from, to: best.u / 60, mirror: best.mir !== mirror, blend: .52 }; }
+function walkIn(lib, m, t, mirror, rnd) { let best = null; const g = gait(m, t, false); for (const w of WALKIN) { const c = lib.C.get(w.src); for (const mir of [false, true]) for (let u = F60(w.a); u <= F60(w.b); u += 2) { const d = seam(m, t, g, c, u, mir) * (1 + .25 * rnd()) + .012 * (u / 60 - w.from); if (!best || d < best.d) best = { d, w, u, mir }; } } return { src: best.w.src, from: best.w.from, to: best.u / 60, mirror: best.mir !== mirror, blend: .52 }; }
+// which of several steps leads best into the start of the next piece, and where it is left (within its last 'span' seconds)
+export function leadIn(lib, next, list, rnd, span = .55) { const m = lib.C.get(next.src), t = F60(next.from), g = gait(m, t, false); let best = null; for (const w of list) { const c = lib.C.get(w.src); for (const mir of [false, true]) for (let u = F60(Math.max(w.from + .45, w.to - span)); u <= F60(w.to); u += 3) { const d = seam(m, t, g, c, u, mir) * (1 + .5 * rnd()) + .02 * rnd(); if (!best || d < best.d) best = { d, w, u, mir }; } } return { src: best.w.src, from: best.w.from, to: best.u / 60, mirror: best.mir !== !!next.mirror }; }
+// a piece that still moves at its end, between the seconds a and b: cut where a recorded stop takes over best -> [piece, stop]
+export function halt(lib, piece, a, b, rnd) { const m = lib.C.get(piece.src); let best = null; for (let t = F60(a); t <= F60(b); t += 2) { const g = gait(m, t, false); for (const w of STOP) { const c = lib.C.get(w.src); for (const mir of [false, true]) for (let u = F60(w.a); u <= F60(w.b); u += 3) { const d = seam(m, t, g, c, u, mir) * (1 + .25 * rnd()); if (!best || d < best.d) best = { d, w, t, u, mir }; } } } return [{ ...piece, to: best.t / 60, blend: .45 }, { src: best.w.src, from: best.u / 60, to: best.w.to, mirror: best.mir !== !!piece.mirror, speed: 1, blend: .6 }]; }
 // -> { ta, tb, at(s): seconds of the recording -> picture, y: from the one who acts to the other }
 export function duo(lib, A, B, e, { mirror = false, speed = 1, pre = 0, post = 0, rnd = Math.random, parts = e.parts, walkin = 0, seated = false } = {}) {
   const wa = e.by === 'b' ? 'b' : 'a', wb = wa === 'a' ? 'b' : 'a', list = w => parts.map(([from, to]) => ({ src: e.id + w, from, to, mirror, speed, blend: .55 }));

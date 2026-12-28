@@ -56,6 +56,8 @@ export const REACH = [
 export const WALK = { two: [{ src: '143_11', from: 2.5, to: 3.82 }, { src: '143_13', from: 1.5, to: 3.05 }, { src: '62_20', from: 3.45, to: 4.7 }], one: [{ src: '143_10', from: 1.8, to: 2.95, hands: 'L' }] };
 // from standing into walking: 'go' the first step begins, any time from 'a' to 'b' may be the seam
 export const WALKIN = [{ src: '143_10', from: .1, a: .5, b: .98 }, { src: '143_11', from: .65, a: 1.05, b: 1.6 }, { src: '86_09', from: 0, a: .8, b: 3.3 }];
+// from a fast step into standing: any time from 'a' to 'b' may be the seam. Sideways, backwards, forwards
+export const STOP = [{ src: '56_04', a: 15.95, b: 16.4, to: 17.7 }, { src: '143_20', a: 3.17, b: 3.42, to: 3.75 }, { src: '56_06', a: 14.05, b: 15.0, to: 16.2 }, { src: '56_08', a: 14.55, b: 15.45, to: 16.8 }, { src: '62_10', a: .8, b: 1.2, to: 1.65 }, { src: '41_08', a: 15.0, b: 16.0, to: 17.2 }, { src: '86_01', a: 2.8, b: 3.6, to: 4.6 }];
 // heavy things pushed and pulled along the ground; on: the hands are there; go: it moves; off: the hands let go
 export const SHIFT = { push: [{ src: '82_06', from: .35, set: .6, on: 1.62, go: 2.0, off: 8.35, to: 9.0 }, { src: '81_05', from: .5, set: .75, on: 1.55, go: 2.0, off: 10.45, to: 11.35 }, { src: '81_06', from: .3, set: .5, on: 1.5, go: 1.9, off: 10.1, to: 10.55 }], walk: [{ from: 2.4, to: 4.75 }, { from: 2.75, to: 5.3 }, { from: 7.5, to: 10.0 }, { from: 8.35, to: 11.0 }], pull: [{ src: '81_07', from: 0, set: .3, on: .98, cut: 1.0, again: 2.95, go: 2.2, off: 9.55, to: 9.95 }] };
 // ways back from a thing: the hands go home, the feet stay, or step back, or turn away
@@ -97,6 +99,7 @@ export const SHOVE = [{ src: '22_05a', hands: 'B', from: 0, set: .02, on: .52, c
 export const HIT = {
   shove: [{ src: '143_20', from: 2.0, hit: 2.93, to: 3.62, speed: 1.45 }, { src: '62_18', from: 3.0, hit: 3.66, to: 4.72, speed: 1.9 }, { src: '62_03', from: 0, hit: .12, to: 1.25, speed: 1.8 }],
   strong: [{ src: '143_20', from: 2.0, hit: 2.93, to: 3.62, speed: 1.45 }, { src: '20_13b', from: 3.55, hit: 4.06, to: 5.3 }],
+  aside: { src: '20_13b', from: 3.55, hit: 4.06, to: 5.3 }, // goes away to his left and turns to who pushed him
   belly: [{ src: '33_02a', from: .5, hit: .55, to: 1.05, speed: 1.3 }],
   on: [{ src: '62_10', from: .3, hit: .42, to: 1.55, speed: 1.8 }, { src: '62_19', from: .5, hit: .66, to: 1.62, speed: 1.8 }, { src: '62_07', from: .5, hit: .72, to: 1.95, speed: 1.9 }] };
 // on the ground: sitting there, and up from it
@@ -104,4 +107,4 @@ export const GROUND = { sit: [['82_05', .2, 12.0]], up: [{ src: '140_08', from: 
 
 const DOUBLE = new Set(['33', '62', '75', '77', '79', '80', '115', '139', '141', '143']), TIMES = ['from', 'to', 'set', 'on', 'off', 'home', 'end', 'stays', 'cut', 'hit', 'stand', 'a', 'b'];
 const stretch = e => { if (Array.isArray(e)) { if (typeof e[0] === 'string') { if (DOUBLE.has(e[0].split('_')[0])) { e[1] *= 2; e[2] *= 2; } } else e.forEach(stretch); return; } if (e.src) { if (DOUBLE.has(e.src.split('_')[0])) for (const k of TIMES) if (e[k] !== undefined) e[k] *= 2; if (e.back) stretch(e.back); return; } Object.values(e).forEach(stretch); };
-[REACH, LEAVE, WALK, WALKIN, STAND, SIT, STEP, SEAT, BLOW, SHOVE, HIT, GROUND].forEach(stretch);
+[REACH, LEAVE, WALK, WALKIN, STOP, STAND, SIT, STEP, SEAT, BLOW, SHOVE, HIT, GROUND].forEach(stretch);
