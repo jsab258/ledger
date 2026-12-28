@@ -24,7 +24,9 @@ def mat(q):
     x, y, z, w = np.moveaxis(q, -1, 0)
     return np.stack([1-2*(y*y+z*z), 2*(x*y-z*w), 2*(x*z+y*w), 2*(x*y+z*w), 1-2*(x*x+z*z), 2*(y*z-x*w), 2*(x*z-y*w), 2*(y*z+x*w), 1-2*(x*x+y*y)], -1).reshape(q.shape[:-1] + (3, 3))
 def canon(clip):
-    d = read(clip); N = {n: i for i, n in enumerate(d['names'])}; G = d['turn']; P0 = d['pos']; o = d['offset']; T = len(P0); L = lambda n: np.linalg.norm(o[N[n]])
+    d = read(clip); q = d['pos'][:, 0]; c = max([i + 1 for i in range(min(6, len(q) - 1)) if np.linalg.norm(q[i + 1] - q[i]) > 0.2] or [0])      # a first picture out of place
+    if c: d = {**d, 'pos': d['pos'][c:], 'turn': d['turn'][c:]}
+    N = {n: i for i, n in enumerate(d['names'])}; G = d['turn']; P0 = d['pos']; o = d['offset']; T = len(P0); L = lambda n: np.linalg.norm(o[N[n]])
     leg = (L('LeftLeg') + L('RightLeg') + L('LeftFoot') + L('RightFoot')) / 2; Ht = leg / 0.487           # his height, from his legs
     k = Ht / 1.80; off = np.zeros((25, 3)); Q = np.zeros((T, 25, 3, 3)); ank = 0.040 * Ht + 0.012
     mid = (o[N['LeftUpLeg']] + o[N['RightUpLeg']]) / 2                                                          # the root sits in the middle of the hip joints

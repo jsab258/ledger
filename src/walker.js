@@ -21,7 +21,7 @@ export const HOW = {
   // rhythm
   stepK: 1.222, stepMin: 1.0, betaA: 0.593, betaB: -0.045, runBetaA: 0.296, runBetaB: -0.025, runStepA: 2.42, runStepB: 0.125,
   // balance: how firmly he presses against an error, how far the pressure can go under the foot (forward, sideways on one foot, on two), how fast the plan follows him
-  press: 3.0, reachF: 0.14, reachS: 0.08, reachS2: 0.12, follow: 3,
+  press: 3.0, reachF: 0.14, reachS: 0.08, reachS2: 0.12, follow: 5,
   // wish to path
   tauU: 0.28, jerkTau: 0.07, accNow: 1.5, accWalk: 2.6, accRun: 4.2, turnW: 3.6, turnAcc: 15, turnAcc0: 9.5, headLead: 26, turnMax: 3.6, turnSpot: 2.1, turnStep: 0.95, twistD: 52,
   // feet
@@ -121,7 +121,7 @@ export class Walker {
     this.ahead(wx, wz, dt);
     const u = Math.hypot(this.ux, this.uz);
     // walk or run
-    if ((this.runT < 0.5 ? (ws > 2.25 && u > 1.0) : (ws < 2.25 && u < 2.15)) && !this.f.some(f => !f.down && f.ph > 0.80)) this.runT = 1 - this.runT;
+    const gait = inp.gait; if ((this.runT < 0.5 ? gait !== 'walk' && (ws > 2.25 && u > 1.0 || gait === 'run' && ws > 1.2 && u > 0.9) : gait === 'walk' || gait !== 'run' && ws < 2.25 && u < 2.15) && !this.f.some(f => !f.down && f.ph > 0.80)) this.runT = 1 - this.runT;
     this.run += clamp(this.runT - this.run, -dt / 0.38, dt / 0.38);
     // ---- 2. the clock of the stride, and the feet that leave and land ---------------------------------
     const ve = Math.hypot(u, 0.32 * Math.abs(this.thd));
@@ -209,7 +209,7 @@ export class Walker {
   }
   land(f) {
     const h = this.h;
-    f.down = true; f.x = f.tx; f.z = f.tz; f.g = f.tg; f.yaw = f.tyaw; f.hs = f.hsT; f.hsd = f.hsT > 0 ? h.pitchIn * Math.min(this.amp, 1.8) * (1 - 0.5 * this.run) * clamp(f.hsT / 0.2, 0, 1) : 0; f.tc = 0; f.landed = true; f.n = (f.n || 0) + 1; f.kM = null; f.k1 = f.pk; f.k1d = clamp(f.pkd || 0, 0, 2.5); f.eG = 1.3 * (this.s.uneven ?? 1) * this.gauss(); f.pitch0 = f.pitch;
+    f.down = true; f.x = f.tx; f.z = f.tz; f.g = f.tg; f.yaw = f.tyaw; f.hs = f.hsT; f.hsd = f.hsT > 0 ? h.pitchIn * Math.min(this.amp, 1.8) * (1 - 0.5 * this.run) * clamp(f.hsT / 0.2, 0, 1) : 0; f.tc = 0; f.landed = true; f.n = (f.n || 0) + 1; f.ranIn = this.run > 0.5; f.pitL = f.hsT; f.kM = null; f.k1 = f.pk; f.k1d = clamp(f.pkd || 0, 0, 2.5); f.eG = 1.3 * (this.s.uneven ?? 1) * this.gauss(); f.pitch0 = f.pitch;
     const o = this.f[f.s > 0 ? 1 : 0];
     if (!this.first) this.strike(f);
     // stop here? the other foot would only shuffle
@@ -272,7 +272,7 @@ export class Walker {
     // What that cannot do has to wait for the next foot: the plan moves along with him.
     const ex = this.xix - rx, ez = this.xiz - rz, sn = Math.sin(this.th), cs = Math.cos(this.th), ef = (ex * sn + ez * cs) * h.press, el = (ex * cs - ez * sn) * h.press, two = this.f[0].down && this.f[1].down ? 1 : 0;
     this.both = mix(this.both ?? 1, two, 1 - Math.exp(-dt / 0.04)); const rf = h.reachF * (this.s.vigour ?? 1), rl = mix(h.reachS, h.reachS2, this.both), pf = rf * Math.tanh(ef / rf), pl = rl * Math.tanh(el / rl), of = (ef - pf) / h.press, ol = (el - pl) / h.press;
-    const nl = (1 - Math.max(this.f[0].ph, this.f[1].ph)) * T, eo = Math.hypot(of, ol), ga = (1 - run) * Math.max(1 - Math.exp(-dt * h.follow * Math.exp(w * Math.min(nl, 0.4) * 0.5)), eo > 0.15 ? Math.exp(w * Math.min(nl, 0.45)) * (1 - 0.15 / eo) : 0); if (this.walking) { this.bx += (of * sn + ol * cs) * ga; this.bz += (of * cs - ol * sn) * ga; }
+    const nl = (1 - Math.max(this.f[0].ph, this.f[1].ph)) * T, eo = Math.hypot(of, ol), ga = Math.min((1 - run) * (1 - Math.exp(-dt * h.follow)) * Math.exp(w * Math.min(nl, 0.45)), 2.2 * dt / Math.max(eo, 1e-4)); if (this.walking) { this.bx += (of * sn + ol * cs) * ga; this.bz += (of * cs - ol * sn) * ga; }
     const ax = w * (this.xix - p0x - pf * sn - pl * cs), az = w * (this.xiz - p0z - pf * cs + pl * sn);
     // running: carried from flight to flight, a short damped follow
     const q = 13, bx = this.vxi - (q * q * ex + 2 * q * this.vxi) * dt, bz = this.vzi - (q * q * ez + 2 * q * this.vzi) * dt;
@@ -454,7 +454,7 @@ export class Walker {
         const H = _h[i], Hx = cx + H[0], Hy = y + H[1], Hz = czz + H[2];
         const far = z => { ankleOf(_a, b, h, f.x, f.g, f.z, f.yaw, z, null); return Math.hypot(_a[0] - Hx, _a[1] - Hy, _a[2] - Hz); };
         if (f.landed && f.tc < 0.4) {
-          if (f.hs > 0.02 && run < 0.5) {                                // the knee gives in its own time; the foot comes down as fast as that and the body's travel make it
+          if (f.hs > 0.02 && !f.ranIn) {                                // the knee gives in its own time; the foot comes down as fast as that and the body's travel make it
             const Lw = legLen(b, this.kneeSt(f, i, p, beta)), w = 0.028, d0 = far(0);
             let z = (d0 - Lw) / 0.063; for (let k = 0; k < 2 && z > 0.02; k++) z = (d0 - Lw) / Math.max((d0 - far(z)) / z, 0.02);
             pit = Math.min(z > 20 * w ? z : z < -20 * w ? 0 : w * Math.log(1 + Math.exp(z / w)), f.tc < dt * 1.5 ? f.hs : f.pitL * 0.97); f.pitL = pit;
