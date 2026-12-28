@@ -1,0 +1,61 @@
+# METHOD: how he walks, and how he joins the game
+
+## What it is
+
+`src/walker.js` works out, sixty times a second, where every joint of a person is. It reads no clip, no recording and no table of poses. It gets a wish (which way, how fast) and answers with 25 joint positions and turns.
+
+The order of thought is the order in a body:
+
+1. **Wish.** The pad says a speed and a direction. A person cannot change speed at once, so the wish becomes a path, seen 1.4 seconds ahead.
+2. **Footprints.** Feet are put down where the path will need them: where he can stop, turn or step up.
+3. **Balance.** From the coming footprints it follows how the weight must travel now, so that he falls neatly onto each next foot. This is why he leans before he turns and sets off by first letting himself fall.
+4. **Trunk.** Hips, chest and head turn, nod and tilt with the stride. Springs struck by the heel run up the spine. The eyes hold the head, and the head goes first into a turn.
+5. **Legs.** The standing foot rolls over heel, sole, ball and tip and does not slide. The other leg swings like a pendulum that has to be on time.
+6. **Arms.** Two hanging pendulums, thrown by the shoulders, with a little help from the muscles.
+7. **Unevenness.** Slow noise with memory in thirty places, a left side that is not the right side, and looks to the side. Nothing repeats.
+
+Because everything follows from the wish, there are no joins. Stopping out of a turn is not a third clip; it is simply what comes out.
+
+## How to use it
+
+```js
+import { Walker } from './src/walker.js';
+import { Rig, TABLE } from './src/rig.js';
+import { PEOPLE } from './src/people.js';
+
+const rig = new Rig(model.scene, TABLE.mixamo);          // once per character, in its rest pose
+const man = new Walker(rig.body, PEOPLE.frank.sheet, { seed: 11, x, z, yaw, ground: (x, z) => height });
+
+// each step of 1/60 second
+man.step(1 / 60, { vx, vz });                            // the wish: metres a second over the ground
+// each picture
+rig.apply(man);                                          // writes the bones of the model
+```
+
+- `ground(x, z)` returns the height of the floor. Kerbs and stairs come from it alone. Leave it out on level ground; that is cheaper.
+- The wish can also carry `face` (which way to face while standing), `look: {yaw, pitch}` (where to look), `gait: 'walk' | 'run'`, and `hand` (what a hand should reach for; `src/door.js` shows how).
+- Below 2.25 m/s he walks, above he runs, unless `gait` says otherwise.
+- The feet: `man.f[0]` is the left, `man.f[1]` the right; `down` turns true in the step in which a foot lands. Use it for the sound of the steps.
+- Keep the step at 1/60 second and blend between two steps for faster screens; `page/app.js` does this (`blend`).
+
+## Another skeleton
+
+`TABLE` in `src/rig.js` holds one line per joint: our name, their bone. Tables for Mixamo, VRM and Unreal names are there. Lengths, axes, T-pose or A-pose and scale are read from the model. `src/second.js` is an awkward skeleton to prove it, and `node tools/rigtest.mjs` checks it.
+
+## Another person
+
+A person is a short sheet, see `src/people.js`: step length, step width, sway, how far the arms swing, how far he leans, how fast he does things. Every sheet starts from the middle of all people measured (`src/middle.js`), so an empty sheet is already a person. The `seed` gives him his own unevenness, so ten passers-by with the same sheet still differ.
+
+## Joining it to LEDGER
+
+1. Copy `src/walker.js`, `middle.js`, `body.js`, `rig.js`, `people.js`, `door.js`. Nothing else is needed. No package, no asset.
+2. Where the game now starts, blends and stops walking clips, take the clips out for that character and call `step` and `apply` instead.
+3. Collision stays with the game. Move the wish, not the body: shorten `vx, vz` before a wall. His position is `man.bx, man.bz`. To put him somewhere else at once, call `man.reset(x, z, yaw)`.
+4. Clips for other things (sitting, fighting, picking something up) can stay. Blend from `rig.apply` to the clip over a quarter of a second, and call `reset` when he comes back to walking.
+5. People far away can be stepped at 30 a second.
+
+**Never put into the game:** `ref/`, `page/walks.json`, `tools/`. They hold or read recordings. The recordings may be used but not sold on, and the game does not need them.
+
+## Checking it
+
+`python3 tools/measure.py doc/MEASURE.md` compares him with the recorded people. `node tools/shoot.mjs out.mp4 back+side 8 0:0,1.6` makes a film. All commands stand in `STAND.md`.

@@ -4,6 +4,7 @@
 // Axes: y up, z the way he faces at yaw 0, x to his left. Yaw turns z towards x (to his left).
 // A joint's frame: y up along the bone towards its parent, z forward, x left; standing straight = no turn.
 import { J, NJ, PARENT } from './body.js';
+import { MIDDLE } from './middle.js';
 
 const G = 9.81, TAU = Math.PI * 2, D2R = Math.PI / 180;
 const N = 28, DT = 0.05;                                   // how far he looks ahead with his body: 1.4 s
@@ -28,10 +29,10 @@ export const HOW = {
   standW: 0.175, width: 0.062, toeOut: 7, copBack: -0.0809, copFront: 0.174, copOut: 0.00707, kneeLoadD: 17.4, kneeLoadV: 17.1208, kneeLoadT: 0.1676, unlockD: 5, riseMax: 1.08, pushD: 34, pushKneeD: 14, dorsiMaxD: 30, stepClear: 0.075, lowLift: 0.016, spotBow: 0.035, shoes: 0.070, kneeLeastD: 9, kneeOffPV: -0.071, foldV: -0.0547, dorsiDV: -2.3174, landDV: 0.7212, slapW: 37, slapIn: 3.5, slapT: 0.035, gapY: 0.0035, turnBend: 9, turnFold: 0.22, kneeJerkD: 3, arcA: 0.05, arcB: 0.07, arcC: 0.10, arcD: 0.42, fallW: 36.1, footIn: 0.8025, clear: 0.014, footAcc: 45, footDown: -0.10, pitchIn: -2.2,
   calfD: 7, kneeHoldD: 1.6778, kneeHoldV: -14.5388, kneeHoldP: 0.331, kneeLowP: 0.37, kneeDipD: 0, dorsiLandD: 7.66, kneeSoftD: 4.0932, kneeOffD: 41.2718, kneeOffP: 0.424, kneeOffPow: 2.7449, toeMaxD: 21, toeSoft: 0.16, heelSoft: 0.011,
   // the leg in the air: knee folds, opens, gives a little before the ground; the thigh overshoots and comes back
-  kneeSwingD: 62.2, kneeSwingRunD: 134, runFoldAt: 0.529, runThighA: 0.405, runThighBD: 28.1, foldAt: 0.288, openAt: 0.9491, kneeEndD: 9.9474, kneeEndV: 0.0711, thighA: 0.6664, thighAV: -0.0597, thighBD: 0.9212, thighBP: 0.9493, bumpA: 2.0, bumpB: 3.6, dorsiD: 4.49, dorsiEnd: 0.7439, dorsiV: 1.0469, land: 0.62, whipD: 15, heelInD: -5, fwdRun: 0.013, fwdRunPh: 0.38, fwdM: 0.0045, fwdPh: 0.55,
+  kneeSwingD: 62.2, kneeSwingRunD: 134, runFoldAt: 0.529, runThighA: 0.405, runThighBD: 28.1, foldAt: 0.288, openAt: 0.9491, kneeEndD: 9.9474, kneeEndV: 0.0711, thighA: 0.6664, thighAV: -0.0597, thighBD: 0.9212, thighBP: 0.9493, bumpA: 2.0, bumpB: 3.6, dorsiD: 4.49, dorsiEnd: 0.7439, dorsiV: 1.0469, land: 0.62, whipD: 15, heelInD: -5, fwdRun: 0.013, fwdRunPh: 0.38, fwdM: 0.0048, fwdPh: 0.955,
   // height; the hip joints sit this much ahead of the middle of his weight
   hipStand: -0.012, hipAhead: 0.0373,
-  kneeApexD: 11.6, kneeLandD: 13.6, apex: 0.274, apexV: 0.0041, up4: 0.0756, landR: -0.08, softA: 0, bobA: 1.5, bobA4: 0, bobAP: 0, runLandD: 28.3, runRise: 0.0151, runSoft: -0.105, runMid: 0.192, runMidV: 0.008, runOffPow: 0.703, runOffD: 20.1, runSway: -0.0085, runKneeOut: 0.08, legTurnD: [-2.7, -5.06, -0.95, 0], legOutD: -1.0, legFree: 0.75, legFoot: 0.62, circ: -0.022, swayX: 0.242, kneeSwingV: 1.0277, inEdgeD: 2.5, landEdgeD: 2.5, runHip: -0.0313, runLean: 12.3, brkBeta: 0.46, brkFoot: 1.0, brkKneeD: 10, brkToe: 0.22, brkRise: -0.005, runWidth: 0.068, runDorsiD: 4.61, runDorsiEnd: 0.69, runDorsiV: 0.235,
+  kneeApexD: 11.6, kneeLandD: 13.6, apex: 0.274, apexV: 0.0041, up4: 0.0756, landR: -0.08, softA: 0, bobA: 1.5, bobA4: 0, bobAP: 0, runLandD: 28.3, runRise: 0.0151, runSoft: -0.105, runMid: 0.192, runMidV: 0.008, runOffPow: 0.703, runOffD: 20.1, runSway: -0.015, runKneeOut: 0.08, legTurnD: [-2.7, -5.06, -0.95, 0], legOutD: -1.0, legFree: 0.75, legFoot: 0.62, circ: -0.022, swayX: 0.242, kneeSwingV: 1.0277, inEdgeD: 2.5, landEdgeD: 2.5, runHip: -0.0313, runLean: 12.3, brkBeta: 0.46, brkFoot: 1.0, brkKneeD: 10, brkToe: 0.22, brkRise: -0.005, runWidth: 0.022, runCirc: 0.110, runSwayPh: -0.08, armInRun: 16, runDorsiD: 4.61, runDorsiEnd: 0.69, runDorsiV: 0.235,
   // pelvis
   pYawD: 5.6, pYawV: 0.4, pRollD: 3.6, pPitchD: 0.9, pYawPh: 0.0, pRollPh: 0.08, pRoll3: 0.38, pPitchPh: -0.04,
   // chest
@@ -63,10 +64,12 @@ const DOF = Object.keys(BEAT);
 const KW = [30, 33, 32, 24, 26, 25, 29, 52], KZ = [0.34, 0.34, 0.36, 0.33, 0.30, 0.34, 0.33, 0.30];
 // how hard (degrees a second, for a landing of the left foot at an ordinary walk), and in a run
 const BLOW = { side: [1, 0, 1, 1, 0, 1, 0], walk: [36, -4, -24, 34, -22, -4, 12], run: [14, -60, -36, 35, -80, -4, 40] };
-/** The arms' beats beyond the pendulum: level and beats 1 to 5 (cosine, sine), in degrees, for arm, elbow, sideways, palm, wrist, wrist sideways: what all people share ... */
-const ARM_OWN = new Float64Array(66);
-/** ... and how far one person, and one side, differs from the next: level, beats 1 to 5 */
+/** The arms' beats beyond the pendulum: level and beats 1 to 5 (cosine, sine), in degrees, for arm, elbow, sideways, palm, wrist, wrist sideways: what all people share stands in middle.js; how far one person, and one side, differs from the next: level, beats 1 to 5 */
 const ARM_SD = [[2.5, 3, 0.5, 0.3, 0.2, 0.12], [2.5, 3, 1.5, 0.5, 0.3, 0.2], [3, 1.5, 0.6, 0.15, 0.1, 0.06], [12, 2.5, 1.8, 0.8, 0.4, 0.25], [1.5, 1, 0.6, 0.35, 0.3, 0.25], [1.5, 1.2, 0.7, 0.4, 0.3, 0.25]], UPW = [0.0028, 0.0028, 0.0010, 0.0010, 0.0006, 0.0006, 0.0006, 0.0006];
+/** a sheet of his own laid over the middle person */
+function person(s) {
+  const m = MIDDLE, o = { ...s, pen: m.pen, how: { ...m.how, ...(s.how || {}) } }; for (const k in m.add) o[k] = m.add[k] + (s[k] ?? 0); for (const k in m.mul) o[k] = m.mul[k] * (s[k] ?? 1); return o;
+}
 /** the same as pairs (cosine part, sine part), with the person's handwriting added */
 function writeBeats(own, gauss, size, pen) {
   const o = {}; for (const d of DOF) { const B = BEAT[d], pair = r => { const a = new Float64Array(10); r.forEach((x, i) => { if (x) { a[2 * i] = x[0] * D2R * Math.cos(x[1] * D2R); a[2 * i + 1] = -x[0] * D2R * Math.sin(x[1] * D2R); } }); return a; };
@@ -75,6 +78,7 @@ function writeBeats(own, gauss, size, pen) {
 
 export class Walker {
   constructor(body, sheet = {}, opt = {}) {
+    const own = !sheet.pen && !sheet.plain; if (own) sheet = person(sheet);                  // a short sheet says only in what he differs from the middle of all people
     this.b = body; this.s = sheet; this.h = { ...HOW, ...(sheet.how || {}), ...(opt.how || {}) };
     this.P = new Float64Array(NJ * 3); this.Q = new Float64Array(NJ * 4);
     this.seed = (opt.seed ?? 1) >>> 0;
@@ -82,13 +86,13 @@ export class Walker {
     this.pth = new Float64Array(N + 1); this.pux = new Float64Array(N + 1); this.puz = new Float64Array(N + 1);
     this.ground = opt.ground || (() => 0); this.flat = !opt.ground;
     this.w = Math.sqrt(G / (body.standH * 1.04));
-    const pen = sheet.pen, ow = sheet.own ?? 1; this.beats = writeBeats(pen ? 0 : ow, () => this.gauss(), sheet.beat, pen);
-    this.upw = UPW.map((a, i) => ow * a * 0.7 * this.gauss()); if (pen && pen.up) this.upw = pen.up.map(x => x / 100);                       // up and down: the left step is not the right one
+    const pen = sheet.pen, ow = sheet.own ?? 1; this.beats = writeBeats(pen && !own ? 0 : ow, () => this.gauss(), sheet.beat, pen);
+    this.upw = UPW.map((a, i) => ow * a * 0.7 * this.gauss()); if (pen && pen.up) this.upw = pen.up.map((x, i) => x / 100 + (own ? this.upw[i] : 0));                       // up and down: the left step is not the right one
     // the arms' own hand: six joints (arm, elbow, sideways, palm, wrist, wrist sideways), each a level and five beats; what both sides share, and what one does more than the other
-    { const both = new Float64Array(66), odd = new Float64Array(66), k = sheet.even ? 0 : sheet.odd ?? 1; if (!pen) for (let j = 0; j < 6; j++) for (let i = 0; i < 11; i++) { const z = ARM_SD[j][(i + 1) >> 1] * (i ? 0.7 : 1); both[11 * j + i] = z * ow * (i ? this.gauss() : 0); odd[11 * j + i] = z * k * this.gauss(); }
-      this.pen = [1, -1].map((sd, n) => Float64Array.from({ length: 66 }, (_, i) => (ARM_OWN[i] + (pen ? (n ? pen.R : pen.L)[i] : 0.7 * (both[i] + sd * odd[i]))) * D2R)); }
+    { const both = new Float64Array(66), odd = new Float64Array(66), k = sheet.even ? 0 : sheet.odd ?? 1; if (!pen || own) for (let j = 0; j < 6; j++) for (let i = 0; i < 11; i++) { const z = ARM_SD[j][(i + 1) >> 1] * (i ? 0.7 : 1); both[11 * j + i] = z * ow * (i ? this.gauss() : 0); odd[11 * j + i] = z * k * this.gauss(); }
+      this.pen = [1, -1].map((sd, n) => Float64Array.from({ length: 66 }, (_, i) => ((pen ? (n ? pen.R : pen.L)[i] : 0) + 0.7 * (both[i] + sd * odd[i])) * D2R)); }
     // left is not right: small lasting differences between his legs
-    const oq = sheet.even ? 0 : sheet.odd ?? 1, aq = pen ? 0 : 1, g = k => oq * k * this.gauss(); this.whip = g(9); this.heel = g(9); this.odd = [1, -1].map(i => ({ knee: oq * i * 1.2 + g(1.8), hold: g(2.6), land: g(1.8), dorsi: g(3.6), off: g(4.5), out: g(3.0), circ: g(0.003), arm: 1 + aq * g(0.10), elbow: aq * g(1.2) * D2R, hang: aq * g(1.2), palm: aq * g(4), back: aq * g(1.0) * D2R, turn: 1 + 0.25 * oq * this.gauss(), whip: g(5) + this.whip, heel: clamp(g(5) + this.heel, -16, 16) }));
+    const oq = sheet.even ? 0 : sheet.odd ?? 1, aq = pen && !own ? 0 : 1, g = k => oq * k * this.gauss(); this.whip = g(9); this.heel = g(9); this.odd = [1, -1].map(i => ({ knee: oq * i * 1.2 + g(1.8), hold: g(2.6), land: g(1.8), dorsi: g(3.6), off: g(4.5), out: g(3.0), circ: g(0.003), arm: 1 + aq * g(0.10), elbow: aq * g(1.2) * D2R, hang: aq * g(1.2), palm: aq * g(4), back: aq * g(1.0) * D2R, turn: 1 + 0.25 * oq * this.gauss(), whip: g(5) + this.whip, heel: clamp(g(5) + this.heel, -16, 16) }));
     this.crook = [2.2, 1.6].map(k => oq * k * D2R * this.gauss());
     this.noise = new Slow(30, () => this.rnd(), sheet.calm ? 0 : 1);
     this.sideL = [0, 0];                                                                 // how far to the side his hips are when a foot lands: what changes with the foot, what does not
@@ -563,7 +567,7 @@ export class Walker {
     const b = this.b, h = this.h, s = this.s, P = this.P, Q = this.Q, th = this.th, run = this.run, e = sm(this.eng);
     const pel = this.pel, qp = _q0; ypr(qp, th + pel[0], pel[1], pel[2] + this.jolt * 0.004);
     // the pelvis carries the trunk: when the chest goes forward the hips go back
-    const back = this.backNow = 0.17 * Math.sin(this.tr[1]) * mix(1, 0.6, run), side = 0.10 * Math.sin(-this.tr[2]) + run * e * h.runSway * Math.sin(TAU * (this.ph - 0.058)), sx = Math.sin(th), cz = Math.cos(th);
+    const back = this.backNow = 0.17 * Math.sin(this.tr[1]) * mix(1, 0.6, run), side = 0.10 * Math.sin(-this.tr[2]) + run * e * h.runSway * Math.sin(TAU * (this.ph - h.runSwayPh)), sx = Math.sin(th), cz = Math.cos(th);
     const ha = this.hipA(this.amp); const tf = this.shv ? this.shv[20] * 0.2 : 0, ts = this.shv ? this.shv[21] * 0.2 : 0; let cx = this.cx - sx * (back - ha + tf) - cz * (side + ts), czz = this.cz - cz * (back - ha + tf) + sx * (side + ts);
     const fw = this.surge(this.ph) * e; cx += sx * fw; czz += cz * fw;
     // the hips swing further over the standing leg than the middle of his weight does
@@ -690,7 +694,7 @@ export class Walker {
       const kp = (lin(v, 2.4, 88, 5.5, h.kneeSwingRunD) + f.eC * 2 + od.knee) * D2R, kr = spline4(s, f.k0, Math.max(f.k0d, -2) * T, h.runFoldAt, kp, 0.90, k1 - 3 * D2R, k1, 2.6 * T);
       const hr = spline4(s, f.u0, f.u0d * T, 0.36, mix(f.u0, u1, h.runThighA), 0.66, u1 + lin(v, 2.4, 8, 5.5, h.runThighBD) * D2R, u1, -1.8 * T); kn = mix(kn, kr, run); hp = mix(hp, hr, run);
     }
-    const lh = h00_(s) * f.l0 + h10_(s) * T * f.l0d + h01_(s) * lx + f.s * (h.circ + od.circ) * bump(s, h.bumpA, h.bumpB);
+    const lh = h00_(s) * f.l0 + h10_(s) * T * f.l0d + h01_(s) * lx + f.s * ((h.circ + od.circ) * bump(s, h.bumpA, h.bumpB) + run * h.runCirc * bump(s, 1.15, 1.6));
     const sx = Math.sin(th), cz = Math.cos(th), ff = a * Math.sin(hp) + c2 * Math.sin(hp - kn); let yy = -(a * Math.cos(hp) + c2 * Math.cos(hp - kn)); { const q = yy * yy - lh * lh; yy = -Math.sqrt(Math.max(q, 0.01)); }
     f.A[0] = hx + ff * sx + lh * cz; f.A[1] = hy + yy; f.A[2] = hz + ff * cz - lh * sx;
     if (!this.flat) { const hi = this.hump(f, dgS), w = sm((Math.max(hi, Math.abs(dgS)) - 0.015) / 0.05); if (w > 0) this.over(f, s, T, X1, Y1, Z1, hi, w); else f.plan = null; }
@@ -834,7 +838,7 @@ export class Walker {
       A.wd += (-150 * (A.w - 0.10 - 0.035 * n[26 + i]) - 2 * 0.35 * 12.2 * A.wd - h.wristLag * (1 - 0.4 * run) * (A.thdd + A.edd)) * dt; A.w += A.wd * dt; A.wsd = (A.wsd || 0) + (-170 * ((A.ws || 0) - 0.030 * n[25 - i]) - 2 * 0.35 * 13 * (A.wsd || 0) - h.wristSide * (1 - 0.6 * run) * la * 9) * dt; A.ws = (A.ws || 0) + A.wsd * dt;
       { const p = this.pen[i], z = A.z || (A.z = new Float64Array(6)), k = e * Math.min(1, v / 0.55) * clamp((h.armA + h.armV * (v - 1.3)) / (h.armA - 0.05 * h.armV), 0.4, 1.7) * (1 - run), c1 = Math.cos(rp), s1 = Math.sin(rp); for (let j = 0; j < 6; j++) { let c = c1, sn = s1, a = 0; for (let m = 11 * j + 1; m < 11 * j + 11; m += 2) { a += p[m] * c + p[m + 1] * sn; const t = c * c1 - sn * s1; sn = sn * c1 + c * s1; c = t; } z[j] = p[11 * j] * (1 - 0.6 * run) + k * a; } }
       const Z = A.z, bend = soft0(A.e + this.shv[8 + i] + Z[1], 0.04), open = soft0(A.ab + Z[2], 0.02);
-      const flex = A.th + this.shv[10 + i] + Z[0], inw = mix(h.armInD, 8, run) * D2R * (s.armIn ?? 1) - (s.armTwD ?? 0) * D2R + clamp(mix(h.armTurn, 0.3, run) * (A.th - a0), -0.38, 0.38) + 0.04 * n[23 + i];
+      const flex = A.th + this.shv[10 + i] + Z[0], inw = mix(h.armInD, h.armInRun, run) * D2R * (s.armIn ?? 1) - (s.armTwD ?? 0) * D2R * (1 - 0.6 * run) + clamp(mix(h.armTurn, 0.3, run) * (A.th - a0), -0.38, 0.38) + 0.04 * n[23 + i];
       // upper arm in the frame of the heading (gravity does not care which way the chest leans)
       ypr(_q0, chY, 0, chR * 0.5); const ql = _q2; ypr(ql, 0, 0, sd * (open + h.armOutSw * (flex - a0) * (1 - run))); mul(_q3, _q0, ql); ypr(ql, 0, -flex, 0); mul(_q0, _q3, ql); ypr(ql, -sd * inw, 0, 0); mul(_q3, _q0, ql); put(Q, ja, _q3);
       ypr(ql, 0, -bend, 0); mul(_q0, _q3, ql); const pron = A.pr = (mix(16, 8, run) * (s.palmsBack ?? 1) + (s.palmD ?? 0) + od.palm) * D2R + 0.10 * A.e - clamp(h.pronSwing * (1 - run) * (flex - a0), -0.4, 0.4) + Z[3] + this.shv[22 + i]; ypr(ql, -sd * pron * h.foreTwist, 0, 0); mul(_q1n, _q0, ql); put(Q, ja + 1, _q1n); ypr(ql, -sd * pron, 0, 0); mul(_q3, _q0, ql);
