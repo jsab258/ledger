@@ -8,10 +8,13 @@ import { Bender, N } from './bend.js';
 // which spot of the other is meant: sg +1 his left, -1 his right, 0 the middle
 export const isMid = name => !!SPOTS[name].mid;
 // the place on the body for a hand: l the point of the hand (its own axes) that is there, p(t) where it has to be, turn(t, q) the hand's turn nearest to q that suits the spot
+const OUTER = new Set(['arm', 'elbow', 'forearm', 'sleeve']);
 export function grasp(PB, mb, name, sg, PA, side, two = false) {
   const s = SPOTS[name], kA = PA.k, kB = PB.k, m = { ...mb };
   if (s.limb) { const j = s.j[sg < 0 ? 1 : 0], sx = sg < 0 ? -1 : 1, X = sx * s.p[0] * kB, R = s.limb * kB, lb = [X, 0, 0], l = [(side ? -1 : 1) * .078 * kA, -(.017 * kA + R), .004]; let flip = 0; const axis = t => qrot(jq(mb, t, j), [sx, 0, 0]);
-    return { j, lb, l, limb: R, shape: s.shape, open: 'open', p: t => at(mb, t, j, lb), axis, turn: (t, q, slack = .5) => { const z = qrot(q, [0, 0, 1]); let a = axis(t); if (!flip) flip = dot(z, a) < 0 ? -1 : 1; a = mul(a, flip); return lean(q, z, a, slack); } }; }
+    return { j, lb, l, limb: R, shape: s.shape, open: 'open', p: t => at(mb, t, j, lb), axis, turn: (t, q, slack = .5) => { const z = qrot(q, [0, 0, 1]); let a = axis(t); if (!flip) flip = dot(z, a) < 0 ? -1 : 1; a = mul(a, flip); q = lean(q, z, a, slack); if (!OUTER.has(name)) return q;
+      // an arm is taken from its outer side or from the front, never from between it and the trunk
+      const c = at(mb, t, j, lb), b = jp(mb, t, J.Spine1), n0 = [c[0] - b[0], 0, c[2] - b[2]], n1 = sub(n0, mul(a, dot(n0, a))), ln = len(n1); if (ln < .03) return q; const n = mul(n1, 1 / ln), y = qrot(q, [0, 1, 0]), y1 = sub(y, mul(a, dot(y, a))), ly = len(y1); if (ly < .05) return q; const u = mul(y1, 1 / ly), ang = Math.atan2(dot(cross(u, n), a), dot(u, n)), over = Math.abs(ang) - .3; return over > 0 ? qmul(qexp(mul(a, Math.sign(ang) * over)), q) : q; } }; }
   const g = t => spot(PB, mb, t, name, sg || 1, two);
   if (s.shape === 'grip') { const l = handPoint('grip', side, kA); return { j: s.j[sg < 0 ? 1 : 0], lb: g(0).l, l, shape: 'fistgrip', open: 'pinchopen', p: t => { const c = g(t); return add(c.p, mul(c.n, .022)); }, n: t => g(t).n, turn: (t, q, slack = .45) => { const x = qrot(q, [side ? -1 : 1, 0, 0]); return lean(q, x, mul(g(t).n, -1), slack); } }; } // cloth taken in the fist
   if (s.shape === 'fist') { const l = handPoint('knuckles', side, kA); return { j: s.j[sg < 0 ? 1 : 0], lb: g(0).l, l, shape: 'fist', open: 'fist', p: t => g(t).p, n: t => g(t).n, turn: (t, q, slack = .5) => { const x = qrot(q, [side ? -1 : 1, 0, 0]); return lean(q, x, mul(g(t).n, -1), slack); } }; }
@@ -32,7 +35,7 @@ export function nearSide(PB, tb, t, name, from) { if (isMid(name)) return 0; con
 // the blow runs through the body: near parts first, head and arms later; then it swings back.  o: { t, j, l, dir, amp, up (s to the peak), back (s) , stay: share that remains }
 const HEADJ = new Set([J.Neck, J.Neck1, J.Head]), ARMS = new Set([J.LeftArm, J.LeftForeArm, J.LeftHand, J.RightArm, J.RightForeArm, J.RightHand]), LEGS = new Set([1, 2, 3, 4, 5, 6, 7, 8]);
 export function knock(tr, S, o) {
-  const B = new Bender(tr.off), t0 = clamp(Math.round(o.t), 0, tr.T - 1); B.solve(S, tr.pose, t0 * NP, [], { d0: new Float64Array(N) }); const g = new Float64Array(N), d = new Float64Array(N), q = [B.Q[4 * o.j], B.Q[4 * o.j + 1], B.Q[4 * o.j + 2], B.Q[4 * o.j + 3]], r = qrot(q, o.l || [0, 0, 0]), p = [0, 1, 2].map(k => B.P[3 * o.j + k] + r[k]), f = o.dir, { sy, cy } = B;
+  const B = new Bender(tr.off), t0 = clamp(Math.round(o.t), 0, tr.T - 1); B.solve(S, tr.pose, t0 * NP, [], { d0: new Float64Array(N) }); B.jac(); const g = new Float64Array(N), d = new Float64Array(N), q = [B.Q[4 * o.j], B.Q[4 * o.j + 1], B.Q[4 * o.j + 2], B.Q[4 * o.j + 3]], r = qrot(q, o.l || [0, 0, 0]), p = [0, 1, 2].map(k => B.P[3 * o.j + k] + r[k]), f = o.dir, { sy, cy } = B;
   g[0] = cy * f[0] - sy * f[2]; g[1] = f[1]; g[2] = sy * f[0] + cy * f[2]; for (let k = o.j; k >= 0; k = PARENT[k]) { const a = [p[0] - B.P[3 * k], p[1] - B.P[3 * k + 1], p[2] - B.P[3 * k + 2]], m = cross(a, f); B.cols(k, (x, y, z, c) => { g[c] += x * m[0] + y * m[1] + z * m[2]; }); }
   let s = 0; for (let a = 0; a < N; a++) { if (!g[a]) continue; for (let k = 0; k < N; k++) d[k] += S[a * N + k] * g[a]; } for (let k = 0; k < N; k++) s += d[k] * g[k]; const c = o.amp / Math.max(s, 1e-9); for (let k = 0; k < N; k++) d[k] = clamp(d[k] * c, -.75, .75);
   const near = o.j, up = (o.up || .09) * 60, back = (o.back || .5) * 60, stay = o.stay || 0, wave = (u, n) => u <= 0 ? 0 : u < n ? minjerk(u / n) : stay + (1 - stay) * Math.exp(-(((u - n) / back) ** 1.4) * 2.2) * Math.cos((u - n) / back * 1.35);

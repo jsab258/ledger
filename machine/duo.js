@@ -25,6 +25,12 @@ export const DUO = {
   help: [
     { id: '22_01', by: 'a', hand: 1, of: 1, parts: [[.9, 6.3]], set: 1.25, set2: 1.4, on: 1.85, up: 3.25, off: 4.62, home: 5.1, home2: 5.1 },
     { id: '22_02', by: 'b', hand: 1, of: 1, parts: [[0, 3.9]], set: .15, set2: .2, on: .72, up: 1.45, off: 2.75, home: 3.3, home2: 3.3 }],
+  // somebody stands over a person on a seat: goes for him, bends over him, stands behind him
+  over: [
+    { id: '22_20', by: 'a', hand: 1, parts: [[.76, 3.05]], set: .95, on: 1.42, off: 9, kind: 'grab' },
+    { id: '22_18', by: 'a', hand: 1, parts: [[.72, 4.45]], set: 1.1, on: 1.7, off: 3.55, home: 4.15, kind: 'hold' },
+    { id: '22_19', by: 'b', hand: 1, parts: [[1.2, 3.95]], set: 1.35, on: 1.95, off: 3.3, home: 3.85, kind: 'hold' },
+    { id: '22_09', by: 'a', hands: 2, parts: [[0, 4.5]], set: -.75, on: -.12, off: 3.95, home: 4.6, kind: 'behind' }],
   hold: [
     { id: '22_04', by: 'b', hand: 1, of: 0, parts: [[0, 4.3]], set: .1, on: .9, off: 4.4, spot: 'shoulder' },
     { id: '22_05', by: 'a', hands: 2, of: 0, parts: [[0, .42], [1.8, 4.35]], set: -.3, on: 1.98, off: 4.12, home: 4.6, spot: 'shoulder' },
@@ -32,9 +38,9 @@ export const DUO = {
 // the first steps out of standing that lead best into a pose of a walk
 function walkIn(lib, m, t, mirror, rnd) { let best = null; for (const w of WALKIN) { const c = lib.C.get(w.src); for (const mir of [false, true]) for (let u = F60(w.a); u <= F60(w.b); u += 2) { const d = unlikeM(m.pose, t, c.pose, u, mir) * (1 + .35 * rnd()) + .012 * (u / 60 - w.from); if (!best || d < best.d) best = { d, w, u, mir }; } } return { src: best.w.src, from: best.w.from, to: best.u / 60, mirror: best.mir !== mirror, blend: .4 }; }
 // -> { ta, tb, at(s): seconds of the recording -> picture, y: from the one who acts to the other }
-export function duo(lib, A, B, e, { mirror = false, speed = 1, pre = 0, post = 0, rnd = Math.random, parts = e.parts, walkin = 0 } = {}) {
+export function duo(lib, A, B, e, { mirror = false, speed = 1, pre = 0, post = 0, rnd = Math.random, parts = e.parts, walkin = 0, seated = false } = {}) {
   const wa = e.by === 'b' ? 'b' : 'a', wb = wa === 'a' ? 'b' : 'a', list = w => parts.map(([from, to]) => ({ src: e.id + w, from, to, mirror, speed, blend: .42 }));
-  const begin = w => { const L = list(w); if (!walkin) return [L, 0, pre]; const m = lib.C.get(e.id + w), p = walkIn(lib, m, F60(parts[0][0]), mirror, rnd); L.unshift({ ...p, speed }); return [L, 1, Math.max(0, walkin - (p.to - p.from) / speed)]; }, [Pa, ia, pa] = begin(wa), [Pb, ib, pb] = begin(wb), la = calmed(lib, A.off, Pa, ia, pa, post, false, rnd), lb = calmed(lib, B.off, Pb, ib, pb, post, false, rnd), ta = seq(lib, A.off, la.list, la.main), tb = seq(lib, B.off, lb.list, lb.main);
+  const begin = w => { const L = list(w); if (!walkin) return [L, 0, pre]; const m = lib.C.get(e.id + w), p = walkIn(lib, m, F60(parts[0][0]), mirror, rnd); L.unshift({ ...p, speed }); return [L, 1, Math.max(0, walkin - (p.to - p.from) / speed)]; }, [Pa, ia, pa] = begin(wa), [Pb, ib, pb] = begin(wb), la = calmed(lib, A.off, Pa, ia, pa, post, false, rnd), lb = calmed(lib, B.off, seated ? Pb.map(p => ({ ...p, seat: 1 })) : Pb, ib, pb, post, seated, rnd), ta = seq(lib, A.off, la.list, la.main), tb = seq(lib, B.off, lb.list, lb.main);
   const sa = ta.at[la.main], sb = tb.at[lb.main], n = Math.min(sa, sb), T = Math.min(ta.T - sa, tb.T - sb) + n, X = trim(ta, sa - n, sa - n + T), Y = trim(tb, sb - n, sb - n + T), at0 = parts.map((_, i) => ta.at[la.main + i] - sa + n);
   const at = s => { let i = 0; while (i + 1 < parts.length && s >= parts[i + 1][0]) i++; const u = clamp(s, parts[i][0] - 9, i + 1 < parts.length ? parts[i][1] : 1e9); return at0[i] + Math.round((u - parts[i][0]) * 60 / speed); };
   return { ta: X, tb: Y, at, T }; }
