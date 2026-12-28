@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf8"><style>body{margin:0;background:#888}</style><canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"/ref/three.module.min.js"}}</script>
+<script type="module">
+import { Stage } from '/machine/stage.js';
+const body = await (await fetch('/data/body.json')).json();
+window.stage = new Stage(document.getElementById('c'), body); window.ready = true;
+</script>
