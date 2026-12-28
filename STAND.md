@@ -1,4 +1,4 @@
-# Stand, 28 December, hour 8.3 of 16
+# Stand, 28 December, hour 10.1 of 16
 
 What stands
 - `src/walker.js`: the walk. Stands, sets off, strolls, walks, turns (walking, half round, on the spot), stops, runs, stops out of a run, kerb, stairs up and down, door (`src/door.js`), looks round. No recording in it.
@@ -7,27 +7,21 @@ What stands
 - `index.html` + `page/`: the page. He walks at once; keyboard, pad, touch; three people and the second skeleton; compare button (code or recording). Not published yet.
 - `tools/pen.py`, `tools/person.py`: chance persons for the blind test, thrown along the ways in which recorded people differ (`tools/crowd.json`); never taken from the recording they are shown beside.
 - `METHOD.md`: how he works and how he joins the game.
-- Trials 1 to 3 (not official): `doc/TRIALS.md`. Code taken for the real one: trial 1, 10 of 10 and 0 of 10; trial 2, 0 and 0 of 10; trial 3, 1 and 2 of 10 (the run both times).
+- Trials 1 to 4 (not official), `doc/TRIALS.md`. Code taken for the real one: trial 1, 10 and 0 of 10; trial 2, 0 and 0; trial 3, 1 and 2; trial 4, 3 and 4 (some of these points came from faults in our clean-up of the recordings; mended since).
 
-Since then
-- The recordings floated one to two centimetres over the floor; they stand on it now (`tools/real.py`).
-- `tools/judge.py`: a judge made of numbers. It learns from 38 recorded walks and the code's walks what tells them apart. At first it knew 9 of 10 walks, now 5 to 6 of 10 (5 is guessing). In turns it still knows 9 of 10.
-- The legs are fitted on the very paths of the recorded people (`tools/followfit.py`).
-- Balance: he strayed metres from his way in one run out of ten; causes found and mended, `tools/stray.mjs` tests it on 852 ways.
-- Setting off and stopping: his speed now follows people's to a few centimetres a second (`src/follow.js`: `crisp`), first steps as quick as theirs.
-- Standing: hips over the front of the foot as people's, livelier, looks round further, shoulders level (`tools/standing.py`).
-
-- What trial 3 named and what was done: a jerk at every push-off (the hips fell 5 mm for one picture: gone); toes slid sideways at push-off (gone); an arm that stood off the body (gone); first step without the arm (mended); a bend at a run taken upright (mended); standing stiff, leaning back on bent knees (mended).
-
-Since hour 7.7
-- Variety from stride to stride as people have it; sink and rebound at each landing; setting off with the weight first; the head goes 17 degrees ahead in a turn; the head tilts into it; quieter trunk when standing. Setting off takes 0.57 to 1.07 s (people 0.55 to 1.55), before 1.4.
-- The judge made of numbers now knows the walks 6 times in 10 (5 is guessing), the runs 6 in 10, the turns still 9 in 10.
+Hours 8.3 to 10.1
+- Trial 4 saw jumps from one picture to the next. All were counted and traced: a jerk at every lift-off (the foot was led by the shin of the picture before), hips jumping at stops, feet that twisted as they landed. 2600 jerks in half an hour of film before, about 700 now; the worst jump of the hips 44 mm before, 3 now.
+- The recordings: floors levelled, knees steadied, single flips of hands and arms calmed (`tools/real.py`), so that no point is won by a fault of the measuring.
+- Turns: the foot turns about the tip of the toe once the ball is up; inner and outer foot point into the bend as far as people's; chance persons have habits of their own in turns (arms, twist, head).
+- Brisk walkers fling their arms; legs never snap straight.
+- MEASURE now: planted feet slide 0.9 cm at most in 13 kinds of movement; start 0.60 to 1.13 s, stop 0.70 to 1.10, quarter turn 0.92 to 1.05, half turn 1.77 to 1.85, all inside people's.
+- The judge made of numbers knows the walks 7 times in 10 (5 is guessing), the runs 5 in 10, the turns 8 in 10.
 
 Being worked on
-- Trial 4 (films made at hour 8.3, new draws 421 and 422).
+- Round one (official): films by lot, draws 431 and 432, two fresh helpers.
 
 Next
-1. What trial 4 names. 2. Frank, Ron, Rita on top of the middle person; a helper tells them apart. 3. Two official rounds. 4. MEASURE once more, REPORT.md, publish the page.
+1. What round one names. 2. A helper tells Frank, Ron and Rita apart as grey figures. 3. Round two. 4. MEASURE once more, REPORT.md, publish the page.
 
 Commands
 - Films to look at: `node tools/shoot.mjs out.mp4 back+side 8 0:0,1.6` ; three people: `node tools/three.mjs out.mp4 front walk` ; second skeleton: `node tools/rigfilm.mjs out.mp4 fq walk`
