@@ -488,6 +488,18 @@ Blueprint: 5.1.4 and 5.11.3, in lane-2026-11, production/lane/blueprint.
 2. The heartbeat's cloud sessions of this account push to this repository, so the right to push exists.
 Blueprint: none.
 
+## walkstart (job 46, 28 December, 08:00)
+
+1. cloudtest found the way in the night (..\cloudtest\RESULT.md): START.ps1 with hidden.ps1 and host.ps1 beside it starts a cloud session on Opus 5.6, max, auto; a text of 3,994 characters with /goal arrived whole. It starts from C:\Users\Jafar\ledger-lab, an old commit; that is known and does no harm, the order says so.
+2. The order is ..\cloudtest\walk.txt (production/lane/advisor/walk-code/PROMPT.txt on lane-2026-11). The branch exp/walk-code stood at 2d48222 before the start and holds the run's reference.
+Blueprint: 5.2 (movement).
+
+## room3 (job 47, 28 December)
+
+HOUSE-RULES.md binds. room2 (27 December) freed 142 GB; its lists of what stays are right. NEVER, word for word from its order: any folder played or marks, any night_*.jsonl or pad_last20min.jsonl, old\driving\builds\played-22-dec, old\driving\ue, anything named in a file in ..\inbox, the evening's working copy itself (its code, tools, git), voices3, look2\app, clothes, anything on F:, anything outside ledger-work, anything of the owner's. pictures\models-a stays (trellis draws with it), people (Unreal files without a twin) and the liar's films (mend5) too.
+Sizes on 28 December, 02:36: old 26.4, evening 15.2, people 12.1, voices3 11.5, clothes3 8.7, kiln 8.6, pictures 8.3, window 8.0, voices 5.8, game 5.3, hands2 4.1, clothes 3.3, ear 3.2, moves 2.9, exam 2.3.
+Blueprint: 9.x (machinery).
+
 ## mend5 (job 43, 30 December)
 
 The owner, 27 December, 0:54: yes, the liar's faults are mended before his friends come on 3 January. Blocks "mend" to "mend4" bind you too.

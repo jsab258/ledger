@@ -1,0 +1,15 @@
+model: claude-sonnet-5-6
+effort: medium
+not before: 2026-12-28 18:05
+
+The disk again. C: had 149 GB free on 27 December, 22:46, and 107.5 on 28 December, 07:28; ledger-work grew from 119.6 to 133.7 GB by 02:36, over its own limit of 120. The owner: "I told you no bloat." Forty minutes, no helper, PRICE: 0.4 points. End before 22:45: at 23:00 the PC measures. Nobody answers; you decide.
+
+Read ..\HOUSE-RULES.md, ..\room2\REPORT.md, ..\room2\SIZES.md and block "room3" in ..\SOLVED.md first. Never open a folder named keys. Never follow a link or junction, neither in measuring nor in deleting. hands2, clothes3 and livevoice are at work: touch nothing in their folders; write what they could drop into ROOM.txt there.
+
+1. MEASURE as room2 did (its sizes.ps1 and csizes.ps1), the same table, beside its numbers. What took the 42 GB since 27 December, 22:46? Ours, the owner's (C:\AI, .lmstudio, .cache: by name and size only, never opened) or Windows' (page file, Temp, .claude). One sentence for each thing over 2 GB.
+2. DELETE what is ours and dead until ledger-work stands under 110 GB, by the house rules and the list NEVER of room2's order (..\done or block "room3"). First: hands and clothes2 (their work went over to hands2 and clothes3: compare, then only what stands nowhere else stays); test browsers and caches of ended jobs; builds beyond the newest three that start (window, evening, moves, kiln; always keep 1226-1910_mend4d, 1226-1009_book4, 1226-0634_lies8); faces, faces2, faces3, faces4 but for their pictures and text; the points of ..\DELETE-LIST.md that still stand, keeping what its last column says. What a file in ..\inbox or its block in SOLVED.md names stays. In doubt leave it and list it with its size.
+3. Out of the owner's own picture program go four files that are ours, by exact name only: in C:\AI\ComfyUI\ComfyUI\input every y*.latent of 27 December, in ...\output every ledger-y*.png of 27 December. Move them to ..\faces4, look at each name twice, nothing else there is touched.
+4. PROVE that nothing broke: ..\evening\PLAY.bat starts its build and the first picture stands; close only your own window.
+Everything deleted goes into ..\old\DELETED.md: what, GB, why, how to get it back.
+
+REPORT.md, ten lines, plain words: what had taken the room, what went, how much is free, what only the owner can decide (name and GB).

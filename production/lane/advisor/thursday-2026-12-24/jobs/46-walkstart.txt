@@ -1,0 +1,15 @@
+model: claude-sonnet-5-6
+effort: medium
+not before: 2026-12-28 13:16
+
+Start one run in the cloud and see that it works. Forty minutes at most, PRICE: 0.2 points. Nobody answers; you decide. This PC measures from 13:10 to 18:00: compute nothing, open no window, look something up only every ten minutes.
+
+Read block "walkstart" in ..\SOLVED.md first.
+
+DO
+1. At 13:20, once, never twice: pwsh -NoProfile -File ..\cloudtest\START.ps1 ..\cloudtest\walk.txt   (the way your forerunner found, ..\cloudtest\RESULT.md). It writes the address of the session into ..\cloudtest\walk.txt.address.txt. If no address comes: read the log, try exactly once more only if the log proves that no session was made. Change nothing in walk.txt: it is the owner's order for that run.
+2. Until 13:55 look every ten minutes whether the run has saved something: git ls-remote https://github.com/jsab258/ledger.git refs/heads/exp/walk-code . It stood at the commit named in SOLVED.md before the start; another commit means the run lives.
+
+WRITE RESULT.md: the address, the clock of the start, whether the branch moved, and if anything failed the exact words of the error. Then end.
+
+HOUSE. Unset ANTHROPIC_API_KEY, CLAUDE_CODE_OAUTH_TOKEN and LEDGER_CLAUDE_KEY for the command. Never print a key, never open a folder named keys, delete nothing, change no setting. If a safety check refuses the start, do not go round it: write it down and end.
