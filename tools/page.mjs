@@ -1,0 +1,9 @@
+// Lays the page's files, and nothing else, into a folder that any web server can show: node tools/page.mjs <folder>
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), to = process.argv[2]; if (!to) { console.log('where to? node tools/page.mjs <folder>'); process.exit(1); }
+export const files = () => ['index.html', ...fs.readdirSync(path.join(ROOT, 'page')).map(f => 'page/' + f), ...fs.readdirSync(path.join(ROOT, 'machine')).filter(f => f.endsWith('.js')).map(f => 'machine/' + f), ...['body', 'prior', 'real'].map(f => `data/${f}.json`), 'ref/three.module.min.js', 'ref/three.core.min.js'];
+let n = 0; for (const f of files()) { const o = path.join(to, f); fs.mkdirSync(path.dirname(o), { recursive: true }); fs.copyFileSync(path.join(ROOT, f), o); n += fs.statSync(o).size; } // the recordings go along as text, a few files of one array each, a recording a line: not every host hands out raw bytes
+const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/clips.json'))), raw = fs.readFileSync(path.join(ROOT, 'data/clips.bin')), PARTS = 4, parts = Array.from({ length: PARTS }, () => []), room = raw.length / PARTS; let k = 0, sum = 0;
+for (const c of index.clips) { const b = c.T * (12 + 23 * 8); if (sum + b / 2 > (k + 1) * room && k < PARTS - 1) k++; sum += b; parts[k].push(JSON.stringify([c.at, raw.subarray(c.at, c.at + b).toString('base64')])); }
+index.parts = parts.map((L, i) => { const f = `data/moves-${i + 1}.json`, t = '[\n' + L.join(',\n') + '\n]'; fs.writeFileSync(path.join(to, f), t); n += t.length; return { f, bytes: t.length }; }); fs.writeFileSync(path.join(to, 'data/clips.json'), JSON.stringify(index)); n += fs.statSync(path.join(to, 'data/clips.json')).size;
+console.log(files().length + PARTS + 1, 'files,', (n / 1e6).toFixed(1), 'MB');

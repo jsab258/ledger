@@ -10,8 +10,9 @@ let lib = null, last = null;
 const here = p => new URL('../' + p, import.meta.url), json = async p => { const r = await fetch(here(p)); if (!r.ok) throw new Error(p + ' did not load (' + r.status + ')'); return r.json(); };
 async function open(say) {
   const [index, prior, real, dims] = await Promise.all(['clips', 'prior', 'real', 'body'].map(f => json(`data/${f}.json`)));
-  const total = Math.max(...index.clips.map(c => c.at + c.T * (12 + 23 * 8))), r = await fetch(here('data/clips.bin')); if (!r.ok) throw new Error('The recordings did not load (' + r.status + ')');
-  const all = new Uint8Array(total), rd = r.body.getReader(); let n = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; all.set(value.subarray(0, Math.max(0, total - n)), Math.min(n, total)); n += value.length; say({ type: 'load', part: Math.min(1, n / total), mb: n / 1e6 }); }
+  const total = Math.max(...index.clips.map(c => c.at + c.T * (12 + 23 * 8))), all = new Uint8Array(total), size = index.parts ? index.parts.reduce((s, p) => s + p.bytes, 0) : total; let n = 0;
+  const read = async (p, put) => { const r = await fetch(here(p)); if (!r.ok) throw new Error('The recordings did not load (' + r.status + ')'); const rd = r.body.getReader(); for (;;) { const { done, value } = await rd.read(); if (done) return; put(value); n += value.length; say({ type: 'load', part: Math.min(1, n / size), mb: n / 1e6 }); } };
+  if (index.parts) await Promise.all(index.parts.map(async p => { const L = [], dec = new TextDecoder(); await read(p.f, v => L.push(dec.decode(v, { stream: true }))); for (const [at, s] of JSON.parse(L.join('') + dec.decode())) { const b = atob(s); for (let i = 0; i < b.length; i++) all[at + i] = b.charCodeAt(i); } })); else { let at = 0; await read('data/clips.bin', v => { all.set(v.subarray(0, total - at), at); at += v.length; }); }
   lib = opened(openClips(index, all.buffer), prior, real, dims); say({ type: 'warm' }); await rest(); warm(lib); say({ type: 'ready', recordings: new Set(index.clips.map(c => c.id)).size });
   // the rest of the recordings is opened while nobody waits
   for (const c of lib.C.list) { await rest(12); lib.C.get(c.id + c.s); } }
