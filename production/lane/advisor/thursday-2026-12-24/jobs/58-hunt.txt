@@ -1,0 +1,20 @@
+model: claude-opus-5-6
+effort: high
+not before: 2026-12-28 21:16
+
+/goal We know which of the AI-built browser games on gamehunt.lol do something better than LEDGER, and how it is made. Met when PICKS.md stands as described below, every line checked by you in the game's own files; or at 22:50 today: then what is there. PRICE: 0.8 points. Print the clock every turn. Nobody answers; you decide.
+
+WHY. The owner, 28 December, 21:11: "I meant for research. See what the best games do really well and learn and apply to ledger if we can." The site is one day old: some 254 games made with AI, played in the browser, sorted by voters. LEDGER is a third-person crime game in a British port town of 1990, three.js in the browser, one long evening playable.
+
+START. Read ..\HOUSE-RULES.md, block "hunt" in ..\SOLVED.md (what we have, what is weak, what we already took from others).
+
+TONIGHT YOU READ, YOU DO NOT PLAY: from 21:00 to 23:00 the PC is the owner's (no card, no window, at most two cores and 2 GB), from 23:00 a measurement runs alone. The playing is job "hunt2", tomorrow at 7:00, from your list.
+
+1. THE LIST. All games: name, one line, kind, votes, plays, address, tool or model if named, whether it opens without an account. games.csv. Plain requests, a second and a half between them; if the site stops you or asks whether you are human, leave it and say so.
+2. FIRST CUT, about 25. Votes count little (the first has 26): take what could teach US something. Open world, driving, shooting, people, crowds, towns, weather, water, light, talk with characters, sound, first five minutes, and everything third person. A tiny game that does one thing superbly beats a wide one.
+3. THE FILES of those 25, as every visitor's browser gets them: the page, its scripts, shaders, sizes of what it loads. How big, how fast there, which library in which version, how it draws ground, sky, light, grass, water, people; how it moves them; how the camera follows; how it makes its sounds; how it loads without waiting. Is it one trick we lack, or only more of what we have? You read and describe in your own words; no line, picture, model or sound of theirs is copied into our folders beyond this job's work\, which goes at the end.
+4. PICKS.md, one page and a table: the TWELVE that must be played tomorrow, best first. For each: what it does better than we do (one sentence), how it is made (the few steps, exact names and numbers), where it would go in LEDGER (piece of the plan or job by name), what it would cost us in points, what to look at when playing (three questions), and what could be only a pretty first picture.
+   Under it: what the best ones have in common that we do not do at all. And five lines for the owner in plain words.
+
+HONEST. "Nothing here is better than ours" is a good result if it is true; so is "half of this is." Never say a game is good or smooth: tonight you have only read it.
+HOUSE. No accounts, no logins, no votes, no comments, nothing sent. No downloads of programs. One helper at most. Push nothing. Never open a folder named keys.

@@ -1,0 +1,17 @@
+model: claude-opus-5-6
+effort: high
+not before: 2026-12-29 07:10
+
+/goal The twelve games of ..\hunt\PICKS.md are played, and what is worth taking stands in TAKE.md with proof. Met when TAKE.md stands as described; or at 12:30 today; or at PRICE: 1.2 points. Print clock and points (..\COST.md) every turn. Nobody answers; you decide.
+
+WHY. The owner, 28 December, 21:11: "See what the best games do really well and learn and apply to ledger if we can."
+
+START. Read ..\HOUSE-RULES.md, blocks "hunt" and "hunt2" in ..\SOLVED.md, ..\PLAYERS.md, ..\hunt\PICKS.md. The card belongs to "movement" first: you take turns of 40 minutes as ..\WINDOW.txt says. A test browser without a window on his screen.
+
+1. PLAY each of the twelve like a player: ten minutes, keys and mouse, from the first picture on. Film it at true speed and look at the film, not at stills. Note: seconds until one can play; pictures a second on this card and the worst stretch; the first moment it is fun; the first moment it breaks; what is better than ours, what is worse. The three questions of PICKS.md.
+2. BESIDE OURS. For every "better": the same thing in our evening (PLAY LEDGER), filmed the same way, the two side by side, shown to a fresh helper without names: which is better, why? What he does not see is not better.
+3. HOW. For what is left, go back into the game's files and write down the steps until somebody could build it without having seen the game. One of them, the cheapest with the biggest effect, you build as a small sample of our own (own code, nothing copied) and measure: looks, pictures a second, size.
+4. TAKE.md, one page: at most five things worth taking, best first: what, seen where (address, second of the film), how, which piece or running job gets it, points, what it costs in pictures a second, the pair of films. Then: what we looked at and leave, one line each. Then five lines for the owner, plain words, no names of files.
+
+HONEST. Fewer than five is fine, none is fine. Nothing of theirs (code, pictures, models, sounds) goes into LEDGER; films of their games stay in this folder and on no public page.
+HOUSE. No accounts, no votes, nothing sent. One helper at a time. Sweep your folder before you end: films under 1 GB. Push nothing. Never open a folder named keys.

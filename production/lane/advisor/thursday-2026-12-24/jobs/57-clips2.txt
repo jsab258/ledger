@@ -1,0 +1,18 @@
+model: claude-opus-5-6
+effort: medium
+not before: 2026-12-28 21:14
+
+/goal Twelve short films of ordinary people doing ordinary things lie ready in .\ready, WHOLE BODIES WITH THEIR FEET in at least nine of them. Met when they stand there with LIST.md and SHEET.jpg; or at 21:46 today: then what is there. PRICE: 0.3 points. Print the clock every turn. Nobody answers; you decide.
+
+START. Read block "clips2" in ..\SOLVED.md. The job "clips" (..\clips, still at work until 21:20, touch nothing of it) found many good films and handed over few of them: its ready\ is half padded soldiers with sticks and half people cut off at the hips. Its lists: ..\clips\work\cat.json, full.json, p1.jpg to p7.jpg (eight pictures of each find), lic.json, tools get.py and lic.py.
+
+THE FAULT. In lic.json some seventy films have "" as their terms: the site had stopped answering for a moment, and lic.py never asks again. They were taken for unusable. Ask again, 1.5 seconds between two pages, only these, in this order, and stop when you have enough: 5559 5475 48501 28916 48168 46599 8776 28906 46434 5506 25578 36583 41316 46587 48072 48071 46435 40979 5988 6152 28863. Only pages that say "videoFree" are taken; "videoRestricted" stays out, whatever the film. If the page answers with neither, wait ten seconds, ask once more, then leave it.
+Free already and never taken: 4605 (two men, a shove), 412 (a man gets up with a bat), 34570 (throws a rope), 3562 (a hug, whole), 31136 (carries a parcel), 4842 (leans on a wall), 3621 (two dance against each other).
+
+THEN from ..\clips\ready, copied when it has ended or as they stand: bag-snatch, run-into-arms, two-carry-litter, kneeling-over-man, kitchen-quarrel; of the men with sticks at most two, those in daylight.
+
+CUT. One shot, 4 to 12 seconds, the stretch where the most happens between bodies; if a film holds two good stretches, take both. New file, no sound, H.264, 1280 wide, its own pictures a second kept, at most 8 MB. Slow motion: say how slow. Look at each from first to last picture. Adults only, dressed, no children anywhere in the picture, no drink.
+
+LIST.md, in the order a machine should learn them (easy first: camera still, bodies apart, then touching, then weight on another): number, name, second by second in two lines what the bodies do and where they touch, whether feet and floor are seen, camera still or moving, address, terms, pictures a second, speed. SHEET.jpg: six pictures of every clip with its number, 1600 wide.
+
+HOUSE. ..\HOUSE-RULES.md binds. The PC is the owner's now: no window, no card, at most two processor cores and 2 GB. No helper, no accounts, nothing paid, nothing installed: use the tools in ..\clips\tools. Raw films go when ready\ stands. Push nothing.

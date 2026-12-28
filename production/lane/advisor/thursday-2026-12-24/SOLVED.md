@@ -620,3 +620,26 @@ Blueprint: 5.2, in lane-2026-11, production/lane/blueprint.
 3. movement starts at the same time and has the card and most of the processor: you work at low priority, reading is all you do.
 4. His recordings are never touched, not even joined.
 Blueprint: 9 (machinery), in lane-2026-11, production/lane/blueprint.
+
+## clips2 (job 57, 28 December, 21:14)
+
+1. The advisor looked at all 16 clips of job "clips" and at its seven sheets of finds at 21:12: the way needs feet on a floor one can see; hugs before a green wall and talk from the hips up are of little use, fighters in padding are not everyday.
+2. The films go to a run in the cloud at about 21:55, onto a private page only; never into the game.
+3. Kept in order of use: helping somebody stand up and walk, pushing somebody in a wheelchair, two lifting one thing, dragging, carrying on the back, greeting, a shove, a snatched bag.
+Blueprint: 5.2, in lane-2026-11, production/lane/blueprint.
+
+## hunt (job 58, 28 December, 21:16)
+
+1. What we have, three.js, one page: an evening of a crime in Back Parade and round it, Frank in third person, a van and cars, townspeople with days of their own, talk with live answers and spoken voices, a Ledger book, day and night. Files: ..\game and ..\evening.
+2. What is weak, measured or said by the owner: walking slides and turns wide (job movement works on it, exp/walk-code too), hands, faces that speak, clothes that hang wrongly (clothes3), flat light by day (light2 bakes it on Tuesday night), smoke, fire and harbour water missing, small life in the street, the time until one can play (measure ours), the first five minutes.
+3. Already looked at, do not do again: Handcraft (hands), GNM (heads), Sanki '90 (baked light), Portrait Acting Studio, gamedev-craft, Kiln and Harrow (how they are built), the labs of this project. The list with reasons: production/lane/advisor/X-FINDS-2026-12-26.md on branch lane-2026-11.
+4. Quality first, then speed: his card is a good one, 60 pictures a second is the line, others will have less.
+5. Mafia is never a reference. Nothing with drink or gambling comes over.
+Blueprint: 9 and 1, in lane-2026-11, production/lane/blueprint.
+
+## hunt2 (job 59, 29 December, 07:10)
+
+1. Follows "hunt", which only read files. What a game is like is known when it is played, at true speed: a still flatters.
+2. Our own evening is the measure, the build PLAY LEDGER starts, not a memory of it. If his game answers on port 8820 or 8821 he is playing: light work until he has closed it.
+3. What is found goes to jobs that run or wait; the advisor orders it, you do not change their files.
+Blueprint: 9 and 1, in lane-2026-11, production/lane/blueprint.
