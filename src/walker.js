@@ -32,14 +32,14 @@ export const HOW = {
   // the leg in the air: knee folds, opens, gives a little before the ground; the thigh overshoots and comes back
   kneeSwingD: 62.2, kneeSwingRunD: 134, runFoldAt: 0.529, runThighA: 0.405, runThighBD: 28.1, foldAt: 0.288, openAt: 0.9484, kneeEndD: 9.9474, kneeEndV: 0.2861, thighA: 0.6828, thighAV: -0.1087, thighBD: 1.1055, thighBP: 0.9533, bumpA: 2.0, bumpB: 3.6, dorsiD: 3.6, dorsiEnd: 0.6996, dorsiV: 1.4, land: 0.62, whipD: 18.5, heelInD: -5, fwdRun: 0.013, fwdRunPh: 0.7, fwdM: 0.0048, fwdPh: 0.955,
   // height; the hip joints sit this much ahead of the middle of his weight
-  hipStand: 0.055, standF: 0.031, hipAhead: 0.0373,
+  hipStand: 0.055, hipBack: -0.01, hipV: -0.02, standF: 0.031, hipAhead: 0.0373,
   kneeApexD: 11.6, kneeLandD: 13.6, apex: 0.274, apexV: 0.0252, up4: 0.0756, landR: -0.08, softA: 0, bobA: 1.5, bobA4: 0, bobAP: 0, runLandD: 28.3, runRise: 0.0151, runSoft: -0.105, runMid: 0.192, runMidV: 0.008, runOffPow: 0.703, runOffD: 20.1, runSway: -0.015, runKneeOut: 0.09, legTurnD: [-2.7, -5.06, -3.2, 0.6], legOutD: -2.4, legFree: 0.75, legFoot: 0.62, circ: -0.022, swayX: 0.242, kneeSwingV: 3.3387, inEdgeD: 2.5, landEdgeD: 2.5, runHip: -0.0313, runLean: 11, brkBeta: 0.46, brkFoot: 1.0, brkKneeD: 10, brkToe: 0.22, brkRise: -0.005, runWidth: 0.032, runCirc: 0.125, runSwayPh: -0.08, armInRun: 16, runDorsiD: 4.61, runDorsiEnd: 0.69, runDorsiV: 0.235,
   // pelvis
   pYawD: 5.6, pYawV: 0.4, pRollD: 3.6, pPitchD: 0.9, pYawPh: 0.0, pRollPh: 0.08, pRoll3: 0.38, pPitchPh: -0.04,
   // chest
   tYawD: 3.0, tRollD: 2.1, tPitchD: 0.8, tYawPh: 0.29, tYawPhV: 0.16, tRollPh: 0.07, tPitchPh: -0.09, leanD: 2.4, leanV: 0, tiltD: 3.0, headDownD: 12, neckD: 0, backBowD: 1.8, runBowD: 8, foreTwist: 0, pronSwing: 0.418,
   // unrest of each channel, against the middle: tremor (8.5 a second) and wobble (4.3 a second): pelvis turn, nod, tilt; chest turn, nod, tilt; head nod, tilt; elbows; arms; head turn; height; wrists; feet; forward, sideways. And how hard the heel's blow strikes each spring
-  fineK: [1.4, 1.1, 2.0, 1.1, 1.1, 0.75, 0.9, 1.2, 0.9, 0.9, 0.5, 0.5, 1.4, 0.22, 2.0, 2.0, 1.8, 1.8, 6, 6, 1.5, 1.2, 1.2, 1.2], quickK: [1.9, 1.0, 1.5, 1.2, 0.6, 1.3, 0.8, 1.2, 1.6, 1.6, 1.0, 1.0, 0.9, 0.2, 4, 4, 3.7, 3.7, 7, 7, 1.9, 1.1, 3, 3], restK: [0.9, 0.55, 0.85, 0.9, 0.35, 0.95, 0.8, 1.0, 0.7, 0.7, 0.4, 0.4, 1.2, 0.03, 2.7, 2.7, 2.2, 2.2, 1, 1, 0.8, 0.8, 0.9, 0.9], blowK: [1, 0.5, 1, 0.25, 0.3, 1, 1, 0.35],
+  fineK: [1.4, 1.1, 2, 1.1, 1.1, 0.75, 0.9, 1.2, 1.44, 1.44, 0.8, 0.8, 1.4, 0.22, 4.8, 4.8, 4.32, 4.32, 6, 6, 1.5, 1.2, 2.16, 2.16], quickK: [1.9, 1, 1.5, 1.2, 0.6, 1.3, 0.8, 1.2, 1.6, 1.6, 1.3, 1.3, 0.9, 0.2, 5.2, 5.2, 4.81, 4.81, 7, 7, 1.9, 1.1, 3, 3], restK: [0.9, 0.55, 0.85, 0.9, 0.35, 0.95, 0.8, 1.0, 0.7, 0.7, 0.4, 0.4, 1.2, 0.03, 2.7, 2.7, 2.2, 2.2, 1, 1, 0.8, 0.8, 0.9, 0.9], blowK: [1, 0.5, 1, 0.25, 0.3, 1, 1, 0.35],
   // arms
   armA: 12.5, armV: 10.5, arm0: -8.97, arm0V: 0.958, elbowStand: 30, elbow0: 34.5, elbowV: 0.142, elbowSwing: 9.8, elbowSwingV: 14, runArm: [16.6, -127, 2.7, -118], runElb: [9.4, -99, 7.5, 94], arm0Run: -26.4, elbow0Run: 104, armPh: 0.0028, elbowPh: 0.0438, armInD: 3, armTurn: 0.9, armOutD: 4.8, armHold: 0.338, elbow2: 0.205, elbow2Ph: 0.108, armOutSw: 0.0022, wristArm: 0.164, wristLag: 0.0536, wristSide: 0.204,
 };
@@ -417,7 +417,7 @@ export class Walker {
   /** he is a little faster and slower within each step */
   surge(ph) { const h = this.h; return mix(h.fwdM * Math.min(this.amp, 1.8) * Math.sin(2 * (TAU * ph - h.fwdPh)), -h.fwdRun * Math.sin(2 * (TAU * ph - h.fwdRunPh)), this.run); }
   /** how far the hip joints sit ahead of the middle of his weight: standing not at all, walking a little */
-  hipA(v) { return mix(mix(this.h.hipStand, this.h.hipAhead, sm(v / 0.9)), this.h.runHip, this.run); }
+  hipA(v) { return mix(mix(this.h.hipStand, this.h.hipAhead + this.h.hipBack + this.h.hipV * clamp(v - 1.1, -0.4, 0.6), sm(v / 0.9)), this.h.runHip, this.run); }
   /** the hip of leg f at its landing, t seconds from now: x, z */
   hipThen(f, t, o) {
     const h = this.h, k = clamp((t + this.dt) / 0.05, 0, 23.999), i = k | 0, r = this.run; let x = mix(this.fx[i], this.fx[i + 1], k - i), z = mix(this.fz[i], this.fz[i + 1], k - i);

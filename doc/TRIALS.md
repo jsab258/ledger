@@ -27,3 +27,17 @@ What gave the code away (both)
 - arms carried wide, left and right swing alike; real arms differ from side to side
 
 Done about it (hours 3.7 to 5): height of the body and give of the knee rebuilt after the recorded people; standing rebuilt (every joint is held and only changes with an event); the foot is braked on its way down as the shin muscles do it (sole 4 degrees a picture, before up to 20); shoes keep clear of each other; a long step pulls the body down; a handwriting of its own for each arm, left and right apart; legs that differ left from right as much as people's do.
+
+Unofficial trial 3 (films of hour 6.3, answers by hour 7.9). Ten new pairs each, two fresh helpers, another chance person in every pair. Code taken for the real person: helper one **1 of 10**, helper two **2 of 10** (both times the run; helper two also the run round a bend). They were less sure than before (60 to 85 %).
+
+What gave the code away
+- he starts or turns without first shifting his weight; he stands stiffly on straight knees, heels nearly touching, and the foot simply lifts
+- head and chest turn almost together (a real head is in profile while the chest still faces front, and the body sinks 3 cm into the turn)
+- "repeats himself almost exactly every 1.25 seconds": every step like the last one
+- arms hang wide, the head sways half as much as a real one and halts now and then
+- the lifted foot flies out behind in a half turn; a foot swivels 130 degrees in a sixth of a second
+- trembles a little when standing
+
+Two faults of ours were in these films too: the toes slid sideways at push-off, and the hips fell 5 mm for one picture at every push-off. Both were found while the helpers were looking and are gone.
+
+Done about it (hours 7 to 8.3): real variety from stride to stride in arms, trunk, knees and feet, sized from 38 recorded walks; the small sink and rebound after every landing; setting off rebuilt from 15 recorded starts (the weight goes over and the chest leans before the foot leaves, the arms trail); softer knees when standing; in a turn the head leads by 17 degrees (people 18, before 8) and the knees give a little; the head tilts into the turn; the trunk is calmer when he stands.

@@ -1,4 +1,4 @@
-# Stand, 28 December, hour 7.7 of 16
+# Stand, 28 December, hour 8.3 of 16
 
 What stands
 - `src/walker.js`: the walk. Stands, sets off, strolls, walks, turns (walking, half round, on the spot), stops, runs, stops out of a run, kerb, stairs up and down, door (`src/door.js`), looks round. No recording in it.
@@ -19,11 +19,15 @@ Since then
 
 - What trial 3 named and what was done: a jerk at every push-off (the hips fell 5 mm for one picture: gone); toes slid sideways at push-off (gone); an arm that stood off the body (gone); first step without the arm (mended); a bend at a run taken upright (mended); standing stiff, leaning back on bent knees (mended).
 
+Since hour 7.7
+- Variety from stride to stride as people have it; sink and rebound at each landing; setting off with the weight first; the head goes 17 degrees ahead in a turn; the head tilts into it; quieter trunk when standing. Setting off takes 0.57 to 1.07 s (people 0.55 to 1.55), before 1.4.
+- The judge made of numbers now knows the walks 6 times in 10 (5 is guessing), the runs 6 in 10, the turns still 9 in 10.
+
 Being worked on
-- Hands hang too far out seen from behind; the head halts in its sway; the head should lead more in a turn; weight over the standing leg before the first step. Then trial 4 with new draws.
+- Trial 4 (films made at hour 8.3, new draws 421 and 422).
 
 Next
-1. Trial 4. 2. Frank, Ron, Rita on top of the middle person; a helper tells them apart. 3. Two official rounds. 4. MEASURE once more, REPORT.md, publish the page.
+1. What trial 4 names. 2. Frank, Ron, Rita on top of the middle person; a helper tells them apart. 3. Two official rounds. 4. MEASURE once more, REPORT.md, publish the page.
 
 Commands
 - Films to look at: `node tools/shoot.mjs out.mp4 back+side 8 0:0,1.6` ; three people: `node tools/three.mjs out.mp4 front walk` ; second skeleton: `node tools/rigfilm.mjs out.mp4 fq walk`
