@@ -20,6 +20,20 @@ function ends(A, B, T, gate) {
   }
   return o;
 }
+/** A mean over a whole stride blurs the start and the stop: he would begin too soon and get going too slowly. There the course of the speed is found anew:
+    one soft rise (or fall) whose way agrees best with the way the hips really went. X, Z are moved along their own line. */
+function crisp(X, Z, rx, rz, T) {
+  const n = X.length, S = new Float64Array(n), sp = new Float64Array(n), raw = new Float64Array(n); for (let i = 1; i < n; i++) S[i] = S[i - 1] + Math.hypot(X[i] - X[i - 1], Z[i] - Z[i - 1]);
+  for (let i = 0; i < n; i++) { const a = Math.max(0, i - 4), b = Math.min(n - 1, i + 4), dx = X[b] - X[a], dz = Z[b] - Z[a], m = Math.hypot(dx, dz) || 1; sp[i] = m / (b - a) * 60; raw[i] = S[i] + ((rx[i] - X[i]) * dx + (rz[i] - Z[i]) * dz) / m * sm((sp[i] - 0.03) / 0.12); }
+  const W = Float64Array.from(S), I = x => x <= 0 ? 0 : x < 1 ? x * x * x - x * x * x * x / 2 : x - 0.5, H = Math.round(T * 1.25);
+  const edge = (dir, at) => {                                        // dir 1: he sets off at about picture `at`; -1: he comes to rest there
+    const f = k => at + dir * k, lo = -Math.round(T * 0.8), ok = k => f(k) >= 0 && f(k) < n; if (!ok(Math.round(T * 0.9))) return; let best = null; const hi = Math.min(H, dir > 0 ? n - 1 - at : at); let c0 = 0, m0 = 0; for (let k = lo; k <= -Math.round(T * 0.35); k++) if (ok(k)) { c0 += raw[f(k)]; m0++; } if (m0 < 3) { c0 = raw[ok(-3) ? f(-3) : at]; m0 = 1; } c0 /= m0;
+    for (let t0 = -Math.round(T * 0.45); t0 <= T * 0.5; t0++) for (let r = 14; r <= 64; r += 2) { let a = 0, b = 0; for (let k = t0; k <= hi; k++) { if (!ok(k)) continue; const u = r * I((k - t0) / r), y = dir * (raw[f(k)] - c0); a += u * y; b += u * u; } if (b < 1e-9) continue; const v = a / b; let e = 0; for (let k = lo; k <= hi; k++) if (ok(k)) { const d = v * r * I((k - t0) / r) - dir * (raw[f(k)] - c0); e += d * d; } e *= 1 + 0.0006 * Math.abs(r - 34); if (!best || e < best.e) best = { e, t0, r, v }; }
+    if (!best || best.v * 60 < 0.25) return; const q = best; for (let k = lo; k <= hi; k++) if (ok(k)) { const y = c0 + dir * q.v * q.r * I((k - q.t0) / q.r), z = k < 0 ? 1 : 1 - sm((k - q.t0 - q.r * 0.8) / Math.max(hi - q.t0 - q.r * 0.8, 6)); W[f(k)] = W[f(k)] * (1 - z) + y * z; }
+  };
+  let go = sp[Math.min(3, n - 1)] > 0.2; for (let i = 0; i < n; i++) { if (!go && sp[i] > 0.32 && sp[Math.min(n - 1, i + 20)] > 0.4) { go = true; edge(1, i); } else if (go && sp[i] < 0.2 && sp[Math.min(n - 1, i + 24)] < 0.15) { go = false; edge(-1, i); } }
+  for (let i = 1; i < n; i++) W[i] = Math.max(W[i], W[i - 1]); const w = gauss(W, 2), ox = Float64Array.from(X), oz = Float64Array.from(Z); let j = 0; for (let i = 0; i < n; i++) { const y = Math.max(0, Math.min(S[n - 1], w[i])); while (j > 0 && S[j] > y) j--; while (j < n - 2 && S[j + 1] < y) j++; const u = S[j + 1] > S[j] ? Math.max(0, Math.min(1, (y - S[j]) / (S[j + 1] - S[j]))) : 0; X[i] = ox[j] + (ox[j + 1] - ox[j]) * u; Z[i] = oz[j] + (oz[j + 1] - oz[j]) * u; }
+}
 /** where the person went, how fast, which way the hips faced: the step's own sway taken out */
 export function pathOf(F) {
   // the swing of the hips belongs to the stride, not to the way: a mean over exactly one stride takes it out, and what that mean blurs is given back once
@@ -29,6 +43,7 @@ export function pathOf(F) {
   // only where he really walks, and straight on: one stride later he faces the same way
   const yh0 = turn(0), yc0 = turn(J.chest), gate = [0, 1].map(e => { const a = e ? n - 1 : 0, b = e ? Math.max(0, n - 1 - T) : Math.min(n - 1, T), m = (a + b) >> 1, v = Math.hypot(F[b][0] - F[a][0], F[b][2] - F[a][2]) / Math.max(1, Math.abs(b - a)) * 60, vh = Math.hypot(F[m][0] - F[a][0], F[m][2] - F[a][2]) / Math.max(1, Math.abs(m - a)) * 60, d = Math.abs(yh0[a] - yh0[b] + yc0[a] - yc0[b]) / 2; return sm((Math.min(v, vh) - 0.45) / 0.25) * (1 - sm((d - 0.12) / 0.14)); });
   const X = ends(F.map(f => f[0]), level(F.map(f => f[0])), T, gate), Z = ends(F.map(f => f[2]), level(F.map(f => f[2])), T, gate);
+  crisp(X, Z, gauss(F.map(f => f[0]), 3), gauss(F.map(f => f[2]), 3), T);
   // hips and chest turn against each other in every stride: between the two lies the way he faces
   const yh = yh0, yc = yc0, off = yh.reduce((s, a, i) => s + wrap(yc[i] - a), 0) / n, yaw = yh.map((a, i) => { const p = Math.max(0, i - 3), q = Math.min(n - 1, i + 3), v = Math.hypot(X[q] - X[p], Z[q] - Z[p]) / (q - p) * 60; return a + 0.55 * sm((v - 0.3) / 0.4) * (wrap(yc[i] - a) - off); });
   const Y = ends(yaw, gauss(yaw, 14), T, gate), vx = [], vz = []; for (let i = 0; i < n; i++) { const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1); vx.push((X[b] - X[a]) / (b - a) * 60); vz.push((Z[b] - Z[a]) / (b - a) * 60); }
@@ -51,7 +66,7 @@ export function follow(real, o = {}) {
   dx = w.bx - p.X[0]; dz = w.bz - p.Z[0]; if (o.ground) dx = dz = 0;
   // the wish at any moment ahead: the recorded path, and back to it where he has strayed. He knows his way, as the person did
   // standing or going? a body that sways or leans is still standing: he sets off half a second before the hips are really under way
-  const G = new Uint8Array(n); { let g = !still; for (let i = 0; i < n; i++) { const s = j => { j = Math.min(n - 1, i + j); return Math.hypot(p.vx[j], p.vz[j]); }; if (g ? s(16) < 0.12 && s(40) < 0.25 : s(30) > 0.30) g = !g; G[i] = g ? 1 : 0; } } const going = t => G[Math.max(0, Math.min(n - 1, Math.round(t * 60)))];
+  const G = new Uint8Array(n); { let g = !still; for (let i = 0; i < n; i++) { const s = j => { j = Math.min(n - 1, i + j); return Math.hypot(p.vx[j], p.vz[j]); }; if (g ? s(16) < 0.12 && s(40) < 0.25 : s(o.set ?? 8) > 0.30) g = !g; G[i] = g ? 1 : 0; } } const going = t => G[Math.max(0, Math.min(n - 1, Math.round(t * 60)))];
   let now = 0; const wish = (dt, x, z, o) => { const t = now + dt; let vx = at(p.vx, t + lead), vz = at(p.vz, t + lead), ex = at(p.X, t) + dx - x, ez = at(p.Z, t) + dz - z; const e = Math.hypot(ex, ez), sp = Math.hypot(vx, vz); if (sp < 0.12) { vx = vz = 0; if (e < 0.16) ex = ez = 0; } const k = Math.min(0.9, 0.45 / Math.max(e, 1e-3)); if (!going(t)) { o[0] = o[1] = 0; o[2] = at(p.Y, t + leadY); return; } o[0] = vx + k * ex; o[1] = vz + k * ez; o[2] = at(p.Y, t + leadY); }, W = [0, 0, 0];
   if (!o.noplan) inp.plan = wish;
   for (let i = 0; i < n; i++) {
