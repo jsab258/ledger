@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { J, NJ } from './body.js';
 import { makeSkin, handSticks } from './figure.js';
 
-function stick(s) {                                  // rounded cone between two points, as a small mesh
+export function stick(s) {                                  // rounded cone between two points, as a small mesh
   const A = new THREE.Vector3(...s.a), B = new THREE.Vector3(...s.b), d = B.clone().sub(A), l = d.length() || 1e-4; d.normalize();
   const pts = [], n = 5; for (let i = 0; i <= n; i++) { const t = Math.PI / 2 * (1 - i / n); pts.push(new THREE.Vector2(Math.max(1e-4, s.ra * Math.cos(t)), -s.ra * Math.sin(t))); } for (let i = 0; i <= n; i++) { const t = Math.PI / 2 * i / n; pts.push(new THREE.Vector2(Math.max(1e-4, s.rb * Math.cos(t)), l + s.rb * Math.sin(t))); }
   const g = new THREE.LatheGeometry(pts, 12); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d)); g.scale(s.fx, 1, s.fz); g.translate(A.x, A.y, A.z); g.computeVertexNormals(); return g;

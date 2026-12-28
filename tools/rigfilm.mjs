@@ -1,0 +1,6 @@
+// rigfilm.mjs out.mp4 view what [seed] : the second skeleton moved through the table of joints
+import { register } from 'module'; import { pathToFileURL } from 'url'; import path from 'path'; const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+register('data:text/javascript,' + encodeURIComponent(`export async function resolve(s, c, n) { return s === 'three' ? { url: ${JSON.stringify(pathToFileURL(root + '/ref/three.module.min.js').href)}, shortCircuit: true } : n(s, c); }`));
+const { second } = await import('../src/second.js'), { Rig, TABLE } = await import('../src/rig.js'), { act } = await import('./moves.mjs'), { film } = await import('./film.mjs'), { camera } = await import('./shoot.mjs'), { NJ } = await import('../src/body.js');
+const [, , out, view, what, seed] = process.argv, rig = new Rig(second({ skin: false }), TABLE.mixamo), { F } = act(what, { body: rig.body, seed: +(seed || 4) }), cam = camera(F, view, { yaw: 0, dist: 3.6 }), per = 6 + NJ * 7, B = new Float32Array(per * F.length); F.forEach((f, i) => { B.set(cam[i], i * per); B.set(f, i * per + 6); });
+await film([{ out, w: 480, h: 640, fov: 34, figs: [{ body: rig.body, second: {} }], frames: B }]);
