@@ -79,3 +79,15 @@ Done about it (hours 10.5 to 11): nobody starts with his feet in line any more; 
 ## The three people (films of hour 10.7, answer at hour 11)
 
 Six films of one and the same grey figure, two each of Frank, Ron and Rita (setting off from the side, walking from the front), order by lot. One fresh helper, told only who the three are. **Six of six right**: Ron 94 and 96 % sure, Rita 80 and 80, Frank 82 and 78. Ron: wide track, toes turned out, rocks sideways, arms held off the body. Rita: short quick steps on one line, hands with bent elbows in front. Frank: long calm steps, arms swing through from the shoulder. Frank and Rita are the easier ones to mix up.
+
+## A fresh critic on the whole (films of hour 10.7, answer at hour 11)
+
+Ten pairs, told which film is which, asked for what still gives the code away. Nothing found in the run, the fast walk and the straight walks ("the walking step itself is right"). Worst first:
+- at stops and in small steps on the spot the body hangs beside the standing leg (a habit of leaning to one side that did not fade when he stood)
+- the head comes after the chest in turns (two of the ten chance persons were drawn that way) and tips over with the trunk
+- in a turn one foot flips far inwards, alone, just before it lands
+- stands like a soldier; lifts a foot and puts it back for no reason; a foot leaves before the weight has gone over
+- one person's left heel kicks up almost to the knee
+
+Done about it (hours 11 to 11.2): all five, see STAND.md; the forearm that swings out sideways in one bend was looked at and is an ordinary swing.
+
