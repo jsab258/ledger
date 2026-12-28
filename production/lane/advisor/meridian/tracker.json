@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-28T20:23+01:00",
+ "updated": "2026-12-28T22:10+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -43,7 +43,7 @@
    "id": "move",
    "q": "Do people move and use their hands naturally?",
    "state": "half",
-   "answer": "Not yet. Two people whose hands meet, but whose bodies stay stiff: you found it not convincing. Real recordings of two people are found. Walking comes from today on."
+   "answer": "Closer. Your sparring film is the best so far; since tonight a builder makes any act of one or two people on the spot. Neither is on our own people yet. Walking follows on Tuesday."
   },
   {
    "id": "speak",
@@ -277,20 +277,19 @@
    "q": "move",
    "start": "2026-12-28T13:20",
    "at": "2026-12-28T13:03",
-   "news": "19:18: walks, turns, runs, takes stairs, a kerb and a door. A program that tells real walkers from ours was right 9 times of 10 at first, now 7 of 10; 5 would be guessing."
+   "news": "20:43: livelier standing, no more sliding toes, softer landings. It works on until about 05:00."
   },
   {
    "where": "main",
-   "state": "running",
+   "state": "done",
    "steps": [],
    "name": "A machine for movements",
    "what": "It learns from recordings of two real people and then makes any movement from one line: who, whom, what thing, where, how willingly. Nine hours. The exam: ten acts nobody has recorded, picked from your questions.",
    "fit": "Takes the place of the stopped hands. Shows whether the player can do what he wants and it still looks right.",
-   "wait": "on your main account, until about 22:00",
    "q": "move",
    "start": "2026-12-28T13:25",
-   "at": "2026-12-28T13:05",
-   "news": "19:25: 16 kinds of acts. The first exam with ten unseen acts was passed only just: one of two judges still saw through eight of ten. The second exam follows tonight."
+   "at": "2026-12-28T22:06",
+   "news": "Finished. Any act of one or two people from one line, made on the spot. In two exams judges took 17 to 20 of 20 films for real; told that ten are made, they found six and eight. Not yet: stairs, running, lying, carrying a person, three people."
   },
   {
    "where": "pc",
@@ -540,14 +539,15 @@
   },
   {
    "where": "pc",
-   "state": "waiting",
+   "state": "done",
    "steps": [],
    "name": "Last week's work into your Dropbox backup",
    "what": "Your Dropbox backup runs every night and ran this morning too, but nobody had told it about the last week: the game you play, the quarter, the light, the clothes, the voices. Tonight they go in, and from then on every night.",
-   "wait": "until 18:06, when the test runs are done",
    "fit": "Uses the backup we have.",
    "q": "game",
-   "start": "2026-12-28T18:06"
+   "start": "2026-12-28T18:06",
+   "at": "2026-12-28T20:50",
+   "news": "10 GB of last week's work is in the folder and goes along every night from now on. At 20:49 Dropbox was still uploading."
   },
   {
    "where": "pc",
@@ -562,49 +562,86 @@
   },
   {
    "where": "pc",
-   "state": "running",
+   "state": "done",
    "steps": [],
    "name": "Cleaning up your disk",
    "what": "The project's folder on C: from about 200 GB to under 110 tonight.",
    "fit": "The third time this week, so the job beside it goes for the cause.",
    "q": "game",
    "start": "2026-12-28T16:55",
-   "at": "2026-12-28T16:55",
-   "news": "The folder is at 134 GB (from about 200), C: has 100 GB free (from 24)."
+   "at": "2026-12-28T19:36",
+   "news": "From about 200 to 131 GB; C: has 108 GB free (from 24). The rest follows on Tuesday morning."
   },
   {
    "where": "pc",
-   "state": "running",
+   "state": "done",
    "steps": [],
    "name": "A folder that keeps itself small",
    "what": "A program that looks every hour, sweeps up after every finished job, and lets no new job start while the folder is too big.",
    "fit": "So that nobody has to think of it again.",
    "q": "game",
    "start": "2026-12-28T16:55",
-   "at": "2026-12-28T16:55"
+   "at": "2026-12-28T20:49",
+   "news": "Sweeps every hour and holds back new jobs when the folder is too big."
   },
   {
    "where": "pc",
-   "state": "running",
+   "state": "done",
    "steps": [],
    "name": "Fifteen short films",
    "what": "Ordinary people putting on a coat, embracing, carrying something together, arguing. Free clips, fetched by a job.",
    "fit": "The run that learns movement from film needs them tonight.",
    "q": "move",
    "start": "2026-12-28T20:14",
-   "at": "2026-12-28T20:14"
+   "at": "2026-12-28T21:44",
+   "news": "Thirteen films, eleven with the whole body. Nothing usable for helping up, dragging, carrying a person or a handshake."
   },
   {
    "where": "main",
-   "state": "waiting",
+   "state": "running",
    "steps": [],
    "name": "Movement out of film",
    "what": "Your sparring test was the best movement so far. Now ten everyday clips, movement only: how long does one take, how good is it, and does it fit two other bodies?",
-   "wait": "for the films, about 21:30",
+   "wait": "on your main account, until about 06:00 on Tuesday",
    "fit": "Feeds the builder with what no recording shows.",
    "q": "move",
    "start": "2026-12-28T21:30",
-   "news": "Your own run today: two people sparring, 20 seconds, ten of ten viewers believed it."
+   "news": "You started it at about 22:05: thirteen films, a program instead of handwork.",
+   "at": "2026-12-28T22:08"
+  },
+  {
+   "where": "pc",
+   "state": "running",
+   "steps": [],
+   "name": "What other AI games do better",
+   "what": "The 350 games of gamehunt.lol: read tonight, the best twelve played tomorrow morning beside our evening.",
+   "wait": "until Tuesday noon",
+   "fit": "At most five things worth taking, for Tuesday evening.",
+   "q": "game",
+   "start": "2026-12-28T21:16",
+   "at": "2026-12-28T21:16"
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "Double files joined",
+   "what": "About 33 GB lie two to five times in the folder. One copy each; nothing is deleted.",
+   "wait": "until Tuesday 07:05",
+   "fit": "So that the folder comes under 110 GB.",
+   "q": "game",
+   "start": "2026-12-29T07:05"
+  },
+  {
+   "where": "later",
+   "state": "waiting",
+   "steps": [],
+   "name": "The town's rules join the game",
+   "what": "119 people and seven weeks run as rules without a picture. First one person and one consequence in the game you play.",
+   "wait": "after Sunday, your B of 28 December",
+   "fit": "The biggest risk: rules and game have never been joined.",
+   "q": "game",
+   "start": "2027-01-04"
   }
  ],
  "parts_total": 1040,
@@ -1710,7 +1747,14 @@
    ]
   }
  ],
- "needs": [],
+ "needs": [
+  {
+   "title": "Try the movement builder",
+   "text": "Five minutes on a computer: press \"Any row\" ten times. One line on what gives it away is enough.",
+   "url": "https://claude.ai/artifact/CJDxgpeYMempPK1278KPDR",
+   "link_text": "Open the builder"
+  }
+ ],
  "play": {
   "name": "The night at the window",
   "text": "Wednesday seven in the evening to Thursday nine. Do something at the pawnshop window, then talk your way out of it in your own words.",
@@ -1750,9 +1794,9 @@
      },
      {
       "name": "What hands and bodies do",
-      "state": "making",
-      "text": "The builder for movements: give, carry, sit, grab, help up. A film can teach it too, if your own test works.",
-      "fit": "Takes the place of the hands job and joins the walking at its beginning and end."
+      "state": "beside",
+      "text": "The builder: give, take, carry, sit, get up, grab, help up, push, strike. Made on the spot for any height. Tonight films teach it more.",
+      "fit": "Still on grey figures. One table of joints and true limb lengths, and it fits our people; then it joins the walking."
      },
      {
       "name": "Small life",
