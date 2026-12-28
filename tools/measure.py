@@ -24,26 +24,10 @@ def curves(out):
     for k, t in JOINTS.items(): out.append(f'| {t} | ' + ' | '.join(f"{r[k][0]:.0f} %" + (f" ({r[k][1]:.1f}{' cm' if k in ('up', 'side') else '°'})" if r[k][0] < 99.5 else '') for _, _, r in rows) + ' |')
     out.append(f"\nAll joints together: " + ', '.join(f"{n} {np.mean([x[0] for x in r.values()]):.0f} %" for n, _, r in rows) + '.')
 def slide(out):
-    """how far the part of the sole that carries him moves while it carries him"""
-    res = []
-    for n, m in (('slow', 'slow'), ('walk', 'walk'), ('fast', 'brisk'), ('run', 'run'), ('turn', 'turnL'), ('turn back', 'turnBack'), ('turn on the spot', 'spotBack'), ('start', 'start'), ('stop', 'stop'), ('standing', 'stand')):
-        worst = 0; allw = []
-        for s in (3, 5, 8):
-            subprocess.run(['node', H + '/moves.mjs', '/tmp/ms.bin', m, str(s)], check=True); P, R = load('/tmp/ms.bin')
-            for S in 'LR':
-                ankle, heel, ballh, toe = 0.084, 0.0612, 0.022, 0.072; F, Rf, T, Rt = P[:, J['foot' + S]], R[:, J['foot' + S]], P[:, J['toe' + S]], R[:, J['toe' + S]]
-                pts = [F + Rf @ np.array([0, -ankle, -heel]), T + Rt @ np.array([0, -ballh, 0.0]), T + Rt @ np.array([0, -ballh, toe])]
-                for q in pts:
-                    d = q[:, 1] < 0.004; i = 0
-                    while i < len(d):
-                        if d[i]:
-                            k = i
-                            while k < len(d) and d[k]: k += 1
-                            if k - i >= 4: g = q[i:k][:, [0, 2]]; w = np.linalg.norm(g - np.median(g, 0), axis=1).max() * 100; allw.append(w); worst = max(worst, w)
-                            i = k
-                        else: i += 1
-        res.append((n, np.median(allw), np.percentile(allw, 95), worst))
-    out.append('\n### Slide of a planted foot (heel, ball, toe while they touch), centimetres\n'); out.append('| | middle | 95 of 100 below | worst |\n|---|---|---|---|'); out.extend(f'| {n} | {a:.2f} | {b:.2f} | {c:.2f} |' for n, a, b, c in res)
+    """how far heel, ball and toe move while they touch the ground"""
+    who = [('anybody', ''), ('Frank', 'frank'), ('Ron', 'ron'), ('Rita', 'rita')]; R = {n: json.loads(subprocess.run(['node', H + '/slide.mjs', k], capture_output=True, check=True).stdout) for n, k in who}; T = dict(slow='slow', walk='walk', brisk='fast', jog='jog', run='run', start='start', stop='stop', stopRun='stop out of a run', turnL='quarter turn', turnBack='half turn', spotL='quarter turn on the spot', spotBack='half turn on the spot', stand='standing')
+    out.append('\n### Slide of a planted foot (heel, ball, toe, from touching to leaving), centimetres: 95 of 100 below / worst; and the least height of the foot in the air\n'); out.append('| | ' + ' | '.join(n for n, _ in who) + ' | in the air, at least |'); out.append('|---|' + '---|' * (len(who) + 1))
+    for m, t in T.items(): out.append(f'| {t} | ' + ' | '.join(f'{R[n][m][1]:.2f} / {R[n][m][2]:.2f}' for n, _ in who) + ' | ' + (f"{min(R[n][m][3] for n, _ in who if R[n][m][3] is not None):.1f}" if any(R[n][m][3] is not None for n, _ in who) else '-') + ' |')
 def times(out):
     from moves import times as T
     def v_of(P): x = smooth(P[:, 0, 0], 5); z = smooth(P[:, 0, 2], 5); return np.hypot(np.gradient(x), np.gradient(z)) * 60

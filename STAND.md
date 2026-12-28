@@ -1,21 +1,18 @@
-# STAND
+# Stand, 28 December, hour 3.2 of 16
 
-Hour 2.0 of 16 (started 28 December 2026, 12:05 UTC).
+What stands
+- `src/walker.js`: the walk. Stands, sets off, strolls, walks, turns (walking, half round, on the spot), stops, runs, stops out of a run, kerb, stairs up and down, door (`src/door.js`), looks round. No recording in it.
+- `src/people.js`: Frank, Ron, Rita, each a short sheet of numbers. `src/rig.js`: any other skeleton by one table of joints; `src/second.js`: an awkward one to prove it (`node tools/rigtest.mjs`: 0.000 mm off).
+- `index.html` + `page/`: the page. He walks at once; keyboard, pad, touch; three people and the second skeleton; compare button (code or recording). Not published yet.
+- Measured: planted feet slide under 1 cm everywhere (95 of 100 readings under 0.3 cm); slow and ordinary walk 100 % inside the spread of people, fast 97 %, run 68 % (only three runners were recorded).
+- Trial 1 (not official): one helper took the code for the real person 10 times of 10, the other 0 of 10: both had sorted the films by a constant sign. Since then the constant signs are gone or drawn by chance. Trial 2 is being watched.
 
-**Stands**
-- Walker as code (`src/walker.js`): stands about (shifts weight, mends his feet, looks about), sets off, walks 0.9 to 1.6, turns while walking and on the spot, stops, runs, steps up and down kerbs, climbs and descends stairs one tread a step, goes through a door with his hand on the handle (`src/door.js`).
-- `tools/measure.py` measures the whole list: walking curves inside the people at 99 to 100 % of the stride for nearly every joint; planted feet slide under 1 cm (turns: worst 1.2); pad to body 17 to 83 thousandths of a second; a person costs 0.03 thousandths.
-- Pairs "same path, same speed, one recording, one code" (`tools/pair.mjs`, `tools/blind.mjs`). A first trial with two strangers is running.
+Next
+1. Read trial 2, repair what betrays him. 2. Fresh critic (every third hour). 3. Helper tells the three people apart. 4. Two official rounds. 5. METHOD.md, REPORT.md, publish the page.
 
-**Next:** what the strangers saw; run closer to people (61 % inside); three people; second skeleton; fresh critic at hour 3; page.
-
-**Commands** (needs node, playwright with chromium, ffmpeg, python with numpy scipy matplotlib)
-- film: `node tools/shoot.mjs out.mp4 back+side+front 6 0:0,0 1:0,1.4` (views, seconds, then `second:sideways,forward` wishes); on steps: `PLACE=stairs DIST=4 node tools/shoot.mjs ...` (kerb, stairs, down, overkerb); door: `node tools/doorfilm.mjs out.mp4 back+q 6 1.3`
-- films and picture sheets of movements: `node tools/look.mjs DIR turnL:back:1.5:4.5 stop:side` (names in `tools/moves.mjs`; SEED, FPS, SHEET as environment)
-- all measures: `python3 tools/measure.py out.md`; delay and cost only: `node tools/latency.mjs`
-- curves against people: `python3 tools/compare.py out.png 1.3`; life in the walk: `python3 tools/life.py 1.25`; scatter: `python3 tools/scatter.py 1.25`
-- times of starts, stops, turns: `python3 tools/moves.py start stop turnL`; jumps: `python3 tools/pops.py`
-- tuning: `python3 tools/tune.py legs 8 -w` (writes into HOW), `arms` likewise
-- recordings on the grey figure: `python3 tools/real.py DIR 35_01` then `node tools/shootreal.mjs DIR OUT back+side 35_01`
-- the code on the path of a recording: `node tools/follow.mjs DIR OUT 2`, what tells them apart: `python3 tools/tell.py OUT 2 walk 40`; both on one sheet: `node tools/pairs.mjs DIR OUT 35_01:side`
-- blind test: `node tools/blind.mjs DIR OUT KEY.json seed clip:view:from:to ...`
+Commands
+- Films to look at: `node tools/shoot.mjs out.mp4 back+side 8 0:0,1.6` ; three people: `node tools/three.mjs out.mp4 front walk` ; second skeleton: `node tools/rigfilm.mjs out.mp4 fq walk`
+- Clean the recordings for the comparison: `python3 tools/real.py DIR 35_01 02_01 ...` ; the code on their paths: `node tools/follow.mjs DIR OUT 2`
+- Ruler: `python3 tools/measure.py doc/MEASURE.md` (or `ONLY="curves"`, `slide`, `times`, `pad`) ; what tells them apart: `python3 tools/tell.py OUT 2 walk 40`, `python3 tools/posture.py OUT 2 walk 24`
+- Ten pairs by lot: `node tools/blind.mjs DIR OUTDIR KEY.json 5 $(node tools/draw.mjs 101 DIR)`
+- The round on the quay without pictures: `node tools/roundtest.mjs` ; the page in a browser: `node tools/pagetest.mjs OUTDIR`

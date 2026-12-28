@@ -76,7 +76,7 @@ export class Walker {
     this.w = Math.sqrt(G / (body.standH * 1.04));
     this.beats = writeBeats(sheet.own ?? 1, () => this.gauss(), sheet.beat); this.upw = [0.0011, 0.0011, 0.0006, 0.0006].map(a => a * (sheet.own ?? 1) * this.gauss());
     // left is not right: small lasting differences between his legs
-    const oq = sheet.even ? 0 : sheet.odd ?? 1, g = k => oq * k * this.gauss(); this.whip = g(9); this.heel = g(9); this.odd = [1, -1].map(i => ({ knee: oq * i * 1.2 + g(1.6), hold: g(1.7), land: g(1.5), dorsi: g(2.8), out: g(3.0), circ: g(0.003), arm: 1 + g(0.12), elbow: g(1.7) * D2R, hang: g(1.7), palm: g(5), back: g(1.0) * D2R, turn: 1 + 0.25 * oq * this.gauss(), whip: g(5) + this.whip, heel: g(5) + this.heel }));
+    const oq = sheet.even ? 0 : sheet.odd ?? 1, g = k => oq * k * this.gauss(); this.whip = g(9); this.heel = g(9); this.odd = [1, -1].map(i => ({ knee: oq * i * 1.2 + g(1.6), hold: g(1.7), land: g(1.5), dorsi: g(2.8), out: g(3.0), circ: g(0.003), arm: 1 + g(0.12), elbow: g(1.7) * D2R, hang: g(1.7), palm: g(5), back: g(1.0) * D2R, turn: 1 + 0.25 * oq * this.gauss(), whip: g(5) + this.whip, heel: clamp(g(5) + this.heel, -16, 16) }));
     this.crook = [2.2, 1.6].map(k => oq * k * D2R * this.gauss());
     this.noise = new Slow(30, () => this.rnd(), sheet.calm ? 0 : 1);
     this.reset(opt.x || 0, opt.z || 0, opt.yaw || 0);
@@ -671,7 +671,7 @@ export class Walker {
     P[3 * jt + 6] = A[0]; P[3 * jt + 7] = A[1]; P[3 * jt + 8] = A[2];
     { const e1 = f.down ? this.h.landEdgeD * Math.exp(-f.tc / 0.055) * (f.landed && f.hs > 0.02 ? 1 : 0) : mix(this.h.inEdgeD * bump(f.sw || 0, 1.2, 1.2), this.h.landEdgeD, sm(((f.sw || 0) - 0.55) / 0.4)); f.edge = mix(f.edge || 0, e1, 0.6); ypr(_q1, fy, -f.pitch, -f.s * f.edge * D2R * Math.min(1, this.amp / 0.6)); put(Q, jt + 2, _q1); }
     const T = _v; rot(T, _q1, 0, b.ballH - b.ankle, b.ball); P[3 * jt + 9] = A[0] + T[0]; P[3 * jt + 10] = A[1] + T[1]; P[3 * jt + 11] = A[2] + T[2];
-    ypr(_q2, fy, -(f.pitch + f.toe), 0); put(Q, jt + 3, _q2);
+    f.tw = f.down ? f.twist || 0 : (f.tw || 0) * this.toeK; ypr(_q2, fy - f.tw, -(f.pitch + f.toe), 0); put(Q, jt + 3, _q2);   // the heel swings in or out, the toes stay where they are planted
   }
 
   /** which way the knee looks: it follows the pelvis and the foot, inwards when the foot lands, outwards when it leaves */

@@ -1,0 +1,25 @@
+:root{--sign:#1e3a40;--cream:#efe7d0;--red:#b3231f;--ink:#12201f;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#b9c4c8;color:var(--cream);font:500 16px/1.4 Overpass,"Trebuchet MS",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
+header{position:fixed;left:16px;top:16px;max-width:min(420px,calc(100% - 32px));background:var(--sign);padding:12px 18px 10px;pointer-events:none}
+h1{margin:0;font-size:clamp(22px,3.4vw,34px);line-height:1.05;font-weight:800;text-wrap:balance}
+header p{margin:4px 0 0;font-size:15px}
+nav{position:fixed;left:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:2px;max-width:min(640px,calc(100% - 32px))}
+#walks{left:auto;right:16px;top:156px;bottom:auto;width:250px;flex-direction:column;flex-wrap:nowrap}#walks button{text-align:left}
+button{font:700 16px/1.1 Overpass,"Trebuchet MS",sans-serif;min-height:44px;padding:10px 16px 8px;border:0;border-radius:0;background:var(--sign);color:var(--cream);cursor:pointer}
+button small{display:block;font-weight:500;font-size:13px;opacity:.85}
+button:hover{background:#2a4d54}
+button:focus-visible{outline:3px solid var(--cream);outline-offset:-5px}
+button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+#act{position:fixed;right:16px;top:16px;display:flex;flex-direction:column;gap:2px;align-items:stretch;width:250px}
+#swap{background:var(--red);font-size:20px;padding:16px 16px 13px;text-align:left}#swap:hover{background:#c5302b}
+#swap small{font-size:14px;opacity:1}
+#help{position:fixed;right:16px;bottom:16px;margin:0;max-width:300px;background:#12201fcc;padding:10px 14px 8px;font-size:15px;pointer-events:none}
+#credit{position:fixed;right:16px;bottom:16px;margin:0;max-width:300px;font-size:13px;background:#12201fcc;padding:8px 12px 6px}
+#wait{position:fixed;inset:0;margin:auto;width:max-content;height:max-content;background:var(--sign);padding:14px 20px 11px;font-size:18px}
+#stick{position:fixed;width:128px;height:128px;margin:-64px 0 0 -64px;border:3px solid #efe7d099;border-radius:50%;pointer-events:none}
+#stick i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:#efe7d0cc}
+[hidden]{display:none!important}
+@media(max-width:700px){#act{top:auto;bottom:122px;right:16px;width:172px}#swap{font-size:17px;padding:12px 12px 9px}#mode{font-size:15px;padding:8px 12px 6px}#help{display:none}nav button{padding:9px 10px 7px;font-size:15px}#walks{left:16px;top:auto;bottom:16px;width:auto;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#walks button{flex:none}#act:has(#swap:not([hidden])){bottom:112px}#credit{right:16px;left:16px;bottom:66px;max-width:none;font-size:13px;padding:5px 10px 3px}}
