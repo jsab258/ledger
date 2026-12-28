@@ -511,9 +511,9 @@ Blueprint: none.
 Second run of the same job, from 28 December, 08:40, on the owner's yes: ..\cloudtest\pairs.txt, branch exp/two-people, which stood at 9706b67 before the start (lane-2026-11, production/lane/advisor/two-people).
 Blueprint: 5.2 (movement).
 
-## room3 (job 47, 28 December)
+## room3 (job 47, 28 December; order written anew at 16:55, starts at once)
 
-HOUSE-RULES.md binds. room2 (27 December) freed 142 GB; its lists of what stays are right. NEVER, word for word from its order: any folder played or marks, any night_*.jsonl or pad_last20min.jsonl, old\driving\builds\played-22-dec, old\driving\ue, anything named in a file in ..\inbox, the evening's working copy itself (its code, tools, git), voices3, look2\app, clothes, anything on F:, anything outside ledger-work, anything of the owner's. pictures\models-a stays (trellis draws with it), people (Unreal files without a twin) and the liar's films (mend5) too.
+HOUSE-RULES.md binds. room2 (27 December) freed 142 GB; its lists of what stays are right. NEVER, word for word from its order: any folder played or marks, any night_*.jsonl or pad_last20min.jsonl, old\driving\builds\played-22-dec, old\driving\ue, anything named in a file in ..\inbox, the evening's working copy itself (its code, tools, git), voices3's page, sounds and picks (its models may go since 16:55), look2\app, clothes\play and what its report names, anything on F:, anything outside ledger-work, anything of the owner's. pictures\models-a stays (trellis draws with it), people (Unreal files without a twin) and the liar's films (mend5) too.
 Sizes on 28 December, 02:36: old 26.4, evening 15.2, people 12.1, voices3 11.5, clothes3 8.7, kiln 8.6, pictures 8.3, window 8.0, voices 5.8, game 5.3, hands2 4.1, clothes 3.3, ear 3.2, moves 2.9, exam 2.3.
 Blueprint: 9.x (machinery).
 
@@ -575,3 +575,12 @@ Blueprint: 8, 9, 10 and 11, in lane-2026-11, production/lane/blueprint; canon.md
 4. C: had 36 GB free at 15:39 and 24 at 16:44; the 12 GB are in none of our folders that the advisor could look into (perhaps the page file, while livevoice's biggest engine runs). Say in REPORT.md what it was if you see it.
 5. "please don't delete anything on F:" (24 December). F:\LedgerTools is other work: do not write there; its folder named keys is never opened.
 Blueprint: 9 (how the work is kept), in lane-2026-11, production/lane/blueprint.
+
+## broom (job 52, 28 December, 16:55)
+
+1. History: 25 December 02:20 114.6 GB; 27 December 12:26 266; after room2 119.5; 28 December 02:36 133.7; 13:51 196.7. What filled it on the last day: livevoice 40 (one model 35.6, fetched in 17 minutes), clothes3 28 (12 of them calculations of today, 4 leftovers called tmp*.fn), the rest small things of many.
+2. ..\room2\REPORT.md, point 5: "It only warns; it deletes nothing." That is the hole.
+3. Fault of the starter known since 27 December: a job that has ended keeps its session open and 0.4 GB of memory with it until somebody runs `claude stop`. If you are in there anyway: close the session of a job that has ENDED (never one that "waits for an answer").
+4. room3 (since 16:55) deletes by hand beside you; your first real pass comes after its REPORT.md stands.
+5. Read "copy" too: from tonight Dropbox keeps the work of ledger-work, and nothing there is ever deleted.
+Blueprint: 9 (machinery), in lane-2026-11, production/lane/blueprint.

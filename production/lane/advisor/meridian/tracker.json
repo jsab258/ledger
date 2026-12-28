@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-28T16:47+01:00",
+ "updated": "2026-12-28T16:58+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -557,6 +557,28 @@
    "fit": "Without it you would decide on Sunday from pieces that never stood together.",
    "q": "speed",
    "start": "2027-01-02"
+  },
+  {
+   "where": "pc",
+   "state": "running",
+   "steps": [],
+   "name": "Cleaning up your disk",
+   "what": "The project's folder on C: from about 200 GB to under 110 tonight.",
+   "fit": "The third time this week, so the job beside it goes for the cause.",
+   "q": "game",
+   "start": "2026-12-28T16:55",
+   "at": "2026-12-28T16:55"
+  },
+  {
+   "where": "pc",
+   "state": "running",
+   "steps": [],
+   "name": "A folder that keeps itself small",
+   "what": "A program that looks every hour, sweeps up after every finished job, and lets no new job start while the folder is too big.",
+   "fit": "So that nobody has to think of it again.",
+   "q": "game",
+   "start": "2026-12-28T16:55",
+   "at": "2026-12-28T16:55"
   }
  ],
  "parts_total": 1040,

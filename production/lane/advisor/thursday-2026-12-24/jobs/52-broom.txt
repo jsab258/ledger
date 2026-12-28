@@ -1,0 +1,21 @@
+model: claude-opus-5-6
+effort: high
+not before: 2026-12-28 16:55
+
+/goal ledger-work stays under 110 GB by itself, without the owner, the advisor or a cleaning job ever having to think of it. Met only when the program below runs in ..\starter, thirty planted cases on a copy came out right (none of them lost a file that must stay), one real pass has been done after room3 has ended and is written down, and REPORT.md (ten lines, plain words) says what happens from now on; or at 20:50 today; or at PRICE: 1 point. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, note, end. Nobody answers; you decide.
+
+WHY. 24 December: his promise from us that the folder is kept small. 27 December: 266 GB. Cleaned to 119.5. One day later 200. His word: "Cleanup is crucial." The cause is known: ..\starter\room.mjs measures once a day and writes a warning nobody reads; every job copies the whole game, fetches its own models and leaves its frames, browsers and trials behind; a job ends and nobody sweeps.
+
+START. Read ..\HOUSE-RULES.md and blocks "broom", "room2", "room3" in ..\SOLVED.md, then ..\starter\room.mjs, starter.mjs, gate.mjs (written today by "ruler", at work beside you: tell it nothing, change none of its files outside ..\starter, keep the old version of each file you change).
+
+MAKE
+1. EVERY HOUR, not once a day: measure (cheaply: only folders that changed) and act.
+2. SWEEP what is rubbish by its name, in the folder of every job that has ended two hours ago or longer: test browsers and their caches, tmp, single frames of films when the film stands, half-loaded files, node_modules and Python environments (with a line how to get them back), builds beyond the newest three. A list of names that may go, in one file one can read; everything else stays. Never through a link or junction, never a folder named keys, played, marks, ready, never a night_*.jsonl, pad_last20min.jsonl, or anything that a REPORT, READY, NOTES, a .bat or a file in ..\inbox names. First moved into ..\old\bin\DATE, gone for good after 48 hours, unless C: has less than 40 GB free: then at once. Every pass one line in ..\old\DELETED.md.
+3. A JOB AT WORK has 15 GB, or what its order says in a line "room: N". Over it: a line in its ROOM.txt AND at the end of its next turn in its own window, if the starter can do that without disturbing; else the line stands in ..\WINDOW.txt, which all read. Over double: the starter lays STOP-ROOM.txt into its folder, and HOUSE-RULES says what it means: clean before anything else.
+4. THE GATE: with ledger-work over 120 GB or C: under 40 GB free no new job starts except those of kind "house"; the reason stands in status.json.
+5. ONE COPY: say in HOUSE-RULES how a job uses the game, models and tools of another without copying them (hard links or a shared folder ..\shared with models by name and version; whoever needs one looks there first). Set it up only if it takes under an hour; else write how.
+6. HOUSE-RULES.md: rules 2, 3, 4 written anew, short. A job is not finished before its folder is swept.
+
+CHECK. A fresh helper who has not seen your program plants thirty cases on a copy (a build he played in tmp, a junction to his Documents, a film named only in a .bat, a job that runs again) and tries to make it delete something that must stay. What he manages is mended at its cause.
+
+HOUSE. ..\HOUSE-RULES.md binds. Two helpers at most, no game window. No settings, no scheduled tasks of Windows, no installs, nothing paid, push nothing. The starter must never stand still: test on a copy, then change it in one go, and see that it starts the next job. If a safety check refuses something, do not go round it: write it down.
