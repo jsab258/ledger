@@ -25,11 +25,15 @@ class Fit:
     def __init__(s, speeds, weights, how=None, sheet=None, sec=5): s.sp = speeds; s.w = weights; s.T = targets(speeds); s.code = Code(); s.sheet = {**STILL, **(sheet or {})}; s.base = how or {}; s.sec = sec
     def curves(s, how):
         out = []
-        for (P, R), v in zip(s.code({**s.base, **how}, [dict(v=v, sec=s.sec) for v in s.sp], s.sheet), s.sp): st = strides(signals(P, R), vmin=0.3); out.append(average(st) if st else None)
+        for (P, R), v in zip(s.code({**s.base, **how}, [dict(v=v, sec=s.sec) for v in s.sp], s.sheet), s.sp):
+            st = strides(signals(P, R), vmin=0.3); a = average(st) if st else None
+            if a is not None: q = P[-150:]; c = np.linalg.norm(q[2:] - 2 * q[1:-1] + q[:-2], axis=2) * 3600; a['rough'] = np.array([np.sqrt(np.mean(np.maximum(c[:, J[j + S]] / l - 1, 0) ** 2)) for j, l in (('shin', 14), ('foot', 26), ('toe', 34)) for S in 'LR'])
+            out.append(a)
         return out
     def resid(s, how):
         r = []
         for a, t in zip(s.curves(how), s.T):
+            r.append(1.5 * a['rough'] if a is not None else np.full(6, 5.))
             for k, w in s.w.items(): m, sd = t[k]; x = a[k] if a is not None else m + 9 * sd; r.append(w * (x - m)[:100:2] / sd[:100:2] / 7)
         return np.concatenate(r)
     def run(s, p, rounds=6, prior=0.06, loud=True):

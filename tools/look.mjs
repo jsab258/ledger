@@ -1,0 +1,6 @@
+// look.mjs outdir name:view[:from:to] ... : films of MOVES for the eye, plus a contact sheet of each (8 a second)
+import { film } from './film.mjs'; import { camera, job } from './shoot.mjs'; import { act } from './moves.mjs'; import { makeBody } from '../src/body.js'; import { execFileSync } from 'child_process';
+const [, , dir, ...L] = process.argv; const b = makeBody({ height: 1.8 }), jobs = []; const seed = +(process.env.SEED || 3), fps = +(process.env.FPS || 8), sheet = process.env.SHEET ? JSON.parse(process.env.SHEET) : {};
+for (const l of L) { const [n, v, a, z] = l.split(':'); let { F } = act(n, { seed, sheet }); const cam = camera(F, v, { yaw: 0, dist: 3.4 }); const A = (+a || 0) * 60, Z = z ? +z * 60 : F.length; F = F.slice(A, Z); jobs.push(job(`${dir}/${n}-${v}.mp4`, b, {}, F, cam.slice(A, Z), { w: 360, h: 480 })); }
+await film(jobs, { par: 4 });
+for (const j of jobs) { const n = j.frames.length / (6 + 175) / 60, c = 9, r = Math.ceil(n * fps / c); execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', j.out, '-vf', `fps=${fps},crop=300:470:30:5,scale=-2:300,tile=${c}x${r}`, '-frames:v', '1', j.out.replace('.mp4', '.png')]); console.log(j.out.replace('.mp4', '.png')); }
