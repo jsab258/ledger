@@ -20,8 +20,10 @@ const via = (v, a, fa, b, fb, c, fc) => v < b ? mix(fa, fb, clamp((v - a) / (b -
 export const HOW = {
   // rhythm
   stepK: 1.222, stepMin: 1.0, betaA: 0.618, betaB: -0.0788, runBetaA: 0.372, runBetaB: -0.0356,
+  // balance: how firmly he presses against an error, how far the pressure can go under the foot (forward, sideways on one foot, on two), how fast the plan follows him
+  press: 3.0, reachF: 0.14, reachS: 0.08, reachS2: 0.12, follow: 3,
   // wish to path
-  tauU: 0.28, jerkTau: 0.07, accWalk: 2.4, accRun: 4.2, turnW: 4.6, turnMax: 3.7,
+  tauU: 0.28, jerkTau: 0.07, accNow: 1.5, accWalk: 2.6, accRun: 4.2, turnW: 4.6, turnMax: 3.7,
   // feet
   width: 0.0816, toeOut: 7, copBack: -0.0458, copFront: 0.16, copOut: 0.0129, flatT: 0.0937, dropPow: 2.51,
   kneeHoldD: 1.96, kneePreD: 4, dorsiLandD: -1.95, kneeSoftD: 2.17, kneeOffD: 43.4, kneeOffP: 0.415, kneeOffPow: 2.12, toeMaxD: 42,
@@ -159,16 +161,19 @@ export class Walker {
   /** The path of the body, and the same rule run ahead of time so the feet know where he will be. */
   ahead(wx, wz, dt) {
     const h = this.h, us = Math.hypot(this.ux, this.uz), ws = Math.hypot(wx, wz);
-    const lim = lin(Math.max(us, ws), 1.9, h.accWalk, 4.0, h.accRun) * (this.s.vigour ?? 1);
+    const lim1 = lin(Math.max(us, ws), 1.9, h.accWalk, 4.0, h.accRun) * (this.s.vigour ?? 1), lim0 = mix(h.accNow * (this.s.vigour ?? 1), lim1, this.run);
+    // the foot he stands on can only do so much; the real change comes with the next foot
+    const tn = this.walking ? (1 - Math.max(this.f[0].ph, this.f[1].ph)) / this.rate : 0.30; let clock = 0;
     let x = this.bx, z = this.bz, ux = this.ux, uz = this.uz, ax = this.ax, az = this.az, th = this.th, td = this.thd;
     const go = (d) => {
+      const lim = mix(lim0, lim1, sm((clock - tn + 0.06) / 0.12)); clock += d;
       let ex = (wx - ux) / h.tauU, ez = (wz - uz) / h.tauU; const m = Math.hypot(ex, ez);
       if (m > lim) { ex *= lim / m; ez *= lim / m; }
       const k = 1 - Math.exp(-d / h.jerkTau); ax += (ex - ax) * k; az += (ez - az) * k;
       ux += ax * d; uz += az * d; x += ux * d; z += uz * d;
       const w = h.turnW * (this.s.vigour ?? 1), e = wrap(this.want - th); td += (w * w * e - 2 * w * td) * d; td = clamp(td, -h.turnMax, h.turnMax); th += td * d;
     };
-    go(dt); this.bx = x; this.bz = z; this.ux = ux; this.uz = uz; this.ax = ax; this.az = az; this.th = th; this.thd = td;
+    go(dt); clock = 0; this.bx = x; this.bz = z; this.ux = ux; this.uz = uz; this.ax = ax; this.az = az; this.th = th; this.thd = td;
     const X = this.px, Z = this.pz, A = this.pax, C = this.paz, T = this.pth, U = this.pux, V = this.puz;
     X[0] = x; Z[0] = z; A[0] = ax; C[0] = az; T[0] = th; U[0] = ux; V[0] = uz;
     for (let i = 1; i <= N; i++) { go(DT); X[i] = x; Z[i] = z; A[i] = ax; C[i] = az; T[i] = th; U[i] = ux; V[i] = uz; }
@@ -221,7 +226,7 @@ export class Walker {
     const mid = (h.copBack + h.copFront) / 2 * mix(1, 1.3, this.run), side = f.s * W + f.eW * (1 - 0.4 * this.run), fwd = -mid + f.eL * um * T * 0.5;
     x += cz * side + sx * fwd; z += -sx * side + cz * fwd;
     // never across the standing foot
-    if (o.down) { const rx = x - o.x, rz = z - o.z, lat = (rx * cz - rz * sx) * f.s, need = 0.055 + 0.02 * (1 - this.run); if (lat < need) { const d = need - lat; x += cz * d * f.s; z -= sx * d * f.s; } }
+    if (o.down) { const rx = x - o.x, rz = z - o.z, lat = (rx * cz - rz * sx) * f.s, need = 0.055 + 0.02 * (1 - this.run); if (lat < need) { const d = Math.min(need - lat, 0.22); x += cz * d * f.s; z -= sx * d * f.s; } }
     const yaw = th + f.s * (h.toeOut * (this.s.toeOut ?? 1) + (f.s > 0 ? 1.2 : -1.2)) * D2R * mix(1, 0.55, this.run) + f.eT + f.s * this.odd[f.s > 0 ? 0 : 1].out * D2R;
     f.nx = x; f.nz = z; f.nyaw = yaw;
     if (!f.down) { f.tx = x; f.tz = z; f.tyaw = yaw; f.tg = this.ground(x, z); }
@@ -242,20 +247,26 @@ export class Walker {
       if (g > 0.001) { this.press(t, T, beta, c); x = mix(Sx, c[0], g); z = mix(Sz, c[1], g); }
       X[k] = x; Z[k] = z;
     }
+    const p0x = X[0], p0z = Z[0];
     // where the weight wants to be, worked out backwards from the end; then the body itself, run forward: he knows where he will be at the next landing
     const q0 = Math.exp(-w * d), tt = M * d + 0.3; X[M] = this.walking ? this.at(this.px, tt) : Sx; Z[M] = this.walking ? this.at(this.pz, tt) : Sz;
     for (let k = M - 1; k >= 0; k--) { X[k] = q0 * X[k + 1] + (1 - q0) * X[k]; Z[k] = q0 * Z[k + 1] + (1 - q0) * Z[k]; }
     const FX = this.fx || (this.fx = new Float64Array(M + 1)), FZ = this.fz || (this.fz = new Float64Array(M + 1)); FX[0] = this.cx; FZ[0] = this.cz; if (this.first) { FX[0] = X[0]; FZ[0] = Z[0]; }
-    for (let k = 0; k < M; k++) { FX[k + 1] = FX[k] * q0 + (1 - q0) * (X[k] + X[k + 1]) / 2; FZ[k + 1] = FZ[k] * q0 + (1 - q0) * (Z[k] + Z[k + 1]) / 2; }
+    const erx = this.first ? 0 : this.xix - X[0], erz = this.first ? 0 : this.xiz - Z[0], q1 = Math.exp(-w * (h.press - 1) * d); let ek = 1;
+    for (let k = 0; k < M; k++) { FX[k + 1] = FX[k] * q0 + (1 - q0) * ((X[k] + X[k + 1]) / 2 + erx * ek); FZ[k + 1] = FZ[k] * q0 + (1 - q0) * ((Z[k] + Z[k + 1]) / 2 + erz * ek); ek *= q1; }
     let rx = X[0], rz = Z[0];
     if (run > 0.001) { const a = 0.85 * run; rx = mix(rx, this.bx + this.ux / w, a); rz = mix(rz, this.bz + this.uz / w, a); }
     if (this.first) { this.xix = rx; this.xiz = rz; }
-    // the wish can change at once, the body cannot: a short damped follow
-    const q = 13, ex = rx - this.xix, ez = rz - this.xiz;
-    this.vxi += (q * q * ex - 2 * q * this.vxi) * dt + (this.ux * 0); this.vzi += (q * q * ez - 2 * q * this.vzi) * dt;
-    // feed the steady travel forward so that he does not trail behind his own plan
-    this.xix += this.vxi * dt; this.xiz += this.vzi * dt;
-    const lx = this.xix + this.vxi * 2 / q, lz = this.xiz + this.vzi * 2 / q;
+    // the wish can change at once, the body cannot: he can only press harder with the heel, the toe or the edge of the foot he stands on.
+    // What that cannot do has to wait for the next foot: the plan moves along with him.
+    const ex = this.xix - rx, ez = this.xiz - rz, sn = Math.sin(this.th), cs = Math.cos(this.th), ef = (ex * sn + ez * cs) * h.press, el = (ex * cs - ez * sn) * h.press, two = this.f[0].down && this.f[1].down ? 1 : 0;
+    this.both = mix(this.both ?? 1, two, 1 - Math.exp(-dt / 0.04)); const rf = h.reachF * (this.s.vigour ?? 1), rl = mix(h.reachS, h.reachS2, this.both), pf = rf * Math.tanh(ef / rf), pl = rl * Math.tanh(el / rl), of = (ef - pf) / h.press, ol = (el - pl) / h.press;
+    const nl = (1 - Math.max(this.f[0].ph, this.f[1].ph)) * T, ga = (1 - run) * (1 - Math.exp(-dt * h.follow * Math.exp(w * Math.min(nl, 0.4) * 0.5))); if (this.walking) { this.bx += (of * sn + ol * cs) * ga; this.bz += (of * cs - ol * sn) * ga; }
+    const ax = w * (this.xix - p0x - pf * sn - pl * cs), az = w * (this.xiz - p0z - pf * cs + pl * sn);
+    // running: carried from flight to flight, a short damped follow
+    const q = 13, bx = this.vxi - (q * q * ex + 2 * q * this.vxi) * dt, bz = this.vzi - (q * q * ez + 2 * q * this.vzi) * dt;
+    this.vxi = mix(ax, bx, run); this.vzi = mix(az, bz, run); this.xix += this.vxi * dt; this.xiz += this.vzi * dt;
+    const lx = this.xix + this.vxi * 2 / q * run, lz = this.xiz + this.vzi * 2 / q * run;
     const ocx = this.cvx, ocz = this.cvz; this.cvx = w * (lx - this.cx); this.cvz = w * (lz - this.cz);
     this.cx += this.cvx * dt; this.cz += this.cvz * dt;
     this.cax = this.first ? 0 : (this.cvx - ocx) / dt; this.caz = this.first ? 0 : (this.cvz - ocz) / dt;
