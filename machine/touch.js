@@ -5,6 +5,7 @@ import { at, jp, jq, headAt, root, move, spot, HAND, fwd, left, handAt, gauss, J
 import { SPOTS, handPoint, handTurn } from './room.js';
 import { Bender, N } from './bend.js';
 import { legLength } from './body.js';
+const UP = [0, 1, 0];
 
 // which spot of the other is meant: sg +1 his left, -1 his right, 0 the middle
 export const isMid = name => !!SPOTS[name].mid;
@@ -53,3 +54,5 @@ export function answer(tr, S, o) { const { on, off, will, force, rnd } = o, k = 
   const amp = (will > 0 ? .007 + .021 * will : -.01 - .032 * -will) * (o.much ?? 1) * k; if (Math.abs(amp) > .003) knock(tr, S, { t: Math.max(0, Math.min(tr.T - 1, on + 20)), j: o.j, l: o.l, dir: mul(o.n, Math.sign(amp)), amp: Math.abs(amp), wave: t => smooth((t - from) / rise) * slow(t) * (1 - smooth((t - back) / 54)) }); return tr; }
 // the way two points go when each gives way a little: share w of the second one, calmed
 export function between(pa, pb, T, w, sig = 4) { const a = new Float64Array(T * 3); for (let i = 0; i < T; i++) a.set(mix(pa(i), pb(i), w), 3 * i); const g = gauss(a, T, 3, sig); return i => { i = clamp(Math.round(i), 0, T - 1); return [g[3 * i], g[3 * i + 1], g[3 * i + 2]]; }; }
+// the other hand of somebody seated comes to rest on its own thigh and props the trunk that leans out; one that lies near there already stays where it is
+export function lapHand(tr, P, s, from, rnd) { const k = P.k, up = s ? J.RightUpLeg : J.LeftUpLeg, kn = s ? J.RightLeg : J.LeftLeg, i0 = clamp(Math.round(from), 0, tr.T - 1), a = jp(tr, i0, up), b = jp(tr, i0, kn), h = jp(tr, i0, HAND[s]), d = sub(b, a), n = dot(d, d), at0 = clamp(dot(sub(h, a), d) / n, 0, 1), near = Math.hypot(...sub(h, mix(a, b, at0))) < .2 * k, u = near ? clamp(at0, .35, .85) : .5 + .3 * rnd(), out = (rnd() - .35) * .03, inw = .25 + .5 * rnd(), l = handPoint('palm', s, k), sg = s ? -1 : 1; return { side: s, t0: from + 34 + 8 * rnd(), t1: tr.T + 40, a: from - 4, b: tr.T + 90, l, sq: 1.2, s: .02, ease: 30, goal: i => { const a = jp(tr, i, up), b = jp(tr, i, kn), y = headAt(tr, i), f = norm(sub(b, a)), o = mul(left(y), sg), top = norm(sub(UP, mul(f, dot(UP, f)))); return { p: add(add(mix(a, b, u), mul(top, (u < .5 ? .07 : .062) * k)), mul(o, out)), q: handTurn(s, norm(add(f, mul(o, -inw))), norm(add(top, mul(o, .25)))) }; } }; }

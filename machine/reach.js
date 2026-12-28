@@ -2,7 +2,7 @@
 import { NP, J } from './skel.js';
 import { REACH, LEAVE, STAND, SIT, STEP } from './book.js';
 import { walkIn } from './duo.js';
-import { seq, calmed, calm, F60, handAt, headAt, root, trim, sitting, graft } from './make.js';
+import { seq, calmed, calm, F60, handAt, headAt, root, trim, sitting, graft, nudge } from './make.js';
 import { legLength } from './body.js';
 import { handPoint } from './room.js';
 import { clamp, qmul, qinv, qslerp, smooth } from './math.js';
@@ -14,7 +14,8 @@ export function chooseReach(lib, P, { h, both = false, side = 1, rnd = Math.rand
 /* o: { h, both, side, hold (s), linger (s the body stays after the hand let go), pre, post, seated, step, leave: 'stay' | 'back' | 'turn', src, speed } -> { tr, set, on, off, home } in pictures */
 export function reach(lib, P, o) {
   const rnd = o.rnd || Math.random, hold = o.hold ?? .3, pre = o.pre ?? .5, post = o.post ?? .8, side = o.both ? 1 : o.side ?? P.side;
-  if (o.seated) { const set = pre, on = set + (o.go ?? .75), off = on + hold, home = off + (o.back ?? .8), n = home + post, tr = sitting(lib, P, n, rnd, P.seat); return { tr, set: F60(set), on: F60(on), off: F60(off), home: F60(home), seated: true }; }
+  if (o.seated) { const set = pre, on = set + (o.go ?? .75), off = on + hold, home = off + (o.back ?? .8), n = home + post, tr = sitting(lib, P, n, rnd, P.seat), low = clamp((.66 - (o.h ?? .7)) / .5, 0, 1), much = (.05 + .24 * low) * (.75 + .5 * rnd()), roll = (o.both ? 0 : side ? 1 : -1) * (.02 + .05 * rnd()), early = .22 + .12 * rnd(), rest = .1 + .3 * rnd(); // seat and trunk go first, towards the thing, and come back last
+    nudge(tr, i => { const s = i / 60, w = smooth((s - set + early) / (on - set + .75 * early)) * (1 - (1 - rest) * smooth((s - off - .05) / (home - off + .3))); return w > 0 ? { x: -.12 * roll * w, y: -.006 * w, z: (.012 + .02 * low) * P.k * w, lean: much * w, roll: roll * w, arms: .7 } : null; }); return { tr, set: F60(set), on: F60(on), off: F60(off), home: F60(home), seated: true }; }
   const { e, i: index } = chooseReach(lib, P, { ...o, side, rnd }), one = !o.both, turned = x => one && x.hands !== 'B' ? (x.hands === 'R') !== (side === 1) : null, coin = rnd() < .5, mirror = turned(e) ?? o.mirror ?? coin, sp = (o.speed || 1) * (.94 + .13 * rnd()); let more = 0;
   // the time at the thing is stretched or shortened to what is asked; a slow stretch still breathes
   const L = []; const base = { src: e.src, mirror }; let W;
