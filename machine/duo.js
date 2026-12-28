@@ -25,7 +25,6 @@ export const DUO = {
     { id: '22_02', by: 'b', hand: 1, of: 1, parts: [[0, 3.9]], set: .15, set2: .2, on: .72, up: 1.45, off: 2.75, home: 3.3, home2: 3.3 }],
   hold: [
     { id: '22_04', by: 'b', hand: 1, of: 0, parts: [[0, 4.3]], set: .1, on: .9, off: 4.4, spot: 'shoulder' },
-    { id: '22_07', by: 'a', hand: 1, of: 0, parts: [[0, 2.5]], set: -.5, on: .1, off: 9, spot: 'shoulder' },
     { id: '22_05', by: 'a', hands: 2, of: 0, parts: [[0, 4.35]], set: -.3, on: .55, off: 4.12, home: 4.6, spot: 'shoulder' },
     { id: '22_06', by: 'b', hands: 2, of: 0, parts: [[0, 4.18]], set: -.3, on: .68, off: 3.92, home: 4.4, spot: 'shoulder' }] };
 // -> { ta, tb, at(s): seconds of the recording -> picture, y: from the one who acts to the other }

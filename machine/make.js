@@ -6,7 +6,7 @@ import { piece, chain, movePiece, unlike, footWay } from './track.js';
 import { form, HAND, gauss } from './form.js';
 import { Bender, N, closeLimb } from './bend.js';
 import { fingers, eyes, SHAPE } from './hands.js';
-import { REACH, STAND, SIT, STEP } from './book.js';
+import { REACH, STAND, SIT, STEP, GROUND } from './book.js';
 import { SPOTS, handPoint, handTurn } from './room.js';
 
 export const F60 = s => Math.round(s * 60);
@@ -69,6 +69,11 @@ export const pathAt = (path, t) => { t = clamp(Math.round(t), 0, path.length / 7
 // ---- a hand that goes from one place to the next without coming home: parts [{ t, goal, over }], each begun at t and reached after 'over' pictures
 export const glide = parts => { const at = (n, i) => { const P = parts[n]; if (n === 0 || i >= P.t + P.over) return P.goal(i); const u = minjerk((i - P.t) / P.over), a = at(n - 1, Math.min(i, P.t)), b = P.goal(i); return { p: mix(a.p, b.p, u), q: a.q && b.q ? qslerp(a.q, b.q, u) : b.q || a.q }; }; return i => { let n = 0; while (n + 1 < parts.length && parts[n + 1].t <= i) n++; return at(n, i); }; };
 
+// ---- somebody sits for n seconds on a seat of height H, or on the ground
+export function sitting(lib, P, n, rnd, H = .46) { const [src, a, b] = [['18_12a', 2.9, 10.0], ['13_04', 13.2, 17.8], ['13_04', 4.8, 7.6]][Math.floor(rnd() * 3)], tr = seq(lib, P.off, [{ src, from: a, to: b, mirror: rnd() < .5, loop: n, start: rnd() * (b - a) * 2 }], 0); let m = 0; for (let t = 0; t < tr.T; t++) m += tr.pose[t * NP + 1] / tr.T; for (let t = 0; t < tr.T; t++) tr.pose[t * NP + 1] += H + .095 * P.k - m; return tr; }
+export function onGround(lib, P, n, rnd) { const [src, a, b] = GROUND.sit[0]; return seq(lib, P.off, [{ src, from: a, to: b, mirror: rnd() < .5, loop: n, start: rnd() * (b - a) * 2 }], 0); }
+// the seat of a recording is made lower or higher: what the hips lack to standing grows alike, the legs follow
+export function lowerSeat(tr, P, h) { const ys = []; for (let i = 0; i < tr.T; i++) ys.push(tr.pose[i * NP + 1]); const hi = Math.max(...ys) - .008, lo = [...ys].sort((a, b) => a - b)[Math.floor(tr.T * .05)], want = h + .095 * P.k, f = (hi - want) / (hi - lo); for (let i = 0; i < tr.T; i++) if (ys[i] < hi) tr.pose[i * NP + 1] = hi - (hi - ys[i]) * f; tr._F = null; return tr; }
 // ---- where somebody looks: [{ t, to(t) -> point, w }]; the eyes go first, the head follows in form()
 export const gaze = list => { const L = [...list].sort((a, b) => a.t - b.t); return t => { let g = L[0]; for (const x of L) if (x.t <= t) g = x; return g && g.to ? { p: g.to(t), w: t < L[0].t ? 0 : g.w ?? .6 } : { p: [0, 0, 0], w: 0 }; }; };
 export function finish(lib, p, m, look, fl, fr, seed) { const F = J3(m); return { off: p.off, girth: p.girth, pose: Float32Array.from(m.pose), fingers: fingers(m.T, fl, fr, seed), eyes: eyes(m.T, t => ({ P: F.P.subarray(t * 69, t * 69 + 69), Q: F.Q.subarray(t * 92, t * 92 + 92) }), look ? t => { const g = look(t + 5); return g && g.w ? g.p : null; } : null, seed + 7) }; }

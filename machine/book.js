@@ -1,4 +1,5 @@
-// The phrase book: which stretches of which recordings show what. Times in seconds of the recording.
+// The phrase book: which stretches of which recordings show what. Times in seconds of the recording as it lies in ref/;
+// ten groups run at double speed there: at the end of this file their times are doubled, as clips.js stretches them.
 //   from..to  the stretch;  set  the hand sets out;  on  it is there;  off  it leaves;  home  it is back.  hands: L, R or B (both), as recorded; everything can be mirrored.
 export const REACH = [
   // forward at chest height, standing, out and back in one go
@@ -17,12 +18,14 @@ export const REACH = [
   { src: '15_07', hands: 'B', from: 13.75, set: 14.1, on: 15.15, off: 15.35, home: 16.2, to: 16.55, toes: 1 },
   { src: '15_07', hands: 'B', from: 16.15, set: 16.5, on: 17.5, off: 17.75, home: 18.55, to: 19.1, toes: 1 },
   // out only, and the hands stay there until 'end': a way back is taken from LEAVE. Feet where they are:
-  { src: '79_76', hands: 'B', from: .2, set: .68, on: 1.1, end: 2.3, up: 1 },
+  { src: '79_76', hands: 'B', from: .2, set: .68, on: 1.1, end: 2.3, up: 1, stays: 9.2 },
   { src: '33_01b', hands: 'B', from: 2.0, set: 2.3, on: 2.66, end: 2.72, up: 1 },
   { src: '33_01b', hands: 'B', from: 15.85, set: 16.12, on: 16.44, end: 16.5, up: 1 },
-  { src: '80_01', hands: 'B', from: .25, set: .72, on: 1.22, end: 1.36, up: 1 },
-  { src: '79_36', hands: 'R', from: .3, set: .95, on: 1.5, end: 1.56, up: 1 },
-  { src: '80_25', hands: 'L', from: .9, set: 1.62, on: 2.17, end: 2.4, up: 1 },
+  { src: '80_01', hands: 'B', from: .25, set: .72, on: 1.22, end: 1.36, up: 1, stays: 6.15 },
+  { src: '79_20', hands: 'B', from: .6, set: .95, on: 1.38, end: 1.6, up: 1, stays: 5.3 },
+  { src: '81_10', hands: 'B', from: .9, set: 1.62, on: 2.3, end: 2.9, up: 1, step: 1, stays: 12.62 },
+  { src: '79_36', hands: 'R', from: .3, set: .95, on: 1.5, end: 1.56, up: 1, stays: 3.56 },
+  { src: '80_25', hands: 'L', from: .9, set: 1.62, on: 2.17, end: 2.4, up: 1, stays: 7.7 },
   // and with a step or some steps in
   { src: '62_19', hands: 'B', from: 0, set: 1.0, on: 1.6, end: 2.1, step: 1, up: 1 },
   { src: '62_10', hands: 'B', from: 0, set: .78, on: 1.5, end: 2.6, step: 1 },
@@ -56,3 +59,33 @@ export const STEP = {
   left: [{ src: '56_03', from: 4.38, to: 5.25, m: .2 }, { src: '56_04', from: 8.0, to: 8.95, m: .31 }], right: [{ src: '13_20', from: 11.72, to: 12.5, m: -.19 }, { src: '56_06', from: 15.8, to: 16.95, m: -.29 }] };
 // sitting down and getting up. seat: height of the hip joint when seated over that when standing
 export const SEAT = { down: [{ src: '75_18', from: 0, to: 1.35, on: .68 }, { src: '113_15', from: 0.3, to: 4.3, on: 2.45, walk: 1 }, { src: '143_18', from: .2, to: 2.2, on: 1.45 }, { src: '143_18', from: 3.0, to: 4.75, on: 4.1 }], up: [{ src: '75_18', from: 1.05, to: 2.5, off: 1.55 }, { src: '111_09', from: .4, to: 6.5, off: 3.0 }, { src: '113_15', from: 3.0, to: 7.9, off: 4.7 }, { src: '143_18', from: 1.9, to: 3.3, off: 2.42 }, { src: '143_18', from: 4.3, to: 6.2, off: 5.0 }] };
+// blows: from rest or from a raised guard; on: the hand is as far as it goes. home: the way back, taken from another blow where the recorded one goes on striking
+export const BLOW = [
+  { src: '79_08', hands: 'R', from: .75, set: 1.05, on: 1.35, cut: 1.37, up: 1.3, back: { src: '79_08', from: 2.64, home: 3.15, to: 3.6 } },
+  { src: '79_08', hands: 'R', from: 2.28, set: 2.38, on: 2.6, cut: 3.55, home: 3.1, up: 1.3, hook: 1, hard: 1 },
+  { src: '80_10', hands: 'R', from: .7, set: .98, on: 1.21, cut: 1.24, up: 1.34, back: { src: '79_08', from: 2.64, home: 3.15, to: 3.6 } },
+  { src: '143_23', hands: 'L', from: .1, set: .33, on: .535, cut: .98, home: .8, guard: 1 },
+  { src: '143_23', hands: 'R', from: .8, set: .985, on: 1.165, cut: 1.6, home: 1.42, guard: 1, hard: 1 },
+  { src: '144_20', hands: 'R', from: 1.05, set: 1.42, on: 1.67, cut: 2.05, home: 1.92, guard: 1 },
+  { src: '144_20', hands: 'R', from: 2.3, set: 2.42, on: 2.68, cut: 3.05, home: 2.95, guard: 1, hard: 1 },
+  { src: '144_20', hands: 'R', from: 3.8, set: 4.0, on: 4.27, cut: 4.62, home: 4.53, guard: 1 },
+  { src: '144_20', hands: 'R', from: 4.35, set: 4.53, on: 4.82, cut: 5.18, home: 5.1, guard: 1, hard: 1 },
+  { src: '144_20', hands: 'R', from: 5.5, set: 5.67, on: 5.95, cut: 6.32, home: 6.22, guard: 1, hard: 1 },
+  { src: '144_20', hands: 'R', from: 6.05, set: 6.25, on: 6.52, cut: 6.9, home: 6.8, guard: 1 },
+  { src: '144_20', hands: 'R', from: 8.2, set: 8.4, on: 8.72, cut: 9.02, home: 8.95, guard: 1 },
+  { src: '144_20', hands: 'R', from: 11.3, set: 11.52, on: 11.75, cut: 12.1, home: 12.03, guard: 1 },
+  { src: '13_17', hands: 'R', from: 1.35, set: 1.72, on: 1.99, cut: 2.75, home: 2.35, up: 1.35, guard: 1, hard: 1, lunge: 1 } ];
+// both hands go to somebody's body with a step
+export const SHOVE = [{ src: '22_05a', hands: 'B', from: 0, set: .02, on: .52, cut: .62 }, { src: '22_06b', hands: 'B', from: 0, set: .12, on: .68, cut: .8 }, { src: '81_10', hands: 'B', from: 1.1, set: 1.62, on: 2.28, cut: 2.6 }, { src: '80_01', hands: 'B', from: .25, set: .72, on: 1.22, cut: 1.36, still: 1 }];
+// how somebody answers who is struck, shoved or frightened. hit: the moment it comes
+export const HIT = {
+  shove: [{ src: '143_20', from: 2.0, hit: 2.93, to: 3.62, speed: 1.45 }, { src: '62_18', from: 3.0, hit: 3.66, to: 4.72, speed: 1.9 }, { src: '62_03', from: 0, hit: .12, to: 1.25, speed: 1.8 }],
+  strong: [{ src: '143_20', from: 2.0, hit: 2.93, to: 3.62, speed: 1.45 }, { src: '20_13b', from: 3.55, hit: 4.06, to: 5.3 }],
+  belly: [{ src: '33_02a', from: .5, hit: .55, to: 1.05, speed: 1.3 }],
+  on: [{ src: '62_10', from: .3, hit: .42, to: 1.55, speed: 1.8 }, { src: '62_19', from: .5, hit: .66, to: 1.62, speed: 1.8 }, { src: '62_07', from: .5, hit: .72, to: 1.95, speed: 1.9 }] };
+// on the ground: sitting there, and up from it
+export const GROUND = { sit: [['82_05', .2, 12.0]], up: [{ src: '140_08', from: 2.45, off: 4.25, stand: 5.3, to: 5.95 }] };
+
+const DOUBLE = new Set(['33', '62', '75', '77', '79', '80', '115', '139', '141', '143']), TIMES = ['from', 'to', 'set', 'on', 'off', 'home', 'end', 'stays', 'cut', 'hit', 'stand'];
+const stretch = e => { if (Array.isArray(e)) { if (typeof e[0] === 'string') { if (DOUBLE.has(e[0].split('_')[0])) { e[1] *= 2; e[2] *= 2; } } else e.forEach(stretch); return; } if (e.src) { if (DOUBLE.has(e.src.split('_')[0])) for (const k of TIMES) if (e[k] !== undefined) e[k] *= 2; if (e.back) stretch(e.back); return; } Object.values(e).forEach(stretch); };
+[REACH, LEAVE, STAND, SIT, STEP, SEAT, BLOW, SHOVE, HIT, GROUND].forEach(stretch);

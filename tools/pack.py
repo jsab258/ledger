@@ -4,6 +4,7 @@ What is repaired on the way, for every recording alike:
  - the bend of the wrist lies in 'FingerBase' and carries a constant slant per person (how the markers sat): taken out per person.
  - standing shoes lay tilted 10 to 20 degrees on their outer edge (the leg's slant in the resting pose of the conversion): laid flat per person; the ball of the foot stays where it was.
  - the floor: each recording is set down so that standing feet stand on it.
+ - ten groups run at double speed: marked, and stretched when read.
 """
 import sys, os, json, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H, '..'); sys.path.insert(0, os.path.join(R, 'ref'))
@@ -12,6 +13,8 @@ J = ['Hips','LeftUpLeg','LeftLeg','LeftFoot','LeftToeBase','RightUpLeg','RightLe
      'LeftShoulder','LeftArm','LeftForeArm','LeftHand','RightShoulder','RightArm','RightForeArm','RightHand']
 PAR = [-1,0,1,2,3,0,5,6,7,0,9,10,11,12,13,11,15,16,17,11,19,20,21]
 LOST = 0.354
+# these groups were filmed at 60 a second and labelled 120: they run at double speed in ref/. Shown by the law that the ground pushes only where a foot stands (tools/tempo.mjs). Put right when read (machine/clips.js).
+DOUBLE = {'33','62','75','77','79','80','115','139','141','143'}
 def qmul(a,b):
     ax,ay,az,aw=np.moveaxis(a,-1,0); bx,by,bz,bw=np.moveaxis(b,-1,0)
     return np.stack([aw*bx+ax*bw+ay*bz-az*by, aw*by-ax*bz+ay*bw+az*bx, aw*bz+ax*by-ay*bx+az*bw, aw*bw-ax*bx-ay*by-az*bz],-1)
@@ -70,7 +73,7 @@ for c,s,w,x in items:
     P=x['pos']; hs=np.concatenate([P[planted(x,sd)&(P[:,n.index(sd+'Foot'),1]<.2),n.index(sd+'ToeBase'),1] for sd in ('Left','Right')]); toes=[n.index(t) for t in ('LeftToeBase','RightToeBase','LeftToeBase_End','RightToeBase_End')]
     low=P[:,toes,1].min(1); shift=0.015-np.percentile(low,12)
     if abs(shift)>0.09: shift=0.015-np.percentile(low,1)
-    out.append(dict(id=c,s=s,what=w,T=T,off=[[round(float(v),5) for v in o] for o in O],at=at,shift=round(float(shift),4),pair=bool(s)))
+    out.append(dict(id=c,s=s,what=w,T=T,**({'slow':2} if c.split('_')[0] in DOUBLE else {}),off=[[round(float(v),5) for v in o] for o in O],at=at,shift=round(float(shift),4),pair=bool(s)))
     if len(hs)>10: shift=0.02-np.percentile(hs,30)
     root=x['root'].astype(np.float32)+np.array([0,shift,0],np.float32)
     b=root.astype('<f4').tobytes()+np.round(Q*32767).astype('<i2').tobytes(); blobs.append(b); at+=len(b)

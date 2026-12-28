@@ -12,6 +12,9 @@ export function piece(C, off, p) {
   let pl = plantsOf(m).map(L => L.filter(q => q.b >= from && q.a < to).map(q => ({ a: Math.max(0, q.a - from), b: Math.min(to - 1, q.b) - from, x: q.x, z: q.z, yaw: q.yaw, cutA: q.a < from, cutB: q.b >= to })));
   if (p.mirror) pl = [pl[1], pl[0]].map(L => L.map(q => ({ ...q, x: -q.x, yaw: -q.yaw }))); pl = pl.map(L => L.map(q => ({ ...q, x: a[0] + (q.x - a[0]) * k, z: a[1] + (q.z - a[1]) * k })));
   if (p.speed && p.speed !== 1) { const n = Math.max(2, Math.round(s.T / p.speed)), P2 = new Float64Array(n * NP); for (let t = 0; t < n; t++) { const u = Math.min(s.T - 1.0001, t * (s.T - 1) / (n - 1)), i = Math.floor(u), f = u - i; mixPose(s.pose, i * NP, s.pose, (i + 1) * NP, f, P2, t * NP); } const g = (n - 1) / (s.T - 1); s.pose = P2; s.T = n; pl = pl.map(L => L.map(q => ({ ...q, a: Math.round(q.a * g), b: Math.round(q.b * g) }))); }
+  // a calm stretch gone through to and fro for as long as it takes (somebody sitting or standing about): from, there and back, soft at the turns
+  if (p.loop) { const n = Math.round(p.loop * 60), L = s.T - 1.001, W = new Float64Array(n + 60), o0 = (p.start || 0) * 60; for (let t = 0; t < n + 60; t++) { const x = (o0 + t - 30) / L, m = ((x % 2) + 2) % 2; W[t] = L * (m < 1 ? m : 2 - m); } const us = new Float64Array(n); for (let t = 0; t < n; t++) { let a = 0, g = 0; for (let d = -30; d <= 30; d++) { const w = Math.exp(-d * d / 200); a += W[t + 30 + d] * w; g += w; } us[t] = Math.min(L, a / g); }
+    const P2 = new Float64Array(n * NP), T0 = s.T; for (let t = 0; t < n; t++) { const i = Math.floor(us[t]); mixPose(s.pose, i * NP, s.pose, Math.min(T0 - 1, i + 1) * NP, us[t] - i, P2, t * NP); } pl = pl.map(L => { const O = []; let c = null; for (let t = 0; t < n; t++) { const q = L.find(q => us[t] >= q.a && us[t] <= q.b); if (q && c && c.q === q) c.o.b = t; else if (q) { c = { q, o: { a: t, b: t, x: q.x, z: q.z, yaw: q.yaw } }; O.push(c.o); } else c = null; } return O; }); s.pose = P2; s.T = n; }
   s.plants = pl; s.still = p.still; return s;
 }
 export function mixPose(A, a, B, b, f, O, o) { for (let k = 0; k < 3; k++) O[o + k] = A[a + k] + (B[b + k] - A[a + k]) * f; for (let j = 0; j < NJ; j++) { const i = 3 + 4 * j; let d = 0; for (let k = 0; k < 4; k++) d += A[a + i + k] * B[b + i + k]; const s = d < 0 ? -1 : 1; let l = 0; for (let k = 0; k < 4; k++) { const x = A[a + i + k] * (1 - f) + s * f * B[b + i + k]; O[o + i + k] = x; l += x * x; } l = 1 / Math.sqrt(l); for (let k = 0; k < 4; k++) O[o + i + k] *= l; } }
@@ -50,6 +53,8 @@ export function chain(pieces, main = 0, blends = []) {
   return { off, T, pose, plants: pl, at, steps };
 }
 const clampV = (x, m) => clamp(x, -m, m);
+// the way of a body is led elsewhere: e(t) -> [x, z] metres. Each foot that stands gets one shift for the whole time it stands, the body goes along evenly
+export function lead(tr, e) { const E = new Float64Array(tr.T * 2); for (let t = 0; t < tr.T; t++) E.set(e(t), 2 * t); for (const L of tr.plants) for (const p of L) { let x = 0, z = 0, n = 0; for (let t = Math.max(0, p.a); t <= Math.min(tr.T - 1, p.b); t++) { x += E[2 * t]; z += E[2 * t + 1]; n++; } if (n) { p.x += x / n; p.z += z / n; } } for (let t = 0; t < tr.T; t++) { tr.pose[t * NP] += E[2 * t]; tr.pose[t * NP + 2] += E[2 * t + 1]; } tr._F = null; return tr; }
 // where each foot has to be, picture by picture: ankle place and turn of the shoe
 export function footWay(tr) {
   const { off, T, pose } = tr, F = joints(tr), k = legLength(off) / .88, res = [];
@@ -63,6 +68,8 @@ export function footWay(tr) {
     const P = new Float64Array(T * 3), Q = new Float64Array(T * 4), sm = smoothRun(R, 4); for (let t = 0; t < T; t++) { let q = qmul(qexp(sm[t]), bq(t)); const p = bp(t); // toes never point higher than in a long stride, and the heel never goes through the floor
       const yq = yawq(heading(q)), l = qlog(qmul(qinv(yq), q)); if (l[0] < -.42) q = qmul(yq, qexp([-.42 - .25 * Math.tanh((-l[0] - .42) / .25), l[1], l[2]]));
       const v = qrot(q, toe); let y = Math.max(p[1] + cy[t], BALL * k * .9, ANKLE * k * .92 + v[1]); P[3 * t] = p[0] + cx[t] - v[0]; P[3 * t + 1] = y - v[1]; P[3 * t + 2] = p[2] + cz[t] - v[2]; putq(Q, 4 * t, q); }
+    // the suit trembles by millimetres; a standing foot does not (and a straight knee makes much of little)
+    { let a = -1; for (let t = 0; t <= T; t++) { if (t < T && on[t]) { if (a < 0) a = t; continue; } if (a < 0) continue; const z = t - 1, P0 = P.slice(3 * a, 3 * z + 3), Q0 = Q.slice(4 * a, 4 * z + 4), n = z - a + 1; for (let i = 0; i < n; i++) { const w = Math.min(i, n - 1 - i, 8); if (!w) continue; const p = [0, 0, 0], q = [0, 0, 0, 0]; let s = 0; const c = getq(Q0, 4 * i); for (let d = -w; d <= w; d++) { const g = Math.exp(-d * d / (.32 * (w + 1) * (w + 1))), u = i + d; for (let k = 0; k < 3; k++) p[k] += P0[3 * u + k] * g; let dt = 0; for (let k = 0; k < 4; k++) dt += c[k] * Q0[4 * u + k]; const sg = dt < 0 ? -g : g; for (let k = 0; k < 4; k++) q[k] += Q0[4 * u + k] * sg; s += g; } const l = Math.hypot(...q); for (let k = 0; k < 3; k++) P[3 * (a + i) + k] = p[k] / s; for (let k = 0; k < 4; k++) Q[4 * (a + i) + k] = q[k] / l; } a = -1; } }
     res.push({ P, Q, on, shift: t => [cx[t], cz[t]], j: f, ball: b, toe }); });
   return { F, feet: res };
 }
