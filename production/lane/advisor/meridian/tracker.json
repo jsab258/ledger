@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-28T07:31+01:00",
+ "updated": "2026-12-28T08:17+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -43,13 +43,13 @@
    "id": "move",
    "q": "Do people move and use their hands naturally?",
    "state": "half",
-   "answer": "Two people can hand over money, push a watch across, hold a sleeve and sit down, as a first draft. Walking comes from today on."
+   "answer": "Not yet. Two people whose hands meet, but whose bodies stay stiff: you found it not convincing. Real recordings of two people are found. Walking comes from today on."
   },
   {
    "id": "speak",
    "q": "Do people speak like people, without a wait?",
    "state": "half",
-   "answer": "They answer live what you type. Open: more life in the voice, a shorter wait, and lips that move."
+   "answer": "They answer live what you type. But all voices are too flat for you. From today: Ron first. Also open: a shorter wait, and lips that move."
   },
   {
    "id": "places",
@@ -74,6 +74,11 @@
   {
    "at": "2026-12-28T13:10",
    "what": "A new week begins on your main account"
+  },
+  {
+   "at": "2026-12-28T19:00",
+   "what": "Your PC is yours until 22:30",
+   "you": true
   },
   {
    "at": "2026-12-30",
@@ -103,14 +108,15 @@
  "jobs": [
   {
    "where": "mac",
-   "state": "running",
+   "state": "paused",
    "steps": [],
    "name": "The town, second round",
    "what": "Fewer and bigger crimes, a law that finishes, a story for an honest Frank, somebody to lose, endings that depend on how he was played.",
    "fit": "Mends what its own report calls dull, before anybody writes the lines.",
    "at": "2026-12-27T12:55",
    "news": "17:51: four of five changes stand. The fifth, answers that count, is next.",
-   "q": "game"
+   "q": "game",
+   "wait": "you start it again on Tuesday afternoon"
   },
   {
    "where": "cloud",
@@ -217,23 +223,23 @@
    "state": "waiting",
    "steps": [],
    "name": "Live voices",
-   "what": "First the best voice your PC can make, then fast. A two minute page for your ear every evening.",
+   "what": "First the best voice your PC can make, then fast. A two minute page for your ear, the first one this evening.",
    "wait": "until Friday evening",
    "fit": "Runs beside the others, because it needs no game window.",
    "q": "speak",
-   "start": "2026-12-28T13:10"
+   "start": "2026-12-28T13:10",
+   "news": "You, on the 24 lines: all pretty flat, and Ron's boss sounds like any other word. So it starts with Ron alone, before the other three."
   },
   {
    "where": "pc",
-   "state": "running",
+   "state": "stopped",
    "steps": [],
    "name": "Hands that give and take",
    "what": "Two people hand something over so that nobody laughs.",
    "fit": "The hardest one, so it comes early.",
-   "wait": "until Monday noon, then on from 18:00",
    "q": "move",
-   "at": "2026-12-28T02:00",
-   "news": "All four movements stand, for two pairs: money handed over, a watch pushed across the table, held by the sleeve, sitting down. Fresh judges look at them now."
+   "at": "2026-12-28T08:16",
+   "news": "You: not convincing at all. The hands meet, but only the arms work, the rest of the body stands still. The way it makes two hands meet exactly is kept for the next try."
   },
   {
    "where": "pc",
@@ -1588,10 +1594,8 @@
  ],
  "needs": [
   {
-   "text": "Ron, Constable Haigh, Ada and Peart, 24 lines, each three ways. Best before Monday 13:10, because the live voices start then.",
-   "url": "https://claude.ai/artifact/LzxQdwAjLTtnJMt8zjDcqD",
-   "link_text": "Open the voices",
-   "title": "Listen to the voices"
+   "title": "Two people: one long run for the hands?",
+   "text": "Start from real recordings of two people instead of calculating them. Watch the film in our chat (two-real-people-28-dec), then say yes or no there. It would run this afternoon, beside the walking."
   }
  ],
  "play": {
