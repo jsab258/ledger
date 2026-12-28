@@ -23,11 +23,11 @@ export const HOW = {
   // wish to path
   tauU: 0.28, jerkTau: 0.07, accWalk: 2.4, accRun: 4.2, turnW: 4.6, turnMax: 3.7,
   // feet
-  width: 0.090, toeOut: 7, copBack: -0.030, copFront: 0.150, copOut: 0.022, flatT: 0.115,
+  width: 0.090, toeOut: 7, copBack: -0.030, copFront: 0.150, copOut: 0.022, flatT: 0.125, dropPow: 1.7,
   kneeHoldD: 5, kneeOffD: 39, kneeOffP: 0.40, kneeOffPow: 1.7, toeMaxD: 42,
   kneeSwingD: 61, kneeSwingRunD: 104, bumpA: 2.0, bumpB: 3.6, dorsiD: 1.5, dorsiEnd: 0.50, dorsiV: 0.35, land: 0.62, whipD: 7, heelInD: 3,
   // height
-  kneeApexD: 9.5, kneeLandD: 7, apex: 0.285, up4: 0.10, landR: -0.08, runCrouchD: 28,
+  kneeApexD: 9.5, kneeLandD: 7, apex: 0.268, apexV: 0, up4: 0.10, landR: -0.08, runCrouchD: 28,
   // pelvis
   pYawD: 5.6, pYawV: 0.4, pRollD: 3.6, pPitchD: 0.9, pYawPh: 0.0, pRollPh: 0.08, pRoll3: 0.38, pPitchPh: -0.04,
   // chest
@@ -40,19 +40,21 @@ export const HOW = {
     [size in degrees, moment in degrees of the stride] for beats 1 to 5, at a stroll (1.0 m/s), a brisk walk (1.6) and a run.
     Rounded averages of many people; "own" is how far one person differs from the next: his handwriting, drawn once from his seed. */
 export const BEAT = {
-  pYaw: { slow: [[3.6, 147], 0, [0.35, -155], 0, [0.15, 167]], brisk: [[6.0, 166], 0, [0.85, -116], 0, [0.16, -125]], run: [[4.6, -20], 0, [1.1, -90], 0, 0], own: [1.5, 0.35, 0.5, 0.15, 0.2] },
-  pPit: { slow: [0, [0.45, 40], 0, [0.15, 7], 0], brisk: [0, [0.70, 95], 0, [0.22, 36], 0], run: [0, [1.9, 0], 0, [0.4, 20], 0], own: [0.2, 0.45, 0.1, 0.2, 0.06] },
-  pRol: { slow: [[2.2, -43], 0, [1.0, -163], 0, [0.14, 149]], brisk: [[3.4, -39], 0, [1.6, -135], 0, [0.2, -173]], run: [[3.9, -70], 0, [1.3, -150], 0, [0.2, 0]], own: [1.0, 0.2, 0.45, 0.12, 0.15] },
-  cYaw: { slow: [[3.3, 34], 0, [0.6, -146], 0, [0.12, 156]], brisk: [[3.2, 40], 0, [0.75, -101], 0, [0.12, -164]], run: [[10.5, 20], 0, [0.9, -100], 0, 0], own: [1.2, 0.35, 0.45, 0.13, 0.15] },
-  cPit: { slow: [0, [0.75, 85], 0, [0.16, 57], 0], brisk: [0, [0.85, 94], 0, [0.25, 93], 0], run: [0, [1.8, -120], 0, [0.5, 0], 0], own: [0.25, 0.4, 0.1, 0.17, 0.06] },
-  cRol: { slow: [[1.7, 125], 0, [0.35, 39], 0, [0.04, 56]], brisk: [[2.4, 150], 0, [0.5, 53], 0, [0.05, 0]], run: [[2.6, 120], 0, [0.4, 40], 0, 0], own: [0.8, 0.18, 0.22, 0.1, 0.08] },
-  hYaw: { slow: [[1.2, 0], 0, [0.12, 55], 0, [0.06, 50]], brisk: [[1.5, 36], 0, [0.35, 121], 0, [0.1, 81]], run: [[3.5, 10], 0, [0.4, 0], 0, 0], own: [0.9, 0.35, 0.35, 0.15, 0.1] },
-  hPit: { slow: [0, [0.8, -85], 0, [0.12, 170], 0], brisk: [0, [0.9, -50], 0, [0.32, -168], 0], run: [0, [1.0, 60], 0, [0.4, 0], 0], own: [0.4, 0.6, 0.25, 0.25, 0.15] },
-  hRol: { slow: [[1.1, 97], 0, [0.3, -32], 0, [0.04, -117]], brisk: [[1.5, 149], 0, [0.35, -33], 0, [0.1, -135]], run: [[1.0, 130], 0, [0.3, 0], 0, 0], own: [0.8, 0.25, 0.25, 0.1, 0.1] },
+  pYaw: { slow: [[3.02, 158], 0, [0.6, -141], 0, [0.25, -171]], brisk: [[5.3, 180], 0, [0.96, -96], 0, [0.19, -55]], run: [[4.6, -20], 0, [1.1, -90], 0, 0], own: [1.5, 0.35, 0.5, 0.15, 0.2] },
+  pPit: { slow: [0, [0.47, 32], 0, [0.24, 59], 0], brisk: [0, [0.58, 89], 0, [0.37, 72], 0], run: [0, [1.9, 0], 0, [0.4, 20], 0], own: [0.2, 0.45, 0.1, 0.2, 0.06] },
+  pRol: { slow: [[2.12, -34], 0, [0.9, -137], 0, [0.23, -146]], brisk: [[3.08, -30], 0, [1.78, -107], 0, [0.49, -132]], run: [[3.9, -70], 0, [1.3, -150], 0, [0.2, 0]], own: [1.0, 0.2, 0.45, 0.12, 0.15] },
+  cYaw: { slow: [[2.5, 42], 0, [0.68, -136], 0, [0.12, 105]], brisk: [[2.75, 47], 0, [0.57, -78], 0, [0.15, -48]], run: [[10.5, 20], 0, [0.9, -100], 0, 0], own: [1.2, 0.35, 0.45, 0.13, 0.15] },
+  cPit: { slow: [0, [0.6, 75], 0, [0.09, 34], 0], brisk: [0, [0.44, 89], 0, [0.23, 165], 0], run: [0, [1.8, -120], 0, [0.5, 0], 0], own: [0.25, 0.4, 0.1, 0.17, 0.06] },
+  cRol: { slow: [[1.64, 141], 0, [0.32, 62], 0, [0.04, 129]], brisk: [[2.49, 154], 0, [0.45, 75], 0, [0.08, 139]], run: [[2.6, 120], 0, [0.4, 40], 0, 0], own: [0.8, 0.18, 0.22, 0.1, 0.08] },
+  hYaw: { slow: [[1.97, -4], 0, [0.03, -76], 0, [0.1, 67]], brisk: [[1.44, 38], 0, [0.25, 153], 0, [0.17, 111]], run: [[3.5, 10], 0, [0.4, 0], 0, 0], own: [0.9, 0.35, 0.35, 0.15, 0.1] },
+  hPit: { slow: [0, [0.31, -69], 0, [0.1, -108], 0], brisk: [0, [0.52, 67], 0, [0.22, -150], 0], run: [0, [1.0, 60], 0, [0.4, 0], 0], own: [0.4, 0.6, 0.25, 0.25, 0.15] },
+  hRol: { slow: [[1.54, 158], 0, [0.23, -31], 0, [0.08, -83]], brisk: [[1.6, 167], 0, [0.43, -12], 0, [0.15, -87]], run: [[1.0, 130], 0, [0.3, 0], 0, 0], own: [0.8, 0.25, 0.25, 0.1, 0.1] },
 };
 const DOF = Object.keys(BEAT);
 // springs struck by the heel: pelvis turn, nod, tilt; chest turn, nod, tilt; head nod; the jolt up the spine
 const KW = [30, 33, 32, 24, 26, 25, 29, 52], KZ = [0.34, 0.34, 0.36, 0.33, 0.30, 0.34, 0.33, 0.30];
+// how hard (degrees a second, for a landing of the left foot at an ordinary walk), and in a run
+const BLOW = { side: [1, 0, 1, 1, 0, 1, 0], walk: [25, -4, -28, 28, -20, -10, 10], run: [28, -100, -36, 45, -115, -4, 50] };
 /** the same as pairs (cosine part, sine part), with the person's handwriting added */
 function writeBeats(own, gauss) {
   const o = {}; for (const d of DOF) { const B = BEAT[d], pair = r => { const a = new Float64Array(10); r.forEach((x, i) => { if (x) { a[2 * i] = x[0] * D2R * Math.cos(x[1] * D2R); a[2 * i + 1] = -x[0] * D2R * Math.sin(x[1] * D2R); } }); return a; };
@@ -70,8 +72,8 @@ export class Walker {
     this.w = Math.sqrt(G / (body.standH * 1.04));
     this.beats = writeBeats(sheet.own ?? 1, () => this.gauss());
     // left is not right: small lasting differences between his legs
-    this.odd = [1, -1].map(i => ({ knee: i * 1.2 + 1.1 * this.gauss(), hold: 0.9 * this.gauss(), land: 0.9 * this.gauss(), dorsi: 1.4 * this.gauss(), out: 1.0 * this.gauss(), circ: 0.004 * this.gauss() }));
-    this.noise = new Slow(16, () => this.rnd());
+    const oq = sheet.even ? 0 : sheet.odd ?? 1; this.odd = [1, -1].map(i => ({ knee: oq * (i * 1.2 + 1.1 * this.gauss()), hold: oq * 1.4 * this.gauss(), land: oq * 1.0 * this.gauss(), dorsi: oq * 2.2 * this.gauss(), out: oq * 1.8 * this.gauss(), circ: oq * 0.004 * this.gauss() }));
+    this.noise = new Slow(16, () => this.rnd(), sheet.calm ? 0 : 1);
     this.reset(opt.x || 0, opt.z || 0, opt.yaw || 0);
   }
   rnd() { let t = this.seed = (this.seed + 0x6D2B79F5) >>> 0; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
@@ -304,7 +306,7 @@ export class Walker {
     const legR = k => Math.sqrt(b.thigh * b.thigh + b.shin * b.shin + 2 * b.thigh * b.shin * Math.cos(k * D2R));
     const st = this.f[0].ph < 0.5 ? this.f[0] : this.f[1], nx = st === this.f[0] ? this.f[1] : this.f[0]; // st landed last, nx lands next
     const pst = st.ph;                                         // 0..0.5 since the last landing
-    const ap = h.apex, apexK = h.kneeApexD * (s.kneeSoft ?? 1);
+    const ap = h.apex + h.apexV * clamp(v - 1.3, -0.6, 0.6), apexK = h.kneeApexD * (s.kneeSoft ?? 1);
     const apexOf = g => g + b.ankle + legR(apexK);
     // height at the next landing: the front leg, nearly straight, must reach its footprint
     const reach = (f, tgx, tgz, tg, hs) => {
@@ -371,8 +373,9 @@ export class Walker {
   }
   /** the foot comes down: how hard, on which side */
   strike(f) {
-    const v = Math.min(this.amp, 3.5), g = () => 1 + 0.35 * this.gauss(), k = (0.35 + 0.5 * v) * (this.s.heavy ?? 1), p = this.push, d = D2R;
-p[0] += f.s * 15 * d * k * g(); p[1] -= 17 * d * k * g(); p[2] += f.s * 14 * d * k * g(); p[3] -= f.s * 15 * d * k * g(); p[4] += 17 * d * k * g(); p[5] -= f.s * 9 * d * k * g(); p[6] += 17 * d * k * g(); p[7] += (0.55 + 0.35 * v) * g();
+    const g = () => 1 + 0.35 * (this.s.uneven ?? 1) * this.gauss(), v = Math.min(this.amp, 2), k = (0.35 + 0.5 * v) * (this.s.heavy ?? 1), p = this.push;
+    for (let i = 0; i < 7; i++) p[i] += (BLOW.side[i] ? f.s : 1) * mix(BLOW.walk[i] * k, BLOW.run[i], this.run) * D2R * g();
+    p[7] += mix(0.55 + 0.35 * v, 2.2, this.run) * g();
   }
 
   legs(dt, beta) {
@@ -390,7 +393,7 @@ p[0] += f.s * 15 * d * k * g(); p[1] -= 17 * d * k * g(); p[2] += f.s * 14 * d *
       const f = this.f[i];
       if (f.down) {
         const p = f.ph; let pit = 0;
-        if (f.landed && f.tc < 0.6) { const T = mix(h.flatT * lin(this.amp, 0.8, 1.25, 1.6, 0.95), 0.05, run); pit = f.hs * (1 - sm(f.tc / T)); }
+        if (f.landed && f.tc < 0.6) { const T = mix(h.flatT * lin(this.amp, 0.8, 1.25, 1.6, 0.95), 0.05, run); pit = f.hs * Math.pow(1 - clamp(f.tc / T, 0, 1), h.dropPow); }
         // the knee lets go when the weight leaves the leg; the heel rises by what the leg is then too short
         const H = _h[i], Hx = cx + H[0], Hy = y + H[1], Hz = czz + H[2]; const kh = h.kneeHoldD + this.odd[i].hold; let kd = kh, rise = 0;
         if (f.live && this.walking) { const x = clamp((p - h.kneeOffP) / (beta - h.kneeOffP), 0, 1); kd = kh + (h.kneeOffD - kh) * Math.pow(x, h.kneeOffPow); }
@@ -457,7 +460,7 @@ p[0] += f.s * 15 * d * k * g(); p[1] -= 17 * d * k * g(); p[2] += f.s * 14 * d *
   }
   /** height of the body at the landing of this foot, by the same rule as in trunk() */
   yLand(f) {
-    const ap = this.h.apex, x = (0.5 - ap) * 2, st = this.f[f.s > 0 ? 1 : 0], b = this.b;
+    const ap = this.h.apex + this.h.apexV * clamp(this.amp - 1.3, -0.6, 0.6), x = (0.5 - ap) * 2, st = this.f[f.s > 0 ? 1 : 0], b = this.b;
     if (this.run > 0.5) { return this.y; }
     const pst = st.ph; const y1 = (f.apexFrom ?? this.y) - (f.Az || 0.01) * (1 - Math.cos(TAU * x) + this.h.up4 * (Math.cos(2 * TAU * x) - 1)) + (f.tg - st.g) * sm(x);
     return pst >= ap ? y1 : mix(this.y, y1, sm(pst / ap));
@@ -568,13 +571,13 @@ const P0 = (P, i) => P[i];
 
 /** slow noise with memory: damped springs knocked about at random; each channel has spread 1 */
 class Slow {
-  constructor(n, rnd) {
-    this.n = n; this.v = new Float64Array(n); this.rnd = rnd; const F = [0.07, 0.31, 1.15], K = [0.74, 0.58, 0.34];
+  constructor(n, rnd, k = 1) {
+    this.n = n; this.g = k; this.v = new Float64Array(n); this.rnd = rnd; const F = [0.07, 0.31, 1.15], K = [0.74, 0.58, 0.34];
     this.m = F.length; this.x = new Float64Array(n * 3); this.y = new Float64Array(n * 3); this.w = F.map(f => TAU * f); this.k = K; this.s = this.w.map(w => Math.sqrt(4 * 0.7 * w * w * w * 12));
     for (let i = 0; i < 900; i++) this.step(1 / 15);
   }
   step(dt) {
-    const q = Math.sqrt(dt); for (let i = 0; i < this.n; i++) { let v = 0; for (let j = 0; j < 3; j++) { const a = i * 3 + j, w = this.w[j]; this.y[a] += (-w * w * this.x[a] - 1.4 * w * this.y[a]) * dt + this.s[j] * q * (this.rnd() - 0.5); this.x[a] += this.y[a] * dt; v += this.k[j] * this.x[a]; } this.v[i] = v; }
+    const q = Math.sqrt(dt); for (let i = 0; i < this.n; i++) { let v = 0; for (let j = 0; j < 3; j++) { const a = i * 3 + j, w = this.w[j]; this.y[a] += (-w * w * this.x[a] - 1.4 * w * this.y[a]) * dt + this.s[j] * q * (this.rnd() - 0.5); this.x[a] += this.y[a] * dt; v += this.k[j] * this.x[a]; } this.v[i] = v * this.g; }
   }
 }
 

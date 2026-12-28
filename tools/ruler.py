@@ -8,10 +8,10 @@ def smooth(x, s):
     if s <= 0: return x
     k = int(4 * s); w = np.exp(-0.5 * (np.arange(-k, k + 1) / s) ** 2); w /= w.sum(); y = np.concatenate([2 * x[:1] - x[1:k + 1][::-1], x, 2 * x[-1:] - x[-k - 1:-1][::-1]]) if len(x) > k + 1 else np.pad(x, (k, k), 'edge'); return np.convolve(y, w, 'valid')
 def wrap(a): return (a + np.pi) % (2 * np.pi) - np.pi
-def heading(P, R, fps=60):
+def heading(P, R, fps=60, sg=32):
     """way he is going; where he hardly moves, the way his pelvis faces"""
-    x = smooth(P[:, 0, 0], 14); z = smooth(P[:, 0, 2], 14); vx = np.gradient(x) * fps; vz = np.gradient(z) * fps; v = np.hypot(vx, vz)
-    py = np.unwrap(np.arctan2(R[:, 0, 0, 2], R[:, 0, 2, 2])); pyS = smooth(py, 22); t = np.arctan2(vx, vz); w = np.clip((v - 0.25) / 0.35, 0, 1); return pyS + w * wrap(t - pyS), v
+    sg = min(sg, max(4, len(P) // 9)); x = smooth(P[:, 0, 0], sg); z = smooth(P[:, 0, 2], sg); vx = np.gradient(x) * fps; vz = np.gradient(z) * fps; v = np.hypot(vx, vz)
+    py = np.unwrap(np.arctan2(R[:, 0, 0, 2], R[:, 0, 2, 2])); pyS = smooth(py, sg); t = np.arctan2(vx, vz); w = np.clip((v - 0.25) / 0.35, 0, 1); return pyS + w * wrap(t - pyS), v
 def signals(P, R, fps=60, th=None):
     h, v = heading(P, R, fps); h = h if th is None else th; s, c = np.sin(h), np.cos(h); T = len(P); o = {'v': v, 'h': h}
     Hd = np.zeros((T, 3, 3)); Hd[:, 0, 0] = c; Hd[:, 0, 2] = s; Hd[:, 1, 1] = 1; Hd[:, 2, 0] = -s; Hd[:, 2, 2] = c; inv = np.swapaxes(Hd, 1, 2)
