@@ -23,7 +23,7 @@ export const HOW = {
   // balance: how firmly he presses against an error, how far the pressure can go under the foot (forward, sideways on one foot, on two), how fast the plan follows him
   press: 3.0, reachF: 0.14, reachS: 0.08, reachS2: 0.12, follow: 5,
   // wish to path
-  tauU: 0.28, jerkTau: 0.07, accNow: 1.5, accWalk: 2.6, accRun: 4.2, turnW: 3.6, turnAcc: 15, turnAcc0: 9.5, headLead: 26, turnMax: 3.6, turnSpot: 2.1, turnStep: 0.60, turnStep0: 0.85, twistD: 52,
+  tauU: 0.28, jerkTau: 0.07, accNow: 1.5, accWalk: 2.6, accRun: 4.2, turnW: 3.6, turnAcc: 15, turnAcc0: 9.5, headLead: 26, turnMax: 3.6, turnSpot: 2.1, step1: 1.7, turnStep: 0.60, turnStep0: 0.85, twistD: 52,
   // feet
   standW: 0.175, width: 0.0878, toeOut: 7, copBack: -0.0445, copFront: 0.163, copOut: 0.0117, kneeLoadD: 18.6, kneeLoadV: 4.13, kneeLoadT: 0.114, unlockD: 5, riseMax: 1.08, pushD: 34, pushKneeD: 14, dorsiMaxD: 30, stepClear: 0.075, gapY: 0.0035, turnBend: 9, turnFold: 0.22, kneeJerkD: 3, arcA: 0.05, arcB: 0.07, arcC: 0.10, arcD: 0.42, fallW: 36.1, footIn: 0.45, footAcc: 45, footDown: -0.10, pitchIn: -2.2,
   kneeHoldD: 2.64, kneeHoldV: -5.75, kneeHoldP: 0.328, dorsiLandD: 0.71, kneeSoftD: 1.3, kneeOffD: 37.8, kneeOffP: 0.403, kneeOffPow: 1.98, toeMaxD: 42,
@@ -95,7 +95,7 @@ export class Walker {
     }));
     this.cx = x; this.cz = z; this.xix = x; this.xiz = z; this.vxi = 0; this.vzi = 0; this.cvx = 0; this.cvz = 0; this.pcx = x; this.pcz = z;
     this.y = b.standH - 0.004 + g; this.apexA = this.y; this.apexB = this.y; this.Az = 0; this.vy = 0;
-    this.pel = [0, 0, 0]; this.tr = [0, 0, 0];
+    this.step1 = 0; this.pel = [0, 0, 0]; this.tr = [0, 0, 0];
     this.arm = [1, -1].map(s => ({ s, th: 0.05, thd: 0, e: 0.3, ed: 0, ab: 0.12, abd: 0, w: 0, wd: 0, sx: 0, sy: 0, sz: 0, vx: 0, vy: 0, vz: 0, amp: 1 }));
     this.gird = [0, 0]; this.girdv = [0, 0]; this.headY = yaw; this.headYv = 0; this.headP = 0; this.headPv = 0;
     this.glY = 0; this.glP = 0; this.glT = 1.5; this.shift = 0; this.shiftT = 0; this.shiftN = 4; this.shiftTo = 0;
@@ -130,13 +130,14 @@ export class Walker {
     const beta = this.beta(u); this.betaN = beta;
     { const q = clamp(Math.abs(this.thd) / 2.6, 0, 1), a = clamp((Math.hypot(this.ax, this.az) - 1) / 3, 0, 1) * (1 - this.run), w = 11; this.tnv = (this.tnv || 0) + (w * w * (Math.max(q, a * 0.6) - (this.tn || 0)) - 2 * w * (this.tnv || 0)) * dt; this.tn = (this.tn || 0) + this.tnv * dt; this.give = h.turnBend * this.tn;
       const qa = clamp(Math.hypot(this.ax, this.az) / 0.8 + Math.abs(this.thd) / 1.5, 0, 1); this.tnq = (this.tnq ?? 1) + (qa - (this.tnq ?? 1)) * (1 - Math.exp(-dt / 0.15)); }
+    if (this.step1d) this.step1 *= Math.exp(-dt / 0.30);
     this.thS = (this.thS || 0) + (Math.abs(this.thd) - (this.thS || 0)) * (1 - Math.exp(-dt / lin(u, 0.2, 0.05, 0.7, 0.22)));
     const f0 = this.f[0], f1 = this.f[1], run = this.run;
     const turnErr = Math.abs(wrap(this.want - this.th));
     if (!this.walking) {
       if (ws > 0.08 || turnErr > 0.45) this.setOff(beta, turnErr); else if (this.stir) { this.stir = false; this.setOff(beta, 0); }
     }
-    const rate = this.walking ? Math.hypot(this.cadence(u), lin(u, 0.2, h.turnStep0, 0.7, h.turnStep) * this.thS * (1 - this.run)) / 2 * (1 + 0.008 * this.noise.v[0] + this.tempo) : 0;
+    const rate = this.walking ? Math.hypot(Math.max(this.cadence(u), this.step1 * h.step1), lin(u, 0.2, h.turnStep0, 0.7, h.turnStep) * this.thS * (1 - this.run)) / 2 * (1 + 0.008 * this.noise.v[0] + this.tempo) : 0;
     this.rate = this.walking ? rate : 0.8;
     this.eng += clamp((this.walking ? 1 : 0) - this.eng, -dt / 0.45, dt / 0.30);
     if (this.walking) {
@@ -215,9 +216,10 @@ export class Walker {
   at(arr, t) { t /= DT; if (t <= 0) return arr[0]; if (t >= N) return arr[N] + (arr === this.px ? this.pux[N] : arr === this.pz ? this.puz[N] : 0) * (t - N) * DT; const i = t | 0; return arr[i] + (arr[i + 1] - arr[i]) * (t - i); }
 
   setOff(beta, turnErr) {
+    const h = this.h;
     // which foot first: the inner one if he turns, else the one with less weight on it
     const e = wrap(this.want - this.th); let first = Math.abs(e) > 0.5 ? (e > 0 ? 0 : 1) : (this.f[0].load < this.f[1].load - 0.04 ? 0 : this.f[1].load < this.f[0].load - 0.04 ? 1 : (this.s.firstFoot ?? 1));
-    const lead = 0.30 * this.cadence(0.7) / 2;                      // he presses into the ground this long before the foot leaves
+    this.step1 = 1; this.step1d = 0; const lead = 0.23 * Math.max(this.cadence(0.7), h.step1) / 2; if (this.posv) { const k = (this.s.vigour ?? 1), q = clamp(Math.hypot(this.ax, this.az) + 1.0, 0, 2) * 0.14 * k; this.posv[4] += q; this.posv[1] += 0.6 * q; }                      // he presses into the ground this long before the foot leaves
     let p = beta - lead; if (first === 1) p -= 0.5; this.ph = p - Math.floor(p);
     this.walking = true; this.tempo = 0;
     this.f[first].live = true; this.f[1 - first].live = false;
@@ -238,7 +240,7 @@ export class Walker {
     f.gx = f.x; f.gz = f.z; f.gg = f.g; f.pit0 = f.pitch; f.gy0 = f.yaw; f.plan = null; f.L0 = [f.A[0], f.A[1], f.A[2]]; f.Lv = f.Av ? [f.Av[0], f.Av[1], f.Av[2]] : [0, 0, 0]; this.newStep(f);
   }
   land(f) {
-    const h = this.h;
+    const h = this.h; this.step1d = 1;
     f.down = true; f.x = f.tx; f.z = f.tz; f.g = f.ng ?? f.tg; f.dg = f.g - (f.gg ?? f.g); f.rel = f.g - this.f[f.s > 0 ? 1 : 0].g; f.yaw = f.tyaw; f.hs = f.hsT; f.hsd = f.hsT > 0 ? h.pitchIn * Math.min(this.amp, 1.8) * (1 - 0.5 * this.run) * clamp(f.hsT / 0.2, 0, 1) : 0; f.tc = 0; f.landed = true; f.n = (f.n || 0) + 1; f.ranIn = this.run > 0.5; f.pitL = f.hsT; f.kM = null; f.k1 = f.pk; f.k1d = clamp(f.pkd || 0, 0, 2.5); f.eG = 1.3 * (this.s.uneven ?? 1) * this.gauss(); f.pitch0 = f.pitch;
     const o = this.f[f.s > 0 ? 1 : 0];
     if (!this.first) this.strike(f);
