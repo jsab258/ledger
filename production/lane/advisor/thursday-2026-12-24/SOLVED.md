@@ -530,7 +530,7 @@ Blueprint: 4.7, 5.3.3, 5.12.2, in lane-2026-11, production/lane/blueprint.
 
 ## mend5 (job 43, 30 December)
 
-The owner, 27 December, 0:54: yes, the liar's faults are mended before his friends come on 3 January. Blocks "mend" to "mend4" bind you too.
+The owner, 27 December, 0:54: yes, the liar's faults are mended. Changed by him on 28 December, 15:37: on 3 January HE plays the evening again, alone; his friends come in a few weeks. Blocks "mend" to "mend4" bind you too.
 1. A question somebody was asked is a record like a debt: it names its deed, stands open, and is closed by yes, no, silence or walking away (long plan, section 2, point 7). Read block "mend3" first (build 1226-1000_book3): there a Yes was made to count.
 2. The live answer takes 2.8 s to its first sound, one in ten 4.8 (measured 25 December). It gets the result of the rules and never makes one.
 3. gate.mjs let 11 of 326 planted false live sentences through: nothing false about deeds, sums and hours may be said; a "not understood" is better.

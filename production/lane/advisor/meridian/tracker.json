@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-28T14:47+01:00",
+ "updated": "2026-12-28T15:37+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -11,7 +11,7 @@
   },
   {
    "name": "You play",
-   "when": "Sat 2 Jan"
+   "when": "Sun 3 Jan"
   },
   {
    "name": "Decision",
@@ -95,18 +95,13 @@
    "what": "A new week begins on the third account"
   },
   {
-   "at": "2027-01-02",
-   "what": "You play",
-   "you": true
-  },
-  {
    "at": "2027-01-03T12:00",
    "what": "All results on one page, then your decision on Unreal",
    "you": true
   },
   {
    "at": "2027-01-03",
-   "what": "Your friends play, in the evening",
+   "what": "You play the evening again, with the improvements",
    "you": true
   }
  ],
@@ -336,10 +331,10 @@
     "1.1",
     "1.3"
    ],
-   "name": "The night, mended for your friends",
+   "name": "The night, mended",
    "what": "What the liar found: answers that miss the point, Ron's repeated sentence, talks the constable never holds, and an ending that says what became of everybody.",
    "wait": "until Thursday evening",
-   "fit": "Before you play on Saturday and your friends on Sunday.",
+   "fit": "Before you play it again on Sunday. Your friends come in a few weeks.",
    "q": "game",
    "start": "2026-12-30T07:00"
   },
