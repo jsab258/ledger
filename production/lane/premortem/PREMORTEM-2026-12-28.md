@@ -2,7 +2,7 @@
 
 His catches since the last run (21 Dec 14:36 to 28 Dec 14:15): 111 (17 of them borderline); sessions first on 3, partly on 17, he alone on 91. Lenses added: five (37 to 41, HIS-CATCHES.md), all used in this week's three passes.
 
-Run 14:16 to about 15:10 on Opus 5.5, two blind Opus helpers, a Sonnet extractor, an Opus checker. Allowance: 2% at 14:13, inside the week's line plus 10. Source of his words: the advisor register (no advisor row since 8 Dec). 28 ways merged from three passes; 10 new. Of last week's 46: none fully set this week; the build pause (his A, 22 Dec 22:57) and the long plan of 25 Dec changed what most of them guard.
+Run 14:16 to 14:40 on Opus 5.5, two blind Opus helpers, a Sonnet extractor, an Opus checker. Allowance: 2% at 14:13, inside the week's line plus 10. Source of his words: the advisor register (no advisor row since 8 Dec). 28 ways merged from three passes; 10 new. Of last week's 46: none fully set this week; the build pause (his A, 22 Dec 22:57) and the long plan of 25 Dec changed what most of them guard.
 
 ## The top 15
 
