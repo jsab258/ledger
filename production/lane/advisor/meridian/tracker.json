@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-28T17:32+01:00",
+ "updated": "2026-12-28T18:53+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -514,15 +514,15 @@
   },
   {
    "where": "pc",
-   "state": "running",
+   "state": "done",
    "steps": [],
    "name": "The book of movements",
    "what": "Every movement the game needs, each once: who does it, one body or two, how it varies, where it comes from. Tested with your players' questions, drawn at random.",
    "fit": "The builder for movements is fed from it.",
    "q": "move",
    "start": "2026-12-28T16:46",
-   "at": "2026-12-28T16:46",
-   "news": "730 movements stand in it: 83 are in the game, for 400 we have nothing. A last check runs. The twenty seen most often go to the builders first."
+   "at": "2026-12-28T18:35",
+   "news": "932 movements, each once: 83 in the game, 567 nothing yet. The last fresh check looked up 666 and found two missing."
   },
   {
    "where": "pc",
@@ -567,7 +567,8 @@
    "fit": "The third time this week, so the job beside it goes for the cause.",
    "q": "game",
    "start": "2026-12-28T16:55",
-   "at": "2026-12-28T16:55"
+   "at": "2026-12-28T16:55",
+   "news": "C: from 24 to 95 GB free by 18:50."
   },
   {
    "where": "pc",
@@ -1684,7 +1685,14 @@
    ]
   }
  ],
- "needs": [],
+ "needs": [
+  {
+   "title": "Listen to Ron",
+   "text": "Nine short lines, two minutes. Which one sounds like a man talking to you?",
+   "url": "https://claude.ai/artifact/LzxQdwAjLTtnJMt8zjDcqD",
+   "link_text": "Open the voices"
+  }
+ ],
  "play": {
   "name": "The night at the window",
   "text": "Wednesday seven in the evening to Thursday nine. Do something at the pawnshop window, then talk your way out of it in your own words.",
