@@ -27,3 +27,7 @@ The same idea as yours: walk, jog, run, turn, stop, crouch, stairs, a hand on th
 - His man must obey the pad at once: the half second in which a person first shifts his weight stays out.
 - 28 December, found by our clothes run: a figure without ankles is jolted with every step (hips up to 54 m a second squared; real people 7 for 95 percent of the time). Give him heel, ankle and ball, and look at the push on the hips.
 - Same week, a maker of fights: numbers bent from pose to pose never get past "just poking". What was missing: weight that shifts first, limbs that follow late.
+
+## A third one, seen on 28 December
+Yorozu (x.com/eichiyorozu/status/2136964874077172180, film of seven minutes, no code): a young woman in the browser, three.js, walks, runs, squats, stretches, does press-ups and lifts weights, "no motion capture playback", about 5 thousandths of a second a picture by the display. By the credits the way is: measured AVERAGES of real people for walking (the same study as ref/people) and running, scaled to her size, muscle strengths from a study for the forces, and physics that follows them. Stills look alive; whether she does at true speed nobody of ours has judged. So averages of measured people are a proven beginning, and the scatter round them is what is left to you.
+

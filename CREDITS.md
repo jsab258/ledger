@@ -1,0 +1,1 @@
+- ref/people: worked out from "A full-body motion capture gait dataset of 138 able-bodied adults across the life span and 50 stroke survivors", Van Criekinge T, Saeys W, Truijen S, Vereeck L, Sloot LH, Hallemans A, Scientific Data 2023, data CC0, doi 10.6084/m9.figshare.c.6503791. Names, dates and numbers of the people are left out.
