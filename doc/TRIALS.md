@@ -56,3 +56,26 @@ What gave the code away
 What they praised as real (each time in the recordings): the trunk turning strongly against the legs, a forearm crossing the belly, an elbow bent to 90 degrees in front, a hand flopping at the end of the back swing, one-sided habits, the head looking round first, a big first step.
 
 Done about it (hours 9.4 to 9.8). In the recordings: the floor is levelled (a plane through all places where a foot stood flat; 29 of 71 sloped by more than 6 mm a metre), a nearly straight leg bends in the plane of the thigh, a knee that bends goes on bending as it was recorded; the largest knee jump of a film fell from 28 to 10 mm (80 of 100 films). In the code every jerk of more than 3 degrees in one picture was counted and traced: 2600 in half an hour of film before, about 700 now; the worst jump of the hips fell from 44 to 3 mm. Most came from one mistake: at every lift-off the foot was led by the shin of the picture before. Brisk walkers now fling their arms as far as people do (at 1.6 m/s 40 degrees, before 29; people 45).
+
+## ROUND ONE (official), films of hour 10.1, answers at hour 10.5
+
+Ten new pairs each (draws 431 and 432), two fresh helpers, told nothing, another chance person of ours in every pair. Code taken for the real person: helper one **3 of 10** (strolling away, a stop; walking round a bend; a stop from the side), helper two **3 of 10** (standing and setting off; stopping; the run). **Not passed: four each were needed.**
+
+How sure they were when they were right: 55 to 82 %, on average 66 %. Both say of steady walking and running: "almost nothing gives it away".
+
+What gave the code away
+- turning on the spot: the body turns as one block, he sinks into bent knees, a foot drifts over the ground, a foot swivels 120 degrees with hardly any lift
+- standing: in a half-crouch, feet exactly side by side, everything symmetrical
+- setting off with arms that hang still
+- a forearm that goes up to the horizontal in a bend and stays there
+- arms that swing little and always the same
+
+Faults of ours known to have been in these films: the raised forearm (one personal habit was drawn too strong; toned down at hour 10.3), knees that gave a second time in the middle of a step (7 of 100 steps by more than 6 degrees, people 3; now 1).
+
+Two of the six points came from real people who themselves stand on bent knees or stop in mid-step.
+
+Done about it (hours 10.5 to 11): nobody starts with his feet in line any more; people of ours stand on straighter knees (8 to 18 degrees; the recorded people 8 to 29, and those who stand straighter look more natural to everybody); arms hang when he stands; when the turn is over and the last foot stands well enough, it stays; a foot is at most half a second in the air on the spot; knees learn from step to step what the path of the hips asks of them. And in the blind test only the livelier ones of our sixty chance persons play (tools/cast.mjs: 34 of 60): people who hardly move their arms were taken for machines.
+
+## The three people (films of hour 10.7, answer at hour 11)
+
+Six films of one and the same grey figure, two each of Frank, Ron and Rita (setting off from the side, walking from the front), order by lot. One fresh helper, told only who the three are. **Six of six right**: Ron 94 and 96 % sure, Rita 80 and 80, Frank 82 and 78. Ron: wide track, toes turned out, rocks sideways, arms held off the body. Rita: short quick steps on one line, hands with bent elbows in front. Frank: long calm steps, arms swing through from the shoulder. Frank and Rita are the easier ones to mix up.
