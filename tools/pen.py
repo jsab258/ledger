@@ -36,10 +36,12 @@ def unpack(x):
     def t(n): nonlocal i; i += n; return x[i - n:i]
     a = t(5 * NT).reshape(NT, 5); b = t(5 * NT).reshape(NT, 5); lev = t(9); u = t(4); w = t(4); l0 = t(12).reshape(2, 6); r = t(60).reshape(2, 6, 5); m = t(60).reshape(2, 6, 5)
     return dict(tr=a + 1j * b, lev=lev, up=u + 1j * w, arm=np.concatenate([l0[:, :, None] + 0j, r + 1j * m], 2))
-BASE = None
+BASE = None; CAP = [14, 14, 8, 14, 6, 8]; CAP2 = [5, 7, 4, 7, 4, 4]
 def pen(w):
     """sheet part for the wished additions w (already divided by the code's own answer); cos/sin parts: x cos + y sin = Re((x - iy) e^{i th})"""
     p = {k: [round(float(z), 3) for c in w['tr'][i] for z in (c.real, -c.imag)] for i, k in enumerate(TK)}; p['up'] = [round(float(z), 3) for c in w['up'] for z in (c.real, -c.imag)]
+    cap = lambda j, i, c: c * min(1, (CAP[j] if i == 0 else CAP2[j] / (1 + .5 * i)) / max(abs(c), 1e-9))          # nobody writes wilder than the wildest of the people
+    w['arm'] = np.array([[[w['arm'][n, j, 0]] + [cap(j, i, c) for i, c in enumerate(w['arm'][n, j, 1:])] for j in range(6)] for n in (0, 1)])
     for n, S in enumerate('LR'): p[S] = [round(float(z), 3) for j in range(6) for z in ([w['arm'][n, j, 0].real] + [q for c in w['arm'][n, j, 1:] for q in (c.real, -c.imag)])]
     return p
 def job(sheet, v=1.2, seed=3, sec=14): return dict(v=v, sec=sec, seed=seed, sheet={**sheet, 'own': 0, 'even': 1, 'calm': 1, 'shiver': 0, 'uneven': 0})      # nothing restless while the pen is measured
