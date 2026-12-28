@@ -16,6 +16,12 @@ export const DUO = {
   shake: [
     { id: '18_01', by: 'a', hand: 1, of: 1, parts: [[0, 2.53]], set: -.2, set2: -.1, on: .66, off: 1.68, home: 2.1, home2: 2.1, walk: 1 },
     { id: '18_02', by: 'a', hand: 1, of: 1, parts: [[0, 2.52]], set: -.2, set2: -.1, on: .55, off: 1.82, home: 2.25, home2: 2.2, walk: 1 }],
+  // hands held for a while: the shake goes on a little longer than recorded
+  hands: [
+    { id: '18_01', by: 'a', hand: 1, of: 1, parts: [[0, 1.5], [1.02, 2.53]], set: -.2, on: .66, off: 1.68, home: 2.1, spot: 'hand' },
+    { id: '18_01', by: 'b', hand: 1, of: 1, parts: [[0, 1.45], [1.0, 2.53]], set: -.2, on: .66, off: 1.68, home: 2.1, spot: 'hand' },
+    { id: '18_02', by: 'a', hand: 1, of: 1, parts: [[0, 1.6], [1.05, 2.52]], set: -.2, on: .6, off: 1.82, home: 2.25, spot: 'hand' },
+    { id: '18_02', by: 'b', hand: 1, of: 1, parts: [[0, 1.55], [1.0, 2.52]], set: -.2, on: .6, off: 1.82, home: 2.25, spot: 'hand' }],
   pull: [
     { id: '18_04', by: 'a', hand: 1, of: 1, parts: [[.12, 3.4]], set: .2, set2: .2, on: .95, off: 9, give: 1.8, spot: 'hand', far: 1.55 },
     { id: '18_03', by: 'a', hand: 1, of: 1, parts: [[.15, 4.93]], set: .25, set2: .25, on: 1.0, off: 9, give: 4.0, spot: 'hand', far: 1.6 },
