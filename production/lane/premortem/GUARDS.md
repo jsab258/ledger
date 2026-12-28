@@ -355,3 +355,38 @@ Last week's W ways as of today: W1 and W10 settled by his picks of 14 Dec (route
 | E44 Yardstick dried | To add: his words as advisor rows again, or this task reads the register | Adv | none | 28 Dec |
 | E45 Key readable by builder code | Keyless oracle runs (build). To add: the lane's workers checked | Bld | partial | 28 Dec |
 | E46 Vision not in canon | His Q4 | His | his | 28 Dec |
+
+## Update of 28 Dec 2026 (weekly pre-mortem, PREMORTEM-2026-12-28.md)
+
+Last week's E ways as of today. The stage 1 build is paused by his A of 22 Dec 22:57 and the long plan of 25 Dec replaced its step list, so guards aimed at the build's steps (E2, E3's verify check, E17, E18, E25, E32) wait with it. Checked today: E1 repeat (the 4 Jan re-forecast still reads progress.json of 20 Nov, desktop-bound), now F2; E13 repeat (keeper task disabled since 1 Dec, BLUEPRINT-STATUS.json last changed 8 Dec), now F11; E15 not set (no lens text in build/briefs/review.md), now F15; E17 not set and broken again on 24 Dec 22:05 (an untested build handed to him), now F4; E19 worse (136 build wait rows since 21 Dec; the pause began 22 Dec 23:27), now F9; E20 not set (no retired-names check in commit_guard.sh); E23 not set for the fifth week (11 finished one-off tasks still enabled, beside the fire-only job runner), now F9; E44 not set (no advisor row since 8 Dec); E5, E6 and E8 worse (main and third accounts at their limits; Flash measuring ended with the pause, lane 17 Dec, build 22 Dec), now F8. Partly set this week by the advisor, outside this file: KNOWN.md and SOLVED.md with a commit check for orders (24 Dec, after his "4th time this week"), the PC starter that ends his pasting on the PC (24 Dec). This week's ways are F1 to F28; state as checked today.
+
+| Way | Guard (in place, or to add) | Owner | State | Date |
+|---|---|---|---|---|
+| F1 Advisor forgets, misreads, drifts, builds | KNOWN.md and SOLVED.md with a commit check on orders (24 Dec); failed 26 and 27 Dec. To add: a fresh checker reads every order and proposal against KNOWN and the blueprint before he sees it; a subject search over blueprint, KNOWN and research pasted into each brief | Adv | partial | 29 Dec |
+| F2 Scope and time do not fit | 4 Jan re-forecast on a dead file. To add: re-forecast reads ITEMS.csv and COST.md; points per finished part measured; his Q1 | Adv; His | partial | 3 Jan |
+| F3 Experiments never close | To add: one landing list, each run names its build and date, closed after 7 days unlanded; his Q2 | His; Adv | none | 3 Jan |
+| F4 Untested builds to him | PLAYERS.md gate by hand; tester exam failed (7 of 11). To add: hand-over refuses a build no fresh player played; recount after each of his plays | Bld | partial | 1 Jan |
+| F5 Crafts below bar | Blind judges, one family. To add: films of 4 s or more, a second judge family, a pass line and fallback in each order | Bld, Adv | partial | 29 Dec |
+| F6 Licences unchecked | Lane allowlist mended for MetaHuman on 21 Dec (main's copy not). To add: read each new model's terms at the source (ZONOS3, the picture models, MHR, Kimodo); bring main's copy into line | Cld; His if MetaHuman cannot ship | none | 2 Jan |
+| F7 A character's brief against the content rule | Register note only. To add: casting sheet with an age floor; canon reviewer before his page | Adv | none | 29 Dec |
+| F8 Money calendar and accounts | Readings, main account only; main and third accounts hit limits. To add: one weekly table of all three accounts; his Q3 | Adv; His | partial | 4 Jan |
+| F9 Idle machinery | To add: park the heartbeat and the Flash lane while paused; disable the 11 finished one-offs; one wait row a day | Adv | none | 29 Dec |
+| F10 His disk and memory | room.mjs measures only. To add: starter refuses under 60 GB, cleans at each job's end, closes ended sessions | Bld | partial | 29 Dec |
+| F11 Blueprint stale, canon split by branch | doc-caps.py runs on the lane and reports RULINGS at 4,931 of 4,900; nobody acts. To add: keeper weekly after plan v2; check canon and RULINGS match across branches | Adv, Bld | none | 4 Jan |
+| F12 Runs nobody watches | To add: a state file per run, read hourly; one session per account | Adv | none | 29 Dec |
+| F13 Assets against their data | To add: one data check per asset kind on every build | Bld | none | 1 Jan |
+| F14 Release stage undesigned | 3 Jan decision. To add: a costed release path per engine route | Adv | partial | 3 Jan |
+| F15 Guards never land; this prompt stale | This file. To add: the advisor updates this task's prompt (owed since 25 Dec); top 15 and questions on his page | Adv | none | 29 Dec |
+| F16 Off the books, one place | To add: each off-account run pushes its report to a branch; both SOLVED copies compared at each summary | Adv | none | 29 Dec |
+| F17 Earlier work unused | KNOWN text. To add: each order names what it reuses | Adv | partial | 29 Dec |
+| F18 Self-made bars | AAA.md marks guesses. To add: each bar names its source | Adv | partial | 29 Dec |
+| F19 Friends' evening delivery | To add: AI notice, line report and a freeze at 1 Jan 20:00, played fresh | Adv | none | 1 Jan |
+| F20 His hands (Mac, third account) | PC starter (works). To add: starters for the other accounts | Bld | partial | January |
+| F21 Stills for film | His rule of 27 Dec in KNOWN. To add: the ruler records film and measures jitter | Bld | partial | 1 Jan |
+| F22 The played game only on his PC | To add: each frozen build pushed to a branch | Bld | none | 1 Jan |
+| F23 Special cases | To add: verify asks which general law a rule follows | Bld | none | step 1 |
+| F24 Tone and period | His words of 22 Dec (register only; lane canon says "never filthy"). To add: judges asked fun and period first | Bld | partial | 29 Dec |
+| F25 Pages he cannot read | To add: one phone screen per page, read by a fresh reader first | Adv | none | 29 Dec |
+| F26 Live talk slow, unpriced | livevoice run to 1 Jan. To add: delay and cost per playthrough; his Q4 | Adv; His | partial | 1 Jan |
+| F27 Readings by one account, mid-week reset | To add: each reading names its account | Adv | none | 29 Dec |
+| F28 Mixamo's AI clause | To add: inside F6's read | Cld | none | 2 Jan |

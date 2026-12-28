@@ -236,3 +236,133 @@ With lenses 1 to 30, run before he spoke, the passes would have asked about 16 o
 34. Can he play it now, and has an AI tester played it hard, the way he would, before he does?
 35. Is the price of each resource known by hour, version and plan, and is work placed where it costs least?
 36. What part of the game has not moved in four weeks, and does anything say when it will?
+
+## Since the last run (21 Dec 14:36 to 28 Dec 14:15)
+
+Source: the advisor register (production/lane/advisor/ADVISOR-COMMITMENTS.md, lines of 21 to 28 Dec), extracted by a Sonnet helper and checked against the lines; no advisor row has been written since 8 Dec, so the his_answer fields hold nothing. (b) marks a borderline catch (a question or steer that exposed a gap); (p) the register paraphrases him. Types added 28 Dec: T33 a session out of its role (the advisor building, writing his prompts, reordering or widening what he asked, recommending before the checks are back); T34 direction churn (the plan changed again before the agreed one ended); T35 feel and tone (not fun, not of the period, tiring or sickening to play); T36 what our work leaves on his machines (disk, memory, folders, open sessions); T37 an asset against its data (voice against cast, width against the measured street).
+
+| Date | His words or gist | Type | Found first by a session? |
+|---|---|---|---|
+| 21 Dec 20:44 | "I dont remember such a rule" (the advisor's own caution told him as his) | T26 | No |
+| 21 Dec 22:04 | driving yard, ten faults; "there are real consequences for crashing" | T20 | No |
+| 21 Dec 22:26 | "I expected a properly done AI playtester to find this kind of stuff" | T20, T1 | No |
+| 21 Dec 23:02 | "stop sending links to prompts" (b) | T13 | No |
+| 21 Dec 23:03 | "You're supposed to be my advisor ... not builder" | T33 | No |
+| 22 Dec 07:59 | "why is it a bat and not a browser / claude artifact?" | T14 | No |
+| 22 Dec 08:33 | pictures "look like shit"; "fun, not dirty, boring and depressing" | T35 | No |
+| 22 Dec 08:50 | "my question was only about visual ... we are not rewriting the game" | T15, T33 | No |
+| 22 Dec 09:03 | "absolutely not. we are still working on the prototype in the browser" | T14 | No |
+| 22 Dec 09:11 | "what year is it" (period wrong in a picture) (b) | T35 | No |
+| 22 Dec 11:23 | "we said we'll shift the driving rebuild to the new look first" | T14 | No |
+| 22 Dec 12:26 | "I told you to do this reassessment after the driving build is done" | T14, T33 | No |
+| 22 Dec 12:37 | (p) clothes listed as solved; options before reassessing | T33, T1 | No |
+| 22 Dec 12:58 | (p) X the best source; Opus 5.6 first (b) | T12 | No |
+| 22 Dec 14:36 | (p) "a glance at an unfinished build is not the analysis" | T23 | No |
+| 22 Dec 14:44 | (p) GTA V, GTA VI, RDR2 and KCD2 measured for weeks before | T12 | No |
+| 22 Dec 16:24 | "you're not supposed to do anything yourself, you are the advisor" | T33 | No |
+| 22 Dec 16:25 | "why do you want to write me a prompt? not my job" | T13, T33 | No |
+| 22 Dec 17:35 | "we researched and experimented on all of these a few months ago" | T12 | No |
+| 22 Dec 18:15 | "you just forget/ignore isntead of reading/checking whats there" | T12 | No |
+| 22 Dec 18:18 | "we can't just forget/ignore stuff taht was done" | T12 | No |
+| 22 Dec 22:08 | played driving: eight faults; clothes "not convincing" | T20 | Partly: four by AI players, overruled or left |
+| 22 Dec 22:19 | "What about the reassessment?" | T14 | Partly: scheduled later |
+| 22 Dec 22:20 | "this is not the reassessment we discussed" | T15 | No |
+| 22 Dec 22:38 | "would you play an hour" the wrong question for a lab | T2 | No |
+| 22 Dec 22:55 | (p) hourly sessions produced little; one long run did best (b) | T1 | No |
+| 23 Dec 07:31 | "what are we doing here? Whats your plan?" | T34, T33 | No |
+| 23 Dec 07:51 | "you keep drifting ... what is the full picture of the reassessment" | T34 | No |
+| 23 Dec 08:24 | (p) prove the idea is fun, not AAA looks; "step back first" (b) | T15 | No |
+| 23 Dec 09:18 | "needs a good basis"; "we are not building gta" (b) | T15 | No |
+| 23 Dec 09:44 | C: 5.72 GB free | T36 | No |
+| 23 Dec 09:53 | "the character itself is still bad" | T6 | Partly: judges ranked it below |
+| 23 Dec 10:17 | (p) sessions must manage memory, not him (b) | T36, T13 | No |
+| 23 Dec 10:29 | (p) why do Frank's arms look weird (missing body, dropped joints) | T6, T23 | No |
+| 23 Dec 12:12 | "storage is getting low, 13gb free now" | T36 | Partly: a 15 GB stop rule |
+| 23 Dec 22:07 | "animations still weak in general" | T6 | Partly: judges ranked GTA VI best |
+| 23 Dec 22:07 | steering jerk "worse (makes me dizzy)" | T35, T31 | No |
+| 23 Dec 22:07 | "lots of frame drops in demanding scenes" | T35 | Partly: tests noted late frames |
+| 23 Dec 22:07 | "would feel livelier with more npcs" | T35 | Yes: 19:40, place held down by people |
+| 23 Dec 22:33 | "does step 2 cover the full town...?" | T8 | No |
+| 23 Dec 22:33 | "I cant be copypasting prompts all the time" | T13 | No |
+| 24 Dec 00:22 | "We have kiln. Do you remember what kiln was about?" | T12 | No |
+| 24 Dec 07:46 | "now I got a bunch of folders here, it's a mess" | T36 | No |
+| 24 Dec 08:08 | frames still dropped; "first flick ... still jerks" | T31 | Partly: report said the target was met |
+| 24 Dec 08:17 | "you got enough work lined up?" (b) | T4 | No |
+| 24 Dec 09:06 | "can't trust this timeline at all"; "start working on improving efficiency" | T27 | Partly: two thirds of hours marked guesses |
+| 24 Dec 09:30 | (p) AI players in every step and learning from his play (b) | T20 | No |
+| 24 Dec 14:22 | (p) how voices are made, how a flat one is caught, are past lessons used | T12, T2 | No |
+| 24 Dec 17:52 | "What is a player supposed to do with thid picture? Is this an excel sim?" | T35, T9 | No |
+| 24 Dec 18:05 | "not a mature idea ... gameplay, usability, fun, psychology" (broke four decisions) | T14, T11 | No |
+| 24 Dec 18:22 | the player should know all Frank knows by a smart mechanism (b) | T21 | No |
+| 24 Dec 18:46 | "Wasnt all of this tested an worked on momths ago" | T12 | No |
+| 24 Dec 19:23 | "we did tons of research a few months ago ... Hope you're not ignoring all that" | T12 | No |
+| 24 Dec 19:26 | "4th time this week you've ignored/forgotten decisions/research" | T12 | No |
+| 24 Dec 19:39 | "Pearts voices are female" | T37 | No |
+| 24 Dec 19:53 | "i dont need an update on every step" | T9 | No |
+| 24 Dec 20:58 | (p) when guns, on what basis; the film-comparison line lost (b) | T14 | No |
+| 24 Dec 21:50 | "badly generated text"; "who is doing the writing?" | T2 | Partly: newest lines read by nobody (23 Dec) |
+| 24 Dec 21:50 | forced Darren talk "should be a cutscene"; hit him from the car | T21 | No |
+| 24 Dec 21:50 | "animations still suck" | T6 | Yes: listed as owed |
+| 24 Dec 21:50 | "was this actually playtested by AI properly?" | T20 | No |
+| 24 Dec 22:05 | "that's not how we work"; "proper playtesting is the most important thing" | T20, T14 | No |
+| 24 Dec 22:05 | "they didn't actually react live?" | T6 | Partly: live talk put off 7 Dec |
+| 24 Dec 22:05 | "I didn't get that one at all" (a line) | T2 | No |
+| 24 Dec 22:08 | "Dont forget to check the blueprint" | T22 | No |
+| 24 Dec 22:11 | "there is a reasin why we qeite the blueprint in the first place" | T22 | No |
+| 25 Dec 01:01 | "Wtf 48%? What do we have to show for it?" | T4 | Partly: burn rate noted 00:44 |
+| 25 Dec 01:13 | "was this huge spend worth it ... a lot of waste" | T4, T27 | No |
+| 25 Dec 01:30 | "an efficiency principle that was defined and that you ignored" | T14 | No |
+| 25 Dec 01:37 | "I dont want to play untested slop" | T20 | No |
+| 25 Dec 01:41 | "Cant afford to revert to the old way of working" | T34 | No |
+| 25 Dec 02:20 | "But i meant what now re twitter stuff" (b) | T15 | No |
+| 25 Dec 03:59 | "I meant more in terms of setup/process/tools/prompting" (b) | T15 | No |
+| 25 Dec 08:43 | "just drifting because you didn't read" ; walls of text | T9, T12 | Partly: buttons yes, text no |
+| 25 Dec 12:02 | (p) the three steps agreed at 04:05 dropped | T14 | No |
+| 25 Dec 12:04 | "I'm looking for a long term plan" | T15 | No |
+| 25 Dec 12:22 | "your existing plan is already the premise here, you need to step back" | T15 | No |
+| 25 Dec 18:37 | "hard to read ... Highly doubt your timeline" | T9, T27 | No |
+| 25 Dec 20:42 | (p) why no demos?; wording wrong | T15 | No |
+| 25 Dec 22:19 | "Very concerning, considering you recommended it to me and I approved" | T33 | No |
+| 25 Dec 22:52 | curbs, fog, hair light bad; "what happens with this look now?" | T6 | Partly: scores 3.2 to 6.0 |
+| 25 Dec 22:52 | "it means nothing if playtesting is bad and passes slop" | T2 | Yes: tester exam proposed 22 Dec, never held |
+| 25 Dec 22:59 | "full 24h cycle. is this covered?" | T8, T37 | No |
+| 25 Dec 22:59 | "the shop fronts seem very narrow" (3.4 to 5.6 m against 6.0) | T37 | No |
+| 26 Dec 01:50 | "Why the plan not the first thing being finished?" | T34 | No |
+| 26 Dec 01:53 | (p) Kiln missing from the plan | T12 | No |
+| 26 Dec 02:00 | "10 days for the guns yard? Why?" | T27 | No |
+| 26 Dec 10:14 | "When is the plan done? Why is it takung so long?" | T34 | No |
+| 26 Dec 12:36 | played: voices late and cut, echo, car jerk, walls, arrest eats the night | T20 | Partly: cut takes found 24 Dec |
+| 26 Dec 12:48 | third account at 4%, "can afford a parallel session" | T4 | No |
+| 26 Dec 13:52 | "What abozz lips moving alokg w speech?" (b) | T37 | No |
+| 26 Dec 14:27 | voices like actors, not 5 s; own measurements not looked up | T12 | Partly: measured 25 Dec |
+| 26 Dec 15:08 | prerecorded and live voices "sound different and most likely worse?" | T8 | No |
+| 26 Dec 18:23 | "just stip at 90% ... Same as every week" | T26, T33 | No |
+| 27 Dec 00:12 | "getting too chaotic and ignoring/postponing the plan" | T34 | No |
+| 27 Dec 00:19 | "i didnt ask you to change what we want to do" | T33 | No |
+| 27 Dec 00:59 | (p) clothes also run on the third account (b) | T25 | No |
+| 27 Dec 01:04 | (screenshot) human-1 not finished | T28 | No |
+| 27 Dec 12:05 | "Mandys bodies not great" | T6 | No |
+| 27 Dec 12:05 | "clothing session didnt finish, hit 5h limit" | T28 | No |
+| 27 Dec 12:21 | "Wait C is almost full? ... I told you no bloat" | T36 | Partly: 53 GB named 26 Dec, nothing followed |
+| 27 Dec 12:33 | pictures page "unorganized and hard to use" | T9 | No |
+| 27 Dec 12:49 | "the local folder ... has always been ledger-local-mac" | T5 | No |
+| 27 Dec 13:24 | "have you seen it? it shakes with every step he takes" | T23, T31 | No |
+| 27 Dec 22:34 | "why onl 18 gb ram? what is using so much" | T36 | No |
+| 27 Dec 22:46 | (p) his studio stopped for memory; our ComfyUI still open (b) | T36 | No |
+| 27 Dec 23:48 | Meridian "up tp date? ... easy to undertand overview?" | T9 | No |
+| 28 Dec 08:08 | voices "none of them are really good ... all pretty flat" | T6 | Partly: way 1 cannot pick the best take |
+| 28 Dec 08:08 | hands "not convincing at all" | T6 | No (session said all four stand) |
+| 28 Dec 08:31 | a window before the reset, misread | T15 | No |
+| 28 Dec 09:31 | "pause everything at 99%" (the advisor had 98) (b) | T5 | No |
+
+Score since the last run: 111 catches (17 borderline); sessions first on 3, partly on 17, he alone on 91. Five times last week's count. About 60 are the advisor's own conduct (forgetting, misreading, drifting, building, wrong figures); about 30 are the quality of what he played or saw.
+
+## Would this week's three passes have found them? (the method tested, 28 Dec)
+
+With lenses 1 to 36, run before he spoke, the passes would have asked roughly 73 of the 111: earlier work ignored (lens 1, about 14), the question misread (lens 7, about 10), rulings not carried (lens 2), what he sees (lens 3), untested builds (lens 34), estimates (lens 27), the meters (lens 30), stills for film (lens 23), fixes on the instance (lens 32). They would have missed about 38: the advisor building and reordering (nothing asked whether a session keeps to its role); the plan replaced again and again (nothing counted how often the direction changed); dirty, depressing pictures, the wrong year, a dizzying camera (nothing asked how it feels, only whether it was measured); the disk, memory and folders on his PC (lens 30 reads meters, not what our work leaves behind); a female voice for a male part and narrow shop fronts (nothing checked an asset against its own data). The main miss is unchanged for the fifth week, and larger: the type is found, the guard is not set, and the advisor, which reads none of these lenses while it works, makes the same kind of mistake again within hours. Lenses added 28 Dec, used in this week's passes:
+
+37. Is each session staying in its role and in his order of work: the advisor advises and does not build, write prompts for him to paste, widen or shrink what he asked, reorder agreed work, or recommend before the last check is back?
+38. How often has the plan or direction changed this week, does each change name what it replaces and why, and is the agreed plan finished before new work starts?
+39. Does it feel the way the game is meant to feel: fun and lively rather than dirty, boring or depressing; the period recognisable at a glance; nothing that makes a player ill or tired (camera jerk, frame drops, flat voices)?
+40. What does our work leave on his machines and accounts (disk, memory, folders, open sessions, half-finished runs), and is it cleaned and counted without him?
+41. Does every generated asset agree with the data it stands for (a voice's sex and age with the casting sheet, a shop front's width with the measured street, a day cycle with all 24 hours, lips with speech)?
