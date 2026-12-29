@@ -1,0 +1,22 @@
+model: claude-opus-5-6
+effort: high
+
+/goal Five games, one question each, answered from players and makers, so that LEDGER's plan of Sunday 3 January rests on them. Met only when each of the five has its page in GAMES.md (the question, how the game does it as something one could build, the evidence with source, date and size of the sample, what it means for LEDGER), RULES.md says for our 78 rules which are confirmed, which are wrong, and which at most ten are new, a fresh helper has opened twenty of your sources at random and found every number there, and PAGE.md, one page for the owner, is written; or at Wednesday 30 December, 19:00; or at PRICE: 2 points. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, note, end. Nobody answers; you decide.
+
+WHY. The owner, 30 December: our AAA research of November is good, but what holds a player over many evenings is thin, and he asked why only two games were to be added. So the games were chosen by the question they answer, not by how they look. In this order; the first two are his yes, if the points run short the last falls:
+1. GTA VI, five weeks after release: where do players stop and what do they punish? By 27 December tracked PS5 owners had finished chapter 1 to 83, 2 to 70, 3 to 36 in 100. Is that people leaving, or people still busy with the open world?
+2. The Last of Us Part II (Steam since 2025): what makes one single fight or one minute of hiding worth doing for its own sake, and what its enemies do that others do not (names, calls, giving up, searching).
+3. Fable (Playground, out 23 February 2027): the only big game that promises what LEDGER promises, a thousand people with a day of their own who remember. What exactly do they remember, who tells whom, how does the player SEE it, what do people who saw or played it doubt? Where are we different, where are they simply better?
+4. Baldur's Gate 3: how does a deed come back hours later so that players tell each other of it, and what did it cost to write?
+5. Persona 5 Royal: a game made of days and evenings with a deadline. Why does one play one more day? What stands in for the empty hours?
+
+Read block "study1" in ..\SOLVED.md first: what we have already, how the reviews are fetched, what is not to be done twice.
+
+HOW. Players first: Steam reviews of 2, 4 and 5 (300 each, half of them negative, read by a helper and not counted by a word list), the share of owners at each step of the story from Steam's own achievement pages; for 1 the trophy pages, player surveys and reviews of December. Makers next: talks and interviews. X where people compare. Every number with its source and its date; one source is marked THIN; what is your own reasoning is marked so.
+For LEDGER count only what a small team can build and what fits: Britain 1990, one town, third person, crime with consequence, no levels, no unlock trees, no daily rewards, no children, drink or gambling.
+
+THEN three things for Sunday, on PAGE.md: what the two-evenings test must show (five marks are proposed in the block: keep, change or replace each, with the reason); what we have wrong; what we should stop doing.
+
+NO SPOILERS, of any of the five, in anything he reads: no names of missions, chapters or trophies, no turn of a story. GTA VI he is playing now. What you had to read stays out of GAMES.md as well.
+
+HOUSE. ..\HOUSE-RULES.md binds. Two helpers at most, Sonnet for the reading. No game window, no card, no installs, 5 GB of memory; nothing big on the disk (raw reviews go when the count stands). Never open a folder named keys. Nothing paid, no account, no likes or posts; push nothing, change nobody else's folder. PAGE.md: plain words, no file names, no jargon, forty lines at most, the most important thing first.

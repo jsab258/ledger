@@ -780,3 +780,15 @@ Blueprint: 5.1, 5.4, in lane-2026-11, production/lane/blueprint.
 5. Job copy has a second copy of the work on F: since 28 December (copy\REPORT.md says of what). It is no reason to delete the first, and nothing on F: is touched.
 6. twins has joined repeated files into one with several names (..\twins\joined.tsv, HOUSE-RULES 2): sizes by name are larger than what the disk wins.
 Blueprint: 9 (machinery), in lane-2026-11, production/lane/blueprint.
+
+## study1 (job 70, 30 December, 00:20)
+
+1. What there is: branch lane-2026-11 of github.com/jsab258/ledger. production/lane/advisor/what-we-have/D-aaa-design-research.md (read first: what the November research says, how good it is, where it stands in design and game). production/research/lane/aaa-studies (nine studies, 78 rules: WQ, MP, MS, MEM, TALK, FF, IM, DENSE, STORY). production/research/lane/PLAYERS-KCD2-GTAV-RDR2-2026-11-20.md (26,189 reviews). production/lane/blueprint/BLUEPRINT-07-shape.md (an evening, a week, the acts, always something to do). production/lane/synthesis/DESIGN.md section 1 (our loop). Fetch single files, never clone.
+2. Studied already, not again: Kingdom Come 2, Red Dead 2, GTA V and IV, The Witcher 3, Hitman, Shadow of Mordor, Watch Dogs Legion, Disco Elysium, L.A. Noire, Sleeping Dogs, Yakuza, Shenmue, Shadows of Doubt. Mafia is no reference.
+3. Steam's reviews: the old address was retired on 22 October 2026; IUserReviewsService/GetAppReviews on api.steampowered.com needs no key and answers from this PC, one request at a time, 3 to 8 seconds between (branch wip, tools/steam_reviews.py). A word list found 58 of 100 complaints and praised rows were miscounted: let a helper read. Story shares: steamcommunity.com/stats/NUMBER/achievements, or ISteamUserStats/GetGlobalAchievementPercentagesForApp, which gives every row.
+4. A rule of ours that is probably wrong: "after the second chapter nearly nobody leaves" is Red Dead 2's shape (72 to 41 in 100 there, then slowly 20); GTA VI falls in the third.
+5. Five marks proposed for the two-evenings test: something from evening one comes back in evening two to his face; never five minutes with nothing; the second job has two ways; one thing he wants and cannot pay on Friday; no failing for doing it his way.
+6. From the article of 29 December (Steinerman, on X): every main action must be fun for five minutes without a reward. Nothing in our research tests that; game 2 is there for it.
+7. Fable was never looked at in this project. Its makers' own piece on its people: news.xbox.com, 10 June 2026.
+8. His quality bar for looks is another list (Red Dead 2, The Last of Us Part II, GTA V and VI) and not this one.
+Blueprint: 7.2 to 7.18, in lane-2026-11, production/lane/blueprint.
