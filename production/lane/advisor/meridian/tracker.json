@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-28T22:18+01:00",
+ "updated": "2026-12-29T07:10+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -43,7 +43,7 @@
    "id": "move",
    "q": "Do people move and use their hands naturally?",
    "state": "half",
-   "answer": "Not yet. Your sparring film is the best so far. The builder of 28 December is set aside. Walking comes on Tuesday, more movement out of film too."
+   "answer": "Not yet. Movement out of film is the best way so far, but it fails where two bodies touch. Today: a second round for touching, Kimodo for one person, and Frank's walking."
   },
   {
    "id": "speak",
@@ -269,15 +269,14 @@
   },
   {
    "where": "main",
-   "state": "running",
+   "state": "done",
    "steps": [],
    "name": "Movement written as code",
    "what": "Your idea: Opus writes a person's movement as formulas, without any recording, sixteen hours with one goal. Fresh judges must take it for a real recording at least four times in ten.",
-   "wait": "on your main account, until about 05:00 on Tuesday",
    "q": "move",
    "start": "2026-12-28T13:20",
-   "at": "2026-12-28T13:03",
-   "news": "20:43: livelier standing, no more sliding toes, softer landings. It works on until about 05:00."
+   "at": "2026-12-29T05:05",
+   "news": "Finished at about 05:05. The report comes with the morning summary."
   },
   {
    "where": "main",
@@ -293,7 +292,7 @@
   },
   {
    "where": "pc",
-   "state": "waiting",
+   "state": "running",
    "steps": [],
    "name": "Walking, running, doors",
    "what": "Frank starts, walks, runs, turns, stops and goes through doors like a real man.",
@@ -301,7 +300,8 @@
    "fit": "Before the guns, so that Frank with a gun is made only once.",
    "q": "move",
    "start": "2026-12-29T07:00",
-   "news": "It also tries the result of your idea on Frank, as a fourth way."
+   "news": "It also tries the result of your idea on Frank, as a fourth way.",
+   "at": "2026-12-29T07:00"
   },
   {
    "where": "pc",
@@ -598,16 +598,50 @@
   },
   {
    "where": "main",
+   "state": "paused",
+   "steps": [],
+   "name": "Movement out of film, second round",
+   "what": "First a checker that finds your six faults by itself, then many more films from open archives. What fails is thrown away.",
+   "wait": "you paste one prompt, it stands in our chat of 29 December, about 07:15",
+   "fit": "For everything where two bodies touch.",
+   "q": "move",
+   "start": "2026-12-29"
+  },
+  {
+   "where": "pc",
    "state": "running",
+   "steps": [],
+   "name": "Kimodo, ten everyday movements",
+   "what": "A free program from Nvidia that learned from recorded people: sitting down, picking something up, carrying a box, knocking at a door. Shown beside your film movements.",
+   "wait": "until 14:00 at the latest",
+   "fit": "For movements of one person: 669 of the 932.",
+   "q": "move",
+   "start": "2026-12-29T07:09",
+   "at": "2026-12-29T07:09"
+  },
+  {
+   "where": "pc",
+   "state": "running",
+   "steps": [],
+   "name": "Forty more films",
+   "what": "From open archives, above all people who touch each other, picked by a small program and then by eye.",
+   "wait": "twelve by 09:15, the rest by 12:00",
+   "fit": "Feeds the second round. You never film anything yourself.",
+   "q": "move",
+   "start": "2026-12-29T07:09",
+   "at": "2026-12-29T07:09"
+  },
+  {
+   "where": "main",
+   "state": "done",
    "steps": [],
    "name": "Movement out of film",
    "what": "Your sparring test was the best movement so far. Now ten everyday clips, movement only: how long does one take, how good is it, and does it fit two other bodies?",
-   "wait": "on your main account, until about 06:00 on Tuesday",
    "fit": "Feeds the builder with what no recording shows.",
    "q": "move",
    "start": "2026-12-28T21:30",
-   "news": "You started it at about 22:05: thirteen films, a program instead of handwork.",
-   "at": "2026-12-28T22:08"
+   "news": "You: a lot better than the builder, but still many faults. Six named, five of them where two bodies touch. A second round with a strict checker is written.",
+   "at": "2026-12-29T06:08"
   },
   {
    "where": "pc",
@@ -623,14 +657,15 @@
   },
   {
    "where": "pc",
-   "state": "waiting",
+   "state": "running",
    "steps": [],
    "name": "Double files joined",
    "what": "About 33 GB lie two to five times in the folder. One copy each; nothing is deleted.",
-   "wait": "until Tuesday 07:05",
+   "wait": "until about 08:00",
    "fit": "So that the folder comes under 110 GB.",
    "q": "game",
-   "start": "2026-12-29T07:05"
+   "start": "2026-12-29T07:05",
+   "at": "2026-12-29T07:05"
   },
   {
    "where": "later",
@@ -1787,15 +1822,15 @@
      },
      {
       "name": "What hands and bodies do",
-      "state": "open",
-      "text": "The builder of 28 December is set aside. Tonight a program learns movement from thirteen films instead.",
-      "fit": "What your own test showed: movement taken from film looks real. Whether it becomes cheap enough, tonight shows."
+      "state": "making",
+      "text": "Two bodies: out of films, first round better than the builder, still faults where they touch. One body: Kimodo is tried today.",
+      "fit": "Your eye decides. Nothing goes on our people before the checker finds the faults you found."
      },
      {
       "name": "Small life",
       "state": "open",
       "text": "Breathing, gestures while talking, shifting weight, a glance. Only bits, in the walking and the lips.",
-      "fit": "Counted tonight in the book of movements. A proposal comes with the results of both movement runs."
+      "fit": "Counted in the book of movements. A proposal comes once Kimodo and the second film round are in."
      },
      {
       "name": "Lips and face",
