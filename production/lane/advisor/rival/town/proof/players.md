@@ -60,3 +60,35 @@ him a thing to do does not ask who did it; when only the car goes wrong, there i
 the things to come; whoever is asked for news says it, or that there is none; the same remark is told once, then in short, then not at all; the coat is
 seen to go, and is gone; missing wages are owed for the next Friday, and the page says so; the wedding takes place on its Saturday, and there is cake;
 a debt says what it is for; radios are offered against a debt only where there is one; seven sentences are clearer.
+
+## Player 3 (seed 1121, 29 December, 166 answers)
+
+1. *Could you say each time who wants what and what it may cost?* **Yes: none of 166 was marked unclear**, "that flatters the game a little: many were
+   not really about who wants what: drive for fares, let the time pass, sleep." On pages with one real option (go and be there, or let the time pass)
+   "I could name the person, but often not the price". The shakiest: Alison asks whether it was he "who did the job that was planned at the launderette",
+   a job that never happened.
+2. *The next week?* **"Yes.** The week stops just before the three things I most want to see: the old firm's man about who gets the landing, Maureen
+   Jensen's deadline for Sheila, and Ron's envelopes with their list of ticked and unticked names. I would be less keen if next week were again mostly
+   driving and waiting between those."
+3. *A choice that changed what came later?* **Yes.** Taking on the launderette (Tuesday 19:00): called off after he had looked at the place (Wednesday
+   15:42), talked about by the washerwomen (Thursday 09:23), asked about by Alison (Thursday 20:31), thrown at him by Sheila (Saturday 20:45). Telling
+   Alison the truth (Thursday 20:31): on Saturday Sheila had it from Alison, "the best one, because honesty had a price". Sending Ron to collect from
+   Wayne (Saturday 12:06): on Sunday 08:31 he came back without the money.
+   *In the record:* all three stand there. One thing the player added to the first does not belong to it: that the Widow's man told Sheila to leave town
+   came from the Widow's own plan against Frank.
+4. *Dull or senseless:* driving and letting the time pass "filled a huge share of the week" (89 of 166 answers were his own time: 16 drives, 14 visits, 13
+   times "go and be there", 10 waits, 7 nights); "say you will come" with one obvious answer; Alison "says something about him" three times with the
+   same four answers; four envelopes on nearly the same page; visits that hint at news and give "nothing much"; "nobody pays him for it" and then "is
+   paid for it: £31"; the old firm's man who tells him that the old firm's man had a hand in it; "Frank catches him. The other one is quicker"; the
+   Widow who gets out of a grey car and "does not get up when Frank comes in"; the same threat again as a new page; robberies on offer as "background
+   noise"; what helps the job or Sheila hidden behind "something else".
+5. *Remembers best:* "looking inside the thicker envelope: four hundred pounds and eleven names, nine of them ticked. Then, two days later, asking about
+   the other two and being told there is no list, and after a while that one of them has moved away"; the letter from the hospital with Mickey's
+   umbrella; the six coins from the meter, one of them Irish; Eddie, who meets every boat for his sister.
+
+*Mended after this:* where somebody waits and nothing else is left to do, he goes by himself; after a call or a rider the drive goes on; more riders;
+whoever has something on the mind shows it, and a visit there is never for nothing; the same person's remark asks him once, and again only when it goes
+further; a job in hand says from which hour its next step comes up; a threat that has been spoken out is afterwards told in one line with its hour; a
+friend asks whether it is true that Frank did this or that; nobody tells of a deed of their own; five sentences set right. Found on the way: strangers no
+longer hailed him at night (a guard of that afternoon was too wide), and the check for people who speak to him from elsewhere was blind when neither
+place is on the map.

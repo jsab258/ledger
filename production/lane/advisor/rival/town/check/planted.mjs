@@ -21,7 +21,7 @@ const LIES = {
   'afraid of him for nothing': (W) => { for (const p of D.ids) if (p !== me) scare(W, D, p, 0.8); },
   'a cause that cannot bring this': (W) => { for (const e of W.log) if (e.m > 8 * 1440 && e.m < 9 * 1440) e.b = [W.log[0].id]; },
   'somebody paid what he had not': (W) => { const p = 'p:' + someone(W, 9); note(W, { ...base, k: 'paid', who: me, at: null, n: { pence: 500000, pay: [[p, 'pocket', 500000]] } }); W.money[p] -= 500000; W.money.pocket += 500000; },
-  'speaks to him from where he is not': (W) => { const p = D.ids.find((q) => q !== me && where(W, D, q).act === 'asleep' && D.place[where(W, D, q).at]?.off) ?? D.ids.find((q) => q !== me && D.place[where(W, D, q).at]?.off); W.ask = { kind: 'favour', who: p, at: W.me.where.at, a: {}, opts: [{ id: 'x', f: {} }] }; },
+  'speaks to him from where he is not': (W) => { const away = (q) => q !== me && where(W, D, q).at !== W.me.where.at && D.place[where(W, D, q).at]?.off, p = D.ids.find((q) => away(q) && where(W, D, q).act === 'asleep') ?? D.ids.find(away); /* not whoever sits in the same house as he does: that would be no lie */ W.ask = { kind: 'favour', who: p, at: W.me.where.at, a: {}, opts: [{ id: 'x', f: {} }] }; },
   'a kind of thing no rule brings': (W) => { note(W, { ...base, k: 'dies.of.it', who: null, to: me, v: 3 }); },
   // the right sort of cause, but another man's
   'a cause that has nothing to do with it': (W) => { const at = Object.fromEntries(W.log.map((e) => [e.id, e])); let n = 0; for (const e of W.log) { if (e.m < 6 * 1440 || n > 9) continue; const z0 = at[e.b[0]]; if (!z0) continue; const t = touched(W, D, e), z = W.log.find((x) => x.k === z0.k && x.m <= e.m && x.id !== e.id && ![...touched(W, D, x)].some((q) => t.has(q))); if (z) { e.b = [z.id]; n++; } } },

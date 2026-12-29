@@ -527,6 +527,7 @@
     "round": "{who} collects at {at}: {pence:gbp}.",
     "door.refuses": "{who} at {at} will not pay by the week any longer.",
     "nobody.at.counter": "{who} finds nobody at the counter of {at}.",
+    "round.nothing": "{to} comes to collect at {at}, and {who} has nothing in the till.",
     "share.no": "Frank wants a tenth of {at}. {to} [!way:will not hear of it][?way:does not give way].",
     "share": "[!way:Frank has a share in {at} now.][?way=favour:{to} lets Frank have a tenth of {at}. It costs him no money: a favour for a favour.][?way=pressure:Frank leans on the counter at {at} and says that a tenth of it is his from now on. {to} gives way.][?way=money:Frank buys a tenth of {at} from {to}, for {pence:gbp}.][?nominee: The paper is in the name of {nominee:nm}.]",
     "shift.ordered": "Frank puts every car on the cold-store shift from tomorrow.",

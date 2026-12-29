@@ -132,9 +132,11 @@ function comes(W, D) {
   const rows = D.threads.small.filter((r) => { if (r.rider || r.foot) return false; const u = X.used[r.id]?.at(-1), s = r.s['1']; return !(u > W.now - 9 * DAY) && inHours(x, s.h) && (can || !s.face) && (!s.spot || D.roles[s.spot] === at); }).map((r) => [chance(W, `small|${r.id}|${hour}`) * (r.w ?? 1) - 0.45 * (X.used[r.id]?.length ?? 0), r]).sort((a, b) => b[0] - a[0] || (a[1].id < b[1].id ? -1 : 1));
   for (const [, r] of rows.slice(0, 18)) { const c = cast(W, D, r, l0, hour); if (!c) continue; const t = opens(W, D, r, c, true); if (tries(W, D, t, r.s['1'], { id: t.id, k: 1, once: true })) { (X.used[r.id] ??= []).push(W.now); X.met[c.p] = W.now; use(W, 'threads.stops'); return true; } delete X.minor[t.id]; } return false;
 }
-// he looks in on somebody: often enough it is just then that there is something they would have come to him with
+// who has something on the mind today that they would come to him with sooner or later: it can be seen in passing
+const mayBring = (W, D, p) => on(W, 'honest') && !!D.people[p] && about(W, D, p, true) && !(W.threads.met[p] > W.now - 4 * DAY) && chance(W, `visit|${p}|${dayOf(W.now)}`) <= D.threads.n.visit;
+// he looks in on somebody, and it comes out
 function visited(W, D, p, e) {
-  if (!on(W, 'honest') || W.ask || Me.held(W) || !about(W, D, p, true) || W.threads.met[p] > W.now - 4 * DAY || chance(W, `visit|${p}|${dayOf(W.now)}`) > D.threads.n.visit) return false; const X = W.threads, x = minOf(W.now), hour = Math.floor(W.now / 60);
+  if (W.ask || Me.held(W) || !mayBring(W, D, p)) return false; const X = W.threads, x = minOf(W.now), hour = Math.floor(W.now / 60);
   const rows = D.threads.small.filter((r) => { const s = r.s['1']; return !r.rider && !r.foot && !s.spot && !r.spot && s.how === 'comes' && !((X.used[r.id] ?? []).at(-1) > W.now - 9 * DAY) && inHours(x, s.h); }).map((r) => [chance(W, `small|${r.id}|${hour}`) * (r.w ?? 1) - 0.45 * (X.used[r.id]?.length ?? 0), r]).sort((a, b) => b[0] - a[0] || (a[1].id < b[1].id ? -1 : 1));
   for (const [, r] of rows) { const c = cast(W, D, r, [p], hour); if (!c) continue; const t = opens(W, D, r, c, true); t.f.visit = true; (X.used[r.id] ??= []).push(W.now); X.met[p] = W.now; use(W, 'threads.visit'); asks(W, D, t, r.s['1'], p); return true; } return false;
 }
@@ -144,7 +146,7 @@ function stranger(W, D) { if (!on(W, 'honest') || W.ask || W.nextWord(W) - W.now
 function idles(W, D) {
   const w = W.me.where, stands = w.act === 'about the street', rank = /^waits on the (rank|radio)$/.test(w.act ?? ''); if (!w.at || W.me.nocar || !(stands || rank) || W.nextWord(W) - W.now < 75 || !strange(W, D)) return false;
   if (stands ? metres(D, w.at, W.me.carAt) > 45 : W.agenda.some((e) => e.run === 'fares.on' && (e.a.who || e.a.mt || e.a.tail || e.at - W.now < 12))) return false; if (rank) { drop(W, (e) => e.run === 'fares.on'); Me.early(W); } else Me.cut(W);
-  const l = D.n.street_fare_places.filter((q) => q !== w.at), to = l[Math.floor(chance(W, `off to|${W.now}`) * l.length)]; plan(W, W.now, 'fares.on', { key: 'on', who: null, from: w.at, to, mins: 5, wrinkle: null, row: null, radio: false }); return true;
+  const l = D.n.street_fare_places.filter((q) => q !== w.at), to = l[Math.floor(chance(W, `off to|${W.now}`) * l.length)]; plan(W, W.now, 'fares.on', { key: 'on', who: null, from: w.at, to, mins: 5, wrinkle: null, row: null, radio: false, hails: true }); return true;
 }
 // and where he stands about without a car, or walks, or nobody has come for a long time, it is somebody who goes by on foot
 const walks = (W) => { const z = W.me.segs.at(-1); return !W.me.where.at && z.by === 'foot' && z.a <= W.now && z.b - W.now >= 14; };
@@ -156,7 +158,7 @@ function measure(W, D, t) {
   const k = l.map((q) => [(R[q].w ?? 1) * (0.5 + chance(W, `measure|${q}|${c.used.length}`)), q]).sort((a, b) => b[0] - a[0])[0][1]; c.used.push(k); if (k === 'driver') t.q = cars[0]; if (k === 'regular') t.q = rode[0]; use(W, 'threads.cabs.' + k); return k;
 }
 const share = (W, D) => { const c = W.threads.cab; c.share = r2(Math.max(0.6, 1 - Object.entries(c.on).reduce((s, [k, v]) => s + v * (D.threads.n.cut[k] ?? 0), 0))); }, over = (W, how, x) => { const c = W.threads.cab; c.over = how; c.on = {}; c.share = x; };
-export const WIRE = { visited, rivalCab: (W) => W.threads?.cab.share ?? 1, stranger, unknownFor: (W, D) => { if (!on(W, 'honest')) return 0; alone(W, D); return nameless(W); } };
+export const WIRE = { visited, mayBring, rivalCab: (W) => W.threads?.cab.share ?? 1, stranger, unknownFor: (W, D) => { if (!on(W, 'honest')) return 0; alone(W, D); return nameless(W); } };
 // ---- his answer ----
 export const ANSWER = { thread: (W, D, ask, o, b) => {
   const t = get(W, ask.a.id); if (!t || t.end || t.k !== ask.a.k) return; const a = { id: t.id, k: t.k, i: o.a.i, e: ask.a.e, b, phone: ask.a.phone }; plan(W, W.now + 6 * 60, 'threads.check', { key: `${t.id}|${t.k}`, ...a }); sets_off(W, D, t, a); if (get(W, a.id) && !t.end && t.k === a.k) plan(W, W.now + 75, 'threads.again', { key: `${t.id}|${t.k}`, ...a });
