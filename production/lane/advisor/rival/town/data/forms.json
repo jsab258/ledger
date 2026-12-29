@@ -1,0 +1,137 @@
+{
+ "why": "More forms for the sentences that are said most often, in the second town only (tell.mjs, fill): the key is the sentence as it stands in data/tell.json, and the forms take turns with it. A sentence that is not in here is always said in the same way.",
+ "forms": {
+  "{who} makes up {who.his} mind to go to the police about {deed:deed}.": [
+   "{who} has thought about it long enough, and means to go to the police about {deed:deed}.",
+   "{who} puts {who.his} coat on, to go to the police about {deed:deed}.",
+   "{who} will not keep {deed:deed} to {who.self} any longer: {who.he} means to go to the police."
+  ],
+  "[?to:{to} waits for Frank at {place:pl}.][!to:Frank is waited for at {place:pl}.]{end}": [
+   "[?to:{to} is at {place:pl} at the hour, and Frank is not.][!to:At {place:pl} they look at the clock, and Frank is not there.]{end}",
+   "[?to:{to} sits at {place:pl} and looks at the door.][!to:Nobody comes to {place:pl}, and Frank had been expected.]{end}"
+  ],
+  "[?out:Frank pays {pence:gbp} a week for {what}.][!out:{who} brings {pence:gbp} for {what}.]": [
+   "[?out:{pence:gbp} goes out for {what}, as every week.][!out:For {what} {who} counts out {pence:gbp}.]",
+   "[?out:Frank pays {pence:gbp} for {what}.][!out:{pence:gbp} from {who}, for {what}.]"
+  ],
+  "Frank sells {what} to {to} for {pence:gbp}.[?hot: {to.He} has heard where it comes from, and pays by that.]": [
+   "{to} looks {what} over, and gives Frank {pence:gbp}.[?hot: {to.He} has heard where it comes from, and pays by that.]",
+   "{what} goes to {to}, for {pence:gbp}.[?hot: It is known where it was before, and that is taken off the price.]"
+  ],
+  "Frank is taken in[ over {deed:deed}], for as much as {hours} hours.[?kit: They keep the {kit}.]": [
+   "They take Frank in[, over {deed:deed}], for as much as {hours} hours.[?kit: The {kit} stays with them.]",
+   "Frank goes with them to the station[, over {deed:deed}]; it may be for {hours} hours.[?kit: They keep the {kit}.]"
+  ],
+  "{who} signs a statement about {deed:deed}[?named:, with a name in it].": [
+   "{who} puts {who.his} name to a statement about {deed:deed}[?named:, and there is a name in it].",
+   "{who} has it written down at the station, about {deed:deed}[?named:, with a name], and signs."
+  ],
+  "The count with {to}: {pence:gbp} into the tin, which holds {tin:gbp} now[?dirty:, and {dirty:gbp} on him that no fare explains].": [
+   "Frank and {to} count: {pence:gbp} goes into the tin, and that makes {tin:gbp}[?dirty:; there is {dirty:gbp} on him besides that no fare explains].",
+   "{to} counts {pence:gbp} into the tin and writes {tin:gbp} under it[?dirty:, and does not ask about the {dirty:gbp} that no fare explains]."
+  ],
+  "He is allowed one telephone call. [?to:He rings {to}.][!to:He rings nobody.][?ok: {to.he} says {to.he} will be there.][?deaf: {to.he} puts the receiver down.]": [
+   "There is one telephone call. [?to:It goes to {to}.][!to:He does not want it.][?ok: {to.he} says {to.he} will be there.][?deaf: {to.he} puts the receiver down.]",
+   "They push the telephone across to him, once. [?to:He rings {to}.][!to:He pushes it back.][?ok: {to.he} says {to.he} will be there.][?deaf: {to.he} puts the receiver down.]"
+  ],
+  "{who} holds up {what} at {at} and asks whose it is.[ {got:nm} knows it.]": [
+   "At {at} {who} lays {what} on the counter, and asks whether anybody has seen it before.[ {got:nm} has.]",
+   "{who} has {what} with {who.him} at {at}, in a bag, and shows it round.[ {got:nm} knows whose it is.]"
+  ],
+  "In the interview room he {how~interview}.": [
+   "There is a tape running, and he {how~interview}.",
+   "They ask him the same thing three times. He {how~interview}."
+  ],
+  "[?who:{who} has waited for Frank at {place:pl}.][!who:Frank has been waited for at {place:pl}.] Nobody had told him.": [
+   "[?who:{who} has stood about at {place:pl} for Frank.][!who:Somebody has stood about at {place:pl} for Frank.] The word had not reached him.",
+   "[?who:At {place:pl} {who} has waited, and gone again.][!who:At {place:pl} somebody has waited, and gone again.] Nobody had told Frank."
+  ],
+  "{who} will work for Frank[, for {wage:gbp} a week][?how=by what he holds:, because of what Frank holds on {who.him}].": [
+   "{who} says yes: {who.he} works for Frank from now on[, for {wage:gbp} a week][?how=by what he holds:, because of what Frank holds on {who.him}].",
+   "From now on {who} is one of Frank's people[, for {wage:gbp} a week][?how=by what he holds:, and knows why {who.he} could not say no]."
+  ],
+  "{who} goes after him, a street behind.": [
+   "{who} is behind him, and does not come nearer.",
+   "{who} follows, on the other side of the street."
+  ],
+  "It is to be {hour:when}, at {place:pl}.[?to: {to} will be there.][?alone: He goes alone.][?sits: {sits:nm} is there at that hour.]": [
+   "The hour is set: {hour:when}, at {place:pl}.[?to: {to} knows it too.][?alone: Nobody goes with him.][?sits: {sits:nm} is there at that hour.]",
+   "{hour:when}, at {place:pl}: that is the hour.[?to: {to} will be there.][?alone: He goes alone.][?sits: He knows that {sits:nm} is there then.]"
+  ],
+  "{who} knows now who was behind {deed:deed}[: {from:nm} has told {who.him}].": [
+   "{who} has the name now, of whoever was behind {deed:deed}[: {from:nm} has told {who.him}].",
+   "It has come round to {who} who was behind {deed:deed}[: {from:nm} has told {who.him}]."
+  ],
+  "{who} got nothing by the hour {who.he} had set, and does what {who.he} said: {vow~vowed}.": [
+   "The hour that {who} had set has gone by, and {who.he} does what {who.he} said: {vow~vowed}.",
+   "{who} has waited for as long as {who.he} said, and not longer: {vow~vowed}."
+  ],
+  "{who} will not speak to Frank or serve him any more, over {deed:deed}.": [
+   "{who} looks past Frank from now on, over {deed:deed}.",
+   "For {who} Frank is not there any more, since {deed:deed}."
+  ],
+  "Frank stands before the bench, upstairs at the station, over {deeds:deed}.[?fetched: He has been brought up from the cell.][?against: Against him: {against:nm}.][!against: Against him there is only the sergeant with his sheet.][?for: For him: {for:nm}.][?own: Nobody had asked {own:nm} to come.][!for: Nobody has come to speak for him.]": [
+   "They call him upstairs, before the bench, over {deeds:deed}.[?fetched: He comes from the cell, without a tie.][?against: Against him: {against:nm}.][!against: Against him there is the sergeant, who reads from a sheet.][?for: For him: {for:nm}.][?own: Nobody had asked {own:nm} to come.][!for: On the other side there is an empty chair.]"
+  ],
+  "A fare runs without paying. Frank has him within {secs} seconds, and is paid.": [
+   "The fare is out of the door before the car stands. Frank catches him after {secs} seconds, and is paid.",
+   "Somebody opens the door at the lights, and runs. It takes Frank {secs} seconds, and then there is the money."
+  ],
+  "{who} begins to press him: {id~presses}.": [
+   "From now on {who} leans on him: {id~presses}.",
+   "{who} has begun with him: {id~presses}."
+  ],
+  "{who} waits for him at {place:pl} for nothing, and goes home.": [
+   "{who} has sat at {place:pl} for him, and goes home.",
+   "At {place:pl} {who} gives him another ten minutes, and then goes."
+  ],
+  "Frank wakes at {place:pl} {hours} hours later.": [
+   "It is {hours} hours later when Frank opens his eyes, at {place:pl}.",
+   "{hours} hours are gone. Frank is lying at {place:pl}."
+  ],
+  "{who} goes to {place:pl} with {what}, to ask whose it is.": [
+   "{who} takes {what} to {place:pl}: somebody there may know it.",
+   "{who} has {what} in the car, and drives to {place:pl}, to show it."
+  ],
+  "{to} calls Frank out in front of everybody at {by_at}.": [
+   "{to} says it aloud at {by_at}, so that everybody can hear it.",
+   "At {by_at} it goes quiet: {to} has stood up, and means Frank."
+  ],
+  "[?town:Frank pays {pence:gbp} of his fine at the station desk.][!town:Frank pays {to} {pence:gbp}, as the bench has laid down.][?left: {left:count|Friday|Fridays} more.][!left: That was the last of it.]": [
+   "[?town:{pence:gbp} of the fine, over the desk at the station.][!town:{to} has {pence:gbp} from Frank, as the bench has laid down.][?left: {left:count|Friday|Fridays} more.][!left: That was the last of it.]",
+   "[?town:The desk at the station takes {pence:gbp} off his fine.][!town:It is Friday, and Frank pays {to} {pence:gbp}.][?left: {left:count|Friday|Fridays} more.][!left: That was the last of it.]"
+  ],
+  "{who} asks Frank to find out who was behind {deed:deed}[, for {pence:gbp}].": [
+   "{who} would like to know who was behind {deed:deed}, and asks Frank to listen[: there would be {pence:gbp} in it].",
+   "Frank hears a good deal, {who} says; whether he could find out who was behind {deed:deed}[, for {pence:gbp}]."
+  ],
+  "In the next cell somebody knocks on the wall. It is {who}. [?how=talk to him:They talk along the pipe until they are told to stop it.][?how=let him knock:Frank does not answer.]": [
+   "There is a knock from the next cell, and then two. It is {who}. [?how=talk to him:They talk by way of the water pipe, about who is where, until a boot kicks the door.][?how=let him knock:Frank lies still until it stops.]",
+   "{who} is in the cell beside his, and wants somebody to talk to. [?how=talk to him:It is slow work, through a wall, and it makes an hour shorter.][?how=let him knock:Frank turns over.]"
+  ],
+  "they have him by the collar": [
+   "one of them has his foot out",
+   "there is a second one at the corner",
+   "he slips on the wet setts, and they are over him"
+  ],
+  "Frank says that he will keep his ears open.": [
+   "Frank says that he will ask about.",
+   "Frank promises nothing, and remembers it.",
+   "If he hears anything, Frank says."
+  ],
+  "{who} asks for him at the counter and is given ten minutes. [?how=somebody:Frank wants somebody to stand before {of:nm} for him, {hour:dh}.][?how=a man at their hour:Frank wants a man there {plan:dh}, when they come.][?how=what is being said:Frank wants to hear what is being said outside.][?how=home, and mind the cars:Frank sends {who.him} home, to mind the cars.]": [
+   "{who} has come to the station for him, and sits on the other side of the table. [?how=somebody:Frank wants somebody to stand before {of:nm} for him, {hour:dh}.][?how=a man at their hour:Frank wants a man there {plan:dh}, when they come.][?how=what is being said:Frank wants to hear what is being said outside.][?how=home, and mind the cars:Frank sends {who.him} home, to mind the cars.]",
+   "Ten minutes with {who}, and a constable by the door. [?how=somebody:Somebody is to stand before {of:nm} for him, {hour:dh}.][?how=a man at their hour:Somebody is to be there {plan:dh}, when they come.][?how=what is being said:Frank asks what they are saying outside.][?how=home, and mind the cars:Frank says that {who.he} should go home, and mind the cars.]"
+  ],
+  "{who} {sign~signs}.[?for=short: {who.He} has not forgotten the Friday when {who.he} was paid short.][?for=threat: It is since Frank threatened {who.him}.][?for=sat: Frank let {who.him} sit in a cell.][?for=beaten: Frank has had his hands on {who.him}.][!for: Nobody has said why.]": [
+   "{who} {sign~signs}.[?for=short: There was a Friday when {who.he} was paid short.][?for=threat: Frank has threatened {who.him}, and it stays with {who.him}.][?for=sat: {who.He} sat in a cell, and Frank did nothing.][?for=beaten: {who.He} has had Frank's hands on {who.him}.][!for: {who.He} does not say why.]",
+   "{who} {sign~signs}.[?for=short: One counts one's money twice after a short Friday.][?for=threat: It is since Frank threatened {who.him}.][?for=sat: Nobody had fetched {who.him} out of the cell.][?for=beaten: Frank has had his hands on {who.him}.][!for: It may be nothing.]"
+  ],
+  "Frank tells {to.him} what it will cost {to.him} to go on.": [
+   "Frank shuts the door first, and then says it.",
+   "Frank says it quietly, and holds {to.him} by the coat while he does.",
+   "Frank asks how much {to.he} thinks a whole hand is worth.",
+   "Frank wants to know who would look after {to.his} house if {to.he} were laid up."
+  ]
+ }
+}

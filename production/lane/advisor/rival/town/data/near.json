@@ -1973,7 +1973,7 @@
      "o": [
       {
        "id": "drive",
-       "l": "drive {who.him}, and not ask",
+       "l": "drive {who.him}, and ask nothing",
        "g": "it is the better part of an hour",
        "f": {
         "mins": 45,

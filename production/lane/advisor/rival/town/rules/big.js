@@ -4,7 +4,7 @@
 // Owns: big.
 import { DAY, dayOf, minOf, clamp } from './time.js';
 import { metres, isOpen, outdoors } from './map.js';
-import { note, use, chance, promise, openDue, put } from './record.js';
+import { note, use, chance, promise, openDue, plan, put } from './record.js';
 import { where, at as whoAt, alive, asleep, send, hold as holdUp } from './people.js';
 import { move, spend, has, worth } from './purse.js';
 import { like, refuses, tie, meet } from './bonds.js';
@@ -78,8 +78,10 @@ export function waits(W, D) {
 // ---- a job that is over before it began: whoever stood in the way knows what was meant ----
 function over(W, D, j, step, p, b, n = {}) {
   const me = me0(D), o = owner(D, j.at), e = note(W, { r: 'big.over', k: 'job.over', who: me, to: p && p !== me ? p : null, at: !p || p === me || where(W, D, p).at === W.me.where.at ? W.me.where.at : null, n: { place: j.at, what: j.what, step, owner: o !== p ? o : undefined, ...n }, settles: n.due, b: [].concat(b).filter(Boolean), v: 2 }); if (j.due && !n.due && openDue(W, j.due)) note(W, { r: 'big.off', k: 'called.off', who: me, at: W.me.where.at, n: { what: j.what }, lifts: j.due, b: [e], v: 0 }); j.end = step; j.done = W.now; j.endE = e; closes(W, 1.2); use(W, 'big.over.' + step);
-  if (p && p !== me && alive(W, p)) knows(W, D, j, p, e, n.how ?? 'told', n.who); else told(W, D, j, e); return e;
+  if (p && p !== me && alive(W, p)) knows(W, D, j, p, e, n.how ?? 'told', n.who); else told(W, D, j, e); if (!outside(W, j).length) plan(W, W.now + 200, 'big.leaks', { key: j.id, id: j.id, e, n: 0 }); return e;
 }
+// whoever knows of it and had no part in it
+const outside = (W, j) => j.know.filter((p) => p !== j.tip && p !== j.got.man?.p && !j.asked.includes(p) && alive(W, p));
 const closes = (W, times = 1) => { W.big.cur = null; W.big.next = W.now + Math.round(1.6 * DAY * times * (0.8 + 0.5 * chance(W, `rest|${W.big.n}`))); };
 // what was meant becomes a thing that can be known like any deed: he knows it, whoever was to come along knows it, and whoever it reached
 function meant(W, D, j, e) { if (j.d) return j.d; const o = owner(D, j.at), man = j.got.man?.p; j.d = M.deed(W, { k: 'planned', by: me0(D), on: D.people[o] ? o : null, at: j.at, sev: 0.42, lvl: 1, e, men: man ? [man] : [] }); M.markDeed(W, j.d, 'job', j.id); for (const p of [me0(D), man]) if (p) M.learn(W, D, p, { d: j.d, how: 'did', from: p, at: j.at, sure: 1, who: 4, e }); return j.d; }
@@ -119,9 +121,20 @@ export const RUN = {
     const pence = buys ? a.pence : 0, e = buys ? spend(W, { r: 'big.tools', k: 'job.tools', who: me0(D), to: p, at: W.me.where.at, n: { place: j.at, what: j.what, w: a.w, pence }, b: [a.b, j.e], v: 2 }, pence, 'p:' + p) : says(W, D, j, 'tools', p, { w: a.w }, [a.b, j.e]); if (!e) { j.next = W.now + 60; Me.stay(W, 5, 'has not the money on him'); return; } Me.takeKit(W, 'crowbar'); if (buys) Me.takeKit(W, 'torch'); Me.stay(W, 12, 'gets what he needs'); got(W, j, 'tools', a.w, { p, e }); },
   'big.man': (W, D, a) => { const j = W.big.jobs[a.id]; if (!j || j.end || !there(W, D, a, j)) return; const p = a.p, yes = !fails(W, j, 'man', p, 1 - joins(W, D, p)), t = temper(D, p); j.asked.push(p); Me.stay(W, 15, 'talks it over'); if (!yes) { const e = says(W, D, j, 'asked', p, { w: 'man', no: true }, [a.b, j.e]); if (chance(W, `tells|${j.id}|${p}`) < 0.25 + 0.5 * t.mouth + 0.3 * t.law - 0.4 * W.regard[p]) { over(W, D, j, 'man', p, [e], { w: 'asks' }); return; } knows(W, D, j, p, e, 'told'); j.next = W.now + 50; use(W, 'big.refused'); return; } const e = says(W, D, j, 'man', p, { w: 'asks' }, [a.b, j.e]); got(W, j, 'man', 'asks', { p, e }); like(W, p, 0.02, e); },
   'big.car': (W, D, a) => { const j = W.big.jobs[a.id]; if (!j || j.end || !there(W, D, a, j)) return; const p = a.p, t = temper(D, p); j.asked.push(p); Me.stay(W, 12, 'asks for a car'); if (fails(W, j, 'car', p, lends(W, D, p) * 0.9)) { const e = says(W, D, j, 'asked', p, { w: 'car', no: true }, [a.b, j.e]); if (t.mouth + t.law < 0.75) { knows(W, D, j, p, e, 'told'); j.next = W.now + 50; return; } over(W, D, j, 'car', p, [e], { w: 'lends' }); return; } const e = spend(W, { r: 'big.car', k: 'job.car', who: me0(D), to: p, at: W.me.where.at, n: { place: j.at, what: j.what, w: 'lends', pence: a.pence }, b: [a.b, j.e], v: 2 }, a.pence, 'p:' + p, { dirty: true }); if (!e) { j.next = W.now + 60; return; } got(W, j, 'car', 'lends', { p, e }); },
+  // whoever was in on it and has nothing from it talks of it to somebody he sits with, sooner or later
+  'big.leaks': (W, D, a) => {
+    const j = W.big.jobs[a.id]; if (outside(W, j).length || a.n > 30) return; const d = j.d, inOn = [j.tip, j.got.man?.p, ...j.know].filter((p, i, l) => p && l.indexOf(p) === i && p !== me0(D) && !held(W, D, p) && (!d || M.has(W, p, d))), l = [];
+    for (const p of inOn) { const at = awakeAt(W, D, p); if (!at) continue; for (const q of whoAt(W, D, at)) { if (q === me0(D) || inOn.includes(q) || asleep(W, D, q) || held(W, D, q) || D.roles.officers.includes(q) || D.people[q].kind === 'officer') continue; l.push([tie(D, p, q) + 0.4 * temper(D, p).mouth + 0.2 * chance(W, `leaks|${j.id}|${p}|${q}`), p, q, at]); } }
+    const x = l.sort((y, z) => z[0] - y[0] || (y[2] < z[2] ? -1 : 1))[0]; if (!x || x[0] < 0.75 - 0.03 * a.n) { plan(W, W.now + 170, 'big.leaks', { ...a, key: a.key, n: a.n + 1 }); return; }
+    const e = note(W, { r: 'big.leaks', k: 'job.leaks', who: x[1], to: x[2], at: x[3], n: { place: j.at, what: j.what }, knows: [j.d], b: [a.e], v: 1 }); M.learn(W, D, x[2], { d: j.d, how: 'told', from: x[1], at: x[3], sure: 0.7, who: 4, e }); j.know.push(x[2]); use(W, 'big.leaks'); },
   'big.night': (W, D, a) => {
-    const j = W.big.jobs[a.id], me = me0(D), due = j.due, b = [W.dues[due].from], man = j.got.man?.p, mate = man && where(W, D, man).at === j.at ? man : null, o = owner(D, j.at); j.due = null; const know = mate ?? man ?? j.tip ?? o;
-    if (W.me.where.at !== j.at || W.me.where.act === 'asleep' || Me.held(W)) { over(W, D, j, 'hour', know, b, { due, why: 'away' }); return; }
+    const j = W.big.jobs[a.id]; if (!j || j.end) return; const me = me0(D), due = j.due, b = due ? [W.dues[due].from] : [a.e], man = j.got.man?.p, mate = man && where(W, D, man).at === j.at ? man : null, o = owner(D, j.at); j.due = null; const know = mate ?? man ?? j.tip ?? o;
+    if (W.me.where.at !== j.at || W.me.where.act === 'asleep' || Me.held(W)) {
+      // he is on his way: whoever waits there waits a while longer. Else the hour is gone, and once he may set another
+      const g = W.me.segs.at(-1); if (due && !Me.held(W) && g && !g.at && g.to === j.at && g.b > W.now && g.b - W.now <= 35) { const e = note(W, { r: 'big.late', k: 'job.late', who: me, to: mate, at: null, n: { place: j.at, what: j.what }, settles: due, b, v: 1 }); plan(W, g.b + 1, 'big.night', { key: j.id, id: j.id, e }); use(W, 'big.late'); return; }
+      if (j.missed) { over(W, D, j, 'hour', know, b, { due: due ?? undefined, why: 'away' }); return; } j.missed = W.now; const e = note(W, { r: 'big.misses', k: 'job.missed', who: me, to: mate, at: null, n: { place: j.at, what: j.what, held: Me.held(W) || undefined }, settles: due ?? undefined, b, v: 2 }); use(W, 'big.missed'); delete j.got.hour; j.steps = j.steps.filter((s) => s !== 'hour'); j.next = W.now + 60;
+      if (mate) { like(W, mate, -0.04, e); if (W.regard[mate] < 0.1 || temper(D, mate).nerve < 0.4) { note(W, { r: 'big.misses', k: 'job.leaves', who: mate, to: null, at: j.at, n: { place: j.at, what: j.what }, b: [e], v: 1 }); j.asked.push(mate); if (!j.know.includes(mate)) j.know.push(mate); delete j.got.man; j.steps = j.steps.filter((s) => s !== 'man'); use(W, 'big.leaves'); } } return;
+    }
     const c = j.got.car, word = j.got.look.w === 'word'; if (c.w === 'takes' && fails(W, j, 'car', 'taken', 0.1)) { const p = D.roles.officers.find((q) => awakeAt(W, D, q)) ?? D.roles.officers[0]; over(W, D, j, 'car', p, b, { due, why: 'missed', how: 'saw', who: 3 }); return; }
     if (fails(W, j, 'hour', null, 0.04 + (word ? 0.09 : 0))) { over(W, D, j, 'hour', know, b, { due, why: chance(W, `gone|${j.id}`) < 0.5 ? 'gone' : 'first' }); return; }
     const inside = sitsAt(W, D, j, W.now).filter((p) => p !== o || !asleep(W, D, p)), up = inside.find((p) => !asleep(W, D, p)) ?? null, lost = man && !mate, shy = mate && temper(D, mate).nerve < 0.45 && chance(W, `shy|${j.id}`) < 0.5, light = !up && chance(W, `light|${j.id}`) < (word ? 0.45 : 0.25), what = up ? 'somebody' : lost ? 'no man' : shy ? 'shy' : light ? 'light' : 'quiet';
