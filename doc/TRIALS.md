@@ -243,4 +243,6 @@ What looked right to it: the walk, reaching out before the door moves, the climb
 | Head and chest went through the open leaf, 51 times in 48 minutes of random play | the leaf was no wall | 8 times, in five moments when he turns to and fro on the threshold itself |
 | Turned away at the wrong moment, he left the door standing ajar for good | half shut counted as shut | it falls to |
 
+**What is left of the cost.** By the clock 287 of 106,560 steps (24 rounds) took longer than 0.3 thousandths of a second. 243 of them fell while the browser was clearing up its memory; with that taken off 47 remain, four in ten thousand. The sum of the work itself is never over 0.3 (`tools/cost.mjs`). Each step leaves about 28 kilobytes behind, which is what has to be cleared up; the look-ahead as one plain loop saved 2 of them and changed nothing by the clock, so it stayed out.
+
 **Is he still the man the helpers judged?** The code of round five (commit 428b2bdf) and today's were sent along the same 71 recorded paths, with the same people. On the middle path a joint stands 0.17 degrees from where it stood then; in the brisk walk and the run 5 to 8 degrees, because he gets up to speed differently. `tools/judge.py` (0.5 = it guesses, 1 = it always knows) gives 0.77 for the walk (then 0.82) and 0.42 for the run (then 0.53). No people have judged this last state.
