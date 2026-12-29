@@ -63,4 +63,4 @@ All joints together: slow 100 %, ordinary 100 %, fast 100 %, run 99 %.
 
 ### Cost of a person, thousandths of a second a picture
 
-standing 0.0432, walking 0.0534, turning 0.061, running 0.0618
+standing 0.0444, walking 0.0667, turning 0.058, running 0.0618

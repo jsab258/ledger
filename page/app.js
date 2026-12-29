@@ -95,7 +95,7 @@ function frame(ms) {
     const m = blend(A, B, clamp(acc / DT, 0, 1)); me.set(m.P, m.Q); W.leaf.set(W.door.a, W.door.press || 0);
     // the camera comes round behind him by itself, unless the player turns it
     const u = Math.hypot(w.ux, w.uz); const D = W.door, at = D.state !== 'shut' && D.dir && Math.abs(D.rel(w.bx, w.bz)[0]) < 1.6, go = view.free <= 0 && u > 0.4;      // at the door the camera looks through it and holds still
-    if (view.free > 0) view.yv = 0; else { const d = wrap((at ? D.yaw + (D.dir < 0 ? Math.PI : 0) : Math.atan2(w.ux, w.uz)) - view.yaw), v = go || at ? d * (auto || at ? 1.5 : 0.9 * Math.max(0, Math.cos(d * 0.55))) : 0; view.yv = (view.yv || 0) + (v - (view.yv || 0)) * (1 - Math.exp(-dt * 4)); view.yaw += view.yv * dt; }          // it gets going softly and comes to rest softly
+    if (view.free > 0) view.yv = 0; else { const d = wrap((at ? D.yaw + (Math.cos(view.yaw - D.yaw) < 0 ? Math.PI : 0) : Math.atan2(w.ux, w.uz)) - view.yaw), v = go || at ? d * (auto || at ? 1.5 : 0.9 * Math.max(0, Math.cos(d * 0.55))) : 0; view.yv = (view.yv || 0) + (v - (view.yv || 0)) * (1 - Math.exp(-dt * 4)); view.yaw += view.yv * dt; }          // it gets going softly and comes to rest softly
     if (go) { view.pitch += (0.10 - view.pitch) * (1 - Math.exp(-dt * 0.6)); }
     look(m.P[0], m.P[1] + 0.06, m.P[2], dt);
   } else {
