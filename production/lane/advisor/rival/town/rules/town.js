@@ -11,7 +11,7 @@ import * as Me from './me.js';
 import * as Fares from './fares.js';
 import * as Life from './life.js';
 import { DAY, dayOf } from './time.js';
-import { minutes } from './map.js';
+import { minutes, shutFor } from './map.js';
 import { pack, unpack } from './pack.js';
 import { EXTRA } from './groups.js';
 import * as On from './on.js';
@@ -43,9 +43,10 @@ export function offers(W, D) { const l = []; for (const f of OFFERS) for (const 
 const react = (W, D) => { for (const m of EXTRA) if (m.heard) for (const [p, d] of W.freshNow) m.heard(W, D, p, d); };
 function settleFresh(W, D) { let k = 0; while (W.fresh.length && k++ < 20) { Object.defineProperty(W, 'freshNow', { value: Mem.takeFresh(W), enumerable: false, configurable: true }); react(W, D); } }
 // the town runs on by itself up to a minute while he is somewhere it cannot reach; what is held back is not acted on until later
-export function alongside(W, D, until, later, kept) { for (let ev; (ev = R.nextEvent(W)) && ev.at <= until;) { R.takeEvent(W); R.setNow(W, Math.max(W.now, ev.at)); Me.arrive(W); RUN[ev.run](W, D, ev.a); const l = Mem.takeFresh(W); kept.push(...l.filter(later)); Mem.refresh(W, l.filter((x) => !later(x))); settleFresh(W, D); W.watch?.(W); } R.setNow(W, Math.max(W.now, until)); Me.arrive(W); }
+export function alongside(W, D, until, later, kept) { shutFor(W.street2?.shut); for (let ev; (ev = R.nextEvent(W)) && ev.at <= until;) { R.takeEvent(W); R.setNow(W, Math.max(W.now, ev.at)); Me.arrive(W); RUN[ev.run](W, D, ev.a); const l = Mem.takeFresh(W); kept.push(...l.filter(later)); Mem.refresh(W, l.filter((x) => !later(x))); settleFresh(W, D); W.watch?.(W); } R.setNow(W, Math.max(W.now, until)); Me.arrive(W); }
 // run on until something is asked; null means the seven weeks are over
 export function next(W, D) {
+  shutFor(W.street2?.shut);
   for (let guard = 0; guard < 200000; guard++) {
     if (W.ask) { W.minds?.(W, D, W.ask); return W.ask; } if (W.over) return null; const ev = R.nextEvent(W), t = Math.min(ev ? ev.at : 1e12, W.me.until); if (t >= END) { R.setNow(W, END); W.over = true; for (const m of EXTRA) m.last?.(W, D); return null; }
     if (ev && ev.at <= W.me.until) { R.takeEvent(W); R.setNow(W, Math.max(W.now, ev.at)); Me.arrive(W); const f = RUN[ev.run]; if (!f) throw new Error('no rule for ' + ev.run); f(W, D, ev.a); settleFresh(W, D); W.watch?.(W, ev); continue; }
@@ -61,6 +62,7 @@ export function next(W, D) {
   throw new Error(`the loop turns without end at ${dayOf(W.now)} ${W.now}`);
 }
 export function answer(W, D, id) {
+  shutFor(W.street2?.shut);
   const ask = W.ask, o = ask.opts.find((x) => x.id === id); if (!o) throw new Error(`no such answer: ${id} to ${ask.kind}`); R.put(W, null); let key = `choice:${Math.round(W.now)}.${ask.kind}.${id}`; W.choices.push([Math.round(W.now), ask.kind, id]); W.chose?.(W, D, ask, o, key);
   const t = wayOf(ask, o); W.tried[t] = (W.tried[t] ?? 0) + 1; if (ask.kind === 'free') { DO[o.do](W, D, o.a, key); } else { const f = ANSWER[ask.kind]; if (!f) throw new Error('nobody takes the answer to ' + ask.kind); f(W, D, ask, o, key); } settleFresh(W, D); return W;
 }

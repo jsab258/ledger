@@ -14,9 +14,10 @@ Five changes and one small one, each behind its own switch in `rules/on.js`: `jo
 | 2 The law finishes (`court`) | stands: `rules/court.js`, `data/bench.json`, hooks in `law.js`. Of ten arrests 7 end before the bench (before: 1.6), 5.4 with all four: a date he was told, somebody who speaks for or against him, a sentence that changes his weeks |
 | 3 The honest Frank (`honest`) | stands: `rules/threads.js`, `data/threads.json`. Ten stories that run over days (riders with an hour of their own, neighbours in trouble), another cab firm with a plan of its own, 91 small scenes (neighbours, strangers in the cab, people on foot). Over 100 honest lives: 8 long stories or more in the poorest life, 9.9 in the mean (before: matters 0 and 4.5); longest without anybody 7.0 waking hours in the worst life (before: 25). A stranger who gets in or stops him counts as somebody |
 | 4 Somebody to lose (`lose`) | stands: `rules/near.js`, `data/near.json` (its scenes run on the engine of `rules/threads.js`). In 100 of 100 lives somebody of the quarter stands by him from the first week; once that one says aloud what they will not put up with, and from then on every answer that crosses the line says so beforehand. Lost in 22 of 100 lives (honest 0, careful 0, ordinary 1, boss 3, brutal 18 of 20 each), always by an answer that said so. Nobody else can take that one from him |
-| 5 Answers that count (`answers`) | next |
-| No kind of matter more than twice a week (`repeats`) | to do |
-| A fresh critic, five players, three readers, thirty endings, `REPORT.md` | to do |
+| 5 Answers that count (`answers`) | stands: `rules/moods.js`, `data/moods.json`, last page `ending.mjs`. Every evening each street is reckoned up out of the people who live in it or keep a shop there; when it turns, he notices, fewer or more ride with him, scenes grow out of it, whoever was hit too often shuts up the shop and goes. The same 20 seeds played honest, careful and brutal: all four things (money when all is sold and paid, friends, streets, ending) differ between all three in 14 seeds (old town: 1) |
+| No kind of matter more than twice a week (`repeats`) | stands: `rules/often.js`. Whoever would be the third in a week waits, or takes another way. A third time in a week by itself: 19 times a life before, 0.4 now |
+| All conditions of the first round with everything on | next: run every command of the table below again |
+| A fresh critic, five players, three readers, thirty endings, `REPORT.md` | to do, in this order |
 
 By hand: `node play/hand.mjs <game> new [seed] [days]`, then `node play/hand.mjs <game> <number>`.
 

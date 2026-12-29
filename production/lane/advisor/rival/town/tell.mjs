@@ -1,5 +1,6 @@
 // Tells days out of the record, dry: the hour, what happened, what it came from, what goes on where he is not, and what still
 // hangs over him at night. It invents nothing: every sentence is one entry, or a count of several, in the words of tell.json.
+import { ending } from './ending.mjs';
 import { DAY, dayOf, minOf, hhmm, NAMES, weather, wday } from './rules/time.js';
 import { gbp } from './rules/purse.js';
 import { rowOf } from './rules/threads.js';
@@ -71,11 +72,17 @@ export function before_him(e, t, W) {
 }
 export const scene = {
   thread(e, t, W, D) { const [a, b] = comesUp(e, t, D); return a + cap(tale(e, b, t, D)); },
-  'thread.did'(e, t, W, D) { const o = rowOf(D, e.n.row).s[e.n.s].o[e.n.did], r = o.try ? (e.n.won ? o.win : o.lose) : o, own = /^Frank /.test(r.t ?? ''), l = tale(e, o.l, t, D); return `${own ? '' : `Frank ${acts(l)}. `}${cap(tale(e, r.t, t, D))}`; },
+  'thread.did'(e, t, W, D) { const o = rowOf(D, e.n.row).s[e.n.s].o[e.n.did], r = o.try ? (e.n.won ? o.win : o.lose) : o, own = /^Frank /.test(r.t ?? ''), l = tale(e, o.l, t, D), q = W.log[W.index[e.b[0]]], late = q?.k === 'thread' && e.m - q.m > 45 && q.who ? `${cap(t.nm(q.who))}, at ${hhmm(q.m)}, about ${rowOf(D, e.n.row).n}: ` : ''; return `${late}${own ? '' : `Frank ${acts(l)}. `}${cap(tale(e, r.t, t, D))}`; },
   'thread.news'(e, t, W, D) { return cap(tale(e, rowOf(D, e.n.row).s[e.n.s].t, t, D)); },
   // the one who stands by him: the words stand with the rows, in data/near.json
   'near.goes'(e, t, W, D) { return t.fill({ ...e, to: null }, D.near.words.gone[e.n.how]); },
   'near.after'(e, t, W, D) { const w = D.near.words.after; return t.fill(e, w[e.n.how] ?? w['']); },
+  // the streets: the words stand with the moods, in data/moods.json
+  'street.seen'(e, t, W, D) { return t.fill({ ...e, to: null, n: { ...e.n, in_st: D.moods.streets[e.n.zone].in } }, D.moods.words.seen[e.n.mood]); },
+  'street.turns'(e, t, W, D) { return scene['street.seen'](e, t, W, D); },
+  'moves.away'(e, t, W, D) { return t.fill(e, D.moods.words.away[e.n.shop ? 'shop' : 'home']); },
+  'account.ends'(e, t, W, D) { return t.fill(e, D.moods.words.account); },
+  'street.word'(e, t, W, D) { return t.fill({ ...e, n: { ...e.n, in_st: D.moods.streets[e.n.zone].in } }, D.moods.words.word); },
   'near.last'(e, t, W, D) { const w = D.near.words; return t.fill({ ...e, to: null }, e.n.how ? `{who} is not there on the last evening: ${w.lost[e.n.how]}.` : w.stood); },
   // a word reaches him: who wants what, where, by when, and what follows if he gives nothing
   hears(e, t, W, D) {
@@ -212,6 +219,7 @@ export function tellDays(W, D, from, to) {
 // W is the life as it stood at that hour.
 export const opening = (D) => [D.tell.before.first, ...[D.tell.before.how, D.tell.before.brackets].map((s) => '  ' + s)].join('\n');
 export function before(W, D, end = false) {
+  if (end && W.end2) return ending(W, D, teller(W, D), { hanging, cap, list, num, more });
   const t = teller(W, D), me = D.roles.me, X = D.tell.before, m = W.now, out = []; t.at(m); const F = W.firm, men = Object.keys(W.crew.men), H = W.hold, rounds = Object.keys(H.rounds), fronts = Object.keys(H.fronts), driven = [...new Set(F.cars.flatMap((c) => [c.day, c.night]).filter((p) => p && !men.includes(p)))].slice(0, 5).map(t.nm);
   if (end) { const q = W.money, owes = Object.values(W.debts).filter((d) => d.open && d.who === me && d.what === 'money').reduce((s, d) => s + d.pence, 0) + (H.loan?.left ?? 0); out.push(`${X.came} He has ${gbp(q.pocket)} on him and ${gbp(q.tin)} in the tin${q.dirty + q.night > 0 ? `, and ${gbp(q.dirty + q.night)} that no fare explains` : ''}${q.bank > 0 ? `, and ${gbp(q.bank)} at the bank` : ''}.${owes > 0 ? ` He owes ${gbp(owes)}.` : ''}`); } else out.push(X.how);
   out.push(`He has ${F.cars.length === 1 ? 'one car' : num(F.cars.length) + ' cars'} now${driven.length ? `, driven by ${list([...driven, 'himself'])}` : ''}${men.length ? `, and pays ${list(men.slice(0, 5).map(t.nm))}${men.length > 5 ? ` and ${more(men.length - 5)}` : ''} by the week` : ''}.${rounds.length ? ` ${cap(num(rounds.length))} ${rounds.length > 1 ? 'places pay' : 'place pays'} him every week to be left alone.` : ''}${fronts.length ? ` He has a share in ${list(fronts.map((p) => t.pl(p)))}.` : ''}`);

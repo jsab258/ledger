@@ -5,7 +5,7 @@
 // an arrest is finished when a bench has sat over that deed; a matter is something somebody wants of him that asks him at least twice, or a quarrel over
 // what he did; he is alone while nobody comes to him, calls him or stands before him, and he is awake.
 import path from 'node:path'; import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads'; import { fileURLToPath } from 'node:url';
-import { loadTown } from '../load.mjs'; import { live } from '../run.mjs'; import { STYLES } from '../play/franks.mjs'; import { worth } from '../rules/purse.js';
+import { loadTown } from '../load.mjs'; import { live } from '../run.mjs'; import { STYLES } from '../play/franks.mjs'; import { worth } from '../rules/purse.js'; import { estate } from '../rules/hold.js';
 const DAY = 1440, self = fileURLToPath(import.meta.url), OUT = /asleep|sleeps|in custody|laid up|inside/;
 export const THEFT = new Set(['shoplift', 'pocket', 'brick', 'case', 'till', 'house', 'store', 'crate', 'carlift', 'radio', 'lead', 'base']);
 const HEARD = new Set(['fined', 'not.in.court', 'sentence', 'no.case']);
@@ -36,14 +36,14 @@ export function ends(W, D) {
   const me = D.roles.me, zones = {}, F = W.fear, R = W.regard; for (const p of D.ids) { if (W.dead[p]) continue; const z = D.place[D.people[p].home]?.zone; if (z) (zones[z] ??= []).push(p); }
   const pays = (z) => Object.keys(W.hold.rounds).filter((a) => D.place[a]?.zone === z).length, has = (z) => Object.keys(W.hold.fronts).filter((a) => D.place[a]?.zone === z).length, shut = (z) => Object.keys(W.street2?.shut ?? {}).filter((a) => D.place[a]?.zone === z).length;
   const streets = Object.fromEntries(Object.entries(zones).map(([z, l]) => { const f = l.reduce((s, p) => s + F[p], 0) / l.length, r = l.reduce((s, p) => s + R[p], 0) / l.length; return [z, W.street2?.mood?.[z] ?? (f >= 0.2 ? 'afraid' : pays(z) ? 'pays' : has(z) ? 'his' : r >= 0.33 ? 'warm' : r < 0.22 ? 'cold' : 'as it was')]; }));
-  return { money: Math.round(worth(W) / 100), friends: D.ids.filter((p) => !W.dead[p] && R[p] >= 0.45).sort(), foes: D.ids.filter((p) => !W.dead[p] && R[p] <= -0.2).sort(), streets, shut: Object.keys(zones).reduce((s, z) => s + shut(z), 0), ending: W.end2?.kind ?? W.log.findLast((e) => e.k === 'verdict')?.n.close ?? 'no reading' };
+  return { money: Math.round(estate(W, D).all / 100), hand: Math.round(worth(W) / 100), friends: D.ids.filter((p) => !W.dead[p] && R[p] >= 0.45).sort(), foes: D.ids.filter((p) => !W.dead[p] && R[p] <= -0.2).sort(), streets, shut: Object.keys(zones).reduce((s, z) => s + shut(z), 0), ending: W.end2?.kind ?? W.log.findLast((e) => e.k === 'verdict')?.n.close ?? 'no reading' };
 }
 // ---- 6: the same thing again ----
 const chain = (W, e, goal, depth = 14) => { const seen = new Set(); let l = [e]; for (let i = 0; i < depth && l.length; i++) { const nx = []; for (const x of l) for (const b of x.b ?? []) { if (seen.has(b)) continue; seen.add(b); if (b === goal.id) return true; const y = W.log[W.index[b]]; if (y) nx.push(y); } l = nx; } return false; };
 export function kindsOf(W, D) {
   const me = D.roles.me, l = []; for (const e of W.log) { const n = e.n ?? {};
     if (e.k === 'asks.who' && e.to === me) l.push(['who did it', e, n.deed]); else if (e.k === 'hears' && e.mt && W.matters[e.mt]) { const q = W.matters[e.mt]; l.push([q.why === 'gain' ? 'money to keep quiet' : q.why === 'love' ? 'is it true' : `amends for ${W.deeds[q.d[0]]?.k}`, e, q.d[0], q.id]); } else if (e.k === 'trouble' && e.to === me) l.push([`trouble: ${n.what}`, e]); else if (e.k === 'pressure' && e.to === me) l.push(['a firm presses him', e, null, n.firm]); else if (e.k === 'asks.him' && e.to === me) l.push([`asks: ${n.s ?? n.what}`, e]); else if (e.k === 'stopped' && e.to === me) l.push([`stopped: ${n.why}`, e]); else if (e.k === 'thread' && n.small) l.push([`calls: ${n.row}`, e]); }
-  for (const x of Object.values(W.deeds)) if (x.by !== me && !['threat', 'watching', 'spending'].includes(x.k)) { const e = W.log[W.index[x.e]]; if (e) l.push([`deed: ${x.k}`, e, x.id]); }
+  for (const x of Object.values(W.deeds)) if (x.by !== me && x.sent !== me && !['threat', 'watching', 'spending'].includes(x.k)) { const e = W.log[W.index[x.e]]; if (e) l.push([`deed: ${x.k}`, e, x.id]); }
   return l.sort((a, b) => a[1].m - b[1].m);
 }
 export function repeats(W, D) {

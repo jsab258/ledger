@@ -56,3 +56,5 @@ export const ANSWER = {
   street: (W, D, ask, o, b) => { const c = D.street.kinds[D.street.choices[o.id]]; S.carry(W, D, { r: 'street.choice', k: 'street', id: ask.a.h, row: c, n: { h: ask.a.h, did: o.id }, who: ask.a.who, at: ask.at, b: [ask.a.e, b], mins: c.f.mins ?? 2 }); use(W, 'street.' + D.street.choices[o.id]); },
   side: (W, D, ask, o, b) => { const s = ask.a.s, c = D.street.side[s].e[o.a.i], e = S.carry(W, D, { r: 'street.sideends', k: 'side', id: s, row: c, n: { s, did: o.a.i }, who: ask.a.who, at: ask.at, b: [ask.a.e, b], mins: c.mins ?? 6 }); for (const f of D.side.find((q) => q.id === s).ends[o.a.i].sets ?? []) S.setFlag(W, f, true, e); },
 };
+// a standing order that has come to its end, though nobody has failed to pay
+export const stops = (W, s) => { s.done = true; };

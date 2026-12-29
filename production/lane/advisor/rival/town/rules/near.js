@@ -55,7 +55,7 @@ export const RUN = {
   'near.after.visit': (W, D, a) => { const N = W.near; N.scene = null; if (!N.lost) comes(W, D, { r: rowOf(D, a.row), c: a.c }); },
   // the man at the door is paid until midnight, or stays until two: whoever wanted to come finds him there, or does not
   'near.night': (W, D, a) => { const t = W.threads.minor[a.id]; if (!t) return; const stays = chance(W, `near|stays|${t.id}`) < 0.6, arr = stays || !alive(W, t.q) ? null : send(W, D, t.q, a.at, W.now + 5, 6, 'has something to do there', 90); if (arr == null) { Th.goes(W, D, t, 'quiet'); return; } plan(W, arr + 1, 'near.glass', a); },
-  'near.glass': (W, D, a) => { const t = W.threads.minor[a.id]; if (!t) return; if (where(W, D, t.q).at !== a.at) { Th.goes(W, D, t, 'quiet'); return; } const e = note(W, { r: 'near.glass', k: 'thread.breaks', who: t.q, to: t.p, at: a.at, n: { th: t.id, row: t.row, w: 'glass' }, b: [a.e], v: 1 }); Dd.newDeed(W, D, { k: 'window', by: t.q, on: t.p, at: a.at, sev: 0.35, lvl: 1, e, loss: 2000 }); use(W, 'near.glass'); Th.goes(W, D, t, 'glass', e); },
+  'near.glass': (W, D, a) => { const t = W.threads.minor[a.id]; if (!t) return; if (where(W, D, t.q).at !== a.at || W.oftenDone?.(W, D, 'window', [a.e])) { Th.goes(W, D, t, 'quiet'); return; } const e = note(W, { r: 'near.glass', k: 'thread.breaks', who: t.q, to: t.p, at: a.at, n: { th: t.id, row: t.row, w: 'glass' }, b: [a.e], v: 1 }); Dd.newDeed(W, D, { k: 'window', by: t.q, on: t.p, at: a.at, sev: 0.35, lvl: 1, e, loss: 2000 }); use(W, 'near.glass'); Th.goes(W, D, t, 'glass', e); },
   'near.tick': (W, D) => {
     plan(W, W.now + 30, 'near.tick', { key: 'tick' }); const N = W.near, C = D.near, n = C.n; if (N.lost) return; if (!N.p) { picks(W, D); return; }
     // whoever cannot come in the first days was not the one: somebody else does
@@ -111,3 +111,5 @@ export const WIRE = {
   spared: (W, D, p, by) => !!W.near?.p && W.near.p === p && !W.near.lost && by !== me0(D), herself: (W, p) => !!W.near?.p && W.near.p === p && !W.near.lost,
 };
 export function last(W, D) { const N = W.near; if (!N?.p) return; const me = me0(D); note(W, { r: 'near.last', k: 'near.last', who: N.p, to: N.lost ? null : me, at: null, n: { how: N.lost?.how, day: N.lost ? dayOf(N.lost.m) + 1 : undefined, line: N.line, key: N.key || undefined, miss: N.miss || undefined }, b: [N.lost?.e ?? N.e ?? 'row:thread:near.first.uncle'], v: 2 }); }
+// whoever has a post of his own in the town
+export { named as posts };
