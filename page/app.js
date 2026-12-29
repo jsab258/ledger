@@ -74,7 +74,10 @@ function look(x, y, z, dt) {
   const cp = Math.cos(view.pitch), dx = -Math.sin(view.yaw) * cp, dz = -Math.cos(view.yaw) * cp, dy = Math.sin(view.pitch); let far = view.dist, now = far; if (mode === 'steer') { now = clear(eye.x, eye.y + 0.25, eye.z, dx, dy, dz); far = Math.min(now, clear(eye.x + eye.vx * 0.45, eye.y + 0.25, eye.z + eye.vz * 0.45, dx, dy, dz)); }
   // in before a wall comes between them, softly; at once only when one already does; out again slowly
   if (eye.first) eye.d = far; else { eye.d += (far - eye.d) * (1 - Math.exp(-dt * (far < eye.d ? 5.5 : 2))); if (eye.d > now + 0.25) eye.d += (now + 0.25 - eye.d) * (1 - Math.exp(-dt * 9)); } eye.first = false;
-  cam.position.set(eye.x + dx * eye.d, eye.y + 0.25 + dy * eye.d, eye.z + dz * eye.d); cam.lookAt(eye.x, eye.y + 0.12, eye.z); sun.position.set(eye.x - 7, eye.y + 13, eye.z - 6); sun.target.position.set(eye.x, eye.y - 1, eye.z);
+  // down the steps he would vanish behind the edge of the platform: the camera rises until it sees his shins
+  let up = 0; if (mode === 'steer') { const y0 = ground(eye.x, eye.z) + 0.25, cy = eye.y + 0.25 + dy * eye.d; for (let s = 0.4; s < eye.d; s += 0.15) up = Math.max(up, y0 + (ground(eye.x + dx * s, eye.z + dz * s) + 0.05 - y0) * eye.d / s - cy); up = Math.min(up, 1.5); }
+  eye.up = (eye.up || 0) + (up - (eye.up || 0)) * (1 - Math.exp(-dt * (up > (eye.up || 0) ? 4 : 1.5)));
+  cam.position.set(eye.x + dx * eye.d, eye.y + 0.25 + dy * eye.d + eye.up, eye.z + dz * eye.d); cam.lookAt(eye.x, eye.y + 0.12, eye.z); sun.position.set(eye.x - 7, eye.y + 13, eye.z - 6); sun.target.position.set(eye.x, eye.y - 1, eye.z);
 }
 // ---- every picture ----------------------------------------------------------------------------------------------
 let last = 0, acc = 0; const inp = { vx: 0, vz: 0, face: null, hand: null, look: null };

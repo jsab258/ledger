@@ -1,5 +1,20 @@
 # Trials with strangers
 
+## How the test is made, and what each side was given
+
+Ten pairs of films, 60 pictures a second, drawn by lot out of the recordings (`tools/draw.mjs`: a slow walk, two ordinary, a fast one, a run, a stop, a man standing, a turn, a walk round, a turn on the spot). Same grey figure with the bones of the recorded person, same camera, same path, same speed. Which film is A is thrown pair by pair. The helpers are fresh, know nothing, cannot play a film and look at sheets of successive pictures for about 25 minutes. They are told to judge by eye and to measure nothing.
+
+What the code is given
+- The path of the recorded person, known in advance as a walker knows where he is going, and which foot stands in front at the start. Nothing else of the recording.
+- Another chance person in every pair. The person is thrown out of the spread of all the recorded people (`tools/crowd.json`), never measured from the recording it is shown beside. Of 60 such persons only the 34 livelier ones play (`tools/cast.mjs`). A few habits are narrowed on purpose: standing knees lie on the straighter side, the head goes ahead of a turn a little more than the middle of people, nobody starts a turn with the head last.
+- Constants that are averages and spreads of measured people. That is what the ruler is for; the run was fitted by a search to the three recorded runners, and from hour 12.6 on the code was compared by number with just those windows of the recordings which the test can draw (`tools/winlife.py`). So the test and the ruler share the same recordings. For standing and for turning on the spot these are only two and three people.
+
+What was done to the recordings (`tools/real.py`): planted feet held still, floor levelled, trembling of the knee's plane calmed, toes bent, single jumps smoothed, eight broken pictures cut from one clip. The suit had no fingers and guessed wrists and neck. Four or five points of an unofficial trial came from faults of this cleaning; it was mended before round one.
+
+How much a row of points is worth: with a perfect copy, where nobody can do more than toss a coin, one helper still falls below 4 of 10 in 17 cases of 100. One passed round proves little, the sum of all of them says more.
+
+## Unofficial trials before round one
+
 Unofficial trial 1 (hour 1.7 to 2.1). Ten pairs, two fresh helpers, told nothing but the question. Code taken for the real person: helper one **10 of 10**, helper two **0 of 10**.
 Both sorted the twenty films into two groups by posture (neck, wrists, knees: one figure is always the same man) and then guessed which group is real, so all ten answers stood or fell together. Lesson: the code must be a different person in every pair, as the recordings are.
 
@@ -122,3 +137,34 @@ What it named, and what was then measured (hours 12.2 to 12.4)
 - "An extra step while he is not turning": true. The foot was set for a turn still to come. Now it opens ahead only while the turn goes on.
 - "Elbows held off the body": measured at 1700 swings, no difference between our people and the recorded ones greater than a centimetre and a half.
 - The way of the foot round a bend was measured in ten parts of the swing: people's outer foot comes in late and is still turning when it lands, the inner one opens early. Ours did it the other way round; now it lies on their curve.
+
+## A second fresh critic on the whole (films of hour 12.15, answer at hour 12.6)
+
+Told everything, asked for the worst first. Not to be touched, it said: the legs in straight walking, the kerbs, the start of the run and the run, the three characters, the right hand on the door handle. Worst first, and what came of it:
+- turning on the spot: the feet (done)
+- the elbows of Frank and Ron swing too little (done: Frank 12 to 51 degrees at 1.4 m/s, Ron 18 to 49)
+- hands like hooks (done: fingers of three parts, the flat of the hand, a wrist)
+- at the door the arm goes out too early and he stands too close (better: he reaches later and stops further off)
+- out of the run he does not brake: no arms, no breath (done; the hips used to sink to 48 cm, now 76 to 84 as in the recordings; he breathes deeper and faster after a run)
+- nothing lives while he stands; he hardly looks about when he walks (better)
+- he sets off without shifting his weight (done: 1 to 3 cm to the standing foot, the foot lifts after a fifth of a second)
+- the camera goes through the wall at the door (done)
+- stairs: "good enough, a little careful" (left)
+
+## ROUND FOUR (official), films of hour 12.65, answers at hours 13.1 and 13.2
+
+Ten new pairs each (draws 437 and 438), two fresh helpers, told nothing. Code taken for the real person: helper one **5 of 10** (a stop, a man standing, two turns on the spot or walking, an ordinary walk), helper two **5 of 10** (an ordinary walk, a walk round and back, a stroll, a stop out of a run, a turn on the spot). **Passed: four each were needed. With round two these are two separate passed rounds.**
+
+What must be said with it
+- The first films of this round were begun and thrown away before anybody saw them, because a difference had shown up in the numbers. They were made anew with the same draws.
+- Helper two wrote "A" eight times of ten ("may partly be habit").
+
+What gave the code away, in the helpers' words
+- a bowed, locked head without a glance; the head does not move at all (three pairs)
+- arms that swing out the same way every time; a left elbow that snaps up in the same manner; an arm that is back too early and waits there
+- in the run: arms small, folded in front of the belly, more upright than a runner, every step like the last
+- standing and stopping: knees bent, back hunched, feet side by side
+- in a turn the foot or the back goes first and the head comes with it, not before it
+- both: no sliding feet, nothing breaks
+
+Done about it after the round (hours 12.7 to 13.4), each fitted to the recorded people by number: how much every stride differs from the one before (arms, chest, hips, head); glances while walking; no chance person of ours starts a turn with the head last any more; arms at a fast walk swing wider and turn round a little later; the run's arms, rhythm and landing. So the code that stands on the page is a little newer than the code that was judged in round four.

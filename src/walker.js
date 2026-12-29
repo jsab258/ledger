@@ -27,7 +27,7 @@ export const HOW = {
   tauU: 0.28, jerkTau: 0.07, accNow: 1.8, accWalk: 2.8, accRun: 6, accDown: 3.6, brkSpan: 0.72, turnW: 3.1, turnAcc: 10, turnAcc0: 9.5, headLead: 58, chestLook: 0.08, chestTurn: 0.015, kneeStandD: 8.5, stillQ: 0.45, turnMax: 2.0, turnSpot: 1.95, tauRhythm: 0.45, tauStop: 8, footAhead: 0.4, bankHip: 0.4, step1: 0.8, firstFall: 1.0, firstFar: 0.08, turnStep: 0.6, turnStep0: 0.85, twistD: 75, lost: 0.10, airMin: 2.0, regiveD: 4, riseA: 0.22, riseB: 0.14, nearD: 2, nearW: 22, notOver: 0.03, crossBy: 0.12, seeGo: 0.5, driftBy: 0.24, leanGo: 1.25, leanStop: 0.65, leanSee: 0.45, leanHold: 0.3, fallHips: 0.8, fallArm: 0.5, fallHead: 0.8, headGo: 0.9, headSee: 0.5, turnSit: 3, farGo: 0.08, stillTrunk: 0.65, turnCalm: 0.6, turnNarrow: 0.5, headChest: 0.55, headWag: 2.8, headInto: 0.01, turnLean: 2, turnArm: 4, turnElbow: 5, armInner: 0.7, elbowInner: 1.6, turnTilt: 0.3, slowTilt: 0.6, looseFrom: 8, looseTo: 12, varyFast: 0.7, varyRun: 0.9, bankTrunk: 0.3, turnFF: 1, armStand: 0.88, arm1b: 0.6, leanSlow: 1.2, sinkGo: 0.012, firstHold: -2, varyK: 3.6, varyC: 2.6, varyU: 0.022, varyZ: 8, vary: 1, thump: 1.15, thumpA: 165, thumpB: 100, thumpC: 128, steady: 0.8, fineC: 0.6, lowT: 0.09, wideMax: 0.32, overLean: 3, leanStand: 3, blowStand: 0.5, blowTilt: -30, swayV: 0.55, footSoft: 0.012, armNear: -0.08, armYaw: 1, armRoll: 0.5, armSide: 1.5, sideCalm: 0.6, gird: 0.4, bnkKneeD: 12, runBank: 0.95, runBrakeP: 1.0, runGoP: 0.42, arm1: 0.85, armHold1: 0.6, armGo: 0.8, armEnd: 0.4, armEndMax: 0.16, armSee: 6, easeIn: 0.6, easeT: 0.5, step2: 0.08, leadIn: 0.16, leadPad: 0.10, slowFold: 0.74, penK: [[1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1]],      // the pen's beats, arm and elbow / sideways / hand
   turnFrom: 0.7, turnThigh: -2, turnKnee: 3, runKneeIn: 0.199, glance: 30, glanceSlow: 12, glanceWalk: 13, restBody: 1.5, stirred: 0.3, rushK: 0.6, rushAt: 0.12, pivot: 1, pivOut: 0.3, pivIn: 0.4, turnList: 0.3, turnSwing: 0.5, headIntoV: 0.65, sideGo: 5, overFoot: 2.5, idleRol: 0.8, standHips: 1.5, idleArm: 2.6, idleElbow: 4, idleSide: 0.9, floorFor: 3, floorLook: 0.4, tauHalt: 0.4, armsDown: 0.9, puffUp: 7, puffOff: 22, breathe: 1.7, turnFirst: 0.15, floorWalk: 0.55, swingBack: 1.1, hipsGo: 0.6, hipsStop: 0.4, lookMore: 0.6, lookTilt: 0.22, pivBy: 0.4, hipOut: 0.8, hipIn: 0.75, yawIn0: 2.3, yawIn1: 1.6, yawOut1: 0.9, whipTurn: 0.4, yawOutAt: 0.16, whipAt: 0.05,
   // feet
-  standW: 0.13, width: 0.07, twistW: 24, pitKeep: 0.03, dorsiKeep: 0.12, dorsiFast: 0.5, dorsiMore: 0.4, landSide: 0.7, leastD: 4.5, leastSoft: 0.006, lostD: 14, offLead: 1.2, toeOut: 4, toeStand: 11, copBack: -0.0809, copFront: 0.174, copOut: 0.00707, kneeLoadD: 17.4, kneeLoadV: 17.5157, kneeLoadT: 0.1688, unlockD: 5, riseMax: 1.08, pushD: 34, pushKneeD: 14, dorsiMaxD: 30, stepClear: 0.075, lowLift: 0.006, spotBow: 0.035, spotHeel: 0.022, spotDropD: 11, shoes: 0.056, kneeLeastD: 9, kneeOffPV: -0.05, foldV: -0.06, foldMost: 0.6, dorsiDV: -0.9693, landDV: -0.878, landDF: -7, slapW: 37, runFall: 63, runToe: 0.1265, slapIn: 3.5, slapT: 0.035, gapY: 0.0035, turnBend: 9, turnStiff: -2, turnFlat: 6, turnLoad: 5, turnFold: 0.22, kneeJerkD: 3, arcA: 0.05, arcB: 0.07, arcC: 0.10, arcD: 0.42, fallW: 36.1, footIn: 0.7457, clear: 0.010, footAcc: 45, footDown: -0.10, pitchIn: -2.2,
+  standW: 0.13, width: 0.07, twistW: 24, pitKeep: 0.03, dorsiKeep: 0.12, dorsiFast: 0.5, dorsiMore: 0.4, landSide: 0.7, leastD: 4.5, leastSoft: 0.006, lostD: 14, offLead: 1.2, toeOut: 4, toeStand: 11, copBack: -0.0809, copFront: 0.174, copOut: 0.00707, kneeLoadD: 17.4, kneeLoadV: 17.5157, kneeLoadT: 0.1688, unlockD: 5, riseMax: 1.08, pushD: 34, pushKneeD: 14, dorsiMaxD: 30, stepClear: 0.075, lowLift: 0.006, spotBow: 0.035, spotHeel: 0.022, spotDropD: 11, reach0: 0.64, reachR: 0.41, shoes: 0.056, kneeLeastD: 9, kneeOffPV: -0.05, foldV: -0.06, foldMost: 0.6, dorsiDV: -0.9693, landDV: -0.878, landDF: -7, slapW: 37, runFall: 63, runToe: 0.1265, slapIn: 3.5, slapT: 0.035, gapY: 0.0035, turnBend: 9, turnStiff: -2, turnFlat: 6, turnLoad: 5, turnFold: 0.22, kneeJerkD: 3, arcA: 0.05, arcB: 0.07, arcC: 0.10, arcD: 0.42, fallW: 36.1, footIn: 0.7457, clear: 0.010, footAcc: 45, footDown: -0.10, pitchIn: -2.2,
   calfD: 7, kneeHoldD: 8, kneeHoldV: -6, kneeHoldP: 0.331, kneeLowP: 0.37, kneeDipD: 0, dorsiLandD: 7.66, kneeSoftD: 4.0932, kneeOffD: 38.8436, kneeOffP: 0.414, kneeOffPow: 3.0004, kneeOffPowS: 2, kneeOffT: 0.25, toeMaxD: 18, heelSoft: 0.011,
   // the leg in the air: knee folds, opens, gives a little before the ground; the thigh overshoots and comes back
   kneeSwingD: 62.2, kneeSwingRunD: 114.5, runFoldAt: 0.558, runThighA: 0.529, runThighBD: 22.6, foldAt: 0.288, openAt: 0.9484, kneeEndD: 9.9474, kneeEndV: 0.2861, thighA: 0.65, thighAV: -0.1087, thighBD: 1.1055, thighBP: 0.9533, bumpA: 2.8, bumpB: 1.2, dorsiD: 3.6, dorsiEnd: 0.70, dorsiV: 1.2, dorsiV0: 2.2, land: 0.62, whipD: 8, heelInD: -5, fwdRun: 0.013, fwdRunPh: 0.7, fwdM: 0.0072, fwdPh: 0.955,
@@ -129,15 +129,15 @@ export class Walker {
   stanceW() { return this.h.standW * (this.s.standWide ?? this.s.width ?? 1) * this.b.height / 1.8; }
 
   // ---- rhythm: how often he steps at a speed ------------------------------------------------------------
-  cadence(v) { const on = this.on || 0; if (on < 0.02) return this.cad(v); return mix(this.cad(v), clamp(Math.min(v, this.vs || 9) / (this.tread || 0.3), 0.8, 2.6), sm(on * 1.2)); }
-  cad(v) {                                                    // steps a second
+  cadence(v, run = this.run) { const on = this.on || 0; if (on < 0.02) return this.cad(v, run); return mix(this.cad(v, run), clamp(Math.min(v, this.vs || 9) / (this.tread || 0.3), 0.8, 2.6), sm(on * 1.2)); }
+  cad(v, run = this.run) {                                                    // steps a second
     if (v < 0) return 1; const L = this.b.leg, h = this.h, q = (this.s.stride ?? 1) * (h.stepA + h.stepB * v / Math.sqrt(G * L)), f = v / (L * (q < 0.96 ? q : 0.96 + 0.13 * Math.tanh((q - 0.96) / 0.13)));      // a step can be only so long; faster than that he steps quicker
     const walk = Math.pow(mix(h.stepMin, h.stepMinT, this.tnq || 0) ** 4 + f ** 4, 0.25), k = Math.sqrt(0.875 / L);
-    return mix(walk, (h.runStepA + h.runStepB * v) * k, this.run);
+    return mix(walk, (h.runStepA + h.runStepB * v) * k, run);
   }
   /** the first steps come as quickly as the walk he is going to take */
   rate1() { return Math.max(this.h.step1 * this.cadence(clamp(Math.hypot(this.pux[16], this.puz[16]), 0.6, 1.8)), this.hurry || 0); }
-  beta(v) { const h = this.h; return mix(clamp(h.betaA + h.betaB * (v - 0.9), 0.56, 0.70), mix(clamp(h.runBetaA + h.runBetaB * (v - 3), 0.26, 0.44), h.brkBeta, this.brk || 0), this.run); }
+  beta(v, run = this.run) { const h = this.h; return mix(clamp(h.betaA + h.betaB * (v - 0.9), 0.56, 0.70), mix(clamp(h.runBetaA + h.runBetaB * (v - 3), 0.26, 0.44), h.brkBeta, this.brk || 0), run); }
 
   step(dt, inp) {
     if (dt > 0.0185) { if (dt > 0.1) dt = 0.1; const n = Math.ceil(dt / 0.0175); for (let i = 0; i < n; i++) this.step(dt / n, inp); return; }      // a slow machine, or somebody far away: several small steps, for the springs and the balance need them
@@ -251,22 +251,24 @@ export class Walker {
     { const a = this.f[0], c = this.f[1], k = a.down && (!c.down || a.load > c.load) ? a : c, tw = (this.th - k.yaw + k.s * h.toeOut * D2R) * Math.sign(this.thd || 1); this.twist = tw; }
     const tm0 = lin(us, 0.3, h.turnSpot, 1.0, h.turnMax) * (this.s.vigour ?? 1), tm1 = clamp((h.twistD * D2R - this.twist) * 7, 0.25, tm0); let tm = this.run > 0.5 ? h.turnMax : tm1;
     const am = lin(us, 0.3, h.turnAcc0, 1.0, h.turnAcc) * (this.s.vigour ?? 1);
+    let rn = this.run, rT = this.runT; const vg = this.s.vigour ?? 1, lw = Math.min(lim1, h.accWalk * vg);      // he breaks into a run only when he is fast enough: until then he gains speed as a walker does
     let want = this.want; const pw = this._pw || (this._pw = new Float64Array(3));
     const easy = !(this.walking && this.step1d) && this.run < 0.5; this.goT = this.walking ? (this.goT || 0) + dt : 0;             // from standing he first leans, then goes
     const go = (d) => {
       let w1 = want; if (plan) { plan(clock + d, x, z, pw); w1 = pw[2]; plan(clock, x, z, pw); wx = pw[0]; wz = pw[1]; want = pw[2]; }          // somebody who knows his way: the wish of every moment ahead
-      const lim = mix(easy ? lim0 * mix(plan ? 1 : h.easeIn, 1, sm((this.goT + clock) / h.easeT)) : lim0, lim1, sm((clock - tn + 0.06) / 0.12)); clock += d;
+      const l0 = clock > 0 ? mix(h.accNow * vg, lim1, rn) : lim0, lim = mix(easy ? l0 * mix(plan ? 1 : h.easeIn, 1, sm((this.goT + clock) / h.easeT)) : l0, mix(lw, lim1, rn), sm((clock - tn + 0.06) / 0.12)); clock += d;
       const gq = plan || this.run > 0.3 ? 1 : 1 - (1 - h.turnFirst) * sm((Math.abs(wrap(want - th)) - 0.7) / 0.9) * (1 - sm((Math.hypot(ux, uz) - 0.3) / 0.5));      // from standing he first turns, then goes
       const tu = !plan && wx * wx + wz * wz < 0.0025 ? mix(h.tauHalt, h.tauU, sm((us - 0.8) / 0.5)) : h.tauU; let ex = (wx * gq - ux) / tu, ez = (wz * gq - uz) / tu; const m = Math.hypot(ex, ez);
       if (m > lim) { ex *= lim / m; ez *= lim / m; }
       const k = 1 - Math.exp(-d / h.jerkTau); ax += (ex - ax) * k; az += (ez - az) * k;
-      ux += ax * d; uz += az * d; x += ux * d; z += uz * d;
+      ux += ax * d; uz += az * d; x += ux * d; z += uz * d; { const v = Math.hypot(ux, uz), w = Math.hypot(wx, wz); if (w > 2.25 && v > 1.0) rT = 1; else if (w < 2.25 && v < 2.0) rT = 0; rn += clamp(rT - rn, -d / 0.38, d / 0.38); }
       const e = wrap(want - th), ae = Math.abs(e), ff = plan ? wrap(w1 - want) / d * h.turnFF : 0, vd = clamp(Math.min(tm, h.turnW * ae, Math.sqrt(1.2 * am * ae)) * Math.sign(e) + ff, -tm, tm); td += clamp((vd - td) / 0.05, -1.5 * am, am) * d; th += td * d;
     };
-    go(dt); clock = 0; tm = tm0; this.bx = x; this.bz = z; this.ux = ux; this.uz = uz; this.ax = ax; this.az = az; this.th = th; this.thd = td;
+    go(dt); clock = 0; tm = tm0; rn = this.run; rT = this.runT; this.bx = x; this.bz = z; this.ux = ux; this.uz = uz; this.ax = ax; this.az = az; this.th = th; this.thd = td;
     const X = this.px, Z = this.pz, A = this.pax, C = this.paz, T = this.pth, U = this.pux, V = this.puz;
+    const Rn = this.prn || (this.prn = new Float64Array(N + 1)); Rn[0] = rn;
     X[0] = x; Z[0] = z; A[0] = ax; C[0] = az; T[0] = th; U[0] = ux; V[0] = uz;
-    for (let i = 1; i <= N; i++) { go(DT); X[i] = x; Z[i] = z; A[i] = ax; C[i] = az; T[i] = th; U[i] = ux; V[i] = uz; }
+    for (let i = 1; i <= N; i++) { go(DT); X[i] = x; Z[i] = z; A[i] = ax; C[i] = az; T[i] = th; U[i] = ux; V[i] = uz; Rn[i] = rn; }
   }
   at(arr, t) { t /= DT; if (t <= 0) return arr[0]; if (t >= N) return arr[N] + (arr === this.px ? this.pux[N] : arr === this.pz ? this.puz[N] : 0) * (t - N) * DT; const i = t | 0; return arr[i] + (arr[i + 1] - arr[i]) * (t - i); }
 
@@ -333,7 +335,11 @@ export class Walker {
   }
   /** The footprint: where he will be when he stands over it, moved against his acceleration, a little to the side. */
   aim(f, o, beta) {
-    const h = this.h, T = 1 / this.rate, tl = (1 - f.ph) * T; let tm = tl + beta * T * 0.5;
+    const h = this.h; let T = 1 / this.rate, tl = (1 - f.ph) * T, bl = beta;
+    if (this.walking && Math.abs(this.at(this.prn, Math.min(tl, 1.2)) - this.run) > 0.01) {      // breaking into a run, or out of it: the steps to come keep another time than this one
+      let p = f.ph, t = 0; for (let i = 0; i < N && p < 1; i++) { const v = Math.hypot(this.pux[i], this.puz[i]), r = this.prn[i], q = mix(this.rate, this.cadence(v, r) / 2, Math.min(1, Math.abs(r - this.run))), d = Math.min(DT, (1 - p) / q); p += q * d; t += d; T = 1 / q; bl = mix(beta, this.beta(v, r), Math.min(1, Math.abs(r - this.run))); } tl = t;
+    }
+    let tm = tl + bl * T * 0.5;
     if (f.down && !this.walking) return;
     const th = this.at(this.pth, Math.min(tl + 0.12, tm)), rl = Math.abs(wrap(this.at(this.pth, tl + 0.12) - this.at(this.pth, Math.max(0, tl - 0.12)))) / 0.24, thf = this.at(this.pth, tl + h.footAhead * (1 - this.run) * mix(sm((rl - 0.15) / 0.7), 1, sm(Math.hypot(this.at(this.pux, tm), this.at(this.puz, tm)) / 0.3))), sx = Math.sin(th), cz = Math.cos(th);
     let x = this.at(this.px, tm), z = this.at(this.pz, tm);
@@ -343,6 +349,8 @@ export class Walker {
     const mid = mix((h.copBack + h.copFront) / 2, h.runMid + h.runMidV * (um - 3.4), this.run), side = f.s * W + f.eW * (1 - 0.4 * this.run), fwd = -mid + f.eL * um * T * 0.5 + h.firstFar * um * fs;
     x += cz * side + sx * fwd; z += -sx * side + cz * fwd;
     if (um < 0.5 && f.ox) { const q = 1 - sm(um / 0.5), oz = f.s * f.oz * q, ox = f.ox * q; x += cz * oz + sx * ox; z += -sx * oz + cz * ox; }
+    // no footprint further from the hips than a leg reaches without sinking to the ground
+    { const e = Math.exp(-3 * tl), hx = this.at(this.px, tl) - (this.bx - this.cx) * e, hz = this.at(this.pz, tl) - (this.bz - this.cz) * e, dx = x - hx, dz = z - hz, d = Math.hypot(dx, dz), rl = this.at(this.prn, Math.min(tl, 1.2)), a = mix(h.reach0, h.reachR, rl) * this.b.leg, c = a + 0.12 * this.b.leg; if (d > a) { const q = (a + (c - a) * Math.tanh((d - a) / (c - a))) / d; x = hx + dx * q; z = hz + dz * q; } }
     // never across the standing foot
     if (o.down) { const rx = x - o.x, rz = z - o.z, lat = (rx * cz - rz * sx) * f.s, need = h.notOver + 0.02 * (1 - this.run) - h.crossBy * (1 - this.run) * (this.inTurn || 0) * sm((Math.abs(rx * sx + rz * cz) - 0.15) / 0.25); if (lat < need) { const d = Math.min(need - lat, 0.22); x += cz * d * f.s; z -= sx * d * f.s; } }
     const turnIn = wrap(mix(thf, th, this.run) - this.at(this.pth, tl)) * f.s, hipOut = mix(h.hipOut, 0.62, this.run), hipIn = mix(h.hipIn, 0.50, this.run), hipTurn = turnIn > 0 ? hipOut * Math.tanh(turnIn / hipOut) : -hipIn * Math.tanh(turnIn * turnIn / (0.2 * (1 - this.run) - turnIn + 1e-9) / hipIn);      // a hip turns the foot only so far out, and less in
