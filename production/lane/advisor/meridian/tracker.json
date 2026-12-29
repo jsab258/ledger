@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-29T12:14+01:00",
+ "updated": "2026-12-29T12:33+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -672,14 +672,25 @@
    "where": "pc",
    "state": "running",
    "steps": [],
+   "name": "The measuring stick, area by area",
+   "what": "For each of 53 areas: which AI game does it best, how far is ours, how far are both from a real AAA game, and how is the best one made.",
+   "wait": "until Wednesday 12:00",
+   "fit": "Shows where the next points change most, and gives Sunday's page its yardstick.",
+   "at": "2026-12-29T12:36",
+   "start": "2026-12-29T12:36",
+   "q": "game"
+  },
+  {
+   "where": "pc",
+   "state": "done",
+   "steps": [],
    "name": "What other AI games do better",
    "what": "The 350 games of gamehunt.lol: read tonight, the best twelve played tomorrow morning beside our evening.",
-   "wait": "until 12:30",
    "fit": "At most five things worth taking, for Tuesday evening.",
    "q": "game",
    "start": "2026-12-28T21:16",
-   "at": "2026-12-29T12:16",
-   "news": "Eleven of twelve games played. Four things worth taking, told at 19:28."
+   "at": "2026-12-29T12:36",
+   "news": "Four things taken, told at 12:20. But it looked game by game for small finds. Your question was the level, area by area: next run."
   },
   {
    "where": "pc",

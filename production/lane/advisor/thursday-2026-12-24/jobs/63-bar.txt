@@ -1,0 +1,22 @@
+model: claude-opus-5-6
+effort: high
+not before: 2026-12-29 12:35
+
+/goal The measuring stick: for each of the 53 areas in block "bar" of ..\SOLVED.md we know who does it best among games made with AI, how far ours is from that, how far both are from a real AAA game, and how the best one is made. Met when BAR.csv has a full row for all 53 and BAR.md stands as described, every "best" either played by you or marked "film only" or "read only"; or at Wednesday 30 December, 12:00; or at PRICE: 2 points. Print clock and points (..\COST.md) every turn. Nobody answers; you decide.
+
+WHY. The owner, today: "there are lots of AI games and most of them are slop. some of them do certain things well (driving, reflections, cars, animations, faces, clothing, buildings, water, sky, mood ...), none of them do everything well". So go AREA BY AREA, never game by game. Not tricks: the level. The jobs hunt and hunt2 asked the wrong question; their reading stands, use it.
+
+START. ..\HOUSE-RULES.md, block "bar" in ..\SOLVED.md, ..\hunt\games.csv and NOTES.md, ..\hunt2\NOTES.md and films.
+
+1. CANDIDATES. For each area up to three, from: the 351 games of gamehunt.lol (sort them all by what they could be best at; votes count little), what X shows (files named in the block; search with x.com as the only site; a post you cannot open goes into ASK-X.md with its address, the advisor looks it up), itch.io, forums of three.js. AI-made games in Unreal, Unity or Godot count too, by their film if they cannot be played. One game may stand in many areas. Nobody good: write "nobody", that is a find.
+2. PLAY what is not played yet, best hopes first, three to six minutes each, straight to the place where the area shows; film at true speed. About fifteen games, not fifty.
+3. OURS beside it: the best we have, and where it is: in the game he plays (..\hunt2\films\ours1, or PLAY LEDGER's build), or finished beside it (walking man, look2 street, the man and his jacket, the town's rules). Say which.
+4. AAA beside both: production/lane/advisor/long-plan-2026-12-25/AAA.md names the best for 25 of them; one sentence each, what exactly it has that we lack. Known footage and written reports, no story of GTA VI, Mafia never.
+5. LEVEL in words, no points invented: ours is behind / level / ahead of the best AI one; far / near / there for AAA. For what stands still a fresh helper sees the pair without names. For what MOVES or SOUNDS nobody of ours judges: say what is measured, name the faults you see, and write "his eye" or "his ear".
+6. HOW, only where ours is behind and somebody shows it: the steps, so that one could build it without the game; what it costs in milliseconds, measured where possible, since all of it has to fit into one picture of 16.7 together (..\stress\REPORT.md).
+
+BAR.md, one page: the table (area, best AI one with address, ours, distance to AAA, one word: LEARN, OWN WORK, or WE LEAD); under it the ten areas where our next points would change most what a player sees, with price and which job or piece gets it; then where the best parts do NOT fit together. Then ten lines for the owner in plain words, faults of ours first.
+Save BAR.csv after every ten areas.
+
+CARD AND MEMORY. ..\WINDOW.txt: quiet until 13:15 (a measurement), "movement" first, turns of 40 minutes, 21:00 to 23:00 is the owner's, the night belongs to trellis and light2. Read and sort when it is not your turn. One test browser, unseen, closed after each game; under 6 GB free memory close it at once (it grew to 12 GB this morning and killed another job's work).
+HOUSE. No accounts, no logins, no votes, nothing sent, no checks whether one is human passed or gone round. No code, picture, model or sound of others comes over; their films stay in this folder, under 1.5 GB, on no page. One helper at a time. Push nothing. Never open a folder named keys.

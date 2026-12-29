@@ -682,3 +682,25 @@ Blueprint: 1.1, 5.2, in lane-2026-11, production/lane/blueprint.
 5. Physika: state 8afe868, cloth/ is C++20 and numpy, built and tested on Linux by its maker; never lets cloth pass through itself; names each cloth by measured weight and stiffness with the source (use that table in any case). Its Blender side wants NVIDIA: not for us. Weights: donkey jacket wool about 600 to 800 g a square metre.
 6. Later, not now: folds for ANY pose (the second half of this job, 2 points), Rita and Mandy: nothing may hang on this one man.
 Blueprint: 5.1.4 and 5.11.3, in lane-2026-11, production/lane/blueprint.
+
+## bar (job 63, 29 December, 12:35)
+
+His words, 29 December, 12:28 and 12:31: the level area by area, not small finds; and "my areas weren't a complete picture, just some things I listed of the top off my head, you can probably complete that". This is the completed list, checked against the 212 kinds of WHOLE.csv, the table of AAA.md and the chapters of the blueprint. Left out on purpose: what no player sees (shop page, rights, accounts) and what he has ruled out.
+THE TOWN: 1 buildings and shop fronts. 2 rooms inside. 3 roads, pavements, puddles. 4 materials close to. 5 street furniture, goods, small things. 6 signs, posters, letters, newspapers. 7 water. 8 far view, trees and plants.
+LIGHT AND WEATHER: 9 light by day and by night, inside and out. 10 sky and clouds. 11 rain, fog, wind. 12 reflections and glass. 13 fire, smoke, things that break. 14 colours and the picture as one whole.
+PEOPLE: 15 faces and skin. 16 hair. 17 bodies and hands. 18 clothes. 19 faces that speak and feel. 20 passers-by and crowds. 21 animals.
+MOVEMENT: 22 walking, running, stairs. 23 standing, sitting, small life. 24 doors and things in the hand. 25 two bodies that touch. 26 being hit and falling.
+IN THE PLAYER'S HANDS: 27 how driving feels. 28 cars: looks, inside, damage. 29 fist fights. 30 shooting. 31 sneaking, hiding, breaking in. 32 chases. 33 camera. 34 how fast and how clearly the controller is answered.
+THE LIVING TOWN: 35 people with a day of their own. 36 traffic. 37 people who react to what you do. 38 talk. 39 enemies and friends who think. 40 police and consequences. 41 money, shops, the firm.
+SOUND: 42 voices. 43 sounds of town, rooms and things. 44 music and radio.
+STORY AND GUIDANCE: 45 story and writing. 46 acted scenes. 47 missions and things to do. 48 the first ten minutes.
+SCREEN: 49 title and menus. 50 what stands on the screen in play, map, book.
+MACHINE: 51 smoothness. 52 waiting until one can play. 53 size of the world without a break.
+AND LAST, for the best three games and for ours, over everything: mood; immersion (what tears one out of it); does one want to go on after ten minutes.
+
+1. Read before searching, all in branch lane-2026-11 of github.com/jsab258/ledger, production/lane/advisor: X-FINDS-2026-12-26.md, without-unreal/X-GAPS.md, long-plan-2026-12-25/AAA.md, lists-2026-12-28/WHOLE.csv.
+2. Known so far, by one AI run and nobody's eye: water Brisa, light and a face near Bethlehem, walls that break and smoke Shattershot, light by doors and group plan Kayitta, fire Smashpit, wet city by night Nocturne; nobody seen who moves people naturally, lets two touch, or dresses them well; in people who react and talk nobody was ahead of us.
+3. What he has said of ours: driving liked best of all; walking man "much better than anything we've had so far, but far from done"; jacket clear improvement, not done, collar wrong; movements between two "absolute shit"; the MMA scene from film "by far the best result"; hands not convincing; Ron's new voice too young; Kimodo movements a base, not good enough.
+4. A strip of pictures flatters whatever moves: rule 15 of the house binds.
+5. gamehunt.lol: robots.txt forbids /api/ and /auth/; opengamesandbox.com refuses; End Camp asks for a date of birth: leave it.
+Blueprint: 5, 4, 1 and 6, in lane-2026-11, production/lane/blueprint.
