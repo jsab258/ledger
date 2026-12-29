@@ -1,0 +1,8 @@
+model: claude-sonnet-5-6
+effort: low
+
+Read block "post-40" in ..\SOLVED.md. You are a messenger, three minutes, nothing else. Another Claude session on this PC is called "bar" (background session, folder C:\Users\Jafar\ledger-work\bar). Find it with ListAgents and give it this message with SendMessage, word for word:
+
+"From the advisor, 29 December 13:47. Answers to ASK-X.md, part 1, and finds from the owner's own feed of today lie in your folder as X-ANSWERS.md; part 2 comes after 15:00. Play first, before the rest of your list: (1) github.com/Leonxlnx/this-house-doesnt-exist (find the page it runs on; areas 1, 2, 4, 9, 12, 24); (2) https://human-in-motion.ai (areas 22, 26). And measure ours for movement, two bodies, acting and clothes against swapp19902 (films only). The PC is very full: one test browser, closed at once. Time and price stay as they are. No answer needed."
+
+Then write result.txt here: whether the session was found and what SendMessage answered. Send nothing to anybody else.

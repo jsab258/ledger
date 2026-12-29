@@ -704,3 +704,8 @@ AND LAST, for the best three games and for ours, over everything: mood; immersio
 4. A strip of pictures flatters whatever moves: rule 15 of the house binds.
 5. gamehunt.lol: robots.txt forbids /api/ and /auth/; opengamesandbox.com refuses; End Camp asks for a date of birth: leave it.
 Blueprint: 5, 4, 1 and 6, in lane-2026-11, production/lane/blueprint.
+
+## post-40 (messenger to job bar, 29 December, 13:47)
+
+Says that X-ANSWERS.md (part 1) lies in the folder of bar and names the three to play first; nothing of its own.
+Blueprint: 5, 1, in lane-2026-11, production/lane/blueprint.
