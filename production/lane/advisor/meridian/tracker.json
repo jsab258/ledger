@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-29T12:33+01:00",
+ "updated": "2026-12-29T14:33+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -268,16 +268,15 @@
   },
   {
    "where": "pc",
-   "state": "running",
+   "state": "done",
    "steps": [],
    "name": "Stress test with sixty people",
    "what": "The whole quarter with sixty people for an hour, by day and in rain. Also: how fast the man of code from X runs on your card.",
-   "wait": "one last test this afternoon: the first start",
    "fit": "Its numbers say how fine people, clothes and rooms may be.",
    "q": "speed",
    "start": "2026-12-28T23:00",
-   "at": "2026-12-29T12:16",
-   "news": "Dusk in rain with twenty people near: 45 to 51 pictures a second today, 58 to 60 with two changes that are measured and not yet in the game. Nothing grows in an hour. Open: about five late pictures a minute."
+   "at": "2026-12-29T14:34",
+   "news": "Dusk in rain with twenty people near: 45 to 51 pictures a second today, 58 to 60 with two changes that go in on Saturday. A first start takes 126 seconds, 106 of them one standstill. The cause of the late pictures was not found."
   },
   {
    "where": "main",
@@ -678,6 +677,18 @@
    "fit": "Shows where the next points change most, and gives Sunday's page its yardstick.",
    "at": "2026-12-29T12:36",
    "start": "2026-12-29T12:36",
+   "q": "game"
+  },
+  {
+   "where": "pc",
+   "state": "running",
+   "steps": [],
+   "name": "The house made of code",
+   "what": "Somebody built a family house of 18 rooms all in code, open for everybody. It is set up on your PC so that you can walk through it, and what we can learn from it is written down.",
+   "wait": "until 20:30",
+   "fit": "Light, doors, drawers and a quick start for our own rooms and shops.",
+   "at": "2026-12-29T14:34",
+   "start": "2026-12-29T14:34",
    "q": "game"
   },
   {

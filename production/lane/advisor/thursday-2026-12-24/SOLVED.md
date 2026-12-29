@@ -709,3 +709,11 @@ Blueprint: 5, 4, 1 and 6, in lane-2026-11, production/lane/blueprint.
 
 Says that X-ANSWERS.md (part 1) lies in the folder of bar and names the three to play first; nothing of its own.
 Blueprint: 5, 1, in lane-2026-11, production/lane/blueprint.
+
+## house1 (job 64, 29 December, 14:33)
+
+His words, 29 December, 14:15: "the house is open source, right? looks very nice, useful for us for buildings and interiors although probably not at that level of quality/detail." 14:32: "Start the job house1 on my PC: download This House Doesn't Exist, install it and measure it." He may walk through it this evening after 21:00.
+1. Read already by the advisor (files, not run): plan in spec/house.json read by Blender and app; every object a Python script with real sizes, joints, weights, materials; 590 scripts, 235 behaviours; light baked in Cycles in passes of 32 samples that add up, daylight from glowing sheets in the windows (about twenty times fewer samples), light maps as 8 bit, linear = rgb squared times a scale, at most four lamp groups a room; probes for loose things; quick start app/instant.mjs and app/start.mjs; Rapier for physics; tested on Windows with a Radeon 780M.
+2. What we have: 64 rooms as data (blueprint/data/rooms.json), at least 24 to walk into; reckoned 500 to 900 hours by hand; room3, room4 and trellis are our own tries at rooms and things (blocks above); the standstill while drawing programs are built: blocks "ruler" and "stress".
+3. The house has a room for children and a small bar fridge: nothing of the kind comes over, nor anything else of it. Ways only, and code where the order says so.
+Blueprint: 4.3, 5.3, 8.5, in lane-2026-11, production/lane/blueprint.
