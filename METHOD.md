@@ -36,7 +36,7 @@ rig.apply(man);                                          // writes the bones of 
 - The wish can also carry `face` (which way to face while standing), `look: {yaw, pitch}` (where to look), `gait: 'walk' | 'run'`, and `hand` (what a hand should reach for; `src/door.js` shows how).
 - Below 2.25 m/s he walks, above he runs, unless `gait` says otherwise.
 - The feet: `man.f[0]` is the left, `man.f[1]` the right; `down` turns true in the step in which a foot lands. Use it for the sound of the steps.
-- Keep the step at 1/60 second and blend between two steps for faster screens; `page/app.js` does this (`blend`).
+- Best is a fixed step of 1/60 second, blended between two steps for faster screens; `page/app.js` does this (`blend`). Shorter steps work too. A longer step he cuts into small ones himself, because springs and balance need them.
 
 ## Another skeleton
 
@@ -46,13 +46,15 @@ rig.apply(man);                                          // writes the bones of 
 
 A person is a short sheet, see `src/people.js`: step length, step width, sway, how far the arms swing, how far he leans, how fast he does things. Every sheet starts from the middle of all people measured (`src/middle.js`), so an empty sheet is already a person. The `seed` gives him his own unevenness, so ten passers-by with the same sheet still differ.
 
+The numbers in the formulas are averages of many measured people, and the spread between people is theirs too. No curve of any one recording is in the code. In the blind test the person in the code's film was drawn by chance from that spread (`tools/someone.mjs`), never taken from the recording beside him.
+
 ## Joining it to LEDGER
 
 1. Copy `src/walker.js`, `middle.js`, `body.js`, `rig.js`, `people.js`, `door.js`. Nothing else is needed. No package, no asset.
 2. Where the game now starts, blends and stops walking clips, take the clips out for that character and call `step` and `apply` instead.
 3. Collision stays with the game. Move the wish, not the body: shorten `vx, vz` before a wall. His position is `man.bx, man.bz`. To put him somewhere else at once, call `man.reset(x, z, yaw)`.
 4. Clips for other things (sitting, fighting, picking something up) can stay. Blend from `rig.apply` to the clip over a quarter of a second, and call `reset` when he comes back to walking.
-5. People far away can be stepped at 30 a second.
+5. One person costs about 0.05 thousandths of a second a step. People far away can be moved in every second or third picture only; he cuts the longer step up himself.
 
 **Never put into the game:** `ref/`, `page/walks.json`, `tools/`. They hold or read recordings. The recordings may be used but not sold on, and the game does not need them.
 
