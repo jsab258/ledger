@@ -1,0 +1,2 @@
+# Notes for lips-1 (Thursday, 31 December, after 04:00)
+- 29 December, 16:00: Jav, https://x.com/javpixel_art/status/2137343297588805891 : lips with 23 mouth shapes of the GNM head, timed to the sounds of the words. swapp19902, https://x.com/swapp19902/status/2136947139855196494 : 49 expressions out of short AI films into 52 face shapes, laid in layers: blinks and small looks, mood, what just happened, talking and listening. Both: advisor/bar/X-ANSWERS-2026-12-29.md.

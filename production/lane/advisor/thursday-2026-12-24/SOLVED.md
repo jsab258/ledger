@@ -717,3 +717,8 @@ His words, 29 December, 14:15: "the house is open source, right? looks very nice
 2. What we have: 64 rooms as data (blueprint/data/rooms.json), at least 24 to walk into; reckoned 500 to 900 hours by hand; room3, room4 and trellis are our own tries at rooms and things (blocks above); the standstill while drawing programs are built: blocks "ruler" and "stress".
 3. The house has a room for children and a small bar fridge: nothing of the kind comes over, nor anything else of it. Ways only, and code where the order says so.
 Blueprint: 4.3, 5.3, 8.5, in lane-2026-11, production/lane/blueprint.
+
+## post-41 (messenger to job bar, 29 December, 16:05)
+
+Says that parts 2 to 4 of X-ANSWERS.md lie in the folder of bar, what to play first, and that its price is 2.5 points; nothing of its own.
+Blueprint: 5, 1, in lane-2026-11, production/lane/blueprint.

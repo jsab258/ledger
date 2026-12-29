@@ -1,0 +1,8 @@
+model: claude-sonnet-5-6
+effort: low
+
+Read block "post-41" in ..\SOLVED.md. You are a messenger, three minutes, nothing else. Another Claude session on this PC is called "bar" (background session, folder C:\Users\Jafar\ledger-work\bar). Find it with ListAgents and give it this message with SendMessage, word for word:
+
+"From the advisor, 29 December 16:05. X-ANSWERS.md in your folder now has parts 2 to 4: X read area by area. For your turn at 16:32 play first: (1) GARUA, https://garua-lima.pages.dev , your question 14, playable since 27 December, ten minutes, the nearest to LEDGER as a whole game (night taxi driver, voiced missions, radio); (2) AXC, https://axc-demo.ahmed-bawla.workers.dev , two bodies fighting; (3) Seoul, http://sweetroam.com . Then your own list. New list of games: https://roamhere.org (640 places, also as a file at github.com/ivo/roamhere): sort it as you sorted the first. Say for the best of each area whether it runs on WebGPU or WebGL 2. Price goes up from 2 to 2.5 points for this, the time stays. No answer needed."
+
+Then write result.txt here: whether the session was found and what SendMessage answered. Send nothing to anybody else.
