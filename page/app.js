@@ -70,10 +70,11 @@ function clear(x, y, z, dx, dy, dz) {
 }
 function look(x, y, z, dt) {
   const k = eye.first ? 1 : 1 - Math.exp(-dt * 9), ky = eye.first ? 1 : 1 - Math.exp(-dt * 4), ox = eye.x, oz = eye.z; if (eye.first) { eye.vx = eye.vz = 0; } eye.x += (x - eye.x) * k; eye.z += (z - eye.z) * k; eye.y += (y - eye.y) * ky;
-  if (!eye.first && dt > 0) { const q = 1 - Math.exp(-dt * 5); eye.vx += ((eye.x - ox) / dt - eye.vx) * q; eye.vz += ((eye.z - oz) / dt - eye.vz) * q; }
-  const cp = Math.cos(view.pitch), dx = -Math.sin(view.yaw) * cp, dz = -Math.cos(view.yaw) * cp, dy = Math.sin(view.pitch); let far = view.dist, now = far; if (mode === 'steer') { now = clear(eye.x, eye.y + 0.25, eye.z, dx, dy, dz); far = Math.min(now, clear(eye.x + eye.vx * 0.45, eye.y + 0.25, eye.z + eye.vz * 0.45, dx, dy, dz)); }
-  // in before a wall comes between them, softly; at once only when one already does; out again slowly
-  if (eye.first) eye.d = far; else { eye.d += (far - eye.d) * (1 - Math.exp(-dt * (far < eye.d ? 5.5 : 2))); if (eye.d > now + 0.25) eye.d += (now + 0.25 - eye.d) * (1 - Math.exp(-dt * 9)); } eye.first = false;
+  if (!eye.first && dt > 0) { const q = 1 - Math.exp(-dt * 5), yw = Math.atan2(Math.sin(view.yaw - eye.yaw), Math.cos(view.yaw - eye.yaw)); eye.vx += ((eye.x - ox) / dt - eye.vx) * q; eye.vz += ((eye.z - oz) / dt - eye.vz) * q; eye.yv += (yw / dt - eye.yv) * q; } else eye.yv = eye.dv = 0; eye.yaw = view.yaw;
+  const cp = Math.cos(view.pitch), dx = -Math.sin(view.yaw) * cp, dz = -Math.cos(view.yaw) * cp, dy = Math.sin(view.pitch); let far = view.dist, now = far, pull = 0;
+  if (mode === 'steer') { far = now = clear(eye.x, eye.y + 0.25, eye.z, dx, dy, dz); for (let t = 0.25; t < 1.1; t += 0.25) { const yw = view.yaw + clamp(eye.yv * t, -0.6, 0.6), c = clear(eye.x + eye.vx * t, eye.y + 0.25, eye.z + eye.vz * t, -Math.sin(yw) * cp, dy, -Math.cos(yw) * cp); far = Math.min(far, c); pull = Math.max(pull, (eye.d - c) / t); } }
+  // he sees a second ahead: in at an even pace before a wall comes between them; at once only when one already does; out again slowly
+  if (eye.first) eye.d = far; else { const v = pull > 0 ? -pull : (far - eye.d) * 2; eye.dv += (v - eye.dv) * (1 - Math.exp(-dt * (pull > 0 ? 12 : 6))); eye.d = clamp(eye.d + eye.dv * dt, 0.95, view.dist); if (eye.d > now + 0.25) eye.d += (now + 0.25 - eye.d) * (1 - Math.exp(-dt * 9)); } eye.first = false;
   // down the steps he would vanish behind the edge of the platform: the camera rises until it sees his shins
   // going down steps the edge behind him would hide his feet: the camera comes closer, half a second ahead of him, and rises
   const need = (d, x, z, g) => { const cy = eye.y - eye.g + 0.25 + dy * d; let up = 0; for (let s = 0.4; s < d; s += 0.05) up = Math.max(up, 0.08 + (ground(x + dx * s, z + dz * s) - g) * d / s - cy); return up; };
