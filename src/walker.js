@@ -150,7 +150,7 @@ export class Walker {
     this.led = !!inp.plan; this.ahead(wx, wz, dt, inp.plan);
     const u = Math.hypot(this.ux, this.uz);
     // walk or run
-    const gait = inp.gait, wr = Math.hypot(wx, wz); if ((this.runT < 0.5 ? gait !== 'walk' && (wr > 2.25 && u > 1.0 || gait === 'run' && wr > 1.2 && u > 0.9) : gait === 'walk' || (gait !== 'run' || this.on > 0.3) && wr < 2.25 && (u < 2.15 && Math.max(Math.hypot(this.pux[14], this.puz[14]), Math.hypot(this.pux[20], this.puz[20])) < 2.0 || this.on > 0.4 && u < 3.2)) && !this.f.some(f => !f.down && f.ph > 0.80)) this.runT = 1 - this.runT;
+    const gait = inp.gait, wr = Math.hypot(wx, wz); if ((this.runT < 0.5 ? gait !== 'walk' && (wr > 2.25 && u > 1.0 || gait === 'run' && wr > 1.2 && u > 0.9) && !(!this.flat && this.stairs(wx / wr, wz / wr, 1.6)) : gait === 'walk' || (gait !== 'run' || this.on > 0.3) && wr < 2.25 && (u < 2.15 && Math.max(Math.hypot(this.pux[14], this.puz[14]), Math.hypot(this.pux[20], this.puz[20])) < 2.0 || this.on > 0.4 && u < 3.2)) && !this.f.some(f => !f.down && f.ph > 0.80)) this.runT = 1 - this.runT;
     this.run += clamp(this.runT - this.run, -dt / 0.38, dt / 0.38);
     // braking out of a run: no more flight, the feet come down ahead of him, the hips sink
     { const af = (this.ax * this.ux + this.az * this.uz) / Math.max(u, 0.4), w = 12; this.brkv = (this.brkv || 0) + (w * w * (this.run * clamp((-af - 0.6) / 2.2, 0, 1) - (this.brk || 0)) - 2 * w * (this.brkv || 0)) * dt; this.brk = (this.brk || 0) + this.brkv * dt; const al = Math.abs(this.ax * this.uz - this.az * this.ux) / Math.max(u, 0.4); this.bnkv = (this.bnkv || 0) + (w * w * (this.run * clamp((al - 1.2) / 2.5, 0, 1) - (this.bnk || 0)) - 2 * w * (this.bnkv || 0)) * dt; this.bnk = (this.bnk || 0) + this.bnkv * dt; }      // braking, or thrown into a bend: on bent knees
@@ -225,6 +225,8 @@ export class Walker {
     }
     this.on = (this.on || 0) + ((this.isStair ? sm((1.0 - Math.min(this.next, 1)) / 0.6) : 0) - (this.on || 0)) * (1 - Math.exp(-dt / 0.16));
   }
+  /** are there steps that way? (one edge is a kerb: over that he runs) */
+  stairs(dx, dz, far) { let n = 0, h0 = this.ground(this.bx - dx * 0.3, this.bz - dz * 0.3); for (let d = -0.25; d < far; d += 0.05) { const h = this.ground(this.bx + dx * d, this.bz + dz * d); if (Math.abs(h - h0) > 0.04) n++; h0 = h; } return n > 1; }
   /** the speed the steps allow: one tread a step */
   vStep(ws) { const on = this.on || 0; if (this.isStair && this.next < 8 && (this.run > 0.02 || ws > 2.25)) ws = Math.min(ws, Math.sqrt(0.36 + 6 * Math.max(0, this.next - 0.35 - 0.3 * Math.hypot(this.ux, this.uz))));      // a runner slows down in time for the steps
     if (on < 0.01) return ws; const v = this.vs = (this.tread || 0.3) * clamp(0.85 + 0.66 * ws, 1.0, 2.1) * (this.s.vigour ?? 1); return Math.min(ws, mix(ws, v, sm(on * 1.4))); }
@@ -309,12 +311,13 @@ export class Walker {
     if (!this.first) this.strike(f); this.vary();
     // stop here? the other foot would only shuffle
     const uN = Math.hypot(this.pux[8], this.puz[8]);
-    if (uN < 0.12) this.stay(f, o, 0.12 + 0.07 * this.rnd(), 0.25);
+    if (uN < 0.12) { this.tries = (this.tries || 0) + 1; this.stay(f, o, 0.12 + 0.07 * this.rnd(), 0.25); } else this.tries = 0;
   }
   /** he is where he wants to be, on foot f, and the other one, o, stands well enough: he stands */
   stay(f, o, near, turn) {
     this.aim(o, f, this.betaN); let far = Math.hypot(o.nx - o.x, o.nz - o.z), dy = Math.abs(wrap(o.nyaw - o.yaw));
     { const i = 8, t = this.pth[i], sn = Math.sin(t), cs = Math.cos(t), W = this.stanceW() / 2 + (o.oz || 0), l = (o.x - this.px[i]) * cs - (o.z - this.pz[i]) * sn, a = (o.x - this.px[i]) * sn + (o.z - this.pz[i]) * cs + (this.h.copBack + this.h.copFront) / 2, d = Math.hypot(l - o.s * W, Math.max(0, Math.abs(a) - 0.06)); if (d < far) { far = d; dy = Math.min(dy, Math.abs(wrap(o.yaw - t - o.s * (this.h.toeStand + this.h.toeOut) * D2R))); } }      // or it stands well enough for a man who stays here for a moment, wherever he goes after that
+    if (!this.flat && (this.tries || 0) < 4 && (Math.abs((o.ng ?? o.g) - o.g) > 0.05 || Math.abs(f.g - o.g) > 0.05)) return;          // one foot a tread lower: nobody stays like that, he brings the feet together
     if (far < near && dy < 0.22 && Math.abs(wrap(this.want - this.th)) < turn && (this.off || 0) < 0.03) { this.walking = false; this.shift = clamp((f.s > 0 ? 1 : -1) * 0.25, -1, 1); this.shiftTo = this.shift; this.shiftT = 0; this.shiftN = 0.8 + 2.4 * this.rnd(); this.restT = 0; this.restN = 0.8 + 2.2 * this.rnd(); }
   }
 
