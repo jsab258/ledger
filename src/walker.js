@@ -940,8 +940,8 @@ export class Walker {
       // upper arm in the frame of the heading (gravity does not care which way the chest leans)
       ypr(_q0, chY - (1 - h.armYaw) * tr[0], 0, chR * h.armRoll); const ql = _q2; ypr(ql, 0, 0, sd * (open + h.armOutSw * (flex - a0) * (1 - run))); mul(_q3, _q0, ql); ypr(ql, 0, -flex, 0); mul(_q0, _q3, ql); ypr(ql, -sd * inw, 0, 0); mul(_q3, _q0, ql); put(Q, ja, _q3);
       ypr(ql, 0, -bend, 0); mul(_q0, _q3, ql); const pron = A.pr = (mix(16, 8, run) * (s.palmsBack ?? 1) + ((s.palmD ?? 0) + od.palm) * (1 - 0.6 * run)) * D2R + 0.10 * A.e - clamp(h.pronSwing * (1 - run) * (flex - a0), -0.4, 0.4) + Z[3] + this.shv[22 + i]; ypr(ql, -sd * pron * h.foreTwist, 0, 0); mul(_q1n, _q0, ql); put(Q, ja + 1, _q1n); ypr(ql, -sd * pron, 0, 0); mul(_q3, _q0, ql);
-      const lo = this.loose[i] * sm((amp / D2R - h.looseFrom) / h.looseTo) * (flex - a0);
-      A.wn = (s.wristD ?? 0) * D2R + h.wristArm * (flex - a0) - lo - A.w * 0.75 + this.shv[14 + i] + Z[4]; A.wt = sd * ((s.wristSideD ?? 0) * D2R + Z[5] + this.shv[16 + i] + A.ws + 0.9 * lo - 0.05 - 0.35 * Math.abs(A.w - 0.1)); ypr(ql, 0, A.wn, A.wt); mul(_q0, _q3, ql); put(Q, ja + 2, _q0);
+      const wr = s.wrist ?? 1, lo = wr * this.loose[i] * sm((amp / D2R - h.looseFrom) / h.looseTo) * (flex - a0);
+      A.wn = (s.wristD ?? 0) * D2R + wr * h.wristArm * (flex - a0) - lo - (wr === 1 ? A.w : 0.10 + wr * (A.w - 0.10)) * 0.75 + this.shv[14 + i] + wr * Z[4]; A.wt = sd * ((s.wristSideD ?? 0) * D2R + wr * Z[5] + this.shv[16 + i] + wr * A.ws + 0.9 * lo - 0.05 - 0.35 * wr * Math.abs(A.w - 0.1)); ypr(ql, 0, A.wn, A.wt); mul(_q0, _q3, ql); put(Q, ja + 2, _q0);
       const curl = (sd > 0 ? 0.64 : 0.69) + 0.02 * n[12 + i] + run * 0.6 * (s.fist ?? 1); ypr(ql, 0, -0.10, -sd * curl); mul(_q3, _q0, ql); put(Q, ja + 3, _q3);
       child(P, Q, off, ja + 1); child(P, Q, off, ja + 2); child(P, Q, off, ja + 3);
       if (this.gr[i].k > 0.002) this.take(i, this.gr[i], jc, ja, sd);
