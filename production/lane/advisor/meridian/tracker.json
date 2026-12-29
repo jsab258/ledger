@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-29T09:22+01:00",
+ "updated": "2026-12-29T09:27+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -37,7 +37,7 @@
    "id": "clothes",
    "q": "Do clothes look real on a walking man?",
    "state": "half",
-   "answer": "The best so far, you said, but they shake with every step. The cause is found and is being mended now."
+   "answer": "Not yet. The shaking is gone by measurement, but the collar is wrong, the jacket too short and the back too smooth. You judge clothes standing still first, in motion after Thursday."
   },
   {
    "id": "move",
@@ -247,13 +247,24 @@
    "where": "pc",
    "state": "running",
    "steps": [],
+   "name": "The jacket, standing still",
+   "what": "Clothes without movement: you turn him yourself, he holds five poses. Collar, something underneath, the longer cut, real creases.",
+   "wait": "until Wednesday 13:00",
+   "fit": "In motion again once the walking man is finished, after Thursday.",
+   "q": "clothes",
+   "start": "2026-12-29T09:35",
+   "at": "2026-12-29T09:35"
+  },
+  {
+   "where": "pc",
+   "state": "done",
+   "steps": [],
    "name": "Clothes that no longer shake",
    "what": "Your verdict: the best so far, but they shake. First films of real clothes are measured, then ours the same way; then the shaking, the weight and the wear are mended.",
    "fit": "After the man's clothes and the stress test.",
-   "wait": "your word on the film",
    "q": "clothes",
-   "at": "2026-12-28T02:00",
-   "news": "Film for you to judge since 09:25: page The docker's jacket. It no longer shakes, by numbers. Known: the jacket is 8 to 10 cm too short, and the back creases too little when he bends."
+   "at": "2026-12-29T09:25",
+   "news": "You: whats with his collar? Clear improvement but clearly not done yet, and hard to judge because of the animations."
   },
   {
    "where": "pc",
@@ -1817,7 +1828,7 @@
      {
       "name": "Clothes",
       "state": "making",
-      "text": "The docker's jacket, trousers and boots, being mended today.",
+      "text": "The docker's jacket and trousers, being mended in five still poses.",
       "fit": "Their folds are worked out for five recorded movements, while the new movements are invented on the spot. Folds that follow any pose are tried on this jacket before a second garment."
      },
      {

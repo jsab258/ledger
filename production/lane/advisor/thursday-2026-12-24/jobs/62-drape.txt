@@ -1,0 +1,25 @@
+model: claude-opus-5-6
+effort: high
+not before: 2026-12-29 09:35
+
+/goal The docker's jacket is right while he stands still. Met when STILL.html stands: he, whole, turned by the owner with mouse or pad and brought near, in five held poses (stands; one arm reached forward; bent as if to lift something; sits on the crate; trunk twisted, looks over his shoulder), in the three lights, with the list below mended in every pose, by picture and by number. Or tomorrow, Wednesday 30 December, at 13:00; or at PRICE: 2 points. Print clock and points (..\COST.md) every turn. Nobody answers; you decide.
+
+WHY. The owner on clothes3's film, 29 December, 9:25: "whats with his collar? anyway, clear improvement but clearly not done yet. but also hard to judge because the animations are shit and we are trying to judge just the clothes for now". So: clothes alone, without movement. In motion they come back when the new walk stands (job "movement", Thursday); do nothing for motion now.
+
+START. Block "drape" in ..\SOLVED.md. Take what stands in ..\clothes3 (REPORT.md, NOTES.md, new\build\garment.py, trousers.py, page); copy what you need, change nothing there: that session is just ending. ..\HOUSE-RULES.md, rule 15 above all.
+
+1. FIRST HOUR: which cloth sum? Physika's cloth library (github.com/voyager-so/physika, folder cloth/, MIT or Apache, runs on the processor) against ours: this jacket in the five poses, from standing into the pose and at rest. Crossings, stretch, time a pose, folds beside photographs. If it is not built in 45 minutes: ours, and say why.
+2. PHOTOGRAPHS FIRST. Fifteen real donkey jackets and heavy wool work jackets on real men, collar near, worn open and buttoned, bent, seated (museum and shop pages, for your eyes only, never kept or shown). Write MEASURES.md: height of collar and of its stand, distance of collar to neck at side and nape, where the points meet the front, what is seen in the opening, length on the seat, how many creases and where when a man bends or sits.
+3. THE LIST.
+   a. COLLAR: today a wide stiff ring, a hand of dark air round the neck, points that do not come together, the same in every pose. Cut anew from MEASURES.md, sewn to the neckline, of two layers with its own fold line; it lies on the shoulders, touches the nape, gives when the head turns.
+   b. UNDERNEATH: nothing is there; the chin sits on the jacket. A neck that is seen, a jumper or shirt collar in the opening, both real cloth.
+   c. LENGTH: 8 to 10 cm longer, so that the tail lands on the crate and crumples.
+   d. CREASES: the back is smooth as a balloon when he bends. Folds of the depth and number of the photographs, where the body asks for them: armpit, elbow, small of the back, over the seat.
+   e. SLEEVE AND SHOULDER: seam where the shoulder ends, sleeve head full, cuff at the wrist.
+   f. WOOL, yoke, buttons, seams near: as in the photographs, not flat.
+   g. TROUSERS: lie on the boot, bag at the knee, no balloon at the ankle.
+4. LOOK yourself after each: from eight sides, near and from three metres, and say what is in the picture before you say whether it is good. Then ONE fresh viewer who is told nothing and only names faults; his praise counts for nothing. Mend, once more over everything, end.
+5. METHOD.md, one page, so that a second garment can be made by it: which numbers belong to the cut, which to the cloth, which to the man. That page is half of the job's worth.
+
+REPORT.md, half a page, plain words, faults first, then hours and points by part, and what the next garment would cost.
+HOUSE. The card by turns, "movement" first (..\WINDOW.txt); no picture, no heavy sum 12:10 to 12:42 and 13:00 to 13:12 today; 21:00 to 23:00 is the owner's. At most six cores while others run. Folder never over 10 GB, under 3 at the end. STILL.html with its files under 60 MB, opens by a double click on STILL.bat and also as a plain web page. One helper at a time. No accounts, nothing paid. Push nothing. Never open a folder named keys.

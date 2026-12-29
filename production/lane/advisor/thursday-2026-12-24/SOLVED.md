@@ -668,3 +668,13 @@ Blueprint: 5.2, in lane-2026-11, production/lane/blueprint.
 
 Carries movement, 15, word for word; nothing of its own.
 Blueprint: 1.1, 5.2, in lane-2026-11, production/lane/blueprint.
+
+## drape (job 62, 29 December, 09:35)
+
+1. His words on clothes: 27 December "better than any other clothes weve had so far but this is not done", they shake; 29 December, 09:25: the collar, "clear improvement but clearly not done yet", judge clothes without movement. The shaking is mended (..\clothes3\REPORT.md); do not touch its causes again.
+2. ..\clothes3: machine man\build\cloth3.cpp with zig c++, values in new\build\garment.py (MELTON) and trousers.py (DRILL). One jacket, one movement 5 to 14 minutes. Fine steps, or the cloth is rubber. 16 cm of room round the chest. Back from neck to hem 68.6 cm; seated the hem hangs 8 cm above the wood. Kept creases had to be five times as deep as computed.
+3. A standing collar follows the trunk or the neck, never both with one set of weights; Kiln fits the collar last, on the garment as it hangs (block clothes, 2). Cuffs and bands sewn in the cloth sum failed three times; hems before shoes failed (3). Sleeves: drape with straight elbows, then bend (4).
+4. Page: man.js, cloth.js, head.js; the head comes from exp/human-1, the neck below the chin was made for a knitted jumper (jumper.py, shell.py there): the jumper's neck may be the quickest thing to put under the jacket.
+5. Physika: state 8afe868, cloth/ is C++20 and numpy, built and tested on Linux by its maker; never lets cloth pass through itself; names each cloth by measured weight and stiffness with the source (use that table in any case). Its Blender side wants NVIDIA: not for us. Weights: donkey jacket wool about 600 to 800 g a square metre.
+6. Later, not now: folds for ANY pose (the second half of this job, 2 points), Rita and Mandy: nothing may hang on this one man.
+Blueprint: 5.1.4 and 5.11.3, in lane-2026-11, production/lane/blueprint.
