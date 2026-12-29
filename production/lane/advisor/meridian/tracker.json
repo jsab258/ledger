@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-29T09:27+01:00",
+ "updated": "2026-12-29T10:37+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -622,16 +622,15 @@
   },
   {
    "where": "pc",
-   "state": "running",
+   "state": "done",
    "steps": [],
    "name": "Kimodo, ten everyday movements",
    "what": "A free program from Nvidia that learned from recorded people: sitting down, picking something up, carrying a box, knocking at a door. Shown beside your film movements.",
-   "wait": "until 14:00 at the latest",
    "fit": "For movements of one person: 669 of the 932.",
    "q": "move",
    "start": "2026-12-29T07:09",
-   "at": "2026-12-29T07:09",
-   "news": "The newest version runs on your PC since 08:10 and also takes given poses, so a movement can end where it should."
+   "at": "2026-12-29T10:18",
+   "news": "For you to judge: page Everyday movements. By measurement three of ten move like recorded people, seven are too soft. No fingers. 300 movements would take about 60 hours on your PC and 3 points."
   },
   {
    "where": "pc",
