@@ -239,6 +239,7 @@ What looked right to it: the walk, reaching out before the door moves, the climb
 | One step in 300 on the quay cost up to 0.95 thousandths of a second | where a foot goes over an edge, up to 144 ways were worked out to the end, all in one picture | a way worse than the best so far is dropped at once: none over 0.3, and not a joint moves differently |
 | Half of the starts from standing took 0.6 seconds to walking speed | people who start in 0.6 seconds walk at 0.7 m/s; those who walk at 1.3 take 0.9 to 1.1 | 1.0 at 1.3 m/s, 1.1 at 1.55 |
 | The ruler took three walks of the code; with other chance numbers a curve moved by half a degree, and at a stroll the knee stuck out by 0.2 to 1.2 degrees just before the heel lands | too few walks, and the knee opened a touch too late | fifteen walks; the knee 1.8 degrees inside, every joint inside at every point at slow, ordinary and fast |
+| In the run knee, thigh and sole came half a hundredth of a stride too early, and he swayed a third of a millimetre too little | the foot left the ground a touch too soon | thigh inside, knee and ankle within 0.1 degree, only the sole still 0.8 outside; 99 of 100 |
 | Head and chest went through the open leaf, 51 times in 48 minutes of random play | the leaf was no wall | 8 times, in five moments when he turns to and fro on the threshold itself |
 | Turned away at the wrong moment, he left the door standing ajar for good | half shut counted as shut | it falls to |
 

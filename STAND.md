@@ -1,4 +1,4 @@
-# Stand, 29 December, hour 15.7 of 16
+# Stand, 29 December, hour 16 of 16
 
 What stands
 - `src/walker.js`: the walk. Stands, sets off, strolls, walks, turns (walking, half round, on the spot), stops, runs, stops out of a run, kerb, stairs up and down, door (`src/door.js`), looks round. No recording in it.
@@ -13,11 +13,11 @@ Blind test, official rounds (two helpers each, both must take the code for the r
 - One: 3 and 3, no. Two: 6 and 6, **passed**. Three: 7 and 2, no. Four: 5 and 5, **passed**. Five: 5 and 4, **passed**. Together 46 of 100.
 
 Hours 12.7 to 14.3
-- Every stride differs from the one before as much as people's do; glances while walking; the run's arms, rhythm and landing fitted to the three recorded runners (curves 98 % inside).
+- Every stride differs from the one before as much as people's do; glances while walking; the run's arms, rhythm and landing fitted to the three recorded runners (curves 99 % inside).
 - Hard play on the pad (ten minutes of random wishes a person): no more footprints three metres ahead, no squatting, no walking crabwise. Jerks from 5 to under 1 a minute.
 - He ran through walls and rails. Now walls bend his way as far as he looks ahead (`mind`, `hold` in `page/world.js`), no footprint lands beyond one, and a runner slows down before steps.
 
-Hours 14.6 to 15.7, after two looks by fresh helpers (tables at the end of `doc/TRIALS.md`; the second found nothing broken)
+Hours 14.6 to 16, after two looks by fresh helpers (tables at the end of `doc/TRIALS.md`; the second found nothing broken)
 - The door is new: he looks at the handle, stands before it, presses it down, pushes, and the leaf swings clear of him. 108 ways through it, slow to running, from both sides; and he may turn round and come straight back.
 - Setting off into a run goes in one piece, a quarter of a second quicker. A turn round at a run no longer ends in a hop.
 - Wrists of the three no longer flap more than any measured person's; heads stay level (`wrist`, `headTilt` in the sheets).

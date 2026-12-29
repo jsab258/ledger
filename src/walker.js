@@ -23,7 +23,7 @@ const via = (v, a, fa, b, fb, c, fc) => v < b ? mix(fa, fb, clamp((v - a) / (b -
 /** What any body does. Angles in degrees where the name ends in D. Tuned against the ruler, by speed. */
 export const HOW = {
   // rhythm
-  stepA: 0.456, stepB: 0.817, stepMin: 0.8472, stepMinT: 1.0, betaA: 0.61, betaB: -0.0233, runBetaA: 0.2851, runBetaB: -0.0173, runStepA: 2.049, runStepB: 0.184,
+  stepA: 0.456, stepB: 0.817, stepMin: 0.8472, stepMinT: 1.0, betaA: 0.61, betaB: -0.0233, runBetaA: 0.288, runBetaB: -0.0173, runStepA: 2.049, runStepB: 0.184,
   // balance: how firmly he presses against an error, how far the pressure can go under the foot (forward, sideways on one foot, on two), how fast the plan follows him
   press: 3.0, reachF: 0.14, reachS: 0.08, follow: 9,
   // wish to path
@@ -36,7 +36,7 @@ export const HOW = {
   kneeSwingD: 62.2, kneeSwingRunD: 114.5, runFoldAt: 0.558, runThighA: 0.529, runThighBD: 22.6, foldAt: 0.288, openAt: 0.9484, kneeEndD: 9.9474, kneeEndS: 7, kneeEndV: 0.2861, thighA: 0.65, thighAV: -0.1087, thighBD: 1.1055, thighBP: 0.9533, bumpA: 2.8, bumpB: 1.2, dorsiD: 3.6, dorsiEnd: 0.70, dorsiV: 1.2, dorsiV0: 2.2, land: 0.62, whipD: 8, heelInD: -5, fwdRun: 0.013, fwdRunPh: 0.7, fwdM: 0.0072, fwdPh: 0.955,
   // height; the hip joints sit this much ahead of the middle of his weight
   hipStand: 0.055, hipBack: -0.01, hipV: -0.02, standF: 0.031, hipAhead: 0.0373,
-  kneeApexD: 14.6, kneeLandD: 13.6, apex: 0.274, apexV: 0.0252, up4: 0.0756, landR: -0.08, softA: 0, bobA: 1.5, bobA4: 0, bobAP: 0, bobPV: 0.056, runLandD: 26.1, runRise: 0.0225, runSoft: -0.10, runMid: 0.193, runMidV: 0.008, runOffPow: 0.503, runOffD: 17.3, runSway: -0.0148, runKneeOut: 0.09, legTurnD: [-2.7, -5.06, -3.2, 0.6], legOutD: -2.4, legFree: 0.75, legFoot: 0.62, circ: 0.002, swayX: 0.242, kneeSwingV: 3.3387, inEdgeD: 2.5, landEdgeD: 5, runHip: -0.0352, runLean: 6.45, runTilt: 1.22, runOpenAt: 0.889, runOpenD: 2, runHighAt: 0.614, brkBeta: 0.38, brkFoot: 0.62, brkKneeD: 10, brkToe: 0.22, brkRise: -0.005, runWidth: 0.0013, runCirc: 0.105, runSwayPh: -0.089, armInRun: 16, runOddE: 4, runOddA: 2.8, runDorsiD: 5.27, runDorsiEnd: 0.39, runDorsiV: 0.239,
+  kneeApexD: 14.6, kneeLandD: 13.6, apex: 0.274, apexV: 0.0252, up4: 0.0756, landR: -0.08, softA: 0, bobA: 1.5, bobA4: 0, bobAP: 0, bobPV: 0.056, runLandD: 26.1, runRise: 0.0225, runSoft: -0.10, runMid: 0.193, runMidV: 0.008, runOffPow: 0.503, runOffD: 17.3, runSway: -0.0156, runKneeOut: 0.09, legTurnD: [-2.7, -5.06, -3.2, 0.6], legOutD: -2.4, legFree: 0.75, legFoot: 0.62, circ: 0.002, swayX: 0.242, kneeSwingV: 3.3387, inEdgeD: 2.5, landEdgeD: 5, runHip: -0.0352, runLean: 6.45, runTilt: 1.22, runOpenAt: 0.889, runOpenD: 2, runHighAt: 0.614, brkBeta: 0.38, brkFoot: 0.62, brkKneeD: 10, brkToe: 0.22, brkRise: -0.005, runWidth: 0.0013, runCirc: 0.105, runSwayPh: -0.089, armInRun: 16, runOddE: 4, runOddA: 2.8, runDorsiD: 5.27, runDorsiEnd: 0.39, runDorsiV: 0.239,
   // pelvis
   pYawD: 5.6, pYawV: 0.4, pRollD: 3.6, pPitchD: 0.9, pYawPh: 0.0, pRollPh: 0.08, pRoll3: 0.38, pPitchPh: -0.04,
   // chest
