@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-29T11:09+01:00",
+ "updated": "2026-12-29T12:14+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -272,11 +272,11 @@
    "steps": [],
    "name": "Stress test with sixty people",
    "what": "The whole quarter with sixty people for an hour, by day and in rain. Also: how fast the man of code from X runs on your card.",
-   "wait": "until about 08:30, one last test: the first start",
+   "wait": "one last test this afternoon: the first start",
    "fit": "Its numbers say how fine people, clothes and rooms may be.",
    "q": "speed",
    "start": "2026-12-28T23:00",
-   "at": "2026-12-28T13:02",
+   "at": "2026-12-29T12:16",
    "news": "Dusk in rain with twenty people near: 45 to 51 pictures a second today, 58 to 60 with two changes that are measured and not yet in the game. Nothing grows in an hour. Open: about five late pictures a minute."
   },
   {
@@ -646,16 +646,15 @@
   },
   {
    "where": "pc",
-   "state": "running",
+   "state": "done",
    "steps": [],
    "name": "Forty more films",
    "what": "From open archives, above all people who touch each other, picked by a small program and then by eye.",
-   "wait": "twelve by 09:15, the rest by 12:00",
    "fit": "Feeds the second round. You never film anything yourself.",
    "q": "move",
    "start": "2026-12-29T07:09",
-   "at": "2026-12-29T07:09",
-   "news": "Fourteen are with the film session since 09:20: holding, dragging, tripping, a throw, a search, a handshake."
+   "at": "2026-12-29T12:16",
+   "news": "Forty films are on the page, 33 of them with people who touch. Helping up, lifting, carrying, hugging, throwing, sitting down, stairs. All looked at by me as strips."
   },
   {
    "where": "main",
@@ -679,21 +678,20 @@
    "fit": "At most five things worth taking, for Tuesday evening.",
    "q": "game",
    "start": "2026-12-28T21:16",
-   "at": "2026-12-28T21:16",
-   "news": "Twelve games are being played today. At most five things worth taking come at 19:28."
+   "at": "2026-12-29T12:16",
+   "news": "Eleven of twelve games played. Four things worth taking, told at 19:28."
   },
   {
    "where": "pc",
-   "state": "running",
+   "state": "done",
    "steps": [],
    "name": "Double files joined",
    "what": "About 33 GB lie two to five times in the folder. One copy each; nothing is deleted.",
-   "wait": "until about 08:30",
    "fit": "So that the folder comes under 110 GB.",
    "q": "game",
    "start": "2026-12-29T07:05",
-   "at": "2026-12-29T07:05",
-   "news": "16 GB of double files joined. The last check is whether the games still start."
+   "at": "2026-12-29T12:16",
+   "news": "16 GB of double files joined."
   },
   {
    "where": "later",

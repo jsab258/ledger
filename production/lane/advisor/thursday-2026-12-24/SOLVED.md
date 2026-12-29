@@ -536,6 +536,7 @@ Blueprint: 9.x (machinery).
 5. Ground: the way is shown by firtoz for another game, https://x.com/firtoz/status/2137466079899463801 with an article, and stands openly at learnopengl.com (Parallax Mapping) and in "Practical Parallax Occlusion Mapping" (2006). Take the way only; never fetch that game's pictures or his viewer. Mixing by height: share of each ground = painted amount + height, the highest wins softly; water = everything below a level that rises with the rain.
 6. Ours since October: wet ground is two things, dark rough stone and clear water over part of it; one even film looked like milk or polished tile. Wet asphalt .034 to .042 bright, road of look2 .035. No strips of light, no neon.
 7. Sizes of setts, flags, kerbs, falls: block "look2", 1.
+8. Added 29 December, 12:15, from ..\hunt2 (TAKE.md point 2; NOTES.md, "HOW: light through a door", five steps): a door lets the light out and shuts it in. A fresh helper found the other game clearly better there; ours "spills no light through its open door". If way two of part A stands, try it on the ONE doorway of your street, half an hour at most, only the way, never that game's code or pictures: light worked out with the door open and shut, one grey picture of the difference, spread from the door outwards; film it opening at 20:00 and give its cost. If time is short it falls away, before anything of A or B.
 Blueprint: 4.7, 5.3.3, 5.12.2, in lane-2026-11, production/lane/blueprint.
 
 ## mend5 (job 43, 30 December)
@@ -547,6 +548,9 @@ The owner, 27 December, 0:54: yes, the liar's faults are mended. Changed by him 
 4. mend4 tried to report a man who is still hurt from before: 4 or 5 of 7 instead of 0, not good enough, not in the build.
 5. The ruler (block "ruler") has recorded the night on Monday: hold your build against it at the end, name beforehand what you change.
 6. The approved buttons stay (blueprint/controls/CHANGE-2026-12-25.md).
+7. Added 29 December, 12:15, from ..\hunt2 (TAKE.md point 3): the front page can show a picture of what HE did, taken at that moment. It works in a trial copy: ..\hunt2\sample (new\photo.js, changed\main.diff, changed\menu.diff; before and after in pictures). 16 to 27 ms once a deed. It belongs to part 4: take it in, try it with a window, a blow, a dent and a purchase, see that the glass is broken in the picture, and let the caption fit the deed. No picture of a person hurt.
+8. Same source, point 1: other games can be played within a minute, ours takes 64 to 174 seconds in a fresh browser. ONLY if parts 1 to 5 stand: open the title page when its own picture is ready and prepare the rest behind it, wait only for what the next step needs; the ruler's run must show no new standstill. Read ..\stress\REPORT.md point c) first (the first start is being measured there). If it is not finished, say so in REPORT.md; the job "together" on Saturday takes it.
+9. The two changes for speed (people worked out beside the page, far people drawn in one go) are NOT yours: "together" takes them out of ..\stress on Saturday.
 Blueprint: 1.5, 2.6.3, 5.12, in lane-2026-11, production/lane/blueprint.
 
 ## movebook (job 49, 28 December, 16:40)
