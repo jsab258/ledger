@@ -1,4 +1,4 @@
-# Stand, 29 December, hour 14.3 of 16
+# Stand, 29 December, hour 15.2 of 16
 
 What stands
 - `src/walker.js`: the walk. Stands, sets off, strolls, walks, turns (walking, half round, on the spot), stops, runs, stops out of a run, kerb, stairs up and down, door (`src/door.js`), looks round. No recording in it.
@@ -13,14 +13,21 @@ Blind test, official rounds (two helpers each, both must take the code for the r
 
 Hours 12.7 to 14.3
 - Every stride differs from the one before as much as people's do; glances while walking; the run's arms, rhythm and landing fitted to the three recorded runners (curves 99 % inside).
-- Hard play on the pad, ten minutes of random wishes a person: he used to set a foot three metres ahead when a run was asked for out of a turn, and squatted. Now he gains speed as a walker first. Very low hips from 0.7 to 0.2 in a hundred pictures, jerks from 5 to 1 a minute, no walking crabwise after a run is broken off.
+- Hard play on the pad (ten minutes of random wishes a person): no more footprints three metres ahead, no squatting, no walking crabwise. Jerks from 5 to under 1 a minute.
 - He ran through walls and rails. Now walls bend his way as far as he looks ahead (`mind`, `hold` in `page/world.js`), no footprint lands beyond one, and a runner slows down before steps.
-- The camera comes closer and rises on the way down the steps, so that his feet stay in sight.
+
+Hours 14.6 to 15.2, after the last look by a fresh helper (table at the end of `doc/TRIALS.md`)
+- The door is new: he looks at the handle, stands before it, presses it down, pushes, and the leaf swings clear of him. 108 ways through it, slow to running, from both sides.
+- Setting off into a run goes in one piece, a quarter of a second quicker. A turn round at a run no longer ends in a hop.
+- Wrists of the three no longer flap more than any measured person's; heads stay level (`wrist`, `headTilt` in the sheets).
+- On steps he brings his feet together when he stops.
+- The camera closes in calmly while his hand is at the door and sees wider when it is near; it rises on the way down the steps.
 
 Next, if somebody goes on
 1. What is still told apart most often: the brisk walk, the run, standing about (2 of 8 each). The head is too still there, and in the run every step is like the last.
 2. More recordings of runners (there are three) and of people who stand about (two) would help more than any formula.
-3. Running up steps does not exist: he walks them. Second hand, carrying things, sitting: not begun.
+3. Running up steps does not exist: he walks them. He cannot pull a door open. Second hand, carrying things, sitting: not begun.
+4. The blind test judged the code of hour 13.5 on a flat floor with the way known. What came after (pad, door, steps, wrists and heads of the three) was judged by one helper and by number only.
 
 Commands
 - Open the page here: `python3 -m http.server 8000`, then http://localhost:8000/ (it needs a server because it loads modules)

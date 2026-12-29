@@ -210,8 +210,8 @@ A new helper, told nothing of the insides, saw the whole round on the quay, the 
 | Head tips 20 to 25 degrees sideways when he turns on the spot or looks aside | yes, 24 | Frank 5, Rita 14 while she looks far to the side |
 | A hop in the turn round at a run | yes, the hips fell up to 27 cm in a quarter of a second | 14 at most |
 | The camera rushes in at the door and cuts his head off | yes, up to 16 m/s | 1.6 m/s, and it sees wider when it is near |
-| Asked to run off to the side from standing he lunges, gathers himself, starts again | partly | left as it is |
-| After some stops the left forearm hangs in the air | yes, in a few | left as it is |
+| Asked to run off to the side from standing he lunges, gathers himself, starts again | yes, the hips lost 0.44 metres a second over a first step that was too long | 0.09, and he is away a quarter of a second sooner |
+| After some stops the left forearm hangs in the air | no: in one stop of ten an arm is still swinging forward when the feet stand, and it hangs again 0.4 s later | nothing done |
 | The trunk moves like one plate | not by the numbers | nothing done |
 | Head bowed, knees bent while standing | only the plain average figure in the test films, not the three | nothing done |
 

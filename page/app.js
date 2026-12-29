@@ -84,7 +84,7 @@ function look(x, y, z, dt) {
   eye.by = (eye.by || 0) + (by - (eye.by || 0)) * (1 - Math.exp(-dt * (by > (eye.by || 0) ? 3 : 1)));
   { const w = up > (eye.up || 0) ? 4.5 : 1.6; eye.uv = (eye.uv || 0) + ((up - (eye.up || 0)) * w * w - 2 * w * (eye.uv || 0)) * Math.min(dt, 0.05); eye.up = (eye.up || 0) + eye.uv * Math.min(dt, 0.05); }
   const cd = eye.d * (1 - 0.36 * eye.by), wq = clamp((2.6 - eye.d) / 1.3, 0, 1) * clamp((view.dist - eye.d) / 0.8, 0, 1), fov = mix(cam.userData.fov, Math.max(cam.userData.fov, 70), wq * wq * (3 - 2 * wq)); if (Math.abs(fov - cam.fov) > 0.02) { cam.fov = fov; cam.updateProjectionMatrix(); }          // very near (a doorway, a wall behind him) it sees wider, so that he stays in the picture from head to foot
-  cam.position.set(eye.x + dx * cd, eye.y + 0.25 + dy * cd + eye.up, eye.z + dz * cd); cam.lookAt(eye.x, eye.y + 0.12, eye.z); sun.position.set(eye.x - 7, eye.y + 13, eye.z - 6); sun.target.position.set(eye.x, eye.y - 1, eye.z);
+  cam.position.set(eye.x + dx * cd, eye.y + 0.25 + dy * cd + eye.up, eye.z + dz * cd); cam.lookAt(eye.x, eye.y + (mode !== 'steer' && cam.aspect < 0.8 ? -0.30 : 0.12), eye.z); sun.position.set(eye.x - 7, eye.y + 13, eye.z - 6); sun.target.position.set(eye.x, eye.y - 1, eye.z);
 }
 // ---- every picture ----------------------------------------------------------------------------------------------
 let last = 0, acc = 0; const inp = { vx: 0, vz: 0, face: null, hand: null, look: null };
