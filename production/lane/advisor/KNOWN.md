@@ -1,3 +1,5 @@
+READ BEFORE THIS FILE, every time: WEEK-2026-12-28.md (the approach in his words, the week, the allowance).
+
 # KNOWN: what LEDGER has decided, measured and tried (July to 25 December 2026, 21:50)
 
 Read whole before every order, proposal or answer about the game; then open the files named AND the blueprint's own part (production/lane/blueprint, BLUEPRINT-01 to 12): this index is only the way there. His word, 24 Dec 22:11: "there is a reason why we wrote the blueprint in the first place". His rule, 24 Dec 19:31: "I'm ok w revisiting decisions or redoing stuff if there's a good reason, but just ignoring/forgetting is not ok."

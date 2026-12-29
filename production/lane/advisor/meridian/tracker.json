@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-29T22:01+01:00",
+ "updated": "2026-12-29T22:39+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -72,22 +72,26 @@
  ],
  "dates": [
   {
-   "at": "2026-12-28T09:30",
-   "what": "Your PC is yours until 10:30",
-   "you": true
-  },
-  {
-   "at": "2026-12-28T13:10",
-   "what": "A new week begins on your main account"
-  },
-  {
-   "at": "2026-12-28T21:00",
-   "what": "Your PC is yours until 23:00, and so every evening",
-   "you": true
-  },
-  {
    "at": "2026-12-30",
    "what": "Rita's portraits from more sides, made on your PC in the evening. You are asked first.",
+   "you": true
+  },
+  {
+   "at": "2026-12-30T07:30",
+   "what": "Light and ground of the night, if good enough to show"
+  },
+  {
+   "at": "2026-12-30T13:30",
+   "what": "The jacket on the docker, standing still"
+  },
+  {
+   "at": "2026-12-30T18:50",
+   "what": "Ron, third round, and first tries for Haigh, Rita and Ada",
+   "you": true
+  },
+  {
+   "at": "2026-12-30T19:00",
+   "what": "The first three of twenty movements, on dressed people",
    "you": true
   },
   {
@@ -95,13 +99,25 @@
    "what": "A new week begins on the third account"
   },
   {
-   "at": "2027-01-03T12:00",
-   "what": "All results on one page, then your decision on Unreal",
-   "you": true
+   "at": "2026-12-31T20:00",
+   "what": "The walking man and the mended night"
+  },
+  {
+   "at": "2027-01-01T18:00",
+   "what": "The guns"
+  },
+  {
+   "at": "2027-01-02T20:00",
+   "what": "Man, clothes, walking, light and ground together in one picture"
   },
   {
    "at": "2027-01-03",
    "what": "You play the evening again, with the improvements",
+   "you": true
+  },
+  {
+   "at": "2027-01-03T12:00",
+   "what": "All results on one page, then your decision on Unreal",
    "you": true
   }
  ],
@@ -686,10 +702,10 @@
    "name": "The measuring stick, area by area",
    "what": "For each of 53 areas: which AI game does it best, how far is ours, how far are both from a real AAA game, and how is the best one made.",
    "fit": "Shows where the next points change most, and gives Sunday's page its yardstick.",
-   "at": "2026-12-29T18:37",
+   "at": "2026-12-29T22:40",
    "start": "2026-12-29T12:36",
    "q": "game",
-   "news": "Done: about thirty AI games opened, most of them played. Ahead of the best AI game in 6 areas, level in 13, behind in 34."
+   "news": "Page ready: for each of 53 areas the best AI game, how they do it and what we take from it. We lead in 6, are level in 13 and can learn in 34."
   },
   {
    "where": "pc",
