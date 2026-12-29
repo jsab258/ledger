@@ -65,14 +65,15 @@ function clear(x, y, z, dx, dy, dz) {
     if (f * f1 < 0 && Math.abs(l) < 0.6 && (Math.abs(f0) > 0.35 || Math.abs(D.a) < 0.2 && D.state === 'shut')) return Math.max(1.3, s - 0.25); f1 = f;
     if (Math.abs(D.a) > 0.03 && f0 * D.a > 0 && Math.abs(f0) > 1.15 && f * D.a > 0 && Math.abs(f) < 1 && Math.abs(l) < 0.75) return Math.max(1.3, s - 0.1);      // where the leaf swings shut nobody films
     if (WALLS.some((b, i) => i < 7 && px > b[0] - 0.15 && px < b[1] + 0.15 && pz > b[2] - 0.15 && pz < b[3] + 0.15)) return Math.max(0.95, s - 0.2);
-    if (py < ground(px, pz) + 0.15) return Math.max(0.95, s - 0.1);
+    if (py + (eye.up || 0) * s / view.dist < ground(px, pz) + 0.15) return Math.max(0.95, s - 0.1);
   } return view.dist;
 }
 function look(x, y, z, dt) {
   const k = eye.first ? 1 : 1 - Math.exp(-dt * 9), ky = eye.first ? 1 : 1 - Math.exp(-dt * 4), ox = eye.x, oz = eye.z; if (eye.first) { eye.vx = eye.vz = 0; } eye.x += (x - eye.x) * k; eye.z += (z - eye.z) * k; eye.y += (y - eye.y) * ky;
   if (!eye.first && dt > 0) { const q = 1 - Math.exp(-dt * 5), yw = Math.atan2(Math.sin(view.yaw - eye.yaw), Math.cos(view.yaw - eye.yaw)); eye.vx += ((eye.x - ox) / dt - eye.vx) * q; eye.vz += ((eye.z - oz) / dt - eye.vz) * q; eye.yv += (yw / dt - eye.yv) * q; } else eye.yv = eye.dv = 0; eye.yaw = view.yaw;
   const cp = Math.cos(view.pitch), dx = -Math.sin(view.yaw) * cp, dz = -Math.cos(view.yaw) * cp, dy = Math.sin(view.pitch); let far = view.dist, now = far, pull = 0;
-  if (mode === 'steer') { far = now = clear(eye.x, eye.y + 0.25, eye.z, dx, dy, dz); for (let t = 0.25; t < 1.1; t += 0.25) { const yw = view.yaw + clamp(eye.yv * t, -0.6, 0.6), c = clear(eye.x + eye.vx * t, eye.y + 0.25, eye.z + eye.vz * t, -Math.sin(yw) * cp, dy, -Math.cos(yw) * cp); far = Math.min(far, c); pull = Math.max(pull, (eye.d - c) / t); } }
+  if (mode === 'steer') { far = now = clear(eye.x, eye.y + 0.25, eye.z, dx, dy, dz); for (let t = 0.25; t < 1.1; t += 0.25) { const yw = view.yaw + clamp(eye.yv * t, -0.6, 0.6), c = clear(eye.x + eye.vx * t, eye.y + 0.25, eye.z + eye.vz * t, -Math.sin(yw) * cp, dy, -Math.cos(yw) * cp); far = Math.min(far, c); pull = Math.max(pull, (eye.d - c) / t); }
+    const D = W.door, f = D.dir && D.state !== 'shut' ? D.rel(eye.x, eye.z)[0] * D.dir : 9; if (f > -1.7 && f < 1.2) { far = Math.min(far, 2.0); if (eye.d > 2) pull = Math.max(pull, Math.min(1.5, (eye.d - 1.9) / 1.1)); } }          // while his hand is at the door it closes in calmly, so as to go through with him
   // he sees a second ahead: in at an even pace before a wall comes between them; at once only when one already does; out again slowly
   if (eye.first) eye.d = far; else { const v = pull > 0 ? -pull : (far - eye.d) * 2; eye.dv += (v - eye.dv) * (1 - Math.exp(-dt * (pull > 0 ? 12 : 6))); eye.d = clamp(eye.d + eye.dv * dt, 0.95, view.dist); if (eye.d > now + 0.25) eye.d += (now + 0.25 - eye.d) * (1 - Math.exp(-dt * 9)); } eye.first = false;
   // down the steps he would vanish behind the edge of the platform: the camera rises until it sees his shins
