@@ -43,7 +43,7 @@
    "id": "move",
    "q": "Do people move and use their hands naturally?",
    "state": "half",
-   "answer": "Not yet. The walking man in code is the best so far, by your word, and Frank gets him next, with your three faults mended. Bodies that touch come out of films, second round running. Kimodo is tried for the everyday."
+   "answer": "Not yet. Best so far: your MMA scene for two bodies and the walking man for walking. Nearly all faults since are touches, so a run now makes five movements with a list of every touch. Frank gets the walking man by Thursday."
   },
   {
    "id": "speak",
@@ -612,13 +612,25 @@
    "where": "main",
    "state": "running",
    "steps": [],
+   "name": "Five movements with a list of touches",
+   "what": "What made your MMA scene good: every touch is read off by eye and kept. Sitting down, getting up, carrying a box, helping somebody up, holding from behind, each made with less and with more care, side by side.",
+   "wait": "until about 19:10",
+   "fit": "Shows how much care is enough. Only then the big run for the rest.",
+   "q": "move",
+   "start": "2026-12-29T11:09",
+   "at": "2026-12-29T11:09"
+  },
+  {
+   "where": "main",
+   "state": "done",
+   "steps": [],
    "name": "Movement out of film, second round",
    "what": "First a checker that finds your six faults by itself, then many more films from open archives. What fails is thrown away.",
-   "wait": "until about 16:00",
    "fit": "For everything where two bodies touch.",
    "q": "move",
    "start": "2026-12-29",
-   "at": "2026-12-29T08:16"
+   "at": "2026-12-29T11:09",
+   "news": "Stopped at your word after its first half. The strict checker and the mended program go into the next run."
   },
   {
    "where": "pc",
@@ -630,7 +642,7 @@
    "q": "move",
    "start": "2026-12-29T07:09",
    "at": "2026-12-29T10:18",
-   "news": "For you to judge: page Everyday movements. By measurement three of ten move like recorded people, seven are too soft. No fingers. 300 movements would take about 60 hours on your PC and 3 points."
+   "news": "You: a base, not good enough. Hands melt into the thighs or do not touch them, the box is awkward, he looks up too high. Used only where nothing real shows the movement."
   },
   {
    "where": "pc",
@@ -1839,8 +1851,8 @@
      {
       "name": "What hands and bodies do",
       "state": "making",
-      "text": "Two bodies: out of films, first round better than the builder, still faults where they touch. One body: Kimodo is tried today.",
-      "fit": "Your eye decides. Nothing goes on our people before the checker finds the faults you found."
+      "text": "Real recordings first, then films, Kimodo for gaps. Every touch is listed and kept. Five movements are made that way today.",
+      "fit": "Your eye decides. Then the rest in one big run."
      },
      {
       "name": "Small life",
