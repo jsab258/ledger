@@ -112,3 +112,13 @@ Done about it (hours 11.7 to 11.8): the knee was measured around the top of its 
 
 Helper one (films of hour 11.5, draw 435), told nothing: code taken for the real person in **7 of 10**: a standing man who sets off (85 % sure), an ordinary walk (64), a stop (95), a walk round and back (77), a stroll (88), a man who walks, stops and stands (85), a turn (90). Right on three: a turn on the spot (80: the foot comes round after the body has stopped turning, and an extra step while he stands), a run (72: both arms folded alike), a walk (75: feet dead straight, head fixed).
 One of the seven (82_14) is due to the recording: the real person ends frozen in an unfinished step.
+
+Helper two (films of hour 11.8, draw 436), told nothing: code taken for the real person in **2 of 10** (a stop, 66 % sure of the wrong one; a walk round and back, 55). **Round three is not passed: 7 and 2.**
+Sure only once (78 %: the turn on the spot again, with an extra step while the body does not turn). The other nine answers were given with 55 to 66 %; in the helper's own words "apart from pair 10 the differences are small and these are leanings, not findings".
+
+What it named, and what was then measured (hours 12.2 to 12.4)
+- "The head is upright and tidy": true. On the spot people's heads hang 30 degrees down and nod through 30; ours 13 and 13. Walking 16 against 10. In a stroll ours looked left and right through 47 degrees, people's through 16. Now 22 and 22, 14, and 27.
+- "A foot swings turned out for no reason": true. In every tenth step our foot turned 38 degrees out in the air, people's 23. Now 26.
+- "An extra step while he is not turning": true. The foot was set for a turn still to come. Now it opens ahead only while the turn goes on.
+- "Elbows held off the body": measured at 1700 swings, no difference between our people and the recorded ones greater than a centimetre and a half.
+- The way of the foot round a bend was measured in ten parts of the swing: people's outer foot comes in late and is still turning when it lands, the inner one opens early. Ours did it the other way round; now it lies on their curve.
