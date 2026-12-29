@@ -5,7 +5,8 @@
 // On the last evening all of it is counted: money, friends, streets, and what kind of end it is.
 // Owns: street2, end2.
 import { DAY, dayOf, minOf } from './time.js';
-import { note, use, chance, plan } from './record.js';
+import { note, use, chance, plan, moveDue } from './record.js';
+import { tableAt } from './map.js';
 import { where, alive, keep } from './people.js';
 import { worth } from './purse.js';
 import { like } from './bonds.js';
@@ -29,7 +30,7 @@ const zoneOf = (D, p) => Object.keys(streets(D)).find((z) => streets(D)[z].shops
 const his = (D, x) => x.by === me0(D) || x.sent === me0(D);
 // what somebody knows for certain of him, and has not forgotten: the gravest first
 const knows = (W, D, p) => (W.holds[p] ?? []).filter((h) => h.who === 4 && h.how !== 'did' && h.sure >= 0.5 && his(D, W.deeds[h.d]) && W.deeds[h.d].sev >= D.moods.n.grave && W.now - W.deeds[h.d].m < D.moods.n.forgets * DAY).sort((a, b) => W.deeds[b.d].sev - W.deeds[a.d].sev || (a.d < b.d ? -1 : 1));
-function feels(W, D, z) { const s = streets(D)[z], S = W.street2, l = s.all.filter((p) => alive(W, p) && !S.gone.some((g) => g.p === p)), n = Math.max(1, l.length), doors = s.live.length + s.shops.length; return { r: l.reduce((a, p) => a + W.regard[p], 0) / n, f: l.reduce((a, p) => a + W.fear[p], 0) / n, k: l.filter((p) => knows(W, D, p).length).length / n, e: (s.shops.filter(([at]) => S.shut[at]).length + S.gone.filter((g) => s.live.includes(g.p)).length) / Math.max(1, doors) }; }
+function feels(W, D, z) { const s = streets(D)[z], S = W.street2, l = s.all.filter((p) => alive(W, p) && !S.gone.some((g) => g.p === p)), n = Math.max(1, l.length), doors = s.live.length + s.shops.length; return { r: l.reduce((a, p) => a + W.regard[p], 0) / n, f: l.reduce((a, p) => a + W.fear[p], 0) / n, k: l.filter((p) => knows(W, D, p).length).length / n, e: (s.shops.filter(([at]) => S.shut[at]?.p).length + S.gone.filter((g) => s.live.includes(g.p)).length) / Math.max(1, doors) }; }
 const moodOf = (D, q) => { const N = D.moods.n; return q.e >= N.empty ? 'empty' : q.f >= N.afraid ? 'afraid' : q.r <= N.against ? 'against' : q.k >= N.knows ? 'knows' : q.r >= N.open ? 'open' : q.r < N.cold ? 'cold' : 'civil'; };
 // what a mood stands on: the deeds most of them know, or the last things that moved somebody there
 function why(W, D, z, m) {
@@ -51,12 +52,14 @@ export function settleDay(W, D) {
   // an account hangs on what the street thinks of him
   for (const s of W.street.weekly) if (!s.done && s.pence > 0 && s.what === 'deliveries' && s.who && alive(W, s.who) && !['open', 'civil'].includes(S.mood[zoneOf(D, s.who)] ?? 'civil')) { const z = zoneOf(D, s.who); Street.stops(W, s); const e = note(W, { r: 'moods.account', k: 'account.ends', who: s.who, to: null, at: null, n: { zone: z }, c: ['p:' + me0(D)], b: [S.turned[z]?.e, s.e], v: 1 }); W.tellHim?.(W, D, e, s.who); use(W, 'moods.account'); }
 }
+// an hour that was to be at a table in there is kept at another table, and he is sent word of it
+function elsewhere(W, D, shop, e) { const at = tableAt(D); for (const d of Object.values(W.dues)) if (!d.by && d.place === shop && ['head', 'card', 'visit', 'table'].includes(d.what)) { moveDue(W, d.id, at); use(W, 'moods.elsewhere'); const p = d.who === me0(D) ? d.to : d.who; if (p && W.me.keeps[d.id] !== undefined) W.tellHim?.(W, D, note(W, { r: 'moods.elsewhere', k: 'meets.elsewhere', who: p, to: me0(D), at: null, n: { shop, place: at, hour: d.at }, b: [e, d.from], v: 1 }), p); } }
 // whoever has been hit too often, or is too much afraid, takes down the shutters for the last time
 function leaves(W, D) {
   const S = W.street2, N = D.moods.n; if (W.now - S.left < N.apart * DAY || S.gone.length >= N.most) return; const hit = {}, me = me0(D); for (const x of Object.values(W.deeds)) if (his(D, x) && x.sev >= N.grave && W.now - x.m < N.window * DAY) { const o = D.people[x.on] ? x.on : D.place[x.at]?.owner; if (o && o !== me) (hit[o] ??= []).push(x); } const no = new Set(posts(D)), l = [];
-  for (const z in streets(D)) for (const p of streets(D)[z].all) { if (no.has(p) || !hit[p] || l.some((q) => q.p === p) || !alive(W, p) || W.near?.p === p || W.crew.men[p] || !['regular', 'minor'].includes(D.people[p].kind) || W.firm.cars.some((c) => c.day === p || c.night === p) || where(W, D, p).kept) continue; const at = shopOf(D, p), shop = at && !S.shut[at] && !W.hold.fronts[at] ? at : null; if (at && W.hold.fronts[at]) continue; const round = shop && W.hold.rounds[shop], weeks = round ? Math.floor((W.now - (W.log[W.index[round.e]]?.m ?? W.now)) / (7 * DAY)) : 0, n = hit[p].length + 0.7 * weeks; if (n >= N.hits || (W.fear[p] >= N.flees && W.regard[p] < 0.1)) l.push({ p, z, shop, n: n + W.fear[p] + 0.5 * chance(W, `leaves|${p}`) }); }
+  for (const z in streets(D)) for (const p of streets(D)[z].all) { if (no.has(p) || !hit[p] || l.some((q) => q.p === p) || !alive(W, p) || W.near?.p === p || W.trade?.p === p || W.crew.men[p] || (W.big?.jobs[W.big.cur] && !W.big.jobs[W.big.cur].end && D.place[W.big.jobs[W.big.cur].at]?.owner === p) || !['regular', 'minor'].includes(D.people[p].kind) || W.firm.cars.some((c) => c.day === p || c.night === p) || where(W, D, p).kept) continue; const at = shopOf(D, p), shop = at && !S.shut[at] && !W.hold.fronts[at] ? at : null; if (at && W.hold.fronts[at]) continue; const round = shop && W.hold.rounds[shop], weeks = round ? Math.floor((W.now - (W.log[W.index[round.e]]?.m ?? W.now)) / (7 * DAY)) : 0, n = hit[p].length + 0.7 * weeks; if (n >= N.hits || (W.fear[p] >= N.flees && W.regard[p] < 0.1)) l.push({ p, z, shop, n: n + W.fear[p] + 0.5 * chance(W, `leaves|${p}`) }); }
   const q = l.sort((a, b) => b.n - a.n || (a.p < b.p ? -1 : 1))[0]; if (!q || chance(W, `goes|${q.p}|${dayOf(W.now)}`) > N.goes) return; const x = hit[q.p].sort((a, b) => b.m - a.m || (a.id < b.id ? -1 : 1)).slice(0, 2), e = note(W, { r: 'moods.leaves', k: 'moves.away', who: q.p, to: null, at: null, n: { zone: q.z, shop: q.shop ?? undefined, n: hit[q.p].length }, c: ['p:' + me], b: x.map((y) => y.e), v: 2 });
-  S.left = W.now; S.gone.push({ p: q.p, m: W.now, e, shop: q.shop, z: q.z }); if (q.shop) { S.shut[q.shop] = { m: W.now, e, p: q.p }; Hold.dropRound(W, q.shop); } keep(W, D, q.p, D.n.gone_to, 90 * DAY, 'gone from the Hook'); W.tellHim?.(W, D, e, null); use(W, 'moods.leaves'); if (q.shop) use(W, 'moods.shuts');
+  S.left = W.now; S.gone.push({ p: q.p, m: W.now, e, shop: q.shop, z: q.z }); if (q.shop) { S.shut[q.shop] = { m: W.now, e, p: q.p }; Hold.dropRound(W, q.shop); } keep(W, D, q.p, D.n.gone_to, 90 * DAY, 'gone from the Hook'); W.tellHim?.(W, D, e, null); if (q.shop) elsewhere(W, D, q.shop, e); use(W, 'moods.leaves'); if (q.shop) use(W, 'moods.shuts');
 }
 // he gave a street his word, and they have heard what it was worth
 function broken(W, D) { const S = W.street2, N = D.moods.n; for (const z in S.word) { const g = S.word[z]; if (g.broke) continue; const l = streets(D)[z].all.filter((p) => alive(W, p) && !where(W, D, p).kept), d = Object.values(W.deeds).find((x) => his(D, x) && x.m > g.m && x.sev >= N.grave && (D.place[x.at]?.zone === z || streets(D)[z].all.includes(x.on)) && l.filter((p) => M.has(W, p, x.id)?.who === 4).length >= 2); if (!d) continue; const k = l.filter((p) => M.has(W, p, d.id)?.who === 4), who = k.includes(g.p) ? g.p : k[0]; g.broke = W.now; const e = note(W, { r: 'moods.word', k: 'street.word', who, to: null, at: null, n: { zone: z, deed: d.id }, knows: [d.id], c: ['p:' + me0(D)], b: [d.e, g.e], v: 2 }); for (const p of k) like(W, p, -0.08, e, true); W.tellHim?.(W, D, e, who); use(W, 'moods.word'); } }
@@ -84,6 +87,8 @@ const DOES = {
 };
 export const WIRE = {
   // a share is worth what its street is worth
+  // a shop that ends for another reason (the calendar, a story) is as shut as one whose keeper has left; the street does not hold it against him
+  shopEnds: (W, D, at, e) => { const S = W.street2; if (!S || !at || S.shut[at]) return; S.shut[at] = { m: W.now, e, p: null }; Hold.dropRound(W, at); elsewhere(W, D, at, e); use(W, 'moods.ends'); },
   custom: (W) => W.street2?.custom ?? 1, shopWorth: (W, D, at) => { const S = W.street2; return !S ? 1 : S.shut[at] ? 0 : D.moods.worth[S.mood[D.place[at]?.zone]] ?? 1; }, moodDoes: (W, D, t, e, what, ...x) => DOES[what](W, D, t, e, ...x),
   moodAsked: (W, D, t) => { const S = W.street2, N = D.moods.n; S.used[t.row] = W.now; S.met[t.p] = W.now; S.at = Math.round(W.now + (N.every[0] + N.every[1] * chance(W, `moods|${t.id}`)) * DAY); use(W, 'moods.comes'); },
 };

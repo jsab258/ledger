@@ -3,7 +3,7 @@
 // he can pay, refuse or counter. They also rob, squeeze and fight on their own account, and quarrel with each other.
 // Owns: rivals.
 import { DAY, dayOf, minOf, wday, clamp, pick, isDark } from './time.js';
-import { metres, isOpen } from './map.js';
+import { metres, isOpen, shutGood, tableAt } from './map.js';
 import { note, use, chance, plan, promise, put, openDue } from './record.js';
 import { where, send, alive, asleep, keep } from './people.js';
 import { move, spend, worth, onHim, out } from './purse.js';
@@ -37,7 +37,7 @@ function climb(W, D, k, why) {
   if (f.rung === 3) press(W, D, k); if (f.rung === 4) harmHim(W, D, k); if (f.rung === 5) call(W, D, k, 'table', r.table, f.head);
 }
 // an hour is named and somebody comes
-function call(W, D, k, what, at, who) { const f = st(W, k); if (!alive(W, who)) who = f.head; let d = dayOf(W.now) + (what === 'table' ? 1 : minOf(W.now) < 840 ? 0 : 1), h = what === 'table' ? 1200 : 960 + 60 * Math.floor(chance(W, `call|${k}|${W.now}`) * 3); while (busy(W, D, d * DAY + h)) h += 45; const at2 = D.place[at].off ? D.roles.caff : at, m = d * DAY + h, e = note(W, { r: 'rivals.call', k: 'word', who, to: D.roles.me, at: where(W, D, who).at, n: { head: what === 'table' ? 'a table with ' + D.people[f.head].name : 'a man from ' + D.people[f.head].name, place: at2, hour: m }, b: [f.e], v: 0 }); const due = promise(W, { at: m, what, who, to: D.roles.me, place: at2, from: e, asks: true, run: 'rivals.comes', a: { k, what, who, at: at2 } }); send(W, D, who, at2, m - 5, 45, 'comes to speak for the firm', 10); if (what === 'table' && f.men[0]) send(W, D, f.men[0], at2, m - 5, 45, 'stands behind the chair', 10); f.due = due; W.wordTo?.(W, D, { e, due, p: who, hour: m }); }
+function call(W, D, k, what, at, who) { const f = st(W, k); if (!alive(W, who)) who = f.head; let d = dayOf(W.now) + (what === 'table' ? 1 : minOf(W.now) < 840 ? 0 : 1), h = what === 'table' ? 1200 : 960 + 60 * Math.floor(chance(W, `call|${k}|${W.now}`) * 3); while (busy(W, D, d * DAY + h)) h += 45; const at2 = D.place[at].off || shutGood(at, W.now) ? tableAt(D) : at, m = d * DAY + h, e = note(W, { r: 'rivals.call', k: 'word', who, to: D.roles.me, at: where(W, D, who).at, n: { head: what === 'table' ? 'a table with ' + D.people[f.head].name : 'a man from ' + D.people[f.head].name, place: at2, hour: m }, b: [f.e], v: 0 }); const due = promise(W, { at: m, what, who, to: D.roles.me, place: at2, from: e, asks: true, run: 'rivals.comes', a: { k, what, who, at: at2 } }); send(W, D, who, at2, m - 5, 45, 'comes to speak for the firm', 10); if (what === 'table' && f.men[0]) send(W, D, f.men[0], at2, m - 5, 45, 'stands behind the chair', 10); f.due = due; W.wordTo?.(W, D, { e, due, p: who, hour: m }); }
 const busy = (W, D, m) => Object.values(W.dues).some((d) => !d.by && d.asks && Math.abs(d.at - m) < 45);
 // what a firm wants of him this week
 const asks = (W, D, k) => { const f = D.rivals.firms[k], last = W.firm.weeks.at(-1)?.in ?? 15000; return Math.round((W.foe?.heard[k] ?? 1) * (f.pence + last * 0.05 * (0.5 + D.people[st(W, k).head].temper.greed)) * (st(W, k).rung >= 4 ? 1.6 : 1) / 100) * 100; };

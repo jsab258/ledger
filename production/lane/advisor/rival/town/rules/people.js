@@ -3,7 +3,7 @@
 // Where a person is follows from his routine, his errands and where he is kept: it is worked out, never set by hand.
 // Owns: errands, kept (custody, hospital, away, dead), along (whoever goes about with him), duty.
 import { DAY, dayOf, minOf, wday, band, pick, weather, clamp } from './time.js';
-import { minutes, metres, outdoors } from './map.js';
+import { minutes, metres, outdoors, shutGood } from './map.js';
 import { chance, use } from './record.js';
 export const start = (W) => { W.errands = {}; W.kept = {}; W.along = {}; W.duty = {}; };
 // work he gives a person: a car by day, a car by night, a post to stand at. From that day it takes the place of those hours of
@@ -24,7 +24,9 @@ export const level = (D, p) => (['principal', 'firm', 'rival_man', 'officer'].in
 const how = (D, a, b) => (metres(D, a, b) <= 200 ? 'foot' : 'bike');
 export const legs = (D, a, b) => minutes(D, a, b, how(D, a, b));
 // the routine's place at minute m, or null while he is on his way to it
-function routine(W, D, p, m) { const l = rowsOf(W, D, p, m), x = minOf(m); let i = l.length - 1; while (i > 0 && l[i].m > x) i--; const now = l[i], back = i ? l[i - 1] : m >= DAY ? rowsOf(W, D, p, m - DAY).at(-1) : D.day[p][(wday(m) + 6) % 7].at(-1), since = x - now.m, t = back.at === now.at ? 0 : legs(D, back.at, now.at); return since < t ? { at: null, to: now.at, from: back.at, act: 'on the way' } : { at: now.at, act: now.act }; }
+// a shop that is shut for good is on nobody's way any more: that hour is spent at home
+const open = (D, p, r, m) => (shutGood(r.at, m) ? { ...r, at: D.people[p].home } : r);
+function routine(W, D, p, m) { const l = rowsOf(W, D, p, m), x = minOf(m); let i = l.length - 1; while (i > 0 && l[i].m > x) i--; const now = open(D, p, l[i], m), back = open(D, p, i ? l[i - 1] : m >= DAY ? rowsOf(W, D, p, m - DAY).at(-1) : D.day[p][(wday(m) + 6) % 7].at(-1), m), since = x - now.m, t = back.at === now.at ? 0 : legs(D, back.at, now.at); return since < t ? { at: null, to: now.at, from: back.at, act: 'on the way' } : { at: now.at, act: now.act }; }
 const plain = (W, D, p, m) => { const r = routine(W, D, p, m); return r.at ?? r.to; };
 export function keptAt(W, p, m = W.now) { const k = W.kept[p]; if (!k) return null; for (let i = k.length - 1; i >= 0; i--) if (m >= k[i].from && m < k[i].to) return k[i]; return null; }
 export function where(W, D, p, m = W.now) {
@@ -38,7 +40,8 @@ export function where(W, D, p, m = W.now) {
 }
 // every named person lives the coming day by a routine of his own
 export const daily = (W, D) => { use(W, 'people.day', D.ids.filter((p) => alive(W, p) && !where(W, D, p, W.now + 1).kept).length); };
-export const alive = (W, p) => !(W.kept[p] ?? []).some((k) => k.why === 'dead');
+// whoever has gone from the Hook for good acts here no more than the dead do (in the new town; the old one never asked)
+export const alive = (W, p) => !(W.kept[p] ?? []).some((k) => k.why === 'dead' || (W.on && k.why === 'gone from the Hook'));
 const away = (W, p, a) => W.lent && a < W.lent.until && W.lent.at[p] !== undefined;
 export const free = (W, p, a = W.now, b = a) => { if (away(W, p, a)) return false; for (const k of W.kept[p] ?? []) if (k.from < b + 1 && k.to > a) return false; for (const e of W.errands[p] ?? []) if (e.leave < b + 1 && e.to > a) return false; return true; };
 const clear = (W, p, a, b) => { if (away(W, p, a)) return false; for (const k of W.kept[p] ?? []) if (k.from < b && k.to > a) return false; for (const e of W.errands[p] ?? []) if (e.leave < b + 120 && e.to > a) return false; return true; };

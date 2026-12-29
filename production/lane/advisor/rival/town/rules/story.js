@@ -4,7 +4,7 @@
 // A card moves the town only through the small moves below, each through the file that owns what it moves.
 // Owns: story, flags.
 import { DAY, dayOf, minOf, wday, clamp, pick, isDark } from './time.js';
-import { metres } from './map.js';
+import { metres, shutGood, tableAt } from './map.js';
 import { note, use, chance, plan, promise, openDue, put } from './record.js';
 import { where, send, stretch, withdraw, alive, keep, keptAt } from './people.js';
 import { move, out, onHim, worth, owed, strike } from './purse.js';
@@ -44,7 +44,7 @@ function cast(W, D, c, m) {
   for (const r of c.who) { let got = null; for (const [i, q] of [r, ...(D.cards.heirs[r] ?? [])].entries()) { const p = role(W, D, q); if (!able(W, D, p, m, c.kept) || l.includes(p)) continue; const at2 = at ?? spot(W, D, c.at, [p]); if (!at2) continue; if (!c.kept) { const stay = (c.stay ?? 20) + 55; if (!stretch(W, p, at2, m - 4, m - 4 + stay)) { const arr = send(W, D, p, at2, m - 4, stay, 'has something to settle here', 6); if (arr == null) continue; if (arr > m) { withdraw(W, p, at2, arr); continue; } sent.push([p, at2, arr]); } } at = at2; got = p; if (i) use(W, 'story.heir'); break; } if (!got) return back(); l.push(got); }
   return l;
 }
-const spot = (W, D, at, who) => { const [a, r] = at.split(':'); return a === 'home' ? D.people[role(W, D, r) ?? who[0]]?.home : a === 'base' ? D.rivals.firms[r].base : D.roles[at] ?? (D.place[at] ? at : undefined); };
+const spot = (W, D, at, who) => { const [a, r] = at.split(':'), z = a === 'home' ? D.people[role(W, D, r) ?? who[0]]?.home : a === 'base' ? D.rivals.firms[r].base : D.roles[at] ?? (D.place[at] ? at : undefined); return z && shutGood(z, W.now) ? tableAt(D) : z; };
 // ---- what must be so ----
 const mineDone = (W, D) => Object.keys(W.deeds).filter((d) => (W.deeds[d].by === D.roles.me || (W.deeds[d].sent === D.roles.me && M.has(W, D.roles.me, d)?.who === 4)) && W.deeds[d].sev >= 0.2);
 const theirs = (W, D) => (W.holds[D.roles.me] ?? []).filter((h) => h.who === 4 && W.deeds[h.d].sev >= 0.25 && R.firmOf(W, D, W.deeds[h.d].by));
@@ -101,10 +101,12 @@ export const RUN = {
 function miss(W, D, c, a, b, off) { const me = D.roles.me, e = note(W, { r: 'story.miss', k: off ? 'card.lapses' : 'stayed.away', who: off ? (alive(W, a.who[0]) ? a.who[0] : null) ?? me : me, to: off ? null : a.who[0] ?? null, at: null, n: { head: c.n, place: a.at, card: c.id, known: a.heard !== false }, b, v: off ? 0 : 2 }); W.story.played[c.id] = { m: W.now, how: null, e }; use(W, 'story.miss'); J.mark(W, c, 'failed', e, { step: 'missed' }); if (!off || c.d[0] === c.d[1]) act(W, D, c, c.miss ?? [], { e, who: a.who, at: a.at }); }
 export const cost = (l) => (l ?? []).filter((o) => o[0] === 'pay').reduce((s, o) => s + o[1], 0);
 RUN['story.jails'] = (W, D, a) => jailed(W, D, a.p, a.days, a.b);
-RUN['story.step'] = (W, D, a) => { const c = card(D, a.c), s = c.steps[a.n], opts = s.o.map((o, i) => ({ id: fill(o.id, D, a.who), a: { i }, f: o.f, row: o })).filter((o) => fits(W, D, o.row.if)).map(({ row, ...o }) => o); use(W, 'jobs.step'); put(W, { kind: 'card', card: c.id, who: a.who[0] ?? D.roles.me, at: W.me.where.at, a: { c: c.id, step: a.n, who: a.who, due: null, b: [a.e] }, opts }); };
+// an answer that is a crime says so, for whoever chooses (in the new town only)
+const CRIME = new Set(['deed', 'loot', 'break']), crime = (l) => (l ?? []).some((d) => CRIME.has(d[0]) || (['act', 'act2'].includes(d[0]) && d[1] === 'run')), marks = (W, o) => (W.on && (crime(o.do) || crime(o.try?.win?.do) || crime(o.try?.lose?.do)) ? { ...o.f, wrong: 1 } : o.f);
+RUN['story.step'] = (W, D, a) => { const c = card(D, a.c), s = c.steps[a.n], opts = s.o.map((o, i) => ({ id: fill(o.id, D, a.who), a: { i }, f: marks(W, o), row: o })).filter((o) => fits(W, D, o.row.if)).map(({ row, ...o }) => o); use(W, 'jobs.step'); put(W, { kind: 'card', card: c.id, who: a.who[0] ?? D.roles.me, at: W.me.where.at, a: { c: c.id, step: a.n, who: a.who, due: null, b: [a.e] }, opts }); };
 // a man who has just got out of bed after a beating does not stand up to four others
 const hurtNow = (W, D) => { const y = Body.state(W, D.roles.me) >= 2 && W.now - (W.hurt[D.roles.me].times.at(-1) ?? 0) < 20 * 60; if (y) use(W, 'story.weak'); return y; };
-function show(W, D, c, a) { J.mark(W, c, 'open', a.b?.[0]); const near2 = metres(D, a.at, D.roles.office) < 60, can = onHim(W) + (near2 ? W.money.tin + W.money.night : 0), weak = hurtNow(W, D) && c.o.some((o) => !['bold', 'violent'].includes(o.f?.tag) && fits(W, D, o.if) && cost(o.do) <= can), opts = c.o.map((o, i) => ({ o, i })).filter(({ o }) => fits(W, D, o.if) && cost(o.do) <= can && !(weak && ['bold', 'violent'].includes(o.f?.tag))).map(({ o, i }) => ({ id: fill(o.id, D, a.who), a: { i }, f: o.f })); if (!opts.length) { miss(W, D, c, a, a.b, false); return; } W.story.last = W.now; if (c.w === 'heavy') W.story.heavy = W.now; use(W, 'story.show'); use(W, 'story.' + c.k); put(W, { kind: 'card', card: c.id, who: a.who[0] ?? D.roles.me, at: a.at, a: { c: c.id, who: a.who, due: a.due, b: a.b }, opts }); }
+function show(W, D, c, a) { J.mark(W, c, 'open', a.b?.[0]); const near2 = metres(D, a.at, D.roles.office) < 60, can = onHim(W) + (near2 ? W.money.tin + W.money.night : 0), weak = hurtNow(W, D) && c.o.some((o) => !['bold', 'violent'].includes(o.f?.tag) && fits(W, D, o.if) && cost(o.do) <= can), opts = c.o.map((o, i) => ({ o, i })).filter(({ o }) => fits(W, D, o.if) && cost(o.do) <= can && !(weak && ['bold', 'violent'].includes(o.f?.tag))).map(({ o, i }) => ({ id: fill(o.id, D, a.who), a: { i }, f: marks(W, o) })); if (!opts.length) { miss(W, D, c, a, a.b, false); return; } W.story.last = W.now; if (c.w === 'heavy') W.story.heavy = W.now; use(W, 'story.show'); use(W, 'story.' + c.k); put(W, { kind: 'card', card: c.id, who: a.who[0] ?? D.roles.me, at: a.at, a: { c: c.id, who: a.who, due: a.due, b: a.b }, opts }); }
 export const fill = (t, D, who) => t.replace(/\{(\d)\}/g, (m, i) => (who[i] ? D.people[who[i]].called ?? D.people[who[i]].name : 'somebody'));
 // he walks in while somebody waits for him there: it is put to him before anything else
 export const waits = (W, D) => { const a = W.story.waiting; if (!a) return false; const c = card(D, a.c); if (done(W, c.id) || W.now - a.from > (c.win ?? 60) + 10) { W.story.waiting = null; return false; } if (!here(W, D, a.at) || !a.who.every((p) => waitsAt(W, D, c, p, a.at))) return false; W.story.waiting = null; show(W, D, c, { ...a, b: [a.e] }); return true; };

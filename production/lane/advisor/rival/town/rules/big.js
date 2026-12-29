@@ -44,7 +44,7 @@ function comes(W, D) {
 }
 function tells(W, D, p, x, b, due) {
   const r = rowOf(D, x.row), at = W.me.where.at, e = note(W, { r: 'big.tells', k: 'brings.job', who: p, to: me0(D), at, n: { what: r.what, place: x.at, worth: x.worth, cash: r.cash, from: x.from, until: x.until, owner: owner(D, x.at), why: x.why, purse: thin(W, p) || undefined }, settles: due, b, v: 2 }); W.big.n++; W.big.next = W.now + 2 * DAY; use(W, 'big.tells'); if (!W.knows[p]) meet(W, p, 'brought him a job'); const g = Math.round(brings(D, x) * 0.5);
-  put(W, { kind: 'bigtip', who: p, at, a: { e, x }, opts: [{ id: 'take it on', f: { gain: g, risk: 0.25, heat: 0.45, tag: 'deed' } }, { id: 'a tenth is enough', f: { gain: Math.round(g * 1.15), risk: 0.32, heat: 0.45, warm: -0.02, tag: 'deed' } }, { id: 'say no', f: { gain: -300, tag: 'lawful' } }] });
+  put(W, { kind: 'bigtip', who: p, at, a: { e, x }, opts: [{ id: 'take it on', f: { gain: g, risk: 0.25, heat: 0.45, wrong: 1, tag: 'deed' } }, { id: 'a tenth is enough', f: { gain: Math.round(g * 1.15), risk: 0.32, heat: 0.45, warm: -0.02, wrong: 1, tag: 'deed' } }, { id: 'say no', f: { gain: -300, tag: 'lawful' } }] });
 }
 // ---- what is still missing, and the ways to it ----
 const nightsOf = (j) => { const l = []; for (let d = dayOf(j.from); d * DAY + 1530 < j.until + 1; d++) l.push(d); return l; };

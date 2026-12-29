@@ -3,7 +3,7 @@
 // it comes off or it does not; what is lost can be won back, and a plan that broke leaves a sorer head.
 // Owns: foe.
 import { DAY, dayOf, minOf, clamp, pick, isDark } from './time.js';
-import { isOpen } from './map.js';
+import { isOpen, tableAt } from './map.js';
 import { note, use, chance, plan, promise, put, openDue } from './record.js';
 import { where, send, alive, asleep, keep, release, at as peopleAt } from './people.js';
 import { move, out, onHim, owed, strike } from './purse.js';
@@ -53,7 +53,7 @@ function lay(W, D, k) {
   const x = W.foe, f = st(W, k), late = x.done.slice(-2).map((q) => q.id), l = []; for (const r of D.plans.plans) if (r.firms.includes(k) && !late.includes(r.id)) { const p = NEED[r.id](W, D, k); if (p) l.push([r, p]); }
   if (!l.length) { x.next = W.now + DAY; return; }
   const [r, prize] = l[Math.floor(chance(W, `foe|${x.n + 1}|${k}`) * l.length)], at = (dayOf(W.now) + r.days) * DAY + r.hour, P = { n: ++x.n, id: r.id, k, head: f.head, ...prize, at, made: [], known: [], whole: false, eased: 0, guard: null, watch: null, law: false, out: [], due: null };
-  const wore = worn(W, D, k); if (r.id === 'witness') P.place = D.roles.station; if (!P.place) P.place = awakeAt(W, D, P.man, at) ?? D.roles.caff;
+  const wore = worn(W, D, k); if (r.id === 'witness') P.place = D.roles.station; if (!P.place) P.place = awakeAt(W, D, P.man, at) ?? tableAt(D);
   P.e = note(W, { r: 'foe.plan', k: 'foe.plans', who: f.head, to: f.lieutenant === f.head ? null : f.lieutenant, at: where(W, D, f.head).at, n: { firm: k, ...facts(P), worn: wore || undefined }, c: ['p:' + D.roles.me, 'purse'], b: [wore ? f.tableE ?? f.answerE : f.hitE ?? f.e, x.done.at(-1)?.e], v: 1 }); if (wore) { use(W, 'foe.worn'); R.endTerms(W, k); } x.plan = P; if (x.k !== k) { x.k = k; x.since = W.now; } x.head = f.head; use(W, 'foe.plan.' + r.id);
   P.due = promise(W, { at, what: 'blow', who: f.lieutenant, to: me0(D), place: P.place, from: P.e, asks: true, run: 'foe.blow', a: { n: P.n } }); plan(W, at - 80, 'foe.goes', { key: P.n, n: P.n, k: P.k, from: P.e });
   r.steps.forEach((s, i) => { const m = (dayOf(W.now) + s.day) * DAY + s.h[0] + Math.round(chance(W, `foe|${P.n}|${i}`) * (s.h[1] - s.h[0])); plan(W, Math.max(m, W.now + 70) - 50, 'foe.sends', { key: `${P.n}|${i}`, n: P.n, k: P.k, from: P.e, i, m: Math.max(m, W.now + 70), t: 0 }); });
@@ -65,7 +65,9 @@ const sorer = (W, k, n) => { W.foe.sore[k] = (W.foe.sore[k] ?? 0) + n; };
 function over(W, P, how, e) { const x = W.foe; x.done.push({ id: P.id, k: P.k, how, m: W.now, e }); x.plan = null; if (how === 'broken') sorer(W, P.k, 1); x.next = W.now + (how === 'taken' ? 1.6 : 0.8) * DAY; use(W, 'foe.' + how); }
 export function calledOff(W, D, why, b) { const P = W.foe.plan; if (!P) return; const f = st(W, P.k), h = alive(W, f.head) ? f.head : null, e = note(W, { r: 'foe.off', k: 'foe.off', who: h, at: null, n: { ...facts(P), why }, lifts: P.due, b: [P.e, b ?? f.answerE], v: 1 }); over(W, P, 'off', e); }
 // money that was paid for something else holds a firm back from a new plan, but not from one it has begun, unless it was paid since
-const gone = (W, D, P) => { const f = st(W, P.k), x = W.log[W.index[f.answerE]], s0 = still(W, P.k), s = s0 === 'hold' && !(x?.k === 'pays.firm' && x.m > W.log[W.index[P.e]].m) ? null : s0; if (!s) return false; calledOff(W, D, s); return true; };
+// what he was after is not there any more: the shop has shut for good
+const shutNow = (W, D, P) => { const z = P.prize && W.street2?.shut[P.prize]; if (!z) return false; ends(W, D, P, 'nothing there', [P.e], z.e); use(W, 'foe.nothing'); return true; };
+const gone = (W, D, P) => { if (shutNow(W, D, P)) return true; const f = st(W, P.k), x = W.log[W.index[f.answerE]], s0 = still(W, P.k), s = s0 === 'hold' && !(x?.k === 'pays.firm' && x.m > W.log[W.index[P.e]].m) ? null : s0; if (!s) return false; calledOff(W, D, s); return true; };
 // where a step is done, and to whom
 const placeFor = (W, D, P, s, m) => (s.at ? D.roles[s.at] : s.who === 'between' ? awakeAt(W, D, P.man, m) : s.to === 'officer' ? onBeat(W, D, m) : s.to === 'driver' ? (P.driver && awakeAt(W, D, P.driver, m)) || P.prize : s.to === 'man' ? awakeAt(W, D, P.man, m) : P.place);
 const onBeat = (W, D, m) => { const o = L.officer(W, D, m), w = where(W, D, o, m); return w.at && !w.kept && !D.place[w.at].off ? w.at : null; };
@@ -107,7 +109,7 @@ export const RUN = {
   'foe.goes': (W, D, a) => { const P = cur(W, a.n); if (!P || gone(W, D, P)) return; const r = rowOf(D, P.id), go = (p, stay, why) => { const arr = send(W, D, p, P.place, P.at - 6, stay, why, 6); return arr != null && arr <= P.at ? p : null; }; P.out = []; if (P.id === 'trap') { for (const o of [L.officer(W, D, P.at), D.roles.patrol]) if (!P.out.length && outOf(W, D, o) && go(o, 40, 'waits behind a van')) P.out.push(o); return; } if (r.word || P.id === 'friend') go(P.man, 35, r.word ? 'has something to settle' : 'waits'); if (P.id !== 'witness') for (const p of doers(W, D, P, 'second', P.at)) { if (P.out.length >= (P.id === 'man' ? 1 : 2)) break; if (go(p, 40, 'about his own business')) P.out.push(p); } if (P.guard && W.crew.men[P.guard] && !go(P.guard, 40, 'stands there for him')) P.guard = null; },
   // the hour itself
   'foe.blow': (W, D, a) => {
-    const P = cur(W, a.n); if (!P || !openDue(W, a.due)) return; const r = rowOf(D, P.id), l = P.out.filter((p) => alive(W, p) && where(W, D, p).at === P.place), here = W.me.where.at === P.place && W.me.where.act !== 'asleep' && !Me.held(W), b = [P.e, P.made.at(-1)];
+    const P = cur(W, a.n); if (!P || !openDue(W, a.due) || shutNow(W, D, P)) return; const r = rowOf(D, P.id), l = P.out.filter((p) => alive(W, p) && where(W, D, p).at === P.place), here = W.me.where.at === P.place && W.me.where.act !== 'asleep' && !Me.held(W), b = [P.e, P.made.at(-1)];
     if (P.id === 'trap') { const o = l[0]; if (P.got) { ends(W, D, P, 'bait gone', b, P.got); return; } if (!o) { ends(W, D, P, 'nobody came', b); return; } if (here && !W.ask) { Me.cut(W); put(W, { kind: 'foeblow', who: null, at: P.place, a: { n: P.n, l, b }, opts: [{ id: 'take it', f: { gain: D.plans.bait * 0.4, risk: P.whole ? 1 : 0.35, heat: 0.4, tag: 'deed' } }, { id: 'drive past', f: { risk: 0.02, tag: 'mild' } }, { id: 'wait and watch', f: { know: 0.8, risk: 0.05, mins: 20, tag: 'careful' } }] }); return; } ends(W, D, P, 'not taken', b); return; }
     if (r.word) { const p = P.man, w = where(W, D, p); if (!alive(W, p) || w.kept || w.at !== P.place) { ends(W, D, P, 'not there', b, !alive(W, p) ? W.dead[p]?.e : W.hurt[p]?.by); return; } if (here && !W.ask) { Me.cut(W); put(W, { kind: 'foeword', who: p, at: P.place, a: { n: P.n, b, last: true }, opts: toMan(W, D, P) }); return; } decides(W, D, P, b); return; }
     if (!l.length) { const p = st(W, P.k).lieutenant; ends(W, D, P, 'nobody came', b, W.hurt[p]?.by ?? W.dead[p]?.e); return; }
