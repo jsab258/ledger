@@ -247,19 +247,19 @@ export class Walker {
   /** The path of the body, and the same rule run ahead of time so the feet know where he will be. */
   ahead(wx, wz, dt, plan) {
     const h = this.h, us = Math.hypot(this.ux, this.uz), ws = Math.hypot(wx, wz);
-    const down = plan ? 0 : sm((us - ws - 0.6) / 1.2) * this.run, lim1 = mix(lin(Math.max(us, ws), 1.9, h.accWalk, 4.0, h.accRun), h.accDown, down) * (this.s.vigour ?? 1), lim0 = mix(h.accNow * (this.s.vigour ?? 1), lim1, this.run);
+    const down = plan ? 0 : sm((us - ws - 0.6) / 1.2) * this.run, lim1 = mix(lin(Math.max(us, ws), 1.9, h.accWalk, 4.0, h.accRun), h.accDown, down) * (this.s.vigour ?? 1), hurry = plan ? 0 : sm((ws - 2.25) / 1.2), aN = mix(h.accNow, 4.0, hurry), lim0 = mix(aN * (this.s.vigour ?? 1), lim1, this.run);
     // the foot he stands on can only do so much; the real change comes with the next foot
     const tn = this.walking ? (1 - Math.max(this.f[0].ph, this.f[1].ph)) / this.rate : 0.30; let clock = 0;
     let x = this.bx, z = this.bz, ux = this.ux, uz = this.uz, ax = this.ax, az = this.az, th = this.th, td = this.thd;
     { const a = this.f[0], c = this.f[1], k = a.down && (!c.down || a.load > c.load) ? a : c, tw = (this.th - k.yaw + k.s * h.toeOut * D2R) * Math.sign(this.thd || 1); this.twist = tw; }
     const tm0 = lin(us, 0.3, h.turnSpot, 1.0, h.turnMax) * (this.s.vigour ?? 1), tm1 = clamp((h.twistD * D2R - this.twist) * 7, 0.25, tm0); let tm = this.run > 0.5 ? h.turnMax : tm1;
     const am = lin(us, 0.3, h.turnAcc0, 1.0, h.turnAcc) * (this.s.vigour ?? 1);
-    let rn = this.run, rT = this.runT; const vg = this.s.vigour ?? 1, lw = Math.min(lim1, h.accWalk * vg);      // he breaks into a run only when he is fast enough: until then he gains speed as a walker does
+    let rn = this.run, rT = this.runT; const vg = this.s.vigour ?? 1, lw = Math.min(lim1, mix(h.accWalk, 4.6, hurry) * vg);      // he breaks into a run only when he is fast enough: until then he gains speed as a walker does
     let want = this.want; const pw = this._pw || (this._pw = new Float64Array(3));
     const easy = !(this.walking && this.step1d) && this.run < 0.5; this.goT = this.walking ? (this.goT || 0) + dt : 0;             // from standing he first leans, then goes
     const go = (d) => {
       let w1 = want; if (plan) { plan(clock + d, x, z, pw); w1 = pw[2]; plan(clock, x, z, pw); wx = pw[0]; wz = pw[1]; want = pw[2]; }          // somebody who knows his way: the wish of every moment ahead
-      const l0 = clock > 0 ? mix(h.accNow * vg, lim1, rn) : lim0, lim = mix(easy ? l0 * mix(plan ? 1 : h.easeIn, 1, sm((this.goT + clock) / h.easeT)) : l0, mix(lw, lim1, rn), sm((clock - tn + 0.06) / 0.12)); clock += d;
+      const l0 = clock > 0 ? mix(aN * vg, lim1, rn) : lim0, lim = mix(easy ? l0 * mix(plan ? 1 : h.easeIn, 1, sm((this.goT + clock) / h.easeT)) : l0, mix(lw, lim1, rn), sm((clock - tn + 0.06) / 0.12)); clock += d;
       const gq = plan || this.run > 0.3 ? 1 : 1 - (1 - h.turnFirst) * sm((Math.abs(wrap(want - th)) - 0.7) / 0.9) * (1 - sm((Math.hypot(ux, uz) - 0.3) / 0.5));      // from standing he first turns, then goes
       let vx = wx, vz = wz; const W = this.wW; if (this.mind) { W[0] = wx; W[1] = wz; this.mind(x, z, ux, uz, W); vx = W[0]; vz = W[1]; }
       const tu = !plan && wx * wx + wz * wz < 0.0025 ? mix(h.tauHalt, h.tauU, sm((us - 0.8) / 0.5)) : h.tauU; let ex = (vx * gq - ux) / tu, ez = (vz * gq - uz) / tu; const m = Math.hypot(ex, ez);

@@ -33,10 +33,21 @@ rig.apply(man);                                          // writes the bones of 
 ```
 
 - `ground(x, z)` returns the height of the floor. Kerbs and stairs come from it alone; a runner slows down before steps by himself. Leave it out on level ground; that is cheaper.
-- The wish can also carry `face` (which way to face while standing), `look: {yaw, pitch}` (where to look), `gait: 'walk' | 'run'`, and `hand` (what a hand should reach for; `src/door.js` shows how).
+- The wish can also carry `face` (which way to face while standing), `look: {yaw, pitch}` (where to look), `gait: 'walk' | 'run'`, and `hand` (what a hand should reach for: place of the wrist and where the fingers point; `src/door.js` shows how). `face` and `look` are how one steers him to stand before something and to look at it.
 - Below 2.25 m/s he walks, above he runs, unless `gait` says otherwise.
 - The feet: `man.f[0]` is the left, `man.f[1]` the right; `down` turns true in the step in which a foot lands. Use it for the sound of the steps.
 - Best is a fixed step of 1/60 second, blended between two steps for faster screens; `page/app.js` does this (`blend`). Shorter steps work too. A longer step he cuts into small ones himself, because springs and balance need them.
+
+## A door
+
+```js
+const door = new Door({ x, z, yaw, width: 0.92, hinge: 1 });   // hinge: 1 on his left, -1 on his right, going through along yaw
+door.step(1 / 60, man, wish);                                   // before man.step, every step
+leaf.rotation.y = door.hinge * door.a;                          // how far it is open
+handle.rotation.z = -door.hinge * 0.5 * door.press;             // the handle goes down first
+```
+
+Whoever walks at a door is led to the handle, looks at it, faces the door, takes the handle with the hand on that side, pushes, goes through and lets go; the leaf falls shut slowly. It swings away from whoever comes, from both sides. The walls beside it stay the game's business (`mind`, `hold`, below).
 
 ## Another skeleton
 
@@ -53,8 +64,8 @@ What a sheet may say (1 = like anybody; a name ending in D = degrees more; leave
 | gait | `stride`, `width`, `vigour` (how quickly he does things), `heavy`, `uneven` |
 | legs | `kneeD`, `kneeSoft`, `flat` (lower in the hips), `toeD`, `landD` (toes at landing), `legTurn` |
 | trunk | `tilt` (hips), `chestD`, `lean`, `sway`, `list` (to one side), `round` (back), `beat: { pYaw, pRol, cYaw, cRol, hYaw, … }` (how much hips, chest and head go with the stride) |
-| arms | `armSwing`, `elbowSwing`, `elbowD`, `armD`, `armOutD`, `armTwD`, `palmD`, `wristD`, `fist` |
-| head | `headDown`, `neckD`, `looks` (how often he looks about), `lookDown`, `turnDown` (looks at the floor in a turn), `headLead` (how far the head goes first) |
+| arms | `armSwing`, `elbowSwing`, `elbowD`, `armD`, `armOutD`, `armTwD`, `palmD`, `wristD`, `wrist` (how loosely the hands flap), `fist` |
+| head | `headDown`, `neckD`, `looks` (how often he looks about), `lookDown`, `turnDown` (looks at the floor in a turn), `headTilt` (how far the head tips sideways), `headLead` (how far the head goes first) |
 | standing | `standWide`, `standKnee`, `hipStand`, `restless`, `armRest`, `elbowRest` |
 
 Three numbers for the feel of the game stand in `HOW` at the top of `src/walker.js`: `accNow` (how hard he sets off), `accDown` (how hard he brakes out of a run) and `turnFirst` (how far he goes while he is still turning on the spot; 1 = the legs go at once).

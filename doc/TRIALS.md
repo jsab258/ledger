@@ -198,3 +198,21 @@ After the films of this round only play on the pad was mended (hours 13.5 to 14.
 46 of 100, a coin would give 50. From round two on 40 of 80. In these eighty the helpers were on average 65 % sure when they were right and 70 % when they took the code for the person.
 
 By kind of film, rounds two to five, how often the code was taken for the person: a stop 7 of 8, a slow walk 6 of 8, an ordinary walk 10 of 16, a turn 5 of 8, a turn on the spot 4 of 8, and only 2 of 8 each for the brisk walk, the run, standing about, and a long way there and back. That is where he can still be told.
+
+## The last look by somebody fresh (hour 14.6), and what came of it
+
+A new helper, told nothing of the insides, saw the whole round on the quay, the three people, and films of starts, stops and turns. Every point was checked by number before anything was touched.
+
+| what was said, worst first | was it so? | after the repair |
+|---|---|---|
+| Door: the hand goes through the handle and dangles, he stands before the hinges with his arm stretched, lunges aside | yes. In one approach his whole body turned away by 102 degrees with the hand still on the door | he looks at the handle, stands before it, faces the door; the hand lies on the handle, the handle goes down, the leaf swings clear of him. Tried on 108 ways, both sides, slow to running |
+| Hands bent like flippers | yes, the wrists of all three bent 22 to 38 degrees in a stride at 1.6 m/s; 94 measured people do 3 to 17 | 6 to 16 |
+| Head tips 20 to 25 degrees sideways when he turns on the spot or looks aside | yes, 24 | Frank 5, Rita 14 while she looks far to the side |
+| A hop in the turn round at a run | yes, the hips fell up to 27 cm in a quarter of a second | 14 at most |
+| The camera rushes in at the door and cuts his head off | yes, up to 16 m/s | 1.6 m/s, and it sees wider when it is near |
+| Asked to run off to the side from standing he lunges, gathers himself, starts again | partly | left as it is |
+| After some stops the left forearm hangs in the air | yes, in a few | left as it is |
+| The trunk moves like one plate | not by the numbers | nothing done |
+| Head bowed, knees bent while standing | only the plain average figure in the test films, not the three | nothing done |
+
+Alive already, in the helper's words: the feet, the pace, the head that goes first into a turn, walking over into a run, the steady run, the stops, the kerb and the stairs up.
