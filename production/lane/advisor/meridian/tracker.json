@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-29T22:39+01:00",
+ "updated": "2026-12-29T22:47+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -360,7 +360,7 @@
    "name": "Water, sky and bare trees",
    "what": "The harbour gets real water with coloured lamp streaks, the grey sky real clouds, and the streets their first trees and weeds.",
    "fit": "Three areas where other AI games were far ahead of us.",
-   "q": "look",
+   "q": "places",
    "start": "2026-12-30T23:00",
    "wait": "through Wednesday night"
   },
