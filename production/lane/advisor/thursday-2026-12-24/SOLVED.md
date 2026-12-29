@@ -750,3 +750,23 @@ Blueprint: 9 (machinery), in lane-2026-11, production/lane/blueprint.
 9. Added 29 December, 22:15: the owner adds GTA V and VI to the measure (VI from public footage of ordinary play only, no story scenes).
 8. The film session of the owner's still stands open: what is missing in code.txt (a model, a file) name exactly in ASK.txt, the advisor fetches it.
 Blueprint: 5.2, 1.6, 2.14, in lane-2026-11, production/lane/blueprint.
+
+## water1 (job 67, 30 December, 23:00)
+
+1. The owner's "Ok" of 29 December, 22:44, to filling the two empty nights: Wednesday water, sky and trees; Thursday our head into the game.
+2. How the best do it: BAR.csv, rows 7 (Brisa, WebGL 2 like ours, 94 to 99 pictures a second with it), 8 (New York: kind and size of each tree from a list, leaves photographed) and 10 (Corgi: layers of noise, two or three steps towards the sun, drawn at a quarter of the size). Take the way, never the code or the pictures.
+3. The harbour lamps in colour on the water: ..\hunt2\TAKE.md, the fourth thing; yours now, no longer "together"'s. The harbour has a mirror of its own already.
+4. Wet ground belongs to light2: do not touch the road. Read its REPORT.md on Wednesday: if it changed the light, your sky must feed the same light.
+5. If the road looks matte: the sky in the mirror was three times darker than the sky that lit the street (look-1-exp, HANDOFF.md). The same may happen to your water.
+6. The town: North Sea port, October 1990; far shore, sheds, cranes stand. No palms, no park, no green summer. Look pictures of the owner: the four of 22 December (RULINGS.md).
+Blueprint: 5.12, 4.7, in lane-2026-11, production/lane/blueprint.
+
+## head1 (job 68, 31 December, 23:00)
+
+1. The owner's "Ok" of 29 December, 22:44. He measured the man on this PC himself on 27 December: 10 ms a picture, speaking, at the closest distance.
+2. exp/human-1, HOW.md (6,000 words): head from google/GNM, 94,000 hairs, skin light blurred four times, a jumper. Jacket and trousers for him: ..\drape1 (still poses) and ..\clothes3 (recorded folds). If the jacket does not fit in time, the jumper stays.
+3. Three kinds of skeleton exist: today's game, the docker, one planned for Mandy. Hang his head on the GAME's body and skeleton at the neck; his own body stays behind. That decision is only yours for this night; one skeleton for everybody comes after Sunday.
+4. His mouth: a flat grey tongue, moustache and cheeks hardly take part (27 December). The third account works on lips from Thursday: do not build them, take what stands.
+5. The owner, 29 December, on another AI game: people switch from poor to better models as one comes nearer. He sees it at once. And people who stand more than 2.5 metres away get dark flashes in our game, their own shadow is renewed only every second picture (man\self.js, found by hands2): do not inherit that.
+6. WebGPU draws strands cheaper, but the game is WebGL 2: no change of engine in this night.
+Blueprint: 5.1, 5.4, in lane-2026-11, production/lane/blueprint.

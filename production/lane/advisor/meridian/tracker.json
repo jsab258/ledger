@@ -356,6 +356,28 @@
   {
    "where": "pc",
    "state": "waiting",
+   "steps": [],
+   "name": "Water, sky and bare trees",
+   "what": "The harbour gets real water with coloured lamp streaks, the grey sky real clouds, and the streets their first trees and weeds.",
+   "fit": "Three areas where other AI games were far ahead of us.",
+   "q": "look",
+   "start": "2026-12-30T23:00",
+   "wait": "through Wednesday night"
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "The docker goes into the game",
+   "what": "Our one real-looking man stands on the quay, near, alive and fast enough, without a visible switch while you walk up to him.",
+   "fit": "The first seam between a single piece and the game.",
+   "q": "people",
+   "start": "2026-12-31T23:00",
+   "wait": "through Thursday night"
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
    "steps": [
     "1.1",
     "1.3"

@@ -56,7 +56,7 @@ learn={1:("Houses come from public city records, a rule guesses the rest. One fr
 52:("A light version first. You play in it while the rest loads.","The same, ordered for tomorrow."),
 53:("The map in small pieces made beforehand, far ones only as pictures.","The same, when the town grows past the harbour.")}
 nxt={5:"tonight",9:"tonight",3:"tonight",23:"tonight",25:"tonight",24:"in work",22:"in work",18:"in work",42:"in work",48:"tomorrow",52:"tomorrow",6:"tomorrow",38:"tomorrow",30:"Friday",28:"after Thursday",19:"after Thursday",51:"Saturday",12:"Saturday"}
-wait={7:"your yes: Wednesday night",8:"your yes: Wednesday night",10:"your yes: Wednesday night",15:"your yes: Thursday night",16:"your yes: Thursday night"}
+wait={7:"Wednesday night",8:"Wednesday night",10:"Wednesday night",15:"Thursday night",16:"Thursday night"}
 D=[]
 for g,ns in G:
     for n in ns:
