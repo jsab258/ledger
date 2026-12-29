@@ -1,0 +1,18 @@
+model: claude-opus-5-6
+effort: high
+not before: 2026-12-29 07:05
+
+/goal FORTY short films, above all of people who touch each other, whole bodies with feet, lie in .\ready with LIST.md: the first twelve by 9:15, the rest by 12:00. Met then; or at 12:00: what is there; or at PRICE: 0.9 points. Print clock and points (..\COST.md) every turn. Nobody answers; you decide.
+
+WHY. A program in the cloud turns a film into movement for our game. It does well where it sees everything and fails where one body hides the other. The owner will not film himself: "The internet is full of videos." So: many films, picked by a machine, the bad ones thrown away.
+
+START. Block "clips3" in ..\SOLVED.md; ..\clips2\LIST.md shows the form.
+
+1. WHERE. Films that belong to nobody any more or are free for all, from open archives with an open door for programs: archive.org (feature films and shorts in the public domain: crime, westerns, comedies of 1930 to 1965 are full of men who grab, shove, slap, wrestle, fall, get dragged, helped up, carried, hugged, who shake hands; Prelinger and other teaching films: first aid, lifting, police and self-defence training; armed forces), Wikimedia Commons (judo, wrestling, self-defence, care and first-aid lessons). Not: YouTube, stock sites (no programs allowed), anything behind an account or a human check. Pictures at least 480 high. No silent films speeded up, unless you give the true speed.
+2. THE SIEVE, a program, not your eye: two pictures a second through a small person and joint finder on the processor (rtmlib or the like, in your own folder). It keeps shots of 2.5 to 12 seconds without a cut, one to three people, all ankles and heads in the picture, camera nearly still, people at least 45 % of the picture high, bodies seen from the side when they touch, clothes that show arms and legs. It ranks them. Some thirty films give hundreds of shots.
+3. YOUR EYE then goes through the best 150 as sheets and takes forty: at least 25 with touching, no more than three alike. Wanted most: helps somebody up; drags; carries or supports somebody; handshake; arm round a shoulder; hug seen from the SIDE; collar grabbed; shove that sends somebody back; slap; punch that lands; blow to the belly; holds from behind; throws out of a door; searches a man; hands something over; snatches something; trips somebody; two carry a heavy thing. Then one body: falls, gets up from the ground, sits down, climbs steps, runs and stops, ducks.
+   Out: children anywhere in the picture, anyone undressed, real violence or real injury, faces only, doubles in fast motion.
+4. CUT as in clips2: H.264, no sound, own pictures a second, at most 8 MB, 720 high if the film gives it. Mark the true speed: count steps and falls (a body falls 1 m in 0.45 s); anything slowed or speeded says by how much.
+5. LIST.md: number, name, in two lines who does what when and where they touch, what is hidden and for how long, camera, source page, its terms as written there, speed. First the ones a machine finds easiest.
+
+HOUSE. ..\HOUSE-RULES.md. Card: none. At most three cores and 5 GB of memory. Films lie on the disk only while they go through the sieve; folder never over 12 GB, under 400 MB at the end. One helper. No accounts. Nothing on any page: the advisor does that. Push nothing. Never open a folder named keys.

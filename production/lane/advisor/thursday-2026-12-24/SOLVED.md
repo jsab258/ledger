@@ -446,6 +446,7 @@ Block "moves" binds you; the whole list of what was tried: production/lane/advis
 14. The owner has the PC every evening from 21:00 to 23:00 (..\WINDOW.txt, read it before every use of the card): in those two hours no card, no window; at most half the processor.
 15. A second run in the cloud since Monday, 13:25 (his yes of 28 December, 08:35): exp/two-people, a machine that makes a movement of one or two people out of one row of data, learned from 48 real pairs and 124 single recordings; its METHOD.md and STAND.md say how it joins. Everything where a hand touches a thing or a person is its business, not yours: take it over when it is better, do not build it a second time.
 13. 28 December, 22:17, the owner on the builder of exp/two-people, which AI judges had taken for real people in 17 to 20 of 20 films: "the aninamtions are absolute shit". They see rows of single pictures and said yes to everything, to real and made alike. So no praise from an AI judge counts for anything that moves. What counts: a judge made of numbers (tools/judge.py on exp/walk-code shows how: learned from recorded people, asked which is which), the distance from recorded people joint by joint, and at the end his eye. Do not take the builder's way (cut recordings bent until hands meet): legs like a wader's, bowed heads, arms like rods.
+14. 29 December, 07:05: job "kimodo" makes Kimodo 1.2 ready on this PC and writes ..\kimodo\TOOL.md by about 9:00. Do not set it up yourself; begin with your other ways.
 Blueprint: 1.1, 5.2, FIT-G4, in lane-2026-11, production/lane/blueprint.
 
 ## room (job 39, 26 December, 13:50)
@@ -644,3 +645,20 @@ Blueprint: 9 and 1, in lane-2026-11, production/lane/blueprint.
 2. Our own evening is the measure, the build PLAY LEDGER starts, not a memory of it. If his game answers on port 8820 or 8821 he is playing: light work until he has closed it.
 3. What is found goes to jobs that run or wait; the advisor orders it, you do not change their files.
 Blueprint: 9 and 1, in lane-2026-11, production/lane/blueprint.
+
+## kimodo (job 60, 29 December, 07:05)
+
+1. Branch wip, production/research/motion-amd: RESULT-STAGE-A and B, 30 November. kimodo.cpp at 75ed52d with its ggml, built with Vulkan in F:\LedgerTools\tool-dev\vendor\motion-amd (build-kimodo-vulkan.ps1); models in F:\LedgerTools\models\kimodo-cpp (motion 1.13 GB, text q4_k 4.4 GB); runs, prompts, run.ps1, joints.py, sheet.py in F:\LedgerTools\tool-dev\runs\kimodo-amd-2026-11-30, putting it onto a body in stageb\retarget.py. Read there, write nothing there: F: is nearly full.
+2. 14 s a clip, 2.6 GB of card, ggml's DLL folder must be on the path (else 0xC0000135). About one sentence in three had to be written anew; naming a second body makes him act it himself.
+3. Walk slid 2.8 cm raw, crouch 17, kneel 6; feet up to 4.5 cm below the floor; Motionsmith brought slide under 0.1. Crouch and kneel did not come upright: five seconds were too short, or the model is slow to stand. Longer time and a key pose at the end are untried.
+4. 30 joints, 10 s at most, knows no objects, one person, no fingers worth the name. Ours of November took no key poses.
+5. Judge made of numbers: branch exp/walk-code, tools/judge.py (learned from recorded walkers, asked which is which). His words on shaking: he sees it at once in people who kneel or hold each other still.
+6. ..\filmmachine: viewer and movements of https://claude.ai/artifact/XMwK8PABzJnooBH31TWpew ; app.js reads data/NAME/move.json; its body is MHR (127 bones), Kimodo's is SOMA.
+Blueprint: 5.2, in lane-2026-11, production/lane/blueprint.
+
+## clips3 (job 61, 29 December, 07:05)
+
+1. ..\clips and ..\clips2 found 13 films in stock sites; missing there: helping up, dragging, carrying a person, handshake. Fetching by program is against the stock sites' terms: not again.
+2. What the film machine does badly, by the owner's eye on 29 December, 06:55: hug in long coats from behind ("completely wrong"), a kneeling leg hidden behind the other ("disappears", "shaking"), wrestling on the ground at its end, a film sold as slow motion that was listed as normal ("even at full speed looks slowed"). So: seen from the side, nothing hidden for longer than half a second, true speed.
+3. The advisor lays what is ready onto a private page at 9:15 and 12:00; the run in the cloud fetches it there.
+Blueprint: 5.2, in lane-2026-11, production/lane/blueprint.

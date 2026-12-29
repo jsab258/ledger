@@ -1,0 +1,18 @@
+model: claude-opus-5-6
+effort: high
+not before: 2026-12-29 07:05
+
+/goal Ten everyday movements of ONE person, made with Kimodo, stand in one page that opens by a double click, beside our movements out of film, and every number in CHECK stands for each. Met when page and REPORT.md stand; or at 14:00 today; or at PRICE: 1.2 points. Print clock and points (..\COST.md) every turn. Nobody answers; you decide.
+
+WHY. The owner, 29 December, 7:04: "Ok" to trying Kimodo. Our town needs 932 movements, 669 of them for one body; for 388 of those we have nothing, and the way that was meant for them (a builder in plain code) was "absolute shit" to his eye. Movement out of film was "a lot better", but shook and sank where bodies touch. Kimodo learned from 700 hours of recorded people. Is it good enough for the everyday?
+
+START. ..\HOUSE-RULES.md (rule 15 above all), block "kimodo" in ..\SOLVED.md: we ran version 1.1 here on 30 November, everything is built. Do not begin at the beginning.
+
+1. THE TOOL. Our build of 30 November first, one old sentence again. Then version 1.2 (15 October; github.com/nv-tlabs/kimodo, huggingface.co/nvidia): does kimodo.cpp read it by now, and does it take key poses and hand and foot targets? If not: the text part from our build, the small model itself (0.3 billion) with the original code on the processor. At most 75 minutes for this; else 1.1 and say so. Write TOOL.md (how to start it, one page): job "movement" waits for it.
+2. THE TEN, each 3 to 8 seconds, beginning and ending in a plain stand unless said: sits down on a chair; gets up from it; picks something up off the pavement; leans on a wall and pushes himself off; knocks at a door and waits; lifts a box, carries it four steps, sets it down; kneels, searches the ground, gets up; walks and looks back over his shoulder; trips, catches himself, walks on; waits at a stop, shifts his weight, looks at his watch. Describe only his own body. Eight tries of each with other seeds, the checks below choose two, your eye one. Where a try fails always in the same place (does not come upright, hand in the air), give it key poses there if the tool takes them.
+3. CLEAN: feet and floor with our Motionsmith or your own few lines; then look whether cleaning made it stiff.
+4. CHECK, by program, beside ten recorded people doing such things (CMU, 100STYLE, what lies here): shaking (what is left above 4 swings a second, standing and moving, each part of the body), foot slide, below the floor, balance, speed of starting and stopping, ends as asked. Out of the spread of the recorded: it fails, whatever it looks like. No AI viewer's praise counts.
+5. PAGE. ..\filmmachine holds the viewer and the thirteen movements out of film. The ten in the same grey figure, same floor, same light, same buttons (pick, turn, slow down), his film ones in the same list with "film" before the name. Numbers in one small table. Under 25 MB.
+
+REPORT.md, half a page, plain words: which of ten hold and which do not and why; minutes and tries a movement; what 300 would cost; fingers; what key poses can do for the hidden parts of a film. Never write "good" or "real".
+HOUSE. The card: "movement" goes first (..\WINDOW.txt); a clip takes you 14 seconds, so ask for short turns. Downloads only from the makers' own pages, under 5 GB. Folder under 3 GB at the end. One helper. No accounts. Push nothing. Never open a folder named keys.
