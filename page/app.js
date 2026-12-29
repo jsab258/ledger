@@ -1,6 +1,6 @@
 // app.js - the page: input, camera, three people, the walk round the quay, and the comparison with a recording.
 import * as THREE from 'three';
-import { makeBody, finish, NJ, J } from '../src/body.js'; import { Walker, wrap } from '../src/walker.js'; import { Figure } from '../src/scene.js'; import { PEOPLE } from '../src/people.js'; import { Rig, TABLE } from '../src/rig.js'; import { second } from '../src/second.js'; import { follow, pathOf } from '../src/follow.js';
+import { makeBody, finish, NJ, J } from '../src/body.js'; import { Walker, wrap } from '../src/walker.js'; import { Figure } from '../src/scene.js'; import { PEOPLE } from '../src/people.js'; import { Rig, TABLE } from '../src/rig.js'; import { second } from '../src/second.js'; import { follow, pathOf } from '../src/follow.js'; import { Door } from '../src/door.js';
 import { world, ground, avoid, mind, hold as foothold, WALLS, Round } from './world.js';
 
 const $ = i => document.getElementById(i), DT = 1 / 60, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), mix = (a, b, t) => a + (b - a) * t, touch = matchMedia('(pointer:coarse)').matches;
@@ -86,6 +86,12 @@ function look(x, y, z, dt) {
   const cd = eye.d * (1 - 0.36 * eye.by), wq = clamp((2.6 - eye.d) / 1.3, 0, 1) * clamp((view.dist - eye.d) / 0.8, 0, 1), fov = mix(cam.userData.fov, Math.max(cam.userData.fov, 70), wq * wq * (3 - 2 * wq)); if (Math.abs(fov - cam.fov) > 0.02) { cam.fov = fov; cam.updateProjectionMatrix(); }          // very near (a doorway, a wall behind him) it sees wider, so that he stays in the picture from head to foot
   cam.position.set(eye.x + dx * cd, eye.y + 0.25 + dy * cd + eye.up, eye.z + dz * cd); cam.lookAt(eye.x, eye.y + (mode !== 'steer' && cam.aspect < 0.8 ? -0.30 : 0.12), eye.z); sun.position.set(eye.x - 7, eye.y + 13, eye.z - 6); sun.target.position.set(eye.x, eye.y - 1, eye.z);
 }
+// ---- a rehearsal nobody sees: the browser makes code fast only once it has run. Another man walks the whole round without a picture, a little at a time, so that the first door and the first steps cost no more than the tenth
+const dry = { n: 60 * 74 };
+function rehearse(most) {
+  if (!dry.w) { const p = PEOPLE.frank; dry.w = new Walker(makeBody(p.body), p.sheet, { seed: 1, x: 0.4, z: -7, ground, mind, hold: foothold }); dry.d = new Door({ x: 7.55, z: 10, yaw: Math.PI / 2, y: 0.12, hinge: 1 }); dry.r = new Round(); dry.inp = { vx: 0, vz: 0, face: null, look: null }; }
+  const a = performance.now(), { w, d, r, inp } = dry; while (dry.n > 0 && performance.now() - a < most) for (let i = 0; i < 5; i++) { dry.n--; inp.vx = inp.vz = 0; inp.face = null; inp.look = null; r.step(DT, w, inp); d.step(DT, w, inp); avoid(w, inp); w.step(DT, inp); } if (dry.n <= 0) dry.w = dry.d = dry.r = null;
+}
 // ---- every picture ----------------------------------------------------------------------------------------------
 let last = 0, acc = 0; const inp = { vx: 0, vz: 0, face: null, hand: null, look: null };
 function frame(ms) {
@@ -101,11 +107,11 @@ function frame(ms) {
   } else {
     const o = WALKS[clip], n = o.n; acc = 0; if (hold > 0) { hold -= dt; if (hold <= 0) kt = 0; } else { kt += dt * 60; if (kt > n - 1) { kt = n - 1; hold = 0.6; } } const i = Math.min(n - 1, kt | 0), f = (real ? o.F : o.code), a = f[i], b = f[Math.min(n - 1, i + 1)], P = NJ * 3; A.P.set(a.subarray(0, P)); A.Q.set(a.subarray(P)); B.P.set(b.subarray(0, P)); B.Q.set(b.subarray(P)); const m = blend(A, B, kt - i); for (let j = 0; j < NJ; j++) { m.P[3 * j] += o.ox; m.P[3 * j + 2] += o.oz; } o.fig.set(m.P, m.Q); const s = o.F[i]; look(s[0] + o.ox, 1.0, s[2] + o.oz, dt);
   }
-  R.render(sc, cam);
+  R.render(sc, cam); if (dry.n > 0) rehearse(2.5);
 }
 // ---- begin ------------------------------------------------------------------------------------------------------
 for (const c of CAST) { const b = document.createElement('button'), s = document.createElement('small'); b.textContent = c.name; s.textContent = c.sub; b.append(s); b.dataset.k = c.k; b.onclick = () => { become(c.k); b.blur(); }; $('people').append(b); }
 $('help').innerHTML = touch ? '' : '<b>W A S D</b> or arrows walk, <b>Shift</b> runs, <b>C</b> strolls. Drag to look round.<br>Pad: left stick walks, right trigger runs.'; $('help').hidden = touch; $('swap').onclick = () => { swap(); $('swap').blur(); }; $('mode').onclick = () => { setMode(mode === 'steer' ? 'compare' : 'steer'); $('mode').blur(); };
-become('frank'); $('wait').remove(); label(); requestAnimationFrame(frame);
+become('frank'); rehearse(100); $('wait').remove(); label(); requestAnimationFrame(frame);
 const later = [...CAST.slice(1)]; const more = () => { const c = later.shift(); if (c) { make(c); setTimeout(more, 300); } }; setTimeout(more, 1200);   // the others while he walks
-window.app = { get w() { return w; }, view, round, setMode, swap, pick, become, W, wake, get state() { return { mode, auto, way: round.way, real, clip, who: me?.k }; } };
+window.app = { get w() { return w; }, dry, view, round, setMode, swap, pick, become, W, wake, get state() { return { mode, auto, way: round.way, real, clip, who: me?.k }; } };

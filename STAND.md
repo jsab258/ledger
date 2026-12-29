@@ -1,4 +1,4 @@
-# Stand, 29 December, hour 15.4 of 16
+# Stand, 29 December, hour 15.7 of 16
 
 What stands
 - `src/walker.js`: the walk. Stands, sets off, strolls, walks, turns (walking, half round, on the spot), stops, runs, stops out of a run, kerb, stairs up and down, door (`src/door.js`), looks round. No recording in it.
@@ -17,11 +17,14 @@ Hours 12.7 to 14.3
 - Hard play on the pad (ten minutes of random wishes a person): no more footprints three metres ahead, no squatting, no walking crabwise. Jerks from 5 to under 1 a minute.
 - He ran through walls and rails. Now walls bend his way as far as he looks ahead (`mind`, `hold` in `page/world.js`), no footprint lands beyond one, and a runner slows down before steps.
 
-Hours 14.6 to 15.4, after two looks by fresh helpers (tables at the end of `doc/TRIALS.md`; the second found nothing broken)
+Hours 14.6 to 15.7, after two looks by fresh helpers (tables at the end of `doc/TRIALS.md`; the second found nothing broken)
 - The door is new: he looks at the handle, stands before it, presses it down, pushes, and the leaf swings clear of him. 108 ways through it, slow to running, from both sides; and he may turn round and come straight back.
 - Setting off into a run goes in one piece, a quarter of a second quicker. A turn round at a run no longer ends in a hop.
 - Wrists of the three no longer flap more than any measured person's; heads stay level (`wrist`, `headTilt` in the sheets).
 - On steps he brings his feet together when he stops.
+- No step costs more than 0.3 thousandths any more, on steps too (it was up to 0.95 where a foot goes over an edge): lost ways are dropped at once, not a joint moves differently for it. The page lets a second man walk the round unseen at the start, so that the browser has the code ready.
+- Setting off from standing he takes as long as people who walk at that speed (1.0 seconds; half of his starts took 0.6).
+- The open leaf of the door is a wall (`door.solid`): he no longer walks through it sideways.
 - The camera closes in calmly while his hand is at the door and sees wider when it is near; it rises on the way down the steps.
 
 Next, if somebody goes on
@@ -38,4 +41,4 @@ Commands
 - Chance persons: `python3 tools/person.py 60` (legs, 20 minutes), then `python3 tools/pen.py 60` (handwriting, 1 minute), then `python3 tools/middle.py`
 - Ten pairs by lot: `node tools/blind.mjs DIR OUTDIR KEY.json 5 $(node tools/draw.mjs 101 DIR)`
 - The round on the quay without pictures: `node tools/roundtest.mjs` ; the page in a browser: `node tools/pagetest.mjs OUTDIR` ; the round as a film: `SIZE=640x360 CRF=30 node tools/roundfilm.mjs out.mp4 frank 74`
-- Hard play, many minutes of random wishes: `node tools/wild.mjs 6 wild 10` ; the same among walls and steps: `node tools/walls.mjs 16` ; to and fro through the door: `node tools/doorplay.mjs`
+- Hard play, many minutes of random wishes: `node tools/wild.mjs 6 wild 10` ; the same among walls and steps: `node tools/walls.mjs 16` ; to and fro through the door: `node tools/doorplay.mjs` ; what a step costs on the whole round: `node tools/cost.mjs`

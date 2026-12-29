@@ -209,7 +209,7 @@ A new helper, told nothing of the insides, saw the whole round on the quay, the 
 | Hands bent like flippers | yes, the wrists of all three bent 22 to 38 degrees in a stride at 1.6 m/s; 94 measured people do 3 to 17 | 6 to 16 |
 | Head tips 20 to 25 degrees sideways when he turns on the spot or looks aside | yes, 24 | Frank 5, Rita 14 while she looks far to the side |
 | A hop in the turn round at a run | yes, the hips fell up to 27 cm in a quarter of a second | 14 at most |
-| The camera rushes in at the door and cuts his head off | yes, up to 16 m/s | 1.6 m/s, and it sees wider when it is near |
+| The camera rushes in at the door and cuts his head off | yes, up to 16 m/s | under 2 m/s, and it sees wider when it is near |
 | Asked to run off to the side from standing he lunges, gathers himself, starts again | yes, the hips lost 0.44 metres a second over a first step that was too long | 0.09, and he is away a quarter of a second sooner |
 | After some stops the left forearm hangs in the air | no: in one stop of ten an arm is still swinging forward when the feet stand, and it hangs again 0.4 s later | nothing done |
 | The trunk moves like one plate | not by the numbers | nothing done |
@@ -230,3 +230,13 @@ Another new helper went through the film made after these repairs: 19 sheets of 
 | On the way down the steps cannot be made out | yes, only the way up had light edges | both ways have them |
 
 What looked right to it: the walk, reaching out before the door moves, the climb, the head leading the turns, the lean into the run, slowing down to a stand.
+
+## The last hour, by number (hour 15.2 to 15.7)
+
+| what the numbers said | why | after the repair |
+|---|---|---|
+| He turns round behind the door and comes back: at a run he never got through, his hand flipped by up to 163 degrees in one picture | the door led him the way he had come, and nothing limited how fast hand and elbow may turn | in 12 minutes of random play 78 times through instead of 24, never stuck; 1.3 jerks a minute instead of 5.6 |
+| One step in 300 on the quay cost up to 0.95 thousandths of a second | where a foot goes over an edge, up to 144 ways were worked out to the end, all in one picture | a way worse than the best so far is dropped at once: none over 0.3, and not a joint moves differently |
+| Half of the starts from standing took 0.6 seconds to walking speed | people who start in 0.6 seconds walk at 0.7 m/s; those who walk at 1.3 take 0.9 to 1.1 | 1.0 at 1.3 m/s, 1.1 at 1.55 |
+| Head and chest went through the open leaf, 51 times in 48 minutes of random play | the leaf was no wall | 8 times, in five moments when he turns to and fro on the threshold itself |
+| Turned away at the wrong moment, he left the door standing ajar for good | half shut counted as shut | it falls to |

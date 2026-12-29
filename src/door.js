@@ -39,6 +39,11 @@ export class Door {
       const W = Math.hypot(inp.vx, inp.vz), Fd = f * dir, m = Math.abs(along) > 0.4 && W > 0.01 && !(back && F < 0) ? sm((Fd + far + 0.05) / 0.4) * (1 - sm((Fd - 0.35) / 0.5)) : 0; if (m > 0) {
         const S = Math.sin(this.yaw), C = Math.cos(this.yaw), q = clamp((-this.hinge * this.off - l - 0.60 * (w.ux * C - w.uz * S)) / 0.60, -0.8, 0.8), n = W / Math.hypot(1, q), wf = mix(inp.vx * S + inp.vz * C, dir * n, m), wl = mix(inp.vx * C - inp.vz * S, q * n, m); inp.vx = wf * S + wl * C; inp.vz = wf * C - wl * S; }
     }
-    this.av += (k * k * (aim - this.a) - 2 * k * this.av) * dt; if (this.state === 'open' && aim === 0) this.av = clamp(this.av, -lim, lim); this.a += this.av * dt;
+    if (this.state === 'shut') { aim = 0; k = 1.5; }          // left ajar because he turned away: it still falls to
+    this.av += (k * k * (aim - this.a) - 2 * k * this.av) * dt; if ((this.state === 'open' || this.state === 'shut') && aim === 0) this.av = clamp(this.av, -lim, lim); this.a += this.av * dt;
+    if (this.solid) {          // open, the leaf is a wall: [x0, x1, z0, z1] for whoever minds walls (door hung along x or z)
+      const b = this.solid, L = this.hinge * this.w / 2, q = this.w * Math.sin(this.a), S = Math.sin(this.yaw), C = Math.cos(this.yaw), x0 = this.x + L * C, z0 = this.z - L * S, x1 = x0 + q * S, z1 = z0 + q * C;
+      if (Math.abs(this.a) < 1.2) b[0] = b[1] = b[2] = b[3] = 1e3; else { b[0] = Math.min(x0, x1) - 0.02; b[1] = Math.max(x0, x1) + 0.02; b[2] = Math.min(z0, z1) - 0.02; b[3] = Math.max(z0, z1) + 0.02; }
+    }
   }
 }

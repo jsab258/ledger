@@ -20,6 +20,8 @@ export const WALLS = [
   [2.4, 2.55, 24.2, 32.3], [-2.55, -2.4, 24.2, 32.3],                                                    // rails of the platform
   [4.6, 5.9, 17.4, 18.5], [-6.4, -5.5, 6.6, 7.5], [11.9, 13.4, 13.6, 15.0], [5.0, 5.3, 1.9, 2.2], [5.0, 5.3, 20.0, 20.3], [-5.3, -5.0, 14, 14.3],
 ];
+/** the leaf of the door is a wall as well while it stands open: the door itself keeps this one */
+export const LEAF = [1e3, 1e3, 1e3, 1e3]; WALLS.push(LEAF);
 export function world(sc) {
   const mats = {}, mat = (c, r = 0.95, e) => mats[c + '/' + r] ||= new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0, emissive: e || 0 }), g = new THREE.BoxGeometry(1, 1, 1);
   const box = (x0, x1, y0, y1, z0, z1, m, cast = true) => { const b = new THREE.Mesh(g, m); b.scale.set(x1 - x0, y1 - y0, z1 - z0); b.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); b.castShadow = cast; b.receiveShadow = true; sc.add(b); return b; };
@@ -54,7 +56,7 @@ export function world(sc) {
   const crate = (x, y, z, s, r) => { const b = box(x - s / 2, x + s / 2, y, y + s, z - s / 2, z + s / 2, mat(C.wood)); b.rotation.y = r; for (const k of [0.08, 0.92]) { const e = box(x - s / 2 - 0.01, x + s / 2 + 0.01, y + s * k - 0.05, y + s * k + 0.05, z - s / 2 - 0.01, z + s / 2 + 0.01, mat(0x57493a)); e.rotation.y = r; } }; crate(-5.95, 0.12, 7.05, 0.8, 0.12); crate(12.3, 0.12, 14.3, 0.75, 0.05); crate(13.05, 0.12, 14.35, 0.65, -0.2); crate(12.5, 0.87, 14.3, 0.6, 0.3);
   for (const [x, z, s] of [[5.15, 2.05, -1], [5.15, 20.15, -1], [-5.15, 14.15, 1]]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.085, 5.2, 12), mat(0x3c4a48, 0.6)); c.position.set(x, 2.72, z); c.castShadow = true; sc.add(c); box(Math.min(x, x + s * 1.1), Math.max(x, x + s * 1.1), 5.25, 5.33, z - 0.04, z + 0.04, mat(0x3c4a48, 0.6)); const l = box(x + s * 1.1 - 0.3, x + s * 1.1 + 0.3, 5.12, 5.25, z - 0.12, z + 0.12, new THREE.MeshStandardMaterial({ color: 0xffe2b0, emissive: 0xffb45a, emissiveIntensity: 1.6 }), false); l.receiveShadow = false; }
   // the door
-  const d = new Door({ x: 7.55, z: 10, yaw: Math.PI / 2, y: 0.12, hinge: 1 }), leaf = doorLeaf(sc, d, 0x2f4d47); box(7.42, 7.68, 0.12, 2.19, 9.47, 9.53, mat(0x27403b)); box(7.42, 7.68, 0.12, 2.19, 10.47, 10.53, mat(0x27403b)); box(7.42, 7.68, 2.15, 2.2, 9.5, 10.5, mat(0x27403b));
+  const d = new Door({ x: 7.55, z: 10, yaw: Math.PI / 2, y: 0.12, hinge: 1 }), leaf = doorLeaf(sc, d, 0x2f4d47); d.solid = LEAF; box(7.42, 7.68, 0.12, 2.19, 9.47, 9.53, mat(0x27403b)); box(7.42, 7.68, 0.12, 2.19, 10.47, 10.53, mat(0x27403b)); box(7.42, 7.68, 2.15, 2.2, 9.5, 10.5, mat(0x27403b));
   return { door: d, leaf };
 }
 /** the walls bend a wish: W = [vx, vz, pushx, pushz]. What of the wish leads into a wall is taken away in time to brake; who is nearly in it is pushed out */
