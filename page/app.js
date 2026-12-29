@@ -63,6 +63,7 @@ function clear(x, y, z, dx, dy, dz) {
   for (let s = 0.4; s < view.dist; s += 0.1) {
     const px = x + dx * s, pz = z + dz * s, py = y + dy * s, [f, l] = D.rel(px, pz);
     if (f * f1 < 0 && Math.abs(l) < 0.6 && (Math.abs(f0) > 0.35 || Math.abs(D.a) < 0.2 && D.state === 'shut')) return Math.max(1.3, s - 0.25); f1 = f;
+    if (Math.abs(D.a) > 0.03 && f0 * D.a > 0 && Math.abs(f0) > 1.15 && f * D.a > 0 && Math.abs(f) < 1 && Math.abs(l) < 0.75) return Math.max(1.3, s - 0.1);      // where the leaf swings shut nobody films
     if (WALLS.some((b, i) => i < 7 && px > b[0] - 0.15 && px < b[1] + 0.15 && pz > b[2] - 0.15 && pz < b[3] + 0.15)) return Math.max(0.95, s - 0.2);
     if (py < ground(px, pz) + 0.15) return Math.max(0.95, s - 0.1);
   } return view.dist;
