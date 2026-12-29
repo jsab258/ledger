@@ -131,16 +131,19 @@ export function makeSkin(b, build = {}, cell = 0.0125) {
   return { pos: Float32Array.from(X), nor, idx: Uint32Array.from(idx), si, sw, bind: { P, Q } };
 }
 
-/** Hands as such: palm, thumb and four fingers of two parts, hanging half closed. Rounded sticks, one mesh a hand. */
+/** Hands as such: palm, thumb and four fingers of three parts, hanging half closed, each a little more than the one before. Rounded sticks, one mesh a hand. */
 export function handSticks(b, side) {
   const H = b.height / 1.8, w = [], hd = Math.hypot(b.off[3 * J.fingL], b.off[3 * J.fingL + 1], b.off[3 * J.fingL + 2]) || 0.1;
   // [joint offset (0 palm, 1 fingers), a, b, ra, rb]; x = towards the back of the hand is outward (side), z = thumb side
   const s = side; const out = [];
-  const k = hd / 0.1; const F = [[0.030, 0.043, 0.030, 0.0086], [0.0105, 0.048, 0.034, 0.0089], [-0.0095, 0.044, 0.031, 0.0084], [-0.0275, 0.034, 0.025, 0.0075]];
+  const k = hd / 0.1; const F = [[0.030, 0.043, 0.026, 0.0086, 0.020], [0.0105, 0.047, 0.030, 0.0089, 0.021], [-0.0095, 0.043, 0.028, 0.0084, 0.020], [-0.0275, 0.034, 0.020, 0.0075, 0.018]];
   out.push({ j: 0, a: [0, 0.004 * H, 0], b: [0, -hd * 0.35, 0.002], ra: 0.025 * H, rb: 0.027 * H, fx: 0.80, fz: 1.12 });
+  out.push({ j: 0, a: [0, 0.022 * H, 0], b: [0, -0.012 * H, 0], ra: 0.0245 * H, rb: 0.0250 * H, fx: 0.88, fz: 1.08 }, { j: 0, a: [0, -hd * 0.34, 0], b: [s * 0.001, -hd * 0.86, 0.001], ra: 0.0195 * H, rb: 0.0185 * H, fx: 0.68, fz: 1.75 });      // wrist, and the flat of the hand
   for (const [z, l1, l2, r] of F) { out.push({ j: 0, a: [0, -hd * 0.22, z * 0.55 * H], b: [s * 0.002, -hd, z * H], ra: 0.0150 * H, rb: 0.0112 * H, fx: 0.85, fz: 1 }); }
   out.push({ j: 0, a: [-s * 0.004, -hd * 0.20, 0.020 * H], b: [-s * 0.012, -hd * 0.62, 0.044 * H], ra: 0.015 * H, rb: 0.0112 * H, fx: 1, fz: 1 });
   out.push({ j: 0, a: [-s * 0.012, -hd * 0.62, 0.044 * H], b: [-s * 0.020, -hd * 0.98, 0.050 * H], ra: 0.0108 * H, rb: 0.0088 * H, fx: 1, fz: 1 });
-  F.forEach(([z, l1, l2, r], i) => { const c = (12 + 6 * i) * D2R, d = (44 + 7 * i) * D2R, a = [s * 0.002, 0, z * H], m = [a[0] - s * Math.sin(c) * l1 * H, -Math.cos(c) * l1 * H, z * H * 0.96], e = [m[0] - s * Math.sin(d) * l2 * H, m[1] - Math.cos(d) * l2 * H, z * H * 0.9]; out.push({ j: 1, a, b: m, ra: r * 1.12 * H, rb: r * H, fx: 1, fz: 1 }); out.push({ j: 1, a: m, b: e, ra: r * H, rb: r * 0.86 * H, fx: 1, fz: 1 }); });
+  F.forEach(([z, l1, l2, r, l3], i) => {
+    let p = [s * 0.002, 0, z * H], w = -10 + 4 * i; const seg = [[l1, 0, 1.12, 1], [l2, 34 + 4 * i, 1, 0.93], [l3, 16 + 2 * i, 0.93, 0.80]];
+    for (const [l, d, r0, r1] of seg) { w += d; const q = [p[0] - s * Math.sin(w * D2R) * l * H, p[1] - Math.cos(w * D2R) * l * H, p[2] * 0.97]; out.push({ j: 1, a: p, b: q, ra: r * r0 * H, rb: r * r1 * H, fx: 1, fz: 1 }); p = q; } });
   return out;
 }

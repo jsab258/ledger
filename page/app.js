@@ -57,10 +57,23 @@ async function setMode(m) {
 }
 // ---- camera ---------------------------------------------------------------------------------------------------
 const eye = { x: 0, y: 1, z: 0, d: 4.3, first: true };
+/** how far the camera may stand behind a point: walls, floor and the door are in the way (the doorway too, once he is through: the camera follows him in) */
+function clear(x, y, z, dx, dy, dz) {
+  const D = W.door, f0 = D.rel(x, z)[0]; let f1 = f0;
+  for (let s = 0.4; s < view.dist; s += 0.1) {
+    const px = x + dx * s, pz = z + dz * s, py = y + dy * s, [f, l] = D.rel(px, pz);
+    if (f * f1 < 0 && Math.abs(l) < 0.6 && (Math.abs(f0) > 0.35 || Math.abs(D.a) < 0.2 && D.state === 'shut')) return Math.max(1.3, s - 0.25); f1 = f;
+    if (WALLS.some((b, i) => i < 7 && px > b[0] - 0.15 && px < b[1] + 0.15 && pz > b[2] - 0.15 && pz < b[3] + 0.15)) return Math.max(0.95, s - 0.2);
+    if (py < ground(px, pz) + 0.15) return Math.max(0.95, s - 0.1);
+  } return view.dist;
+}
 function look(x, y, z, dt) {
-  const k = eye.first ? 1 : 1 - Math.exp(-dt * 9), ky = eye.first ? 1 : 1 - Math.exp(-dt * 4); eye.first = false; eye.x += (x - eye.x) * k; eye.z += (z - eye.z) * k; eye.y += (y - eye.y) * ky;
-  const cp = Math.cos(view.pitch), dx = -Math.sin(view.yaw) * cp, dz = -Math.cos(view.yaw) * cp, dy = Math.sin(view.pitch); let far = view.dist; if (mode === 'steer') for (let s = 0.4; s < view.dist; s += 0.12) { const px = eye.x + dx * s, pz = eye.z + dz * s, py = eye.y + 0.25 + dy * s; if (WALLS.some((b, i) => i < 7 && px > b[0] - 0.15 && px < b[1] + 0.15 && pz > b[2] - 0.15 && pz < b[3] + 0.15)) { far = Math.max(0.9, s - 0.2); break; } if (py < ground(px, pz) + 0.15) { far = Math.max(0.9, s - 0.1); break; } }
-  eye.d += (far - eye.d) * (far < eye.d ? 0.5 : 1 - Math.exp(-dt * 3)); cam.position.set(eye.x + dx * eye.d, eye.y + 0.25 + dy * eye.d, eye.z + dz * eye.d); cam.lookAt(eye.x, eye.y + 0.12, eye.z); sun.position.set(eye.x - 7, eye.y + 13, eye.z - 6); sun.target.position.set(eye.x, eye.y - 1, eye.z);
+  const k = eye.first ? 1 : 1 - Math.exp(-dt * 9), ky = eye.first ? 1 : 1 - Math.exp(-dt * 4), ox = eye.x, oz = eye.z; if (eye.first) { eye.vx = eye.vz = 0; } eye.x += (x - eye.x) * k; eye.z += (z - eye.z) * k; eye.y += (y - eye.y) * ky;
+  if (!eye.first && dt > 0) { const q = 1 - Math.exp(-dt * 5); eye.vx += ((eye.x - ox) / dt - eye.vx) * q; eye.vz += ((eye.z - oz) / dt - eye.vz) * q; }
+  const cp = Math.cos(view.pitch), dx = -Math.sin(view.yaw) * cp, dz = -Math.cos(view.yaw) * cp, dy = Math.sin(view.pitch); let far = view.dist, now = far; if (mode === 'steer') { now = clear(eye.x, eye.y + 0.25, eye.z, dx, dy, dz); far = Math.min(now, clear(eye.x + eye.vx * 0.45, eye.y + 0.25, eye.z + eye.vz * 0.45, dx, dy, dz)); }
+  // in before a wall comes between them, softly; at once only when one already does; out again slowly
+  if (eye.first) eye.d = far; else { eye.d += (far - eye.d) * (1 - Math.exp(-dt * (far < eye.d ? 5.5 : 2))); if (eye.d > now + 0.25) eye.d += (now + 0.25 - eye.d) * (1 - Math.exp(-dt * 9)); } eye.first = false;
+  cam.position.set(eye.x + dx * eye.d, eye.y + 0.25 + dy * eye.d, eye.z + dz * eye.d); cam.lookAt(eye.x, eye.y + 0.12, eye.z); sun.position.set(eye.x - 7, eye.y + 13, eye.z - 6); sun.target.position.set(eye.x, eye.y - 1, eye.z);
 }
 // ---- every picture ----------------------------------------------------------------------------------------------
 let last = 0, acc = 0; const inp = { vx: 0, vz: 0, face: null, hand: null, look: null };
