@@ -1,4 +1,4 @@
-# The AAA design research: was it done well, does it hold, what became of it (30 December 2026, 00:30, the advisor, his question of 00:02)
+# The AAA design research: was it done well, does it hold, what became of it (30 December 2026, 00:05, the advisor, his question of 00:02)
 
 No GTA VI story here, only shares and counts.
 
@@ -7,11 +7,11 @@ No GTA VI story here, only shares and counts.
 |---|---|---|---|
 | Summer to October | KCD2 and RDR2 teardown, GTA VI from outside, 18 technical studies | ledger-v2/research; index: blueprint/prior-research/research-1 | direction yes; many numbers only hints since his rulings of 17 and 20 November (outside only; Mafia out) |
 | 20 November | 26,189 Steam reviews (GTA V 10,334, RDR2 10,154, KCD2 5,701): praised and punished | research/lane/PLAYERS-KCD2-GTAV-RDR2 | order of praise solid (.83 against a hand reading), order of complaints rough (.48; RDR2 .28) |
-| 20 November | 408 mechanics of five games against our design | research/lane/REFERENCE-MECHANICS | complete as a list |
+| 20 November | 483 mechanics of five games against our design | research/lane/REFERENCE-MECHANICS | complete as a list |
 | 23 November | nine studies: where players quit, money, missions, memory, talk, failure, daily life, small districts, what players retell; 78 checkable rules | research/lane/aaa-studies | the best of it; honest about thin sources |
 
 ## Checked again tonight
-- RDR2's curve on Steam's own page (https://steamcommunity.com/stats/1174180/achievements/?l=english): prologue 85.3, chapter 1 72.5, 2 41.2, 3 32.4, 4 27.4, 5 26.4, story's end 20.2. The study (23 Nov, from a mirror) is within .5 everywhere. GTA V: 82.4 at the start, 23.9 at the end (study 81.9 and 23.8).
+- RDR2's curve on Steam's own page (https://steamcommunity.com/stats/1174180/achievements/?l=english): prologue 85.3, chapter 1 72.5, 2 41.2, 3 32.4, 4 27.4, 5 26.4, story's end 20.2. The study (23 Nov, from a mirror) is within .3 everywhere. GTA V: 82.4 at the start, 23.9 at the end (study 81.9 and 23.8).
 - NEW, GTA VI, 166,720 PS5 owners on PSNProfiles, 27 December (gtaboom.com): chapter 1 82.9, 2 70.3, 3 35.8, 4 21.6, 5 19.8. Many still play, so it is no final curve. The big fall lies in the THIRD chapter, not after the guided start: the study's "after chapter 2 nearly nobody leaves" is RDR2's shape, not a law. Our long middle (five of seven game weeks) is the danger.
 - NEW, 303 players asked on 26 November (Games User Research, second hand): 28 % name slow start and long scenes first. Critics: missions that prescribe the way, clumsy controls, a middle that sags. All four stood in our study of 20 November.
 
