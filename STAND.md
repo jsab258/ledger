@@ -1,4 +1,4 @@
-# Stand, 28 December, hour 11.2 of 16
+# Stand, 29 December, hour 12.7 of 16
 
 What stands
 - `src/walker.js`: the walk. Stands, sets off, strolls, walks, turns (walking, half round, on the spot), stops, runs, stops out of a run, kerb, stairs up and down, door (`src/door.js`), looks round. No recording in it.
@@ -8,19 +8,18 @@ What stands
 - Chance persons for the blind test: `tools/pen.py`, `tools/person.py` throw them along the ways in which recorded people differ (`tools/crowd.json`), `tools/cast.mjs` picks the livelier 34 of 60; never taken from the recording they are shown beside.
 - `METHOD.md`: how he works and how he joins the game. `doc/TRIALS.md`: every trial and round with its points.
 
-Round one (official, films of hour 10.1): 3 of 10 and 3 of 10. Not passed (four each needed). Trials before it (not official): 10 and 0, 0 and 0, 1 and 2, 3 and 4 of 10.
+Blind test, official rounds (two helpers each, both must take the code for the real person at least 4 times in 10)
+- Round one: 3 and 3. Not passed. Round two: 6 and 6. **Passed.** Round three: 7 and 2. Not passed.
+- Round four: films of hour 12.6, draws 437 and 438, being made.
 
-Hours 10.5 to 11.2, after what round one and a fresh critic named
-- Standing: feet never drawn up in line, straighter knees, hanging arms, no leaning to one side, no step that leads nowhere; he stands whenever his way is still for half a second; a drift of a hand's breadth is taken by the hips.
-- Knees no longer give twice in one step; no foot hangs in the air; the foot comes down from outside on its outer edge; the ankle is back sooner in the swing; no knee folds higher than people's.
-- Turns: the head always goes first (24 degrees ahead of the hips, people 11, 80 of 100 between -9 and 38), stays more upright, no foot lands far inwards.
-- MEASURE now: planted feet slide 0.87 cm at most in 13 kinds of movement; curves inside people's: slow 100 %, ordinary 100, fast 97, run 73 (only three recorded runners).
-
-Being worked on
-- Round two (official): draws 433 and 434, state of hour 11.2, two fresh helpers.
+Hours 11.5 to 12.7, after round three and a fresh critic on the whole
+- Compared by number only what the test can show (`tools/winlife.py`): heads look at the floor on the spot and stay down; looks about are fewer in a stroll, more in standing; arms swing less in turns and come back slowly; left and right arm hang unlike; palms further back; the hips nod with the trunk out of a turn; feet swing out no further than people's; no step for a turn that is not coming.
+- From standing he first turns, then goes: feet stay 23 cm apart at most (were 45).
+- Out of a run the arms sink over a second; he is out of breath for a while.
+- MEASURE: slide 0.9 cm at most but one case of 1.05 (Ron, stop out of a run: open), curves slow 100 %, ordinary 100, fast 99, run 86 (only three recorded runners), pad 17 to 83 thousandths of a second, a person costs 0.05 thousandths of a second.
 
 Next
-1. What round two names; round three and so on until two rounds pass or hour 14.5. 2. MEASURE once more into doc/MEASURE.md. 3. REPORT.md, page tested and published.
+1. Round four, and more until two rounds pass or hour 14.5. 2. The door (he stands too close, the arm is stretched too early), Frank's and Ron's elbows, hands of the figure. 3. MEASURE once more into doc/MEASURE.md. 4. REPORT.md, page tested and published.
 
 Commands
 - Films to look at: `node tools/shoot.mjs out.mp4 back+side 8 0:0,1.6` ; three people: `node tools/three.mjs out.mp4 front walk` ; second skeleton: `node tools/rigfilm.mjs out.mp4 fq walk`
