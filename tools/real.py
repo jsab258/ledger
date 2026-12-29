@@ -154,7 +154,8 @@ def canon(clip):
     return dict(clip=clip, off=off, P=P, R=Q, Q=quat(Q), fps=60, height=Ht, leg=leg, ankle=ank, heelBack=0.034 * Ht, toeLen=0.040 * Ht)
 if __name__ == '__main__':
     import json, base64
-    for c in sys.argv[2:]:
+    os.makedirs(sys.argv[1], exist_ok=True)
+    for c in sys.argv[2:] or [x['clip'] for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ref', 'LIST.json')))]:          # no names: all of them
         d = canon(c); np.concatenate([d['P'].reshape(len(d['P']), -1), d['Q'].reshape(len(d['P']), -1)], 1).astype('f4').tofile(os.path.join(sys.argv[1], c + '.bin'))
         json.dump(dict(clip=c, off=d['off'].ravel().tolist(), **{k: float(d[k]) for k in ('height', 'ankle', 'heelBack', 'toeLen')}, frames=len(d['P'])), open(os.path.join(sys.argv[1], c + '.json'), 'w'))
         print(c, 'height', round(d['height'], 2), 'frames', len(d['P']))

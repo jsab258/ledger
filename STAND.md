@@ -23,8 +23,9 @@ Next, if somebody goes on
 3. Running up steps does not exist: he walks them. Second hand, carrying things, sitting: not begun.
 
 Commands
+- Open the page here: `python3 -m http.server 8000`, then http://localhost:8000/ (it needs a server because it loads modules)
 - Films to look at: `node tools/shoot.mjs out.mp4 back+side 8 0:0,1.6` ; three people: `node tools/three.mjs out.mp4 front walk` ; second skeleton: `node tools/rigfilm.mjs out.mp4 fq walk`
-- Clean the recordings for the comparison: `python3 tools/real.py DIR 35_01 02_01 ...` ; the code on their paths: `node tools/follow.mjs DIR OUT 2`
+- Clean the recordings for the comparison: `python3 tools/real.py DIR` (all of them, 15 seconds) ; the code on their paths: `node tools/follow.mjs DIR OUT 2`
 - Ruler: `python3 tools/measure.py doc/MEASURE.md` (or `ONLY="curves"`, `slide`, `times`, `pad`) ; what tells them apart: `python3 tools/judge.py OUT 2 walk` (or `run`, `turn`), `python3 tools/tell.py OUT 2 walk 40`
 - Chance persons: `python3 tools/person.py 60` (legs, 20 minutes), then `python3 tools/pen.py 60` (handwriting, 1 minute), then `python3 tools/middle.py`
 - Ten pairs by lot: `node tools/blind.mjs DIR OUTDIR KEY.json 5 $(node tools/draw.mjs 101 DIR)`

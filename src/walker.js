@@ -538,7 +538,8 @@ export class Walker {
     // running: caught by the leg, thrown, and in between nothing holds him: a stone's path
     if (run > 0) {
       const T = 0.5 / this.rate, tc = Math.min(beta / this.rate, T * 0.94), tf = T - tc, t = pst / this.rate, ld = h.runLandD + h.brkKneeD * this.brk + h.bnkKneeD * (this.bnk || 0), tgx = nx.down ? nx.nx : nx.tx, tgz = nx.down ? nx.nz : nx.tz;
-      const yc = reach(nx, tgx ?? nx.x, tgz ?? nx.z, nx.down ? nx.g : nx.tg, h.runToe + h.brkToe * this.brk, ld); let q = st.run0;
+      let yc = reach(nx, tgx ?? nx.x, tgz ?? nx.z, nx.down ? nx.g : nx.tg, h.runToe + h.brkToe * this.brk, ld), q = st.run0;
+      if (!nx.down) { const lo = nx.tg + b.ankle + 0.88 * (b.thigh + b.shin); if (yc < lo) { const w = reach(nx, nx.nx, nx.nz, nx.tg, h.runToe + h.brkToe * this.brk, ld); if (w > yc) yc = mix(yc, w, sm((lo - yc) / 0.06)); } }      // turned round in full flight: the foot is still on its way to a nearer place, he does not squat for the old one
       if (!q || q.n !== st.n) { q = st.run0 = { n: st.n, y: (this.yR ?? yc) + (this.yRv ?? 0) * (dt - Math.min(t, dt)), v: this.yRv ?? -0.8 }; if (this.yR == null) q.y = yc; }
       const yt = yc + h.runRise * (1 - this.brk) * (1 - 0.8 * (this.bnk || 0)) + h.brkRise * this.brk, vt = clamp((yc - yt) / tf + G * tf / 2, 0.1, 2.2); let yr, vr;
       if (t < tc) { const x = t / tc, x2 = x * x, x3 = x2 * x, x4 = x3 * x, x5 = x4 * x, A = -G * h.runSoft * tc * tc, at = z => 0; yr = q.y * (1 - 10 * x3 + 15 * x4 - 6 * x5) + q.v * tc * (x - 6 * x3 + 8 * x4 - 3 * x5) + A * (0.5 * x2 - x3 + 0.5 * x4) + vt * tc * (-4 * x3 + 7 * x4 - 3 * x5) + yt * (10 * x3 - 15 * x4 + 6 * x5); q.yt = yt; q.vt = vt; }
