@@ -55,6 +55,7 @@ export const onMan = (W) => (W.me.on ?? W.me.kit.slice(0, 2)).filter((k) => W.me
 export const boot = (W, D) => (W.me.boot && W.me.kit.includes(W.me.boot) && !W.me.nocar && W.me.where.at && metres(D, W.me.where.at, W.me.carAt) <= 60 ? W.me.boot : null);
 export const carries = (W, D, k) => onMan(W).includes(k) || boot(W, D) === k;
 export const takeKit = (W, k) => { if (W.me.on && W.me.on.length < 2) W.me.on = [...W.me.on, k]; else if (W.me.on && !W.me.boot) W.me.boot = k; if (!W.me.kit.includes(k)) W.me.kit.push(k); }; export const loseKit = (W, k) => { W.me.kit = W.me.kit.filter((x) => x !== k); };
+export const drops = (W, coat) => { W.me.coats = W.me.coats.filter((c) => c !== coat); };
 export const wear = (W, coat) => { if (!W.me.coats.includes(coat)) W.me.coats.push(coat); if (W.me.coat !== coat) { W.me.coat = coat; W.me.changed = W.now; use(W, 'me.coat'); } };
 export const loseCoat = (W, coat) => { W.me.coats = W.me.coats.filter((c) => c !== coat); if (W.me.coat === coat) W.me.coat = W.me.coats[0] ?? 'shirt sleeves'; };
 export const keepWord = (W, due, yes) => { W.me.keeps[due] = yes; };

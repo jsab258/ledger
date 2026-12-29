@@ -6,11 +6,13 @@ import { DAY, dayOf, minOf, clamp, pick } from './time.js';
 import { metres } from './map.js';
 import { note, use, chance, plan, put } from './record.js';
 import { where, alive, asleep } from './people.js';
-import { move } from './purse.js';
+import { move, owed } from './purse.js';
 import { like } from './bonds.js';
 import * as M from './memory.js';
 import * as Me from './me.js';
 import * as S from './story.js';
+// an answer that settles a debt: is there one? (null: it settles none)
+export const forDebt = (W, D, c) => { const x = (c.do ?? []).find((q) => q[0] === 'strike' && q[1] === 'debts'); return x ? owed(W, D.roles.debts[x[2]][0], D.roles.me).length > 0 : null; };
 export const start = (W) => { W.street = { had: {}, side: -1e9, seen: -1e9, today: [0, 0], weekly: [], letter: -1, paper: W.now }; };
 export const first = (W, D) => { plan(W, W.now + 25, 'street.look', { key: 'look' }); plan(W, 4 * DAY + 1020, 'street.weekly', { key: 'weekly' }); for (const c of D.cal) if (c.paper) plan(W, D.cal.indexOf(c) * DAY + 930, 'street.paper', { key: 'paper', issue: c.paper }); };
 const PLAIN = ['free', 'fare', 'word', 'street', 'side']; const quiet = (W) => (W.now - Math.max(W.street.seen, W.choices.findLast((c) => !PLAIN.includes(c[1]))?.[0] ?? 0)) / 60;
@@ -26,7 +28,7 @@ function side(W, D, at, x, q) {
   const l = D.side.filter((s) => { const r = D.street.side[s.id]; if (!r || W.street.had[s.id] || (s.act === 'II' && !act2) || !S.fits(W, D, r.if)) return false; const p = r.who ? D.roles[r.who] : s.giver; return there(W, D, p, at) && r.e.every((c) => c.do.flat().every((q) => !D.people[q] || (alive(W, q) && !where(W, D, q).kept))); });
   if (!l.length || chance(W, `side|${Math.round(W.now)}`) > clamp(0.12 + 0.06 * q, 0.12, 0.9)) return false; const s = l.sort((a, b) => chance(W, `s|${a.id}`) - chance(W, `s|${b.id}`))[0], r = D.street.side[s.id], p = r.who ? D.roles[r.who] : s.giver;
   const e = note(W, { r: 'street.side', k: 'asks.him', who: p, to: D.roles.me, at: where(W, D, p).at, n: { s: s.id }, b: ['row:side:' + s.id], v: 0 }); W.street.had[s.id] = W.now; W.street.side = W.now; W.street.seen = W.now; use(W, 'street.side'); const can = W.money.pocket + W.money.dirty + (metres(D, at, D.roles.office) < 60 ? W.money.tin + W.money.night : 0);
-  const opts = r.e.map((c, i) => ({ id: c.n ?? s.ends[i].choice, a: { i }, f: c.f })).filter((o) => S.cost(r.e[o.a.i].do) <= can); put(W, { kind: 'side', who: p, at, a: { s: s.id, who: [p], e }, opts }); return true;
+  const opts = r.e.map((c, i) => ({ id: c.n ?? s.ends[i].choice, a: { i }, f: c.f })).filter((o) => S.cost(r.e[o.a.i].do) <= can && !(W.on && forDebt(W, D, r.e[o.a.i]) === false)); put(W, { kind: 'side', who: p, at, a: { s: s.id, who: [p], e }, opts }); return true;
 }
 // the post: at the counter, once a day, whatever has become true
 function letter(W, D, x) {

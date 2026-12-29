@@ -126,3 +126,38 @@ it is only done to one certain person. Before you give up, look whether `trick`,
 Only then open a rule file. A new way of doing (`how`) is one more case in `act` in `rules/deeds.js`; a new answer of the hurt one is a row in
 `data/moves.json` and, if it is a new act, one function in `rules/matters.js` under the same name as its `op`. Every entry in the record must
 name its causes (`b`), and nobody may act on what he does not hold; `check/truth.mjs` finds it if he does.
+
+---
+
+# Adding a scene instead of a deed
+
+A **scene** is somebody who comes to Frank with something: one page, two or three answers. It is one row in a data file, and no rule has to be
+opened. Which file says who comes: `small` in `data/threads.json` (anybody, over a small thing), `rows` there (a story over several weeks),
+`data/near.json` (the one who stands by him), `data/moods.json` (a street that has made up its mind about him). They are all built alike:
+
+```
+{ "id": "ladder", "n": "the ladder", "w": 1,
+  "who": { "age": [60, 99], "regard": 0.1 },
+  "s": { "1": { "how": "comes", "h": [560, 1200],
+    "t": "{who} wants the gutter seen to before the winter, and there is nobody left in the house who may go up a ladder.",
+    "o": [
+      { "id": "go up", "l": "go up the ladder", "g": "a small danger; the wood is old", "f": { "mins": 40, "warm": 0.05, "hurt": 0.05, "tag": "kind" },
+        "do": [["like", 0.05]], "try": { "base": 0.8 },
+        "win": { "t": "It was a tennis ball. {who} keeps it.", "do": [["like", 0.04]] },
+        "lose": { "t": "The third rung gives. He comes down with the gutter in his hand.", "do": [["hurtme", 1]] } },
+      { "id": "no time", "l": "say that he has no time today", "g": "nothing to fear", "f": { "tag": "cold" }, "do": [["like", -0.03]],
+        "t": "{who} says that it has waited since the summer." } ] } } }
+```
+
+- `who` says who may come, by what they are like and never by name: `age`, `regard` (how he stands with them), `law`, `nerve`, `greed`, `grudge`,
+  `mouth` (each a span from 0 to 1), `shop`, `poor`, `driver`, `hook` (lives on the Hook), `near` (metres from the office).
+- `how`: `comes`, `rings`, `radio`, `rides` (in the cab; then `rider` stands in the row), `foot` (at night, at the kerb). `h` is the span of the day in
+  minutes from midnight. `t` starts with `{who}`; the way they come up to him is put before it by itself. Nobody speaks: tell what is wanted.
+- An answer: `l` is what a player reads, without a full stop; `g` the danger, in words; `f.mins`, `f.gain` (pence; a cost is below zero) and `f.tag` (`kind`, `lawful`, `cold`,
+  `careful`, `violent`, `spite` and so on: it tells the robots who would choose it; `f.wrong: 1` marks a crime). `try.base` is how often it goes well.
+- `do`: `["like", 0.05]`, `["cost", 500]`, `["get", 300]`, `["found", 900]` (money he comes upon), `["hurtme", 1]`, `["street", 0.03]`. The rest stand in `effects` in
+  `rules/threads.js`.
+- `"to": "2"` in an answer leads to a second stage `"2"` some days later: that is all a story is.
+
+Then: `node check/told.mjs 3 5` (no word is missing), `node check/hand.mjs 2 7` (no hole in the page), `node check/names.mjs`. To see it come, look for
+its `id` in some lives: `node run.mjs 5 honest | grep "tennis ball"`.

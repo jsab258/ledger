@@ -354,6 +354,7 @@
     "job.dropped": "Frank drops the job at {place:pl}.",
     "job.over": "The job at {place:pl} is off. {step~jobover}",
     "job.late": "It is the hour, and Frank is still on the road to {place:pl}.[?to: {to} waits.]",
+    "job.again": "The car that Frank had taken is looked for before he has driven it a mile. He leaves it in a side street, and walks.[?mate: {mate:nm} stands at {place:pl} for an hour, and goes home.] The door there has not been touched. It needs another car now, and another night.",
     "job.missed": "It is the hour that Frank set, and Frank is not at {place:pl}.[?held: He is where he cannot get away from.][?to: {to} stands there in the dark for a while, and goes home.] It needs another night now.",
     "job.leaves": "{who} has had enough of waiting, and will not come a second time.",
     "job.leaks": "{who} tells {to} what was meant to happen at {place:pl}, and who meant it.",

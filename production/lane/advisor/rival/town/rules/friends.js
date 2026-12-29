@@ -17,7 +17,9 @@ const moved = (W, p, s) => (W.close[p] ?? []).filter((q) => q[1] * s > 0 && q[2]
 const guests = (W, D) => D.ids.filter((p) => p !== D.roles.me && alive(W, p) && !where(W, D, p).kept && !refuses(W, p) && !W.friend.sunday[p] && W.regard[p] >= D.n.looks_in && moved(W, p, 1)).map((p) => [D.roles.close.includes(p) && !stands(W, D, p).why ? 1 : 0, W.regard[p], p]).sort((a, b) => b[0] - a[0] || b[1] - a[1] || (a[2] < b[2] ? -1 : 1)).map((q) => q[2]);
 const his = (W, D) => Object.values(W.deeds).filter((x) => x.by === D.roles.me);
 // what lies on his mind that this one does not know: the heaviest first
-const onMind = (W, D, p) => his(W, D).filter((x) => x.sev >= 0.15 && W.now - x.m < 25 * DAY && x.on !== p && M.has(W, p, x.id)?.who !== 4 && !(W.friend.told[p] ?? []).includes(x.id)).sort((a, b) => b.sev - a.sev || b.m - a.m)[0] ?? null;
+// whoever gave it to him, or came along, has nothing to ask
+const inOn = (W, p, x) => (x.men ?? []).includes(p) || (W.log[W.index[x.e]]?.b ?? []).some((b) => { const c = W.log[W.index[b]]; return c && ['card', 'sends'].includes(c.k) && (c.to === p || c.who === p); });
+const onMind = (W, D, p) => his(W, D).filter((x) => x.sev >= 0.15 && !(W.on && inOn(W, p, x)) && W.now - x.m < 25 * DAY && x.on !== p && M.has(W, p, x.id)?.who !== 4 && !(W.friend.told[p] ?? []).includes(x.id)).sort((a, b) => b.sev - a.sev || b.m - a.m)[0] ?? null;
 const lied = (W, D, p) => (W.holds[p] ?? []).find((h) => { const x = W.deeds[h.d]; return h.lied && h.who === 4 && h.sure >= 0.5 && x.by === D.roles.me && !x.settled && W.now - h.m < 14 * DAY; }) ?? null;
 const killed = (W, D, p) => (W.holds[p] ?? []).find((h) => { const x = W.deeds[h.d]; return h.who === 4 && h.sure >= 0.75 && x.by === D.roles.me && x.sev >= 1; }) ?? null;
 // the five things, for one of the four; the first that fails is why he is not there
