@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-29T07:51+01:00",
+ "updated": "2026-12-29T08:18+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -43,7 +43,7 @@
    "id": "move",
    "q": "Do people move and use their hands naturally?",
    "state": "half",
-   "answer": "Not yet. Movement out of film is the best way so far, but it fails where two bodies touch. Today: a second round for touching, Kimodo for one person, and Frank's walking."
+   "answer": "Not yet. The walking man in code is the best so far, by your word, and Frank gets him next, with your three faults mended. Bodies that touch come out of films, second round running. Kimodo is tried for the everyday."
   },
   {
    "id": "speak",
@@ -250,10 +250,10 @@
    "name": "Clothes that no longer shake",
    "what": "Your verdict: the best so far, but they shake. First films of real clothes are measured, then ours the same way; then the shaking, the weight and the wear are mended.",
    "fit": "After the man's clothes and the stress test.",
-   "wait": "until about 09:00",
+   "wait": "film for you at about 09:30",
    "q": "clothes",
    "at": "2026-12-28T02:00",
-   "news": "The seventh jacket trembles no more than real cloth in all eight views measured on Tuesday morning. Fresh viewers look at it now, then it comes to you."
+   "news": "The seventh jacket no longer shakes, by numbers. Known: when he sits, the back hem stands off stiffly, because the jacket is 8 to 10 cm too short."
   },
   {
    "where": "pc",
@@ -277,7 +277,7 @@
    "q": "move",
    "start": "2026-12-28T13:20",
    "at": "2026-12-29T05:05",
-   "news": "Finished at 05:01. He walks, turns, runs, climbs steps and opens a door, all by formulas. For you to steer: page Walking man. Known: standing about, the brisk walk and the run still give him away."
+   "news": "You, 08:16: much better than anything so far, but far from done. He does not walk backwards, his legs cross when he runs sideways, he cannot run on stairs."
   },
   {
    "where": "main",
@@ -301,7 +301,7 @@
    "fit": "Before the guns, so that Frank with a gun is made only once.",
    "q": "move",
    "start": "2026-12-29T07:00",
-   "news": "It also tries the result of your idea on Frank, as a fourth way.",
+   "news": "Builds on your walking man from now on. Your three faults come first.",
    "at": "2026-12-29T07:00"
   },
   {
@@ -599,14 +599,15 @@
   },
   {
    "where": "main",
-   "state": "paused",
+   "state": "running",
    "steps": [],
    "name": "Movement out of film, second round",
    "what": "First a checker that finds your six faults by itself, then many more films from open archives. What fails is thrown away.",
-   "wait": "you paste one prompt, it stands in our chat of 29 December, about 07:15",
+   "wait": "until about 16:00",
    "fit": "For everything where two bodies touch.",
    "q": "move",
-   "start": "2026-12-29"
+   "start": "2026-12-29",
+   "at": "2026-12-29T08:16"
   },
   {
    "where": "pc",

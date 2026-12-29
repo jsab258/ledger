@@ -447,6 +447,7 @@ Block "moves" binds you; the whole list of what was tried: production/lane/advis
 15. A second run in the cloud since Monday, 13:25 (his yes of 28 December, 08:35): exp/two-people, a machine that makes a movement of one or two people out of one row of data, learned from 48 real pairs and 124 single recordings; its METHOD.md and STAND.md say how it joins. Everything where a hand touches a thing or a person is its business, not yours: take it over when it is better, do not build it a second time.
 13. 28 December, 22:17, the owner on the builder of exp/two-people, which AI judges had taken for real people in 17 to 20 of 20 films: "the aninamtions are absolute shit". They see rows of single pictures and said yes to everything, to real and made alike. So no praise from an AI judge counts for anything that moves. What counts: a judge made of numbers (tools/judge.py on exp/walk-code shows how: learned from recorded people, asked which is which), the distance from recorded people joint by joint, and at the end his eye. Do not take the builder's way (cut recordings bent until hands meet): legs like a wader's, bowed heads, arms like rods.
 14. 29 December, 07:05: job "kimodo" makes Kimodo 1.2 ready on this PC and writes ..\kimodo\TOOL.md by about 9:00. Do not set it up yourself; begin with your other ways.
+15. 29 December, 08:16, the owner on the walker in code (exp/walk-code, 3624c7b81), pad in hand: "much better than anything weve had so far, but far from done". His faults: does not walk backwards (turns round when the stick is pulled back); legs cross and flail when running sideways; cannot run on stairs. It is the base from now on; ways a, b and c only for a part it cannot do. Measured (movement\sidecheck.mjs, runs in the tools folder of walk-code): stick thrown over at a run, 5.4 to 1.6 m/s, body up to 30 degrees off the way, feet across each other; a steady curve looks in order.
 Blueprint: 1.1, 5.2, FIT-G4, in lane-2026-11, production/lane/blueprint.
 
 ## room (job 39, 26 December, 13:50)
@@ -662,3 +663,8 @@ Blueprint: 5.2, in lane-2026-11, production/lane/blueprint.
 2. What the film machine does badly, by the owner's eye on 29 December, 06:55: hug in long coats from behind ("completely wrong"), a kneeling leg hidden behind the other ("disappears", "shaking"), wrestling on the ground at its end, a film sold as slow motion that was listed as normal ("even at full speed looks slowed"). So: seen from the side, nothing hidden for longer than half a second, true speed.
 3. The advisor lays what is ready onto a private page at 9:15 and 12:00; the run in the cloud fetches it there.
 Blueprint: 5.2, in lane-2026-11, production/lane/blueprint.
+
+## post-39 (messenger to job movement, 29 December, 08:20)
+
+Carries movement, 15, word for word; nothing of its own.
+Blueprint: 1.1, 5.2, in lane-2026-11, production/lane/blueprint.
