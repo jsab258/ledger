@@ -770,3 +770,13 @@ Blueprint: 5.12, 4.7, in lane-2026-11, production/lane/blueprint.
 5. The owner, 29 December, on another AI game: people switch from poor to better models as one comes nearer. He sees it at once. And people who stand more than 2.5 metres away get dark flashes in our game, their own shadow is renewed only every second picture (man\self.js, found by hands2): do not inherit that.
 6. WebGPU draws strands cheaper, but the game is WebGL 2: no change of engine in this night.
 Blueprint: 5.1, 5.4, in lane-2026-11, production/lane/blueprint.
+
+## room6 (job 69, 30 December, 00:10)
+
+1. The owner's word, 29 December, 23:59: the limit of 155 GB "is only temporary, still needs to clean up. Highly doubt we actually need 150 gb of stuff". Earlier: "Cleanup is crucial"; the sessions clean, not he. Inside ledger-work no single yes is needed; outside it nothing goes.
+2. Sizes at 23:36: movement 25.0, old 23.5, trellis 10.5 (9.3 of it weights that go with the job), evening 9.8, people 9.5, pictures 8.3 (the picture maker's models; trellis uses them tonight), clothes3 5.7, game 5.3, livevoice 4.9, window 4.8, stress 3.7, hands2 3.6, voices 2.9, copy 2.7, clothes 2.2, ruler 2.2. Films and frames 22.3 in all.
+3. The rooms before (room to room5) asked "what may go here?" and took 10 to 20 GB each; the folder was full again a day later. This one asks "who needs it?".
+4. Read by others although the job has ended: ..\old\movement\mocap, ..\hands2 and ..\movement\data\cmu (touch1, 225 recordings), ..\evening (mend4d, mend5 builds on it), ..\clothes3 (drape1, touch1, light2's street may stand on it), ..\house1 (its way of lighting: light2, water1), ..\shared (hard links).
+5. Job copy has a second copy of the work on F: since 28 December (copy\REPORT.md says of what). It is no reason to delete the first, and nothing on F: is touched.
+6. twins has joined repeated files into one with several names (..\twins\joined.tsv, HOUSE-RULES 2): sizes by name are larger than what the disk wins.
+Blueprint: 9 (machinery), in lane-2026-11, production/lane/blueprint.

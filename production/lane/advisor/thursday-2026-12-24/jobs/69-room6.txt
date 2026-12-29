@@ -1,0 +1,23 @@
+model: claude-opus-5-6
+effort: high
+
+Find out what LEDGER on this PC really needs, and let the rest go. PRICE: 0.6 points, no helper, end by 06:30. The owner, 29 December, 23:59: "Highly doubt we actually need 150 gb of stuff". ledger-work holds 140 GB. Goal: under 90 when you end, and a list that names for every folder over 0.5 GB who reads it and until when. If the need is smaller, go lower; never delete a needed thing for the number.
+
+Read block "room6" in ..\SOLVED.md and ..\HOUSE-RULES.md (2 to 6) first. Nobody answers; you decide, and in doubt only downwards: what you do not understand stays and is named.
+
+NEVER TOUCHED, wherever it lies: his recordings (every folder marks or played, every night_*.jsonl and pad_last20min.jsonl; one lies in old\man), saved games, folders ready and keys (never open keys), driving\builds\played-22-dec, and with it all it needs to start. Nothing outside ledger-work, nothing on F:, nothing in Dropbox. Never through a link or junction: list them first. The folders of jobs at work (movement, livevoice, trellis, light2, touch1, drape1, and any other that status.json shows as running): not yours.
+
+HOW
+1. Turn the question round. For each folder, first by size: who READS it, today or by an order in ..\inbox? Prove it by the programs, not by a guess: search the .bat, .mjs, .js, .py, .html of game, of the jobs at work and of the orders waiting (mend5, program, guns, water1, head1) for its paths. FOLDERS.md (24 December) names parts of old as needed: check whether that still holds.
+2. Three piles, in NEED.md, a table: folder, GB, what it is, who reads it, pile.
+   STAYS: read by the game, by a job at work or waiting, by a page the owner can start, or needed for Sunday 3 January (noon: results side by side, decision on Unreal; so old\driving\ue stays). One build of each thing he can play: the newest, not three.
+   GOES AT ONCE: what can be fetched or worked out again, and nobody reads: models that lost, packages, caches, test browsers, computed cloth, light and kept frames, data sets with an address. First write down how it comes back.
+   GOES IN 48 HOURS: what nobody reads and cannot be made again the same (films, trials, older builds): move into old\bin with today's date, the broom takes it.
+   Reports, notes, sources, tools and the one film or sheet a report is about always stay.
+3. Hard links: a file with more names frees nothing before its last name goes. Count what the disk really wins.
+4. Before a deletion the list with sizes stands in your folder; after it, start without a window and without the card: game (PLAY LEDGER), evening's newest, clothes3 PLAY.bat, drape1 STILL.bat. Each has to load without an error. One that does not: put back what is missing, from old\bin or as noted.
+5. movement alone held 25 GB, most of it raw logs of its own tests, and writes 20 more in a few hours. Tell that session, the way room5 did at 21:07: read a log, keep the result, delete the log in the same script.
+
+The night belongs to trellis and light2: one thread, low priority, no card, no window; do not copy big files while light2 measures.
+
+Every deletion into ..\old\DELETED.md as rule 6 says. REPORT.md, ten lines, plain words, for somebody who is no programmer: before and after, what went, the ten biggest things that stay and why each is needed, what goes by itself in 48 hours, what could go after Sunday, and what makes the folder grow again and how you would stop it. No settings, no scheduled tasks, no installs. If a safety check refuses something, do not go round it: write it down and go on with the next.
