@@ -1,7 +1,7 @@
 // app.js - the page: input, camera, three people, the walk round the quay, and the comparison with a recording.
 import * as THREE from 'three';
 import { makeBody, finish, NJ, J } from '../src/body.js'; import { Walker, wrap } from '../src/walker.js'; import { Figure } from '../src/scene.js'; import { PEOPLE } from '../src/people.js'; import { Rig, TABLE } from '../src/rig.js'; import { second } from '../src/second.js'; import { follow, pathOf } from '../src/follow.js';
-import { world, ground, avoid, mind, hold, WALLS, Round } from './world.js';
+import { world, ground, avoid, mind, hold as foothold, WALLS, Round } from './world.js';
 
 const $ = i => document.getElementById(i), DT = 1 / 60, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), mix = (a, b, t) => a + (b - a) * t, touch = matchMedia('(pointer:coarse)').matches;
 // ---- the picture --------------------------------------------------------------------------------------------
@@ -15,7 +15,7 @@ function make(c) {                                              // figure and bo
 }
 let me = null, w = null, mode = 'steer', auto = true, idle = 0, t = 0; const A = { P: new Float64Array(NJ * 3), Q: new Float64Array(NJ * 4) }, B = { P: new Float64Array(NJ * 3), Q: new Float64Array(NJ * 4) }, M = { P: new Float64Array(NJ * 3), Q: new Float64Array(NJ * 4) };
 function become(k) {
-  const c = make(CAST.find(x => x.k === k)), at = w ? [w.bx, w.bz, w.th] : [0.4, -7, 0]; if (me) me.root.visible = false; me = c; w = new Walker(c.body, c.p.sheet, { seed: c.p.seed, x: at[0], z: at[1], yaw: at[2], ground, mind, hold }); w.step(DT, { vx: 0, vz: 0 }); keep(A); keep(B); c.root.visible = mode === 'steer';
+  const c = make(CAST.find(x => x.k === k)), at = w ? [w.bx, w.bz, w.th] : [0.4, -7, 0]; if (me) me.root.visible = false; me = c; w = new Walker(c.body, c.p.sheet, { seed: c.p.seed, x: at[0], z: at[1], yaw: at[2], ground, mind, hold: foothold }); w.step(DT, { vx: 0, vz: 0 }); keep(A); keep(B); c.root.visible = mode === 'steer';
   for (const b of $('people').children) b.setAttribute('aria-pressed', b.dataset.k === k); 
 }
 const keep = o => { o.P.set(w.P); o.Q.set(w.Q); };

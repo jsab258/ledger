@@ -32,7 +32,7 @@ man.step(1 / 60, { vx, vz });                            // the wish: metres a s
 rig.apply(man);                                          // writes the bones of the model
 ```
 
-- `ground(x, z)` returns the height of the floor. Kerbs and stairs come from it alone. Leave it out on level ground; that is cheaper.
+- `ground(x, z)` returns the height of the floor. Kerbs and stairs come from it alone; a runner slows down before steps by himself. Leave it out on level ground; that is cheaper.
 - The wish can also carry `face` (which way to face while standing), `look: {yaw, pitch}` (where to look), `gait: 'walk' | 'run'`, and `hand` (what a hand should reach for; `src/door.js` shows how).
 - Below 2.25 m/s he walks, above he runs, unless `gait` says otherwise.
 - The feet: `man.f[0]` is the left, `man.f[1]` the right; `down` turns true in the step in which a foot lands. Use it for the sound of the steps.
@@ -65,7 +65,7 @@ The numbers in the formulas are averages of many measured people, and the spread
 
 1. Copy `src/walker.js`, `middle.js`, `body.js`, `rig.js`, `people.js`, `door.js`. Nothing else is needed. No package, no asset.
 2. Where the game now starts, blends and stops walking clips, take the clips out for that character and call `step` and `apply` instead.
-3. Collision stays with the game. Move the wish, not the body: shorten `vx, vz` before a wall. His position is `man.bx, man.bz`. To put him somewhere else at once, call `man.reset(x, z, yaw)`.
+3. Walls stay with the game, and he asks for them. Give the walker two more functions beside `ground`: `mind(x, z, ux, uz, W)` bends a wish `W = [vx, vz, pushx, pushz]` near a wall, and `hold(x, z, hx, hz, out)` keeps a footprint on his side of it. He calls them for every moment of the way he looks ahead, so he brakes in time and never steps beyond a rail. `page/world.js` has both for upright boxes, 40 lines. Bend the wish itself with the same `mind` before each step (`avoid` there), then he also turns along the wall. His position is `man.bx, man.bz`. To put him somewhere else at once, call `man.reset(x, z, yaw)`.
 4. Clips for other things (sitting, fighting, picking something up) can stay. Blend from `rig.apply` to the clip over a quarter of a second, and call `reset` when he comes back to walking.
 5. One person costs about 0.05 thousandths of a second a step. People far away can be moved in every second or third picture only; he cuts the longer step up himself.
 

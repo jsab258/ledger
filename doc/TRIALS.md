@@ -168,3 +168,33 @@ What gave the code away, in the helpers' words
 - both: no sliding feet, nothing breaks
 
 Done about it after the round (hours 12.7 to 13.4), each fitted to the recorded people by number: how much every stride differs from the one before (arms, chest, hips, head); glances while walking; no chance person of ours starts a turn with the head last any more; arms at a fast walk swing wider and turn round a little later; the run's arms, rhythm and landing. So the code that stands on the page is a little newer than the code that was judged in round four.
+
+## ROUND FIVE (official), films of hour 13.5, answers at hours 13.9 and 14.0
+
+Ten new pairs each (draws 439 and 440), two fresh helpers, told nothing. Code taken for the real person: helper one **5 of 10** (a stop, two ordinary walks, a slow walk, a turn), helper two **4 of 10** (a brisk walk, a run, a slow walk, a turn). **Passed: four each were needed. Three of five rounds are passed: two, four and five.**
+
+What must be said with it
+- Helper two wrote "B" eight times of ten and was hardly ever more than 60 % sure: "almost nothing gives the not-real films away. By my own percentages only five or six of the ten should be right." Helper one was 56 to 82 % sure.
+- The second helper had the lowest number that still passes.
+
+What gave the code away, in the helpers' words
+- standing: a trunk that swings round suddenly while head and feet stay; a foot lifted and put back for nothing
+- turning on the spot: the right leg lifted high and put out while the upper body does not answer
+- the brisk walk and the run: head fixed on the trunk, steps more even; trunk bolt upright, both wrists drooping at the same angle
+- both: no trembling, no jumps, no sliding feet
+
+After the films of this round only play on the pad was mended (hours 13.5 to 14.2): a run asked for out of standing or turning, a run broken off, walls, rails, kerbs beside the way, steps at a run. On a flat floor and with a known way, as in the test, hardly anything of this can be seen.
+
+## All five rounds together
+
+| | helper one | helper two | |
+|---|---|---|---|
+| round one, hour 10.1 | 3 | 3 | not passed |
+| round two, hour 11.2 | 6 | 6 | passed |
+| round three, hours 11.5 and 11.8 | 7 | 2 | not passed |
+| round four, hour 12.65 | 5 | 5 | passed |
+| round five, hour 13.5 | 5 | 4 | passed |
+
+46 of 100, a coin would give 50. From round two on 40 of 80. In these eighty the helpers were on average 65 % sure when they were right and 70 % when they took the code for the person.
+
+By kind of film, rounds two to five, how often the code was taken for the person: a stop 7 of 8, a slow walk 6 of 8, an ordinary walk 10 of 16, a turn 5 of 8, a turn on the spot 4 of 8, and only 2 of 8 each for the brisk walk, the run, standing about, and a long way there and back. That is where he can still be told.
