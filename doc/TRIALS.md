@@ -107,3 +107,8 @@ What gave the code away, in helper two's words
 - helper one: head and shoulders damped, wrist held at one angle
 
 Done about it (hours 11.7 to 11.8): the knee was measured around the top of its bend at eight speeds against people. Ours stayed straight too long and then folded: 33 degrees in a tenth of a second at a stroll, people 22. Now 23, and within two or three degrees of people's curve at every speed. In small steps the toes hang down by 20 degrees as people's do, no longer flat. Wrists are as loose as people's when the arms swing far. The runner leans and his chest moves as much as the recorded runners'.
+
+## ROUND THREE (official)
+
+Helper one (films of hour 11.5, draw 435), told nothing: code taken for the real person in **7 of 10**: a standing man who sets off (85 % sure), an ordinary walk (64), a stop (95), a walk round and back (77), a stroll (88), a man who walks, stops and stands (85), a turn (90). Right on three: a turn on the spot (80: the foot comes round after the body has stopped turning, and an extra step while he stands), a run (72: both arms folded alike), a walk (75: feet dead straight, head fixed).
+One of the seven (82_14) is due to the recording: the real person ends frozen in an unfinished step.
