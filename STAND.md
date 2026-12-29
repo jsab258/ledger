@@ -17,8 +17,8 @@ Hours 12.7 to 14.3
 - Hard play on the pad (ten minutes of random wishes a person): no more footprints three metres ahead, no squatting, no walking crabwise. Jerks from 5 to under 1 a minute.
 - He ran through walls and rails. Now walls bend his way as far as he looks ahead (`mind`, `hold` in `page/world.js`), no footprint lands beyond one, and a runner slows down before steps.
 
-Hours 14.6 to 15.2, after the last look by a fresh helper (table at the end of `doc/TRIALS.md`)
-- The door is new: he looks at the handle, stands before it, presses it down, pushes, and the leaf swings clear of him. 108 ways through it, slow to running, from both sides.
+Hours 14.6 to 15.3, after two looks by fresh helpers (tables at the end of `doc/TRIALS.md`; the second found nothing broken)
+- The door is new: he looks at the handle, stands before it, presses it down, pushes, and the leaf swings clear of him. 108 ways through it, slow to running, from both sides; and he may turn round and come straight back.
 - Setting off into a run goes in one piece, a quarter of a second quicker. A turn round at a run no longer ends in a hop.
 - Wrists of the three no longer flap more than any measured person's; heads stay level (`wrist`, `headTilt` in the sheets).
 - On steps he brings his feet together when he stops.
@@ -28,7 +28,7 @@ Next, if somebody goes on
 1. What is still told apart most often: the brisk walk, the run, standing about (2 of 8 each). The head is too still there, and in the run every step is like the last.
 2. More recordings of runners (there are three) and of people who stand about (two) would help more than any formula.
 3. Running up steps does not exist: he walks them. He cannot pull a door open. Second hand, carrying things, sitting: not begun.
-4. The blind test judged the code of hour 13.5 on a flat floor with the way known. What came after (pad, door, steps, wrists and heads of the three) was judged by one helper and by number only.
+4. The blind test judged the code of hour 13.5 on a flat floor with the way known. What came after (pad, door, steps, wrists and heads of the three) was judged by two helpers in pictures, and by number.
 
 Commands
 - Open the page here: `python3 -m http.server 8000`, then http://localhost:8000/ (it needs a server because it loads modules)
@@ -38,4 +38,4 @@ Commands
 - Chance persons: `python3 tools/person.py 60` (legs, 20 minutes), then `python3 tools/pen.py 60` (handwriting, 1 minute), then `python3 tools/middle.py`
 - Ten pairs by lot: `node tools/blind.mjs DIR OUTDIR KEY.json 5 $(node tools/draw.mjs 101 DIR)`
 - The round on the quay without pictures: `node tools/roundtest.mjs` ; the page in a browser: `node tools/pagetest.mjs OUTDIR` ; the round as a film: `SIZE=640x360 CRF=30 node tools/roundfilm.mjs out.mp4 frank 74`
-- Hard play, many minutes of random wishes: `node tools/wild.mjs 6 wild 10` ; the same among walls and steps: `node tools/walls.mjs 16`
+- Hard play, many minutes of random wishes: `node tools/wild.mjs 6 wild 10` ; the same among walls and steps: `node tools/walls.mjs 16` ; to and fro through the door: `node tools/doorplay.mjs`

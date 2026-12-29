@@ -216,3 +216,17 @@ A new helper, told nothing of the insides, saw the whole round on the quay, the 
 | Head bowed, knees bent while standing | only the plain average figure in the test films, not the three | nothing done |
 
 Alive already, in the helper's words: the feet, the pace, the head that goes first into a turn, walking over into a run, the steady run, the stops, the kerb and the stairs up.
+
+## Once more over everything (hour 15.1 to 15.2)
+
+Another new helper went through the film made after these repairs: 19 sheets of pictures, up to twelve a second at the door, the run and the stop. In its words nothing is broken on any of them. Its five points:
+
+| what was said, worst first | was it so? | after the repair |
+|---|---|---|
+| At the door he side-steps to the handle with his feet half a metre apart | yes, when he comes at a slant; the demo round sent him there at 50 degrees | the round leads him up straight. Coming at a slant with the pad he still side-steps |
+| He runs straight at a lamp post and dodges at the last moment | yes, the round went through the post | it goes past it |
+| Behind the gate the camera rushes up and drops back | yes, he turned while the camera was still in the yard | he goes on straight a little longer |
+| Standing: feet tight together, nothing visibly moves | feet: no, 13 cm apart, 26 recorded people 12 (8 to 21). Small movements cannot be seen at four pictures a second | nothing done |
+| On the way down the steps cannot be made out | yes, only the way up had light edges | both ways have them |
+
+What looked right to it: the walk, reaching out before the door moves, the climb, the head leading the turns, the lean into the run, slowing down to a stand.
