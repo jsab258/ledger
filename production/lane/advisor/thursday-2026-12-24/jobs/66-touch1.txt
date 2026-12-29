@@ -1,0 +1,21 @@
+model: claude-opus-5-6
+effort: max
+not before: 2026-12-29 23:05
+
+/goal Twenty everyday movements with real touches, on the game's own dressed people, standing in the street. Met only when (1) the five faults in ADVISOR.md of ..\shared\five.zip are gone and the checker finds each of them; (2) twenty movements play on people of the game in a copy of the quay, every touch kept, checked, and looked at by you from near and at 60 pictures a second; (3) TOUCH.bat opens that place, he walks among them and can stop and slow one; (4) REPORT.md says per movement: source, minutes, what is still wrong. Or at Thursday 31 December, 18:00, or at PRICE: 4 points. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, write STAND.md, end. Nobody answers; you decide.
+
+WHY. The owner chose "with a touch list" in all five movements tonight, the first way he ever took for hands. Full care made "no difference to me", so do not spend it. His aim, tonight: "I am serious when I say I want to achieve AAA game, this is the whole point of ledger". The measure is Red Dead 2 and The Last of Us Part II, not other AI games.
+
+START. Read block "touch1" in ..\SOLVED.md and ..\HOUSE-RULES.md first. Everything of that run lies in ..\shared\five.zip, unpack it into your folder: code.txt is the whole program (touch.py makes touches out of a list, check5.py checks), data its lists, index.html its viewer.
+
+FIRST, by Wednesday 18:00, three on the game's people, complete, clothes on, nothing else before them: a docker leans on the rail and smokes; Frank gives something from hand to hand and the other takes it; a man lifts a box from the ground, carries it, sets it down (NEW recording: the old one squats like a frog). Write READY.txt. They are shown to the owner; until he has spoken you go on with what holds in any case: finding recordings, writing lists.
+
+THEN the rest, most seen first: getting up with the turn finished; sitting on a bollard or bench, elbows on knees; leaning at a wall, one foot up; arms folded; hands in coat pockets; tea from a mug; reading the paper and turning a page; sweeping; coiling a rope; two talk, one touches the other's arm; picking something up; through a door, hand on the handle; in and out of a car; pushed against a wall by the collar; and the two pairs he took. Swap one if no recording is good, and say so.
+
+HOW. A recording of a real person carries the body, always: whole bodies invented by rule were "not convincing at all" (hands2). The list only brings the last centimetres. Choose the recording by eye and by the two new rules (knee over foot, foot to hip) before any work: a bad one is never mended. Standing people loop at least 40 seconds without a visible seam and never two in step. The touch begins softly: no wrist or head over 40 m/s2 that the recording does not have. Solve the touch on the game's own body, with cloth thickness, not on the grey one and then carried over. Fingers close round the thing; no two crossed.
+
+LOOK: near, at his distance, moving; beside a real film of the same act. Say what is in the picture before you say whether it is good. Praise by helpers counts for nothing.
+
+THIS PC. 32 GB and several jobs: six cores, 6 GB of memory, card only in turns (..\WINDOW.txt, tonight's card belongs to trellis and light2). 21:00 to 23:00 the owner's. Your folder under 8 GB, logs swept hourly.
+
+HOUSE. Two helpers at most. npm and pip packages, open weights (into CREDITS.md first), CMU recordings; nothing paid, no accounts, no installs outside your folder. Stop only your own programs, by number; delete only what you made, never through a link. Never open a folder named keys. Change nobody else's folder. Push nothing.

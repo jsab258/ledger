@@ -737,3 +737,15 @@ Blueprint: 5, 1, in lane-2026-11, production/lane/blueprint.
 3. old\ is the broom's (gone by itself after 48 hours): do not touch it, write only into old\DELETED.md.
 4. movement, livevoice and drape1 are at work: not their folders.
 Blueprint: 9 (machinery), in lane-2026-11, production/lane/blueprint.
+
+## touch1 (job 66, 29 December, 22:15)
+
+1. The owner's eye, 21:57: ADVISOR.md in ..\shared\five.zip, last part, with two faults measured (left foot stuck in the turn; knees 93 cm apart over ankles 15). His "I agree with your analysis" is the yes to: mend, then the first twenty for the evening, by way B, on this PC, nothing for him to paste.
+2. Which movements the game needs, what is seen how often, which recording lies where: ..\movebook\MOVEMENTS.json. 225 recordings lie here unused (CMU and Mixamo; Mixamo's file names lie), folders: ..\hands2, ..\old\movement\mocap, ..\movement\data\cmu. CMU as text: github.com/una-dinosauria/cmu-mocap.
+3. hands2 (28 December): touches right to the centimetre and the whole refused, because the bodies were worked out from the touch backwards. Worth keeping from it: grips, clothes when somebody sits (tools\settle.mjs), the check, thickness of the sleeve; its METHOD.md.
+4. exp/two-people (28 December): cut recordings bent until hands meet: "absolute shit". AI judges had praised both. No praise counts for anything that moves (HOUSE-RULES 15).
+5. The body of the run is MHR (Meta, Apache 2.0); the game's people are MetaHuman bodies dressed by game\ and clothes3. The program fits other bodies (shapes5.py; heavy man and woman kept every touch); the game's skeleton is the first thing to prove, on ONE movement, in the first two hours. If it does not hold: STAND.md, what stops it, and the shortest other way.
+6. Walking, turning, starting and the seams into and out of a movement belong to job "movement" (..\movement\NOTES.md); do not build them again. Yours begin and end in quiet standing, so that it can join them.
+7. Best single idea of the comparison with other AI games (bar, 29 December): people who stand about each do something of their own. That is why the standing ones come before the fights.
+8. The film session of the owner's still stands open: what is missing in code.txt (a model, a file) name exactly in ASK.txt, the advisor fetches it.
+Blueprint: 5.2, 1.6, 2.14, in lane-2026-11, production/lane/blueprint.

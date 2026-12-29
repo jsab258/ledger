@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-29T20:50+01:00",
+ "updated": "2026-12-29T22:01+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -609,6 +609,17 @@
    "news": "Thirteen films, eleven with the whole body. Nothing usable for helping up, dragging, carrying a person or a handshake."
   },
   {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "Twenty everyday movements",
+   "what": "The first twenty for the evening, made with lists of touches on the game's own dressed people: smoking at the rail, handing something over, carrying a box, tea, the newspaper, sweeping, two who talk, a door, a car.",
+   "fit": "Makes the street live. First three are shown to you, then the rest.",
+   "q": "move",
+   "start": "2026-12-29T23:05",
+   "wait": "Begins tonight, 23:05"
+  },
+  {
    "where": "main",
    "state": "done",
    "steps": [],
@@ -617,8 +628,8 @@
    "fit": "Shows how much care is enough. Only then the big run for the rest.",
    "q": "move",
    "start": "2026-12-29T11:09",
-   "at": "2026-12-29T18:41",
-   "news": "With a written list of touches the hands really hold: thighs, handle, another hand. Alone the machine misses them by 8 to 29 cm. Still wrong: hands stop with a jerk where a touch begins. Waits for your eye."
+   "at": "2026-12-29T21:57",
+   "news": "You chose the way with a list of touches in all five. Two faults you saw are confirmed: the left foot stays stuck while he turns, and the knees open like a frog's at the box."
   },
   {
    "where": "main",
