@@ -724,3 +724,8 @@ Blueprint: 4.3, 5.3, 8.5, in lane-2026-11, production/lane/blueprint.
 
 Says that parts 2 to 4 of X-ANSWERS.md lie in the folder of bar, what to play first, and that its price is 2.5 points; nothing of its own.
 Blueprint: 5, 1, in lane-2026-11, production/lane/blueprint.
+
+## post-42 (messenger to job clothes3, 29 December, 19:35)
+
+Says that clothes3 is ended, needs no answer and sweeps its folder before tonight's jobs; nothing of its own. ledger-work stood at 134 GB at 18:16, over 140 no job starts.
+Blueprint: 5, 1, in lane-2026-11, production/lane/blueprint.

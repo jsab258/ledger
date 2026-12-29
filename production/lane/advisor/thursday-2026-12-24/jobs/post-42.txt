@@ -1,0 +1,8 @@
+model: claude-sonnet-5-6
+effort: low
+
+Read block "post-42" in ..\SOLVED.md. You are a messenger, three minutes, nothing else. Another Claude session on this PC is called "clothes3" (background session, folder C:\Users\Jafar\ledger-work\clothes3). Find it with ListAgents and give it this message with SendMessage, word for word:
+
+"From the advisor, 29 December 19:35. Your report is read; your work on this jacket is ended, no answer will come and no more computing. One last thing, twenty minutes, without the graphics card: your folder holds 11 GB and tonight's job needs the room. Keep everything PLAY.bat, PLAY-7.bat, FILM.mp4, REPORT.md and REAL.md need, tools and src, the newest computed cloth of every movement, and whatever drape1 reads from you (ask its folder, do not guess). Put the rest, trials, frames, older cloth, into a folder named throwaway in your own folder. Nothing outside your folder, nothing through a link. Start PLAY.bat once afterwards without a window and see that it still loads. Then write one line in REPORT.md: how many GB went, and end."
+
+Then write result.txt here: whether the session was found and what SendMessage answered. Send nothing to anybody else.

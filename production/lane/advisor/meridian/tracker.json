@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-29T19:24+01:00",
+ "updated": "2026-12-29T19:30+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -253,7 +253,8 @@
    "fit": "In motion again once the walking man is finished, after Thursday.",
    "q": "clothes",
    "start": "2026-12-29T09:35",
-   "at": "2026-12-29T09:35"
+   "at": "2026-12-29T19:15",
+   "news": "Collar, length, shoulders and wool are mended. Creases only in part: twisted, his back stays too smooth. The advisor looks at it on Wednesday before it comes to you."
   },
   {
    "where": "pc",
@@ -669,16 +670,15 @@
   },
   {
    "where": "pc",
-   "state": "running",
+   "state": "done",
    "steps": [],
    "name": "The measuring stick, area by area",
    "what": "For each of 53 areas: which AI game does it best, how far is ours, how far are both from a real AAA game, and how is the best one made.",
-   "wait": "until Wednesday 12:00",
    "fit": "Shows where the next points change most, and gives Sunday's page its yardstick.",
-   "at": "2026-12-29T17:22",
+   "at": "2026-12-29T18:37",
    "start": "2026-12-29T12:36",
    "q": "game",
-   "news": "After Twitter and six more games: ahead of the best AI game in 6 areas, level in 12, behind in 35. A game about a night cab in Lima is the nearest to what we want to make."
+   "news": "Done: about thirty AI games opened, most of them played. Ahead of the best AI game in 6 areas, level in 13, behind in 34."
   },
   {
    "where": "pc",
