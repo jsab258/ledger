@@ -23,3 +23,4 @@ Rules for using it:
 2. Outside research starts at the "Last looked" date and brings back only the difference.
 3. Whoever finishes a piece of work on a subject changes its lines here the same day.
 4. A line here is a pointer, not proof: open the file before building on a number.
+- D-aaa-design-research.md: the AAA design research (reviews, nine studies, 78 rules): how good, does it hold, where it stands in design and game (30 December).
