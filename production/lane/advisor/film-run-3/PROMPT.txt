@@ -1,0 +1,26 @@
+/goal Five movements as good as your sparring scene, and the price of that quality measured. Met only when all five stand on the page in the ways below, each passed by your checker, every touch looked at from near. Or after 8 hours from now: then what stands. Print clock and hours every turn. Nobody answers; you decide.
+
+THIS REPLACES this morning's goal. Keep the checker and what you mended in the machine. No more films in bulk. If the checker does not yet find his six faults and say yes to recorded people: 90 minutes more at most, then go on with what it can do and write down what it misses.
+
+WHY. His eye: the sparring scene is "by far the best result we've achieved on this topic". There you read 29 touches off the film by eye and the fit had to keep them. The machine guesses them, and nearly all his faults since are touches. Kimodo, this morning: "hands melt into thighs"; standing up "pushing off his thighs but not actually touching them"; box "awkward"; looks "too high up". So the missing piece is the TOUCH LIST. Find out how much care is enough: six hours a movement is impossible for 900.
+
+THE FIVE. 1 sits down on a chair. 2 gets up from it. 3 lifts a box, carries it four steps, sets it down. 4 helps somebody up. 5 holds somebody from behind.
+SOURCE, the most real first: recordings (CMU, github.com/una-dinosauria/cmu-mocap: sitting 143_18, 111_09; box 26_10, 69_70; pairs 22_01 with 23_01 pulls somebody up; look before you trust a name); then films (https://claude.ai/artifact/CRs6p3n3VMJZuarb1dht3e, folder more/: 07 holds from behind, 10 drags; the rest comes about 12:15). Nothing from Harmony4D: research only.
+
+THE WAYS, side by side:
+A. machine alone, as it is now.
+B. with a touch list: about 15 minutes of your eye and work a movement.
+C. full care as in the sparring, for the box and the helping up.
+
+THE TOUCH LIST, one row a touch: who; which patch of skin (palm, fingertips, forearm, seat, knee, sole); on what (own thigh, his wrist, edge of the box); from when to when; what it does (carries weight, pushes, holds, rests). Beside it, second by second: on what the weight stands, where the eyes look. Read it at 12 pictures a second. The fit keeps it: skin on skin within half a centimetre, no deeper than flesh gives; a hold is never blended, only the way in and out; if an arm does not reach, the body moves first. Read before: github.com/gokayfem/conceptual-smooth-rigging, references/interaction.md.
+THINGS are real and drawn: chair, box, true sizes. FINGERS close round what they hold (github.com/kevintngo/handcraft: read how). HIDDEN limbs: from the last and the next seen pose and from recorded people. STANDING is alive: breath, weight, small moves, never one frozen pose.
+
+ANOTHER BODY. The same touch list for movement 3 on a heavy man of 58 and for movement 1 on a woman of 1.64 m: palms still on the thighs, box still in the hands.
+
+CHECK. Your checker, then your own look: every touch near, from two sides. No viewers, no praise.
+
+PAGE, a new one, "Five movements": grey figures, A, B and C beside each other in step; turn, come near, slow down; a button for each touch that jumps there. Table: minutes of machine, minutes of your eye, what the checker says. Beside it for each movement move.json and touches.json, and code.txt whole. Save it after the first movement and after each further one.
+
+HOUSE. Nothing paid, no accounts, no keys. Two helpers at a time, for building, never as audience. Never show a picture of the films.
+
+END. REPORT.md, half a page, plain words: what B gives over A and C over B, movement by movement; what a hundred would cost each way; what still fails. Last message: the link and five lines.
