@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-29T15:43+01:00",
+ "updated": "2026-12-29T16:11+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -675,22 +675,22 @@
    "what": "For each of 53 areas: which AI game does it best, how far is ours, how far are both from a real AAA game, and how is the best one made.",
    "wait": "until Wednesday 12:00",
    "fit": "Shows where the next points change most, and gives Sunday's page its yardstick.",
-   "at": "2026-12-29T15:46",
+   "at": "2026-12-29T16:12",
    "start": "2026-12-29T12:36",
    "q": "game",
-   "news": "A first full table stands: ahead of the best AI game in 6 areas, level in 16, behind in 31. The finds from your feed are in its hands."
+   "news": "A first full table stands: ahead of the best AI game in 6 areas, level in 16, behind in 31. Twitter has now been searched area by area and about ten more playable games are on its list."
   },
   {
    "where": "pc",
-   "state": "running",
+   "state": "done",
    "steps": [],
    "name": "The house made of code",
    "what": "Somebody built a family house of 18 rooms all in code, open for everybody. It is set up on your PC so that you can walk through it, and what we can learn from it is written down.",
-   "wait": "until 20:30",
    "fit": "Light, doors, drawers and a quick start for our own rooms and shops.",
-   "at": "2026-12-29T14:34",
+   "at": "2026-12-29T15:35",
    "start": "2026-12-29T14:34",
-   "q": "game"
+   "q": "game",
+   "news": "It runs on your PC: 54 to 84 pictures a second on average, in rooms and garden. You walk after one second, then the picture stands still once for 5 to 11 seconds. Its way of lighting rooms goes into tonight's work on light."
   },
   {
    "where": "pc",
