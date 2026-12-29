@@ -46,6 +46,19 @@ rig.apply(man);                                          // writes the bones of 
 
 A person is a short sheet, see `src/people.js`: step length, step width, sway, how far the arms swing, how far he leans, how fast he does things. Every sheet starts from the middle of all people measured (`src/middle.js`), so an empty sheet is already a person. The `seed` gives him his own unevenness, so ten passers-by with the same sheet still differ.
 
+What a sheet may say (1 = like anybody; a name ending in D = degrees more; leave out what does not matter):
+
+| | |
+|---|---|
+| gait | `stride`, `width`, `vigour` (how quickly he does things), `heavy`, `uneven` |
+| legs | `kneeD`, `kneeSoft`, `flat` (lower in the hips), `toeD`, `landD` (toes at landing), `legTurn` |
+| trunk | `tilt` (hips), `chestD`, `lean`, `sway`, `list` (to one side), `round` (back), `beat: { pYaw, pRol, cYaw, cRol, hYaw, … }` (how much hips, chest and head go with the stride) |
+| arms | `armSwing`, `elbowSwing`, `elbowD`, `armD`, `armOutD`, `armTwD`, `palmD`, `wristD`, `fist` |
+| head | `headDown`, `neckD`, `looks` (how often he looks about), `lookDown`, `turnDown` (looks at the floor in a turn), `headLead` (how far the head goes first) |
+| standing | `standWide`, `standKnee`, `hipStand`, `restless`, `armRest`, `elbowRest` |
+
+Three numbers for the feel of the game stand in `HOW` at the top of `src/walker.js`: `accNow` (how hard he sets off), `accDown` (how hard he brakes out of a run) and `turnFirst` (how far he goes while he is still turning on the spot; 1 = the legs go at once).
+
 The numbers in the formulas are averages of many measured people, and the spread between people is theirs too. No curve of any one recording is in the code. In the blind test the person in the code's film was drawn by chance from that spread (`tools/someone.mjs`), never taken from the recording beside him.
 
 ## Joining it to LEDGER
