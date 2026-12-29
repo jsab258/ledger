@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-29T17:22+01:00",
+ "updated": "2026-12-29T19:24+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -229,8 +229,8 @@
    "fit": "Runs beside the others, because it needs no game window.",
    "q": "speak",
    "start": "2026-12-28T13:10",
-   "news": "You picked: the new voices beat today's six times out of six, the real reader beat them three out of three. You: sounds too young. Ron is 58, his voice came from a man of 38. Age comes next, tomorrow evening's round is about it.",
-   "at": "2026-12-28T13:02"
+   "news": "Ron's second round is on the page: five men, older. Waits for your ear.",
+   "at": "2026-12-29T19:20"
   },
   {
    "where": "pc",
@@ -609,15 +609,15 @@
   },
   {
    "where": "main",
-   "state": "running",
+   "state": "done",
    "steps": [],
    "name": "Five movements with a list of touches",
    "what": "What made your MMA scene good: every touch is read off by eye and kept. Sitting down, getting up, carrying a box, helping somebody up, holding from behind, each made with less and with more care, side by side.",
-   "wait": "until about 19:10",
    "fit": "Shows how much care is enough. Only then the big run for the rest.",
    "q": "move",
    "start": "2026-12-29T11:09",
-   "at": "2026-12-29T11:09"
+   "at": "2026-12-29T18:41",
+   "news": "With a written list of touches the hands really hold: thighs, handle, another hand. Alone the machine misses them by 8 to 29 cm. Still wrong: hands stop with a jerk where a touch begins. Waits for your eye."
   },
   {
    "where": "main",
