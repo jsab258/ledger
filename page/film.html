@@ -6,12 +6,12 @@ window.film = async (id) => {
   const job = await (await fetch('/job/' + id)).json(), bin = new Float32Array(await (await fetch('/bin/' + id)).arrayBuffer());
   const cv = document.getElementById('c'); cv.width = job.w; cv.height = job.h; const S = stage(cv, job.w, job.h, { fov: job.fov, keep: true }), gl = S.r.getContext();
   for (const b of job.boxes || []) box(S.sc, ...b);
-  const doors = (job.doors || []).map(d => ({ a: d.a, m: doorLeaf(S.sc, d) }));
+  const doors = (job.doors || []).map(d => ({ a: d.a, p: d.p, m: doorLeaf(S.sc, d) }));
   const figs = job.figs.map(f => { if (f.second) { const root = second(f.second), rig = new Rig(root, TABLE.mixamo); S.sc.add(root); return { set(P, Q) { rig.p = [P[0], P[2]]; rig.apply({ P, Q }); root.updateMatrixWorld(true); }, bones: [{ position: { get x() { return rig.p[0]; }, get z() { return rig.p[1]; } } }], rig }; } f.body.off = Float64Array.from(f.body.off); const g = new Figure(f.body, f.build || {}, f.color || 0x9b9fa4, f.cell); S.sc.add(g.root); return g; });
   const per = 6 + figs.length * NJ * 7, n = bin.length / per, px = new Uint8Array(job.w * job.h * 4);
   for (let i = 0; i < n; i++) {
     let o = i * per; const c = bin.subarray(o, o + 6); o += 6; figs.forEach((g, k) => { g.set(bin.subarray(o, o + 3 * NJ), bin.subarray(o + 3 * NJ, o + 7 * NJ)); o += 7 * NJ; });
-    for (const d of doors) d.m.set(d.a[i]);
+    for (const d of doors) d.m.set(d.a[i], d.p ? d.p[i] : 0);
     const b0 = figs[job.lightOn || 0].bones[0].position; S.light(b0.x, b0.z, 0); S.look(...c); S.draw(); gl.readPixels(0, 0, job.w, job.h, gl.RGBA, gl.UNSIGNED_BYTE, px); await fetch('/frame/' + id, { method: 'POST', body: px });
   }
   await fetch('/end/' + id, { method: 'POST', body: '' }); S.r.dispose(); return n;

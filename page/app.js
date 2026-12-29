@@ -7,7 +7,7 @@ const $ = i => document.getElementById(i), DT = 1 / 60, clamp = (x, a, b) => Mat
 // ---- the picture --------------------------------------------------------------------------------------------
 const R = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true }); R.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.5 : 2)); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.12;
 const sc = new THREE.Scene(); sc.background = new THREE.Color(0xb9c4c8); sc.fog = new THREE.Fog(0xb9c4c8, 14, 74); sc.add(new THREE.HemisphereLight(0xdfe9ee, 0x6b655c, 1.9)); const sun = new THREE.DirectionalLight(0xffe9cc, 2.3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); { const c = sun.shadow.camera; c.left = c.bottom = -9; c.right = c.top = 9; c.near = 1; c.far = 40; } sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; sc.add(sun, sun.target);
-const W = world(sc), cam = new THREE.PerspectiveCamera(42, 1, 0.05, 220); const size = () => { R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.fov = cam.aspect < 0.8 ? 54 : 42; cam.updateProjectionMatrix(); }; addEventListener('resize', size); size();
+const W = world(sc), cam = new THREE.PerspectiveCamera(42, 1, 0.05, 220); const size = () => { R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.fov = cam.userData.fov = cam.aspect < 0.8 ? 54 : 42; cam.updateProjectionMatrix(); }; addEventListener('resize', size); size();
 // ---- who walks ----------------------------------------------------------------------------------------------
 const CAST = [...Object.entries(PEOPLE).map(([k, p]) => ({ k, name: p.name, sub: String(p.age), p })), { k: 'second', name: 'Second skeleton', sub: 'long legs and arms', p: { sheet: { fist: 0.7 }, seed: 5 } }];
 function make(c) {                                              // figure and body of one of them, made once
@@ -82,7 +82,8 @@ function look(x, y, z, dt) {
   if (mode === 'steer') { by = clamp(Math.max(need(far, eye.x, eye.z, eye.g), need(far, x1, z1, ground(x1, z1))) / 0.6, 0, 1); const d = eye.d * (1 - 0.36 * (eye.by || 0)); up = Math.min(Math.max(need(d, eye.x, eye.z, eye.g), 0.6 * need(d, x1, z1, ground(x1, z1))), 0.8); }
   eye.by = (eye.by || 0) + (by - (eye.by || 0)) * (1 - Math.exp(-dt * (by > (eye.by || 0) ? 3 : 1)));
   { const w = up > (eye.up || 0) ? 4.5 : 1.6; eye.uv = (eye.uv || 0) + ((up - (eye.up || 0)) * w * w - 2 * w * (eye.uv || 0)) * Math.min(dt, 0.05); eye.up = (eye.up || 0) + eye.uv * Math.min(dt, 0.05); }
-  const cd = eye.d * (1 - 0.36 * eye.by); cam.position.set(eye.x + dx * cd, eye.y + 0.25 + dy * cd + eye.up, eye.z + dz * cd); cam.lookAt(eye.x, eye.y + 0.12, eye.z); sun.position.set(eye.x - 7, eye.y + 13, eye.z - 6); sun.target.position.set(eye.x, eye.y - 1, eye.z);
+  const cd = eye.d * (1 - 0.36 * eye.by), wq = clamp((2.6 - eye.d) / 1.3, 0, 1) * clamp((view.dist - eye.d) / 0.8, 0, 1), fov = mix(cam.userData.fov, Math.max(cam.userData.fov, 70), wq * wq * (3 - 2 * wq)); if (Math.abs(fov - cam.fov) > 0.02) { cam.fov = fov; cam.updateProjectionMatrix(); }          // very near (a doorway, a wall behind him) it sees wider, so that he stays in the picture from head to foot
+  cam.position.set(eye.x + dx * cd, eye.y + 0.25 + dy * cd + eye.up, eye.z + dz * cd); cam.lookAt(eye.x, eye.y + 0.12, eye.z); sun.position.set(eye.x - 7, eye.y + 13, eye.z - 6); sun.target.position.set(eye.x, eye.y - 1, eye.z);
 }
 // ---- every picture ----------------------------------------------------------------------------------------------
 let last = 0, acc = 0; const inp = { vx: 0, vz: 0, face: null, hand: null, look: null };
@@ -90,9 +91,11 @@ function frame(ms) {
   requestAnimationFrame(frame); const dt = Math.min(0.1, (ms - last) / 1000 || 0); last = ms; acc += dt; view.free = Math.max(0, view.free - dt);
   if (mode === 'steer') {
     let n = 0; while (acc >= DT && n < 6) { acc -= DT; n++; t += DT; inp.face = null; inp.look = null; const v = hands(DT, inp); if (v > 0) idle = 0; else { idle += DT; if (idle > 25) auto = true; } if (auto) round.step(DT, w, inp); else if (v === 0 && Math.hypot(w.ux, w.uz) < 0.1) { const d = wrap(view.yaw - w.th); if (Math.abs(d) < 1.35 && view.free > 0) inp.look = { yaw: w.th + clamp(d, -1.1, 1.1), pitch: clamp(view.pitch * 0.5, -0.3, 0.4) }; } W.door.step(DT, w, inp); avoid(w, inp); A.P.set(B.P); A.Q.set(B.Q); w.step(DT, inp); keep(B); } if (acc > DT) acc = 0;
-    const m = blend(A, B, clamp(acc / DT, 0, 1)); me.set(m.P, m.Q); W.leaf.set(W.door.a);
+    const m = blend(A, B, clamp(acc / DT, 0, 1)); me.set(m.P, m.Q); W.leaf.set(W.door.a, W.door.press || 0);
     // the camera comes round behind him by itself, unless the player turns it
-    const u = Math.hypot(w.ux, w.uz); if (view.free <= 0 && u > 0.4) { const d = wrap(Math.atan2(w.ux, w.uz) - view.yaw); view.yaw += d * (1 - Math.exp(-dt * (auto ? 1.5 : 0.9 * Math.max(0, Math.cos(d * 0.55))))); view.pitch += (0.10 - view.pitch) * (1 - Math.exp(-dt * 0.6)); }
+    const u = Math.hypot(w.ux, w.uz); const D = W.door, at = D.state !== 'shut' && D.dir && Math.abs(D.rel(w.bx, w.bz)[0]) < 1.6, go = view.free <= 0 && u > 0.4;      // at the door the camera looks through it and holds still
+    if (view.free > 0) view.yv = 0; else { const d = wrap((at ? D.yaw + (D.dir < 0 ? Math.PI : 0) : Math.atan2(w.ux, w.uz)) - view.yaw), v = go || at ? d * (auto || at ? 1.5 : 0.9 * Math.max(0, Math.cos(d * 0.55))) : 0; view.yv = (view.yv || 0) + (v - (view.yv || 0)) * (1 - Math.exp(-dt * 4)); view.yaw += view.yv * dt; }          // it gets going softly and comes to rest softly
+    if (go) { view.pitch += (0.10 - view.pitch) * (1 - Math.exp(-dt * 0.6)); }
     look(m.P[0], m.P[1] + 0.06, m.P[2], dt);
   } else {
     const o = WALKS[clip], n = o.n; acc = 0; if (hold > 0) { hold -= dt; if (hold <= 0) kt = 0; } else { kt += dt * 60; if (kt > n - 1) { kt = n - 1; hold = 0.6; } } const i = Math.min(n - 1, kt | 0), f = (real ? o.F : o.code), a = f[i], b = f[Math.min(n - 1, i + 1)], P = NJ * 3; A.P.set(a.subarray(0, P)); A.Q.set(a.subarray(P)); B.P.set(b.subarray(0, P)); B.Q.set(b.subarray(P)); const m = blend(A, B, kt - i); for (let j = 0; j < NJ; j++) { m.P[3 * j] += o.ox; m.P[3 * j + 2] += o.oz; } o.fig.set(m.P, m.Q); const s = o.F[i]; look(s[0] + o.ox, 1.0, s[2] + o.oz, dt);

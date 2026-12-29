@@ -864,7 +864,7 @@ export class Walker {
   /** a hand goes to a thing: how far it has got (0 hanging .. 1 there), and the shoulder that goes with it */
   grasp(dt, t) {
     const G = this.gr || (this.gr = [{ k: 0, v: 0, x: 0, y: 0, z: 0, on: false }, { k: 0, v: 0, x: 0, y: 0, z: 0, on: false }]); this.reachT = 0;
-    for (let i = 0; i < 2; i++) { const g = G[i], me = t && (t.side > 0 ? 0 : 1) === i; if (me) { g.x = t.x; g.y = t.y; g.z = t.z; } g.on = !!me; const w = me ? 8.5 : 6.5; g.v += (w * w * ((me ? 1 : 0) - g.k) - 2 * w * g.v) * dt; g.k = clamp(g.k + g.v * dt, 0, 1); this.reachT += (i ? 1 : -1) * g.k; }
+    for (let i = 0; i < 2; i++) { const g = G[i], me = t && (t.side > 0 ? 0 : 1) === i; if (me) { g.x = t.x; g.y = t.y; g.z = t.z; g.dx = t.dx; g.dz = t.dz; } g.on = !!me; const w = me ? 8.5 : 6.5; g.v += (w * w * ((me ? 1 : 0) - g.k) - 2 * w * g.v) * dt; g.k = clamp(g.k + g.v * dt, 0, 1); this.reachT += (i ? 1 : -1) * g.k; }
   }
   /** the arm bent so that the wrist lies where the hand has got to; the elbow hangs and points outwards */
   take(i, g, jc, ja, sd) {
@@ -876,6 +876,7 @@ export class Walker {
     const p = (a * a - c * c + d * d) / (2 * d), e = Math.sqrt(Math.max(a * a - p * p, 0)), Ex = x + dx * p + nx * e, Ey = y + dy * p + ny * e, Ez = z + dz * p + nz * e, Wx = x + dx * d, Wy = y + dy * d, Wz = z + dz * d;
     const lx = dy * nz - dz * ny, ly = dz * nx - dx * nz, lz = dx * ny - dy * nx; frame(Q, ja, x - Ex, y - Ey, z - Ez, lx, ly, lz); frame(Q, ja + 1, Ex - Wx, Ey - Wy, Ez - Wz, lx, ly, lz);
     const A = this.arm[i]; get(_q0, Q, ja + 1); const pr = mix(A.pr, 78 * D2R, k); ypr(_q2, -sd * pr * this.h.foreTwist, 0, 0); mul(_q1n, _q0, _q2); put(Q, ja + 1, _q1n); ypr(_q2, -sd * pr, 0, 0); mul(_q3, _q0, _q2); ypr(_q2, 0, mix(A.wn, 0.25, k), A.wt * (1 - k)); mul(_q0, _q3, _q2); put(Q, ja + 2, _q0);
+    if (g.dx != null) { const q = sm((g.k - 0.45) / 0.45), dy1 = -0.20, l1 = 1 / Math.hypot(1, dy1), ax = g.dx * l1, ay = dy1 * l1, az = g.dz * l1; if (q > 0) { frame(Q, ja + 2, -ax, -ay, -az, -sd * ax * ay, sd * (1 - ay * ay), -sd * az * ay); get(_q3, Q, ja + 2); slerp(_q0, _q0, _q3, q); put(Q, ja + 2, _q0); } }          // the palm lies on the handle from above, the fingers point at the door and close round it
     const curl = mix((sd > 0 ? 0.64 : 0.69), 1.25, sm((g.k - 0.7) / 0.3)); ypr(_q2, 0, -0.10, -sd * curl); mul(_q3, _q0, _q2); put(Q, ja + 3, _q3);
     child(P, Q, b.off, ja + 1); child(P, Q, b.off, ja + 2); child(P, Q, b.off, ja + 3); g.gap = Math.hypot(P[3 * ja + 6] - g.x, P[3 * ja + 7] - g.y, P[3 * ja + 8] - g.z);
   }
@@ -896,7 +897,7 @@ export class Walker {
     ypr(_q2, th + mix(pY, tr[0], 0.78), mix(pP, chP, 0.74) + 0.2 * bow + 0.88 * br, 0.76 * chR - 0.31 * pR + bend * (0.95 * c1 + 0.45 * s1) + this.crook[1]); put(Q, J.loin, _q2);
     for (let j = J.spine; j <= J.neck; j++) child(P, Q, off, j);
     // head: held by the eyes; a nod against the rise and fall
-    const B = this.beats, hp = this.headP + B.hPit.now + this.kick[6] + this.shv[6] + (2.6 * n[15] + 2.4 * n[16]) * (1 - 0.4 * e) * D2R, hr = 1.3 * B.hRol.now + this.shv[7] + h.headChest * (1 - 0.5 * (this.inTurn || 0)) * this.pos[5] + (h.headWag * (1 + 0.5 * idle) * n[10] + (this.glRn = (this.glRn || 0) + ((this.glR || 0) - (this.glRn || 0)) * (1 - Math.exp(-dt / 0.16))) / D2R + (s.headT ?? 0) + (this.floorR || 0) * (s.turnDown ?? 6) * (this.floor || 0) * (1 - h.floorWalk * sm((v - 0.2) / 0.5))) * D2R + 0.012 * wrap(this.headY - chY) - h.headInto * (1 - h.headIntoV * sm((v - 0.25) / 0.5)) * (this.thHead = (this.thHead || 0) + (this.thd - (this.thHead || 0)) * (1 - Math.exp(-dt / 0.12)));      // the head tilts into the turn
+    const B = this.beats, hp = this.headP + B.hPit.now + this.kick[6] + this.shv[6] + (2.6 * n[15] + 2.4 * n[16]) * (1 - 0.4 * e) * D2R, hr = 1.3 * B.hRol.now + this.shv[7] + h.headChest * (1 - 0.5 * (this.inTurn || 0)) * this.pos[5] + (s.headTilt ?? 1) * (h.headWag * (1 + 0.5 * idle) * n[10] + (this.glRn = (this.glRn || 0) + ((this.glR || 0) - (this.glRn || 0)) * (1 - Math.exp(-dt / 0.16))) / D2R + (this.floorR || 0) * (s.turnDown ?? 6) * (this.floor || 0) * (1 - h.floorWalk * sm((v - 0.2) / 0.5))) * D2R + (s.headT ?? 0) * D2R + 0.012 * wrap(this.headY - chY) - h.headInto * (1 - h.headIntoV * sm((v - 0.25) / 0.5)) * (this.thHead = (this.thHead || 0) + (this.thd - (this.thHead || 0)) * (1 - Math.exp(-dt / 0.12)));      // the head tilts into the turn
     ypr(_q3, this.headY + B.hYaw.now + this.shv[12] + (1.0 + 0.9 * e) * D2R * n[11], hp, hr); slerp(_q2, qc, _q3, 0.32); ypr(_q0, 0, (h.neckD + (s.neckD ?? 0)) * D2R, (s.neckT ?? 0) * D2R); mul(_q1n, _q2, _q0); put(Q, J.neck, _q1n); put(Q, J.head, _q3); put(Q, J.crown, _q3);
     child(P, Q, off, J.head); child(P, Q, off, J.crown);
     // shoulders: a girdle that hangs, lifts with the breath, drops with the step
