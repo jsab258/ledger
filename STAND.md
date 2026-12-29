@@ -13,7 +13,7 @@ Blind test, official rounds (two helpers each, both must take the code for the r
 - One: 3 and 3, no. Two: 6 and 6, **passed**. Three: 7 and 2, no. Four: 5 and 5, **passed**. Five: 5 and 4, **passed**. Together 46 of 100.
 
 Hours 12.7 to 14.3
-- Every stride differs from the one before as much as people's do; glances while walking; the run's arms, rhythm and landing fitted to the three recorded runners (curves 99 % inside).
+- Every stride differs from the one before as much as people's do; glances while walking; the run's arms, rhythm and landing fitted to the three recorded runners (curves 98 % inside).
 - Hard play on the pad (ten minutes of random wishes a person): no more footprints three metres ahead, no squatting, no walking crabwise. Jerks from 5 to under 1 a minute.
 - He ran through walls and rails. Now walls bend his way as far as he looks ahead (`mind`, `hold` in `page/world.js`), no footprint lands beyond one, and a runner slows down before steps.
 
@@ -23,6 +23,7 @@ Hours 14.6 to 15.7, after two looks by fresh helpers (tables at the end of `doc/
 - Wrists of the three no longer flap more than any measured person's; heads stay level (`wrist`, `headTilt` in the sheets).
 - On steps he brings his feet together when he stops.
 - No step costs more than 0.3 thousandths any more, on steps too (it was up to 0.95 where a foot goes over an edge): lost ways are dropped at once, not a joint moves differently for it. The page lets a second man walk the round unseen at the start, so that the browser has the code ready.
+- Every joint inside the spread of people at every point of the stride, slow, ordinary and fast; the ruler now averages fifteen walks of the code instead of three.
 - Setting off from standing he takes as long as people who walk at that speed (1.0 seconds; half of his starts took 0.6).
 - The open leaf of the door is a wall (`door.solid`): he no longer walks through it sideways.
 - The camera closes in calmly while his hand is at the door and sees wider when it is near; it rises on the way down the steps.

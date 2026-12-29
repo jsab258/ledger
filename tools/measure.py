@@ -3,7 +3,7 @@ import sys, os, json, subprocess, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from ruler import *; from compare import lab
 JOINTS = dict(hip='thigh', kne='knee', ank='ankle', fpi='sole', arm='upper arm', elb='elbow', pel_yaw='pelvis turns', pel_pit='pelvis nods', pel_rol='pelvis tilts', che_yaw='chest turns', che_rol='chest tilts', trk_pit='trunk leans', hea_pit='head nods', up='up and down', side='side to side')
-def code(v, sec=40, seeds=(3, 5, 8)):
+def code(v, sec=40, seeds=(3, 5, 8, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53)):          # fifteen walks of forty seconds: with three, chance alone moves a curve by half a degree
     st = []
     for s in seeds:
         subprocess.run(['node', '-e', f"import('{H}/walk-out.mjs').then(m=>require('fs').writeFileSync('/tmp/ms.bin',Buffer.from(m.straight({v},{sec},{{seed:{s}}}).buffer)))"], check=True); P, R = load('/tmp/ms.bin'); st += [average(strides(signals(P, R), vmin=0.3))]
