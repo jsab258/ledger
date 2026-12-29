@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-29T10:37+01:00",
+ "updated": "2026-12-29T11:09+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -43,7 +43,7 @@
    "id": "move",
    "q": "Do people move and use their hands naturally?",
    "state": "half",
-   "answer": "Not yet. Best so far: your MMA scene for two bodies and the walking man for walking. Nearly all faults since are touches, so a run now makes five movements with a list of every touch. Frank gets the walking man by Thursday."
+   "answer": "Not yet. Best so far: your MMA scene for two bodies and the walking man for walking. Nearly all faults since are touches, so a run now makes five movements with a list of every touch. Frank gets the walking man next."
   },
   {
    "id": "speak",
