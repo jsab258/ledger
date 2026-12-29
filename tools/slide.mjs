@@ -1,7 +1,7 @@
 // slide.mjs [person] : does a planted foot stay where it is? Heel, ball and toe of the sole, from the moment each touches until it leaves (walker's own state, no guessing).
 // Also the least height of the foot in the air. JSON: move -> [slide cm: middle, 95 of 100 below, worst, least height cm in the air: lowest, middle]
 import { makeBody, J } from '../src/body.js'; import { Walker, rot } from '../src/walker.js'; import { MOVES } from './moves.mjs'; import { PEOPLE } from '../src/people.js';
-export function slides(who, seeds = [1, 2, 3, 4, 5, 6], names = ['slow', 'walk', 'brisk', 'jog', 'run', 'start', 'stop', 'stopRun', 'turnL', 'turnBack', 'spotL', 'spotBack', 'stand']) {
+export function slides(who, seeds = [1, 2, 3, 4, 5, 6], names = ['slow', 'walk', 'brisk', 'jog', 'run', 'start', 'startRun', 'stop', 'stopRun', 'turnL', 'turnBack', 'spotL', 'spotBack', 'stand']) {
   const p = PEOPLE[who], b = makeBody(p ? p.body : { height: 1.8 }), t3 = [0, 0, 0], out = {};
   for (const name of names) {
     const low = [], slide = []; for (const seed of seeds) {

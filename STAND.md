@@ -6,6 +6,7 @@ What stands
 - `src/people.js`: Frank, Ron, Rita, each a short sheet of numbers. A fresh helper told all three apart as grey figures, six films of six. `src/rig.js`: any other skeleton by one table of joints; `src/second.js`: an awkward one to prove it (`node tools/rigtest.mjs`).
 - `index.html` + `page/`: the page, private: https://claude.ai/artifact/CpxhRSoCCbjnxYnjgy1Mjg . He walks at once; keyboard, pad, touch; three people and the second skeleton; compare button (code or recording).
 - Chance persons for the blind test: `tools/pen.py`, `tools/person.py` throw them along the ways in which recorded people differ (`tools/crowd.json`), `tools/cast.mjs` picks the livelier 34 of 60; never taken from the recording they are shown beside.
+- `films/`: `round-hour15.mp4` (the page itself, Frank goes his whole round by himself), `door-hour15.mp4`, `three-hour15.mp4` (Rita, Ron, Frank side by side).
 - `REPORT.md`: half a page. `METHOD.md`: how he works and how he joins the game. `doc/TRIALS.md`: every trial and round with its points. `doc/MEASURE.md`: the measuring.
 
 Blind test, official rounds (two helpers each, both must take the code for the real person at least 4 times in 10)
