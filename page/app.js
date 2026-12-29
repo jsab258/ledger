@@ -1,7 +1,7 @@
 // app.js - the page: input, camera, three people, the walk round the quay, and the comparison with a recording.
 import * as THREE from 'three';
 import { makeBody, finish, NJ, J } from '../src/body.js'; import { Walker, wrap } from '../src/walker.js'; import { Figure } from '../src/scene.js'; import { PEOPLE } from '../src/people.js'; import { Rig, TABLE } from '../src/rig.js'; import { second } from '../src/second.js'; import { follow, pathOf } from '../src/follow.js';
-import { world, ground, avoid, WALLS, Round } from './world.js';
+import { world, ground, avoid, mind, hold, WALLS, Round } from './world.js';
 
 const $ = i => document.getElementById(i), DT = 1 / 60, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), mix = (a, b, t) => a + (b - a) * t, touch = matchMedia('(pointer:coarse)').matches;
 // ---- the picture --------------------------------------------------------------------------------------------
@@ -15,7 +15,7 @@ function make(c) {                                              // figure and bo
 }
 let me = null, w = null, mode = 'steer', auto = true, idle = 0, t = 0; const A = { P: new Float64Array(NJ * 3), Q: new Float64Array(NJ * 4) }, B = { P: new Float64Array(NJ * 3), Q: new Float64Array(NJ * 4) }, M = { P: new Float64Array(NJ * 3), Q: new Float64Array(NJ * 4) };
 function become(k) {
-  const c = make(CAST.find(x => x.k === k)), at = w ? [w.bx, w.bz, w.th] : [0.4, -7, 0]; if (me) me.root.visible = false; me = c; w = new Walker(c.body, c.p.sheet, { seed: c.p.seed, x: at[0], z: at[1], yaw: at[2], ground }); w.step(DT, { vx: 0, vz: 0 }); keep(A); keep(B); c.root.visible = mode === 'steer';
+  const c = make(CAST.find(x => x.k === k)), at = w ? [w.bx, w.bz, w.th] : [0.4, -7, 0]; if (me) me.root.visible = false; me = c; w = new Walker(c.body, c.p.sheet, { seed: c.p.seed, x: at[0], z: at[1], yaw: at[2], ground, mind, hold }); w.step(DT, { vx: 0, vz: 0 }); keep(A); keep(B); c.root.visible = mode === 'steer';
   for (const b of $('people').children) b.setAttribute('aria-pressed', b.dataset.k === k); 
 }
 const keep = o => { o.P.set(w.P); o.Q.set(w.Q); };
@@ -75,9 +75,13 @@ function look(x, y, z, dt) {
   // in before a wall comes between them, softly; at once only when one already does; out again slowly
   if (eye.first) eye.d = far; else { eye.d += (far - eye.d) * (1 - Math.exp(-dt * (far < eye.d ? 5.5 : 2))); if (eye.d > now + 0.25) eye.d += (now + 0.25 - eye.d) * (1 - Math.exp(-dt * 9)); } eye.first = false;
   // down the steps he would vanish behind the edge of the platform: the camera rises until it sees his shins
-  let up = 0; if (mode === 'steer') { const y0 = ground(eye.x, eye.z) + 0.25, cy = eye.y + 0.25 + dy * eye.d; for (let s = 0.4; s < eye.d; s += 0.15) up = Math.max(up, y0 + (ground(eye.x + dx * s, eye.z + dz * s) + 0.05 - y0) * eye.d / s - cy); up = Math.min(up, 1.5); }
-  eye.up = (eye.up || 0) + (up - (eye.up || 0)) * (1 - Math.exp(-dt * (up > (eye.up || 0) ? 4 : 1.5)));
-  cam.position.set(eye.x + dx * eye.d, eye.y + 0.25 + dy * eye.d + eye.up, eye.z + dz * eye.d); cam.lookAt(eye.x, eye.y + 0.12, eye.z); sun.position.set(eye.x - 7, eye.y + 13, eye.z - 6); sun.target.position.set(eye.x, eye.y - 1, eye.z);
+  // going down steps the edge behind him would hide his feet: the camera comes closer, half a second ahead of him, and rises
+  const need = (d, x, z, g) => { const cy = eye.y - eye.g + 0.25 + dy * d; let up = 0; for (let s = 0.4; s < d; s += 0.05) up = Math.max(up, 0.08 + (ground(x + dx * s, z + dz * s) - g) * d / s - cy); return up; };
+  let up = 0, by = 0; const g0 = ground(eye.x, eye.z), x1 = eye.x + eye.vx * 0.5, z1 = eye.z + eye.vz * 0.5; eye.g = eye.g === undefined ? g0 : eye.g + (g0 - eye.g) * ky;
+  if (mode === 'steer') { by = clamp(Math.max(need(far, eye.x, eye.z, eye.g), need(far, x1, z1, ground(x1, z1))) / 0.6, 0, 1); const d = eye.d * (1 - 0.36 * (eye.by || 0)); up = Math.min(Math.max(need(d, eye.x, eye.z, eye.g), 0.6 * need(d, x1, z1, ground(x1, z1))), 0.8); }
+  eye.by = (eye.by || 0) + (by - (eye.by || 0)) * (1 - Math.exp(-dt * (by > (eye.by || 0) ? 3 : 1)));
+  { const w = up > (eye.up || 0) ? 4.5 : 1.6; eye.uv = (eye.uv || 0) + ((up - (eye.up || 0)) * w * w - 2 * w * (eye.uv || 0)) * Math.min(dt, 0.05); eye.up = (eye.up || 0) + eye.uv * Math.min(dt, 0.05); }
+  const cd = eye.d * (1 - 0.36 * eye.by); cam.position.set(eye.x + dx * cd, eye.y + 0.25 + dy * cd + eye.up, eye.z + dz * cd); cam.lookAt(eye.x, eye.y + 0.12, eye.z); sun.position.set(eye.x - 7, eye.y + 13, eye.z - 6); sun.target.position.set(eye.x, eye.y - 1, eye.z);
 }
 // ---- every picture ----------------------------------------------------------------------------------------------
 let last = 0, acc = 0; const inp = { vx: 0, vz: 0, face: null, hand: null, look: null };

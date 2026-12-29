@@ -56,15 +56,29 @@ export function world(sc) {
   const d = new Door({ x: 7.55, z: 10, yaw: Math.PI / 2, y: 0.12, hinge: 1 }), leaf = doorLeaf(sc, d, 0x2f4d47); box(7.42, 7.68, 0.12, 2.19, 9.47, 9.53, mat(0x27403b)); box(7.42, 7.68, 0.12, 2.19, 10.47, 10.53, mat(0x27403b)); box(7.42, 7.68, 2.15, 2.2, 9.5, 10.5, mat(0x27403b));
   return { door: d, leaf };
 }
-/** keeps him out of the walls: takes away what of the wish leads into them, and leads him out if he is too near */
-export function avoid(w, inp, r = 0.34) {
-  const u = Math.hypot(w.ux, w.uz), px = w.bx + w.ux * 0.12, pz = w.bz + w.uz * 0.12;
+/** the walls bend a wish: W = [vx, vz, pushx, pushz]. What of the wish leads into a wall is taken away in time to brake; who is nearly in it is pushed out */
+export function mind(x, z, ux, uz, W, r = 0.34) {
+  const u2 = ux * ux + uz * uz, px = x + ux * 0.12, pz = z + uz * 0.12, reach = r + 0.05 + 0.15 * u2; W[2] = W[3] = 0;
   for (const b of WALLS) {
-    const nx = Math.max(b[0], Math.min(b[1], px)), nz = Math.max(b[2], Math.min(b[3], pz)); let dx = px - nx, dz = pz - nz, d = Math.hypot(dx, dz); const reach = r + 0.05 + 0.10 * u * u; if (d > reach) continue;
-    if (d < 1e-6) { const s = [px - b[0], b[1] - px, pz - b[2], b[3] - pz], k = s.indexOf(Math.min(...s)); dx = k === 0 ? -1 : k === 1 ? 1 : 0; dz = k === 2 ? -1 : k === 3 ? 1 : 0; d = -s[k]; } else { dx /= d; dz /= d; }
-    const into = -(inp.vx * dx + inp.vz * dz), may = Math.max(0, (d - r)) * 3.2; if (into > may) { inp.vx += dx * (into - may); inp.vz += dz * (into - may); } if (d < r) { const k = Math.min((r - d) * 5, 0.8); inp.vx += dx * k; inp.vz += dz * k; }
+    if (px < b[0] - reach || px > b[1] + reach || pz < b[2] - reach || pz > b[3] + reach) continue;
+    const nx = Math.max(b[0], Math.min(b[1], px)), nz = Math.max(b[2], Math.min(b[3], pz)); let dx = px - nx, dz = pz - nz, d = Math.hypot(dx, dz); if (d > reach) continue;
+    if (d < 1e-6) { const s = [x - b[0], b[1] - x, z - b[2], b[3] - z], k = s.indexOf(Math.min(...s)); dx = k === 0 ? -1 : k === 1 ? 1 : 0; dz = k === 2 ? -1 : k === 3 ? 1 : 0; d = -Math.max(0, s[k]); } else { dx /= d; dz /= d; }
+    const into = -(W[0] * dx + W[1] * dz), g = Math.max(0, d - r), may = Math.min(g * 3.2, Math.sqrt(8 * g)); if (into > may) { W[0] += dx * (into - may); W[1] += dz * (into - may); }
+    if (d < r) { const k = Math.min((r - d) * 5, 0.8); W[0] += dx * k; W[1] += dz * k; } if (d < r * 0.6) { W[2] += dx * (r * 0.6 - d); W[3] += dz * (r * 0.6 - d); }
   }
 }
+/** no footprint in a wall or beyond it: x, z is where the foot would go, hx, hz where the hips are; the answer lies in out */
+export function hold(x, z, hx, hz, out, m = 0.11) {
+  for (const b of WALLS) {
+    const x0 = b[0] - m, x1 = b[1] + m, z0 = b[2] - m, z1 = b[3] + m; if (Math.min(x, hx) > x1 || Math.max(x, hx) < x0 || Math.min(z, hz) > z1 || Math.max(z, hz) < z0 || hx > x0 && hx < x1 && hz > z0 && hz < z1) continue;
+    const dx = x - hx, dz = z - hz, ix = Math.abs(dx) < 1e-9 ? 1e9 : 1 / dx, iz = Math.abs(dz) < 1e-9 ? 1e9 : 1 / dz, ax = Math.min((x0 - hx) * ix, (x1 - hx) * ix), bx = Math.max((x0 - hx) * ix, (x1 - hx) * ix), az = Math.min((z0 - hz) * iz, (z1 - hz) * iz), bz = Math.max((z0 - hz) * iz, (z1 - hz) * iz), t = Math.max(ax, az);
+    if (t > Math.min(bx, bz) || t > 1 || t < 0) continue; if (ax > az) x = dx > 0 ? x0 : x1; else z = dz > 0 ? z0 : z1;
+  }
+  out[0] = x; out[1] = z;
+}
+const _w = [0, 0, 0, 0];
+/** the same for the hand on the pad: he turns along a wall instead of into it */
+export function avoid(w, inp) { _w[0] = inp.vx; _w[1] = inp.vz; mind(w.bx, w.bz, w.ux, w.uz, _w); inp.vx = _w[0]; inp.vz = _w[1]; }
 /** his round when nobody steers: [x, z, speed], or a while to stand */
 export const ROUTE = [[0.4, 1, 1.3], [1.2, 5, 1.6], [5.2, 8.6, 1.3], [6.4, 10, 0.95], [9.0, 10, 1.1], [11.2, 9.4, 1.2], { stand: 3.2 }, [11.0, 13.2, 1.3], [8.6, 14.3, 1.3], [6.0, 14.5, 1.4], [2.6, 17, 1.6], [0.3, 21.5, 1.5], [0, 24, 1.2], [0, 27.4, 1.2], { stand: 2.6 }, [0, 29.5, 1.1], [0, 33.4, 1.2], [-1.2, 36, 1.5], [-4.6, 35.4, 1.6], [-5.2, 30, 2.8], [-5.0, 16, 5.5], [-3.0, 9, 5.5], [-1.0, 2, 4.5], [0.2, -3.5, 1.5], { stand: 2.4 }];
 export class Round {
