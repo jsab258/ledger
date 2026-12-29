@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-29T19:30+01:00",
+ "updated": "2026-12-29T20:50+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -229,8 +229,8 @@
    "fit": "Runs beside the others, because it needs no game window.",
    "q": "speak",
    "start": "2026-12-28T13:10",
-   "news": "Ron's second round is on the page: five men, older. Waits for your ear.",
-   "at": "2026-12-29T19:20"
+   "news": "You picked the fifth man as Ron: the deepest voice, from three men in their fifties. Still a bit too young. Tomorrow evening he comes older and heavier, with the first tries for Haigh, Rita and Ada.",
+   "at": "2026-12-29T20:50"
   },
   {
    "where": "pc",
