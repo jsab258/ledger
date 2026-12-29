@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-29T22:47+01:00",
+ "updated": "2026-12-30T00:22+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -93,6 +93,10 @@
    "at": "2026-12-30T19:00",
    "what": "The first three of twenty movements, on dressed people",
    "you": true
+  },
+  {
+   "at": "2026-12-30T19:28",
+   "what": "One page on the five games, without spoilers"
   },
   {
    "at": "2026-12-31T04:00",
@@ -227,13 +231,39 @@
    "where": "pc",
    "state": "running",
    "steps": [],
+   "name": "Five games, one question each",
+   "what": "GTA VI after five weeks, The Last of Us Part II, Fable, Baldur’s Gate 3, Persona 5: what holds people, and what comes back.",
+   "wait": "until Wednesday 19:00",
+   "fit": "Before Sunday: it says what the test with two evenings must show.",
+   "q": "game",
+   "start": "2026-12-30T00:16",
+   "at": "2026-12-30T00:16",
+   "news": "Our research of November was checked first: good and still right. All its 78 rules stand in the design, hardly one can be tried in the game yet, because it ends after one evening."
+  },
+  {
+   "where": "pc",
+   "state": "running",
+   "steps": [],
+   "name": "Clearing up your PC",
+   "what": "Asks for every folder of ours who needs it. The rest goes. Nothing of yours is touched.",
+   "wait": "until Wednesday 06:30",
+   "fit": "So that there is room for the jobs of the week.",
+   "q": "speed",
+   "start": "2026-12-30T00:03",
+   "at": "2026-12-30T00:03",
+   "news": "Our folder holds 140 GB, the goal is under 90. Before and after stand in the morning summary."
+  },
+  {
+   "where": "pc",
+   "state": "done",
+   "steps": [],
    "name": "Test runs, so that nothing breaks",
    "what": "Kept drives and views that every change is held against, so that nothing old breaks unseen.",
-   "wait": "until 18:00 it needs the PC alone",
    "fit": "First: everything after it is held against these runs.",
    "q": "speed",
    "start": "2026-12-28T13:10",
-   "at": "2026-12-28T13:02"
+   "at": "2026-12-29T12:38",
+   "news": "Finished on Tuesday. Every change is now held against the same kept drives and views."
   },
   {
    "where": "pc",
@@ -245,7 +275,7 @@
    "fit": "Runs beside the others, because it needs no game window.",
    "q": "speak",
    "start": "2026-12-28T13:10",
-   "news": "You picked the fifth man as Ron: the deepest voice, from three men in their fifties. Still a bit too young. Tomorrow evening he comes older and heavier, with the first tries for Haigh, Rita and Ada.",
+   "news": "You picked the fifth man as Ron: the deepest voice, from three men in their fifties. Still a bit too young. Wednesday evening he comes older and heavier, with the first tries for Haigh, Rita and Ada.",
    "at": "2026-12-29T20:50"
   },
   {
@@ -324,7 +354,7 @@
    "steps": [],
    "name": "Walking, running, doors",
    "what": "Frank starts, walks, runs, turns, stops and goes through doors like a real man.",
-   "wait": "until Thursday evening, by turns with the hands",
+   "wait": "until Thursday evening",
    "fit": "Before the guns, so that Frank with a gun is made only once.",
    "q": "move",
    "start": "2026-12-29T07:00",
@@ -333,25 +363,29 @@
   },
   {
    "where": "pc",
-   "state": "waiting",
+   "state": "running",
    "steps": [],
    "name": "Small things made from pictures",
    "what": "A picture goes in, an object for the game comes out.",
-   "wait": "through the night",
+   "wait": "until 03:00",
    "fit": "Before Mickey's office, which can use them.",
    "q": "places",
-   "start": "2026-12-29T23:00"
+   "start": "2026-12-29T23:00",
+   "at": "2026-12-29T23:00",
+   "news": "A dustbin, a fish box and a telephone: made from a picture, against the same three built by hand."
   },
   {
    "where": "pc",
-   "state": "waiting",
+   "state": "running",
    "steps": [],
    "name": "Light two ways, and the ground",
    "what": "The same street lit in two ways, looks first. And cobbles, asphalt and pavement where dirt and rain water gather in the joints, as in life.",
-   "wait": "through the night, after the small things",
+   "wait": "until Wednesday 07:00",
    "fit": "Before Mickey's office, which takes the better light.",
    "q": "places",
-   "start": "2026-12-29T23:00"
+   "start": "2026-12-29T23:00",
+   "at": "2026-12-29T23:59",
+   "news": "Started an hour late: two of our own limits held it, you lifted them at 23:58. The graphics card is its own from 03:00."
   },
   {
    "where": "pc",
@@ -648,14 +682,16 @@
   },
   {
    "where": "pc",
-   "state": "waiting",
+   "state": "running",
    "steps": [],
    "name": "Twenty everyday movements",
    "what": "The first twenty for the evening, made with lists of touches on the game's own dressed people: smoking at the rail, handing something over, carrying a box, tea, the newspaper, sweeping, two who talk, a door, a car.",
    "fit": "Makes the street live. First three are shown to you, then the rest.",
    "q": "move",
    "start": "2026-12-29T23:05",
-   "wait": "Begins tonight, 23:05"
+   "wait": "until Thursday 18:00",
+   "at": "2026-12-29T23:05",
+   "news": "It works on the first three: leaning at the rail and smoking, handing something over, lifting a box. You see them on Wednesday, about 19:00."
   },
   {
    "where": "main",
