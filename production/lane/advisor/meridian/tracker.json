@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-29T07:10+01:00",
+ "updated": "2026-12-29T07:51+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
  "road": [
@@ -61,7 +61,7 @@
    "id": "speed",
    "q": "Is it fast enough on your PC without Unreal?",
    "state": "half",
-   "answer": "On paper probably yes. The test with sixty people in the rain runs on Monday night."
+   "answer": "Not yet today, but it is in reach. Dusk in rain with twenty people near you: 45 to 51 pictures a second now, 58 to 60 with two changes measured last night. They still have to go into the game."
   },
   {
    "id": "game",
@@ -250,10 +250,10 @@
    "name": "Clothes that no longer shake",
    "what": "Your verdict: the best so far, but they shake. First films of real clothes are measured, then ours the same way; then the shaking, the weight and the wear are mended.",
    "fit": "After the man's clothes and the stress test.",
-   "wait": "until Monday noon, then on from 18:00",
+   "wait": "until about 09:00",
    "q": "clothes",
    "at": "2026-12-28T02:00",
-   "news": "The cause is found: the man had no ankles, so every step jolted his whole body and the jacket with it. New walk and a wider jacket are being made."
+   "news": "The seventh jacket trembles no more than real cloth in all eight views measured on Tuesday morning. Fresh viewers look at it now, then it comes to you."
   },
   {
    "where": "pc",
@@ -261,11 +261,12 @@
    "steps": [],
    "name": "Stress test with sixty people",
    "what": "The whole quarter with sixty people for an hour, by day and in rain. Also: how fast the man of code from X runs on your card.",
-   "wait": "prepares now, measures from 23:00 through the night",
+   "wait": "until about 08:30, one last test: the first start",
    "fit": "Its numbers say how fine people, clothes and rooms may be.",
    "q": "speed",
    "start": "2026-12-28T23:00",
-   "at": "2026-12-28T13:02"
+   "at": "2026-12-28T13:02",
+   "news": "Dusk in rain with twenty people near: 45 to 51 pictures a second today, 58 to 60 with two changes that are measured and not yet in the game. Nothing grows in an hour. Open: about five late pictures a minute."
   },
   {
    "where": "main",
@@ -276,7 +277,7 @@
    "q": "move",
    "start": "2026-12-28T13:20",
    "at": "2026-12-29T05:05",
-   "news": "Finished at about 05:05. The report comes with the morning summary."
+   "news": "Finished at 05:01. He walks, turns, runs, climbs steps and opens a door, all by formulas. For you to steer: page Walking man. Known: standing about, the brisk walk and the run still give him away."
   },
   {
    "where": "main",
@@ -649,11 +650,12 @@
    "steps": [],
    "name": "What other AI games do better",
    "what": "The 350 games of gamehunt.lol: read tonight, the best twelve played tomorrow morning beside our evening.",
-   "wait": "until Tuesday noon",
+   "wait": "until 12:30",
    "fit": "At most five things worth taking, for Tuesday evening.",
    "q": "game",
    "start": "2026-12-28T21:16",
-   "at": "2026-12-28T21:16"
+   "at": "2026-12-28T21:16",
+   "news": "Twelve games are being played today. At most five things worth taking come at 19:28."
   },
   {
    "where": "pc",
@@ -661,11 +663,12 @@
    "steps": [],
    "name": "Double files joined",
    "what": "About 33 GB lie two to five times in the folder. One copy each; nothing is deleted.",
-   "wait": "until about 08:00",
+   "wait": "until about 08:30",
    "fit": "So that the folder comes under 110 GB.",
    "q": "game",
    "start": "2026-12-29T07:05",
-   "at": "2026-12-29T07:05"
+   "at": "2026-12-29T07:05",
+   "news": "16 GB of double files joined. The last check is whether the games still start."
   },
   {
    "where": "later",
