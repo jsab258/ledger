@@ -134,6 +134,93 @@
    "Frank wants to know who would look after {to.his} house if {to.he} were laid up."
   ]
  },
+ "about": {
+   "S01": "the week's money and the rent",
+   "S02": "an envelope that has to go to the landing by night",
+   "S03": "the envelope",
+   "ASK2": "another envelope for the landing",
+   "ASK3": "a third envelope for the landing",
+   "ASK4": "a fourth envelope for the landing",
+   "ASK4b": "one more envelope for the landing",
+   "S04": "half a line in the day book that cannot be carried forward",
+   "S05": "Mickey's debt book, and who still owes in it",
+   "S06": "who may stand on his rank",
+   "S07": "nothing more than a cup of tea, as Mickey had it on Thursdays",
+   "S08": "a fare by night, to where the warehouse burned",
+   "S10": "the week's figures, and what this firm is to be",
+   "S11": "the landing by night, and who is to have it",
+   "S12": "a first driving lesson",
+   "S12b": "a driving lesson in the yard",
+   "S13": "somebody who is out of work and could drive for him",
+   "S14": "car two, which does not answer",
+   "F2": "a van with a price on it",
+   "S15": "a car that stands across the ferry rank",
+   "S16": "the road to the dock gate, and what it is to cost",
+   "S17": "a letter about the licence",
+   "S18": "the inner office, which has been locked since the funeral",
+   "S19": "money on the counter that no fare explains",
+   "S19b": "Mickey, and the nine years before",
+   "S20": "driving two hundred packers to their shift",
+   "F3": "his yard gate, and what stands across it",
+   "S21": "who may take the packers through the dock gate",
+   "S21b": "a sum that was counted at his office",
+   "S22": "a load that comes in on Saturday",
+   "S23": "the night of the rockets",
+   "S24": "what comes in on the last boat",
+   "F4": "an old man who has to get to the Infirmary",
+   "S25": "what he is paid from now on",
+   "S26": "the two minutes on Sunday, and who stands where",
+   "S26b": "who took the landing",
+   "S27": "what the three firms mean to do to his men this week",
+   "S28": "the landing, and his man there",
+   "S29": "the cold store, and who has the key",
+   "S30": "the morning call at the dock pen",
+   "S31": "supper, for two",
+   "S32": "what lies in the drawer",
+   "S33": "a driving lesson",
+   "S34": "whose name stands on the top line of the board",
+   "S34b": "who talks about what is said at the counter",
+   "S35": "a warrant that has been sworn",
+   "S39": "the drivers' pay, which they want daily",
+   "S40": "a room in which all three heads would sit",
+   "S43": "a lorry on the north road",
+   "S45": "a meal that is kept hot for him",
+   "S45b": "an offer: forty a week, and his own half",
+   "S46": "the table, at which each wants to hear what he holds",
+   "S47": "a letter from the Custom House",
+   "S48": "the firm's books, and one line in them",
+   "S49": "who would keep the cars going without him",
+   "S53": "what he could tell, and what he would get for it",
+   "S56": "car two, which does not answer",
+   "S57": "car two, at the top of the ferry brow",
+   "S58": "the firm's books, at the end of the week",
+   "S59": "a full board",
+   "S60": "car two, for one more evening",
+   "F7": "the funeral of the old man from the landing",
+   "J01": "a job at night: a clock on a back shelf",
+   "J02": "a job at night: a tray of medals in a window",
+   "J03": "standing at a door on show night, for pay",
+   "J04": "standing at a door when the rent man comes",
+   "J05": "finding out where somebody takes her letters",
+   "J06": "what lorries go through the dock gate at night, for pay",
+   "J07": "a job at night: tobacco under seal",
+   "J08": "the hours at which lorries stand loaded, for a price",
+   "J09": "an officer who never reports anything",
+   "J10": "an account at the Harbour Board",
+   "J11": "the other firm's cars on the north rank",
+   "J12": "a back room, and a till that nobody counts",
+   "big": "something by night that might be worth his while",
+   "firm": "how far he means to go with his firm"
+ },
+ "instead": {
+  "{who} has stood across from the rank all morning.": "{who} has stood across from the rank all morning, to see what Frank does and who comes to him."
+ },
+ "law": {
+  "nobody": "Frank reads what the police have on him. Nobody has signed anything."
+ },
+ "rent": {
+  "part": "{who} gives the agent what is in the tin, {pence:gbp}. {short:gbp} of the rent is still owed, and Frank is not there to put it in."
+ },
  "paid": {
   "lure": "What {who} has been given money to say is this: a van with a bad lock will stand behind {place:pl} {hour:when}, with tobacco in it for a hundred and forty pounds, and nobody by it.",
   "told": "{who} has a second thing to say: what {who.he} told Frank about the van behind {place:pl}, {who.he} was paid for, and it was {from:nm} who paid."
@@ -146,6 +233,10 @@
  "deeds": {
   "held": {
    "noun": "the locking up of {on}"
+  },
+  "envelope": {
+   "noun": "the envelope that was carried to the landing",
+   "did": "{by} carried an envelope to the landing by night, and was paid for it"
   }
  }
 }

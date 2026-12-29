@@ -14,7 +14,8 @@ const LIES = {
   'set for an hour and nothing came': (W) => { const p = someone(W); promise(W, { at: W.now + 600, what: 'plant', who: p, run: 'people.nothing', from: base.b[0] }); W.agenda = W.agenda.filter((e) => e.run !== 'people.nothing'); },
   'no cause': (W) => { note(W, { ...base, who: me, b: [] }); },
   'a cause that is nowhere': (W) => { note(W, { ...base, who: me, b: ['12.nothing.nobody.'] }); },
-  'a gap in his hours': (W) => { W.me.segs.push({ a: W.me.until + 20, b: W.me.until + 40, at: W.me.segs.at(-1).at ?? W.me.segs.at(-1).to, why: 'x' }); set(W, 'until', W.me.until + 40); },
+  // in hours that have gone by: those still to come may be cut away again
+  'a gap in his hours': (W) => { const s = W.me.segs, i = s.findLastIndex((z) => z.b <= W.now && z.b - z.a > 8); s[i].b -= 4; },
   // the critic's: he put these in, and the program of that day let them pass
   'feels what nothing brought him': (W) => { const e = W.log.find((x) => x.k === 'deed.done')?.id ?? W.log[3].id; for (const p of D.ids) if (p !== me) like(W, p, -0.6, e, true); },
   'afraid of him for nothing': (W) => { for (const p of D.ids) if (p !== me) scare(W, D, p, 0.8); },

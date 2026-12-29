@@ -1,6 +1,6 @@
 {
  "n": {
-  "alone": 290, "named": 290,
+  "alone": 290, "named": 290, "waits": 0.62, "visit": 0.65,
   "night": 200,
   "early": 170,
   "evening": [
@@ -44,6 +44,9 @@
   }
  },
  "words": {
+  "visit": [
+   "{who} has something to ask him, now that he is here.", "{who} would have come to him with it anyway.", "{who} lets him sit down first.", "{who} has been turning something over since yesterday.", "They have talked for a while when {who} comes out with it."
+  ],
   "own": [
    "{who} is standing at {who.his} own door, and has been waiting for him.",
    "{who} opens the door to him, and does not let him go again at once.", "{who} has seen him from the window, and is at the door before he can knock."

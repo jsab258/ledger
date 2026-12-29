@@ -43,6 +43,8 @@ export const early = (W) => { const l = W.me.segs; while (l.length > 1 && l.at(-
 // he stands waiting, and the wait may last until that minute and no longer; what was laid out behind it falls away
 export const until = (W, m) => { const l = W.me.segs; while (l.length > 1 && l.at(-1).a > W.now) l.pop(); const z = l.at(-1); if (!z.at) return; if (z.b > m) z.b = Math.max(W.now, m); W.me.until = z.b; clearSteps(W); if (!W.me.nocar) W.me.carAt = z.at; arrive(W); };
 // whoever stops him on his way makes the way longer by that much
+// he stays where he stands: a way that was still before him is not gone
+export const halt = (W) => { const s = W.me.segs; while (s.length > 1 && s.at(-1).a > W.now) s.pop(); W.me.steps = []; W.me.plan = null; W.me.until = s.at(-1).b; cut(W); };
 export const longer = (W, mins) => { const z = W.me.segs.at(-1); if (z.at || z.a > W.now || z.b < W.now) return false; z.b += Math.round(mins); W.me.until = z.b; arrive(W); return true; };
 export const back = (W, place) => { const z = W.me.segs.at(-1); z.b = W.now; z.to = place; W.me.until = W.now; arrive(W); if (!W.me.nocar) W.me.carAt = place; };
 export const set = (W, k, v) => { W.me[k] = v; };

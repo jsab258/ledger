@@ -34,7 +34,7 @@ function feels(W, D, z) { const s = streets(D)[z], S = W.street2, l = s.all.filt
 const moodOf = (D, q) => { const N = D.moods.n; return q.e >= N.empty ? 'empty' : q.f >= N.afraid ? 'afraid' : q.r <= N.against ? 'against' : q.k >= N.knows ? 'knows' : q.r >= N.open ? 'open' : q.r < N.cold ? 'cold' : 'civil'; };
 // what a mood stands on: the deeds most of them know, or the last things that moved somebody there
 function why(W, D, z, m) {
-  const l = streets(D)[z].all, bad = m !== 'open' && m !== 'civil'; if (bad) { const c = {}; for (const p of l) for (const h of knows(W, D, p)) c[h.d] = (c[h.d] ?? 0) + 1; const t = Object.keys(c).sort((a, b) => c[b] - c[a] || W.deeds[b].m - W.deeds[a].m || (a < b ? -1 : 1)).slice(0, 2); if (t.length) return { d: t[0], b: t.map((d) => W.deeds[d].e) }; }
+  const l = streets(D)[z].all, bad = m !== 'open' && m !== 'civil'; if (bad) { const c = {}; for (const p of l) for (const h of knows(W, D, p)) c[h.d] = (c[h.d] ?? 0) + 1; const t = Object.keys(c).sort((a, b) => c[b] - c[a] || W.deeds[b].m - W.deeds[a].m || (a < b ? -1 : 1)).slice(0, 2); if (t.length) return { d: t[0], b: t.map((d) => W.deeds[d].e), p: [...new Set(t.flatMap((d) => [W.deeds[d].by, W.deeds[d].on]).filter((p) => D.people[p] && p !== me0(D)))] }; }
   const k = l.flatMap((p) => (W.close[p] ?? []).filter((c) => (bad ? c[1] < 0 : c[1] > 0) && W.index[c[2]] !== undefined).map((c) => [c[0], c[2], p])).sort((a, b) => b[0] - a[0] || (a[1] < b[1] ? -1 : 1)).slice(0, 3); return { d: null, b: k.length ? k.map((c) => c[1]) : ['row:number:regard'], p: [...new Set(k.map((c) => c[2]))] };
 }
 export function start(W, D) { if (!on(W, 'answers')) return; const N = D.moods.n; W.street2 = { mood: Object.fromEntries(Object.keys(streets(D)).map((z) => [z, 'civil'])), next: {}, turned: {}, known: {}, shut: {}, gone: [], left: -9 * DAY, word: {}, list: 0, custom: 1, scene: null, used: {}, met: {}, at: Math.round((N.from[0] + N.from[1] * chance(W, 'moods|first')) * DAY) }; }
@@ -89,6 +89,8 @@ export const WIRE = {
   // a share is worth what its street is worth
   // a shop that ends for another reason (the calendar, a story) is as shut as one whose keeper has left; the street does not hold it against him
   shopEnds: (W, D, at, e) => { const S = W.street2; if (!S || !at || S.shut[at]) return; S.shut[at] = { m: W.now, e, p: null }; Hold.dropRound(W, at); elsewhere(W, D, at, e); use(W, 'moods.ends'); },
+  // where they know what he does they look at him twice, and at whoever looks like him
+  knownThere: (W, D, at) => { const S = W.street2, h = S && D.moods.heed[S.mood[D.place[at]?.zone]]; if (h) use(W, 'moods.heed'); return h || 1; },
   custom: (W) => W.street2?.custom ?? 1, shopWorth: (W, D, at) => { const S = W.street2; return !S ? 1 : S.shut[at] ? 0 : D.moods.worth[S.mood[D.place[at]?.zone]] ?? 1; }, moodDoes: (W, D, t, e, what, ...x) => DOES[what](W, D, t, e, ...x),
   moodAsked: (W, D, t) => { const S = W.street2, N = D.moods.n; S.used[t.row] = W.now; S.met[t.p] = W.now; S.at = Math.round(W.now + (N.every[0] + N.every[1] * chance(W, `moods|${t.id}`)) * DAY); use(W, 'moods.comes'); },
 };
