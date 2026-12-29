@@ -729,3 +729,11 @@ Blueprint: 5, 1, in lane-2026-11, production/lane/blueprint.
 
 Says that clothes3 is ended, needs no answer and sweeps its folder before tonight's jobs; nothing of its own. ledger-work stood at 134 GB at 18:16, over 140 no job starts.
 Blueprint: 5, 1, in lane-2026-11, production/lane/blueprint.
+
+## room5 (job 65, 29 December, 20:45)
+
+1. Inside ledger-work the jobs sweep themselves (the owner: "Cleanup is crucial"; "should be managed by the sessions"); outside it nothing goes without his yes by name. Everything here lies inside.
+2. post-42 told clothes3 to sweep; that session is offline, so nothing happened. C: fell from 81 to 69 GB between 19:28 and 20:36: say in REPORT.md what grew.
+3. old\ is the broom's (gone by itself after 48 hours): do not touch it, write only into old\DELETED.md.
+4. movement, livevoice and drape1 are at work: not their folders.
+Blueprint: 9 (machinery), in lane-2026-11, production/lane/blueprint.

@@ -1,0 +1,15 @@
+model: claude-sonnet-5-6
+effort: medium
+
+Make room inside ledger-work before tonight's two big jobs (23:00 trellis, 03:00 light2). PRICE: 0.2 points, no helper, end before 22:40. ledger-work stood at 136 GB at 19:36; over 140 no job starts. Goal: under 122. From 21:00 to 23:00 the PC is the owner's: no window, no graphics card, one thread, low priority. Nobody answers; you decide only downwards: where something is not as described here, leave it and write it down.
+
+Read block "room5" in ..\SOLVED.md and ..\HOUSE-RULES.md first. Only the folders named below. Never open a folder named keys. Never through a link or junction: list them first; a link itself stays. His recordings (marks, played, any night_*.jsonl or pad_last20min.jsonl), saved games and the folders ready and driving\builds\played-22-dec are never touched, wherever they lie. Nothing outside ledger-work.
+
+1. ..\clothes3, 11.4 GB. The job is finished and its session is offline. STAYS: everything PLAY.bat, PLAY-7.bat and serve.py need (read them, follow every path), FILM.mp4, REPORT.md, REAL.md, NOTES.md, src, tools, new, pictures, the newest computed cloth of every movement (NOTES.md names the runs), and whatever another job reads from here: search drape1, mend5, light2 and game for the word clothes3 before you decide. GOES: trials, frames, judge clips, older cloth, test browsers, caches (work\chrome, work\numba and the like), env only if NOTES.md or tools says how it is made again.
+2. ..\evening, 11 GB. Finished on 26 December. The same way: what the newest evening build, mend4, mend5 or game reads stays, its report and notes stay; trials, frames, test browsers, packages and builds that a later one replaced go.
+3. ..\bar\films, ..\bar\blind and ..\house1\house\build: only what BAR.md, BAR.csv, REPORT.md and HOUSE.bat do not need.
+
+BEFORE each deletion write the list with sizes into your folder; AFTER it measure again. Then start clothes3's PLAY.bat page without a window (serve.py, headless, no card) and see that it loads without an error; the same for house1 only if you touched it.
+Everything into ..\old\DELETED.md: what, GB, why ("room for the night, 29 December, advisor"), how to get it back or that it is gone for good.
+
+REPORT.md, five lines, plain words: what went, what stayed and why, how big ledger-work is now, how much is free on C:, and what grew most since noon. No settings, no scheduled tasks, no installs. If a safety check refuses something, do not go round it: write it down and go on with the next.
