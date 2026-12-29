@@ -747,5 +747,6 @@ Blueprint: 9 (machinery), in lane-2026-11, production/lane/blueprint.
 5. The body of the run is MHR (Meta, Apache 2.0); the game's people are MetaHuman bodies dressed by game\ and clothes3. The program fits other bodies (shapes5.py; heavy man and woman kept every touch); the game's skeleton is the first thing to prove, on ONE movement, in the first two hours. If it does not hold: STAND.md, what stops it, and the shortest other way.
 6. Walking, turning, starting and the seams into and out of a movement belong to job "movement" (..\movement\NOTES.md); do not build them again. Yours begin and end in quiet standing, so that it can join them.
 7. Best single idea of the comparison with other AI games (bar, 29 December): people who stand about each do something of their own. That is why the standing ones come before the fights.
+9. Added 29 December, 22:15: the owner adds GTA V and VI to the measure (VI from public footage of ordinary play only, no story scenes).
 8. The film session of the owner's still stands open: what is missing in code.txt (a model, a file) name exactly in ASK.txt, the advisor fetches it.
 Blueprint: 5.2, 1.6, 2.14, in lane-2026-11, production/lane/blueprint.
