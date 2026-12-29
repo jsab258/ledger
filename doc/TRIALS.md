@@ -91,3 +91,19 @@ Ten pairs, told which film is which, asked for what still gives the code away. N
 
 Done about it (hours 11 to 11.2): all five, see STAND.md; the forearm that swings out sideways in one bend was looked at and is an ordinary swing.
 
+
+## ROUND TWO (official), films of hour 11.2, answers at hours 11.6 and 11.7
+
+Ten new pairs each (draws 433 and 434), two fresh helpers, told nothing, another chance person of ours in every pair. Code taken for the real person: helper one **6 of 10** (a walk round a bend, a stop out of a run, two ordinary walks, a stroll, a half turn on the spot), helper two **6 of 10** (two brisk and ordinary walks, a run, a turn on the spot, a stroll, a stop out of a run). **Passed: four each were needed.**
+
+What must be said with it
+- Helper two wrote "A" ten times, "not intended". Six of the ten real ones lay under B. The reasons given are different from pair to pair, but a row of ten A is little better than a coin.
+- One point of helper one (16_15) came from a fault of the recording's film: a hand that sinks into the hip of our grey figure. Both films of a pair have the same figure; the recorded person was slimmer.
+- How sure they were: helper one 54 to 87 %, helper two 51 to 92 %.
+
+What gave the code away, in helper two's words
+- "a foot leaving the floor at the first step or just after a turn: the leg jumps into a new pose in 4-5 pictures while hips, trunk, arms and head do not react, and then hangs almost still" (three pairs, 84 to 92 % sure)
+- a foot that turns round while it hovers flat over the floor
+- helper one: head and shoulders damped, wrist held at one angle
+
+Done about it (hours 11.7 to 11.8): the knee was measured around the top of its bend at eight speeds against people. Ours stayed straight too long and then folded: 33 degrees in a tenth of a second at a stroll, people 22. Now 23, and within two or three degrees of people's curve at every speed. In small steps the toes hang down by 20 degrees as people's do, no longer flat. Wrists are as loose as people's when the arms swing far. The runner leans and his chest moves as much as the recorded runners'.
