@@ -4,7 +4,7 @@ import { DAY, dayOf, minOf, hhmm, NAMES } from '../rules/time.js';
 import { gbp } from '../rules/purse.js';
 import { stands } from '../rules/bonds.js';
 import { band, bindsOver } from '../rules/court.js';
-import { before_him, line, foeRow, tale, inWords } from '../tell.mjs';
+import { before_him, line, foeRow, lureOf, tale, inWords } from '../tell.mjs';
 import { where, asleep } from '../rules/people.js';
 import { rowOf } from '../rules/threads.js';
 import { loadNight } from '../rules/heads.js';
@@ -54,7 +54,7 @@ export function say(W, D, t, ask, S = {}) {
     case 'sign': n.sign_line = e0 ? line(e0, t, W, D) : ''; break;
     case 'hisman': n.man = t.plain(a.p); n.man_him = him(a.p); break;
     case 'foe': { n.plan_words = e0 ? line(e0, t, W, D) : ''; n.stake_words = /means to have/.test(n.plan_words) ? '' : P?.whole ? cap(f('{head:nm} means to have {stake~stake}, {hour:dh}.')) : P ? cap(f(X.foe.sign[P.id])) + '.' : ''; const r = P && D.plans.plans.find((z) => z.id === P.id); ex = (o) => ({ p: o.a?.p ? t.plain(o.a.p) : '', ready_words: { rank: 'have three cars stand there before the others come', friend: `have ${P?.man ? t.plain(P.man) : 'the other'} come to the office before the hour, and stay`, shop: 'have the shop shut on that day, and pay for the takings', debt: 'pay what he owes before the day', paper: 'pay the weeks he owes before the day' }[P?.id] ?? 'make ready for it', ready_cost: r?.owes ? 'what is owed' : r?.ready_cost ? gbp(r.ready_cost) : 'costs nothing' }); break; }
-    case 'foelure': n.lure_words = cap(t.fill({ ...E(), who: P?.man }, foeRow(D, { n: { plan: P?.id } })?.lure ?? '')); break;
+    case 'foelure': n.lure_words = cap(t.fill({ ...E(), who: P?.man }, P ? lureOf(W, D, { who: P.man, m: W.now, n: { plan: P.id } }) : '')); break;
     case 'foeface': n.face_words = P ? f(D.plans.faces[P.k]) : ''; ex = (o) => ({ trade: o.a?.d }); break;
     case 'foeword': n.man_words = P?.id === 'man' ? f('{firm~firms} have offered {who} more money to drive or work for them, from {hour:dh}. Frank has come to talk to {who.him} about it.') : P?.id === 'witness' ? f('{firm~firms} have paid {who} to go to the police with {about:deed}. Frank has come to talk to {who.him}.') : f('{firm~firms} have told {who} that it was Frank who did {about:deed}. Frank has come to talk to {who.him}.'); ex = (o) => ({ pence: o.a?.pence }); break;
     case 'foeblow': { const r = P && D.plans.plans.find((z) => z.id === P.id); n.blow_words = r?.blow ? cap(f(r.blow)) : 'They have come.'; ex = (o) => ({ trade: o.a?.d, n_them: (a.l ?? []).length, n_his: o.a?.men?.length ? o.a.men.map((p) => t.plain(p)).join(' and ') : 'nobody' }); break; }

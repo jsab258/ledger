@@ -22,7 +22,8 @@ A fresh helper, told only to break the town, had a frozen copy with everything o
 | 15 | It repeats itself, and the honest Frank is lonelier than claimed | mended for the most part: twenty new small scenes, two or three more forms for the thirty sentences that come most often, a refused thing is not offered again for a week, and somebody he knows gets into the cab when he has only had strangers for hours. The radio's "asks for him at" is as it was |
 
 It suspected two things more: a wrong "this goes back to" on the page of the debt book (had been mended already), and that some mixtures of
-switches speak of the bench although the bench is off (see STAND.md).
+switches speak of the bench although the bench is off. Looked into over all 31 mixtures: what is spoken of there is the first round's own court on
+a Thursday, which stays when the new one is off.
 
 **What held up when it tried to break it:** saving and going on (3 games of 420 pages, 4 lives taken up again, the same to the letter); all 64
 mixtures of the six switches, without a crash or a hole; the one who stands by him is there in 60 of 60 lives and is lost only after an answer

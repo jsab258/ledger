@@ -3907,7 +3907,7 @@
      "o": [
       {
        "id": "bring them to one table",
-       "l": "get both of them to one table, at the caff, and stay until it is said",
+       "l": "get both of them to one table, and stay until it is said",
        "g": "nothing to fear; both may shout at him",
        "f": {
         "mins": 60,

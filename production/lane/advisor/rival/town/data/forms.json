@@ -16,7 +16,7 @@
   ],
   "Frank sells {what} to {to} for {pence:gbp}.[?hot: {to.He} has heard where it comes from, and pays by that.]": [
    "{to} looks {what} over, and gives Frank {pence:gbp}.[?hot: {to.He} has heard where it comes from, and pays by that.]",
-   "{what} goes to {to}, for {pence:gbp}.[?hot: It is known where it was before, and that is taken off the price.]"
+   "{to} takes {what} off his hands, for {pence:gbp}.[?hot: It is known where it was before, and that is taken off the price.]"
   ],
   "Frank is taken in[ over {deed:deed}], for as much as {hours} hours.[?kit: They keep the {kit}.]": [
    "They take Frank in[, over {deed:deed}], for as much as {hours} hours.[?kit: The {kit} stays with them.]",
@@ -133,5 +133,19 @@
    "Frank asks how much {to.he} thinks a whole hand is worth.",
    "Frank wants to know who would look after {to.his} house if {to.he} were laid up."
   ]
+ },
+ "paid": {
+  "lure": "What {who} has been given money to say is this: a van with a bad lock will stand behind {place:pl} {hour:when}, with tobacco in it for a hundred and forty pounds, and nobody by it.",
+  "told": "{who} has a second thing to say: what {who.he} told Frank about the van behind {place:pl}, {who.he} was paid for, and it was {from:nm} who paid."
+ },
+ "words": {
+  "signs": {
+   "asks for his cut early": "asks for {who.his} money early"
+  }
+ },
+ "deeds": {
+  "held": {
+   "noun": "the locking up of {on}"
+  }
  }
 }
