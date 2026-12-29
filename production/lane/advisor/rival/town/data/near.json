@@ -129,10 +129,10 @@
   "hers": "{who} will know of it at once, and {who.he} goes for good",
   "again": "after that {who.he} will not come any more",
   "line": {
-   "hurts": "What {who.he} will not put up with is that he beats people, or frightens them.",
-   "robs": "What {who.he} will not put up with is that he takes from people who live here.",
-   "sells": "What {who.he} will not put up with is that he gives people away.",
-   "squeezes": "What {who.he} will not put up with is that he goes from door to door for money, or breaks what belongs to people."
+   "hurts": "What {who.he} will not put up with is that Frank beats people, or frightens them.",
+   "robs": "What {who.he} will not put up with is that Frank takes from people who live here.",
+   "sells": "What {who.he} will not put up with is that Frank gives people away.",
+   "squeezes": "What {who.he} will not put up with is that Frank goes from door to door for money, or breaks what belongs to people."
   },
   "gone": {
    "lied": "{who} does not come any more. It was the lie; {who.he} had said beforehand that {who.he} would not stand for one.",

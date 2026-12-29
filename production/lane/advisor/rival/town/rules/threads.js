@@ -53,7 +53,7 @@ function cast(W, D, r, l0, key) {
 // ---- a story begins, goes on, and is over ----
 export function opens(W, D, r, c, small, more) {
   const X = W.threads, id = `${small ? 'sm' : 'th'}.${X.n++}`, t = { id, row: r.id, p: c.p, q: c.q ?? null, deed: c.deed ?? null, v: r.vars ? Math.floor(chance(W, `which|${id}`) * r.vars.length) : 0, f: {}, stage: '1', k: 1, asked: 0, m: W.now, at: W.now, e: null, end: null }; if (small) t.small = true; if (more) Object.assign(t, more);
-  if (r.rule === 'why') t.f.why = Math.abs(D.people[c.p].age - D.people[c.q].age) > 14 || chance(W, `why|${id}`) < 0.5 ? 'money' : 'over'; t.e = note(W, { r: 'threads.starts', k: 'thread.starts', who: c.p, at: c.p ? where(W, D, c.p).at : W.me.where.at, n: { th: id, row: r.id }, b: [`row:thread:${r.id}`, c.deed && W.deeds[c.deed].e], v: 0 }); (small ? X.minor : X.list)[id] = t; use(W, `threads.${small ? 'small' : 'story'}.${r.id}`); return t;
+  if (r.rule === 'why') t.f.why = Math.abs(D.people[c.p].age - D.people[c.q].age) > 14 || chance(W, `why|${id}`) < 0.5 ? 'money' : 'over'; t.e = note(W, { r: 'threads.starts', k: 'thread.starts', who: c.p, at: c.p ? where(W, D, c.p).at : W.me.where.at, n: { th: id, row: r.id }, c: [D.roles.me, c.p, c.q].filter(Boolean).map((p) => 'p:' + p), b: [`row:thread:${r.id}`, c.deed && W.deeds[c.deed].e], v: 0 }); (small ? X.minor : X.list)[id] = t; use(W, `threads.${small ? 'small' : 'story'}.${r.id}`); return t;
 }
 export function goes(W, D, t, to, e) {
   if (e) t.e = e;

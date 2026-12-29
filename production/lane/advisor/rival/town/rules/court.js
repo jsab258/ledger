@@ -40,7 +40,7 @@ const dares = (W, D, s) => 0.3 + 0.45 * temper(D, s.p).law + 0.3 * temper(D, s.p
 const there = (W, D, l) => l.filter((p) => !held(W, D, p) && where(W, D, p).at === D.roles.station);
 export const RUN = {
   // on the morning everybody decides for himself whether he goes
-  'court.calls': (W, D, a) => { const q = W.dues[a.due], C1 = (W.court.days[a.due] ??= { for: [], against: [] }); if (q.by || !mine(W, a.due).length) return; const S = D.roles.station, go = (p) => { const x = where(W, D, p, q.at - 5).at === S || (!held(W, D, p) && send(W, D, p, S, q.at - 8, 50, 'waits to be heard', 6) != null); if (x) use(W, 'court.goes'); return x; };
+  'court.calls': (W, D, a) => { const q = W.dues[a.due], C1 = (W.court.days[a.due] ??= { for: [], against: [] }); if (q.by || !mine(W, a.due).length) return; const S = D.roles.station, go = (p) => { const x = where(W, D, p, q.at - 5).at === S || (!held(W, D, p) && send(W, D, p, S, q.at - 8, 50, 'waits to be heard', 6) != null); if (x) { use(W, 'court.goes'); note(W, { r: 'court.calls', k: 'goes.to.court', who: p, to: D.roles.me, at: where(W, D, p).at, n: { hour: q.at }, c: ['p:' + p], b: [q.from], v: 0 }); } return x; };
     for (const s of against(W, D, a.due)) { if (C1.against.length >= 3) break; if (W.court.off[s.p] || !dares(W, D, s)) { use(W, 'court.stays'); continue; } if (go(s.p)) C1.against.push(s.p); }
     for (const p of Object.keys(W.court.for)) if (!W.court.for[p].done && C1.for.length < 3 && go(p)) C1.for.push(p);
     if (C1.for.length < 2) { const p = friends(W, D, a.due).filter((k) => !C1.against.includes(k)).sort((x, y) => (W.herself?.(W, y) ? 1 : 0) - (W.herself?.(W, x) ? 1 : 0) || W.regard[y] - W.regard[x] || (x < y ? -1 : 1)).slice(0, 5).find((k) => W.regard[k] + 0.35 * chance(W, `comes|${a.due}|${k}`) >= B(D).comes && go(k)); if (p) { C1.for.push(p); C1.own = p; use(W, 'court.unasked'); } } },
@@ -99,10 +99,13 @@ export const ANSWER = {
     // whoever swears he was with him is asked where they sat, and what it rained like
     const broke = plea ? null : x.mates.find((p) => C1.for[p]?.how === 'alibi' && a.ds.includes(C1.for[p].d) && chance(W, `breaks|${p}|${a.e}`) > 0.3 + 0.45 * temper(D, p).nerve + 0.2 * W.regard[p] - (x.foes.length ? 0.15 : 0)); if (broke) { const z = note(W, { r: 'court.breaks', k: 'alibi.breaks', who: broke, to: me, at: S, n: { deed: C1.for[broke].d }, b: [C1.for[broke].e, a.e], v: 2 }); like(W, broke, -0.2, z); C1.for[broke].how = 'broken'; e0 = z; use(W, 'court.breaks'); }
     const found = plea ? l : l.filter((c) => chance(W, `bench|${c.d}`) < proof(W, D, c, x) + (broke && C1.for[broke].d === c.d ? 0.25 : 0)), roots = new Set(l.flatMap((c) => W.log[W.index[c.e]]?.b ?? [])), arrests = W.log.filter((e) => e.k === 'arrested' && e.who === me && (a.ds.includes(e.n.deed) || (!e.n.deed && e.b.some((z) => roots.has(z))))).map((e) => e.id), base = { deed: a.ds[0], deeds: a.ds, arrests, law: true }; for (const p of x.mates) if (C1.for[p]) C1.for[p].done = W.now;
-    const h = { m: W.now, ds: a.ds, arrests, for: x.mates, against: x.foes, sentence: [], plea: o.id }; C1.heard.push(h); if (!found.length) { const e = note(W, { r: 'court.nocase', k: 'no.case', who: me, at: S, n: { ...base, plea: o.id }, b: [e0, a.from, b], v: 2 }); h.e = e; for (const c of l) L.closes(W, c, e); use(W, 'court.nocase'); frees(W, D, e); for (const p of x.mates) like(W, p, 0.03, e); L.ease(W, 1); return; }
+    const h = { m: W.now, ds: a.ds, arrests, for: x.mates, against: x.foes, sentence: [], plea: o.id }; C1.heard.push(h); if (!found.length) {
+      // nothing proved: but whom they have seen before, or somebody has spoken against, they bind over all the same (a bench may do that without a case)
+      const o1 = B(D), keep = bindsOver(W, x), e = note(W, { r: 'court.nocase', k: 'no.case', who: me, at: S, n: { ...base, plea: o.id, ...(keep ? { bound: o1.bound_pence, boundto: W.now + o1.bound_days * DAY } : {}) }, b: [e0, a.from, b], v: 2 }); h.e = e; if (keep) { C1.bound = { until: W.now + o1.bound_days * DAY, pence: o1.bound_pence, m: W.now, e }; h.sentence = ['bound']; use(W, 'court.boundfree'); } for (const c of l) L.closes(W, c, e); use(W, 'court.nocase'); frees(W, D, e); for (const p of x.mates) like(W, p, 0.03, e); L.ease(W, 1); return; }
     laid(W, D, { a, x, found, l, plea, base, h, b: [e0, a.from, b] });
   },
 };
+export const bindsOver = (W, x) => { const C1 = W.court; return (C1.heard.filter((h) => h.e).length > 0 || x.foes.length > 0) && !(C1.bound && C1.bound.until > W.now); };
 // ---- what is laid on him ----
 const DRIVES = /drive|runover|knockdown|carlift/, NIGHT = (W, d) => { const m = minOf(W.deeds[d].m); return m >= 1290 || m < 330; };
 function laid(W, D, { a, x, found, l, plea, base, h, b }) {

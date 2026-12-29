@@ -34,16 +34,17 @@ const moodOf = (D, q) => { const N = D.moods.n; return q.e >= N.empty ? 'empty' 
 // what a mood stands on: the deeds most of them know, or the last things that moved somebody there
 function why(W, D, z, m) {
   const l = streets(D)[z].all, bad = m !== 'open' && m !== 'civil'; if (bad) { const c = {}; for (const p of l) for (const h of knows(W, D, p)) c[h.d] = (c[h.d] ?? 0) + 1; const t = Object.keys(c).sort((a, b) => c[b] - c[a] || W.deeds[b].m - W.deeds[a].m || (a < b ? -1 : 1)).slice(0, 2); if (t.length) return { d: t[0], b: t.map((d) => W.deeds[d].e) }; }
-  const k = l.flatMap((p) => (W.close[p] ?? []).filter((c) => (bad ? c[1] < 0 : c[1] > 0) && W.index[c[2]] !== undefined).map((c) => [c[0], c[2]])).sort((a, b) => b[0] - a[0] || (a[1] < b[1] ? -1 : 1)).slice(0, 3).map((c) => c[1]); return { d: null, b: k.length ? k : ['row:number:regard'] };
+  const k = l.flatMap((p) => (W.close[p] ?? []).filter((c) => (bad ? c[1] < 0 : c[1] > 0) && W.index[c[2]] !== undefined).map((c) => [c[0], c[2], p])).sort((a, b) => b[0] - a[0] || (a[1] < b[1] ? -1 : 1)).slice(0, 3); return { d: null, b: k.length ? k.map((c) => c[1]) : ['row:number:regard'], p: [...new Set(k.map((c) => c[2]))] };
 }
 export function start(W, D) { if (!on(W, 'answers')) return; const N = D.moods.n; W.street2 = { mood: Object.fromEntries(Object.keys(streets(D)).map((z) => [z, 'civil'])), next: {}, turned: {}, known: {}, shut: {}, gone: [], left: -9 * DAY, word: {}, list: 0, custom: 1, scene: null, used: {}, met: {}, at: Math.round((N.from[0] + N.from[1] * chance(W, 'moods|first')) * DAY) }; }
-export function first(W) { if (W.street2) plan(W, W.now + 50, 'moods.look', { key: 'look' }); }
+// a street begins as it is: only what comes after is his doing
+export function first(W, D) { if (!W.street2) return; for (const z in streets(D)) W.street2.mood[z] = moodOf(D, feels(W, D, z)); plan(W, W.now + 50, 'moods.look', { key: 'look' }); }
 // ---- every evening ----
 export function settleDay(W, D) {
   const S = W.street2; if (!S) return; const C = D.moods, N = C.n; leaves(W, D); broken(W, D); let sum = 0, all = 0;
   for (const z in streets(D)) {
     const m = moodOf(D, feels(W, D, z)), was = S.mood[z]; if (m === was) S.next[z] = null; else if (S.next[z]?.mood === m) S.next[z].n++; else S.next[z] = { mood: m, n: 1 };
-    if (S.next[z]?.n >= N.evenings) { const y = why(W, D, z, m), e = note(W, { r: 'moods.turns', k: 'street.turns', who: null, to: null, at: null, n: { zone: z, mood: m, was }, c: ['p:' + me0(D)], b: y.b, v: 0 }); S.mood[z] = m; S.next[z] = null; S.turned[z] = { m: W.now, e, d: y.d, was, seen: false }; use(W, 'moods.turns'); use(W, 'moods.is.' + m); }
+    if (S.next[z]?.n >= N.evenings) { const y = why(W, D, z, m), e = note(W, { r: 'moods.turns', k: 'street.turns', who: null, to: null, at: null, n: { zone: z, mood: m, was }, c: ['p:' + me0(D), ...(y.p ?? []).map((p) => 'p:' + p)], b: y.b, v: 0 }); S.mood[z] = m; S.next[z] = null; S.turned[z] = { m: W.now, e, d: y.d, was, seen: false }; use(W, 'moods.turns'); use(W, 'moods.is.' + m); }
     const w = Math.sqrt(streets(D)[z].all.length); sum += w * (C.custom[S.mood[z]] ?? 1); all += w;
   }
   S.custom = r2(S.custom + N.pace * ((sum / all) * (1 - S.list) - S.custom));

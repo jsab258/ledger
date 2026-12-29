@@ -3,7 +3,7 @@
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads'; import { fileURLToPath } from 'node:url';
 import { loadTown } from '../load.mjs';
 import { live } from '../run.mjs';
-import { tellDays } from '../tell.mjs';
+import { tellDays, scene } from '../tell.mjs';
 import { STYLES } from '../play/franks.mjs';
 // told by the teller's own code, not by a line
 const BY_CODE = new Set(['foe.step', 'foe.told', 'foe.letter', 'foe.does', 'foe.face', 'foe.word', 'foe.guard', 'foe.blow', 'foe.takes', 'foe.broken', 'foe.back', 'foe.lure', 'foe.lured', 'foe.early', 'hears', 'hint', 'answer', 'card', 'street', 'side', 'letter', 'paper', 'eyes', 'deed.done', 'deed.fails', 'matter', 'told.of', 'trouble', 'reports.back', 'warns.him', 'fare', 'paid', 'shows', 'calls', 'knows.face', 'sees', 'asks.him', 'finds.out']);
@@ -11,7 +11,7 @@ const LOOK = [['a hole', /\bundefined\b|\bnull\b|NaN|\[object|\{|\}|\[|\]/], ['a
 // a word that is missing: in which life, on which day
 const first = (D, W, k, y, s) => { const kept = D.tell.miss; let day = 0; for (let d = 1; d <= 49 && !day; d++) { D.tell.miss = {}; tellDays(W, D, d, d); if (D.tell.miss[k]) day = d; } D.tell.miss = kept; return `${k}: node run.mjs ${s} ${y} ${day} ${day}`; };
 function one(D, jobs) { const bad = {}, kinds = new Set(), no = {}, where = {}; let days = 0, words = 0; D.tell.miss = {};
-  for (const [y, s] of jobs) { const W = live(D, s, y); for (const e of W.log) { kinds.add(e.k); if (D.tell.lines[e.k] === undefined && !BY_CODE.has(e.k)) { no[e.k] = (no[e.k] ?? 0) + 1; where[e.k] ??= `${e.k}: node run.mjs ${s} ${y} ${Math.floor(e.m / 1440) + 1} ${Math.floor(e.m / 1440) + 1}`; } } days += 49;
+  for (const [y, s] of jobs) { const W = live(D, s, y); for (const e of W.log) { kinds.add(e.k); if (D.tell.lines[e.k] === undefined && !BY_CODE.has(e.k) && !scene[e.k]) { no[e.k] = (no[e.k] ?? 0) + 1; where[e.k] ??= `${e.k}: node run.mjs ${s} ${y} ${Math.floor(e.m / 1440) + 1} ${Math.floor(e.m / 1440) + 1}`; } } days += 49;
     for (const x of tellDays(W, D, 1, 49).split('\n')) { words += x.split(' ').length; for (const [k, r] of LOOK) { const m = r.exec(x); if (m) (bad[k] ??= []).push(`${y} ${s}: … ${x.slice(Math.max(0, m.index - 70), m.index + 60)}`); } } for (const k in D.tell.miss) where[k] ??= first(D, W, k, y, s); }
   return { bad, kinds: [...kinds], no, days, words, miss: D.tell.miss, where }; }
 if (!isMainThread) parentPort.postMessage(one(loadTown(), workerData.told));

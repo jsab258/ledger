@@ -34,6 +34,9 @@ const nextWord = (W) => { let m = END + 600; for (const id in W.dues) { const d 
 const mustBe = (W) => { let b = null; for (const id in W.dues) { const d = W.dues[id]; if (d.asks && !d.by && W.me.keeps[id] && d.place && d.at >= W.now && (!b || d.at < b.at)) b = d; } return b; };
 // whatever he is at, he breaks it off when the next step would make him late for an hour he gave his word for
 function pressed(W, D, s) { if (s.run || !W.me.where.at) return null; const m = mustBe(W); if (!m || m.at - W.now > 10 * 60 || s.go === m.place) return null; const at = W.me.where.at, r = s.go ? Me.route(W, D, s.go, s.how) : { by: 'foot', mins: s.stay ?? 0 }, to = s.go ?? at, back = to === m.place ? 0 : s.go ? (r.by === 'car' ? minutes(D, to, m.place, 'car') : Math.min(minutes(D, to, m.place), 16 + minutes(D, to, m.place, 'car'))) : Me.eta(W, D, m.place); return W.now + r.mins + back + 4 > m.at ? m : null; }
+// he gave his word while he stood waiting for fares or for nothing: the wait ends in time for the hour (in the new town only)
+const WAITING = /^(waits on the (rank|radio)|about the street|stands about)$/;
+function makesRoom(W, D) { const w = W.me.where; if (!W.on || W.ask || W.me.until <= W.now + 1 || !w.at || !WAITING.test(w.act ?? '') || Me.held(W)) return; const m = mustBe(W); if (!m) return; const z = W.me.segs.at(-1), to = z.at ?? z.to, way = to === m.place ? 0 : minutes(D, to, m.place, W.me.nocar ? undefined : 'car'); if (W.me.until + way + 4 <= m.at) return; R.use(W, 'me.makesroom'); Me.until(W, m.at - Me.eta(W, D, m.place) - 6); }
 // the kind of thing an answer is, whoever and wherever it is about: what he has tried of the town so far is counted by it
 export const wayOf = (ask, o) => (ask.kind === 'free' ? `${o.do}:${o.a?.id ?? o.a?.row ?? o.a?.kit ?? ''}` : `${ask.kind}:${o.id.split(':')[0]}`);
 // what he has tried of his own accord he does not try again the same half day; only the round of the day comes back at once
@@ -64,7 +67,7 @@ export function next(W, D) {
 export function answer(W, D, id) {
   shutFor(W.street2?.shut);
   const ask = W.ask, o = ask.opts.find((x) => x.id === id); if (!o) throw new Error(`no such answer: ${id} to ${ask.kind}`); R.put(W, null); let key = `choice:${Math.round(W.now)}.${ask.kind}.${id}`; W.choices.push([Math.round(W.now), ask.kind, id]); W.chose?.(W, D, ask, o, key);
-  const t = wayOf(ask, o); W.tried[t] = (W.tried[t] ?? 0) + 1; if (ask.kind === 'free') { DO[o.do](W, D, o.a, key); } else { const f = ANSWER[ask.kind]; if (!f) throw new Error('nobody takes the answer to ' + ask.kind); f(W, D, ask, o, key); } settleFresh(W, D); return W;
+  const t = wayOf(ask, o); W.tried[t] = (W.tried[t] ?? 0) + 1; if (ask.kind === 'free') { DO[o.do](W, D, o.a, key); } else { const f = ANSWER[ask.kind]; if (!f) throw new Error('nobody takes the answer to ' + ask.kind); f(W, D, ask, o, key); } settleFresh(W, D); makesRoom(W, D); return W;
 }
 export const save = (W) => pack(W);
 export const load = (D, text) => { const W = unpack(text); wire(W, D); return W; };
