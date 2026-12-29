@@ -16,11 +16,12 @@ def curves(out):
         C, L, nl = band(kind, labr); mine = code(v); a = average(mine); tot[name] = [len(C), nl]; r = {}
         for k in JOINTS:
             M = np.array([np.roll(q[k][:100], 0 if kind == 'run' else -6) for q in C]); x = np.roll(a[k][:100], 0 if kind == 'run' else -6); free = k in ('pel_pit', 'trk_pit', 'hea_pit', 'kne', 'ank', 'fpi')
+            if kind == 'run': M = np.concatenate([M, [np.roll(q[k + '2'][:100], 50) if k + '2' in q else (-1 if k in ('pel_yaw', 'pel_rol', 'che_yaw', 'che_rol', 'side') else 1) * np.roll(q[k][:100], 50) for q in C]])      # only three runners: both legs of each count, the trunk mirrored
             lo, hi = M.min(0), M.max(0); 
             if k in L and len(L[k]): lo = np.minimum(lo, np.percentile(L[k][:, :100], 2, axis=0)); hi = np.maximum(hi, np.percentile(L[k][:, :100], 98, axis=0))
             r[k] = (np.mean((x >= lo - 1e-9) & (x <= hi + 1e-9)) * 100, float(np.maximum(np.maximum(lo - x, x - hi), 0).max()))
         rows.append((name, v, r))
-    out.append('### Each joint over a stride: share of the stride that lies between the lowest and the highest real person (and how far outside at worst)\n'); out.append('| | ' + ' | '.join(f'{n} {v} m/s ({tot[n][0]}+{tot[n][1]} people)' for n, v, _ in rows) + ' |'); out.append('|---|' + '---|' * len(rows))
+    out.append('### Each joint over a stride: share of the stride that lies between the lowest and the highest real person (and how far outside at worst). Walking: one leg a person. Running: only three people were recorded, so both legs of each count\n'); out.append('| | ' + ' | '.join(f'{n} {v} m/s ({tot[n][0]}+{tot[n][1]} people)' for n, v, _ in rows) + ' |'); out.append('|---|' + '---|' * len(rows))
     for k, t in JOINTS.items(): out.append(f'| {t} | ' + ' | '.join(f"{r[k][0]:.0f} %" + (f" ({r[k][1]:.1f}{' cm' if k in ('up', 'side') else '°'})" if r[k][0] < 99.5 else '') for _, _, r in rows) + ' |')
     out.append(f"\nAll joints together: " + ', '.join(f"{n} {np.mean([x[0] for x in r.values()]):.0f} %" for n, _, r in rows) + '.')
 def slide(out):
