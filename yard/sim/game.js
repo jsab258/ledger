@@ -22,6 +22,9 @@ const METAL = { lorry: 1, van: 1, bonnet: 1, skip: 1, skipOut: 1, barrels: 1, dr
 
 export const NOHANDS = { mx: 0, mz: 0, run: false, slow: false, use: false, crouch: false, lean: false, aim: false, fire: false, tear: false, drop: false, tx: 0, ty: 0, tz: 0 };
 
+/** where the next night begins: in sight of the way in he used last. What the watchman has done there is the first thing he sees */
+const NEAR = { low: { x: -1.8, z: 25.6, yaw: Math.PI }, coal: { x: 8.2, z: -2.3, yaw: -Math.PI / 2 }, shed: { x: 26.0, z: -2.5, yaw: Math.PI / 2 }, tin: { x: 42.7, z: 18.4, yaw: -Math.PI }, gate: { x: 28.6, z: 32.3, yaw: -Math.PI / 2 } };
+
 export class Game {
   constructor(o = {}) {
     this.o = o; this.seed = o.seed ?? 1; this.level = o.level ?? 0; this.fix = o.fix ?? { lanterns: [], nailed: false, barred: false, belt: false }; this.coatKnown = this.level > 0; this.stern = o.stern || 0;
@@ -29,7 +32,7 @@ export class Game {
     this.map = makeMap(this.seed, { first: o.first ?? this.seed === 1 }); this.pl = new Place(this.map);
     for (const l of this.fix.lanterns) this.map.lamps.push({ id: 'lantern-' + l.id, lantern: true, name: 'lantern', x: l.x, y: l.y ?? 1.5, z: l.z, r: 6.0, i: 0.75, on: true, broken: false, sw: { x: l.x, z: l.z } });
     if (this.fix.nailed) this.map.window.nailed = true; if (this.fix.barred) this.map.doors.office.barred = true; if (this.fix.belt) this.map.key.belt = true;
-    const s = o.at || this.map.start;
+    const s = o.at || (o.near && NEAR[o.near]) || this.map.start; if (o.near && !o.at) this.map.start = s;
     this.p = { x: s.x, z: s.z, y: 0, vx: 0, vz: 0, yaw: s.yaw ?? 0, crouch: false, lean: null, act: null, on: null, held: null, stones: HANDS.stones, tin: false, key: false, coat: true, loose: 1, still: 0, walked: 0, light: 0, lamp: 0, near: null, hold: 0, useWas: false, gone: 0, room: 'out', speed: 0, aim: null, breath: 0 };
     this.tin = { where: 'drawer', drawer: this.map.tinIn, x: 0, z: 0 }; this.stones = []; this.wireless = { on: false, loud: false }; this.kettle = { state: 'cold', t: 0 }; this.officeLight = false;
     { const r = rng(this.seed * 7907 + 5); r(); this.big = this.map.lamps.find(l => l.flood); this.heat = 0; this.fuseAt = 24 + 20 * r(); this.fuse = null; } this.seenEver = 0; this.stats = { seen: 0, lost: 0, caught: 0, loose: 0, near: 0, nearAt: [], hunts: 0, way: {}, sounds: 0, firstSeen: null, looksNear: 0 };
@@ -41,9 +44,12 @@ export class Game {
   note(k, v) { this.log.push([+this.t.toFixed(2), k, v]); }
 
   step(dt, h) {
-    this.events.length = 0; if (this.done) { this.t += dt; if (this.man) this.man.step(dt); return this.events; }
+    this.events.length = 0; if (this.done) { this.t += dt; if (this.done === 'away') { this.stonesStep(dt); this.stroll(dt, h); } if (this.man) this.man.step(dt); return this.events; }
     this.t += dt; this.things(dt); this.player(dt, h); this.light(); if (this.man) this.man.step(dt); this.nearMiss(dt); this.after(); return this.events;
   }
+
+  /** over the wall with the tin: nobody takes it from him now. He may walk on in the lane and hear what comes */
+  stroll(dt, h) { const p = this.p, x = p.x, z = p.z; this.player(dt, { ...NOHANDS, mx: h?.mx || 0, mz: h?.mz || 0, run: !!h?.run, slow: !!h?.slow, crouch: !!h?.crouch, look: h?.look }); p.near = null; if (inYard(p.x, p.z)) { p.x = x; p.z = z; p.vx = p.vz = 0; } }
 
   // ---- light ---------------------------------------------------------------------------------------------------------
   /** light at a place, 0..1, from the lamps alone (his torch comes on top, in man.js) */
@@ -63,7 +69,7 @@ export class Game {
     this.hands = h;
     const p = this.p, H = HANDS; p.gone += dt; const press = h.use && !p.useWas, lift = !h.use && p.useWas; p.useWas = h.use;
     const was = this.was ||= {}, edge = k => { const w = h[k] && !was[k]; was[k] = h[k]; return w; }, eC = edge('crouch'), eL = edge('lean'), eF = edge('fire'), eT = edge('tear'), eD = edge('drop');
-    if (p.held) { this.heldStep(dt, eT, h); return; }
+    if (p.held) { if (eT) p.held.tear = true; this.heldStep(dt, p.held.tear, h); return; }
     if (p.act) { if (!p.act.free) { if (eC && !p.on) { p.crouch = !p.crouch; this.ev('stance', { crouch: p.crouch }); } if (press && p.act.dur - p.act.t < 0.4) p.again = true; } this.actStep(dt, h, press, lift); if (p.act && !p.act.free) return; if (p.again) { p.again = false; const n = this.reachFor(); if (n) { this.use(n); return; } } }
     // stance
     if (eC && !(p.act && p.act.free)) { p.crouch = !p.crouch; p.lean = p.crouch ? p.lean : p.lean; this.ev('stance', { crouch: p.crouch }); }
@@ -149,12 +155,12 @@ export class Game {
       case 'lampOn': go('pick', 0.22, { high: true, end: () => { n.lamp.on = true; this.sound('click', p.x, p.z, 2.2); this.ev('lamp', { id: n.lamp.id, on: true }); } }); break;
       case 'wireless': go('pick', 0.3, { high: true, end: () => { const w = this.wireless; if (w.loud) { w.loud = false; w.by = null; } else { w.on = true; w.loud = true; w.by = 'player'; w.t = this.t; } this.ev('wireless', { ...w }); } }); break;
       case 'kettle': go('pick', 0.35, { high: true, end: () => { const k = this.kettle; if (k.state === 'cold') { k.state = 'heating'; k.t = 0; k.by = 'player'; this.sound('click', p.x, p.z, 2.5); } else { k.state = 'cold'; k.t = 0; } this.ev('kettle', { state: k.state }); } }); break;
-      case 'vault': { const s = p.x > n.way.x ? -1 : 1; go('vault', p.tin ? H.vaultTin : H.vault, { from: [p.x, p.z], to: [n.way.x + s * 0.85, clamp(p.z, n.way.z - n.way.half, n.way.z + n.way.half)], h: 1.15, end: () => { this.sound('thud', p.x, p.z, 4.5); this.pass('low', s); } }); break; }
-      case 'over': { const run = p.speed > 3, v = [p.vx, p.vz]; go('vault', (run ? 0.30 : 0.42) + n.len * (run ? 0.16 : 0.19) + (p.tin ? 0.28 : 0), { from: [p.x, p.z], to: n.to, h: n.top + 0.12, long: n.len, end: () => { this.sound('thud', p.x, p.z, run ? 7 : 4.5); if (h0.run) { const l = Math.hypot(...v) || 1, k = Math.min(l, 4.2) / l; p.vx = v[0] * k; p.vz = v[1] * k; } } }); p.crouch = false; this.note('over', n.b.kind); this.stats.overs = (this.stats.overs || 0) + 1; break; }
-      case 'climb': { const s = p.z > n.way.z ? -1 : 1, x = clamp(p.x, n.way.x - n.way.half + 0.1, n.way.x + n.way.half - 0.1); go('climb', (p.tin ? H.climbTin : H.climb) * (s < 0 ? 0.85 : 1.1), { from: [p.x, p.z], to: [x, s > 0 ? 0.55 : -1.9], h: WALL_H + 0.1, y0: p.y, end: () => { if (s > 0) this.sound('coal', p.x, p.z, p.crouch ? 5 : 8); else this.sound('thud', p.x, p.z, 5); this.pass('coal', s); } }); break; }
-      case 'van': { const v = m.van; go('mount', H.van, { from: [p.x, p.z], to: [clamp(n.x, v.x0 + 0.45, v.x1 - 0.45), clamp(n.z, v.z0 + 0.45, v.z1 - 0.45)], y0: p.y, y1: v.top, end: () => { p.on = { id: 'van', x0: v.x0, x1: v.x1, z0: v.z0, z1: v.z1, top: v.top }; p.crouch = true; this.sound('roof', p.x, p.z, 6); } }); break; }
+      case 'vault': { const s = p.x > n.way.x ? -1 : 1; go('vault', p.tin ? H.vaultTin : H.vault, { from: [p.x, p.z], to: [n.way.x + s * 0.85, clamp(p.z, n.way.z - n.way.half, n.way.z + n.way.half)], h: 1.15, top: 1.12, flow: p.speed > 3 ? 1 : 0, end: () => { this.sound('thud', p.x, p.z, 4.5); this.pass('low', s); } }); break; }
+      case 'over': { const run = p.speed > 3, v = [p.vx, p.vz]; go('vault', (run ? 0.30 : 0.42) + n.len * (run ? 0.16 : 0.19) + (p.tin ? 0.28 : 0), { from: [p.x, p.z], to: n.to, h: n.top + 0.12, top: n.top, flow: run ? 1 : 0, long: n.len, end: () => { this.sound('thud', p.x, p.z, run ? 7 : 4.5); if (h0.run) { const l = Math.hypot(...v) || 1, k = Math.min(l, 4.2) / l; p.vx = v[0] * k; p.vz = v[1] * k; } } }); p.crouch = false; this.note('over', n.b.kind); this.stats.overs = (this.stats.overs || 0) + 1; break; }
+      case 'climb': { const s = p.z > n.way.z ? -1 : 1, x = clamp(p.x, n.way.x - n.way.half + 0.1, n.way.x + n.way.half - 0.1); go('climb', (p.tin ? H.climbTin : H.climb) * (s < 0 ? 0.85 : 1.1), { from: [p.x, p.z], to: [x, s > 0 ? 0.55 : -1.9], h: WALL_H + 0.1, top: WALL_H, wall: [x, n.way.z], y0: p.y, end: () => { if (s > 0) this.sound('coal', p.x, p.z, p.crouch ? 5 : 8); else this.sound('thud', p.x, p.z, 5); this.pass('coal', s); } }); break; }
+      case 'van': { const v = m.van; go('mount', H.van, { from: [p.x, p.z], to: [clamp(n.x, v.x0 + 0.45, v.x1 - 0.45), clamp(n.z, v.z0 + 0.45, v.z1 - 0.45)], y0: p.y, y1: v.top, top: v.top, wall: [clamp(p.x, v.x0, v.x1), clamp(p.z, v.z0, v.z1)], end: () => { p.on = { id: 'van', x0: v.x0, x1: v.x1, z0: v.z0, z1: v.z1, top: v.top }; p.crouch = true; this.sound('roof', p.x, p.z, 6); } }); break; }
       case 'down': { const b = p.on; const dx = n.x - p.x, dz = n.z - p.z, d = Math.hypot(dx, dz) || 1, o = { x: n.x + dx / d * 0.75, z: n.z + dz / d * 0.75 }; if (n.z >= b.z1 - 0.01) o.z = b.z1 + 1.2; this.pl.push(o, H.radius, 0, 1.6); go('drop', H.down, { from: [p.x, p.z], to: [o.x, o.z], y0: b.top, y1: 0, end: () => { p.on = null; p.y = 0; this.sound('thud', p.x, p.z, 5); } }); break; }
-      case 'overVan': go('climb', p.tin ? 1.25 : 0.95, { from: [p.x, p.z], to: [40.95, p.z], h: WALL_H + 0.1, y0: p.on.top, end: () => { p.on = null; p.y = 0; this.sound('thud', p.x, p.z, 6); this.pass('van', -1); } }); break;
+      case 'overVan': go('climb', p.tin ? 1.25 : 0.95, { from: [p.x, p.z], to: [40.95, p.z], h: WALL_H + 0.1, top: WALL_H, wall: [40.15, p.z], y0: p.on.top, end: () => { p.on = null; p.y = 0; this.sound('thud', p.x, p.z, 6); this.pass('van', -1); } }); break;
       case 'stones': go('pick', 0.5, { end: () => { p.stones = H.stones; this.sound('stone', p.x, p.z, 2.5); this.ev('stones', { n: p.stones }); } }); break;
     }
   }
@@ -165,7 +171,7 @@ export class Game {
     if (p.act !== a) return; const end = () => { p.act = null; p.wantYaw = p.wantAt = null; a.end && a.end(); };
     if (a.kind === 'two') {                                            // quickly or quietly: the first fifth of a second is the same movement
       if (!a.how) { if (!h.use) { a.how = 'quick'; a.t0 = a.t; } else if (a.t > H.tap) { a.how = 'slow'; a.p = Math.max(a.t / a.slow, a.done0 || 0); this.ev('how', { how: 'slow' }); } p.act0 = a.how; if (a.how === 'quick') this.sound(a.loudSound || a.sound, p.x, p.z, a.loud, { vol: 'loud' }); }
-      if (a.how === 'quick') { a.p = (a.t - a.t0 + 0.05) / a.dur; if (a.dur > 1.4 && !a.twice && a.p > 0.55) { a.twice = true; this.sound(a.sound, p.x, p.z, a.loud, { vol: 'loud' }); } } else if (a.how === 'slow') { if (h.use) { const c = a.creak?.find(c => a.p < c && a.p + dt / a.slow >= c); if (c && !(a.obj.stuck || []).includes(c)) { a.stick = (a.stick || 0) + dt; if (a.stick > 0.55) { a.stick = 0; (a.obj.stuck ||= []).push(c); this.sound('creak', p.x, p.z, 7.5, { vol: 'soft' }); } else return; } a.p += dt / a.slow; if ((a.n = (a.n || 0) + dt) > 0.55) { a.n = 0; this.sound(a.sound, p.x, p.z, a.soft, { vol: 'soft' }); } } else { a.rest = (a.rest || 0) + dt; if (Math.hypot(h.mx, h.mz) > 0.3 || a.rest > 1.2) { if (a.obj) { a.obj.a = clamp(a.p, 0, 0.45); a.obj.done = Math.min(a.p, 0.92); } if (a.door) this.pl.setLeaf(a.obj); p.act = null; p.wantYaw = p.wantAt = null; return; } } } else a.p = Math.max(a.t / a.slow, a.done0 || 0);
+      if (a.how === 'quick') { a.p = (a.t - a.t0 + 0.05) / a.dur; if (a.dur > 1.4 && !a.twice && a.p > 0.55) { a.twice = true; this.sound(a.sound, p.x, p.z, a.loud, { vol: 'loud' }); } } else if (a.how === 'slow') { if (h.use) { const c = a.creak?.find(c => a.p < c && a.p + dt / a.slow >= c); if (c && !(a.obj.stuck || []).includes(c)) { a.stick = (a.stick || 0) + dt; if (a.stick > 0.55) { a.stick = 0; (a.obj.stuck ||= []).push(c); this.sound('creak', p.x, p.z, 9, { vol: 'soft' }); } else return; } a.p += dt / a.slow; if ((a.n = (a.n || 0) + dt) > 0.55) { a.n = 0; this.sound(a.sound, p.x, p.z, a.soft, { vol: 'soft' }); } } else { a.rest = (a.rest || 0) + dt; if (Math.hypot(h.mx, h.mz) > 0.3 || a.rest > 1.2) { if (a.obj) { a.obj.a = clamp(a.p, 0, 0.45); a.obj.done = Math.min(a.p, 0.92); } if (a.door) this.pl.setLeaf(a.obj); p.act = null; p.wantYaw = p.wantAt = null; return; } } } else a.p = Math.max(a.t / a.slow, a.done0 || 0);
       if (a.obj && !a.obj.id?.startsWith?.('desk')) { a.obj.a = Math.max(a.obj.a || 0, clamp(a.p, 0, 1)); if (a.door) this.pl.setLeaf(a.obj); } else if (a.obj) a.obj.a = clamp(a.p, 0, 0.98); if (a.p >= 1) end(); return;
     }
     if (a.kind === 'force') {                                          // one tries the handle; who holds on puts his shoulder to it
@@ -173,7 +179,7 @@ export class Game {
       if (a.next == null) { a.n = a.obj.blows || 0; a.next = 0.28 + a.dur * 0.55; } if (a.t >= a.next) { a.n++; a.obj.blows = a.n; a.next += a.dur; const last = a.n >= a.need; this.sound(last ? a.glass ? 'glass' : 'crack' : 'blow', p.x, p.z, last ? a.glass ? 45 : H.crack : H.forceNoise, { vol: 'loud' }); if (last) { p.act = null; p.wantYaw = p.wantAt = null; a.done(); } } a.beat = clamp(1 - (a.next - a.t) / a.dur, 0, 1); return;
     }
     if (a.from) {                                                       // over, through, up, down: his hips go along a line
-      const u = clamp(a.t / a.dur, 0, 1), e = u * u * (3 - 2 * u); p.x = mix(a.from[0], a.to[0], e); p.z = mix(a.from[1], a.to[1], e); const y0 = a.y0 ?? this.pl.ground(...a.from), y1 = a.y1 ?? (a.kind === 'drop' ? 0 : this.pl.ground(...a.to)); p.wantYaw = Math.hypot(a.to[0] - a.from[0], a.to[1] - a.from[1]) > 0.1 ? Math.atan2(a.to[0] - a.from[0], a.to[1] - a.from[1]) : p.yaw;
+      const u = clamp(a.t / a.dur, 0, 1), e = a.flow ? u : u * u * (3 - 2 * u); p.x = mix(a.from[0], a.to[0], e); p.z = mix(a.from[1], a.to[1], e); const y0 = a.y0 ?? this.pl.ground(...a.from), y1 = a.y1 ?? (a.kind === 'drop' ? 0 : this.pl.ground(...a.to)); a.g0 = y0; a.g1 = y1; p.wantYaw = Math.hypot(a.to[0] - a.from[0], a.to[1] - a.from[1]) > 0.1 ? Math.atan2(a.to[0] - a.from[0], a.to[1] - a.from[1]) : p.yaw;
       if (a.kind === 'vault' || a.kind === 'through') p.y = mix(y0, y1, u) + a.h * (a.long > 1.9 ? 0.86 : 0.72) * Math.sin(Math.PI * Math.min(1, u * 1.05)) ** (a.long > 1.9 ? 0.45 : 0.8) * (u < 1 ? 1 : 0); else if (a.kind === 'climb') { const up = clamp(u / 0.55, 0, 1), dn = clamp((u - 0.68) / 0.32, 0, 1); p.y = mix(mix(y0, a.h - 0.35, up * up * (3 - 2 * up)), y1, dn * dn); const s = clamp((u - 0.38) / 0.34, 0, 1), q = s * s * (3 - 2 * s); p.x = mix(a.from[0], a.to[0], q); p.z = mix(a.from[1], a.to[1], q); } else if (a.kind === 'mount') { const up = clamp(u / 0.7, 0, 1); p.y = mix(y0, y1, up * up * (3 - 2 * up)); const s = clamp((u - 0.35) / 0.65, 0, 1), q = s * s * (3 - 2 * s); p.x = mix(a.from[0], a.to[0], q); p.z = mix(a.from[1], a.to[1], q); } else p.y = mix(y0, y1, u * u);
       p.room = roomAt(p.x, p.z); if (u >= 1) { p.y = y1; end(); } return;
     }
@@ -222,19 +228,20 @@ export class Game {
     if (near) { this.nm = (this.nm || 0) + dt; if (this.nm > 0.25 && !this.nmOn && this.nmWait <= 0) { this.nmOn = true; this.stats.near++; this.stats.nearAt.push(+this.t.toFixed(1)); this.ev('near', { d: Math.hypot(p.x - m.x, p.z - m.z) }); } } else { if (this.nmOn) this.nmWait = 4; this.nmOn = false; this.nm = 0; }
   }
   after() {
-    const p = this.p; if (this.done) return; if (!p.act && !this.stats.way.office && p.room === 'office') this.stats.way.office = 'open'; const wasOut = this.wasOut ?? true, out = !inYard(p.x, p.z) && !p.act; if (out && !wasOut) { const w = this.nearWay(p); this.stats.way.out = w; if (p.tin && !this.done) { this.done = 'away'; this.ev('done', { how: 'away' }); this.note('away', w); } else this.ev('outside', { way: w }); } if (!out && wasOut && !p.act && inYard(p.x, p.z)) { this.stats.way.in = this.nearWay(p); this.note('in', this.stats.way.in); this.ev('inside', { way: this.stats.way.in }); } if (!p.act) this.wasOut = out;
+    const p = this.p; if (this.done) return; if (!p.act && !this.stats.way.office && p.room === 'office') this.stats.way.office = 'open'; const wasOut = this.wasOut ?? true, out = !inYard(p.x, p.z) && !p.act; if (out && !wasOut) { const w = this.nearWay(p); this.stats.way.out = w; if (p.tin && !this.done) { this.done = 'away'; this.ev('done', { how: 'away' }); this.note('away', w); this.man?.missed(w); } else this.ev('outside', { way: w }); } if (!out && wasOut && !p.act && inYard(p.x, p.z)) { this.stats.way.in = this.nearWay(p); this.note('in', this.stats.way.in); this.ev('inside', { way: this.stats.way.in }); } if (!p.act) this.wasOut = out;
   }
   nearWay(p) { let b = null, bd = 1e9; for (const w of Object.values(this.map.ways)) for (const q of [w.a, w.b]) { const d = Math.hypot(q[0] - p.x, q[1] - p.z); if (d < bd) { bd = d; b = w.id; } } if (b === 'low' && this.p.z < 15) b = 'coal'; return b; }
 }
 
 /** another night after one that went well: he does not know who it was, but he has seen how. The last ways in are lit, the last way into
     the office is mended. After a second good night he leaves the wireless off, after a third nothing that was mended is taken away again */
-export function remember(game, wins = 1) { const o = game.fix, keep = wins >= 3, k = harden({ fix: { lanterns: [...o.lanterns].slice(-Math.min(2, wins)), nailed: keep && o.nailed, barred: keep && o.barred, belt: keep && o.belt }, stats: game.stats }); return { fix: k.fix, stern: wins, say: [wins < 2 ? 'Had the tin away last night, somebody.' : wins === 2 ? 'Twice now they’ve had that tin.' : 'Every blessed night, that tin.', ...k.say, ...(wins === 2 ? ['No wireless for me tonight.'] : [])] }; }
+export function remember(game, wins = 1) { const o = game.fix, keep = wins >= 3, k = harden({ fix: { lanterns: [...o.lanterns].slice(-Math.min(2, wins)), nailed: keep && o.nailed, barred: keep && o.barred, belt: keep && o.belt }, stats: game.stats }); if (wins >= 2) k.fix.watch = game.stats.way.in || 'low'; return { fix: k.fix, stern: wins, near: game.stats.way.in, say: [wins < 2 ? 'Had the tin away last night, somebody.' : wins === 2 ? 'Twice now they’ve had that tin.' : 'Every blessed night, that tin.', ...k.say, ...(wins >= 2 ? ['I’ll stand here a bit with the light out.'] : [])] }; }
 /** what changes in the yard after he has thrown somebody out: he mends what was used. Said aloud at the gate, and to be seen */
 const STONES = m => [[m.coal.x1 - 0.5, m.coal.z1 - 0.4], [9.9, 14.3], [0.7, 23.3], [-0.8, 23.4], [23.2, 6.0], [35.3, 12.9]];
 export function harden(game) {
   const f = { lanterns: [...game.fix.lanterns], nailed: game.fix.nailed, barred: game.fix.barred, belt: game.fix.belt }, w = game.stats.way, say = []; const AT = { low: { x: 1.0, z: 21.0, y: 1.5 }, tin: { x: 39.2, z: 10.0, y: 1.6 }, shed: { x: 33.0, z: 0.8, y: 1.9 }, coal: { x: 4.9, z: 1.0, y: 1.9 }, gate: { x: 22.4, z: 29.2, y: 1.7 }, van: { x: 36.8, z: 20.5, y: 1.6 } }, NAME = { low: 'that wall', tin: 'that tin fence', shed: 'that shed door', coal: 'that coal', gate: 'that gate', van: 'that van' };
   const inn = w.in || 'low'; if (!f.lanterns.some(l => l.id === inn) && f.lanterns.length < 3) { f.lanterns.push({ id: inn, ...AT[inn] }); say.push(`There’s a light on ${NAME[inn]} now.`); }
   const n = (f.nailed ? 1 : 0) + (f.barred ? 1 : 0) + (f.belt ? 1 : 0); if (w.office && n < 2) { if (w.office === 'window' && !f.nailed) { f.nailed = true; say.push('And I’ve nailed that window.'); } else if (w.office === 'force' && !f.barred) { f.barred = true; say.push('And that door’s barred.'); } else if (w.office === 'key' && !f.belt) { f.belt = true; say.push('And the key stops on my belt.'); } }
+  if (game.level >= 1) { f.watch = inn; say.push('And I’ll be stood in the dark somewhere. Think on.'); }
   return { fix: f, say };
 }
