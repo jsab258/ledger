@@ -73,7 +73,7 @@ Text, hearing, motor and cognition options.
 
 ### 8.4.1 Visual stand-ins for sound cues
 
-- How it works: Sound shown, an assist off by default for deaf and hard-of-hearing players: a short word at the screen's edge when Frank makes a loud noise ('door forced', 'glass', 'running on cobbles'), when the street goes quiet, or when a shout or a car is heard. It shows what Frank hears and never what anyone knows or thinks, and no ring, gauge or other measure is drawn. With only this assist on, every other measure is unchanged.
+- How it works: Sound shown, an assist off by default for deaf and hard-of-hearing players: a short word at the screen's edge when Frank makes a loud noise ('door forced', 'glass', 'running on cobbles'), when the street goes quiet, or when a shout or a car is heard. It shows what Frank hears and never what anyone knows or thinks, and no ring, gauge or other measure is drawn. (His word, 30 December 2026, 22:32, after playing the yard, where every noise ran out as a ring on the ground: never in the game; noise is heard, not drawn.) With only this assist on, every other measure is unchanged.
 - Standard: ER-SND-01's information reachable without sound, never as a meter of others' minds (D33) Test: H: ER-EYES-01 with sound off and the option on; addendum rules ER-ASSIST-01
 - Source: DESIGN §17; D33 (his ruling or canon). Designed in: DESIGN-ADDENDUM §A6 (ER-ASSIST-01); GAME-DESCRIPTION-COPY-2 §3; DESIGN §17 (ER-SND-01); DESIGN-ADDENDUM §A6 (D33)
 - Status: ruled (his ruling or canon). Coverage row: 8.4.1.

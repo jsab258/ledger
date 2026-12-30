@@ -826,3 +826,4 @@ One line per change, with its source.
 - 2026-12-30 his yes 08:55, study of five games: BLUEPRINT-01 1.6.1: fun without pay (NEW-01): hiding, breaking in and getting away are tried alone in an empty yard, without pay and without story, before the town gets ... (source: advisor/study1/DESIGN-CHANGES.md)
 - 2026-12-30 his yes 08:55, study of five games: BLUEPRINT-06 6.2.1: he can find out why (NEW-07): for every shut door, refusal, higher price or call to the police there is a way to learn within a game day who saw it  ... (source: advisor/study1/DESIGN-CHANGES.md)
 - 2026-12-30 his word 10:45 and ok 11:00: BLUEPRINT-03 3.6.6: lines on the pad made for the moment and answered live, only out of what Frank has noticed; decisions stay written (source: chat; job suggest, 76)
+- 2026-12-30 his word 22:32: BLUEPRINT-08 Sound shown: no rings of sound on the ground in the game, noise is heard, never drawn (source: chat, after the yard)
