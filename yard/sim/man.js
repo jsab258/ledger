@@ -35,6 +35,7 @@ export class Watchman {
   }
   // ================================================================================================= what every step does
   step(dt) {
+    this.hums = this.state === 'calm' && this.taleName === 'round' && this.wary <= 0 && !this.alarm && !this.sitting && !this.saying && (this.t + this.night.humour * 17) % 17 < 9;          // all is well: he hums. When it stops he has noticed something, or has something to say
     this.dt = dt; this.t += dt; const g = this.g; this.busy = Math.max(0, this.busy - dt); this.wary = Math.max(0, this.wary - dt); this.bother = Math.max(0, this.bother - dt / 70); this.ear = Math.max(0, this.ear - dt * this.h.earGone); if (this.saying && (this.saying.t += dt) > this.saying.dur) this.saying = null;
     if (!g.done && this.state !== 'hold' && this.state !== 'stagger') { this.tk = (this.tk || 0) + 1; if (this.tk % 3 === 0) this.see(dt * 3); if (this.tk % 15 === 0) this.traces(); }
     this.walked = false; this.aimed = null; const stare = this.state === 'hunt' && this.sure >= this.h.cue && this.shape; if (stare) this.aimed = { x: this.shape.x, z: this.shape.z, y: 0.9 }; const r = stare ? {} : this.tale.next(); if (r.done) this.begin('calm', this.round(), 'round'); if (!this.walked) { this.vx *= 0.8; this.vz *= 0.8; if (Math.hypot(this.vx, this.vz) < 0.05) this.vx = this.vz = 0; this.speed = Math.hypot(this.vx, this.vz); }
