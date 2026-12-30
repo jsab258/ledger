@@ -1,0 +1,110 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The LEDGER plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+:root{--bg:#ffffff;--ink:#121212;--soft:#4a5257;--panel:#e9eff1;--rule:#121212;--thin:#c9d2d6;--red:#c8140d;--slate:#2e6f8e}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10191e;--ink:#eef1f2;--soft:#a9b5bb;--panel:#19262d;--rule:#eef1f2;--thin:#33434b;--red:#ff5a4f;--slate:#6fb3d1;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10191e;--ink:#eef1f2;--soft:#a9b5bb;--panel:#19262d;--rule:#eef1f2;--thin:#33434b;--red:#ff5a4f;--slate:#6fb3d1;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band>*{max-width:1000px;margin-inline:auto}
+.panel{background:var(--panel)}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.14;text-wrap:balance;margin-top:0}
+h1{font-size:clamp(32px,5.2vw,50px);font-weight:700;margin-bottom:12px}
+h2{font-size:clamp(25px,3.2vw,34px);font-weight:700;margin-bottom:12px;border-top:3px solid var(--rule);padding-top:12px}
+h3{font-size:20px;font-weight:600;margin-bottom:6px;margin-top:22px}
+p,ul,ol{margin-top:0;margin-bottom:14px}@media(min-width:900px){.band>p,.band>ul,.band>ol{padding-right:260px}}
+li{margin-bottom:6px}ul,ol{padding-left:1.25em}
+.lead{font-size:20px;line-height:1.5}
+.tab{display:block;height:10px;background:linear-gradient(var(--red),var(--red)) no-repeat 0 0/44px 10px;margin-bottom:14px}
+a{color:var(--slate);overflow-wrap:anywhere}
+details{border-top:1px solid var(--thin);padding-block:4px}details:last-of-type{border-bottom:1px solid var(--thin)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr) minmax(200px,38%);gap:4px 16px;align-items:start;padding-block:10px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible,a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+summary .n{font:700 26px/1 "Source Serif 4",Georgia,serif;color:var(--red)}
+summary strong{display:block;font-size:18px}summary .d{color:var(--soft);font-size:16px}
+.track{position:relative;display:block;height:14px;background:var(--panel);margin-top:6px}.track i{position:absolute;top:0;bottom:0;background:var(--slate)}
+.cost{font-size:14px;color:var(--soft)}
+.in{padding:2px 0 12px 50px;font-size:16px}.in p{margin-bottom:8px}
+.yes{border:2px solid var(--red);padding:18px 20px 8px}.yes h2{border:0;padding:0}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.42}
+th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--thin)}
+thead th{border-bottom:2px solid var(--rule);font-size:15px}
+.scroll{overflow-x:auto;margin-bottom:14px}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.lim{font-size:15px;color:var(--soft)}
+@media(max-width:760px){summary{grid-template-columns:30px minmax(0,1fr)}summary .c{grid-column:2}.in{padding-left:46px}}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:block;padding-block:10px;border-bottom:1px solid var(--thin)}.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{font-weight:600}.stack td[data-l]::before{content:attr(data-l) ": ";color:var(--soft);font-size:14px}}
+</style>
+<header class="band">
+<span class="tab"></span>
+<h1>From single pieces to the whole game</h1>
+<p class="lead">This week still makes single pieces. From 4 January they are joined, one street corner first, and then the game grows in the order below. If my guesses hold, all seven weeks stand in early August 2027. If everything costs double, in early January 2028.</p>
+<p class="lim">30 December 2026. This replaces the plan of 26 December.</p>
+</header>
+
+<section class="band panel"><div class="yes">
+<h2>Two answers this plan rests on</h2>
+<h3>1. Do we go on without Unreal?</h3>
+<p><b>Recommended: yes, today.</b> It was set for Sunday, but Sunday's list no longer holds much that could change it.</p>
+<ul>
+<li><b>For it:</b> the big search found 61 gaps, and none of them forces Unreal. Our docker beat Epic's MetaHuman in blind tests with still pictures. About 300 points of work would have been made twice.</li>
+<li><b>Still open:</b> 45 to 51 pictures a second with twenty people near you. Two known changes reach 58 to 60, measured, but they are not in yet. The light of twenty metres of street takes 230 MB, so a whole quarter needs a leaner way. Our own Windows program is being tried until Friday. People still move worse than in a big studio game.</li>
+<li><b>The way back:</b> step 1 is the test. If the corner does not run at 60 with twenty people, you decide again, about three to five weeks from now.</li>
+</ul>
+<h3>2. Do the six changes to the full game go into its design?</h3>
+<p><b>Recommended: yes.</b> They stand in the table further down.</p>
+</div></section>
+
+<section class="band">
+<h2>The road, step by step</h2>
+<p>Each bar shows when a step lands: its left end if my guess of the cost holds, its right end if everything costs double. The scale runs from January 2027 to the end of January 2028. A point is one hundredth of a week on your main account at this week's price. Tap a step for the details.</p>
+<details><summary><span class="n">1</span><span><strong>One corner, then two evenings</strong><span class="d">Two evenings in a row. Two people want you on the same one, and the one you turn down says so the next day.</span></span><span class="c"><span class="track" role="img" aria-label="lands between mid January and early February"><i style="left:4.55%;width:4.04%"></i></span><span class="cost">mid January to early February</span></span></summary><div class="in"><p><b>What is made:</b> One street corner where everything real stands together: man, clothes, walking, light, rain, a car. Then the evening you know, with the town's rules in it.</p><p><b>Done when:</b> The corner runs at 60 pictures a second with twenty people. If it cannot, Unreal is back on the table.</p><p><b>Guessed cost:</b> 122 points</p></div></details><details><summary><span class="n">2</span><span><strong>Your hands</strong><span class="d">Any crime against anybody in three streets, and a way out when you are seen.</span></span><span class="c"><span class="track" role="img" aria-label="lands between mid February and late March"><i style="left:11.36%;width:10.86%"></i></span><span class="cost">mid February to late March</span></span></summary><div class="in"><p><b>What is made:</b> Hiding, breaking in, getting away, fighting, taking a car. Hiding first, because the study says players remember it most and we have least of it.</p><p><b>Done when:</b> You go back into a yard without pay and without story, because it is fun.</p><p><b>Guessed cost:</b> 214 points</p></div></details><details><summary><span class="n">3</span><span><strong>The first week, whole</strong><span class="d">Monday to Sunday, about five hours.</span></span><span class="c"><span class="track" role="img" aria-label="lands between late March and early June"><i style="left:21.72%;width:16.660000000000004%"></i></span><span class="cost">late March to early June</span></span></summary><div class="in"><p><b>What is made:</b> The cab office, money, jobs, act one of the story, the big job of week one.</p><p><b>Done when:</b> Here you say whether it is fun and how big the rest becomes.</p><p><b>Guessed cost:</b> 184 points</p></div></details><details><summary><span class="n">4</span><span><strong>The last week, in rough</strong><span class="d">Your own first week, then a jump to December that reads what you did.</span></span><span class="c"><span class="track" role="img" aria-label="lands between late March and early June"><i style="left:22.47%;width:17.43%"></i></span><span class="cost">late March to early June</span></span></summary><div class="in"><p><b>What is made:</b> The ending and the week before it, without final pictures. Until now it stood near the end of the plan.</p><p><b>Done when:</b> From the ending alone a stranger can say how you played.</p><p><b>Guessed cost:</b> 22 points</p></div></details><details><summary><span class="n">5</span><span><strong>Police, your men, three rivals</strong><span class="d">Get robbed and find out through the town who did it.</span></span><span class="c"><span class="track" role="img" aria-label="lands between mid April and mid July"><i style="left:26.77%;width:21.709999999999997%"></i></span><span class="cost">mid April to mid July</span></span></summary><div class="in"><p><b>What is made:</b> Arrest, court, men of your own, firms that act by the same rules as you, the gunfight in the town.</p><p><b>Done when:</b> You do.</p><p><b>Guessed cost:</b> 132 points</p></div></details><details><summary><span class="n">6</span><span><strong>Weeks two to six</strong><span class="d">One game week after the other, about five hours each.</span></span><span class="c"><span class="track" role="img" aria-label="lands between early May and late August"><i style="left:31.82%;width:26.770000000000003%"></i></span><span class="cost">early May to late August</span></span></summary><div class="in"><p><b>What is made:</b> Every week gets one big planned job with two ways, and closes something of its own. Week five first: on paper things only happen to you there.</p><p><b>Done when:</b> You would play on after every one of them.</p><p><b>Guessed cost:</b> 157 points</p></div></details><details><summary><span class="n">7</span><span><strong>The rest of the Hook</strong><span class="d">Walk in anywhere.</span></span><span class="c"><span class="track" role="img" aria-label="lands between late May and early October"><i style="left:37.37%;width:32.330000000000005%"></i></span><span class="cost">late May to early October</span></span></summary><div class="in"><p><b>What is made:</b> The other roads, 24 rooms with two ways out each, 75 more people, forty smaller jobs.</p><p><b>Done when:</b> New rooms and people no longer change what you meet.</p><p><b>Guessed cost:</b> 174 points</p></div></details><details><summary><span class="n">8</span><span><strong>Everything to final quality</strong><span class="d">All seven weeks from the ferry to an ending, about twenty hours.</span></span><span class="c"><span class="track" role="img" aria-label="lands between early August and early January 2028"><i style="left:55.81%;width:37.620000000000005%"></i></span><span class="cost">early August to early January 2028</span></span></summary><div class="in"><p><b>What is made:</b> Faces, clothes, rooms, sound and menus, since no Unreal does it later. Then faster, then two rounds of mending.</p><p><b>Done when:</b> You say it is finished.</p><p><b>Guessed cost:</b> 162 points</p></div></details>
+<p style="margin-top:14px"><b>What is new against the old plan:</b> joining comes first. The ending is tried right after the first week, before the middle is filled. The step that handed everything to Unreal is gone, and the polish it would have brought is counted here instead.</p>
+</section>
+
+<section class="band panel">
+<h2>What changes in the full game</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>What</th><th>In the design today</th><th>From now on</th></tr></thead><tbody>
+<tr><td>Two people want you</td><td data-l="Today">Twice in seven weeks</td><td data-l="From now on">At least every second evening, in all seven weeks. The one you turn down answers by the next evening.</td></tr>
+<tr><td>Big planned jobs</td><td data-l="Today">One, early in the middle, is a must</td><td data-l="From now on">One in every week from two to six, each with two ways. Every week also closes something of its own.</td></tr>
+<tr><td>Being seen</td><td data-l="Today">No rule for the places</td><td data-l="From now on">Every place with a job has two ways out. That must be fixed before Mickey's office, Rita's shop and the other rooms are built.</td></tr>
+<tr><td>Why somebody is cold to you</td><td data-l="Today">The game knows it, you may never learn it</td><td data-l="From now on">You can find out within a game day who saw it and who told, in the book or from somebody's mouth.</td></tr>
+<tr><td>The ending</td><td data-l="Today">Made and checked last</td><td data-l="From now on">Tried right after the first week. Before the last week, the three worst things nobody has answered yet get an answer.</td></tr>
+<tr><td>Things that come back</td><td data-l="Today">The late return is what we aim for</td><td data-l="From now on">An answer in the same scene first, the late return second, three returns at most. That means less to write.</td></tr>
+</tbody></table></div>
+<p><b>What stays:</b> seven weeks, about twenty hours, three endings, any way that works counts, no levels, no hunger bars, no good-or-bad meter, police who only know what somebody saw.</p>
+<p><b>What only playing can tell:</b> money, how often is too often, how long the middle may be, and whether hiding is fun. Your evenings answer these.</p>
+</section>
+
+<section class="band">
+<h2>This week on three accounts</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Account</th><th>Now</th><th>Until Sunday evening</th></tr></thead><tbody>
+<tr><td>Main</td><td data-l="Now" class="num">41 %</td><td data-l="Until Sunday">What was planned brings it to about 76. The yard adds about 9, and the town's rules going into the game about 5. That makes 90. If something comes out cheaper, as most did this week, the next in line starts at once: blows and falls, dirt and wear on walls, fabrics.</td></tr>
+<tr><td>Main, the last 10 %</td><td data-l="Now" class="num"></td><td data-l="Until Sunday">Orders lie finished, and nothing starts without your word. Work begun before Monday 01:00 costs half of what it costs afterwards.</td></tr>
+<tr><td>Second, your Mac</td><td data-l="Now" class="num">fresh</td><td data-l="Until Sunday">The town: all seven weeks played by hand, with the six changes in it, until Friday evening. Then the other roads of the Hook, prepared one by one.</td></tr>
+<tr><td>Third, cloud</td><td data-l="Now" class="num">86 %</td><td data-l="Until Sunday">Fresh on Thursday at 04:00. Lips, Rita, Mandy, Mickey's office and the cab fill it, about a fifth of the week each.</td></tr>
+</tbody></table></div>
+<h3>From 4 January</h3>
+<p>Everything costs double, so a week holds about 55 points for building: 31 on the main account, 15 on the third, 9 on the second beside your own work there. The plan of 26 December counted only the main account's 31. Two more accounts, and the rules your town on the Mac already has, are why the end moves forward although nothing was cut. It counts on your Ultra plan staying as it is; it renews on 8 January.</p>
+</section>
+
+<section class="band panel">
+<h2>What is not known</h2>
+<ul>
+<li><b>The costs are guesses.</b> Single pieces took about half of their price this week. Joining is what cost most so far, and joining is what comes now. In the middle case, 1.4 times the guess, the end is early October.</li>
+<li><b>100 points for final quality are a rough guess.</b> Mickey's office and the cab will show what a room and a car really cost.</li>
+<li><b>The size of the two smaller accounts</b> is worked out from one long run, so it can be off by a third.</li>
+<li><b>Your own time is in it:</b> two and a half weeks for the first week of the game, about seven for the whole run at the end.</li>
+</ul>
+<h2 style="margin-top:30px">What you decide, and when</h2>
+<ol>
+<li><b>Today:</b> without Unreal, and the six changes.</li>
+<li><b>After step 1, mid January to early February:</b> does the corner hold, and do you want a third evening?</li>
+<li><b>After step 3:</b> is it fun, and how big does the rest become? A smaller version, with fewer people, jobs and rooms, saves about four to eight weeks.</li>
+</ol>
+</section>
+
+</body></html>

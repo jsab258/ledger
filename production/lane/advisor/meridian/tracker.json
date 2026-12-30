@@ -1,8 +1,8 @@
 {
  "shape": 2,
- "updated": "2026-12-30T07:30+01:00",
+ "updated": "2026-12-30T08:37+01:00",
  "goal": "A big studio game, made completely with AI.",
- "now": "This week we test whether it works without Unreal. On Sunday 3 January you decide.",
+ "now": "This week makes single pieces. From 4 January they are joined, one street corner first. Whether we go on without Unreal is yours to say, any time from today.",
  "road": [
   {
    "name": "Tests",
@@ -15,11 +15,11 @@
   },
   {
    "name": "Decision",
-   "when": "Sun 3 Jan"
+   "when": "from today"
   },
   {
    "name": "New plan",
-   "when": "right after"
+   "when": "ready, 30 Dec"
   },
   {
    "name": "Whole game",
@@ -73,6 +73,11 @@
  "dates": [
   {
    "at": "2026-12-30",
+   "what": "The plan to the end of the game is ready. Two answers from you: without Unreal, and six changes to the full game",
+   "you": true
+  },
+  {
+   "at": "2026-12-30",
    "what": "Rita's portraits from more sides, made on your PC in the evening. You are asked first.",
    "you": true
   },
@@ -89,6 +94,10 @@
    "at": "2026-12-30T19:00",
    "what": "The first three of twenty movements, on dressed people",
    "you": true
+  },
+  {
+   "at": "2026-12-30T19:30",
+   "what": "The yard at night: first look"
   },
   {
    "at": "2026-12-31T04:00",
@@ -113,22 +122,33 @@
   },
   {
    "at": "2027-01-03T12:00",
-   "what": "All results on one page, then your decision on Unreal",
-   "you": true
+   "what": "All results of the week on one page"
   }
  ],
  "jobs": [
   {
    "where": "mac",
-   "state": "paused",
+   "state": "running",
    "steps": [],
-   "name": "The town, second round",
-   "what": "Fewer and bigger crimes, a law that finishes, a story for an honest Frank, somebody to lose, endings that depend on how he was played.",
+   "name": "The town, whole game",
+   "what": "Round two gets finished. Then all seven weeks are played by hand by ten fresh players, with six changes out of the study of five games.",
    "fit": "Mends what its own report calls dull, before anybody writes the lines.",
-   "at": "2026-12-29T18:52",
-   "news": "Mended after the third player, then its allowance was used up on Tuesday evening. All its work is saved.",
+   "at": "2026-12-30T08:13",
+   "news": "Round two: five of five changes stand. It has gone on since the account was renewed this morning.",
    "q": "game",
-   "wait": "your \"continue\" there, after 08:00"
+   "wait": "until Friday evening, once you have pasted the new order"
+  },
+  {
+   "where": "main",
+   "state": "running",
+   "steps": [],
+   "name": "A yard at night",
+   "what": "One haulier's yard, one watchman, one thing to get out. Hiding and getting away, until being seen is half the fun and not the end.",
+   "wait": "ten hours at most, until this evening",
+   "fit": "The study says players remember this first, and it is what we have least of.",
+   "q": "game",
+   "at": "2026-12-30T08:33",
+   "start": "2026-12-30T08:33"
   },
   {
    "where": "cloud",

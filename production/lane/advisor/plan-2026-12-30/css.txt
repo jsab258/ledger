@@ -1,0 +1,39 @@
+<title>The LEDGER plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+:root{--bg:#ffffff;--ink:#121212;--soft:#4a5257;--panel:#e9eff1;--rule:#121212;--thin:#c9d2d6;--red:#c8140d;--slate:#2e6f8e}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10191e;--ink:#eef1f2;--soft:#a9b5bb;--panel:#19262d;--rule:#eef1f2;--thin:#33434b;--red:#ff5a4f;--slate:#6fb3d1;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10191e;--ink:#eef1f2;--soft:#a9b5bb;--panel:#19262d;--rule:#eef1f2;--thin:#33434b;--red:#ff5a4f;--slate:#6fb3d1;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band>*{max-width:1000px;margin-inline:auto}
+.panel{background:var(--panel)}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.14;text-wrap:balance;margin-top:0}
+h1{font-size:clamp(32px,5.2vw,50px);font-weight:700;margin-bottom:12px}
+h2{font-size:clamp(25px,3.2vw,34px);font-weight:700;margin-bottom:12px;border-top:3px solid var(--rule);padding-top:12px}
+h3{font-size:20px;font-weight:600;margin-bottom:6px;margin-top:22px}
+p,ul,ol{margin-top:0;margin-bottom:14px}@media(min-width:900px){.band>p,.band>ul,.band>ol{padding-right:260px}}
+li{margin-bottom:6px}ul,ol{padding-left:1.25em}
+.lead{font-size:20px;line-height:1.5}
+.tab{display:block;height:10px;background:linear-gradient(var(--red),var(--red)) no-repeat 0 0/44px 10px;margin-bottom:14px}
+a{color:var(--slate);overflow-wrap:anywhere}
+details{border-top:1px solid var(--thin);padding-block:4px}details:last-of-type{border-bottom:1px solid var(--thin)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr) minmax(200px,38%);gap:4px 16px;align-items:start;padding-block:10px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible,a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+summary .n{font:700 26px/1 "Source Serif 4",Georgia,serif;color:var(--red)}
+summary strong{display:block;font-size:18px}summary .d{color:var(--soft);font-size:16px}
+.track{position:relative;display:block;height:14px;background:var(--panel);margin-top:6px}.track i{position:absolute;top:0;bottom:0;background:var(--slate)}
+.cost{font-size:14px;color:var(--soft)}
+.in{padding:2px 0 12px 50px;font-size:16px}.in p{margin-bottom:8px}
+.yes{border:2px solid var(--red);padding:18px 20px 8px}.yes h2{border:0;padding:0}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.42}
+th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--thin)}
+thead th{border-bottom:2px solid var(--rule);font-size:15px}
+.scroll{overflow-x:auto;margin-bottom:14px}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.lim{font-size:15px;color:var(--soft)}
+@media(max-width:760px){summary{grid-template-columns:30px minmax(0,1fr)}summary .c{grid-column:2}.in{padding-left:46px}}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:block;padding-block:10px;border-bottom:1px solid var(--thin)}.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{font-weight:600}.stack td[data-l]::before{content:attr(data-l) ": ";color:var(--soft);font-size:14px}}
+</style>
