@@ -72,6 +72,8 @@ export function makeMap(seed = 1, o = {}) {
     { id: 'gate', name: 'gate lamp', x: 16.4, y: 3.9, z: 29.6, r: 8.5, i: 0.85, sw: { x: 16.35, z: 29.55 }, on: true, broken: false },
     { id: 'office', name: 'office lamp', x: 13.72, y: 2.75, z: 6.2, r: 7.5, i: 0.8, sw: { x: 21.2, z: 8.12, in: 'office' }, on: true, broken: false },
     { id: 'shed', name: 'shed lamp', x: 28.9, y: 3.2, z: 7.0, r: 7.5, i: 0.8, sw: { x: 29.25, z: 6.1, wz: 6.37, in: 'shed' }, on: true, broken: false },
+    // the big light on a pole over the hut: off, because it blows the fuse. dir: where it shines, half: how wide
+    { id: 'flood', flood: true, name: 'big light', x: 25.9, y: 3.75, z: 26.86, r: 27, i: 1.4, dir: [-0.421, -0.907], half: 1.12, sw: { x: 25.1, z: 26.4, wz: 26.9 }, on: false, broken: false },
   ];
   // ---- ways into the yard. kind says what the hands do. a = outside, b = inside -------------------------------------------------------
   const ways = {

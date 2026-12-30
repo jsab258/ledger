@@ -1,0 +1,7 @@
+// how many pictures one paint program of the page reads at once. An ordinary card gives sixteen; one more and the surface stays black.
+import { open } from './drive.mjs';
+const d = await open({ w: 320, h: 180, q: '' }); const r = await d.page.evaluate(async () => {
+  const Y = yard, out = []; for (const lan of [0, 1, 2, 3]) {
+    const AT = [{ id: 'low', x: 1.0, z: 21.0, y: 1.5 }, { id: 'tin', x: 39.2, z: 10.0, y: 1.6 }, { id: 'shed', x: 33, z: .8, y: 1.9 }].slice(0, lan); Y.begin({ seed: 3, level: lan, fix: { lanterns: AT, nailed: false, barred: false, belt: false }, stern: 0 }); for (let i = 0; i < 6; i++) { Y.step({ ...Y.NOHANDS }); Y.draw(); }
+    const R = Y.show.stage.R, gl = R.getContext(); let worst = [0, '', 0]; for (const p of R.info.programs) { const n = gl.getProgramParameter(p.program, gl.ACTIVE_UNIFORMS); let s = 0; const names = []; for (let i = 0; i < n; i++) { const u = gl.getActiveUniform(p.program, i), T = [gl.SAMPLER_2D, gl.SAMPLER_CUBE, gl.SAMPLER_2D_SHADOW, gl.SAMPLER_CUBE_SHADOW, gl.SAMPLER_2D_ARRAY, gl.SAMPLER_3D, gl.SAMPLER_2D_ARRAY_SHADOW]; if (T.includes(u.type)) { s += u.size; names.push(u.name + '×' + u.size); } } if (s > worst[0]) worst = [s, p.name + ' ' + names.join(' ')]; } out.push([lan, R.info.programs.length, ...worst, gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS)]);
+  } return out; }); for (const q of r) console.log(`${q[0]} lanterns: ${q[1]} programs, the greediest reads ${q[2]} (this machine allows ${q[4]}): ${q[3]}`); await d.close();

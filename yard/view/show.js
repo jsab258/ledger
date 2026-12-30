@@ -9,6 +9,8 @@ import { CUT } from './cut.js';
 import { J } from '../../src/body.js';
 
 const RINGS = { step: 1, rattle: 1, drawer: 1, door: 1, sash: 1, sheet: 1, glass: 1, stone: 1, crack: 1, blow: 1, thud: 1, tin: 1, coal: 1, roof: 1, key: 1, click: 1, handle: 1, tear: 1, lock: 1 };
+/** he looks over his shoulder and the hand with the torch is still on the other side: the light starts behind his body then, not inside it, or he would be white as chalk */
+function ownBody(m, face) { const c = 3 * J.chest, s = Math.sin(face), k = Math.cos(face), x = m.P[c] - m.hand[0], z = m.P[c + 2] - m.hand[2], ahead = x * s + z * k, side = Math.abs(x * k - z * s); return Math.max(0, ahead + 0.34) * clamp((0.42 - side) / 0.14, 0, 1); }
 export class Show {
   constructor(canvas, o = {}) { this.o = o; this.stage = new Stage(canvas, o); this.view = { yaw: 0, pitch: 0.24, free: 0 }; this.eye = null; this.calls = []; this.snd = o.sound || null; this.hooks = o.hooks || {}; }
   size(w, h, r) { this.w = w; this.h = h; this.stage.size(w, h, r); }
@@ -18,7 +20,7 @@ export class Show {
   }
   /** one sixtieth of a second */
   step(h) {
-    const g = this.game, ev = g.step(DT, h); this.t += DT; g.p.view = this.view.yaw; const a = this.f0; this.f0 = this.f1; this.f1 = a; this.frank.frank(DT, g.p, h); keepOut(this.frank, g.p, g.pl, DT, g.p.act && g.p.act.from ? 0 : 1, !!g.p.act); this.man.watch(DT, g.man, this.frank); keepOut(this.man, g.man, g.pl, DT, g.man.posture === 'climb' ? 0 : 1, g.man.posture === 'door' || g.man.sitting); this.frank.settle(DT); this.man.settle(DT); take(this.f1.F, this.frank); take(this.f1.M, this.man); this.f1.torch = { x: this.man.hand[0], y: this.man.hand[1], z: this.man.hand[2], yaw: g.man.face, pitch: g.man.pitch, on: g.man.torch, d: g.man.gazeAt?.d ?? 8 }; this.f0.torch ||= this.f1.torch; this.f1.cr = g.p.crouch || g.p.on ? 1 : 0;
+    const g = this.game, ev = g.step(DT, h); this.t += DT; g.p.view = this.view.yaw; const a = this.f0; this.f0 = this.f1; this.f1 = a; this.frank.frank(DT, g.p, h); keepOut(this.frank, g.p, g.pl, DT, g.p.act && g.p.act.from ? 0 : 1, !!g.p.act); this.man.watch(DT, g.man, this.frank); keepOut(this.man, g.man, g.pl, DT, g.man.posture === 'climb' ? 0 : 1, g.man.posture === 'door' || g.man.sitting); this.frank.settle(DT); this.man.settle(DT); take(this.f1.F, this.frank); take(this.f1.M, this.man); this.f1.torch = { x: this.man.hand[0], y: this.man.hand[1], z: this.man.hand[2], yaw: g.man.face, pitch: g.man.pitch, on: g.man.torch, d: g.man.gazeAt?.d ?? 8, push: ownBody(this.man, g.man.face) }; this.f0.torch ||= this.f1.torch; this.f1.cr = g.p.crouch || g.p.on ? 1 : 0;
     for (const e of ev) { if (e.type === 'sound' && RINGS[e.kind] && e.reach > 2.2 && e.by !== 'man') this.stage.ring(e.x, e.z, e.reach, (e.y > 1.5 && e.kind !== 'stone' ? 0.03 : 0.03) + g.pl.ground(e.x, e.z)); if (e.type === 'heard') this.stage.heard(e.x, e.z, Math.hypot(g.man.x - e.x, g.man.z - e.z)); if (e.type === 'say') { this.call = { ...e, t: 0 }; } if (e.type === 'ram') this.man.ram = 1; this.hooks.event?.(e, g); this.snd?.event(e, g, this); }
     if (this.call && (this.call.t += DT) > this.call.dur + 0.5) this.call = null; for (const [q, who] of [[this.frank, 'player'], [this.man, 'man']]) for (const i of [0, 1]) if (q.land[i]) this.snd?.foot(who, q, g);
     this.stage.ripples(DT); this.camera(DT, h); return ev;
@@ -50,7 +52,7 @@ export class Show {
   }
   arc(h) { const p = this.game.p, D = Math.min(HANDS.throwMax, Math.hypot(h.tx - p.x, h.tz - p.z)), T = 0.30 + D / 17, y0 = p.y + (p.crouch ? 1.1 : 1.6), vx = (h.tx - p.x) / T, vz = (h.tz - p.z) / T, vy = (h.ty - y0) / T + 4.905 * T, o = []; for (let i = 1; i <= 22; i++) { const t = T * i / 22; o.push([p.x + vx * t, y0 + vy * t - 4.905 * t * t, p.z + vz * t]); } return o; }
   draw(alpha = 1, dt = DT) {
-    const g = this.game, a = this.f0, b = this.f1; this.fF.show(blend(a.F, b.F, alpha), g.p); this.fM.show(blend(a.M, b.M, alpha), g.man); this.stage.dyn(g, dt, this.man, this.frank); const t = b.torch, u = a.torch || t; if (t) this.stage.shine(t.on, mix(u.x, t.x, alpha), mix(u.y, t.y, alpha), mix(u.z, t.z, alpha), u.yaw + wrap(t.yaw - u.yaw) * alpha, mix(u.pitch, t.pitch, alpha), t.d + 1);
+    const g = this.game, a = this.f0, b = this.f1; this.fF.show(blend(a.F, b.F, alpha), g.p); this.fM.show(blend(a.M, b.M, alpha), g.man); this.stage.dyn(g, dt, this.man, this.frank); const t = b.torch, u = a.torch || t; if (t) this.stage.shine(t.on, mix(u.x, t.x, alpha), mix(u.y, t.y, alpha), mix(u.z, t.z, alpha), u.yaw + wrap(t.yaw - u.yaw) * alpha, mix(u.pitch, t.pitch, alpha), t.d + 1, mix(u.push || 0, t.push || 0, alpha));
     const c = this.cam, cam = this.stage.cam; if (this.film) this.film(cam, this); else if (c) { cam.position.set(c.x, c.y, c.z); cam.lookAt(c.lx, c.ly, c.lz); const f = this.stage.fov + c.fov; if (Math.abs(f - cam.fov) > 0.05) { cam.fov = f; cam.updateProjectionMatrix(); } } { const q = this.cut; if (this.film || !q) CUT.cutK.value = 0; else { CUT.cutLo.value.fromArray(q.lo); CUT.cutHi.value.fromArray(q.hi); CUT.cutK.value = q.k < 0.01 ? 0 : q.k; } } this.stage.draw();
   }
   /** where on the screen something stands: [x, y, behind] in parts of the picture */

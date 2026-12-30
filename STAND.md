@@ -1,6 +1,7 @@
 # STAND - the yard at night
 
-Hour 3.4 of 10. The first round is done: three strangers, each eight tries or more, marks 7, 8 and 7 of 10. All three could say for every
+Hour 4.3 of 10. Two critics are looking at the whole; meanwhile later chases have become different from the first: the big light over
+the hut, and the fuse. The first round is done: three strangers, each eight tries or more, marks 7, 8 and 7 of 10. All three could say for every
 try why it ended and what they would try next. What they called unfair, too easy or broken is mended (see below); the second round
 comes after a critic has been at it.
 
@@ -22,6 +23,7 @@ comes after a critic has been at it.
     node play/bare.mjs                           the five hearts, each alone: yes or NO for every claim
     node play/measure.mjs 50 --from 1000         300 runs by six kinds of player and all measures (half a minute)
     node play/odd.mjs                            the odd corners: locked doors, broken panes, wild hands, a voice for every line
+    node play/measure.mjs 20 --level 2          a harder night, after being caught twice;  --stern 2  after two nights won
     node play/ways.mjs 8                         every way in and out forced: is one of them too good?
     node play/twoways.mjs                        from every place two ways out?
     node play/one.mjs bold 23 out.run            one run by program, told step by step
@@ -29,15 +31,17 @@ comes after a critic has been at it.
     node play/film.mjs out.run out.mp4 0 40 --sheet 20 --cols 4      a film and a sheet of pictures of a run
     node play/_look.mjs out.jpg a                the yard from fixed places;  play/_cam.mjs  through the player's own camera
 
-## Measures, 300 runs, hour 3.3 (wanted in brackets)
+## Measures, 300 runs, hour 4.0 (wanted in brackets)
 
 | | |
 |---|---|
-| each kind of player gets away (25 to 75) | careful 70, bold 58, fast 44, clumsy 36, thief of keys 60, stones 48 |
-| largest single way (under 40) | in: tin fence 25. Into the office: key 39, window 35. Out: shed 27 |
-| seen, and still away (40 or more) | 45 |
-| a run lasts 90 to 360 s | 66 of 100; the middle run of every kind is between 98 and 207 s |
-| near miss a minute (1) | 1.19 |
+| each kind of player gets away (25 to 75) | careful 72, bold 58, fast 44, clumsy 32, thief of keys 48, stones 46 |
+| largest single way (under 40) | in: tin fence 26. Into the office: window 43 (too much, by a little), key 31. Out: shed 26 |
+| seen, and still away (40 or more) | 42 |
+| a run lasts 90 to 360 s | 63 of 100; the middle run of every kind is between 93 and 197 s |
+| near miss a minute (1) | 1.17 |
+| nights after being caught once, twice, three times | 38, 38, 33 of 100 get away |
+| nights after winning once, twice, three times | 44, 45, 39 of 100 |
 
 ## Changed after the strangers
 
@@ -50,6 +54,14 @@ comes after a critic has been at it.
 - After a good night he has lit and mended what you used; after two he leaves the wireless off; some nights the key hangs on his belt.
 - The button means what you look at, and its mark is the big one. A ring of sound turns to lamp colour where it reaches his ears.
 - The camera never stands in a wall; a shadow leaves with its man; words on the plan of the last try do not lie on each other.
+
+## New in this hour
+
+- When he has lost a man for the second time he goes to the hut and throws the big light on: the middle of the yard white, long black
+  shadows behind lorry, crates and sheds. After about half a minute the fuse goes, and every lamp with it. He knows that fuse, goes to the box in
+  the office and mends it: twenty seconds of dark. The player may throw the lever too, or pull the fuse; he sees what was done.
+- The torch burns less close by and reaches further; the lamp in the office no longer bleaches a dark coat.
+- The page works out all its surfaces before the first picture, and a new night no longer makes it stop to think.
 
 ## Next
 
