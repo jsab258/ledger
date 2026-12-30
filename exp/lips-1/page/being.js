@@ -15,6 +15,8 @@ export const MOODS = {
 };
 export class Being extends Life {
   constructor(seed, mood = "plain") { super(seed); this.cues = []; this.mood = MOODS[mood] ?? MOODS.plain; this.name = mood; this.step(1.3 + (seed % 7) * .13); this.blinks = []; this.next.blink = this.t + 9e9; this.next.look = this.next.shift = this.next.mouth = 9e9; this.cues = []; this.hit = new Set(); this.zero = null; this.talking = true; this.aim(0, 0); this.rest = {}; }
+  // blinks go with his mood: a man who threatens hardly blinks, and nobody blinks twice in a second for no reason
+  blink(k = 1) { const l = this.blinks[this.blinks.length - 1], m = this.mood?.blink ?? 1; if (l && this.t - l.t < 1.1 / m) return; super.blink(k); this.next.blink = this.t + (2.6 + 3.4 * this.r()) / m; }
   // the words are known: he breathes in, looks up, sets his face. lead: seconds until the sound begins (at least)
   ready(snd, words, lead = .45) { const m = this.mood; this.snd = snd; this.weight = weigh(snd, words); this.words = words; this.zero = this.t + lead; this.cue(-lead + .02, 'breath', 1); this.cue(-lead + .02, 'nod', 1.0 + m.chin); this.cue(-lead + .06, 'tilt', m.tilt * .6); this.cue(-lead + .04, 'brow', .10 + Math.max(0, m.brow) * .4); this.cue(-lead + .10, 'frown', m.frown * .7); this.cue(-lead + .10, 'squint', m.squint * .7); if (m.away) this.cue(-lead + .02, 'look', [-.26, -.20]); if (m.blink > .5) this.cue(-lead + .03, 'blink', 1); this.phrase = -1; }
   // the next sentence: its words come while he is still in the pause

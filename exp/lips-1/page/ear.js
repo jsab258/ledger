@@ -24,9 +24,10 @@ export class Ear {
     while (this.C.length * HOP + WIN / 2 <= this.n || (all && this.C.length <= Math.floor(this.n / HOP))) { const k = this.C.length; this.C.push(this.cep(k)); if (k) { let e = 0; const a = (k - 1) * HOP; for (let i = 0; i < HOP; i++) { const v = a + i < this.n ? this.x[a + i] : 0; e += v * v; } this.top.push(Math.log(e / HOP + 1e-9)); } }
     // how loud he is: what this voice usually is, bent by what has been heard so far
     if (this.top.length) { const t = [...this.top].sort((a, b) => b - a), q = t.slice(0, Math.max(1, t.length / 5 | 0)), w = q.length / (q.length + (this.trust ?? 30)), v = q.reduce((a, b) => a + b, 0) / q.length, k = v > this.m.lev - 3 ? w : 0; this.shift = all && this.whole ? this.m.lev - v : (this.m.lev - v) * k + (this.carry ?? 0) * (1 - k); }
-    const last = this.C.length - 1, stop = all ? last : last - 4, m = this.m, F = new Float64Array(NC * CTX.length), Z = new Float64Array(m.d); if (!this.seq.length) return;
+    const last = this.C.length - 1, stop = all ? last : last - 4, m = this.m, F = new Float64Array(NC * CTX.length), Z = new Float64Array(m.d); if (!this.seq.length && !this.free) return;
     for (; this.N <= stop; this.N++) {
       const t = this.N; for (let c = 0; c < CTX.length; c++) { const f = this.C[Math.max(0, Math.min(last, t + CTX[c]))]; for (let i = 0; i < NC; i++) F[c * NC + i] = f[i] - m.mu[i] + (i ? 0 : this.shift * D0); } let zz = 0; for (let j = 0; j < m.d; j++) { let v = 0; for (let i = 0; i < F.length; i++) v += F[i] * m.A[i * m.d + j]; Z[j] = v; zz += v * v; }
+      if (this.free) { this.guess(Z, zz); if (!this.seq.length) continue; }
       const got = new Map(), e = t + 1; for (let j = 0; j < this.seq.length; j++) { const p = this.ix[j]; let s = got.get(p); if (!s) { s = [0, 1, 2].map(a => { const o = (p * 3 + a) * m.d; let v = zz; for (let i = 0; i < m.d; i++) { const q = m.M[o + i]; v += q * q - 2 * Z[i] * q; } return -.5 * v * EAR; }); got.set(p, s); } for (let a = 0; a < 3; a++) this.cum[j][a][e] = this.cum[j][a][t] + s[a]; }
       for (let j = 0; j < this.seq.length; j++) {
         const p = this.seq[j], IN = this.IN[j], [c1, c2, c3] = this.cum[j]; let best = LOW, bk = 0;
@@ -46,6 +47,12 @@ export class Ear {
     let had = .5, use = .5; for (const [p, a, b] of past) if (p !== 'SIL') { had += b - a; use += m.dur[p]; } const pace = Math.max(.7, Math.min(1.5, had / use)), t0 = (B.s - .5) * STEP, now = (e - .5) * STEP, p = this.seq[B.j], el = now - t0; const left = p === 'SIL' ? .5 : Math.max(.012, m.dur[p] * pace - el, el > m.dur[p] * pace ? .25 * m.dur[p] : 0), out = [...past, [p, t0, now + left, this.who[B.j], .5]]; let t = now + left;
     if (p !== 'SIL') for (let j = B.j + 1; j < k && t < now + .6; j++) { const q = this.seq[j]; if (q === 'SIL') { const w = this.who[j - 1], end = w >= 0 && (this.snd[w].end || w === this.snd.length - 1); if (end) { out.push(['SIL', t, t + .6, -1, 0]); break; } continue; } const d = m.dur[q] * pace; out.push([q, t, t + d, this.who[j], 0]); t += d; } return out;
   }
+}
+// the same ear without any words: which sound is it, from the sound alone. at(T) -> how likely each sound is, using what is known up to 80 ms later
+export class Bare extends Ear {
+  constructor(model, stay = .945) { super(model); this.free = true; this.f = []; this.al = []; this.stay = stay; this.K = model.names.length; }
+  guess(Z, zz) { const m = this.m, K = this.K, e = new Float64Array(K), a = new Float64Array(K); let hi = -1e9; for (let p = 0; p < K; p++) { let b = -1e9; for (let q = 0; q < 3; q++) { const o = (p * 3 + q) * m.d; let v = zz; for (let i = 0; i < m.d; i++) { const w = m.M[o + i]; v += w * w - 2 * Z[i] * w; } b = Math.max(b, -.5 * v * EAR); } e[p] = b; if (b > hi) hi = b; } let s = 0; const was = this.al[this.al.length - 1]; for (let p = 0; p < K; p++) { e[p] = Math.exp(e[p] - hi); a[p] = e[p] * (was ? this.stay * was[p] + (1 - this.stay) / K : 1 / K); s += a[p]; } for (let p = 0; p < K; p++) a[p] /= s; this.f.push(e); this.al.push(a); }
+  at(T, ahead = 16) { const n = this.al.length, K = this.K; if (!n) return null; const i = Math.max(0, Math.min(n - 1, Math.round(T / STEP + .5))), L = Math.min(n - 1, i + ahead); let b = new Float64Array(K).fill(1); for (let t = L; t > i; t--) { const e = this.f[t]; let s = 0; for (let p = 0; p < K; p++) s += e[p] * b[p]; s *= (1 - this.stay) / K; const c = new Float64Array(K); let z = 0; for (let p = 0; p < K; p++) { c[p] = this.stay * e[p] * b[p] + s; z += c[p]; } for (let p = 0; p < K; p++) c[p] /= z; b = c; } const o = new Float64Array(K), a = this.al[i]; let z = 0; for (let p = 0; p < K; p++) { o[p] = a[p] * b[p]; z += o[p]; } for (let p = 0; p < K; p++) o[p] /= z; return o; }
 }
 // several sentences on end: the words of each become known with the first piece of its own sound, not before
 export class Talk {
