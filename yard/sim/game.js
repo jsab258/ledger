@@ -7,13 +7,13 @@ import { Watchman } from './man.js';
 export const DT = 1 / 60;
 /** the hands of the player: speeds in metres a second, times in seconds. RULES.md says 1.6 / 1.2 / 0.9 / 5.5; what differs is explained in RULES-NEW.md */
 export const HANDS = {
-  walk: 2.1, crouch: 1.7, slow: 0.9, crouchSlow: 0.8, run: 5.5, runTin: 5.0, lean: 1.0,
+  walk: 2.0, crouch: 1.6, slow: 0.9, tinK: 0.88, crouchSlow: 0.8, run: 5.5, runTin: 4.6, lean: 1.0,
   acc: 16, accRun: 10, brake: 20, radius: 0.28,
   stepWalk: 0.74, stepCrouch: 0.62, stepRun: 1.30,
   noise: { slow: 0.4, crouch: 0.5, crouchSlow: 0.22, walk: 1, run: 2.6, lean: 0.25 }, tinRun: 13, tinWalk: 3.4, tinCrouch: 1.2,
   tap: 0.20,                                       // shorter than this the button means: quickly
   reach: 1.15, vault: 0.8, vaultTin: 1.15, climb: 1.5, climbTin: 2.1, van: 1.25, down: 0.55, window: 1.0, windowTin: 1.35,
-  force: 0.85, blows: 3, forceNoise: 9, crack: 14, drawerQuick: 0.8, drawerSlow: 2.3, drawerLoud: 6, drawerSoft: 1.5,
+  force: 0.8, blows: 8, forceNoise: 22, crack: 28, drawerQuick: 0.9, drawerSlow: 3.2, drawerLoud: 10, drawerSoft: 1.8,
   throwMax: 24, stones: 3, held: 1.7, grabFrom: 0.25,
 };
 /** how far a thing is heard when it lands on something */
@@ -37,7 +37,7 @@ export class Game {
   }
   ev(type, d = {}) { this.events.push({ type, t: this.t, ...d }); }
   /** a sound in the world. reach: how far a listening man hears it in the open at night */
-  sound(kind, x, z, reach, o = {}) { const e = { type: 'sound', kind, x, z, y: o.y ?? 0, reach, by: o.by || 'player', t: this.t, vol: o.vol }; this.events.push(e); if (e.by === 'player' && reach > 3) this.stats.sounds++; if (this.man && e.by !== 'man') this.man.hear(e); return e; }
+  sound(kind, x, z, reach, o = {}) { const e = { type: 'sound', kind, x, z, y: o.y ?? 0, reach, by: o.by || 'player', t: this.t, vol: o.vol, floor: o.floor, mode: o.mode, from: o.from }; this.events.push(e); if (e.by === 'player' && reach > 3) this.stats.sounds++; if (this.man && e.by !== 'man') this.man.hear(e); return e; }
   note(k, v) { this.log.push([+this.t.toFixed(2), k, v]); }
 
   step(dt, h) {
@@ -59,13 +59,13 @@ export class Game {
     const p = this.p, H = HANDS; p.gone += dt; const press = h.use && !p.useWas, lift = !h.use && p.useWas; p.useWas = h.use;
     const was = this.was ||= {}, edge = k => { const w = h[k] && !was[k]; was[k] = h[k]; return w; }, eC = edge('crouch'), eL = edge('lean'), eF = edge('fire'), eT = edge('tear'), eD = edge('drop');
     if (p.held) { this.heldStep(dt, eT, h); return; }
-    if (p.act) { this.actStep(dt, h, press, lift); if (p.act && !p.act.free) return; }
+    if (p.act) { if (!p.act.free) { if (eC && !p.on) { p.crouch = !p.crouch; this.ev('stance', { crouch: p.crouch }); } if (press && p.act.dur - p.act.t < 0.4) p.again = true; } this.actStep(dt, h, press, lift); if (p.act && !p.act.free) return; if (p.again) { p.again = false; const n = this.reachFor(); if (n) { this.use(n); return; } } }
     // stance
     if (eC && !(p.act && p.act.free)) { p.crouch = !p.crouch; p.lean = p.crouch ? p.lean : p.lean; this.ev('stance', { crouch: p.crouch }); }
     let m = Math.hypot(h.mx, h.mz), mx = m > 1e-6 ? h.mx / m : 0, mz = m > 1e-6 ? h.mz / m : 0; m = Math.min(1, m);
     if (eL) { if (p.lean) p.lean = null; else { p.lean = this.wallNear(p.x, p.z); if (p.lean) this.ev('lean', {}); } }
     if (h.run && m > 0.3 && p.crouch && !p.on) { p.crouch = false; this.ev('stance', { crouch: false }); }
-    let v = 0, mode = 'still'; if (m > 0.05) { if (h.run && !p.lean) { v = p.tin ? H.runTin : H.run; mode = 'run'; if (p.on) { v = 2.2; mode = 'walk'; } } else if (p.crouch) { const slow = h.slow || m < 0.55; v = slow ? H.crouchSlow : H.crouch; mode = slow ? 'crouchSlow' : 'crouch'; } else { const slow = h.slow || m < 0.55; v = slow ? H.slow : H.walk; mode = slow ? 'slow' : 'walk'; } }
+    let v = 0, mode = 'still'; if (m > 0.05) { if (h.run && !p.lean) { v = p.tin ? H.runTin : H.run; mode = 'run'; if (p.on) { v = 2.2; mode = 'walk'; } } else if (p.crouch) { const slow = h.slow || m < 0.55; v = slow ? H.crouchSlow : H.crouch; mode = slow ? 'crouchSlow' : 'crouch'; } else { const slow = h.slow || m < 0.55; v = slow ? H.slow : H.walk; mode = slow ? 'slow' : 'walk'; } if (p.tin && mode !== 'run') v *= H.tinK; }
     // along the wall
     if (p.lean) { const L = p.lean, away = mx * L.nx + mz * L.nz; if (h.run && m > 0.3 || away > 0.8 && m > 0.5) p.lean = null; else { const s = mx * -L.nz + mz * L.nx; mx = -L.nz * Math.sign(s); mz = L.nx * Math.sign(s); v = Math.abs(s) > 0.3 && m > 0.05 ? Math.min(v, p.crouch ? 0.9 : H.lean) : 0; if (v) mode = 'lean'; const nx = p.x + mx * 0.34, nz = p.z + mz * 0.34, q = this.wallNear(nx, nz, L); if (v && !q) { v = 0; p.lean.edge = Math.sign(s); } else { p.lean.edge = 0; if (q && v) { p.lean = { ...q, edge: 0 }; } } p.yaw += wrap(Math.atan2(L.nx, L.nz) - p.yaw) * Math.min(1, dt * 14); } }
     if (h.aim) { v = Math.min(v, 1.2); if (mode === 'run') mode = 'walk'; p.aim = [h.tx, h.ty, h.tz]; p.yaw += wrap(Math.atan2(h.tx - p.x, h.tz - p.z) - p.yaw) * Math.min(1, dt * 12); } else p.aim = null;
@@ -81,8 +81,8 @@ export class Game {
   /** a wall to stand against: the nearest side of something at least as high as he stands */
   wallNear(x, z, same = null) { let best = null, bd = 0.75; const need = this.p.crouch ? 0.85 : 1.25, y = this.p.y; for (const b of this.pl.near(x, z)) { if (b.y1 < y + need || b.y0 > y + 0.7) continue; const nx = clamp(x, b.x0, b.x1), nz = clamp(z, b.z0, b.z1), dx = x - nx, dz = z - nz, d = Math.hypot(dx, dz); if (d > bd || d < 1e-6) continue; let ux = dx / d, uz = dz / d; if (Math.abs(ux) > 0.02 && Math.abs(uz) > 0.02) continue; if (same && ux * same.nx + uz * same.nz < 0.9) continue; bd = d; best = { nx: Math.round(ux), nz: Math.round(uz), b, edge: 0 }; } return best; }
   tread(way, mode, dt) {
-    const p = this.p, H = HANDS; if (p.on && p.speed < 0.2) return; p.walked += way; const len = mode === 'run' ? H.stepRun : p.crouch || p.lean ? H.stepCrouch : H.stepWalk; if (p.walked < len) return; p.walked = 0; const f = floorAt(this.map, p.x, p.z, p.y); p.floor = f; let r = FLOOR[f] * (H.noise[mode] ?? 1); if (f === 'tin') r = mode === 'crouchSlow' ? 5 : mode === 'crouch' ? 9 : mode === 'slow' ? 8 : 17;
-    this.sound('step', p.x, p.z, r, { y: p.y, floor: f, vol: mode }); const e = this.events[this.events.length - 1]; e.floor = f; e.mode = mode;
+    const p = this.p, H = HANDS; if (p.on && p.speed < 0.2) return; p.walked += way; const len = mode === 'run' ? H.stepRun : p.crouch || p.lean ? H.stepCrouch : H.stepWalk; if (p.walked < len) return; p.walked = 0; const f = floorAt(this.map, p.x, p.z, p.y); p.floor = f; let r = FLOOR[f] * (H.noise[mode] ?? 1); if (f === 'tin') r = mode === 'crouchSlow' ? 5 : mode === 'crouch' ? 10 : mode === 'slow' ? 9 : 19;
+    this.sound('step', p.x, p.z, r, { y: p.y, floor: f, mode, vol: mode });
     if (p.tin) { const q = mode === 'run' ? H.tinRun : mode === 'walk' ? H.tinWalk : H.tinCrouch; if (q > 1.5) { this.sound('rattle', p.x, p.z, q, { y: 1 }); } }
   }
   // ---- on top of the van ----
@@ -97,8 +97,8 @@ export class Game {
     if (m.key && !m.key.taken && !m.key.belt && !p.key) add(m.key.at[0], m.key.at[1], { do: 'key', text: 'take the key' }, 1.0, -0.5);
     if (m.key.belt && !p.key && this.man && !p.tin) { const w = this.man, back = (p.x - w.x) * Math.sin(w.yaw) + (p.z - w.z) * Math.cos(w.yaw); if (back < 0.1) add(w.x, w.z, { do: 'belt', text: 'lift the key off his belt' }, 0.95, -0.9); }
     m.drawers.forEach((d, i) => { if (d.a < 0.99) add(d.at[0], d.at[1], { do: 'drawer', i, text: 'open the drawer', two: true }, 0.8, -0.1); });
-    for (const d of Object.values(m.doors)) { const [cx, cz] = d.axis === 'x' ? [d.x + d.w / 2, d.z] : [d.x, d.z + d.w / 2]; if (d.a < 0.5) { if (d.locked) add(cx, cz, p.key ? { do: 'unlock', door: d, text: 'unlock the door' } : { do: 'locked', door: d, text: d.barred ? 'locked and barred. Hold: put your shoulder to it' : 'locked. Hold: put your shoulder to it', two: true, force: true }, 1.2); else add(cx, cz, { do: 'door', door: d, text: d.sheet ? 'pull the tin aside' : d.id === 'wicket' ? 'open the gate' : 'open the door', two: true }, 1.2); } else { const e = this.leafEnd(d); add(e[0], e[1], { do: 'shut', door: d, text: 'close it' }, 0.9, 0.75); } }
-    { const w = m.window, out = p.z < 2.5; const q = out ? w.out : w.in; if (w.a > 0.9) add(q[0], q[1], { do: 'window', out, text: out ? 'climb in' : 'climb out' }, 0.95, -0.2); else add(q[0], q[1], { do: 'sash', out, text: w.nailed ? 'nailed up. Hold: break it in' : 'open the window', two: true, force: w.nailed }, 0.95, -0.1); }
+    for (const d of Object.values(m.doors)) { const [cx, cz] = d.axis === 'x' ? [clamp(p.x, d.x + 0.1, d.x + d.w - 0.1), d.z] : [d.x, clamp(p.z, d.z + 0.1, d.z + d.w - 0.1)]; if (d.a < 0.5) { if (d.locked) add(cx, cz, p.key ? { do: 'unlock', door: d, text: 'unlock the door' } : { do: 'locked', door: d, text: d.barred ? 'locked and barred. Hold: put your shoulder to it' : 'locked. Hold: put your shoulder to it', two: true, force: true }, 1.2); else add(cx, cz, { do: 'door', door: d, text: d.sheet ? 'pull the tin aside' : d.id === 'wicket' ? 'open the gate' : 'open the door', two: true }, 1.2); } else { const e = this.leafEnd(d); add(e[0], e[1], { do: 'shut', door: d, text: 'close it' }, 0.9, 0.75); } }
+    { const w = m.window, out = p.z < 2.5; const q = [clamp(p.x, w.x0 + 0.15, w.x1 - 0.15), out ? 2.3 : 2.8]; if (w.a > 0.9) add(q[0], q[1], { do: 'window', out, text: out ? 'climb in' : 'climb out' }, 1.05, -0.2); else add(q[0], q[1], { do: 'sash', out, text: w.nailed ? 'nailed up. Hold: break it in' : 'open the window', two: true, force: w.nailed }, 1.05, -0.1); }
     for (const a of m.lamps) if (a.on && !a.broken) add(a.sw.x, a.sw.z, { do: 'lamp', lamp: a, text: a.lantern ? 'put out the lantern' : 'switch off the ' + a.name }, a.lantern ? 1.1 : 0.9, 0.1); else if (!a.broken && !a.on) add(a.sw.x, a.sw.z, { do: 'lampOn', lamp: a, text: 'switch the lamp on' }, 0.7, 0.9);
     { const w = m.hut.wireless; add(w.at[0], w.at[1], { do: 'wireless', text: this.wireless.loud ? 'turn the wireless down' : 'turn the wireless up' }, 0.9); }
     { const k = m.tea.kettle; add(k.x - 0.6, k.z, { do: 'kettle', text: this.kettle.state === 'cold' ? 'put the kettle on' : 'take the kettle off' }, 0.75, 0.25); }
@@ -166,7 +166,7 @@ export class Game {
     for (const s of this.stones) { if (s.rest != null) { s.rest += dt; continue; } const n = 2; for (let i = 0; i < n; i++) { const q = dt / n, ox = s.x, oy = s.y, oz = s.z; s.vy -= 9.81 * q; s.x += s.vx * q; s.y += s.vy * q; s.z += s.vz * q; s.t += q; let hit = null, mat = null;
         for (const a of this.map.lamps) if (!a.broken && Math.hypot(a.x - s.x, a.y - s.y, a.z - s.z) < 0.34) { a.broken = true; a.on = false; a.off = this.t; a.by = 'player'; hit = 'lamp'; mat = 'glass'; this.ev('lamp', { id: a.id, on: false, broken: true }); break; }
         if (!hit) { const g = this.pl.ground(s.x, s.z); if (s.y <= g + 0.03) { hit = 'ground'; mat = floorAt(this.map, s.x, s.z); s.y = g + 0.03; } else for (const b of this.pl.near(s.x, s.z)) if (s.x > b.x0 && s.x < b.x1 && s.z > b.z0 && s.z < b.z1 && s.y > b.y0 && s.y < b.y1) { hit = 'box'; mat = METAL[b.kind] ? 'metal' : b.kind === 'pane' ? 'glass' : b.solidWall ? 'wall' : 'wood'; if (oy >= b.y1 - 0.05 && s.vy < 0) { s.y = b.y1 + 0.03; hit = 'top'; } else { s.x = ox; s.z = oz; } break; } }
-        if (hit) { if (!s.hit) { s.hit = true; this.sound(mat === 'glass' ? 'glass' : 'stone', s.x, s.z, LAND[mat] ?? 9, { y: s.y, by: 'stone', from: [s.fx, s.fz] }); const e = this.events[this.events.length - 1]; e.floor = mat; e.from = [s.fx, s.fz]; } if (hit === 'lamp') { s.vx *= 0.2; s.vz *= 0.2; s.vy = -1; } else if (hit === 'box') { s.vx = s.vz = 0; } else { s.rest = 0; break; } } } }
+        if (hit) { if (!s.hit) { s.hit = true; this.sound(mat === 'glass' ? 'glass' : 'stone', s.x, s.z, LAND[mat] ?? 9, { y: s.y, by: 'stone', from: [s.fx, s.fz], floor: mat }); } if (hit === 'lamp') { s.vx *= 0.2; s.vz *= 0.2; s.vy = -1; } else if (hit === 'box') { s.vx = s.vz = 0; } else { s.rest = 0; break; } } } }
     if (this.stones.length > 12) this.stones.shift();
   }
   dropTin() { const p = this.p; p.tin = false; this.tin.where = 'ground'; const o = { x: p.x + Math.sin(p.yaw) * 0.45, z: p.z + Math.cos(p.yaw) * 0.45 }; this.pl.push(o, 0.14, p.y, 0.2); this.tin.x = o.x; this.tin.z = o.z; this.sound('tin', o.x, o.z, 9); this.ev('tin', { how: 'dropped' }); this.note('drop'); }
@@ -194,7 +194,7 @@ export class Game {
 
   /** he looks within three metres of him and does not find him */
   nearMiss(dt) {
-    const m = this.man, p = this.p; if (!m || p.held || !inYard(p.x, p.z)) return; this.nmWait = Math.max(0, (this.nmWait || 0) - dt); if (m.state === 'sees' || m.sure > 0.3) { this.nm = 0; return; }
+    const m = this.man, p = this.p; if (!m || p.held || p.x < -2 || p.z < -2 || p.x > 42 || p.z > 32) return; this.nmWait = Math.max(0, (this.nmWait || 0) - dt); if (m.state === 'sees' || m.sure > 0.3) { this.nm = 0; return; }
     const g = m.gaze(); let near = false; if (g && !m.sitting) { const dx = g.x - m.x, dz = g.z - m.z, l2 = dx * dx + dz * dz || 1, t = clamp(((p.x - m.x) * dx + (p.z - m.z) * dz) / l2, 0, 1), d = Math.hypot(m.x + dx * t - p.x, m.z + dz * t - p.z); near = d < 3 && Math.hypot(p.x - m.x, p.z - m.z) < 12; }
     if (near) { this.nm = (this.nm || 0) + dt; if (this.nm > 0.25 && !this.nmOn && this.nmWait <= 0) { this.nmOn = true; this.stats.near++; this.stats.nearAt.push(+this.t.toFixed(1)); this.ev('near', { d: Math.hypot(p.x - m.x, p.z - m.z) }); } } else { if (this.nmOn) this.nmWait = 4; this.nmOn = false; this.nm = 0; }
   }
