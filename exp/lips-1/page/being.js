@@ -17,6 +17,8 @@ export class Being extends Life {
   constructor(seed, mood = "plain") { super(seed); this.cues = []; this.mood = MOODS[mood] ?? MOODS.plain; this.name = mood; this.step(1.3 + (seed % 7) * .13); this.blinks = []; this.next.blink = this.t + 9e9; this.next.look = this.next.shift = this.next.mouth = 9e9; this.cues = []; this.hit = new Set(); this.zero = null; this.talking = true; this.aim(0, 0); this.rest = {}; }
   // the words are known: he breathes in, looks up, sets his face. lead: seconds until the sound begins (at least)
   ready(snd, words, lead = .45) { const m = this.mood; this.snd = snd; this.weight = weigh(snd, words); this.words = words; this.zero = this.t + lead; this.cue(-lead + .02, 'breath', 1); this.cue(-lead + .02, 'nod', 1.0 + m.chin); this.cue(-lead + .06, 'tilt', m.tilt * .6); this.cue(-lead + .04, 'brow', .10 + Math.max(0, m.brow) * .4); this.cue(-lead + .10, 'frown', m.frown * .7); this.cue(-lead + .10, 'squint', m.squint * .7); if (m.away) this.cue(-lead + .02, 'look', [-.26, -.20]); if (m.blink > .5) this.cue(-lead + .03, 'blink', 1); this.phrase = -1; }
+  // the next sentence: its words come while he is still in the pause
+  more(snd, words, T) { const m = this.mood, w0 = this.words.length; this.weight = this.weight.concat(weigh(snd, words)); this.words = this.words.concat(words); this.snd = this.snd.concat(snd.map(s => ({ ...s, w: s.w + w0 }))); this.cue(T + .02, 'breath', .8); this.cue(T + .04, 'nod', .9 + m.chin); this.cue(T + .08, 'brow', .06 + Math.max(0, m.brow) * .4); this.cue(T + .10, 'press', 0); }
   cue(T, k, v) { this.cues.push([this.zero + T, k, v]); this.cues.sort((a, b) => a[0] - b[0]); }
   // what is known of the line now (as place() gives it); T: the moment being said
   hear(line, T) {

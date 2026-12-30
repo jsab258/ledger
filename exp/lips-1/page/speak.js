@@ -19,22 +19,27 @@ export function plan(line, snd, o = {}) {
   const soft = [], hard = []; line.forEach(([p, a, b, i, h], k) => {
     if (b <= a) return; const S = SOUND[p] ?? SOUND.AH, stress = i >= 0 && VOWEL.has(p) ? snd[i]?.s : null, d = b - a, big = VOWEL.has(p) ? (stress ? 1.06 : .70) : 1, long = VOWEL.has(p) ? clamp(.80 + 1.9 * (d - .06), .78, 1.12) : 1; const n = S.a.length;
     S.a.forEach(([f, sh], q) => { const c = a + f * d, hw = p === 'SIL' ? d / 2 : n > 1 ? d * .22 : d * .5; soft.push({ c: p === 'SIL' ? (a + b) / 2 : c, h: hw, r: S.r, s: S.s * (n > 1 ? .95 : 1), w: sh, k: big * long, v: VOWEL.has(p), sil: p === 'SIL' }); });
-    if (p in LIPS) { const next = line[k + 1], prev = line[k - 1], again = next && next[0] in LIPS; hard.push({ n: 'shut', a: a - .004, b: again ? b : a + d * LIPS[p] + (p === 'M' ? -.006 : 0), r0: prev && prev[0] === 'SIL' ? .11 : clamp(prev ? (prev[2] - prev[1]) * .62 : .08, .055, .085), r1: .075, k: p === 'M' ? .86 : 1 }); }
-    if (p in BITE) hard.push({ n: 'bite', a: a + .006, b: a + d * (p === 'F' ? .86 : .78), r0: .062, r1: .062, k: BITE[p] });
+    const prev = line[k - 1], next = line[k + 1], len = q => q ? q[2] - q[1] : 0;
+    // lips shut: the closing falls in the end of the sound before, the parting right after the held part; two lip sounds in a row are one closure
+    if (p in LIPS) { const again = next && next[0] in LIPS, bit = prev && prev[0] in BITE; hard.push({ n: 'shut', a: a + (bit ? Math.min(.014, d * .4) : -.004), b: again ? b : Math.max(a + d * LIPS[p] + (p === 'M' ? -.004 : 0), a + (bit ? .030 : .022)), r0: prev && prev[0] === 'SIL' ? .11 : bit ? .034 : clamp(prev ? len(prev) * .62 : .08, .055, .085), r1: .075, k: 1, t: p === 'M' ? -.55 : -1.0 }); }
+    // teeth on the lower lip; if a lip sound follows at once he lets go sooner
+    if (p in BITE) { const lip = next && next[0] in LIPS; hard.push({ n: 'bite', a: a + (lip ? -.012 : .006), b: lip ? b - .010 : a + d * (p === 'F' ? .86 : .78), r0: .062, r1: lip ? .034 : .062, k: BITE[p] }); }
     if (p in TIP) hard.push({ n: 'tip', a: a + .008, b: a + d * TIP[p] - .004, r0: .050, r1: p === 'L' ? .060 : .045, k: 1 });
     if (p in BACK) hard.push({ n: 'back', a: a + .008, b: a + d * BACK[p], r0: .055, r1: .055, k: 1 });
+    if (p === 'SIL' && (d > .15 || !line[k + 1] || !line[k - 1])) { const last = !line[k + 1], first = !line[k - 1]; hard.push({ n: 'rest', a: first ? a - 9 : a + Math.min(.155, d * .55), b: last ? b + 9 : b - .050 - .0, r0: .150, r1: .072, k: 1 }); }
   }); return { soft, hard, end: line.length ? line[line.length - 1][2] : 0 };
 }
 // ---- the shapes at one moment, from the events. loud: 0..1
 export function shapes(P, t, loud = .6, o = {}) {
   const w = {}; let sum = 1e-9; for (const e of P.soft) { const d = Math.abs(t - e.c); if (d > e.h + .32) continue; const x = Math.max(d - e.h * .55, 0) / (e.h * .45 + e.r), k = e.s * Math.exp(-Math.pow(x, 1.6) * 2.3); if (k < 1e-4) continue; sum += k; const g = e.v ? e.k * (.80 + .34 * loud) * (o.open ?? 1) : e.k; for (const n in e.w) w[n] = (w[n] || 0) + k * g * e.w[n]; } for (const n in w) w[n] /= sum; return w;
 }
-export function holds(P, t) { const h = { shut: 0, bite: 0, tip: 0, back: 0 }; for (const e of P.hard) { if (t < e.a - e.r0 || t > e.b + e.r1) continue; h[e.n] = Math.max(h[e.n], e.k * bump(t, e.a, e.b, e.r0, e.r1)); } return h; }
+export function holds(P, t) { const h = { shut: 0, bite: 0, tip: 0, back: 0, rest: 0, t: -1 }; for (const e of P.hard) { if (t < e.a - e.r0 || t > e.b + e.r1) continue; const v = e.k * bump(t, e.a, e.b, e.r0, e.r1); if (v > h[e.n]) { h[e.n] = v; if (e.n === 'shut') h.t = e.t; } } return h; }
 // ---- lips that must meet do meet, teeth that must touch the lip do: whatever the other shapes ask, the gap is brought to where the sound needs it. m: the measured effect of every movement (mm)
 export function close(w, h, m, o = {}) {
   const gap = q => { let g = m.gap0; for (const n in q) g += (m.G[n] ?? 0) * q[n]; return g; }, out = { ...w };
   if (h.bite > .001) { const f = 1 - .93 * h.bite; for (const n of ['AA', 'EH', 'EE', 'OH', 'OO', 'SS', 'SH', 'TH', 'RR']) if (out[n]) out[n] *= f; out.FV = Math.max(out.FV || 0, 0) * (1 - h.bite) + h.bite; }
-  if (h.shut > .001) { const g = gap(out), want = mix(g, o.tight ?? -.9, h.shut), free = g - (out.MB || 0) * m.G.MB; out.MB = (out.MB || 0) * (1 - h.shut) + .72 * h.shut; let open = 0; for (const n in out) if ((m.G[n] ?? 0) > 0) open += m.G[n] * out[n]; const need = want - m.gap0 - out.MB * m.G.MB; if (open > 1e-6) { const f = clamp(need / open, 0, 1); for (const n in out) if ((m.G[n] ?? 0) > 0) out[n] *= f; } }
+  if (h.rest > .001) for (const n in out) if (n !== 'press') out[n] *= 1 - h.rest;
+  if (h.shut > .001) { const g = gap(out), want = mix(g, h.t ?? -.9, h.shut), free = g - (out.MB || 0) * m.G.MB; out.MB = (out.MB || 0) * (1 - h.shut) + .72 * h.shut; let open = 0; for (const n in out) if ((m.G[n] ?? 0) > 0) open += m.G[n] * out[n]; const need = want - m.gap0 - out.MB * m.G.MB; if (open > 1e-6) { const f = clamp(need / open, 0, 1); for (const n in out) if ((m.G[n] ?? 0) > 0) out[n] *= f; } }
   if (h.tip > .001) { let drop = 0; for (const n in out) drop -= (m.T[n] ?? 0) * out[n]; out.TT = clamp(h.tip * (m.reach + drop) / 10, 0, 1.6); } if (h.back > .001) out.KK = h.back * .9; for (const n in out) if (out[n] < 0 && n !== 'MB') out[n] = 0; return out;
 }
 // ---- how loud, 0..1, at any moment: from the listener's own steps of 5 ms. lev: how loud this voice usually is

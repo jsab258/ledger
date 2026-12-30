@@ -23,7 +23,7 @@ export class Ear {
   listen(all) {
     while (this.C.length * HOP + WIN / 2 <= this.n || (all && this.C.length <= Math.floor(this.n / HOP))) { const k = this.C.length; this.C.push(this.cep(k)); if (k) { let e = 0; const a = (k - 1) * HOP; for (let i = 0; i < HOP; i++) { const v = a + i < this.n ? this.x[a + i] : 0; e += v * v; } this.top.push(Math.log(e / HOP + 1e-9)); } }
     // how loud he is: what this voice usually is, bent by what has been heard so far
-    if (this.top.length) { const t = [...this.top].sort((a, b) => b - a), q = t.slice(0, Math.max(1, t.length / 5 | 0)), w = q.length / (q.length + (this.trust ?? 30)), v = q.reduce((a, b) => a + b, 0) / q.length; this.shift = all && this.whole ? this.m.lev - v : (this.m.lev - v) * w * (v > this.m.lev - 3 ? 1 : 0); }
+    if (this.top.length) { const t = [...this.top].sort((a, b) => b - a), q = t.slice(0, Math.max(1, t.length / 5 | 0)), w = q.length / (q.length + (this.trust ?? 30)), v = q.reduce((a, b) => a + b, 0) / q.length, k = v > this.m.lev - 3 ? w : 0; this.shift = all && this.whole ? this.m.lev - v : (this.m.lev - v) * k + (this.carry ?? 0) * (1 - k); }
     const last = this.C.length - 1, stop = all ? last : last - 4, m = this.m, F = new Float64Array(NC * CTX.length), Z = new Float64Array(m.d); if (!this.seq.length) return;
     for (; this.N <= stop; this.N++) {
       const t = this.N; for (let c = 0; c < CTX.length; c++) { const f = this.C[Math.max(0, Math.min(last, t + CTX[c]))]; for (let i = 0; i < NC; i++) F[c * NC + i] = f[i] - m.mu[i] + (i ? 0 : this.shift * D0); } let zz = 0; for (let j = 0; j < m.d; j++) { let v = 0; for (let i = 0; i < F.length; i++) v += F[i] * m.A[i * m.d + j]; Z[j] = v; zz += v * v; }
@@ -46,6 +46,16 @@ export class Ear {
     let had = .5, use = .5; for (const [p, a, b] of past) if (p !== 'SIL') { had += b - a; use += m.dur[p]; } const pace = Math.max(.7, Math.min(1.5, had / use)), t0 = (B.s - .5) * STEP, now = (e - .5) * STEP, p = this.seq[B.j], el = now - t0; const left = p === 'SIL' ? .5 : Math.max(.012, m.dur[p] * pace - el, el > m.dur[p] * pace ? .25 * m.dur[p] : 0), out = [...past, [p, t0, now + left, this.who[B.j], .5]]; let t = now + left;
     if (p !== 'SIL') for (let j = B.j + 1; j < k && t < now + .6; j++) { const q = this.seq[j]; if (q === 'SIL') { const w = this.who[j - 1], end = w >= 0 && (this.snd[w].end || w === this.snd.length - 1); if (end) { out.push(['SIL', t, t + .6, -1, 0]); break; } continue; } const d = m.dur[q] * pace; out.push([q, t, t + d, this.who[j], 0]); t += d; } return out;
   }
+}
+// several sentences on end: the words of each become known with the first piece of its own sound, not before
+export class Talk {
+  constructor(model) { this.m = model; this.ear = null; this.old = []; this.oldTop = []; this.n = 0; this.t0 = 0; this.i0 = 0; }
+  say(snd) { if (this.ear) { this.ear.end(); this.old = this.place(); this.oldTop = this.top; this.i0 += this.ear.snd.length; } const s = this.ear?.shift ?? 0; this.ear = new Ear(this.m); this.ear.carry = s; this.ear.say(snd); this.t0 = this.n / RATE; }
+  feed(x) { this.ear.feed(x); this.n += x.length; }
+  end() { this.ear.end(); }
+  get top() { return this.oldTop.length ? this.oldTop.concat(this.ear.top) : this.ear.top; }
+  get shift() { return this.ear.shift; }
+  place() { const now = this.ear.place().map(([p, a, b, i, h]) => [p, a + this.t0, b + this.t0, i < 0 ? -1 : i + this.i0, h]), out = this.old.map(q => [...q]); for (const q of now) { const l = out[out.length - 1]; if (l && l[0] === 'SIL' && q[0] === 'SIL') { l[2] = Math.max(l[2], q[2]); l[4] = q[4]; } else { if (l && l[2] > q[1]) l[2] = Math.max(l[1], q[1]); out.push(q); } } return out; }
 }
 // a model kept as text: numbers in base64
 export function readModel(o) { const f = s => { const b = typeof atob === 'function' ? Uint8Array.from(atob(s), c => c.charCodeAt(0)) : Buffer.from(s, 'base64'); return new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)); }; return { names: o.names, d: o.d, mu: f(o.mu), A: f(o.A), M: f(o.M), dur: o.dur, lev: o.lev }; }

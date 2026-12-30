@@ -64,8 +64,8 @@ def measure(M, d, w, x):
             if not first: r['late'].append(('shuts ' + p, round(a, 2), 1000 * (fine[lo] - a)))
             r['late'].append(('parts ' + p, round(b, 2), 1000 * (fine[hi] - b)))
         else:
-            c = (fine > a + .2 * (b - a)) & (fine < b - .1 * (b - a)); tt = np.interp(fine, t, m['touch']); vis = gi(fine); fw = np.interp(fine, t, m['forward']); ok = (tt > -1.0) & (vis > .8) & (vis < 5.5) & (fw < 7)
-            if not (ok & c).any(): r['miss'].append((p, round(a, 2), 'lip %.1f mm below the teeth, gap %.1f' % (-tt[c].max(), vis[c].mean()))); continue
+            c = (fine > a + .2 * (b - a)) & (fine < b - .1 * (b - a)); tt = np.interp(fine, t, m['touch']); vis = gi(fine); fw = np.interp(fine, t, m['forward']); ok = (tt > 2.2) & (vis > 1.0) & (vis < 4.6) & (fw < 3.7)
+            if not (ok & c).any(): r['miss'].append((p, round(a, 2), 'lip %.1f mm up the teeth, %.1f before them, gap %.1f' % (tt[c].mean(), fw[c].mean(), vis[c].mean()))); continue
             k = np.flatnonzero(ok & c); lo = k[0]
             while lo > 0 and ok[lo - 1]: lo -= 1
             r['late'].append(('bites ' + p, round(a, 2), 1000 * max(fine[lo] - a - .02, min(0, fine[lo] - a + .06))))
@@ -76,7 +76,11 @@ def measure(M, d, w, x):
         # he begins to open when the sound begins, no sooner than a breath before
         first = next(q for q in line if q[1] >= a - .01 and q[0] != 'SIL')
         if first[0] not in RELEASE and first[0] not in 'FV':
-            o = np.flatnonzero((t > a - .3) & (t < a + .3) & (g > .8)); r['late'].append(('opens', round(a, 2), 1000 * (t[o[0]] - a) if len(o) else 999))
+            fine = np.arange(a - .3, a + .3, .002); on = gi(fine) > .8; k = int(np.searchsorted(fine, a + .06))
+            if on[k]:
+                while k > 0 and on[k - 1]: k -= 1
+            else: k = k + int(np.argmax(on[k:])) if on[k:].any() else len(fine) - 1
+            r['late'].append(('opens', round(a, 2), 1000 * (fine[k] - a)))
     r['shut'] = max(shut) if shut else 0
     # trembling: small back-and-forth quicker than a mouth can speak
     h = np.convolve(g, [.25, .5, .25], 'same'); v = np.diff(h); turn = np.flatnonzero((v[1:] * v[:-1] < 0)) + 1; n = 0
