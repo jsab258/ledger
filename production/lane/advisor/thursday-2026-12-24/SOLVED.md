@@ -495,6 +495,7 @@ Blueprint: 8.x (TECH-PLAN.md), in lane-2026-11, production/lane/blueprint.
    d. The accent: Ron is a man of the Humber. Say what each candidate sounds like, and drop none for it without saying so.
    e. ROUND 2, tomorrow by 18:50: the same Ron in three or four ages and origins (at least one of each kind that works), today's best of round 1 among them, unmarked. The question is two: "Which one is Ron?" and "Does he sound 58?" A new voice for Ron is the owner's choice alone; nothing changes in the game before it.
    f. models\small was deleted for room. Fetch it again only when c needs it, for one night or one half day, and let it go again.
+9. HIS EAR, ROUND 3, 30 December, 16:26 (PICK-3.json): RON = "worn", and he sounds 58: "Right"; settled. Haigh and Ada: yours beat today's, two of two each. Rita: neither on one line, no pick on the other: ROUND 4 for her alone, from women in their fifties, her page the hour it stands. What to do next, whole: PICK-3.json, "next".
 Blueprint: 5.13, 3.6 and 8.x, in lane-2026-11, production/lane/blueprint.
 
 ## clothes2 (job 42, written anew 27 December, 13:30)
@@ -890,3 +891,9 @@ Blueprint: 5, 1, in lane-2026-11, production/lane/blueprint.
 1. One message, word for word, to the session "program"; nothing else is done or sent.
 2. Why: its order asks for a measurement job stress has already made; the facts stand in block program, point 8.
 Blueprint: 5, 1, in lane-2026-11, production/lane/blueprint.
+
+## post-46 (messenger to job livevoice, 30 December, 16:38)
+
+1. One message, word for word, to the session "livevoice"; nothing else is done or sent.
+2. Why: the owner's picks of round 3 lie in PICK-3.json since 16:34, and the session still said it was waiting for them.
+Blueprint: 5.13, in lane-2026-11, production/lane/blueprint.

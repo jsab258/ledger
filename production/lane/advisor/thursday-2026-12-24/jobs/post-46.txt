@@ -1,0 +1,8 @@
+model: claude-sonnet-5-6
+effort: low
+
+Read block "post-46" in ..\SOLVED.md. You are a messenger, three minutes, nothing else. Another Claude session on this PC is called "livevoice" (background session, folder C:\Users\Jafar\ledger-work\livevoice). Find it with ListAgents and give it this message with SendMessage, word for word:
+
+"From the advisor, 30 December 16:38. His picks of round 3 are in your folder: PICK-3.json, with what they mean and what comes next. In short: Ron is 'worn' and sounds 58, settled; Haigh and Ada take your new voices; Rita is open, so make round 4 for her alone, out of women in their fifties as you did with Ron, three or four that differ in kind. Her page as soon as it stands, Thursday noon if you can, 18:45 at the latest; I put it up the same hour. Then Ron, Haigh and Ada to talk to out loud by Friday evening. Go on without waiting for anybody."
+
+Then write result.txt here: whether the session was found and what SendMessage answered. Send nothing to anybody else.
