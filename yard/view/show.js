@@ -19,7 +19,7 @@ export class Show {
     const g = this.game, ev = g.step(DT, h); this.t += DT; g.p.view = this.view.yaw; const a = this.f0; this.f0 = this.f1; this.f1 = a; this.frank.frank(DT, g.p, h); this.man.watch(DT, g.man, this.frank); take(this.f1.F, this.frank); take(this.f1.M, this.man); this.f1.torch = { x: this.man.hand[0], y: this.man.hand[1], z: this.man.hand[2], yaw: g.man.face, pitch: g.man.pitch, on: g.man.torch, d: g.man.gazeAt?.d ?? 8 }; this.f0.torch ||= this.f1.torch; this.f1.cr = g.p.crouch || g.p.on ? 1 : 0;
     for (const e of ev) { if (e.type === 'sound' && RINGS[e.kind] && e.reach > 2.2 && e.by !== 'man') this.stage.ring(e.x, e.z, e.reach, (e.y > 1.5 && e.kind !== 'stone' ? 0.03 : 0.03) + g.pl.ground(e.x, e.z)); if (e.type === 'say') { this.call = { ...e, t: 0 }; } this.hooks.event?.(e, g); this.snd?.event(e, g, this); }
     if (this.call && (this.call.t += DT) > this.call.dur + 0.5) this.call = null; for (const [q, who] of [[this.frank, 'player'], [this.man, 'man']]) for (const i of [0, 1]) if (q.land[i]) this.snd?.foot(who, q, g);
-    this.camera(DT, h); return ev;
+    this.stage.ripples(DT); this.camera(DT, h); return ev;
   }
   // ---- the camera: behind him, a little to the right, high enough to look over a crate when he crouches
   camera(dt, h) {
@@ -38,7 +38,7 @@ export class Show {
   }
   arc(h) { const p = this.game.p, D = Math.min(HANDS.throwMax, Math.hypot(h.tx - p.x, h.tz - p.z)), T = 0.30 + D / 17, y0 = p.y + (p.crouch ? 1.1 : 1.6), vx = (h.tx - p.x) / T, vz = (h.tz - p.z) / T, vy = (h.ty - y0) / T + 4.905 * T, o = []; for (let i = 1; i <= 22; i++) { const t = T * i / 22; o.push([p.x + vx * t, y0 + vy * t - 4.905 * t * t, p.z + vz * t]); } return o; }
   draw(alpha = 1, dt = DT) {
-    const g = this.game, a = this.f0, b = this.f1; this.fF.show(blend(a.F, b.F, alpha), g.p); this.fM.show(blend(a.M, b.M, alpha), g.man); this.stage.dyn(g, dt, this.man, this.frank); this.stage.ripples(dt); const t = b.torch, u = a.torch || t; if (t) this.stage.shine(t.on, mix(u.x, t.x, alpha), mix(u.y, t.y, alpha), mix(u.z, t.z, alpha), u.yaw + wrap(t.yaw - u.yaw) * alpha, mix(u.pitch, t.pitch, alpha), t.d + 1);
+    const g = this.game, a = this.f0, b = this.f1; this.fF.show(blend(a.F, b.F, alpha), g.p); this.fM.show(blend(a.M, b.M, alpha), g.man); this.stage.dyn(g, dt, this.man, this.frank); const t = b.torch, u = a.torch || t; if (t) this.stage.shine(t.on, mix(u.x, t.x, alpha), mix(u.y, t.y, alpha), mix(u.z, t.z, alpha), u.yaw + wrap(t.yaw - u.yaw) * alpha, mix(u.pitch, t.pitch, alpha), t.d + 1);
     const c = this.cam, cam = this.stage.cam; if (this.film) this.film(cam, this); else if (c) { cam.position.set(c.x, c.y, c.z); cam.lookAt(c.lx, c.ly, c.lz); const f = this.stage.fov + c.fov; if (Math.abs(f - cam.fov) > 0.05) { cam.fov = f; cam.updateProjectionMatrix(); } } const hide = g.p.held == null && this.eye && this.eye.d < 0.75 && !this.film; this.fF.root.visible = !hide; this.stage.draw();
   }
   /** where on the screen something stands: [x, y, behind] in parts of the picture */

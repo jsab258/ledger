@@ -58,7 +58,7 @@ export function makeMap(seed = 1, o = {}) {
   // ---- things to stand behind ---------------------------------------------------------------------------------------------
   const crate = (x0, x1, z0, z1, y1) => S.push(B('crate', x0, x1, z0, z1, y1));
   crate(4.6, 6.4, 23.6, 25.4, 1.3); crate(7.8, 9.6, 25.6, 27.4, 2.2); crate(8.4, 9.6, 21.4, 22.6, 1.15); crate(12.2, 14.0, 23.4, 24.6, 1.3); crate(3.0, 4.2, 27.7, 28.9, 1.2);
-  S.push(B('pallets', 6.9, 8.5, 4.3, 5.9, 1.25)); S.push(B('barrels', 9.8, 11.2, 9.4, 10.6, 1.0)); S.push(B('butt', 12.7, 13.6, 2.7, 3.6, 1.15)); S.push(B('tyres', 24.6, 25.9, 4.0, 5.3, 1.2));
+  S.push(B('pallets', 6.9, 8.5, 4.3, 5.9, 1.25)); S.push(B('barrels', 9.8, 11.2, 9.4, 10.6, 1.0)); S.push(B('butt', 13.05, 13.95, 2.7, 3.6, 1.15)); S.push(B('tyres', 24.6, 25.9, 4.0, 5.3, 1.2));
   S.push(B('timber', 30.6, 33.8, 11.4, 12.6, 1.1)); S.push(B('cable', 27.9, 29.3, 21.2, 22.4, 1.3)); S.push(B('skip', 31.4, 34.4, 24.6, 26.4, 1.45)); S.push(B('blocks', 8.6, 11.2, 14.6, 15.6, 0.95)); S.push(B('pipes', 34.6, 36.0, 13.6, 16.6, 1.0));
   S.push(B('cart', 1.2, 2.8, -1.35, -0.5, 0.9));                                                                       // outside, by the coal: a step up to the wall
   S.push(B('bin', 41.0, 41.9, 13.2, 14.1, 1.1)); S.push(B('bin', -4.4, -3.5, 12.0, 12.9, 1.1)); S.push(B('skipOut', 28, 31, 34.4, 35.8, 1.4));
@@ -132,7 +132,7 @@ function spotsOf(l, v) {
     { id: 'crateD', name: 'the middle crates', x: 13.1, z: 25.2, from: [[11.3, 25.0], [14.9, 25.1]], call: ['Them middle crates.', 'Middle crates, are you?'] },
     { id: 'coal', name: 'the coal', x: 4.6, z: 4.6, from: [[6.0, 3.2], [5.6, 6.1]], call: ['In the coal, are you?', 'I’ll see that coal.'] },
     { id: 'pallets', name: 'the pallets', x: 7.7, z: 3.5, from: [[6.2, 3.3], [9.3, 3.4]], call: ['Behind them pallets?', 'Pallets, then.'] },
-    { id: 'butt', name: 'the water butt', x: 13.2, z: 2.0, from: [[11.9, 2.3], [13.1, 4.6]], call: ['By the water butt?', 'That water butt.'] },
+    { id: 'butt', name: 'the water butt', x: 13.3, z: 2.0, from: [[11.9, 2.3], [12.6, 4.6]], call: ['By the water butt?', 'That water butt.'] },
     { id: 'rear', name: 'the back of the office', x: 16.4, z: 1.2, from: [[13.2, 1.3], [22.9, 1.2]], call: ['Round the back of the office.', 'Back of the office, are you?'] },
     { id: 'tyres', name: 'the tyres', x: 25.2, z: 3.3, from: [[23.7, 3.8], [26.9, 3.7]], call: ['Behind them tyres?', 'I’ll look at them tyres.'] },
     { id: 'barrels', name: 'the barrels', x: 10.5, z: 8.7, from: [[9.0, 8.9], [12.0, 9.0]], call: ['Barrels, is it?', 'Behind them barrels.'] },

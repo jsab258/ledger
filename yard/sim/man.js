@@ -9,7 +9,7 @@ import { LINES } from './lines.js';
 export const MAN = {
   round: 1.3, look: 1.6, hurry: 2.6, trot: 3.7, run: 5.0, tired: 3.8, breath: 7.0, puffed: 3.2, radius: 0.28, acc: 4.5, accRun: 7,
   eye: 1.66, eyeSit: 1.22, full: 0.62, side: 1.32,          // he sees fully within 35 degrees of where he faces, nothing beyond 76
-  sight: 26, still: 0.68, crouch: 0.62, lean: 0.6, run_: 1.5, shirt: 1.25, dark: 0.1, cue: 0.35, least: 0.45, leastFar: 0.075,
+  sight: 26, still: 0.68, crouch: 0.62, lean: 0.6, run_: 1.5, shirt: 1.25, dark: 0.1, upright: 2.3, cue: 0.35, least: 0.45, leastFar: 0.075,
   torch: { r0: 0.15, r1: 0.31, half: 9.5 },                 // bright within 9 degrees, gone beyond 18; half as bright at 9.5 metres
   grab: 0.82, hearSit: 0.75, hearRun: 0.4, earGone: 0.10, wary: 45, lose: 1.0,
 };
@@ -29,6 +29,7 @@ export class Watchman {
     if (!first) { const far = ((q.indexOf(pet) + 1 || 1) + Math.floor(q.length / 2)) % q.length; q.splice(far, 0, pet); q = q.filter((s, i) => i === 0 || s !== q[i - 1]); }                       // one place he likes to see twice on every round
     { const o = []; q = q.filter(s => s !== 'door' && s !== 'pane' && s !== 'rear'); const near = first ? ['door', 'pane', 'rear'] : R.shuffle(['door', 'pane', 'rear']); let k = 0, c = first ? 2 : 1 + Math.floor(R() * 2); for (const s of q) { o.push(s); if (--c <= 0) { o.push(near[k++ % 3]); c = first ? 2 : R() < 0.6 ? 2 : R() < 0.5 ? 1 : 3; } } q = o; if (!q.includes('door')) q.push('door'); }      // the office draws him: every second or third call is there
     q.splice(q.indexOf('door') + 1, 0, 'tea'); q.splice(q.indexOf('gate') + 1, 0, 'wireless'); let s0 = first ? 0 : Math.floor(R() * q.length); while (q[s0] === 'tea' || q[s0] === 'wireless') s0 = (s0 + 1) % q.length; const sName = q[s0]; const st = m.stations[sName] || (sName === 'tea' ? m.stations.door : m.stations.gate); const at = { x: st.x, z: st.z, yaw: st.face }; if (first) { at.x = 18.6; at.z = 10.6; at.yaw = -0.5; }
+    if (first) { q = ['low', 'crates', 'gate', 'wireless', 'door', 'lorry', 'van', 'shed', 'rear', 'pane', 'coal', 'low', 'gate', 'wireless', 'door', 'tea', 'fence', 'crates', 'lorry', 'pane']; s0 = 0; at.x = 17.4; at.z = 10.4; at.yaw = -1.0; }
     if (!first && Math.hypot(at.x - m.start.x, at.z - m.start.z) < 13) { at.x = m.stations.lorry.x; at.z = m.stations.lorry.z; s0 = Math.max(0, q.indexOf('lorry')); }
     return { list: q, i: s0, at, back, pet, rhythm: 6 + R() * 4, nosy: first ? 0.4 : 0.3 + R() * 0.35, humour: R(), looksUp: R() < 0.4, tipsKey: R() < 0.8 || first, tipsTin: true };
   }
@@ -70,7 +71,7 @@ export class Watchman {
       if (fov > 0) {
         const low = p.crouch || p.on, pts = low ? [[0.12, 0.15], [0.42, 0.3], [0.72, 0.3], [0.98, 0.25]] : [[0.12, 0.12], [0.6, 0.23], [1.2, 0.35], [1.62, 0.3]], ey = this.eyeY(); let l = 0; for (const [y, w] of pts) if (!pl.blocked(this.x, ey, this.z, p.x, p.y + y, p.z)) { vis += w; l = Math.max(l, this.beam(p.x, p.y + y, p.z)); }
         if (vis > 0) {
-          const light = Math.min(1, Math.max(p.lamp || h.dark, l)); this.g.p.light = light; const dark = light < 0.4; let f = 1; if (p.still > 0.3) f *= h.still; else if (p.mode === 'run') f *= h.run_; if (low && (dark || d > 4)) f *= h.crouch; if (p.lean && p.still > 0.2 && dark) f *= h.lean; if (!p.coat) f *= h.shirt; if (chase) f *= 1.7; else if (this.state === 'hunt') f *= 1.15; if (this.g.coatKnown) f *= 1.15; if (p.y > 1.2 && !this.night.looksUp && this.state === 'calm') f *= 0.55;
+          const light = Math.min(1, Math.max(p.lamp || h.dark, l)); this.g.p.light = light; const dark = light < 0.4; let f = 1; if (p.still > 0.3) f *= h.still; else if (p.mode === 'run') f *= h.run_; if (low && (dark || d > 4)) f *= h.crouch; else if (dark && !p.lean) f *= h.upright; if (p.lean && p.still > 0.2 && dark) f *= h.lean; if (!p.coat) f *= h.shirt; if (chase) f *= 1.7; else if (this.state === 'hunt') f *= 1.15; if (this.g.coatKnown) f *= 1.15; if (p.y > 1.2 && !this.night.looksUp && this.state === 'calm') f *= 0.55;
           const reach = h.sight * Math.pow(light, 1.1) * f * (0.55 + 0.45 * vis); this.reachNow = reach; if (d < reach) { const q = 1 - d / reach; rate = fov * (0.55 + 0.45 * vis) * (0.7 + 3.4 * q); if (this.wary > 0 || this.state !== 'calm') rate *= 1.3; if (this.g.coatKnown) rate *= 1.25; }
         }
       }
@@ -145,7 +146,7 @@ export class Watchman {
   /** he has just put somebody out: stands in the wicket, says what he has mended, shuts it, begins his round */
   *atGate(lines) { const g = this.g, d = g.map.doors.wicket, p = () => ({ x: g.p.x, z: g.p.z, y: 1.3 }); d.a = 1; d.state = 'open'; g.pl.setLeaf(d); this.posture = 'guard'; yield* this.wait(0.5, p); for (const l of lines) { this.say([l], { over: true, rank: 5, mood: 'hunt' }); yield* this.wait(1.0 + l.length * 0.045, p); } yield* this.closeDoor(d, false); this.wary = 20; this.posture = 'walk'; this.taleName = 'round'; yield* this.round(); }
   *visit(s) {
-    const g = this.g; if (this.talk++ % 2 === 0 || s.id === 'door' || s.id === 'pane') this.say(LINES.next[s.id]); this.posture = 'walk'; if (!(yield* this.go(s.x, s.z, { v: this.wary > 0 || this.alarm ? this.h.look : this.h.round, name: s.id }))) { yield* this.wait(0.5); return; }
+    const g = this.g; if (this.talk++ % 2 === 0 || s.id === 'door' || s.id === 'pane' || this.g.map.first && this.t < 100) this.say(LINES.next[s.id]); this.posture = 'walk'; if (!(yield* this.go(s.x, s.z, { v: this.wary > 0 || this.alarm ? this.h.look : this.h.round, name: s.id }))) { yield* this.wait(0.5); return; }
     if (s.tryDoor) { const d = g.map.doors.office; yield* this.wait(0.7, { x: d.x + d.w / 2, z: d.z, y: 1.0 }); if (d.a < 0.5 && !d.broken) { g.sound('handle', this.x, this.z, 4, { by: 'man' }); if (d.locked) { if (!this.sawKey && this.night.tipsKey && !g.map.key.taken && !g.map.key.belt) { this.sawKey = true; this.say(LINES.keyTip[g.map.keyAt]); } else this.say(LINES.idle.door); } else { this.say(['That’s not locked. I locked that.']); d.locked = true; this.bother += 0.8; } } yield* this.wait(0.9); return; }
     if (s.pane) { yield* this.sweep(16.4, 5, 2.6, 0.5); if (g.tin.where === 'drawer' && this.night.tipsTin && !this.saidTin) { this.saidTin = true; this.say(LINES.tinTip[g.map.tinIn]); } else this.say(LINES.idle.pane); yield* this.wait(1.0, { x: 16.4, z: 5, y: 0.9 }); return; }
     const near = this.R.shuffle(g.map.spots.filter(q => !q.room && Math.hypot(q.x - s.x, q.z - s.z) < 10.5 && Math.hypot(q.x - s.x, q.z - s.z) > 1.5)); if (near.length < 2) for (const l of s.looks) yield* this.dir(s.face + l, 1.35 + this.R() * 0.5, 0.35); for (const q of near.slice(0, 2)) yield* this.sweep(q.x, q.z, 1.7 + this.R() * 0.8, 0.28);
