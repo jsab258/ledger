@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-30T16:14+01:00",
+ "updated": "2026-12-30T16:33+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -49,7 +49,7 @@
    "id": "speak",
    "q": "Do people speak like people, without a wait?",
    "state": "half",
-   "answer": "They answer live what you type. But all voices are too flat for you. From today: Ron first. Also open: a shorter wait, and lips that move."
+   "answer": "Ron does now: his new voice sounds 58 to you. Haigh and Ada's new voices beat today's. Open: Rita and the other seven, a shorter wait, and lips that move."
   },
   {
    "id": "places",
@@ -76,11 +76,6 @@
    "what": "Rita's portraits from more sides are made on your PC, 19:45 to 20:45"
   },
   {
-   "at": "2026-12-30T16:15",
-   "what": "The voices are ready to hear: Ron four times, each older, and the first new voices of Haigh, Rita and Ada",
-   "you": true
-  },
-  {
    "at": "2026-12-30T19:30",
    "what": "The yard at night, to play with your controller, if I find it worth your evening",
    "you": true
@@ -95,6 +90,11 @@
    "you": true
   },
   {
+   "at": "2026-12-31T18:45",
+   "what": "Rita's voice, new tries, earlier if they are ready",
+   "you": true
+  },
+  {
    "at": "2026-12-31T20:00",
    "what": "The new walk and the mended night are finished. You try the walk",
    "you": true
@@ -102,6 +102,11 @@
   {
    "at": "2027-01-01T18:00",
    "what": "The guns are finished, in a yard of their own. You try them there",
+   "you": true
+  },
+  {
+   "at": "2027-01-01T20:00",
+   "what": "Talk out loud with Ron, Haigh and Ada in a test copy, if it is ready",
    "you": true
   },
   {
@@ -296,10 +301,10 @@
    "name": "Live voices",
    "what": "First the best voice your PC can make, then fast. A two minute page for your ear, the first one this evening.",
    "wait": "until Friday evening",
-   "fit": "Runs beside the others, because it needs no game window.",
+   "fit": "By Friday evening you can talk to Ron, Haigh and Ada out loud in a test copy.",
    "q": "speak",
    "start": "2026-12-28T13:10",
-   "news": "Ron is there four times, each older and heavier, with the first new voices of Haigh, Rita and Ada. On the voices page since 16:15.",
+   "news": "Ron is settled: the worn one sounds 58 to you. Haigh and Ada get their new voices, which won both lines each. Rita is still open and is made anew from women in their fifties.",
    "at": "2026-12-29T20:50"
   },
   {
@@ -1984,8 +1989,8 @@
      {
       "name": "Voice",
       "state": "making",
-      "text": "Ron first. The new way beats today's, a real reader still beats it. He sounds too young: our free voices are 18 to 38, and 64 of 119 people are over 45.",
-      "fit": "An older voice comes first, then the same voice for prepared and for live lines."
+      "text": "Ron is settled, Haigh and Ada have new voices that you liked better than today's. Rita is next. A real reader still beat an earlier Ron.",
+      "fit": "The way that worked: a voice mixed from volunteers of the right age. The same way for everybody else."
      },
      {
       "name": "What they say and remember",
