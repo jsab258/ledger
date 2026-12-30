@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ron speaks six lines</title>
+<meta name="claude:search" content="A blind comparison page. One dark blue screen plays short films of an older docker with a grey moustache saying six lines. For each line the person switches between unnamed versions of his mouth, keeps the best one, then presses a button that shows which method made which. Also shows the same lines on a second head and the judges' points. A taste test for lip sync.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+:root{--ground:#16202d;--deep:#0e151f;--ink:#f1efe9;--soft:#b9c0c6;--line:#33414f;--brick:#d4644a;--ok:#f1efe9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ground);color:var(--ink);color-scheme:dark;font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,blockquote{font-family:"Barlow Semi Condensed",Barlow,sans-serif;margin:0;text-wrap:balance}
+h1{font-size:34px;line-height:1.05;font-weight:700}
+h2{font-size:30px;line-height:1.1;font-weight:700}
+p{margin:0;max-width:62ch}
+button{font:600 17px/1.1 Barlow,sans-serif;color:var(--ink);background:none;border:2px solid var(--line);border-radius:8px;min-height:48px;padding:0 16px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+button[disabled]{opacity:.45;cursor:default}
+.bench{display:grid;gap:18px;padding:18px max(16px,4vw) 36px;max-width:1240px;margin:auto}
+.stage{position:relative;background:var(--deep);aspect-ratio:11/14;width:100%;max-width:560px;margin:auto;overflow:hidden;border-radius:6px}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.stage video.on{opacity:1}
+.stage .sound{position:absolute;left:12px;bottom:12px;background:rgba(14,21,31,.86);border-color:var(--ink)}
+.stage .which{position:absolute;right:12px;top:8px;font:700 40px/1 "Barlow Semi Condensed",sans-serif;text-shadow:0 1px 8px #0009}
+.side{display:grid;gap:16px;align-content:start}
+blockquote{font-size:25px;line-height:1.2;font-weight:600;min-height:3.6em}
+.kind{color:var(--soft)}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.letters button{font:700 24px/1 "Barlow Semi Condensed",sans-serif;padding:0;min-height:56px}
+.letters button[aria-pressed=true]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.letters button.kept{border-color:var(--brick);box-shadow:inset 0 -6px var(--brick)}
+.steps button{padding:0;min-height:44px;color:var(--soft)}
+.steps button[aria-current=true]{border-color:var(--ink);color:var(--ink)}
+.steps button.done{background:var(--brick);border-color:var(--brick);color:#1a0f0b}
+.keep{background:var(--brick);border-color:var(--brick);color:#1a0f0b;min-height:56px;font-size:19px}
+.names{display:none;gap:0;margin:0;padding:0;list-style:none}
+.shown .names{display:grid}
+.names li{display:grid;grid-template-columns:2.2em 1fr;padding:8px 0;border-top:1px solid var(--line)}
+.names b{font:700 22px/1.2 "Barlow Semi Condensed",sans-serif}
+.names .best{color:#ffb39f}
+.band{padding:44px max(16px,4vw)}
+.band>div{max-width:1160px;margin:auto;display:grid;gap:22px}
+.brick{background:var(--brick);color:#1a0f0b}
+.after{display:none}
+.shown .after{display:block}
+.pts{display:grid;gap:12px}
+.pts div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:4px 16px;align-items:center}
+.bar{display:block;height:26px;background:var(--line);position:relative}
+.bar i{display:block;height:100%;background:var(--soft)}
+.top .bar i{background:var(--brick)}
+.bar b{position:absolute;right:8px;top:0;font:600 17px/26px Barlow,sans-serif}
+.pair{display:grid;gap:4px}
+.heads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.heads video{width:100%;aspect-ratio:11/14;background:var(--deep);border-radius:6px;display:block}
+.heads p{padding-top:6px;color:var(--soft);font-size:16px}
+@media(min-width:900px){
+.bench{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;padding-top:32px;min-height:100vh;align-items:center}
+.stage{max-width:none;width:min(100%,calc((100vh - 64px)*11/14));margin:0 0 0 auto}
+h1{font-size:46px} blockquote{font-size:30px}
+}
+@media(max-width:520px){.pts div{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main id="root">
+<section class="bench">
+  <div class="stage" id="stage"><span class="which" id="which">A</span><button class="sound" id="sound">Turn the sound on</button></div>
+  <div class="side">
+    <h1>Ron speaks six lines</h1>
+    <p id="intro">Same voice, same head. Only the mouth is made differently. Tap the letters to switch while he talks, and keep the one you would believe.</p>
+    <blockquote id="text"></blockquote>
+    <p class="kind" id="kind"></p>
+    <div class="row letters" id="letters" role="group" aria-label="Versions of this line"></div>
+    <button class="keep" id="keep">Keep A</button>
+    <div class="row steps" id="steps" role="group" aria-label="The six lines"></div>
+    <button id="show">Show which was which</button>
+    <ul class="names" id="names"></ul>
+  </div>
+</section>
+<section class="band after"><div>
+  <h2 id="tally"></h2>
+  <p id="judges"></p>
+  <div class="pts" id="points"></div>
+</div></section>
+<section class="band after" id="second"><div>
+  <h2>The same mouth on another head</h2>
+  <p id="headnote"></p>
+  <div class="heads" id="heads"></div>
+</div></section>
+</main>
+<script src="data.js"></script>
+<script>
+{
+const D = window.DATA, $ = i => document.getElementById(i), NAMES = D.names, KEY = 'ron-six-lines-v1';
+let line = 0, at = 0, loud = false, touring = true, films = [], picks = {}, db = null;
+try { picks = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+const letter = i => String.fromCharCode(65 + i), el = (t, o = {}) => Object.assign(document.createElement(t), o);
+const now = () => films[at];
+function load(n) {
+  line = n; at = 0; for (const v of films) { v.pause(); v.remove(); }
+  const L = D.lines[n]; films = L.ways.map((w, i) => { const v = el('video', { src: `films/${L.code}${letter(i).toLowerCase()}.mp4`, muted: true, playsInline: true, preload: i ? 'metadata' : 'auto' }); v.setAttribute('playsinline', ''); $('stage').prepend(v); v.onended = () => next(v); return v; });
+  $('text').textContent = L.text; $('kind').textContent = L.kind === 'live' ? 'Live: he starts while the words are still coming.' : 'Made beforehand: the whole line was known.';
+  $('letters').replaceChildren(...L.ways.map((w, i) => el('button', { id: 'way' + i, textContent: letter(i), onclick: () => { touring = false; go(i, true); } })));
+  go(0); draw(); films.forEach((v, i) => i && setTimeout(() => { v.preload = 'auto'; }, 900 * i));
+}
+function next(v) { if (v !== now()) return; if (touring) go((at + 1) % films.length); else { v.currentTime = 0; v.play().catch(() => {}); } }
+function go(i, same) {
+  const old = now(), v = films[i], t = same && old && !old.ended ? old.currentTime : 0; at = i;
+  const show = () => { films.forEach(f => { const on = f === v; f.classList.toggle('on', on); f.muted = !(on && loud); if (!on) f.pause(); }); };
+  v.muted = !loud; v.currentTime = t; const start = () => { if (now() !== v) return; v.play().then(show, () => { v.muted = true; v.play().then(show, show); }); };
+  if (v.readyState >= 2 && !v.seeking) start(); else v.addEventListener(v.readyState >= 1 ? 'seeked' : 'loadeddata', start, { once: true }); draw();
+}
+function draw() {
+  const L = D.lines[line], open = $('root').classList.contains('shown'); $('which').textContent = letter(at); $('keep').textContent = picks[L.id]?.letter === letter(at) ? letter(at) + ' is kept' : 'Keep ' + letter(at);
+  [...$('letters').children].forEach((b, i) => { b.setAttribute('aria-pressed', i === at); b.classList.toggle('kept', picks[L.id]?.letter === letter(i)); });
+  [...$('steps').children].forEach((b, i) => { b.setAttribute('aria-current', i === line); b.classList.toggle('done', !!picks[D.lines[i].id]); });
+  $('names').replaceChildren(...(open ? L.ways.map((w, i) => { const li = el('li'); li.append(el('b', { textContent: letter(i) }), el('span', { textContent: NAMES[w] + (picks[L.id]?.letter === letter(i) ? ' (your pick)' : ''), className: w === D.best ? 'best' : '' })); return li; }) : []));
+  if (open) { const c = {}, n = Object.keys(picks).length; for (const k in picks) c[picks[k].way] = (c[picks[k].way] || 0) + 1; const o = Object.entries(c).sort((a, b) => b[1] - a[1]); $('tally').textContent = n ? `You kept ${o.map(([w, k]) => `${NAMES[w].toLowerCase()} ${k} time${k > 1 ? 's' : ''}`).join(', ')}` : 'What the judges said'; }
+}
+function save(L, p) { picks[L.id] = p; try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch {} db?.doc('picks/' + L.id).set(p).catch(() => {}); }
+$('keep').onclick = () => { const L = D.lines[line]; save(L, { letter: letter(at), way: L.ways[at], shown: $('root').classList.contains('shown'), at: new Date().toISOString() }); draw(); const left = D.lines.findIndex((q, i) => i > line && !picks[q.id]), any = left >= 0 ? left : D.lines.findIndex(q => !picks[q.id]); if (any >= 0) setTimeout(() => { touring = true; load(any); }, 450); else $('show').focus(); };
+$('sound').onclick = () => { loud = !loud; $('sound').textContent = loud ? 'Sound off' : 'Turn the sound on'; const v = now(); v.muted = !loud; if (loud) { v.currentTime = 0; v.play().catch(() => {}); } };
+$('show').onclick = () => { const on = $('root').classList.toggle('shown'); $('show').textContent = on ? 'Hide the names' : 'Show which was which'; draw(); };
+$('steps').append(...D.lines.map((q, i) => el('button', { id: 'line' + i, textContent: i + 1, ariaLabel: 'Line ' + (i + 1), onclick: () => { touring = true; load(i); } })));
+addEventListener('keydown', e => { const i = e.key.toUpperCase().charCodeAt(0) - 65; if (e.key.length === 1 && i >= 0 && i < films.length && !e.ctrlKey && !e.metaKey) { touring = false; go(i, true); } });
+$('judges').textContent = D.judges; $('headnote').textContent = D.headnote;
+$('points').append(...D.points.map(p => { const d = el('div', { className: p.way === D.best ? 'top' : '' }), s = el('span', { className: 'pair' }); d.append(el('span', { textContent: NAMES[p.way] })); for (const [k, n] of [['prepared', 'made beforehand'], ['live', 'live']]) { const b = el('span', { className: 'bar', title: n }), i = el('i'); i.style.width = p[k] + '%'; b.append(i, el('b', { textContent: `${n} ${p[k]}` })); s.append(b); } d.append(s); return d; }));
+$('heads').append(...D.heads.map(h => { const d = el('div'), v = el('video', { src: h.src, controls: true, playsInline: true, preload: 'metadata' }); d.append(v, el('p', { textContent: h.text })); return d; })); if (!D.heads.length) $('second').remove();
+load(0);
+if (window.claude?.use) window.claude.use('db').then(async d => { db = d; if (!db) return; try { const s = await db.collection('picks').get(); for (const q of s.docs) if (!picks[q.id]) picks[q.id] = q.data(); draw(); } catch {} });
+}
+</script>
+</body>
+</html>

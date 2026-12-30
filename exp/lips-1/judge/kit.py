@@ -8,7 +8,7 @@ def sheet(film, d, out, name, every=2, cols=12, crop=(80, 262, 280, 246), size=(
         ok, im = c.read()
         if not ok: break
         if i % every == 0:
-            x, y, w, h = crop; q = cv2.resize(im[y:y + h, x:x + w], size, interpolation=cv2.INTER_AREA); t = i / 60 - lead; p = wd = ''
+            x, y, w, h = [int(v * im.shape[1] / 440) for v in crop]; q = cv2.resize(im[y:y + h, x:x + w], size, interpolation=cv2.INTER_AREA); t = i / 60 - lead; p = wd = ''
             for s in d['true']:
                 if s[1] <= t < s[2]: p = PLAIN.get(s[0], s[0].lower()); wd = words[snd[s[3]]['w']] if s[3] is not None and s[3] >= 0 else ''
             q = cv2.copyMakeBorder(q, 30, 0, 0, 2, cv2.BORDER_CONSTANT, value=(24, 24, 24)); cv2.putText(q, '%.2f' % t, (3, 12), 0, .40, (170, 170, 170), 1, cv2.LINE_AA); cv2.putText(q, wd[:11], (42, 12), 0, .42, (255, 255, 255), 1, cv2.LINE_AA); cv2.putText(q, p if p else '(silence)', (3, 26), 0, .46 if p else .36, (80, 220, 255) if p else (130, 130, 130), 1, cv2.LINE_AA); T.append(q)
@@ -17,12 +17,12 @@ def sheet(film, d, out, name, every=2, cols=12, crop=(80, 262, 280, 246), size=(
     for k in range(0, len(T), n):
         P = T[k:k + n]; P += [np.zeros_like(T[0])] * ((-len(P)) % cols); f = f'{out}/{name}_pictures_{k // n + 1}.jpg'; cv2.imwrite(f, np.concatenate([np.concatenate(P[j:j + cols], 1) for j in range(0, len(P), cols)]), [1, 90]); files.append(f)
     return files
-def wide(film, d, out, name, every=10, cols=10):
+def wide(film, d, out, name, every=9, cols=8):
     c = cv2.VideoCapture(film); T = []; i = 0
     while True:
         ok, im = c.read()
         if not ok: break
-        if i % every == 0: q = cv2.resize(im, (176, 224), interpolation=cv2.INTER_AREA); cv2.putText(q, '%.2f' % (i / 60 - d['lead']), (4, 14), 0, .42, (255, 255, 255), 1, cv2.LINE_AA); T.append(q)
+        if i % every == 0: q = cv2.resize(im, (220, 280), interpolation=cv2.INTER_AREA); cv2.putText(q, '%.2f' % (i / 60 - d['lead']), (4, 16), 0, .46, (255, 255, 255), 1, cv2.LINE_AA); T.append(q)
         i += 1
     T += [np.zeros_like(T[0])] * ((-len(T)) % cols); cv2.imwrite(f'{out}/{name}_whole_face.jpg', np.concatenate([np.concatenate(T[j:j + cols], 1) for j in range(0, len(T), cols)]), [1, 88])
 def main(films, say, wavs, out, seed, ways=None, lines=None, every=2):

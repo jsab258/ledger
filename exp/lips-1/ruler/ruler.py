@@ -90,17 +90,18 @@ def measure(M, d, w, x):
         # he begins to open when the sound begins, no sooner than a breath before
         first = next(q for q in line if q[1] >= a - .01 and q[0] != 'SIL')
         if first[0] not in RELEASE and first[0] not in 'FV':
-            fine = np.arange(a - .3, a + .3, .002); on = gi(fine) > .8; k = int(np.searchsorted(fine, a + .06))
+            fine = np.arange(a - .3, a + .3, .002); wi = np.interp(fine, t, m['width']); on = (gi(fine) > .8) | (wi < wi[0] - 2);          # on W and OO a mouth begins by narrowing, not by opening
+            k = int(np.searchsorted(fine, a + .06))
             if on[k]:
                 while k > 0 and on[k - 1]: k -= 1
             else: k = k + int(np.argmax(on[k:])) if on[k:].any() else len(fine) - 1
             r['late'].append(('opens', round(a, 2), 1000 * (fine[k] - a)))
     r['shut'] = max(shut) if shut else 0
     if full is not None: k0 = f(sp[0][0]); r['breath'] = [float(full[:k0].max())] + r.get('breath', [])
-    # trembling: small back-and-forth quicker than a mouth can speak
+    # trembling: small back-and-forth quicker than a mouth can speak (.2 mm is less than one point of the picture at twice the page's size)
     h = np.convolve(g, [.25, .5, .25], 'same'); v = np.diff(h); turn = np.flatnonzero((v[1:] * v[:-1] < 0)) + 1; n = 0
     for a, b, c in zip(turn[:-2], turn[1:-1], turn[2:]):
-        if c - a <= 6 and .12 < abs(h[b] - h[a]) < 1.2 and .12 < abs(h[c] - h[b]) < 1.2: n += 1
+        if c - a <= 6 and .2 < abs(h[b] - h[a]) < 1.2 and .2 < abs(h[c] - h[b]) < 1.2: n += 1
     r['tremble'] = n / (len(g) / FPS); quiet = np.array([all(not (a - .2 < s < b + .22) for a, b in sp) for s in t]); r['still'] = float(np.abs(np.diff(g))[quiet[1:]].max()) if quiet.any() else 0
     J = [j for j in d.get('joins', []) if 2 < j < len(g) - 2]; acc = np.abs(np.diff(g, 2)); r['jump'] = None
     if J: a_ = np.array([acc[j - 2:j + 1].max() for j in J]); rest = np.array([acc[j - 2:j + 1].max() for j in range(3, len(g) - 3) if min(abs(j - q) for q in J) >= 2]); r['jump'] = (float(np.percentile(a_, 95)), float(np.percentile(rest, 95)), float(a_.max()), float(rest.max()))
