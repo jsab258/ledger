@@ -1,7 +1,7 @@
 """Every line, every way -> a film with its sound. The whole picture is drawn once a line; for the other ways only the lower face, and only where their mouth differs.
-usage: films.py say_dir wav_dir(24 kHz: line.wav) work_dir out_dir [ways] [lines] [base way]          needs HUMAN_OUT, node, ffmpeg"""
+usage: [SIZE=2] films.py say_dir wav_dir(line.wav) work_dir out_dir [ways] [lines] [base way]          needs HUMAN_OUT, node, ffmpeg"""
 import sys, os, json, glob, subprocess, numpy as np, cv2
-HERE = os.path.dirname(os.path.abspath(__file__)); W, H = 440, 560; BOX = [70, 250, 300, 310]; SOFT = 16
+HERE = os.path.dirname(os.path.abspath(__file__)); K = float(os.environ.get('SIZE', 1)); W, H = int(440 * K), int(560 * K); BOX = [int(v * K) for v in (70, 250, 300, 310)]; SOFT = int(16 * K)          # SIZE=2: twice as large
 def states(d, way):
     o = []
     for b, w in zip(d['body'], d['ways'][way]):

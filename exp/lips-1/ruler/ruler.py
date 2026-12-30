@@ -4,12 +4,13 @@ The moments of the sound are taken from the sound (where its brightness falls an
 usage: ruler.py states_dir lines_dir [way,way]        needs HUMAN_WORK (moves.npz) """
 import sys, os, json, glob, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '../../human-1/build'))
-import man
+import man, teeth
 FPS = 60; SR = 16000
 class Mouth:
     def __init__(s, other=os.environ.get('HEAD2')):
         if other: return s.another(np.load(other))
-        g = man.load(); I = man.identity(g); s.P = g.bind(I) * 1000; G = {k: np.where(v > .5)[0] for k, v in g.groups.items()}; z = np.load(os.path.join(man.WORK, 'moves.npz')); s.names = [str(n) for n in z['names']]; D = z['D'] * 1000.; P = s.P
+        g = man.load(); I = man.identity(g); G = {k: np.where(v > .5)[0] for k, v in g.groups.items()}; bare = g.bind(I); s.P = bare * 1000; drawn = teeth.make(g, bare.copy(), log=lambda *a: None)[0] * 1000; [s.P.__setitem__(G[k], drawn[G[k]]) for k in ('upper_teeth', 'lower_teeth')]          # his teeth as they are drawn (worn, the upper row 3 mm higher), not as the model has them
+        z = np.load(os.path.join(man.WORK, 'moves.npz')); s.names = [str(n) for n in z['names']]; D = z['D'] * 1000.; P = s.P
         iu, il, ut, lt = G['inner_upper_lip'], G['inner_lower_lip'], G['upper_teeth'], G['lower_teeth']; mid = lambda i, w: i[np.abs(P[i, 0]) < w]; s.iu, s.il = iu[np.argsort(P[iu, 0])], il[np.argsort(P[il, 0])]; lr = np.concatenate([G['inner_lower_lip'], G['lower_lip_region']]); lr = np.unique(lr[(np.abs(P[lr, 0]) < 9) & (P[lr, 2] > 112)]); tu = mid(ut, 9); s.edge = tu[P[tu, 1] < P[tu, 1].min() + 1.0]; s.lr = lr; s.lt = mid(lt, 9); s.use = {k: (P[v], D[:, v]) for k, v in dict(iu=s.iu, il=s.il, edge=s.edge, lr=s.lr, lt=s.lt).items()}
     def another(s, z):
         """a head of another make, as carry.py wrote it"""
@@ -58,6 +59,10 @@ def measure(M, d, w, x):
     W = [{**{k: v for k, v in b['w'].items()}, **{}} for b in d['body']]; Q = [dict(b) for b in W]
     for q, m in zip(Q, d['ways'][w]):
         for n, v in m.items(): q[n] = q.get(n, 0) + v
+    # the breath before a sentence is measured by itself: the times of the sounds are taken without it, the silence with it
+    air = d.get('air') if w in ('words', 'films', 'together') else None; full = None
+    if air and any(air):
+        full = M.track(Q)['gap']; Q = [{n: v - a.get(n, 0) for n, v in q.items()} for q, a in zip(Q, air)]
     m = M.track(Q); t = np.arange(len(Q)) / FPS - d['lead']; g = m['gap']; r = dict(late=[], miss=[], notes=[]); line = d['true']; f = lambda s: int(np.clip(round((s + d['lead']) * FPS), 0, len(g) - 1)); gi = lambda s: np.interp(s, t, g)
     for kind, p, a, b, first in events(line, x):
         i0, i1 = f(a - .12), f(b + .12); fine = np.arange(a - .12, b + .12, .002)
@@ -71,7 +76,7 @@ def measure(M, d, w, x):
             if not first: r['late'].append(('shuts ' + p, round(a, 2), 1000 * (fine[lo] - a)))
             r['late'].append(('parts ' + p, round(b, 2), 1000 * (fine[hi] - b)))
         else:
-            c = (fine > a + .2 * (b - a)) & (fine < b - .1 * (b - a)); tt = np.interp(fine, t, m['touch']); vis = gi(fine); fw = np.interp(fine, t, m['forward']); ok = (tt > 2.2) & (vis > 1.0) & (vis < 4.6) & (fw < 3.7)
+            c = (fine > a + .2 * (b - a)) & (fine < b - .1 * (b - a)); tt = np.interp(fine, t, m['touch']); vis = gi(fine); fw = np.interp(fine, t, m['forward']); ok = (tt > .8) & (vis > .9) & (vis < 4.6) & (fw < 3.7)          # the lip stands up over the edge of the upper teeth, drawn back under them, and the lips do not meet
             if not (ok & c).any(): r['miss'].append((p, round(a, 2), 'lip %.1f mm up the teeth, %.1f before them, gap %.1f' % (tt[c].mean(), fw[c].mean(), vis[c].mean()))); continue
             k = np.flatnonzero(ok & c); lo = k[0]
             while lo > 0 and ok[lo - 1]: lo -= 1
@@ -80,6 +85,8 @@ def measure(M, d, w, x):
     for i, (a, b) in enumerate(sp):
         k = f(b + .2); end = f(sp[i + 1][0] - .17) if i + 1 < len(sp) else len(g) - 1; shut.append(float(g[k]));
         if end > k: shut.append(float(g[k:end + 1].max()))
+        if full is not None:
+            shut.append(float(full[k])); r.setdefault('breath', []).append(float(full[k:f(sp[i + 1][0]) + 1].max(initial=0)) if i + 1 < len(sp) else 0)
         # he begins to open when the sound begins, no sooner than a breath before
         first = next(q for q in line if q[1] >= a - .01 and q[0] != 'SIL')
         if first[0] not in RELEASE and first[0] not in 'FV':
@@ -89,6 +96,7 @@ def measure(M, d, w, x):
             else: k = k + int(np.argmax(on[k:])) if on[k:].any() else len(fine) - 1
             r['late'].append(('opens', round(a, 2), 1000 * (fine[k] - a)))
     r['shut'] = max(shut) if shut else 0
+    if full is not None: k0 = f(sp[0][0]); r['breath'] = [float(full[:k0].max())] + r.get('breath', [])
     # trembling: small back-and-forth quicker than a mouth can speak
     h = np.convolve(g, [.25, .5, .25], 'same'); v = np.diff(h); turn = np.flatnonzero((v[1:] * v[:-1] < 0)) + 1; n = 0
     for a, b, c in zip(turn[:-2], turn[1:-1], turn[2:]):
@@ -110,6 +118,6 @@ def report(sd, ld, ways=None, show=True):
             for (l, kd, w_), r in out.items():
                 if w_ != w: continue
                 L = [q[2] for q in r['late']]; al += L; bad = [(a, b, round(c)) for a, b, c in r['late'] if c > 60 or c < -40]; j = r['jump']
-                print(f"  {l:8s}{kd:9s} missed {len(r['miss'])} {r['miss'] if r['miss'] else ''}  late {max(L) if L else 0:4.0f} early {min(L) if L else 0:4.0f} ms {bad if bad else ''}  open after silence {r['shut']:.1f} mm  tremble {r['tremble']:.2f}/s  still {r['still']:.2f}  opens {r['open']:.1f} mm, jaw {r['jaw']:.1f}, width {r['wide']:.1f}" + (f"  joins {j[0]:.2f} against {j[1]:.2f} (worst {j[2]:.2f}, {j[3]:.2f})" if j else ''))
+                print(f"  {l:8s}{kd:9s} missed {len(r['miss'])} {r['miss'] if r['miss'] else ''}  late {max(L) if L else 0:4.0f} early {min(L) if L else 0:4.0f} ms {bad if bad else ''}  open after silence {r['shut']:.1f} mm  tremble {r['tremble']:.2f}/s  still {r['still']:.2f}  opens {r['open']:.1f} mm, jaw {r['jaw']:.1f}, width {r['wide']:.1f}" + (f"  breath {'/'.join('%.1f' % b for b in r['breath'])} mm" if r.get('breath') else '') + (f"  joins {j[0]:.2f} against {j[1]:.2f} (worst {j[2]:.2f}, {j[3]:.2f})" if j else ''))
     return out
 if __name__ == '__main__': report(sys.argv[1], sys.argv[2], sys.argv[3].split(',') if len(sys.argv) > 3 else None)

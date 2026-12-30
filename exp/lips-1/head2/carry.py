@@ -34,6 +34,12 @@ def main(folder, out, log=print):
     for m in range(len(names)): r = (np.c_[Q[i], np.ones(len(i))] @ jaw[m]) @ mid.T; out_[m][i] = lipw[:, None] * out_[m][i] + (1 - lipw)[:, None] * r * (below * fade)[:, None]
     # lashes hang on the lid they grow from
     la = np.where(part == 8)[0]; dd, jj = cKDTree(V[skin]).query(V[la], k=4); ww = 1 / (dd + .3); ww /= ww.sum(1, keepdims=True); [out_[m].__setitem__(la, (out_[m][skin[jj]] * ww[:, :, None]).sum(1)) for m in range(len(names))]
+    # eyelids are the head's own (every head in a game blinks already); only mouth, cheeks, chin, nose and brows are carried over
+    lids = os.path.join(folder, 'lids')
+    if os.path.isdir(lids):
+        ob = lambda n: np.array([[float(x) for x in l.split()[1:4]] for l in open(os.path.join(lids, n + '.obj')) if l.startswith('v ')]) * 10 - V; own_ = {n + s_: ob(o + '_' + s_) for n, o in (('blink', 'eyeBlink'), ('down', 'eyeLookDown'), ('wide', 'eyeWide'), ('squint', 'eyeSquint')) for s_ in 'LR'}; hx = {s_: float(np.sign((np.abs(D[names.index('blink' + s_)]).sum(1) * P[:, 0]).sum())) for s_ in 'LR'}; nx = {s_: float(np.sign((np.abs(own_['blink' + s_]).sum(1) * V[:, 0]).sum())) for s_ in 'LR'}
+        for n in ('blink', 'down', 'wide', 'squint'):
+            for s_ in 'LR': m = names.index(n + s_); o = own_[n + (s_ if hx[s_] == nx[s_] else 'LR'.replace(s_, ''))].copy(); o[~np.isin(part, (1, 8))] = 0; out_[m] = o
     # ---- the few numbers the mouth's program needs of any head: gap, width, tongue
     front = (part == 1) & ~inner & (np.abs(V[:, 0]) < 9) & (V[:, 2] > V[c, 2].min()); mean = lambda ids: V[ids].mean(0); cu, cl = [], []
     for x in np.linspace(-8, 8, 9): a_ = [v for v in up if abs(V[v, 0] - x) < 1.6]; b_ = [v for v in low if abs(V[v, 0] - x) < 1.6]; cu += a_; cl += b_
