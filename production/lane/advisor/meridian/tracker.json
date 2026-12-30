@@ -2,7 +2,7 @@
  "shape": 2,
  "updated": "2026-12-30T08:37+01:00",
  "goal": "A big studio game, made completely with AI.",
- "now": "This week makes single pieces. From 4 January they are joined, one street corner first. Whether we go on without Unreal is yours to say, any time from today.",
+ "now": "This week makes single pieces. Each one moves into the evening as soon as you have approved it, one after the other. Whether we go on without Unreal is yours to say, any time from today.",
  "road": [
   {
    "name": "Tests",
@@ -113,7 +113,7 @@
   },
   {
    "at": "2027-01-02T20:00",
-   "what": "Man, clothes, walking, light and ground together in one picture"
+   "what": "Sunday's evening is joined: mended night, new walk, movements"
   },
   {
    "at": "2027-01-03",
@@ -647,8 +647,8 @@
    "where": "pc",
    "state": "waiting",
    "steps": [],
-   "name": "Everything in one picture",
-   "what": "The new man in his new clothes, new light, new ground, rain and a car in one street, walking. Only to see how fast it runs and whether it fits together.",
+   "name": "The first joining",
+   "what": "Sunday's evening: the mended night, the new walk and the movements you pass, together in one game, with two changes that make it faster.",
    "wait": "for light, ground, clothes and walking",
    "fit": "Without it you would decide on Sunday from pieces that never stood together.",
    "q": "speed",
@@ -1935,7 +1935,7 @@
  },
  "old": "The old list of 65 steps was stopped on 22 December with 17 done. Their work lives on in the town's rules. Driving and guns were labs on that list: the driving was made anew in one go, the gun range was never built and comes now.",
  "map": {
-  "text": "What joins them: every person gets the same skeleton inside, and every movement is kept as joints in metres, so it fits everybody. After your decision the winners first go into one small scene: a street corner, a man and a woman talking, rain, a car going past. Only what works there together counts.",
+  "text": "What joins them: every person gets the same bones inside, and every movement is kept as joints in metres, so it fits everybody. Whatever you approve goes into the evening you play, one piece after the other.",
   "groups": [
    {
     "name": "People",
