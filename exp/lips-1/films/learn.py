@@ -3,7 +3,7 @@ usage: learn.py fit_dir sounds_dir said_dir agree.json out_dir A.npz      (runs 
 1. every man's 383 numbers -> ten movements they all share; 2. the net; each man keeps his own size and habit apart, so the shared part stays clean; 3. how far sound and picture are apart in each film is found and taken out."""
 import sys, os, glob, json, numpy as np, torch, torch.nn as nn, time
 SND = 'SIL AA AE AH AO AW AY B CH D DH EH ER EY F G HH IH IY JH K L M N NG OW OY P R S SH T TH UH UW V W Y Z ZH'.split(); IX = {p: i for i, p in enumerate(SND)}
-STEP = .02; OFF = np.array([-.28, -.20, -.14, -.10, -.06, -.03, 0, .03, .06, .10, .14, .20, .28]); LOFF = np.array([-.12, -.06, 0, .06, .12]); K = 8
+STEP = .02; OFF = np.array([-.28, -.20, -.14, -.10, -.06, -.03, 0, .03, .06, .10, .14, .20, .28]); LOFF = np.array([-.12, -.06, 0, .06, .12]); K = 4
 def loud(x):
     """how loud, every 5 ms, against this man's own loud moments: 0..1 as in the page"""
     n = 80; k = len(x) // n; e = np.log((x[:k * n].reshape(k, n) ** 2).mean(1) + 1e-9); top = np.sort(e)[::-1]; lev = top[:max(1, k // 5)].mean(); return e, lev
@@ -17,9 +17,18 @@ def presence(line, t, soft=.012):
     o[:, 0] += np.clip(1 - o.sum(1), 0, 1); return o
 def inputs(line, e, lev, t, off=OFF):
     return np.concatenate([presence(line, t + d) for d in off] + [loudat(e, lev, t + d)[:, None].astype(np.float32) for d in LOFF], 1)
-def movements(Es, A, k=K):
-    """what the faces have in common: k movements, measured where it shows (lips and jaw, mm)"""
-    Z = np.concatenate([E @ A for E in Es]); U, S, V = np.linalg.svd(Z.T @ Z / len(Z)); V = U[:, :k]; print('share of all movement, mm rms left:', [(j + 1, round(float(S[:j + 1].sum() / S.sum()), 3)) for j in range(k)]); return V
+def movements(men, A, med, k=K):
+    """what the faces have in common when they speak: the mean face of every sound (by what stands before it and after it) spans the movements; what a face does for itself stays out. Measured where it shows (lips and jaw, mm)"""
+    kind = {p: i for i, g in enumerate(('SIL', 'AA AE AH AO AW AY EH ER EY HH IH IY', 'OW OY UH UW W R', 'M B P F V', 'D T N L S Z TH DH K G NG Y CH JH SH ZH')) for p in g.split()}; acc = {}
+    for m in men:
+        mean = np.concatenate(m['Es']).mean(0)
+        for (line, T), E in zip(m['parts'], m['Es']):
+            Z = ((E - mean) * (med / m['lively'])) @ A; ph = [q[0] for q in line]
+            for i, (p, a, b, *_) in enumerate(line):
+                w = (T >= a) & (T < b)
+                if not w.any(): continue
+                for key in ((p,), (p, 'after', kind.get(ph[i - 1], 0) if i else 0), (p, 'before', kind.get(ph[i + 1], 0) if i + 1 < len(ph) else 0)): s = acc.setdefault(key, [0, 0]); s[0] = s[0] + Z[w].sum(0); s[1] += int(w.sum())
+    Q = np.array([s[0] / s[1] * np.sqrt(s[1]) * (s[1] / (s[1] + 40)) for s in acc.values()]); U, S, _ = np.linalg.svd(Q.T @ Q); V = U[:, :k]; allz = np.concatenate([((E - np.concatenate(m['Es']).mean(0)) * (med / m['lively'])) @ A for m in men for E in m['Es']]); tot = (allz ** 2).sum(); print('share of what the sounds do:', (np.cumsum(S[:k]) / S.sum()).round(3), 'of all that moves:', [round(float(((allz @ V[:, :j + 1]) ** 2).sum() / tot), 2) for j in range(k)]); return V
 class Net(nn.Module):
     """every sound is eight numbers, the same at every distance; two small layers; about 7000 numbers in all"""
     def __init__(s, k, men, e=8, hid=44):
@@ -46,7 +55,7 @@ def main(fit, snd, said, agree, out, A):
     os.makedirs(out, exist_ok=True); torch.manual_seed(3); rng = np.random.default_rng(3); torch.set_num_threads(3); men = gather(fit, snd, said, agree); t0 = time.time()
     for m in men: m['Es'] = [at(m, T) for _, T in m['parts']]
     for m in men: Z = np.concatenate([E @ A for E in m['Es']]); m['lively'] = float(np.sqrt((Z.std(0) ** 2).sum())); v = np.concatenate([np.diff(E @ A, axis=0) for E in m['Es']]); m['shake'] = float(np.sqrt((v ** 2).sum(1).mean()) / m['lively'])
-    med = np.median([m['lively'] for m in men]); print('lively', np.percentile([m['lively'] for m in men], [10, 50, 90]).round(1), 'shake', np.percentile([m['shake'] for m in men], [10, 50, 90]).round(2)); P = A @ movements([(E - E.mean(0)) * (med / m['lively']) for m in men for E in m['Es']], A)
+    med = np.median([m['lively'] for m in men]); print('lively', np.percentile([m['lively'] for m in men], [10, 50, 90]).round(1), 'shake', np.percentile([m['shake'] for m in men], [10, 50, 90]).round(2)); P = A @ movements(men, A, med)
     def fill():
         for m in men: m['X'] = [inputs(l, m['e'], m['lev'], T) for l, T in m['parts']]; m['Es'] = [at(m, T) for _, T in m['parts']]; m['Y'] = [E @ P for E in m['Es']]
     fill(); s = np.sqrt(np.mean([np.concatenate(m['Y']).var(0) for m in men], 0)); print('size of each movement, mm:', s.round(1)); lossw = torch.tensor(np.maximum(s, .08 * s[0]) / s[0], dtype=torch.float32); W = 32
@@ -56,7 +65,7 @@ def main(fit, snd, said, agree, out, A):
         cnt = np.bincount([i for i, _, _ in w], minlength=len(men)).astype(float); pr = np.array([1 / np.sqrt(cnt[i]) for i, _, _ in w]); pr /= pr.sum()                  # nobody drowns the others
         for i in range(steps):
             q = [w[k] for k in r.choice(len(w), 48, p=pr)]; x = torch.from_numpy(np.stack([men[i]['X'][p][a:a + W] for i, p, a in q])); y = torch.from_numpy(np.stack([(men[i]['Y'][p][a:a + W] / s).astype(np.float32) for i, p, a in q])); m = torch.tensor([i for i, _, _ in q])[:, None]
-            x = x * (torch.rand(x.shape[0], 1, x.shape[2]) > .04).float(); g = net(x, m); d = (g - y) * lossw; v = (torch.diff(g, dim=1) - torch.diff(y, dim=1)) * lossw; l = (d ** 2).mean() + 4.0 * (v ** 2).mean() + 3e-3 * (net.size[m] ** 2).mean() + 3e-3 * (net.rest[m] ** 2).mean(); o.zero_grad(); l.backward(); nn.utils.clip_grad_norm_(net.parameters(), 1.); o.step(); sch.step()
+            x = x * (torch.rand(x.shape[0], 1, x.shape[2]) > .04).float(); g = net(x, m); d = (g - y) * lossw; v = (torch.diff(g, dim=1) - torch.diff(y, dim=1)) * lossw; l = (d ** 2).mean() + 2.5 * (v ** 2).mean() + 3e-3 * (net.size[m] ** 2).mean() + 3e-3 * (net.rest[m] ** 2).mean(); o.zero_grad(); l.backward(); nn.utils.clip_grad_norm_(net.parameters(), 1.); o.step(); sch.step()
         return net.eval()
     corr = lambda a, b: ((a - a.mean(0)) * (b - b.mean(0))).sum(0) / np.sqrt(((a - a.mean(0)) ** 2).sum(0) * ((b - b.mean(0)) ** 2).sum(0) + 1e-9)
     def run(net, i):
@@ -72,11 +81,11 @@ def main(fit, snd, said, agree, out, A):
         return res, best
     n = np.array([sum(len(T) for _, T in m['parts']) for m in men]); 
     for it in range(2):
-        res, best = folds(1500); print('men it never saw, agreement per movement:', np.average(res, 0, n).round(2), 'first three together', round(float(np.average(res[:, :3], 0, n).mean()), 3), ' shifts still found', np.unique(best.round(2), return_counts=True), round(time.time() - t0), 's', flush=True)
+        res, best = folds(1500); print('men it never saw, agreement per movement:', np.average(res, 0, n).round(2), 'first two together', round(float(np.average(res[:, :2], 0, n).mean()), 3), ' shifts still found', np.unique(best.round(2), return_counts=True), round(time.time() - t0), 's', flush=True)
         for m, d in zip(men, best): m['lag'] += float(d)
         fill()
-    good = res[:, :3].mean(1) > .15; print('films that agree with the others:', int(good.sum()), 'of', len(men)); keep = [i for i in range(len(men)) if good[i]]; nets = [train(keep, 4000, 10 + j) for j in range(3)]; q = [np.mean([np.concatenate(run(net, i)) for net in nets], 0) for i in keep]
-    print('men it learned from:', np.mean([corr(a, np.concatenate(men[i]['Y']) / s) for a, i in zip(q, keep)], 0).round(2)); real = np.sqrt(np.mean([(np.concatenate(men[i]['Y']) / s).var(0) for i in keep], 0)); made = np.sqrt(np.mean([a.var(0) for a in q], 0)); mid = np.concatenate(q).mean(0); gain = np.clip(real / made, 1, 2.0); print('livelier than their mean by', gain.round(2))
+    own = res[:, 0] * .65 + res[:, 1] * .35; print('each film against the others:', np.sort(own).round(2)); good = own > max(.24, np.percentile(own, 22)); print('films that agree with the others:', int(good.sum()), 'of', len(men), 'minutes', round(float(n[good].sum()) * STEP / 60, 1)); keep = [i for i in range(len(men)) if good[i]]; nets = [train(keep, 4000, 10 + j) for j in range(3)]; q = [np.mean([np.concatenate(run(net, i)) for net in nets], 0) for i in keep]
+    print('men it learned from:', np.mean([corr(a, np.concatenate(men[i]['Y']) / s) for a, i in zip(q, keep)], 0).round(2)); real = np.sqrt(np.mean([(np.concatenate(men[i]['Y']) / s).var(0) for i in keep], 0)); made = np.sqrt(np.mean([a.var(0) for a in q], 0)); mid = np.concatenate(q).mean(0); sure = np.array([np.average(res[good, k_], 0, n[good]) for k_ in range(K)]); gain = np.where(sure > .2, np.clip(real / made, 1, 2.0), 1.0); print('agreement of the kept', sure.round(2)); print('livelier than their mean by', gain.round(2))
     E = np.concatenate([e for i in keep for e in men[i]['Es']]); C = np.concatenate([y for i in keep for y in men[i]['Y']]) / s; L_ = np.linalg.solve(C.T @ C + 1e-3 * np.eye(K) * len(C), C.T @ E)                                                         # what one unit of each movement is in the 383 numbers
     print('left over when only these movements are kept, mm: %.2f of %.2f' % (np.sqrt((((E - C @ L_) @ A) ** 2).sum(1).mean()), np.sqrt(((E @ A) ** 2).sum(1).mean()))); st = [{k: v.detach().numpy() for k, v in net.state_dict().items()} for net in nets]
     np.savez(os.path.join(out, 'learned.npz'), L=L_.astype(np.float32), s=s, gain=gain, mid=mid, off=OFF, loff=LOFF, snd=np.array(SND), n=len(nets), men=[men[i]['h'] for i in keep], lag=[men[i]['lag'] for i in keep], agreement=np.average(res, 0, n), **{'%s%d' % (k.replace('.', '_'), j): v for j, q in enumerate(st) for k, v in q.items() if k[0] in 'abce'}); print('kept in', out, round(time.time() - t0), 's')
