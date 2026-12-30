@@ -5,4 +5,4 @@
 - No likeness of a real person, nobody named in the words. All of them grown up and dressed.
 - NO BUILDING of a named person before his yes on the pictures; the approved pictures lie beside the person's sheet and go into the building order.
 - WHEN: after mandy2 has shown that it holds (Thursday, 31 December); price from its real cost. Not in this week's 27 points unless something falls out; else first card night of the week of 4 January.
-- NOT MADE: a picture of Mandy in lingerie (asked 30 December, 23:10). Declined. Offered: a dressed romance scene. Waits for his word.
+- NOT MADE: a picture of Mandy in lingerie (asked 30 December, 23:10). Declined twice (23:10, 23:19). He did not want the dressed scene instead: do not offer it again.
