@@ -1,3 +1,3 @@
-# exp/walk-code: a person's movement written as code
+# exp/yard: one yard, one watchman
 
-One run in the cloud, Monday 28 December 2026, 13:20, sixteen hours. The order: production/lane/advisor/walk-code/PROMPT.txt on branch lane-2026-11. `ref/` is the ruler: recordings of real people, never part of the result.
+A run of 30 December 2026. The order: production/lane/advisor/yard/PROMPT.txt on branch lane-2026-11. The man comes from exp/walk-code (METHOD.md, src/). ref/RULES.md, WHY.md and BUTTONS.md belong to this run; the rest of ref/ is the older ruler for walking.
