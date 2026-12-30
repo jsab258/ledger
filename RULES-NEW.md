@@ -6,20 +6,21 @@ every value that is different now, the reason, and at the end how the yard joins
 
 **How sure is a reason?** Three kinds, marked: **[runs]** the same 300 nights played by six kinds of program, once as it is now and once with that
 one value set back to RULES.md; **[said]** a stranger or a critic who played by hand said it; **[judged]** neither, I decided it by looking. To be read against: as
-it is now, those 300 nights end 54 in 100 away with the tin, of those seen 45 in 100 still get away, and a run lasts 125 seconds in the middle.
+it is now, those 300 nights end 51 in 100 away with the tin, of those seen 44 in 100 still get away, and a run lasts 141 seconds in the middle.
+Two or three in 100 up or down are chance.
 
 ## The hands
 
 | | said | is | why |
 |---|---|---|---|
-| walk, crouched, crouched slow | 1.6, 1.2, - | 2.0, 1.6, 0.8 m/s | [runs] set back: 45 in 100 away instead of 54, of those seen 38 instead of 45, and the middle run takes 149 seconds. It got harder only by getting slower. [said] the long walks outside were the dullest part even so |
-| run with the load | 5.3 | 4.6 | [runs] set back: 60 away, of those seen 52. At 5.3 the tin weighs nothing. At 4.6 one asks: drop it, or keep it and be caught? |
+| walk, crouched, crouched slow | 1.6, 1.2, - | 2.0, 1.6, 0.8 m/s | [runs] set back: 45 in 100 away instead of 51, of those seen 36 instead of 44, and the middle run takes 164 seconds. It got harder only by getting slower. [said] the long walks outside were the dullest part even so |
+| run with the load | 5.3 | 4.5 | [runs] set back: 56 away, of those seen 50. At 5.3 the tin weighs nothing. At 4.5 one asks: drop it, or keep it and be caught? |
 | run, slow walk, crouch and noise | 5.5, 0.9, half | the same | stood |
 | over a low wall | 0.8 s, he 1.2 | the same; with the tin 1.15 | stood |
 | climb a high wall | open | 1.5 s; with the tin 2.1; onto the van 1.25 | [judged] long enough to be pulled down by the leg, short enough to be tried |
-| a drawer 2 s, a desk 4 | the same for all | the locked one 2.0 loud or 4.2 quiet; the others at once | [said] "up to five drawers at five seconds each" was named dull by two of three. Now one sees which has a lock |
+| a drawer 2 s, a desk 4 | the same for all | only the drawer with the tin has a lock: 3.0 s by force and heard all over the yard, 9.0 s quietly, 0.9 s with his key; the others open at once | [said] "up to five drawers at five seconds each" was named dull by two of three. And the critic won 97 nights of 100 by one dash that fitted between two of his rounds. The long quiet drawer broke that, and it is what makes the key worth having |
 | forcing a door | loud | four blows, 0.8 s apart, each heard 20 m, the last 40 | [judged] one long bar would be a wait; blows can be stopped after the second, when he calls |
-| doors, windows, drawers | one way | two: tap is quick and loud, held is slow and quiet | [said] listed by the game critic among the things to keep. The page has to tell it: nobody finds it by himself |
+| doors, windows, drawers | one way | two: tap is quick and loud, held is slow and quiet; both can be broken off | [said] listed by the game critic among the things to keep. The page has to tell it: nobody finds it alone. "I stood there and could not let go": now any step lets go |
 | caught | - | the first time one can tear loose within 1.7 s, it costs the coat and the tin; the second time it is over | [said] "Later, after he'd collared me, I knelt at the same drawer": the best stories came after it |
 
 ## Being seen
@@ -34,7 +35,7 @@ RULES.md: 1.2 s to know a man at any distance, light 0.12 / 0.25 / 0.7. Now, if 
 | in the dark, walking | 0.7 | 1.0 | - | - | - | - | - |
 | in the dark, crouched | - | - | - | - | - | - | - |
 
-- **Near is quicker than far.** In numbers it changes nothing ([runs] 55 away instead of 54). [said] But "he stood half a metre away in full light and saw nothing", and
+- **Near is quicker than far.** In numbers it changes hardly anything ([runs] 54 away instead of 51). [said] But "he stood half a metre away in full light and saw nothing", and
   "some wins were his blindness, not my skill". A win one does not believe is worth nothing, so in his full light at arm's length he now always sees you.
 - **His head turns first.** From then until he knows it takes at least 0.6 s at two metres, 1.05 at eight, 1.5 far off; while he hunts six tenths of that. RULES.md wanted 0.8 s of warning at any distance.
 - **The torch is the danger, not the man.** Bright within 9 degrees, gone beyond 18, half as strong at 9.5 m. Whoever watches where it points knows where he is
@@ -47,7 +48,7 @@ RULES.md: 1.2 s to know a man at any distance, light 0.12 / 0.25 / 0.7. Now, if 
 Metres at which a listening man hears a step: gravel 8.5 walking, 4.3 crouched, 22 running; stone setts 5; earth 3; boards 4.4; coal 9; puddle 8;
 **the sheet of tin 17**. RULES.md had 3.6 on dry flags and 1.7 times that on gravel.
 
-- [runs] With the old steps 58 get away instead of 54: a small difference. [judged] The reason is another one: with the old numbers no ground was worth
+- [runs] With the old steps 58 get away instead of 51. [judged] The main reason is another one: with the old numbers no ground was worth
   a detour. Three times between earth and gravel is.
 - Blow 20 m (was 8), glass 45 (was 15), a stone on gravel 9, on metal 16. [said] "Smashing glass must fetch him": while he sat at the wireless it did not, and two strangers of three won a night by it in half a minute.
 - A turned-up wireless takes up to two thirds of his hearing near it, his kettle the same in the office. Silence one makes oneself.
@@ -55,25 +56,32 @@ Metres at which a listening man hears a step: gravel 8.5 walking, 4.3 crouched, 
 
 ## Hunting
 
-- **He gets out of breath.** 4.8 m/s, not 5.2, for five or six seconds, then he leans on his knees for three. [runs] With RULES.md's constable, who runs 5.2 and never
-  tires, 30 in 100 get away instead of 54, and **of those seen 17 instead of 45**. In a town of lanes his numbers may be right; in a yard of 40 metres
+- **He gets out of breath.** 4.7 m/s, not 5.2, for four to five seconds, then he leans on his knees for four. [runs] With RULES.md's constable, who runs 5.2 and never
+  tires, 21 in 100 get away instead of 51, and **of those seen 7 instead of 44**. In a town of lanes his numbers may be right; in a yard of 40 metres
   they mean: seen is lost. This is the largest single change.
 - Lost at once when he does not see you (was: after 7 s). He runs on to where you must be, then to the last place, then **two spots near it**, named before he goes there, and
   gives up aloud after about 35 s (was 30 to 120). [judged] Two minutes of search in one yard is two minutes of sitting still.
 - Close and out of breath he throws himself at you, once, with a shout before it. [said] "Once I had counted his breath, the fear was gone."
 - **He puts two and two together.** Two odd things within a minute (an open gate, a dead lamp, a loud wireless) and he says "There's somebody in here" and looks for him. [said] "He forgets at once, so nothing you do has weight."
 - **The third chase is not the first again.** Lost twice, he throws the big light on; half a minute later the fuse goes and he must mend it. From then on he cuts off the way out and searches longer. [said]
+- **With the tin on you he runs for your way out, not for you**, and says which. He does it only when your heading has been clear for more than half a second. [said] "Cut off my way out": the impatient stranger got over the same wall four times with him a step behind.
+- **He doubts.** Half way across the yard he stops, "Hang on. Did I shut that window?", and goes back. And he passes his office after every one or two other places. [said] Without this one could count how long he would be gone, and the critic did.
+- **What he finds open he shuts for good.** A back window found open or broken is boarded up there and then, with a hammer one can hear. Before, one broken window stayed a door for the whole night.
+- He climbs after you onto the van, and pulls you off the coal. Two places where he could see you and never get you were the worst the critic found.
+- Before he looks over his shoulder his light goes a little to that side, half a second early. [said] "Three times he turned round just as I got to his belt."
 - He never walks to a hidden man he has not noticed: his stories are given a last place, never yours. Tested on every run.
 
 ## The night after
 
-- Thrown out, you stand outside the gate and he says what he has mended: a lantern at your wall, boards on your window, the key on his belt. After three such nights 42 in 100 still get away.
-- Won, the next night begins near the way you used last, and it is closed to you. After two good nights he may stand in the dark by it with a cigarette. After three won nights 44 in 100 get away.
+- Thrown out, you stand outside the gate and he says what he has mended: a lantern at your wall, boards on your window, the key on his belt. After one such night @L1 in 100 get away, after two @L2, after three @L3.
+- Won, the next night begins near the way you came in, and there is a lantern on it. If you left over the broken wall he has boarded it up: one has to climb. [said] "He says it wants mending; let him."
+- After two won nights the tin is not in the office but in the lorry, under the seat, there is a chain on the little gate, and he stands in the dark near by with a cigarette. After one won night @S1 in 100 get away, after two @S2, after three @S3.
+- **A night has an end.** After five and a half minutes it gets light, after eight the first lorry comes and the tin is still his. RULES.md says: no timer to beat. It is not one: nobody is hurried, but nobody can sit in the lane till the way is free either, which won for certain.
 - Over the wall with the tin it is not over at once: you hear him find the drawer. And you can ring his office from the box in the lane; it works twice.
 
 ## What stood the test as written
 
-Four states and no meter. A vault of 0.8 s. Light you see is light he sees. No timer to beat. No lockpicking game. Every noise he hears, you hear. Things meddled with are found by whoever walks past them.
+Four states and no meter. A vault of 0.8 s. Light you see is light he sees. No lockpicking game. Every noise he hears, you hear. Things meddled with are found by whoever walks past them.
 
 ## How it joins the game
 

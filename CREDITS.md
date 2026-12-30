@@ -28,4 +28,4 @@ What the page is made of, and under what terms a sold game may use it:
 - **three.js r180**, MIT licence (`ref/THREE-LICENSE.txt`), copyright 2010-2025 three.js authors.
 - **Overpass**, the letters (`yard/view/overpass-600.woff2`, `overpass-700.woff2`), SIL Open Font License 1.1, copyright 2021 The Overpass Project Authors; the licence lies beside them.
 - Tools that stay here and are not shipped: Flite, Praat through parselmouth (GPL), numpy, scipy, Node, Playwright, ffmpeg.
-- Names on walls and lorries are made up or plain words ("HAULAGE", "No 4 YARD, DOCK SIDE").
+- Names on walls and lorries are made up or plain words ("SKERRY & SON, HAULAGE, DOCK SIDE, TEL. 4417", "TELEPHONE").

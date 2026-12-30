@@ -98,7 +98,7 @@ export function makeMap(seed = 1, o = {}) {
   };
   const window_ = { id: 'window', name: 'back window', x0: 17.4, x1: 18.5, z: 2.52, sill: 0.95, a: 0, state: 'shut', quick: 0.55, slow: 6.2, loud: 45, soft: 2.8, out: [17.95, 1.85], in: [17.95, 3.2], nailed: false };
   const front = { x0: 15.4, x1: 17.4, z: 8.3, y0: 0.95, y1: 2.0, broken: false };                                                              // the front window has bars: nobody climbs in there, but a stone goes through the glass
-  const NIGHT = first ? 1 : R(); const belt = NIGHT >= 0.46 && NIGHT < 0.63; if (NIGHT < 0.34) window_.nailed = true; else if (NIGHT < 0.46) doors.office.barred = true;                       // some nights one way in is worse than the other: one has to look
+  const NIGHT = first ? 1 : R(); const KN = first ? 1 : R(), belt = KN < 0.42; if (NIGHT < 0.42) window_.nailed = true; else if (NIGHT < 0.54) doors.office.barred = true;                       // some nights one way in is worse than the other: one has to look
   // ---- drawers: one of them holds the tin ------------------------------------------------------------------------------------------------------
   const drawers = [                                                                                                        // x, z: the front of it; at: where one stands; face: the way one looks
     { id: 'desk', name: 'desk', x: 20.7, z: 3.72, at: [20.7, 4.15], face: Math.PI, a: 0 },
@@ -107,8 +107,8 @@ export function makeMap(seed = 1, o = {}) {
     { id: 'deskcabinet', name: 'cabinet', x: 17.5, z: 4.83, at: [17.5, 4.38], face: 0, a: 0 },
     { id: 'deskcupboard', name: 'cupboard', x: 14.74, z: 7.2, at: [15.18, 7.2], face: -Math.PI / 2, a: 0, front: true },
   ];
-  const tinIn = first ? 1 : Math.floor(R() * 5), keyAt = first ? 0 : Math.floor(R() * 3); drawers[tinIn].locked = true;            // the drawer that is locked is the one worth opening
-  const keys = [{ x: 28.9, y: 1.5, z: 5.0, at: [29.3, 5.0], name: 'on a nail in the shed' }, { x: 26.9, y: 1.0, z: 27.6, at: [26.25, 27.7], name: 'by the wireless' }, { x: 37.3, y: 1.0, z: 5.6, at: [36.4, 5.05], name: 'on the bench in the shed' }];
+  const tinIn = first ? 1 : Math.floor(R() * 5), kq = first ? 0 : R(), keyAt = kq < 0.2 ? 0 : kq < 0.6 ? 1 : 2; drawers[tinIn].locked = true;            // the drawer that is locked is the one worth opening
+  const keys = [{ x: 28.9, y: 1.5, z: 5.0, at: [29.3, 5.0], name: 'on a nail in the shed' }, { x: 26.9, y: 1.0, z: 27.6, at: [26.25, 27.7], name: 'by the wireless' }, { x: 37.725, y: 1.02, z: 20.95, at: [37.22, 20.95], name: 'in the van door' }];
   // ---- hiding places: what he calls them, where a man would crouch, and from where he looks ------------------------------------------------------------
   const spots = spotsOf(lorry, van);
   // ---- where his round may lead -------------------------------------------------------------------------------------------------------------------------
