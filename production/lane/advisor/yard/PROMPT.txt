@@ -1,0 +1,25 @@
+/goal Make one yard at night in which hiding from a watchman, breaking in and getting away is fun by itself: no pay, no story, no score, no levels. Met only when (1) the page below stands and he plays at once, pad or keyboard; (2) all of MEASURE holds; (3) in two separate rounds three fresh helpers each, told nothing, play it by hand through play/hand.mjs at least eight times and then watch films of real runs: five of six can say what they would try next and why the last one went wrong; (4) a fresh critic told to break it finds no trick that always wins and no way to get stuck. Or after 10 hours of work: then the best, and what is still missing. Print clock and hours every turn. Nobody answers; you decide.
+
+WHY. LEDGER is a crime game in a British port town, October 1990, third person, in the browser (three.js). Nobody has shown yet that its doing is fun. In 1,200 reviews of five big games players retell what they did themselves. So: one yard, one man with a torch. The owner plays it for five minutes: good if he starts it a sixth time unasked.
+
+START. Fetch branch exp/yard of this repository (nothing else, it is large) and work there. Older rules in this session do not count. There: a man who walks by code (METHOD.md, src/), and ref/: RULES.md (our design for seeing, hearing, doors, hunting: never tried by a hand), WHY.md (what the best hiding game does), BUTTONS.md.
+
+THE YARD. A haulier's yard by the docks, about 40 by 30 metres: wall, gate, office with a cash tin in a drawer, shed, a lorry, a van, crates, coal, a wireless, three lamps, gravel, puddles, a sheet of tin. At least four ways in, three into the office (a key, a back window, force), from every place two ways out. The watchman walks his round, makes tea, listens to the wireless, has habits one can learn and is not the same twice.
+
+THE HEART
+1. He has four states you can read from his body and voice alone: calm; "what was that?"; he knows where you were, not where you are; he sees you. He goes to the last place, looks in two spots near it, gives up aloud. He never walks to a hidden man he has not noticed.
+2. What he calls is true and useful. Short, dry, 1990. Written above him, with a voice sound.
+3. Being seen is half time, not the end: over the wall, round the lorry, through the shed, out with the lamp, wait in the dark. Caught, he has you by the collar: tear loose once, or you stand outside the gate, he knows your coat now, and the next try is harder in a way one can see.
+4. Your hands: crouch, stand against a wall, vault, climb onto the van, open quietly or quickly, throw a stone, put out a lamp, turn the wireless up, carry the tin or drop it. All answers within a tenth of a second.
+5. Sound you can see in the world, never on a meter: his head turns.
+Try each of the five alone, bare, before the next.
+
+MEASURE, by program, 300 runs by six kinds of player (careful, bold, fast, clumsy, thief of keys, one who only throws stones): each kind gets in and out between 25 and 75 times in a hundred; no single way makes more than four of ten successes; of those seen at least four in ten still get away; a run lasts one and a half to six minutes; a near miss (he looks within three metres and does not find you) every minute. 60 pictures a second, page under 25 MB.
+
+HOW GOOD WORK IS MADE HERE. First plain boxes, until it is fun; then night, lamps, wet ground, sound. Finished is the first draft: then a fresh critic, then all once more. What three tweaks do not cure is built anew. Judge films at true speed.
+
+SAVE every hour to exp/yard: code, STAND.md (what stands, what is next, exact commands), films under 5 MB. No other branch. Two helpers at a time.
+
+HOUSE. Nothing paid, no accounts, no keys. Only code and sounds a sold game may use (CREDITS.md). No child, no alcohol, no blood.
+
+END. A private artifact page; RULES-NEW.md: which values you changed and why, how it joins our game; REPORT.md, half a page of plain words: is it fun, for whom, what is dull. Last message: the link.

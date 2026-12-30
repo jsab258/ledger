@@ -792,3 +792,9 @@ Blueprint: 9 (machinery), in lane-2026-11, production/lane/blueprint.
 7. Fable was never looked at in this project. Its makers' own piece on its people: news.xbox.com, 10 June 2026.
 8. His quality bar for looks is another list (Red Dead 2, The Last of Us Part II, GTA V and VI) and not this one.
 Blueprint: 7.2 to 7.18, in lane-2026-11, production/lane/blueprint.
+
+## yardstart (job 71, 30 December, 08:40)
+
+1. Starts the yard (one yard, one watchman: is hiding, breaking in and getting away fun by itself?). The owner's word, 30 December, 08:24: "ok but we can probably do it here on this account". The run's order is ..\cloudtest\yard.txt (repository: production/lane/advisor/yard/PROMPT.txt), its branch exp/yard.
+2. The same way started walk-code and two-people on 28 December at the first try (job walkstart, ..\walkstart\RESULT.md).
+Blueprint: 1.1.5, 1.4, 1.6, CS-41, in lane-2026-11, production/lane/blueprint.

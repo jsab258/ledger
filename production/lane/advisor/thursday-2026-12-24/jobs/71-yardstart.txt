@@ -1,0 +1,14 @@
+model: claude-sonnet-5-6
+effort: medium
+
+Start one run in the cloud and see that it works. Three quarters of an hour at most, PRICE: 0.2 points. Nobody answers; you decide. Other jobs use this PC: open no window, compute nothing.
+
+Read block "yardstart" in ..\SOLVED.md first.
+
+DO
+1. At once, once, never twice: pwsh -NoProfile -File ..\cloudtest\START.ps1 ..\cloudtest\yard.txt   It writes the address of the session into ..\cloudtest\yard.txt.address.txt. If no address comes: read the log, try exactly once more only if the log proves that no session was made. Change nothing in yard.txt: it is the owner's order for this run.
+2. Then look every ten minutes, for forty minutes at most, whether the run has saved something: git ls-remote https://github.com/jsab258/ledger.git refs/heads/exp/yard . Before the start it stood at b918539dec529a8df6f37feebeeff4e08e1e01f5; another commit means the run lives.
+
+WRITE RESULT.md: the address, the clock of the start, whether the branch moved, and if anything failed the exact words of the error. Write it after the start and again at the end. Then end.
+
+HOUSE. Unset ANTHROPIC_API_KEY, CLAUDE_CODE_OAUTH_TOKEN and LEDGER_CLAUDE_KEY for the command. Never print a key, never open a folder named keys, delete nothing, change no setting. If a safety check refuses the start, do not go round it: write it down and end.
