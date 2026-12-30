@@ -7,7 +7,7 @@ import { LINES } from './lines.js';
 
 /** the watchman: speeds in metres a second, times in seconds, angles in radians. What RULES.md said and what the hand changed is in RULES-NEW.md */
 export const MAN = {
-  round: 1.3, look: 1.6, hurry: 2.6, trot: 3.4, run: 5.0, tired: 3.8, breath: 7.0, puffed: 3.2, radius: 0.28, acc: 4.5, accRun: 7,
+  round: 1.3, look: 1.6, hurry: 2.6, trot: 3.7, run: 5.0, tired: 3.8, breath: 7.0, puffed: 3.2, radius: 0.28, acc: 4.5, accRun: 7,
   eye: 1.66, eyeSit: 1.22, full: 0.62, side: 1.32,          // he sees fully within 35 degrees of where he faces, nothing beyond 76
   sight: 26, still: 0.68, crouch: 0.62, lean: 0.6, run_: 1.5, shirt: 1.25, dark: 0.1, cue: 0.35, least: 0.85,
   torch: { r0: 0.15, r1: 0.31, half: 9.5 },                 // bright within 9 degrees, gone beyond 18; half as bright at 9.5 metres
@@ -120,7 +120,7 @@ export class Watchman {
     const g = this.g, near = o.near ?? 0.35; let v = o.v ?? this.h.round, path = g.pl.grid.path(this.x, this.z, x, z), i = 0, stuck = 0, tries = 0, ox = this.x, oz = this.z, tm = 0; if (!path) return false; if (o.name) this.dest = o.name;
     for (; ;) {
       if (Math.hypot(x - this.x, z - this.z) < near || i >= path.length) return true; const q = path[i]; let dx = q[0] - this.x, dz = q[1] - this.z, d = Math.hypot(dx, dz); if (d < (i < path.length - 1 ? 0.4 : near)) { i++; continue; }
-      const dr = this.doorAhead(q); if (dr) { yield* this.openDoor(dr); continue; } if (typeof o.look === 'function') this.aimed = o.look(); else if (o.look) this.aimed = o.look; this.walk(dx / d, dz / d, typeof v === 'function' ? v() : v, i === path.length - 1 ? d : 9); yield; if (o.until && o.until()) return true;
+      const dr = this.doorAhead(q); if (dr) { yield* this.openDoor(dr); path = g.pl.grid.path(this.x, this.z, x, z) || path; i = 0; continue; } if (typeof o.look === 'function') this.aimed = o.look(); else if (o.look) this.aimed = o.look; this.walk(dx / d, dz / d, typeof v === 'function' ? v() : v, i === path.length - 1 ? d : 9); yield; if (o.until && o.until()) return true;
       tm += this.dt; if (tm > 0.8) { if (Math.hypot(this.x - ox, this.z - oz) < 0.12) { if (++stuck > 1) { tries++; stuck = 0; path = g.pl.grid.path(this.x, this.z, x, z); i = 0; if (!path || tries > 3) return false; const c = g.pl.grid.at(g.pl.grid.open(g.pl.grid.cell(this.x, this.z))); this.x += (c[0] - this.x) * 0.5; this.z += (c[1] - this.z) * 0.5; } } else stuck = 0; ox = this.x; oz = this.z; tm = 0; }
     }
   }
@@ -184,7 +184,7 @@ export class Watchman {
     const g = this.g, cx = d.axis === 'x' ? d.x + d.w / 2 : d.x, cz = d.axis === 'x' ? d.z : d.z + d.w / 2; this.posture = 'listen'; yield* this.wait(0.35, { x: cx, z: cz, y: 1.1 }); this.say(LINES.doorOpen[d.id], { over: true, rank: 2 }); yield* this.wait(0.6, { x: cx, z: cz, y: 1.1 }); this.posture = 'search'; const at = { wicket: [21.6, 29.2], fence: [39.2, 10.8], back: [33.5, 0.8], office: [20.3, 9.2] }[d.id]; yield* this.go(at[0], at[1], { v: this.h.look, near: 0.5 }); this.bother += 1.0;
     if (d.id === 'office') { yield* this.checkOffice(); return; } yield* this.sweep(cx, cz, 1.2, 0.4); if (d.a > 0.5) yield* this.closeDoor(d, false); this.say(LINES.shutIt, { over: true, rank: 1 }); yield* this.dir(this.yaw + Math.PI, 1.2, 0.4); if (this.bother > 2.0) { this.last = { x: this.x, z: this.z, t: this.t, vx: 0, vz: 0, heard: true }; yield* this.hunt('door'); return; } this.back();
   }
-  *windowUp() { this.posture = 'listen'; const w = this.g.map.window; yield* this.wait(0.35, { x: 17.95, z: 2.5, y: 1.4 }); this.say(LINES.windowOpen, { over: true, rank: 2 }); this.bother += 1.2; this.posture = 'search'; yield* this.go(17.95, 1.5, { v: this.h.look, near: 0.6 }); yield* this.sweep(18.2, 4.5, 2.0, 0.5); w.a = 0; w.state = 'shut'; w.moved = null; this.g.sound('sash', this.x, this.z, 5, { by: 'man' }); yield* this.go(20.3, 9.1, { v: this.h.hurry }); yield* this.checkOffice(); }
+  *windowUp() { this.posture = 'listen'; const w = this.g.map.window; yield* this.wait(0.35, { x: 17.95, z: 2.5, y: 1.4 }); this.say(w.broken ? LINES.windowBroken : LINES.windowOpen, { over: true, rank: 2 }); this.bother += 1.2; this.posture = 'search'; yield* this.go(17.95, 1.5, { v: this.h.look, near: 0.6 }); yield* this.sweep(18.2, 4.5, 2.0, 0.5); if (!w.broken) { w.a = 0; w.state = 'shut'; this.g.sound('sash', this.x, this.z, 5, { by: 'man' }); } w.moved = null; yield* this.go(20.3, 9.1, { v: this.h.hurry }); yield* this.checkOffice(); }
   /** in through the front, light on, and a look in both rooms and at the drawer */
   *checkOffice() {
     const g = this.g, d = g.map.doors.office; yield* this.go(20.2, 7.0, { v: this.h.look }); g.officeLight = true; g.ev('light', { on: true }); this.posture = 'search'; yield* this.sweep(16.5, 6.6, 1.2, 0.4); yield* this.go(14.95, 5.9, { v: this.h.look }); yield* this.sweep(18.5, 4.0, 1.3, 0.4); const dr = g.map.drawers[g.map.tinIn]; yield* this.go(dr.at[0], dr.at[1] + 0.1, { v: this.h.look, near: 0.5 }); yield* this.wait(0.7, { x: dr.x, z: dr.z, y: 0.7 });
@@ -218,7 +218,7 @@ export class Watchman {
 
   // ================================================================================================= he knows where you were
   *hunt(why) {
-    const g = this.g, m = g.map, h = this.h; this.state = 'hunt'; g.ev('state', { to: 'hunt', why }); g.stats.hunts++; this.posture = 'search'; const L = this.last, place = this.place(L.x, L.z), t0 = L.t; this.wary = h.wary; const over = { over: true, rank: 3, mood: 'hunt' };
+    this.heardAt = null; const g = this.g, m = g.map, h = this.h; this.state = 'hunt'; g.ev('state', { to: 'hunt', why }); g.stats.hunts++; this.posture = 'search'; const L = this.last, place = this.place(L.x, L.z), t0 = L.t; this.wary = h.wary; const over = { over: true, rank: 3, mood: 'hunt' };
     if (why === 'lost') { const run = Math.hypot(L.vx || 0, L.vz || 0) > 2, to = run ? this.place(L.x + L.vx * 0.9, L.z + L.vz * 0.9) : null; this.say(to && to !== place ? LINES.lostRun : LINES.lost, { ...over, place: to && to !== place ? to : place }); }
     // to the last place, and a look round there
     let at = { x: clamp(L.x, 0.7, 39.3), z: clamp(L.z, 0.7, 29.3) }; if (why !== 'robbed') { yield* this.go(at.x, at.z, { v: why === 'lost' ? h.hurry + 0.6 : h.look, near: 1.0, look: () => ({ x: at.x, z: at.z, y: 0.6 }), until: () => this.heardAt, name: 'last' }); }

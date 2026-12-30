@@ -42,7 +42,7 @@ export const LINES = {
   outside: ['And stop out!', 'Go on, clear off!', 'I’ll not come after you out there.'],
   // things out of place
   lampOff: ['That lamp’s out.', 'Who’s had that lamp off?'], lampOn: ['There. On again.', 'That’s better.'], lampBroken: ['Glass. Somebody’s broken that.', 'That’s been smashed.'],
-  doorOpen: { wicket: ['That gate’s open.'], fence: ['That tin’s been pulled aside.'], back: ['That shed door’s open.'], office: ['The office is open!'] }, shutIt: ['Shut. Now then.', 'I shut that myself.'], windowOpen: ['That window’s up!'],
+  doorOpen: { wicket: ['That gate’s open.'], fence: ['That tin’s been pulled aside.'], back: ['That shed door’s open.'], office: ['The office is open!'] }, shutIt: ['Shut. Now then.', 'I shut that myself.'], windowOpen: ['That window’s up!'], windowBroken: ['That window’s broken!'],
   tinGone: ['The tin! He’s had the tin!'], tinSafe: ['Tin’s still there. Good.'], tinBack: ['There’s my tin. That goes back.'], tinAway: ['Back in its drawer.'], drawers: ['Somebody’s been at them drawers.'],
   hold: ['Got you!', 'Gotcha. Stand still.'], hold2: ['Got you. Not twice, you don’t.'], loose: ['Come back here!', 'He’s left me his coat!'], out: ['Out. And I know that coat now.', 'Off you go. I’ll know you next time.'], out2: ['You again. Out.'],
 };

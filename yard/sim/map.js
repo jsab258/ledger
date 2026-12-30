@@ -85,7 +85,7 @@ export function makeMap(seed = 1, o = {}) {
     back: { id: 'back', name: 'shed door', x: 33.0, z: -0.15, w: 1.0, axis: 'x', hinge: 0, y1: 2.05, a: 0, state: 'shut', locked: false, quick: 0.55, slow: 2.8, loud: 10, soft: 2.6, thick: 0.08, opens: 1 },
     office: { id: 'office', name: 'office door', x: 19.8, z: 8.28, w: 0.95, axis: 'x', hinge: 0, y1: 2.05, a: 0, state: 'shut', locked: true, quick: 0.45, slow: 1.9, loud: 7, soft: 1.8, thick: 0.08, opens: -1 },
   };
-  const window_ = { id: 'window', name: 'back window', x0: 17.4, x1: 18.5, z: 2.52, sill: 0.95, a: 0, state: 'shut', quick: 1.7, slow: 5.0, loud: 15, soft: 2.4, out: [17.95, 1.85], in: [17.95, 3.2], nailed: false };
+  const window_ = { id: 'window', name: 'back window', x0: 17.4, x1: 18.5, z: 2.52, sill: 0.95, a: 0, state: 'shut', quick: 0.55, slow: 7.5, loud: 20, soft: 2.6, out: [17.95, 1.85], in: [17.95, 3.2], nailed: false };
   // ---- drawers: one of them holds the tin ------------------------------------------------------------------------------------------------------
   const drawers = [                                                                                                        // x, z: the front of it; at: where one stands; face: the way one looks
     { id: 'desk', name: 'desk', x: 20.7, z: 3.72, at: [20.7, 4.15], face: Math.PI, a: 0 },
