@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-30T18:07+01:00",
+ "updated": "2026-12-30T18:22+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -76,11 +76,6 @@
    "what": "Rita's portraits from more sides are made on your PC, 19:45 to 20:45"
   },
   {
-   "at": "2026-12-30T18:10",
-   "what": "Rita's voice: four new tries are on the voices page, about 80 seconds",
-   "you": true
-  },
-  {
    "at": "2026-12-30T19:30",
    "what": "The yard at night, to play with your controller, if I find it worth your evening",
    "you": true
@@ -92,6 +87,11 @@
   {
    "at": "2026-12-31T12:00",
    "what": "The envelope handed over anew, as a film",
+   "you": true
+  },
+  {
+   "at": "2026-12-31T18:45",
+   "what": "Danny's whole voice, made by the machine from start to finish, beside a professional actor: ninety seconds. Friday noon at the latest",
    "you": true
   },
   {
@@ -304,7 +304,7 @@
    "fit": "By Friday evening you can talk to Ron, Haigh and Ada out loud in a test copy.",
    "q": "speak",
    "start": "2026-12-28T13:10",
-   "news": "Ron is settled: the worn one sounds 58 to you. Haigh and Ada get their new voices, which won both lines each. Four new Ritas wait for your ear on the voices page.",
+   "news": "Since 18:25 one run makes a whole voice from start to finish, Danny first, with OpenAI's Astra as a second ear. You listen once, at the end. Rita: you chose B, still not right; she goes the same way after him.",
    "at": "2026-12-29T20:50"
   },
   {
