@@ -55,5 +55,5 @@
   "later": ["{who} lets him know that it is no matter: it can wait for some days, and {who.he} will ask again.", "{who} knows what Frank's evenings are like. It can be done another day, {who.he} says, and nothing is held against him."],
   "over": ["{who} says that it is over and done with, and that Frank need not think about it.", "{who} says that {who.he} has missed an hour or two {who.self}, and lets it rest."]
  },
- "again": "It is the second time that {who} asks."
+ "again": ["It is the second time that {who} asks.", "It is the third time that {who} asks."]
 }

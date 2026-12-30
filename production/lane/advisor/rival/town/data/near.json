@@ -2456,7 +2456,7 @@
       430,
       1410
      ],
-     "t": "{who} does not sit down. {who.He} has heard that {deed:did}[?own:, and that was done to {who.him}]. [?word:Frank had given {who.him} his word. ]{who.He} does not want to hear at the counter whether it is so; {who.he} wants to hear it from him.",
+     "t": "{who} does not sit down. [!mute:{who.He} has heard that {deed:did}][?mute:{who.He} has heard something of him again, and does not say what; he knows it][?own:, and that was done to {who.him}]. [?word:Frank had given {who.him} his word. ]{who.He} does not want to hear at the counter whether it is so; {who.he} wants to hear it from him.",
      "o": [
       {
        "id": "last",
@@ -2548,7 +2548,7 @@
       430,
       1410
      ],
-     "t": "{who} has {who.his} coat on. {who.He} has heard that {deed:did}, and does not ask this time whether it is so. [?word:Frank had given {who.him} his word, and {who.he} had told him what would come of it.][!word:{who.He} had told Frank what would come of it.] [?key:{who.He} wants the key to {who.his} back door.][!key:{who.He} has only come to say it.]",
+     "t": "{who} has {who.his} coat on. [!mute:{who.He} has heard that {deed:did}][?mute:{who.He} has heard of the last thing too], and does not ask this time whether it is so. [?word:Frank had given {who.him} his word, and {who.he} had told him what would come of it.][!word:{who.He} had told Frank what would come of it.] [?key:{who.He} wants the key to {who.his} back door.][!key:{who.He} has only come to say it.]",
      "o": [
       {
        "id": "right",

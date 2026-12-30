@@ -130,7 +130,7 @@ const elsewhere = (W, D, t, a, q) => { const h = W.me.where.at; if (!q || !h || 
 // what waits for him at an hour he has agreed to, as far as he knows, and what it costs to stay away
 const keepWords = (W, D, t, u) => { if (!u) return ''; const p = u.who === D.roles.me ? u.to : u.who, K = D.hand.keeps, q = u.what === 'head' ? W.matters[u.a?.id] : null, c = u.what === 'card' && D.forms.about[u.a?.c], w = c ? `it is about ${c}` : q ? `it is about ${t.deed(q.d[0], 'noun', true, D.roles.me)}` : K[u.what] ?? 'what is asked of him there may cost more'; return `${w}${D.people[p] && !['blow', 'big', 'court', 'questions', 'hearing', 'service'].includes(u.what) ? `; if he does not come ${t.plain(p)} will hold it against him` : ''}`; };
 // questions that grow out of something the page does not say by itself: it is told above them
-const UNTOLD = new Set(['onecall', 'wall', 'bars', 'speaksfor']);
+const UNTOLD = new Set(['onecall', 'wall', 'bars', 'speaksfor', 'face']);
 // the evenings are over, but not in the middle of an hour he has agreed to
 const inHour = (W) => { const u = W.mustBe?.(W); return !!u && u.at - W.now < 100; };
 // ---- one turn ----

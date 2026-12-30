@@ -10,9 +10,10 @@ const DAY = 1440, self = fileURLToPath(import.meta.url), OUT = /asleep|sleeps|in
 export const THEFT = new Set(['shoplift', 'pocket', 'brick', 'case', 'till', 'house', 'store', 'crate', 'carlift', 'radio', 'lead', 'base']);
 const HEARD = new Set(['fined', 'not.in.court', 'sentence', 'no.case']);
 // ---- 1: thefts nobody prepared, and jobs that were ----
+const CAME = new Set(['done', 'moved', 'agreed']); // the last two only in the third town: moved with its owner, agreed on instead
 export function jobs(W, D) {
   const me = D.roles.me, all = Object.values(W.deeds), small = all.filter((x) => THEFT.has(x.k) && !x.job), looked = W.log.filter((e) => e.k === 'cases'), old = all.filter((x) => x.by === me && THEFT.has(x.k) && !x.job).filter((x) => looked.some((e) => e.at === x.at && x.m - e.m >= 2 * DAY && x.m - e.m < 14 * DAY)), J = Object.values(W.big?.jobs ?? {}).filter((j) => j.steps.length), ended = J.filter((j) => j.end), ready = J.filter((j) => (j.done ?? j.end ?? W.now) - j.m >= 2 * DAY);
-  const fails = {}; for (const j of ended) if (j.end !== 'done') fails[j.end] = (fails[j.end] ?? 0) + 1; const lost = ended.filter((j) => j.end !== 'done'), knows = lost.filter((j) => (j.know ?? []).some((p) => p !== me && (W.holds[p] ?? []).some((h) => W.deeds[h.d]?.job === j.id)));
+  const fails = {}; for (const j of ended) if (!CAME.has(j.end)) fails[j.end] = (fails[j.end] ?? 0) + 1; const lost = ended.filter((j) => !CAME.has(j.end)), knows = lost.filter((j) => (j.know ?? []).some((p) => p !== me && (W.holds[p] ?? []).some((h) => W.deeds[h.d]?.job === j.id)));
   return { mine: small.filter((x) => x.by === me).length, theirs: small.filter((x) => x.by !== me).length, prepared: J.length ? ready.length : old.length, ended: J.length ? ended.length : old.length, won: J.length ? ended.length - lost.length : old.filter((x) => W.log[W.index[x.e]]?.n?.ok).length, fails, lost: lost.length, knows: knows.length };
 }
 // ---- 2: arrests, and what became of them ----
