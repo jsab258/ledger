@@ -10,3 +10,5 @@
 9. Publish index.html again (same url, capabilities left out) only when its drawing changes. It is one file and needs no tracker.json beside it.
 10. make_steps.py belongs to the old 65 steps and is no longer used. Documents without "shape": 2 are ignored by the page, so the old build cannot spoil it.
 11. "map" (since 28 December): every part of the game in four groups. state: game (in the game he starts), beside (stands, not joined), making (a job runs), next (its job is laid or named), open. "fit": what it must fit or what comes first. Change it in the same hour in which a job ends; nothing becomes "game" before it is in the build he starts.
+
+Since 29 December 2026 there is no ArtifactData tool here: use mcp__claude-artifacts__db_write_files (op set, path tracker/DOC_ID, file_path OUT.json, no ifVersion). The app may ask him each time, so at most one write in a turn, at its end.
