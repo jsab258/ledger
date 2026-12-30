@@ -31,6 +31,12 @@ Every situation that may reach him shows in at least TWO of four ways:
 The book notes only what he noticed ("Ada: no fish this week"), never that there is something to do. No marker.
 Told in three steps, by rule: a hint, half, all of it. Trust, who stands near, how much it shames him.
 
+**HARD RULE, his word of 30 December, 10:33: "in the real game they have to be able to be found by the player".** It holds for ALL of them, also for those that end by themselves:
+- at least two signs, one to SEE and one to HEAR from somebody else, at places and hours Frank really passes (road, shop, rank, radio), and long enough: from the first sign to the end at least one whole game day, or two chances to pass;
+- after the end its result can be found too: somebody can tell him, or something looks different;
+- what cannot be given its signs is not counted as a situation and is only reckoned coarsely.
+Text test (Friday): fresh players who are not told that such things exist; written down for every situation: could he have passed a sign, did he pass one, did he notice, did he act. Pass: none without a sign he could have passed; six of eight players find at least one in an evening without help; every family found by somebody. What text cannot show: whether a sign is SEEN in the picture, at night, from ten metres. Only the evening he plays shows that: three of them go into the two evenings, with nothing said to him beforehand.
+
 ## 4. What he can do with it
 The same weakness is a kindness or a hold: help (money, a lift, a word, a thing), sell it, lend on it, keep it for later, take the person on, pass it by. That is LEDGER. If he passes by, the person's own way out happens, and it may be worse.
 
@@ -43,7 +49,7 @@ The same weakness is a kindness or a hold: help (money, a lift, a word, a thing)
 6. The AI invents: it gets the row and the step (hint, half, all) from the rules, and the claim check as today.
 
 ## 6. How it grows up
-a. DONE 30 Dec: twelve worked examples (page/build.py; seven with something good; two come to him, four to notice, six go by without him), shown to him;
+a. DONE 30 Dec: twelve worked examples (page/build.py; seven with something good), shown to him; his word 10:33: "they're fine", with the rule of section 3;
 b. rule town behind a switch (second account, Friday 1 January after 20:00): 100 lives; share of people with something going on; share of good ones; chains of three links or more; no sample of the page typed in as a row: the rules must bring their like about; eight weeks without Frank; does an honest Frank's week get fuller; helpers who type to people;
 c. three of them in the two evenings; eight fresh players: six find at least one without help.
 **Order:** before the everyday lines (second account, from Friday evening): what somebody says on an ordinary day should come out of what is going on with him. Else the lines are small talk about nothing.

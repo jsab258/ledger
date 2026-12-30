@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-30T10:28+01:00",
+ "updated": "2026-12-30T10:34+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -238,9 +238,9 @@
    "state": "waiting",
    "steps": [],
    "name": "What is going on with everybody",
-   "what": "Everybody in the town gets a life of his own: good news, trouble, somebody he waits for, somewhere he must be. One thing leads to the next, with or without you. First as text in the town's rules, a hundred lives.",
+   "what": "Everybody in the town gets a life of his own: good news, trouble, somebody he waits for, somewhere he must be. One thing leads to the next, with or without you, and you must be able to find every one of them. First as text in the town's rules, a hundred lives.",
    "wait": "after the town's third round, from Friday evening",
-   "fit": "Your idea of 30 December. It comes before the everyday lines, so that people have something to talk about.",
+   "fit": "Your idea of 30 December. It comes before the everyday lines, so that people have something to talk about. Then three of them go into the two evenings.",
    "q": "game",
    "start": "2027-01-01"
   },
