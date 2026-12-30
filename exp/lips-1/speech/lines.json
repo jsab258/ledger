@@ -1,0 +1,27 @@
+{
+ "six": {
+  "threat": {"kind": "prepared", "file": "act-ron-threat-B.wav", "text": "Walk away, son. Thirty years on the docks, and I never once had to ask a man twice.", "mood": "threat"},
+  "joke": {"kind": "prepared", "file": "ron-kirby-humour-B.mp3", "text": "Rain again. I've been wet since nineteen fifty-eight, boss. I don't even notice any more.", "mood": "amused"},
+  "letter": {"kind": "prepared", "file": "ron-kirby-embarrassment-B.mp3", "text": "Ah. You weren't meant to see that. It's a letter, that's all. From my sister. Leave it, will you.", "mood": "quiet"},
+  "morning": {"kind": "live", "file": "answer-ron.wav", "text": "Morning. Quiet one today.", "mood": "tired"},
+  "rather": {"kind": "live", "file": "speed-ron-B.wav", "cut": [0.0, 3.6], "text": "I don't know anything about that, and I'd rather keep it that way.", "mood": "wary"},
+  "darren": {"kind": "live", "file": "speed-ron-B.wav", "cut": [8.55, 12.69], "text": "Who told you that? Was it Darren? It was, wasn't it.", "mood": "sharp"}
+ },
+ "practice": {
+  "a1": {"file": "ron-kirby-A-line1.mp3", "text": "Forty years on the docks and they finished it with a letter. Mickey gave me the door. I don't forget that."},
+  "a2": {"file": "ron-kirby-A-line2.mp3", "text": "You want to stand there, son, you stand where I can see you. That's all I ask."},
+  "a3": {"file": "ron-kirby-A-line3.mp3", "text": "Nobody's asked me yet. When they do, I'll tell them the truth, and I'll tell you first."},
+  "c1": {"file": "ron-kirby-C-line1.mp3", "text": "Forty years on the docks and they finished it with a letter. Mickey gave me the door. I don't forget that."},
+  "c2": {"file": "ron-kirby-C-line2.mp3", "text": "You want to stand there, son, you stand where I can see you. That's all I ask."},
+  "e1": {"file": "ron-kirby-E-line1.mp3", "text": "Forty years on the docks and they finished it with a letter. Mickey gave me the door. I don't forget that."},
+  "e2": {"file": "ron-kirby-E-line2.mp3", "text": "You want to stand there, son, you stand where I can see you. That's all I ask."},
+  "e3": {"file": "ron-kirby-E-line3.mp3", "text": "Nobody's asked me yet. When they do, I'll tell them the truth, and I'll tell you first."},
+  "wa": {"file": "ron-kirby-warmth-A.mp3", "text": "Here, get this tea down you. Mickey would've wanted someone looking out for you, and it may as well be me."},
+  "wb": {"file": "ron-kirby-warmth-B.mp3", "text": "Here, get this tea down you. Mickey would've wanted someone looking out for you, and it may as well be me."},
+  "wc": {"file": "ron-kirby-warmth-C.mp3", "text": "Here, get this tea down you. Mickey would've wanted someone looking out for you, and it may as well be me."},
+  "wd": {"file": "ron-kirby-warmth-D.mp3", "text": "Here, get this tea down you. Mickey would've wanted someone looking out for you, and it may as well be me."},
+  "rh": {"file": "ron-kirby-acted-reference-humour.mp3", "text": "And then he turns round, bold as brass, and says the cat did it. The cat! We haven't got a cat! I laughed so hard I had to sit down on the kerb."},
+  "rt": {"file": "ron-kirby-acted-reference-threat.mp3", "text": "I'm going to say this once, and you are going to listen. Stay away from this street, stay away from my door, and if I ever see you round here again, you will regret the day you came."},
+  "rw": {"file": "ron-kirby-acted-reference-warmth.mp3", "text": "Oh, come here, you daft thing. It's all right. Honestly, it's all right. You did your best, and that's all anybody could ever ask of you. I'm proud of you, I really am."}
+ }
+}
