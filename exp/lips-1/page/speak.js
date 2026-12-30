@@ -26,11 +26,14 @@ export function plan(line, snd, o = {}) {
     // lips shut: the closing falls in the end of the sound before, the parting right after the held part; two lip sounds in a row are one closure
     if (p in LIPS) { const again = next && next[0] in LIPS, bit = prev && prev[0] in BITE; hard.push({ n: 'shut', a: a + (bit ? Math.min(.014, d * .4) : -.004), b: again ? b : Math.max(a + d * LIPS[p] + (p === 'M' ? -.004 : 0), a + (bit ? .030 : .022)), r0: prev && prev[0] === 'SIL' ? .11 : bit ? .034 : clamp(prev ? len(prev) * .62 : .08, .055, .085), r1: .075, k: 1, t: p === 'M' ? -.55 : -1.0 }); }
     // teeth on the lower lip; if a lip sound follows at once he lets go sooner
-    if (p in BITE) { const lip = next && next[0] in LIPS; hard.push({ n: 'bite', a: a + (lip ? -.012 : .006), b: lip ? b - .010 : a + d * (p === 'F' ? .86 : .78), r0: .062, r1: lip ? .034 : .062, k: BITE[p] }); }
+    if (p in BITE) { const lip = next && next[0] in LIPS; hard.push({ n: 'bite', a: a + (lip ? -.012 : .006), b: lip ? b - .010 : a + d * (p === 'F' ? .86 : .78), r0: line[k - 2] && line[k - 2][0] in BITE && len(prev) < .09 ? .034 : .062, r1: lip ? .034 : line[k + 2] && line[k + 2][0] in BITE && len(next) < .09 ? .036 : .062, k: BITE[p] }); }
     if (p in TIP) hard.push({ n: 'tip', a: a + .008, b: a + d * TIP[p] - .004, r0: .050, r1: p === 'L' ? .060 : .045, k: 1 });
     if (p in BACK) hard.push({ n: 'back', a: a + .008, b: a + d * BACK[p], r0: .055, r1: .055, k: 1 });
-    if (p === 'SIL' && (d > .15 || !line[k + 1] || !line[k - 1])) { const last = !line[k + 1], first = !line[k - 1]; hard.push({ n: 'rest', a: first ? a - 9 : a + Math.min(.155, d * .55), b: last ? b + 9 : b - .050 - .0, r0: .150, r1: .072, k: 1 }); }
-  }); return { soft, hard, end: line.length ? line[line.length - 1][2] : 0 };
+    if (p === 'SIL' && (d > .15 || !line[k + 1] || !line[k - 1])) { const last = !line[k + 1], first = !line[k - 1]; hard.push({ n: 'rest', a: first ? a - 9 : a + Math.min(.155, d * .55), b: last ? b + 9 : b - .038, r0: .150, r1: .070, k: 1 }); }
+  });
+  // before the first sound and after the last his mouth is shut, whether or not the line itself holds any silence there
+  if (line.length && line[0][0] !== 'SIL') hard.push({ n: 'rest', a: -9, b: line[0][1] - .038, r0: .15, r1: .07, k: 1 }); if (line.length && line[line.length - 1][0] !== 'SIL' && o.over !== false) hard.push({ n: 'rest', a: line[line.length - 1][2] + .12, b: 1e9, r0: .15, r1: .07, k: 1 });
+  return { soft, hard, end: line.length ? line[line.length - 1][2] : 0 };
 }
 // ---- the shapes at one moment, from the events. loud: 0..1
 export function shapes(P, t, loud = .6, o = {}) {
@@ -45,14 +48,14 @@ export function close(w, h, m, o = {}) {
   const all = Object.keys(w).filter(n => n[0] === 'L' && n.length === 2); if (all.length) return closeAll(w, h, m, all);
   const gap = q => { let g = m.gap0; for (const n in q) g += (m.G[n] ?? 0) * q[n]; return g; }, out = { ...w };
   if (h.bite > .001) { const f = 1 - .93 * h.bite; for (const n of ['AA', 'EH', 'EE', 'OH', 'OO', 'SS', 'SH', 'TH', 'RR']) if (out[n]) out[n] *= f; out.FV = Math.max(out.FV || 0, 0) * (1 - h.bite) + h.bite; }
-  if (h.rest > .001) for (const n in out) if (n !== 'press') out[n] *= 1 - h.rest;
+  if (h.rest > .001) { for (const n in out) if (n !== 'press') out[n] *= 1 - h.rest; const g = gap(out) + .12; if (g > 0) out.MB = (out.MB || 0) + h.rest * h.rest * Math.min(.6, g / -m.G.MB); }
   if (h.shut > .001) { const g = gap(out), want = mix(g, h.t ?? -.9, h.shut), free = g - (out.MB || 0) * m.G.MB; out.MB = (out.MB || 0) * (1 - h.shut) + .72 * h.shut; let open = 0; for (const n in out) if ((m.G[n] ?? 0) > 0) open += m.G[n] * out[n]; const need = want - m.gap0 - out.MB * m.G.MB; if (open > 1e-6) { const f = clamp(need / open, 0, 1); for (const n in out) if ((m.G[n] ?? 0) > 0) out[n] *= f; } }
   for (const n in out) if (out[n] < 0 && n !== 'MB') out[n] = 0; return tongue(out, h.high ?? -1.6, h, m);
 }
 // the same when the mouth comes from the films: what they give is one movement; while the lips must meet it is held back as a whole, just as far as needed, and the lips are pressed together
 function closeAll(w, h, m) {
   const out = { ...w }, G = n => m.G[n] ?? 0, opens = q => { let g = 0; for (const n in q) if (n !== 'MB' && n !== 'press') g += G(n) * q[n]; return g; };
-  if (h.rest > .001) for (const n in out) if (n !== 'press') out[n] *= 1 - h.rest;
+  if (h.rest > .001) { for (const n in out) if (n !== 'press') out[n] *= 1 - h.rest; const g = m.gap0 + opens(out) + (out.MB || 0) * G('MB') + .12; if (g > 0) out.MB = (out.MB || 0) + h.rest * h.rest * Math.min(.6, g / -G('MB')); }
   if (h.bite > .001) { const f = 1 - .90 * h.bite; for (const n in out) if (n !== 'MB' && n !== 'press') out[n] *= f; out.FV = (out.FV || 0) * (1 - h.bite) + h.bite; }
   if (h.shut > .001) { const g = m.gap0 + opens(out) + (out.MB || 0) * G('MB'), want = mix(g, h.t ?? -.9, h.shut); out.MB = (out.MB || 0) * (1 - h.shut) + .72 * h.shut; const open = opens(out), need = want - m.gap0 - out.MB * G('MB'); if (open > 1e-6) { const f = clamp(need / open, 0, 1); for (const n in out) if (n !== 'MB' && n !== 'press') out[n] *= f; } }
   return tongue(out, h.high ?? -1.6, h, m);
