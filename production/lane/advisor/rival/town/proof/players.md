@@ -178,3 +178,24 @@ word again: where a card leaves open who wants what, the page adds a line of its
 by lot, 267 pages) found 51 of them, most of them out of some sixty wordings; all of those were mended: a danger has one reason, and the right one; a
 card says who will like an answer and who will not; a sum is his own part, after the others have had theirs; a scene a few steps away says where it is;
 an hour he has agreed to says what it is about, and what it costs to stay away.
+
+## Player 7 (seed 7269, 30 December, 137 answers)
+
+1. *Could you say each time who wants what and what it may cost?* **Yes: not one of 137 answers was marked unclear.** Said to be "thinner than they look":
+   who sends the envelopes, who pays for them and what Frank gets; what "the firms will come to him all the sooner" threatens him with; whoever "looks as if
+   they had something to say", because he goes there without knowing what about.
+2. *The next week?* **"Yes, but not strongly."** Wants to know who is writing Frank down, what the old firm's man meant, what the list of names is, and whether
+   "cab firm and nothing else" holds. "I would not want another week with as much filler as the middle of this one."
+3. *A choice that changed what came later?* **Yes, three.** Asking what the quarrel about the dustbins was really about (Tuesday 17:51): Vince Lazenby comes at
+   him because of it (Thursday 18:09). Looking into the envelope (Friday 19:30): the next one is glued and taped (Sunday 19:30). Carrying it at all
+   (Wednesday 19:30): Sheila asks him straight out about it (Thursday 11:03).
+   *In the record:* all three hang together; the first and the third cause by cause, the second by what the story's own card asks for (that an envelope was opened).
+4. *Dull or senseless:* Karen Grummitt is driven off for good with everything she owns, and is back the next day; the wages "do not stretch" while Frank has
+   £156 in his coat; money from an envelope that the answer had not named; the same envelope page four times; two jobs in the same words with other names;
+   scenes in the street that are "nearly all free, kind and obvious"; driving as filler, and nothing to earn it for after Friday; being offered to rob a man
+   hours after mending his car.
+5. *Remembers best:* Ron's unopened hospital letter for Mickey, which was only about an umbrella; Sheila underlining "cab"; the two posters on either side of
+   the door.
+
+*Mended after this:* whoever he has driven off for good is gone; wages are made up out of his coat, down to what he needs for petrol; an envelope that is paid
+for says so beforehand; a tip for a big job has three forms; he does not think of robbing somebody he has just done something for.

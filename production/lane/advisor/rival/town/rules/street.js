@@ -5,7 +5,7 @@
 import { DAY, dayOf, minOf, clamp, pick } from './time.js';
 import { metres } from './map.js';
 import { note, use, chance, plan, put } from './record.js';
-import { where, alive, asleep } from './people.js';
+import { where, alive, asleep, keep } from './people.js';
 import { move, owed } from './purse.js';
 import { like } from './bonds.js';
 import * as M from './memory.js';
@@ -38,7 +38,10 @@ function letter(W, D, x) {
 // a grave deed whose doer was seen by a face and by no name: the police give the paper a likeness, and whoever knows the man may see him in it
 function appeal(W, D, p) { const r = W.law.reports.find((q) => !q.named && q.sev >= D.n.appeal_from && W.now - q.m < 4 * DAY && !W.street.had['f|' + q.d] && W.log[W.index[q.e]]?.n.face && !W.law.charges.some((c) => c.d === q.d)); if (!r || !alive(W, p)) return null; const o = W.log[W.index[r.e]].to; if (!M.has(W, o, r.d) || !alive(W, o)) return null; W.street.had['f|' + r.d] = W.now; const e = note(W, { r: 'law.appeal', k: 'appeal', who: o, to: p, at: null, n: { deed: r.d, phone: true }, knows: [r.d], b: [r.e], v: 1 }); M.learn(W, D, p, { d: r.d, how: 'told', from: o, at: null, sure: 0.6, who: 3, e }); use(W, 'law.appeal'); return { d: r.d, e }; }
 function likeness(W, D, d, e, p) { const x = W.deeds[d], me = D.roles.me; for (const q of D.ids.filter((q) => q !== p && q !== x.by && alive(W, q) && !where(W, D, q).kept && !x.men.includes(q) && chance(W, `appeal|${d}|${q}`) < D.n.appeal_seen)) { const knows = x.by === me ? W.knows[q] : (D.tie[q]?.[x.by] ?? 0) >= 0.3, him = knows && chance(W, `like|${d}|${q}`) < D.n.left_known['a glove']; M.learn(W, D, q, { d, how: 'read', from: p, at: null, sure: 0.5, who: him ? 4 : 1, hop: 1, e }); if (him) use(W, 'law.likeness'); } }
+// whoever he has had driven off with everything is gone from then on (in the new town)
+const goes = (W, D, a) => { if (!alive(W, a.p)) return; keep(W, D, a.p, D.n.gone_to, 90 * DAY, 'gone from the Hook'); use(W, 'street.goes'); };
 export const RUN = {
+  'street.goes': goes,
   'street.look': (W, D) => {
     plan(W, W.now + 20, 'street.look', { key: 'look' }); const w = W.me.where, x = minOf(W.now), d = dayOf(W.now); if (W.street.today[0] !== d) W.street.today = [d, 0]; if (!w.at || W.ask || w.act === 'asleep' || Me.held(W) || D.place[w.at].off) return; if (w.at === D.roles.office) letter(W, D, x); const m = W.mustBe(W); if (m && m.at - W.now < 45 && m.place !== w.at) return; const q = quiet(W); if (q < 1.2) return; /* some of what people want of him is kept for the later weeks, unless he has been alone for long */ const many = q < D.n.quiet_hours * 0.7 && D.side.filter((s) => W.now - W.street.had[s.id] < 7 * DAY).length >= D.n.sides_week; if (!many && side(W, D, w.at, x, q)) return; if (W.street.today[1] < 3) happening(W, D, w.at, x, q);
   },
@@ -56,7 +59,7 @@ export const RUN = {
 export const WIRE = { hoursQuiet: (W) => quiet(W), standing: (W, s) => { W.street.weekly.push(s); use(W, 'street.standing'); } };
 export const ANSWER = {
   street: (W, D, ask, o, b) => { const c = D.street.kinds[D.street.choices[o.id]]; S.carry(W, D, { r: 'street.choice', k: 'street', id: ask.a.h, row: c, n: { h: ask.a.h, did: o.id }, who: ask.a.who, at: ask.at, b: [ask.a.e, b], mins: c.f.mins ?? 2 }); use(W, 'street.' + D.street.choices[o.id]); },
-  side: (W, D, ask, o, b) => { const s = ask.a.s, c = D.street.side[s].e[o.a.i], e = S.carry(W, D, { r: 'street.sideends', k: 'side', id: s, row: c, n: { s, did: o.a.i }, who: ask.a.who, at: ask.at, b: [ask.a.e, b], mins: c.mins ?? 6 }); for (const f of D.side.find((q) => q.id === s).ends[o.a.i].sets ?? []) S.setFlag(W, f, true, e); },
+  side: (W, D, ask, o, b) => { const s = ask.a.s, c = D.street.side[s].e[o.a.i], e = S.carry(W, D, { r: 'street.sideends', k: 'side', id: s, row: c, n: { s, did: o.a.i }, who: ask.a.who, at: ask.at, b: [ask.a.e, b], mins: c.mins ?? 6 }); for (const f of D.side.find((q) => q.id === s).ends[o.a.i].sets ?? []) S.setFlag(W, f, true, e); if (W.on && D.forms.goes[s]?.includes(o.a.i) && ask.a.who?.[0]) plan(W, (dayOf(W.now) + 1) * DAY + 300, 'street.goes', { key: s, p: ask.a.who[0], e }); },
 };
 // a standing order that has come to its end, though nobody has failed to pay
 export const stops = (W, s) => { s.done = true; };

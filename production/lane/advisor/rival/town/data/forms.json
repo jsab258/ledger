@@ -1,6 +1,11 @@
 {
  "why": "More forms for the sentences that are said most often, in the second town only (tell.mjs, fill): the key is the sentence as it stands in data/tell.json, and the forms take turns with it. A sentence that is not in here is always said in the same way.",
+ "goes": {"one_way": [0, 2]},
  "forms": {
+  "{who} has something for Frank: {what}, at {place:pl}. [?cash:{worth:gbp} or thereabouts.][!cash:It is worth {worth:gbp} new, and a third of that to whoever buys without asking.] It lies there from {from:dw} until {until:dw}. [?why=works:{who} is in and out of there][?why=across:{who} lives across from it][?why=eye:{who} has had an eye on it, and cannot do it alone], and wants a fifth.[?purse: {who.He} needs the money.]": [
+   "{who} speaks of {what}, at {place:pl}, as one speaks of the weather. [?cash:There may be {worth:gbp} in it][!cash:New it would cost {worth:gbp}, and whoever buys without asking gives a third of that]. On {from:dw} it is there, and by {until:dw} it is gone again. [?why=works:{who.He} knows the place from inside][?why=across:{who.He} has the place before {who.his} window][?why=eye:{who.He} has walked round it three times, and it takes more than one]. A fifth of it is what {who.he} thinks of for {who.self}.[?purse: {who.He} is short of money.]",
+   "What {who} has to tell is short: {what}, {place:pl}, from {from:dw} until {until:dw}. [?cash:It comes to {worth:gbp}, more or less.][!cash:It is worth {worth:gbp} in a shop, and a third of that at a back door.] [?why=works:{who.He} goes in and out there][?why=across:{who.He} sees who goes in and out there][?why=eye:{who.He} has watched it for a week, and is one man too few], and a fifth would be enough for {who.him}.[?purse: {who.He} needs it soon.]"
+  ],
   "{who} makes up {who.his} mind to go to the police about {deed:deed}.": [
    "{who} has thought about it long enough, and means to go to the police about {deed:deed}.",
    "{who} puts {who.his} coat on, to go to the police about {deed:deed}.",

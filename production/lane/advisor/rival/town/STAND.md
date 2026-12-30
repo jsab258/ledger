@@ -2,6 +2,11 @@
 
 ## Third round: branch `pc2/town-3` (from `pc2/town-2`), begun 30 December 2026. Ends when it is met, or on Friday 1 January 2027 at 20:00
 
+**Paused on Wednesday 30 December, about 09:50, by the owner, until 13:00 or earlier if told.** Where it lies: player 7 has played and is written down (not one
+answer unclear); what that player found is mended but NOT yet checked against the old town and for truth (first thing to do: freeze a copy, `check/old.mjs`,
+`check/truth.mjs`, `check/hand.mjs`). Player 8 (seed 6236) was stopped in the middle of the week and goes on from there, or a new one begins. The rules for "two want
+him" are a first draft (`rules/two.js`): not joined to the town yet (no line in `rules/groups.js`), never run.
+
 First whatever is "to do" for round two (next section), then the whole seven weeks. After every change: commit, push to `pc2/town-3` only.
 
 **The order, in short.** Six changes, each behind its own switch in `rules/on.js`; all six off = round two to the letter over 100 lives; all on, every
