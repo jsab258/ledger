@@ -846,3 +846,16 @@ Blueprint: 4.7, 5.3.3, in lane-2026-11, production/lane/blueprint.
 5. The older portraits: about .3 mm a point: enough for folds, not for lines. That is the gap you close.
 6. The flat light one is there so that colour can be read without shadows. Shadows in the others are welcome, they show how deep a fold is; note where each lamp stands.
 Blueprint: 5.1.1, in lane-2026-11, production/lane/blueprint.
+
+## suggest (job 76, 30 December, 11:05)
+
+1. The owner's word, 30 December, 11:00: "ok" to this job, after 10:45: "do they only reply with scripted answers? for a pad player who doesn't type, playing that way doesn't mean the game should be fully scripted. the text suggestions should be based on context/situation, basically anticipating what a typing player might say".
+2. His rulings that bind you: lines written ahead for greetings, goodbyes and decisions, the small model's otherwise (1 October); the exact words Frank says, about 4 words where that is enough; every act a typist can make is within a pad's reach, free wording adds colour and never power (25 November); four lines and Leave on the pad, decision lines first (BLUEPRINT-03 3.6.6); no real names, nobody but three people asks about Frank's past.
+3. NEW from him today, 10:33: what goes on with people must be found by the player. So a line may use only what Frank has seen, heard, read or been told. A line that hints at more is worse than a dull one: it finds the thing for him.
+4. ..\live, 25 December: from the LIST readers preferred the written answers, 35 to 17; for TYPED sentences the live ones, 128 to 27. So the written lines and answers were made for each other: compare whole talks, not single answers. live.list in evening\data\numbers.json: after, always, never. Prepared live answers stand after 0.01 s. Typed: 1.7 s in the middle.
+5. Money: 144 live answers 2.80 dollars' worth, on his weekly allowance. Preparing four answers for each step would make it four times that: do not.
+6. Where typed sentences lie: ..\live\bench and out, ..\outside1 to outside4, ..\ear, ..\evening\work, live-diary folders; RT14-SET (300 labelled lines, production/lane, typed-talk, branch lane-2026-11). The owner's own typed sentences too, if there are any: read only.
+7. The ear: the same model hears what Frank means in 83 of 100 against 53 for the rules' own ear (..\ear\ready\ear\strong.mjs). A line you make knows its own act: hand the act over with it, do not let it be guessed again.
+8. The liar's faults (..\outside4\VERDICT.txt): six typed answers that miss the point, "Yes." preselected on a question. mend5 mends the answers; the preselection is yours too: nothing that costs him something is ever preselected.
+9. livevoice has a server of its own for the live answers (..\livevoice\live2): keep the shape of the answer it reads, so that your picked lines are spoken too.
+Blueprint: 3.6.1, 3.6.2, 3.6.5, 3.6.6, 6.7, RT-14, RT2-20, in lane-2026-11, production/lane/blueprint.

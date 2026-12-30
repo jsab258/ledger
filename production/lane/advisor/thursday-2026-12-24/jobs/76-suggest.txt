@@ -1,0 +1,19 @@
+model: claude-opus-5-6
+effort: max
+not before: 2026-12-30 11:00
+
+/goal Whoever plays with a pad and never types gets a talk as free as one who types: the lines he can pick are made for this very moment, they are what a typing player would say here, and people answer them live. Met only when (1) on 200 moments out of kept evenings, none of them used while tuning, one of the lines means the same as what a player really typed there in at least 50 of 100, and clearly more often than in today's written list (measure that first); (2) fresh readers, blind, prefer the whole talks (new lines, live answers) to today's (written lines, written answers) at least 65 times in 100; (3) in 300 moments, 100 of them with a planted secret, no line says or hints at anything Frank has not seen, heard or been told; (4) the lines stand at the latest 1.5 s after the other has finished speaking, in 9 of 10; Leave and the game's own decisions stand at once; nothing moves under his thumb once it is there; the first words of the answer come within 1 s in the middle; (5) a picked line goes through the same rules as a typed one and is taken for what it says in 98 of 100; paying, agreeing, confessing and whatever cannot be undone stay the game's own lines and ask as they do today; (6) two fresh players, told nothing, play a whole evening on the pad without typing: no line that does not fit, none twice; (7) joined to a copy of the newest night, with one switch, PLAY.bat, a row in ..\TEST-ME.md, REPORT.md (half a page, plain words). Or at Friday 1 January, 22:00, or at PRICE: 2 points. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, STAND.md, end. Nobody answers; you decide.
+
+WHY. The owner today: "for a pad player who doesn't type, playing that way doesn't mean the game should be fully scripted. the text suggestions should be based on context/situation, basically anticipating what a typing player might say." He plays with a pad himself. Today his list is written, and so are the answers to it until somebody types.
+
+START. Read block "suggest" in ..\SOLVED.md and ..\HOUSE-RULES.md first, then ..\live (READY.md, JOIN.md, HANDOVER.md, NOTES.md).
+
+THE ORDER. 1. Collect every sentence players have typed, with its moment; set 200 aside unseen. 2. Measure today's list. 3. The lines, as text only, no game: who it is, what was just said, what Frank holds and wants, what he has noticed; four lines that differ in what they do (ask, offer, press, be kind), short, in Frank's voice, in his exact words. 4. The secret test. 5. Speed and money: let the request that makes the answer also write the next lines; prepare the answer to the line under the stick, not to all four; write down what an evening costs. 6. Into the game when mend5 has ended (Thursday, 20:00). 7. A fresh critic told to break it.
+
+If (2) fails: find out whether the lines or the answers lose, mend that one, once more. Fails again: it stays switched off and the report says so.
+
+NOT YOURS: voices (livevoice), the rules of the night (mend5), the town (join1), greetings and scenes. Changes in files of your own.
+
+THIS PC. Two cores, 3 GB of memory, 4 GB on C:. No card. A window only for step 6, as ..\WINDOW.txt says. 21:00 to 23:00 is the owner's.
+
+HOUSE. Two helpers at most. This PC's login only, no key, nothing paid, no installs. Stop only your own programs, by number; delete only what you made. Never open a folder named keys. Change nobody else's folder. Push nothing.

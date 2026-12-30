@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-30T10:34+01:00",
+ "updated": "2026-12-30T11:01+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -302,6 +302,18 @@
    "start": "2026-12-28T13:10",
    "news": "You picked the fifth man as Ron: the deepest voice, from three men in their fifties. Still a bit too young. Wednesday evening he comes older and heavier, with the first tries for Haigh, Rita and Ada.",
    "at": "2026-12-29T20:50"
+  },
+  {
+   "where": "pc",
+   "state": "running",
+   "steps": [],
+   "name": "Live talk with the pad",
+   "what": "You never type, and still nobody is scripted: the lines you can pick are made for the moment, out of what you have seen and heard, and people answer them live. First as text, against today's written list and against what typing players really said.",
+   "wait": "until Friday evening",
+   "fit": "Into Sunday's evening only if blind readers prefer it to today's.",
+   "q": "speak",
+   "start": "2026-12-30T11:05",
+   "at": "2026-12-30T11:05"
   },
   {
    "where": "pc",
@@ -2163,6 +2175,12 @@
    "piece": "Everyday movements",
    "made": "first three Wed 30 December, the rest Thu 31 December",
    "into": "Sun 3 January, those you approve",
+   "week": 0
+  },
+  {
+   "piece": "Live lines and answers for the pad",
+   "made": "Fri 1 January, evening",
+   "into": "Sun 3 January, if they beat today's written list",
    "week": 0
   },
   {
