@@ -223,7 +223,10 @@
   "{to} asks him what is the matter. He says that it is nothing.": "{to} asks {who} what is the matter. {who.He} says that it is nothing.",
   "{who} has stood across from the rank all morning.": "{who} has stood across from the rank all morning, to see what Frank does and who comes to him."
  },
- "law": {
+ "trips": {"ASK2": {"carries it": ["landing", 6]}, "ASK3": {"carries it": ["landing", 6], "looks into it on the way": ["landing", 6]}, "ASK4": {"carries it": ["landing", 6]}, "ASK4b": {"carries it": ["landing", 6]}, "S05": {"goes round with {0}": [null, 90]}, "S08": {"drives and waits with the engine running": ["ruin", 35, 1], "drives her and leaves": ["ruin", 3, 1], "asks what she is after": ["ruin", 12, 1]}, "S17": {"walks it up to the agent himself": ["agent", 15]}, "S31": {"goes with him": ["infirmary", 40]}, "S38": {"goes back and says it is his": ["station", 45]}, "S43": {"drives home": ["flat", 2]}},
+"street": { "C": { "win": ["He has the thief by the collar within the length of the parade.", "The thief looks round once too often, and runs into a pram that is standing there with potatoes in it.", "It is over at the wall of the chapel, which is higher than it looks.", "After two streets the other one lets it fall, and sits down on the kerb."], "lose": ["The other one is quicker and knows the back lanes.", "He gets as far as the fish dock. There are forty people there, and all of them are in a hurry.", "He has a stitch before the corner. The other one has not.", "A lorry comes between them, and when it has gone by there is nobody there."] } },
+"debt": { "hears": "{who} cannot pay what stands in the old debt book, and pays with what {who.he} has heard[: {heard}].[?nothing: It is not worth much.] That takes {off:gbp} off[?left:, and leaves {left:gbp}]." },
+"law": {
   "nobody": "Frank reads what the police have on him. Nobody has signed anything."
  },
  "rent": {

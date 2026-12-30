@@ -158,6 +158,8 @@ opened. Which file says who comes: `small` in `data/threads.json` (anybody, over
 - `do`: `["like", 0.05]`, `["cost", 500]`, `["get", 300]`, `["found", 900]` (money he comes upon), `["hurtme", 1]`, `["street", 0.03]`. The rest stand in `effects` in
   `rules/threads.js`.
 - `"to": "2"` in an answer leads to a second stage `"2"` some days later: that is all a story is.
+- `t` says what happens now. What shows only later goes into `"after": { "d": 3, "h": 610, "t": "The gutter still holds." }` beside it (`d` days on, or
+  `"wd": 4` for the next Friday; `h` the minute of the day): it is told when that day comes, with a word on the choice it goes back to.
 
 Then: `node check/told.mjs 3 5` (no word is missing), `node check/hand.mjs 2 7` (no hole in the page), `node check/names.mjs`. To see it come, look for
 its `id` in some lives: `node run.mjs 5 honest | grep "tennis ball"`.

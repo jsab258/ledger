@@ -730,11 +730,11 @@
         "base": 0.4
        },
        "win": {
-        "t": "It hangs from the mirror from then on, and people look at it when the lights are red.",
+        "t": "It hangs from the mirror now, and people look at it when the lights are red.",
         "to": "3a"
        },
        "lose": {
-        "t": "It hangs from the mirror from then on. People ask whether it is a relation of his.",
+        "t": "It hangs from the mirror now. People ask whether it is a relation of his.",
         "to": "3b"
        },
        "back": 1
@@ -1290,7 +1290,7 @@
         "to": "3"
        },
        "lose": {
-        "t": "{q:nm} asks the woman at the tea stall as well, and knows by the next day what Frank's word is worth.",
+        "t": "{q:nm} writes it down, and then goes and asks the woman at the tea stall as well. {q.He} knows now what Frank's word is worth.",
         "do": [
          [
           "likeq",
@@ -1411,7 +1411,7 @@
         ]
        },
        "win": {
-        "t": "The sergeant writes two pages. The same evening a constable has a long talk with {q:nm}.",
+        "t": "The sergeant writes two pages, and sends a constable to have a long talk with {q:nm}.",
         "to": "4a"
        },
        "lose": {
@@ -1457,7 +1457,7 @@
         "to": "4a"
        },
        "lose": {
-        "t": "{who} has the room with the lock that works. On the fourth day {who.he} goes home for clean things, in the evening.",
+        "t": "{who} has the room with the lock that works. But {who.he} has nothing with {who.him}, and will have to go home for clean things one of these evenings.",
         "to": "4b"
        }
       },
@@ -1771,7 +1771,7 @@
         "to": "2b"
        },
        "lose": {
-        "t": "{q:nm} hears him out, and says that rent is rent. That night there is a padlock on the room.",
+        "t": "{q:nm} hears him out, says that rent is rent, and goes to look for a padlock.",
         "do": [
          [
           "likeq",
@@ -1810,7 +1810,7 @@
         ]
        ],
        "to": "2b",
-       "t": "{who} counts it twice, writes it on a piece of paper, and signs that. The same evening the rent is paid."
+       "t": "{who} counts it twice, writes it on a piece of paper, and signs that. The rent will be paid tonight."
       },
       {
        "id": "keep out of it",
@@ -1826,7 +1826,7 @@
         ]
        ],
        "to": "2c",
-       "t": "{who} does it alone, and drops the lamp on the stairs. That night there is a padlock on the room."
+       "t": "{who} says that {who.he} will have to do it alone, then.", "after": {"d": 0, "h": 1310, "t": "{who} has dropped the lamp on the stairs, with the second case in the other hand. There is a padlock on the room now."}
       }
      ]
     },
@@ -2027,7 +2027,7 @@
         ]
        ],
        "to": "3a",
-       "t": "{who} folds the blanket every morning before anybody comes. The dispatcher finds the kettle filled."
+       "t": "{who} says that nobody will notice {who.him}.", "after": {"d": 1, "h": 475, "t": "The blanket lies folded on the couch before anybody has come, and the kettle is filled. {who} has gone out to look for work."}
       },
       {
        "id": "the lock comes off tonight",
@@ -2167,7 +2167,7 @@
         ]
        ],
        "to": "end:a new coat",
-       "t": "{who} is glad of that answer, and is seen in a new coat a week later."
+       "t": "{who} is glad of that answer.", "after": {"d": 6, "h": 980, "t": "{who} goes past the rank in a new coat."}
       }
      ],
      "face": true
@@ -2655,7 +2655,7 @@
         "of": "q"
        },
        "win": {
-        "t": "{q:nm} shrugs. From then on {q.he} crosses the street when {who} comes.",
+        "t": "{q:nm} shrugs. {q.He} will cross the street now when {who} comes.",
         "do": [
          [
           "likeq",
@@ -4097,7 +4097,7 @@
         "to": "end:no hammer"
        },
        "lose": {
-        "t": "{who} goes past him. There are two broken windows in the street that evening, and a constable who writes it down.",
+        "t": "{who} goes past him. A minute later there are two broken windows in the street, and after ten a constable who writes it down.",
         "do": [
          [
           "breakq",
@@ -4151,7 +4151,7 @@
         ]
        ],
        "to": "end:two windows",
-       "t": "There are two broken windows in the street that evening, and a constable who writes it down."
+       "t": "One hears it as far as the rank. There are two broken windows in the street now, and a constable who writes it down."
       },
       {
        "id": "take them to the police",
@@ -4274,7 +4274,7 @@
         ]
        ],
        "to": "2",
-       "t": "It smells in the cab until Monday."
+       "t": "The cab will smell of it for days."
       },
       {
        "id": "ask in the street",
@@ -4492,7 +4492,7 @@
         ]
        ],
        "to": "end:eight boxes",
-       "t": "Every Thursday from then on, eight boxes and a joke."
+       "t": "It will be every Thursday now: eight boxes, and a joke."
       },
       {
        "id": "do it for nothing until Christmas",
@@ -4550,7 +4550,7 @@
         ]
        ],
        "to": "end:shutters up",
-       "t": "They need oil, and two men. There are four customers on the first day, and one of them has come in by mistake."
+       "t": "They need oil, and two men. Then one can look in through {who's} window again.", "after": {"d": 1, "h": 1010, "t": "Four customers have been at {who's} today, on the first day, and one of them had come in by mistake."}
       },
       {
        "id": "say no",
@@ -4579,7 +4579,7 @@
         "to": "end:shutters up"
        },
        "lose": {
-        "t": "There is a card in the window before the week is out, thanking everybody for thirty years.",
+        "t": "{who} nods, and lets the shutters down again.", "after": {"d": 2, "h": 640, "t": "There is a card in {who's} window, thanking everybody for thirty years."},
         "do": [
          [
           "shuts",
@@ -5208,7 +5208,7 @@
         0
        ]
       ],
-      "t": "On Thursday there are two of them."
+      "t": "It stands there, and nobody says a word about it.", "after": {"d": 2, "h": 620, "t": "There are two of them on that rank now."}
      }
     ]
    },
@@ -5789,7 +5789,7 @@
        "weak": 0.5
       },
       "win": {
-       "t": "{who} counts it on the bonnet. In the evening the yellow cards say Mickey's, in ink.",
+       "t": "{who} counts it on the bonnet, and writes Mickey's on the yellow cards himself, in ink.",
        "do": [
         [
          "cost",
@@ -6749,7 +6749,7 @@
       560,
       1170
      ],
-     "t": "{who} has a form from the council, about the new tax, with eleven questions on it, and has sat on {who.his} spectacles.",
+     "t": "{who} has a form from the council, about the new tax, with eleven questions on it. {who.He} has got as far as the second.",
      "o": [
       {
        "id": "read it out and fill it in",
@@ -7646,7 +7646,7 @@
          0.06
         ]
        ],
-       "t": "It is fetched the next morning. It was a clock, for a birthday, and it struck three times in the night under the counter."
+       "t": "{who} says that it will be gone by tomorrow, and looks round at it from the door.", "after": {"d": 1, "h": 560, "t": "{who} has fetched the parcel. It was a clock, for a birthday, and it had struck three times in the night under the counter."}
       },
       {
        "id": "what is in it",
@@ -7718,7 +7718,7 @@
          0.08
         ]
        ],
-       "t": "It is two minutes longer. On the third day {who} nods to him."
+       "t": "It is two minutes longer.", "after": {"d": 3, "h": 585, "t": "{who} nods to him across the street. {who.He} has slept for three nights."}
       },
       {
        "id": "a ride to the coast",
@@ -7826,7 +7826,7 @@
          -0.07
         ]
        ],
-       "t": "The next evening nobody rings at that hour. {by:nm} looks at the telephone."
+       "t": "{by:nm} says it, and the line is quiet.", "after": {"d": 1, "h": 1265, "t": "It is the hour at which {who} used to ring up. Nobody rings. {by:nm} looks at the telephone."}
       }
      ],
      "by": "dispatcher"
@@ -7935,7 +7935,7 @@
         ]
        },
        "lose": {
-        "t": "He sees three brown dogs in the course of the day, and none of them has an ear like that. On the evening after that it is home by itself.",
+        "t": "He sees three brown dogs in the course of the day, and none of them has an ear like that.", "after": {"d": 1, "h": 1190, "t": "{who} rings the office up: the dog has come home by itself."},
         "do": [
          [
           "like",
@@ -7973,7 +7973,7 @@
          -0.02
         ]
        ],
-       "t": "It does, in the evening, and {who} tells him so in passing."
+       "t": "{who} says that this one has never been away before.", "after": {"d": 0, "h": 1215, "t": "The dog has come back by itself, and {who} tells him so in passing."}
       }
      ]
     }
@@ -8604,7 +8604,7 @@
          300
         ]
        ],
-       "t": "He writes down the number of the cab on the back of his hand. On Friday there are three pounds in an envelope on the counter."
+       "t": "He writes down the number of the cab on the back of his hand.", "after": {"wd": 4, "h": 1050, "t": "There are three pounds in an envelope on the counter, from the young man with the watch."}
       },
       {
        "id": "take the watch",
@@ -8624,7 +8624,7 @@
          300
         ]
        ],
-       "t": "From the pavement he looks back at it once. On the Friday he comes for it, and winds it before he puts it on."
+       "t": "From the pavement he looks back at it once.", "after": {"wd": 4, "h": 1075, "t": "The young man comes for his watch, and pays. He winds it before he puts it on."}
       },
       {
        "id": "throw him out",
@@ -8970,7 +8970,7 @@
        "f": {
         "tag": "cold"
        },
-       "t": "She pays. The piece of paper lies on the seat in the morning."
+       "t": "She pays, and leaves the piece of paper on the seat."
       }
      ]
     }
@@ -9144,7 +9144,7 @@
          350
         ]
        ],
-       "t": "The second one pays for both. The next evening he orders the cab to go home in."
+       "t": "The second one pays for both.", "after": {"d": 1, "h": 1165, "t": "The second of the two old brothers rings up. He orders a cab, to go home in."}
       },
       {
        "id": "out, both",
@@ -9335,7 +9335,7 @@
         "t": "At the third one a man is sitting on the step, in his socks. He looks at the keys as if they had come by themselves."
        },
        "lose": {
-        "t": "There are six of them. At the last one a dog answers. In the morning the keys are fetched from the counter, by a woman who has slept at her mother's."
+        "t": "There are six of them. At the last one a dog answers.", "after": {"d": 1, "h": 525, "t": "The nine keys are fetched from the counter, by a woman who has slept at her mother's."}
        }
       },
       {
@@ -9356,7 +9356,7 @@
        "f": {
         "tag": "plain"
        },
-       "t": "They hang there for two days. Then the hook is empty, and there is a bar of soap on the counter."
+       "t": "They hang there, with the brass tag to the front.", "after": {"d": 2, "h": 640, "t": "The hook is empty, and where the keys hung there is a bar of soap on the counter."}
       }
      ]
     }
@@ -9386,7 +9386,7 @@
         "warm": 0.05,
         "tag": "lawful"
        },
-       "t": "She holds it in the slot for a long time before she lets go. On Thursday the ship is still there, and two men in overalls are standing on it."
+       "t": "She holds it in the slot for a long time before she lets go.", "after": {"wd": 3, "h": 905, "t": "The ship with the bad pumps has not gone out. Two men in overalls are standing on her."}
       },
       {
        "id": "ask who else knows",
@@ -9407,7 +9407,7 @@
        "f": {
         "tag": "cold"
        },
-       "t": "She puts it back into the handbag, and snaps it shut. The ship goes out on Thursday."
+       "t": "She puts it back into the handbag, and snaps it shut.", "after": {"wd": 3, "h": 905, "t": "The ship whose pumps nobody has looked at goes out, with fourteen men."}
       }
      ]
     }
@@ -9686,7 +9686,7 @@
         "t": "At ten past the hour somebody comes out without a coat. She has a rope in the screw, and is being towed. The man sits down on the kerb."
        },
        "lose": {
-        "t": "There are thirty people in the corridor, and one telephone. When he leaves it has not rung. It rings on the next day, at noon, and it is good news for some of them."
+        "t": "There are thirty people in the corridor, and one telephone. When he leaves it has not rung.", "after": {"d": 1, "h": 735, "t": "The telephone in that corridor has rung. It was good news for some of the thirty."}
        }
       },
       {
@@ -9745,7 +9745,7 @@
          1000
         ]
        ],
-       "t": "It takes four journeys. The car smells of it until Sunday, and he finds a roll in the door pocket."
+       "t": "It takes four journeys. The car smells of it, and there is a roll in the door pocket."
       },
       {
        "id": "tow the van",
@@ -10326,7 +10326,7 @@
          0.02
         ]
        ],
-       "t": "The dispatcher divides it up. For two days one knows at Mickey's what there was on Tuesday."
+       "t": "The dispatcher divides it up. One will know for two days at Mickey's what there was."
       },
       {
        "id": "not on his seats",
@@ -10476,7 +10476,7 @@
         ]
        },
        "lose": {
-        "t": "A bucketful of soot comes down, and a nest, and nothing else. In the evening it is quiet. {who} lights the fire, and does not like doing it.",
+        "t": "A bucketful of soot comes down, and a nest, and nothing else.", "after": {"d": 0, "h": 1225, "t": "It has gone quiet in {who's} chimney. {who.He} has lit the fire, and did not like doing it."},
         "do": [
          [
           "like",
@@ -10609,7 +10609,7 @@
    }
   },
   {
-   "id": "lampout",
+   "id": "lampout", "like": "lamp",
    "n": "a lamp that is on",
    "who": {
     "hook": true,
@@ -10689,7 +10689,7 @@
          0.06
         ]
        ],
-       "t": "On the ninth morning a man comes with a van. He says that he has never seen a lamp with so many friends."
+       "t": "The office rings, and a voice says that it has been noted. It will ring again in the morning.", "after": {"d": 4, "h": 610, "t": "A man has come with a van to {who's} lamp. He says that he has never seen one with so many friends."}
       },
       {
        "id": "a torch",
@@ -10746,7 +10746,7 @@
          0.07
         ]
        ],
-       "t": "On the eighth day she carries them across the yard, one by one, to the garage man's coal shed, and does not look round."
+       "t": "She looks at him over the four of them, and stays where she is.", "after": {"d": 5, "h": 665, "t": "The cat has carried them across the yard, one by one, to the garage man's coal shed, and did not look round."}
       },
       {
        "id": "a box by the stove",
@@ -10768,7 +10768,7 @@
         "base": 0.55
        },
        "win": {
-        "t": "She looks at the stove, and then at him. It is settled. The dispatcher has them on the board by noon, under the drivers.",
+        "t": "She looks at the stove, and then at him. It is settled. The dispatcher writes them on the board, under the drivers.",
         "do": [
          [
           "like",
@@ -10777,7 +10777,7 @@
         ]
        },
        "lose": {
-        "t": "She has all four of them back in the boot before the kettle boils. In the evening they drive the other car.",
+        "t": "She has all four of them back in the boot before the kettle boils. Today they drive the other car.",
         "do": [
          [
           "like",
@@ -10868,7 +10868,7 @@
          0.1
         ]
        ],
-       "t": "By the end of the week {who} knows more about the night trade than the dispatcher. {who.He} has begun to ask where they want to go."
+       "t": "{who} writes it on the pad beside the telephone, and asks whether it counts when they sing.", "after": {"d": 5, "h": 615, "t": "{who} has sent on eleven callers by now, and knows more about the night trade than the dispatcher. {who.He} has begun to ask them where they want to go."}
       },
       {
        "id": "the telephone company",
@@ -11998,7 +11998,7 @@
         ]
        },
        "lose": {
-        "t": "Nobody comes. The next day there are two bottles there, and a third one, with a note under it that says sorry, without a name.",
+        "t": "Nobody comes.", "after": {"d": 1, "h": 455, "t": "There are two bottles on {who's} step, and a third one, with a note under it that says sorry, without a name."},
         "do": [
          [
           "like",
@@ -12140,7 +12140,7 @@
         "warm": 0.05,
         "tag": "kind"
        },
-       "t": "They have a list there. She puts in again two hundred miles further south, on Sunday. The man folds the paper up as if it were a ticket."
+       "t": "They have a list there. She is to put in again two hundred miles further south. The man folds the paper up as if it were a ticket."
       },
       {
        "id": "the mission",
@@ -12625,7 +12625,7 @@
         "warm": 0.06,
         "tag": "kind"
        },
-       "t": "Six times there and back. The ink is on his hands until noon, and he can read in it that the bridge is shut."
+       "t": "Six times there and back. The ink is on his hands, and he can read in it that the bridge is shut."
       },
       {
        "id": "fetch a barrow",
@@ -12764,12 +12764,12 @@
 {"id":"glasses","n":"a letter and no spectacles","who":{"age":[55,120]},"w":1,"s":{"1":{"how":"comes","face":true,"h":[540,1200],"t":"{who} has sat on {who.his} spectacles, and has a letter that has to be answered today. {who.He} can see that it is from the pension office, by the window in it.","o":[{"id":"read it out","l":"read it out to {who.him}","g":"nothing to fear","f":{"mins":8,"warm":0.04,"tag":"kind"},"do":[["like",0.06]],"t":"It says that the last letter was a mistake, and is to be disregarded. {who} has him read that line twice."},{"id":"the optician","l":"drive {who.him} to the optician","g":"nothing to fear","f":{"mins":22,"warm":0.05,"tag":"kind"},"do":[["like",0.07]],"t":"The optician puts in a screw that is smaller than an eyelash, and takes nothing for it."},{"id":"no time","l":"say that he has no time for letters","g":"nothing to fear","f":{"tag":"cold"},"do":[["like",-0.03]],"t":"{who} holds it as far away as {who.his} arm goes."}]}}},
 {"id":"umbrella","n":"an umbrella left in a car","who":{"mouth":[0.2,1]},"w":1,"s":{"1":{"how":"comes","face":true,"h":[500,1260],"t":"{who} left an umbrella in one of his cars in September, and can describe it: black, with a handle.","o":[{"id":"look in the yard","l":"go through the lost things in the yard with {who.him}","g":"nothing to fear","f":{"mins":10,"warm":0.03,"tag":"kind"},"try":{"base":0.5},"win":{"t":"It is the eleventh of fourteen. {who} opens it in the yard, to be sure.","do":[["like",0.06]]},"lose":{"t":"There are fourteen umbrellas, and none of them is the one. {who} takes none, on principle.","do":[["like",0.02]]}},{"id":"any umbrella","l":"give {who.him} one that nobody has asked for","g":"nothing to fear","f":{"mins":4,"warm":0.02,"tag":"open"},"do":[["like",0.04]],"t":"It has a duck's head. {who} says that it is not {who.hers}, and carries it all winter."},{"id":"a month","l":"say that things are kept for a month","g":"nothing to fear","f":{"tag":"cold"},"do":[["like",-0.03]],"t":"{who} says that it has been raining for a month."}]}}},
 {"id":"wakeup","n":"a call at four in the morning","who":{"age":[30,120]},"w":1,"s":{"1":{"how":"comes","h":[1080,1700],"t":"{who} has to be up at four tomorrow, for the first time in years, and does not trust the clock. {who.He} would like somebody to ring.","o":[{"id":"ring himself","l":"ring {who.him} himself","g":"nothing to fear; it is four in the morning","f":{"mins":4,"warm":0.04,"tag":"kind"},"do":[["like",0.07]],"t":"It rings once. {who} had been sitting beside it since three."},{"id":"the night desk","l":"have the office do it","g":"nothing to fear","f":{"mins":2,"warm":0.02,"tag":"send"},"do":[["like",0.03]],"t":"The office rings twice, to be sure, and wakes the whole house."},{"id":"not a clock","l":"say that this is a cab firm, and not a clock","g":"nothing to fear","f":{"tag":"cold"},"do":[["like",-0.04]],"t":"{who} sits up in the kitchen all night, in {who.his} coat."}]}}},
-{"id":"benchsun","n":"a bench in the shade","who":{"age":[60,120],"hook":true},"w":1,"s":{"1":{"how":"comes","face":true,"h":[540,1000],"t":"{who} would like the bench before the chapel moved, by thirty yards, into the sun. It belongs to nobody, {who.he} says, and it is heavy.","o":[{"id":"one end","l":"take one end of it","g":"nothing to fear","f":{"mins":16,"warm":0.05,"tag":"kind"},"do":[["like",0.07],["street",0.01]],"t":"On the next day three people sit on it who have not spoken since the spring. They do not speak now either, but in the sun."},{"id":"two drivers","l":"send two of the drivers over","g":"nothing to fear","f":{"mins":3,"warm":0.02,"tag":"send"},"do":[["like",0.03]],"t":"They put it down facing the wall, because that was the shorter way."},{"id":"let it stand","l":"say that it has always stood there","g":"nothing to fear","f":{"tag":"mild"},"do":[["like",-0.02]],"t":"{who} says that this is what is wrong with it."}]}}},
+{"id":"benchsun","n":"a bench in the shade","who":{"age":[60,120],"hook":true},"w":1,"s":{"1":{"how":"comes","face":true,"h":[540,1000],"t":"{who} would like the bench before the chapel moved, by thirty yards, into the sun. It belongs to nobody, {who.he} says, and it is heavy.","o":[{"id":"one end","l":"take one end of it","g":"nothing to fear","f":{"mins":16,"warm":0.05,"tag":"kind"},"do":[["like",0.07],["street",0.01]],"t":"It is heavier than it looks. Then it stands in the sun.", "after": {"d": 1, "h": 785, "t": "Three people sit on the bench before the chapel who have not spoken since the spring. They do not speak now either, but in the sun."}},{"id":"two drivers","l":"send two of the drivers over","g":"nothing to fear","f":{"mins":3,"warm":0.02,"tag":"send"},"do":[["like",0.03]],"t":"They put it down facing the wall, because that was the shorter way."},{"id":"let it stand","l":"say that it has always stood there","g":"nothing to fear","f":{"tag":"mild"},"do":[["like",-0.02]],"t":"{who} says that this is what is wrong with it."}]}}},
 {"id":"oneword","n":"one word is missing","who":{"age":[35,120],"mouth":[0.25,1]},"w":1,"s":{"1":{"how":"comes","h":[600,1700],"t":"{who} is short of one word, of eleven letters, and has rung three shops because of it. It is a thing that one gives back.","o":[{"id":"think","l":"think about it","g":"nothing to fear","f":{"mins":4,"warm":0.03,"tag":"open"},"try":{"base":0.5},"win":{"t":"It fits. {who} is back ten minutes later, because now another one does not.","do":[["like",0.05]]},"lose":{"t":"It has twelve letters. {who} had been nearly sure for a moment.","do":[["like",0.02]]}},{"id":"ask the cars","l":"ask all the cars over the radio","g":"nothing to fear","f":{"mins":5,"warm":0.02,"tag":"open"},"do":[["like",0.04]],"t":"Four cars answer, with four words, and one of them is right. It is not the one that they agree on."},{"id":"working","l":"say that people are working here","g":"nothing to fear","f":{"tag":"cold"},"do":[["like",-0.02]],"t":"{who} counts the letters of that."}]}}},
 {"id":"nineshoes","n":"nine pairs of shoes","who":{"age":[58,120]},"w":1,"s":{"1":{"how":"comes","face":true,"h":[540,1200],"t":"There are nine pairs of a dead man's shoes in {who's} hall, all of one size, and they are to be out of the house by Sunday. {who} has looked at Frank's feet.","o":[{"id":"one pair","l":"take a pair of them","g":"nothing to fear","f":{"mins":6,"warm":0.04,"tag":"open"},"do":[["like",0.07]],"t":"They fit, which nobody had expected, and {who} least of all. {who.He} watches them go down the street."},{"id":"the seamen","l":"drive them to the seamen's mission","g":"nothing to fear","f":{"mins":26,"warm":0.05,"tag":"kind"},"do":[["like",0.07],["street",0.01]],"t":"They are tried on in the doorway. Somebody walks off in two left ones, and does not come back."},{"id":"no hall","l":"say that he has no room for them","g":"nothing to fear","f":{"tag":"mild"},"do":[["like",-0.02]],"t":"{who} shuts the hall door on them again."}]}}},
 {"id":"infog","n":"fog by the water","who":{"works_night":true},"w":1,"s":{"1":{"how":"comes","h":[1290,1770],"t":"There is fog by the water, so thick that {who} has walked past {who.his} own door twice. {who.He} has a telephone in there, and no lamp.","o":[{"id":"talk","l":"stay on the line until {who.he} has found the switch","g":"nothing to fear","f":{"mins":11,"warm":0.04,"tag":"kind"},"do":[["like",0.06]],"t":"It takes eleven minutes. They speak about hinges."},{"id":"the headlamps","l":"drive out and stand there with the headlamps on","g":"nothing to fear; it is slow going","f":{"mins":26,"warm":0.05,"tag":"bold"},"do":[["like",0.08]],"t":"He finds the water by the sound of it. The door is six yards from where both of them are looking."},{"id":"until morning","l":"say that fog lifts by itself","g":"nothing to fear","f":{"tag":"cold"},"do":[["like",-0.03]],"t":"It does, at ten to six."}]}}},
-{"id":"paraffin","n":"a stove that has gone out","who":{"hook":true,"age":[50,120],"poor":true},"w":1,"s":{"1":{"how":"comes","h":[1110,1420],"t":"{who's} stove has gone out, and there is no paraffin in the house. The ironmonger has shut. It is not so cold yet, {who.he} says, with a scarf on.","o":[{"id":"fetch a can","l":"fetch a can from the yard, and carry it up","g":"nothing to fear; a can is £2","f":{"mins":20,"warm":0.06,"tag":"kind"},"do":[["cost",200],["like",0.09]],"t":"It burns blue, and then yellow, and then as it should. {who} takes the scarf off."},{"id":"the stove at the office","l":"lend {who.him} the small stove from the office","g":"nothing to fear","f":{"mins":14,"warm":0.04,"tag":"open"},"do":[["like",0.07]],"t":"It comes back on Monday, and has been blackleaded."},{"id":"a blanket","l":"say that a second blanket helps","g":"nothing to fear","f":{"tag":"cold"},"do":[["like",-0.04]],"t":"{who} has three on the bed."}]}}},
-{"id":"toothache","n":"a tooth in the night","who":{"age":[18,99]},"w":1,"s":{"1":{"how":"comes","h":[1290,1690],"t":"{who} has a tooth, and the dentist opens at nine. {who.He} has tried cold water, warm water and walking about.","o":[{"id":"the Infirmary","l":"drive {who.him} to the Infirmary","g":"nothing to fear","f":{"mins":30,"warm":0.05,"tag":"kind"},"do":[["like",0.08]],"t":"They are out again in half an hour. {who} carries it home in a matchbox."},{"id":"oil of cloves","l":"knock at the chemist's back door","g":"nothing to fear","f":{"mins":14,"warm":0.04,"tag":"bold"},"try":{"base":0.6},"win":{"t":"The chemist comes down in his slippers. The cab smells of cloves until Sunday.","do":[["like",0.08]]},"lose":{"t":"Nobody comes down. {who} is grateful for the knocking at least.","do":[["like",0.04]]}},{"id":"nine soon","l":"say that it will soon be nine","g":"nothing to fear","f":{"tag":"cold"},"do":[["like",-0.04]],"t":"It is a long night. {who} counts the bells from the harbour."}]}}},
+{"id":"paraffin","n":"a stove that has gone out","who":{"hook":true,"age":[50,120],"poor":true},"w":1,"s":{"1":{"how":"comes","h":[1110,1420],"t":"{who's} stove has gone out, and there is no paraffin in the house. The ironmonger has shut. It is not so cold yet, {who.he} says, with a scarf on.","o":[{"id":"fetch a can","l":"fetch a can from the yard, and carry it up","g":"nothing to fear; a can is £2","f":{"mins":20,"warm":0.06,"tag":"kind"},"do":[["cost",200],["like",0.09]],"t":"It burns blue, and then yellow, and then as it should. {who} takes the scarf off."},{"id":"the stove at the office","l":"lend {who.him} the small stove from the office","g":"nothing to fear","f":{"mins":14,"warm":0.04,"tag":"open"},"do":[["like",0.07]],"t":"{who} carries it off under a blanket, as one carries something alive.", "after": {"wd": 0, "h": 565, "t": "The small stove is back in the office, and {who} has blackleaded it."}},{"id":"a blanket","l":"say that a second blanket helps","g":"nothing to fear","f":{"tag":"cold"},"do":[["like",-0.04]],"t":"{who} has three on the bed."}]}}},
+{"id":"toothache","n":"a tooth in the night","who":{"age":[18,99]},"w":1,"s":{"1":{"how":"comes","h":[1290,1690],"t":"{who} has a tooth, and the dentist opens at nine. {who.He} has tried cold water, warm water and walking about.","o":[{"id":"the Infirmary","l":"drive {who.him} to the Infirmary","g":"nothing to fear","f":{"mins":30,"warm":0.05,"tag":"kind"},"do":[["like",0.08]],"t":"They are out again in half an hour. {who} carries it home in a matchbox."},{"id":"oil of cloves","l":"knock at the chemist's back door","g":"nothing to fear","f":{"mins":14,"warm":0.04,"tag":"bold"},"try":{"base":0.6},"win":{"t":"The chemist comes down in his slippers. The cab smells of cloves.","do":[["like",0.08]]},"lose":{"t":"Nobody comes down. {who} is grateful for the knocking at least.","do":[["like",0.04]]}},{"id":"nine soon","l":"say that it will soon be nine","g":"nothing to fear","f":{"tag":"cold"},"do":[["like",-0.04]],"t":"It is a long night. {who} counts the bells from the harbour."}]}}},
 {"id":"paypacket","n":"a pay packet in the gutter","who":{"law":[0.35,1]},"w":1,"s":{"1":{"how":"comes","face":true,"h":[560,1290],"t":"{who} has found a pay packet in the gutter, with £84 in it, and a number on it instead of a name. {who.He} would feel better if somebody else knew that {who.he} has it.","o":[{"id":"go round","l":"go round the gates with it","g":"nothing to fear","f":{"mins":26,"warm":0.05,"tag":"kind"},"try":{"base":0.7},"win":{"t":"It belongs to somebody at the cold stores, who had already gone home and said so. {who} is given a fish.","do":[["like",0.07],["street",0.02]]},"lose":{"t":"Nobody at four gates knows the number. It goes to the police station, against a receipt.","do":[["like",0.04]]}},{"id":"the station","l":"say that it belongs at the police station","g":"nothing to fear","f":{"mins":5,"warm":0.02,"tag":"lawful"},"do":[["like",0.03]],"t":"The sergeant writes it down: eighty-four pounds, one gutter."},{"id":"halves","l":"say that half of it is £42","g":"{who} may not like it","f":{"mins":4,"tag":"shady","gain":1700,"risk":0.05},"try":{"base":0.4},"win":{"t":"{who} counts it out without looking at him, and puts {who.his} own half into the lifeboat box on the way home.","do":[["found",4200],["like",-0.08]]},"lose":{"t":"{who} puts the packet back into {who.his} coat, and buttons it.","do":[["like",-0.12]]}}]}}},
 {"id":"ribbon","n":"a white ribbon on a car","who":{"age":[40,120]},"w":1,"s":{"1":{"how":"comes","face":true,"h":[560,1230],"t":"{who's} niece is to be married on Saturday, and the car that was promised has gone to a funeral. {who} has the ribbon with {who.him}, in tissue paper.","o":[{"id":"for nothing","l":"let them have a car for the morning","g":"nothing to fear; it is a morning of fares","f":{"mins":6,"warm":0.06,"tag":"kind","gain":-800},"do":[["like",0.09],["street",0.01]],"to":"2","t":"{who} ties the ribbon round the key at once, so that nobody forgets which car it is."},{"id":"eight pounds","l":"let them have it for £8","g":"nothing to fear","f":{"mins":5,"warm":0.02,"tag":"work","gain":800},"do":[["get",800],["like",0.03]],"to":"2","t":"{who} pays in advance, and ties the ribbon {who.self}, twice."},{"id":"it has to work","l":"say that the cars have to work on Saturdays","g":"nothing to fear","f":{"tag":"cold"},"do":[["like",-0.04]],"t":"They go on the bus, all eleven of them, and the bus waits outside the chapel."}]},"2":{"how":"news","past":5,"t":"{who's} niece is married. The car was back by two with confetti under the mats, and on the dashboard lay a slice of cake in a paper napkin, for whoever drives it.","do":[["like",0.03]],"to":"end:cake"}}},
 {"id":"coinbox","n":"a telephone box that keeps the money","who":{"hook":true},"w":1,"s":{"1":{"how":"comes","face":true,"h":[560,1320],"t":"The telephone box at the corner has kept {who's} money for the third time this week. {who.He} has written to them, and they have asked {who.him} to ring.","o":[{"id":"the right place","l":"hit it where Mickey used to hit it","g":"nothing to fear","f":{"mins":5,"warm":0.03,"tag":"bold"},"try":{"base":0.6},"win":{"t":"It gives back ninety pence. Forty of them are {who's}.","do":[["like",0.05]]},"lose":{"t":"It keeps his as well.","do":[["like",0.02]]}},{"id":"from the office","l":"let {who.him} ring from the office","g":"nothing to fear","f":{"mins":7,"warm":0.03,"tag":"open"},"do":[["like",0.06]],"t":"{who} rings a sister, and speaks very loudly, as if across a field."},{"id":"three weeks","l":"say that somebody will come and mend it","g":"nothing to fear","f":{"tag":"mild"},"do":[["like",0.01]],"t":"Somebody does. He puts his own money in, to try it, and has to ring them too."}]}}},

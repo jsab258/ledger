@@ -579,7 +579,7 @@
         "tag": "plain",
         "warm": 0.05
        },
-       "t": "It was only what was left over, {who} says. On the next day it is again what was left over.",
+       "t": "It was only what was left over, {who} says.", "after": {"d": 1, "h": 790, "t": "There is a covered plate on the counter again. It is only what was left over, {who} says."},
        "do": [
         [
          "like",
@@ -596,7 +596,7 @@
         "tag": "cold",
         "warm": -0.04
        },
-       "t": "{who} puts it down, and goes. In the evening he eats it cold.",
+       "t": "{who} puts it down, and goes. Later he eats it cold.",
        "do": [
         [
          "like",
@@ -726,7 +726,7 @@
         "tag": "plain",
         "warm": 0.05
        },
-       "t": "In the morning the flask stands washed on the step. In the evening it is full again.",
+       "t": "It is soup, and it is hot.", "after": {"d": 1, "h": 1175, "t": "The flask stands on the step of the office, and it is full again."},
        "do": [
         [
          "like",
@@ -1355,7 +1355,7 @@
         "mins": 1,
         "tag": "cold"
        },
-       "t": "In the morning {who.he} has hung them up a little further to the left, where one runs into them."
+       "t": "{who} says that it is his business who waits.", "after": {"d": 1, "h": 500, "t": "{who} has hung the three slips up a little further to the left, where one runs into them."}
       }
      ]
     }
@@ -1498,7 +1498,7 @@
         "tag": "plain",
         "warm": 0.02
        },
-       "t": "The office is warm in the mornings from now on. Two of the drivers come earlier, and give other reasons for it.",
+       "t": "The office is warm.", "after": {"d": 1, "h": 455, "t": "Two of the drivers have come in earlier than they need to, now that the office is warm in the mornings. They give other reasons for it."},
        "do": [
         [
          "like",
@@ -2161,7 +2161,7 @@
         "tag": "send",
         "gain": -500
        },
-       "t": "They get it up. There is a scratch on it, and {who} shows it to him on the next day, without saying anything.",
+       "t": "They get it up.", "after": {"d": 1, "h": 675, "t": "There is a scratch on the wardrobe. {who} shows it to him, without saying anything."},
        "do": [
         [
          "cost",
@@ -2182,7 +2182,7 @@
         "tag": "cold",
         "warm": -0.05
        },
-       "t": "{who} climbs over it for two more days. Then somebody else helps {who.him}.",
+       "t": "{who} says that it does, yes, and climbs over it.", "after": {"d": 2, "h": 700, "t": "Somebody else has helped {who} with the wardrobe."},
        "do": [
         [
          "near",
@@ -2385,7 +2385,7 @@
         "tag": "kind",
         "warm": 0.07
        },
-       "t": "{q:nm} looks at the ladder for a long time, and then holds the door open for it. On the next day the two of them are seen on the same side of the street.",
+       "t": "{q:nm} looks at the ladder for a long time, and then holds the door open for it.", "after": {"d": 1, "h": 690, "t": "{who} and {q:nm} are seen on the same side of the street."},
        "do": [
         [
          "like",
@@ -2406,7 +2406,7 @@
         "tag": "open",
         "warm": 0.02
        },
-       "t": "{who} says that this is easy to say for somebody who has no ladder. In the evening {who.he} goes all the same.",
+       "t": "{who} says that this is easy to say for somebody who has no ladder.", "after": {"d": 0, "h": 1180, "t": "{who} has gone across with the ladder all the same."},
        "do": [
         [
          "like",
@@ -2631,7 +2631,7 @@
         "risk": 0.05,
         "warm": 0.03
        },
-       "t": "{q:nm} counts it, and wishes {who} a good winter. Nobody comes that evening. {who} knows what it cost; somebody has told {who.him}.",
+       "t": "{q:nm} counts it, and wishes {who} a good winter. {who} knows what it cost; somebody has told {who.him}.",
        "do": [
         [
          "payq",

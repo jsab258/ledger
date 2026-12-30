@@ -92,3 +92,33 @@ further; a job in hand says from which hour its next step comes up; a threat tha
 friend asks whether it is true that Frank did this or that; nobody tells of a deed of their own; five sentences set right. Found on the way: strangers no
 longer hailed him at night (a guard of that afternoon was too wide), and the check for people who speak to him from elsewhere was blind when neither
 place is on the map.
+
+## Player 4 (seed 6776, 29 December, 169 answers)
+
+1. *Could you say each time who wants what and what it may cost?* **Not once: 1 of 169 was marked unclear.** At Danny Cammack's lock-ups "the page
+   reprinted the talk with Danny that had already happened and offered a single answer, 'Let it come'. Nothing was being asked, and with one answer it
+   was not a choice." For the envelopes "I never learned who sends them or who the list is about. That reads as deliberate mystery, not a gap."
+2. *The next week?* **"Yes, but not eagerly.** I want to know what happens with the old firm's man and the landing, whether Alison finds out I lied to
+   her, and whether I can keep my promise to Winifred. The people pulled me on. The routine in between would put me off if it stayed the same."
+3. *A choice that changed what came later?* **Yes.** Taking on the wages job (Tuesday 19:00): £450 on Friday night "that no fare explains", and on
+   Friday 13:13 Alison asked outright whether it was he. Asking Danny, learning of the trap and staying away (Saturday 16:54): his people waited beside
+   an open van for nothing (told Monday 04:16). Letting Winifred sit while he ate (Wednesday 20:17): she kept coming, and on Sunday 11:02 asked for his
+   word and gave him the key to her back door.
+   *In the record:* the first and the third hang together cause by cause. The second is true, but the record did not name his answer as a reason, so the
+   page could not say so; mended.
+4. *Dull or senseless:* driving as filler, "dozens of times"; crimes on offer "page after page with identical wording. Only the name changed, so they
+   became wallpaper"; two people who had sat on their spectacles, two dead street lamps, the thief caught in the same words; visits that promised
+   something and held a small errand; a debtor and a priest of whom nothing was heard again; an hour he had refused still among the things to come;
+   "go to the rank" when he stood there; the rent that fell due while the clock jumped past it, £4.63 short with £500 in his pocket; a debt paid in talk
+   that "costs the money" and was still owed; shares nobody saw paid; Ron, who had handed him the envelope, "could not put a name to him"; stories that
+   tell the future too early ("On the ninth morning a man comes", on a Wednesday); bracketed notes "like the game's machinery showing through"; the
+   page that said flatly that Rodney had been paid to say it, "which took the suspense out of the trap".
+5. *Remembers best:* "Winifred: the covered plates, then the man whose cuffs told her what sort of night it had been, then the key without a label.
+   After that, the fourteen umbrellas of which none was the one, the lamp 'with so many friends', and the typist holding the letter in the slot before
+   she let go."
+
+*Mended after this:* a new rule: a result may have a later part, and that is told when its day comes, not before (46 scenes); no page with a single
+answer; whoever he does not find is told; what he has refused is no longer expected; the page names the rent from the evening before, with what is
+missing, and he can put it into the tin; a debt paid in talk says what it takes off and what is left; shares come within a day, or when he looks in on
+that person, and the page says who waits for one; whoever sent him knows him and is not a witness; the lure is told as he has heard it, and that it was
+paid for only once he knows; fewer crimes on the first list, and in more than one form of words; the thief in eight; the notes in plain words.
