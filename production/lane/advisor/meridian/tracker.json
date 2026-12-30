@@ -182,14 +182,14 @@
   },
   {
    "where": "cloud",
-   "state": "waiting",
+   "state": "running",
    "steps": [],
    "name": "Lips that move with speech",
    "what": "For recorded and live voices, on the new man.",
-   "wait": "you start it tonight; it goes on after its new week begins, Thursday 04:00",
+   "wait": "ten hours of work; it may stand still until Thursday 04:00, when that account begins its new week",
    "fit": "So that you have room on that account until then. Before Rita, so that she gets them too.",
    "q": "speak",
-   "start": "2026-12-31",
+   "start": "2026-12-30T20:28",
    "news": "New, from your find: it also learns from films of real people talking."
   },
   {
