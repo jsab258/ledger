@@ -22,7 +22,34 @@ rows="".join(f'''<details><summary><span class="n">{i+1}</span><span><strong>{s[
 import json
 J=json.load(open('/home/claude/lane/production/lane/advisor/meridian/join.json',encoding='utf-8'))
 join="".join(f'<tr><td>{html.escape(x["piece"])}</td><td data-l="Finished on its own">{html.escape(x["made"])}</td><td data-l="In your game">{html.escape(x["into"])}</td></tr>' for x in J)
+
+# everything that has to be made: advisor/whole/PLACES.txt (212 kinds, counted 28 December, places given 30 December)
+import csv, collections
+A='/home/claude/lane/production/lane/advisor/'
+W0={x['no']:x for x in csv.DictReader(open(A+'lists-2026-12-28/WHOLE.csv',encoding='utf-8-sig'))}
+ST={'proven only at the old one':'rough','never tried':'none','proven at the new quality':'good'}
+TO={'good':'Made once, as good as we want it','rough':'There, not good enough yet','none':'Not made yet'}
+WH={**{str(i+1):'Step %d'%(i+1) for i in range(8)},'F':'Before friends play','S':'Before the sale','W':'All the time'}
+K=collections.OrderedDict(); ar=None
+for l in open(A+'whole/PLACES.txt',encoding='utf-8'):
+    l=l.rstrip('\n')
+    if not l or l[0]=='#': continue
+    if l[0]=='@': ar=l[1:]; K[ar]=[]; continue
+    no,n,now,step,h=l.split('|'); assert step in WH,l
+    K[ar].append((n,ST[W0[no]['way at the wanted quality']],now=='y',step,h=='h'))
+allk=[k for v in K.values() for k in v]; assert len(allk)==212
+cn=collections.Counter(k[1] for k in allk); homeless=sum(k[4] for k in allk); nowk=sum(k[2] for k in allk)
+def area(n,v):
+    c=collections.Counter(k[1] for k in v); w=sum(k[2] for k in v)
+    segs=''.join(f'<i class="{q}" style="flex:{c[q]}"></i>' for q in ('good','rough','none') if c[q])
+    said=', '.join(x for x in ((f"{c['good']} good" if c['good'] else ''),(f"{c['rough']} rough" if c['rough'] else ''),(f"{c['none']} not made" if c['none'] else '')) if x)
+    li=''.join(f'<tr><td>{html.escape(k[0])}{" <b class=new>new in the plan</b>" if k[4] else ""}</td><td data-l="Today">{TO[k[1]]}{". <b>Being worked on this week</b>" if k[2] else ""}</td><td data-l="Comes">{WH[k[3]]}</td></tr>' for k in v)
+    return f'<details class="ar"><summary><span class="n">{len(v)}</span><span><strong>{html.escape(n)}</strong><span class="d">{str(w)+" being worked on this week" if w else "nobody this week"}</span></span><span class="c"><span class="seg" role="img" aria-label="{said}">{segs}</span><span class="cost">{said}</span></span></summary><div class="in"><table class="stack"><thead><tr><th>What</th><th>Today</th><th>Comes in</th></tr></thead><tbody>{li}</tbody></table></div></details>'
+areas=''.join(area(n,v) for n,v in K.items())
+T=json.load(open(A+'meridian/tracker.json',encoding='utf-8')); P=[sum(s2.get('parts',[0]*4)[i] for p in T['pieces'] for s2 in p['steps']) for i in range(4)]
+assert sum(P)==T['parts_total']
+print('kinds',dict(cn),'new in plan',homeless,'this week',nowk,'features',P)
 css=open('css.txt').read()
-body=open('body.html',encoding='utf-8').read().replace('@@ROWS@@',rows).replace('@@JOIN@@',join).replace('@@A@@',part(a[-1])).replace('@@B@@',part(b[-1])).replace('@@MID@@',part(m[-1])).replace('@@S1@@',f"{part(a[0])} to {part(b[0])}")
+body=open('body.html',encoding='utf-8').read().replace('@@ROWS@@',rows).replace('@@JOIN@@',join).replace('@@AREAS@@',areas).replace('@@KG@@',str(cn['good'])).replace('@@KR@@',str(cn['rough'])).replace('@@KN@@',str(cn['none'])).replace('@@KH@@',str(homeless)).replace('@@KW@@',str(nowk)).replace('@@P0@@',str(P[0])).replace('@@P1@@',str(P[1])).replace('@@P2@@',str(P[2])).replace('@@P3@@',str(P[3])).replace('@@PT@@',format(sum(P),',')).replace('@@A@@',part(a[-1])).replace('@@B@@',part(b[-1])).replace('@@MID@@',part(m[-1])).replace('@@S1@@',f"{part(a[0])} to {part(b[0])}")
 head='<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>\n'
 open('index.html','w',encoding='utf-8').write(head+css+body+'\n</body></html>')

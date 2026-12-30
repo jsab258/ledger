@@ -1,0 +1,229 @@
+# no|short name|now (y = a job is on it this week)|step 1-8, F before friends play, S selling, W our own work|h = had no place in the plan until 30 December, place given that day
+@People
+1|Faces of the 119 people|y|8|
+2|Who gets which grade of detail||1|h
+3|Frank himself, made the new way||1|
+4|Meeting a face you had already approved||1|h
+5|Hair of every kind|y|3|
+6|Bodies of all ages and weights||3|
+7|The same bones for everybody|y|1|
+8|Hands and fingers close by||8|
+9|Bare skin: washing, at the doctor's||5|h
+10|Beards, glasses, make-up, scars|y|3|
+11|Bruises, blood, dirt, wet hair||2|
+12|Simpler copies for far away|y|1|
+13|200 to 300 residents behind the doors||7|h
+14|Passers-by who all look different||3|
+15|Who steps in when somebody is dead or held||2|
+@Clothes
+16|Outfits for the named people|y|3|
+17|Clothes that follow any movement|y|1|
+18|Skirts, dresses, aprons, headscarves||3|
+19|Uniforms||3|
+20|Coats taken off, soaked, torn||3|h
+21|Dressing and undressing||8|h
+22|Fabrics close up||8|
+23|Hats, bags, gloves, shoes||3|
+@Movement
+24|Everything two bodies do on purpose|y|1|
+25|Small life while standing|y|1|
+26|Faces when nobody speaks||8|
+27|Lips that move with the words|y|1|
+28|Start, stop, turn, stairs|y|1|
+29|Falling, being hit, being pushed||2|
+30|Gulls, pigeons, cats, dogs, rats||7|
+@Voices and sound
+63|Voices of the named people|y|1|
+64|Old voices|y|1|
+65|Laughing, crying, coughing, a gasp||2|h
+66|Talk in the street and through walls|y|1|
+67|Shouting, whispering, down a telephone||3|h
+68|Frank's own breath||2|h
+69|Sounds of things and steps||7|
+70|Somebody who checks how it sounds||2|h
+71|How a room or a street sounds||7|
+72|Tunes for radio and record player||3|
+73|A radio station||3|
+74|Televisions in the homes||7|h
+75|Music at the end of an act||8|h
+210|The accent of the town||1|h
+@Talk
+171|What each person knows, hides and wants|y|1|
+172|Talking with several at once||3|h
+173|Mood, fear and grudges|y|1|
+174|The wait before an answer|y|1|
+175|Words that count as deeds: threat, promise, lie|y|2|
+176|A guard before a line is spoken||3|
+177|Suggested lines for the pad|y|1|
+178|Telephone and cab radio||3|
+211|What happens if a player writes he is in real distress||F|h
+@Places
+31|The fifteen roads at full look||7|
+32|Rooms you walk into|y|7|
+33|Goods that fill shops and kitchens||7|
+34|Packets, tins and bottles with our own brands||7|h
+35|Small things for hand and room||7|
+36|What you see through a window||7|h
+37|A hall behind a door that opens a hand wide||7|h
+38|The ferry and its landing||3|
+39|Boats, cranes, containers||7|
+40|Harbour water|y|1|
+41|The far bank, the hills, the edge of town|y|7|
+42|Station, cell, hospital, court||5|
+43|Churchyard and funeral||6|h
+44|Places that change over seven weeks||6|h
+45|Trees, moss, litter, puddles|y|7|
+46|Footprints, tyre tracks, dug earth||8|h
+47|Brick, plaster, tile and wood close up||8|
+48|Curtains, blinds, awnings||7|
+49|Phone boxes, bins, lamps||7|
+50|Christmas lights and bonfire night||6|
+@Cars
+51|Eleven kinds of car and van|y|2|
+52|Bus, dock lorries, bicycles, police van||7|
+53|The inside, seen from the seat|y|3|
+54|Dents, dirt, wet||2|
+55|Traffic that thinks||7|
+@Light, weather, effects
+76|Light through a whole day, inside and out|y|1|
+77|One picture where everything fits together|y|1|
+78|Sky, clouds, moon, wind|y|1|
+79|Haze and headlamps in the rain||8|
+80|Street lamps||2|
+81|A lamp switched on, seen from outside||3|h
+82|Smoke, steam, chimneys, breath||3|h
+83|The flash of a shot, sparks, fireworks|y|1|
+84|Taps, gutters, spray from wheels||8|h
+85|Rain on everything||8|
+86|Things that break and stay broken||2|
+87|Drops on window panes, wipers||8|h
+88|Mirrors and glass that show you||8|h
+89|Washing, ropes and flags in the wind||8|h
+90|Eyes that get used to the dark||1|h
+@Things that are printed
+56|Shop signs, posters, price boards||7|
+57|Letters, bills, summonses||3|
+58|The newspaper|y|3|
+59|Photographs on walls and in the paper||3|h
+60|Handwriting||3|h
+61|Money, tickets, keys||3|
+62|The lettering on the screen||8|
+@What you do
+147|Walking and running|y|1|
+148|Driving||2|
+149|Fist fights||2|
+150|Shooting|y|1|
+151|Hiding and being seen|y|2|
+152|Chases on foot and by car||2|
+153|Using things with your hands|y|2|
+154|Breaking in||2|
+155|Fire that spreads||5|
+156|Falling or throwing something into the dock||2|
+157|Grabbing somebody and holding on||2|
+158|Hiding a weapon, clothes or a body||2|
+159|Following and being followed||2|
+160|Giving orders to your men||5|
+161|Taking, painting and mending cars||2|
+162|Passengers in the cab|y|1|
+163|What is in your pockets and the boot||2|
+164|People who step aside, flee or join in||2|
+165|Loose things you push, throw and drop||2|h
+166|Doors, stairs, kerbs, fences|y|1|
+167|Help and difficulty||8|
+168|Waking up after a beating or an arrest||2|
+169|How Frank grows|y|5|
+170|Snooker, boxing, fishing||7|
+@The town's rules
+187|Money, prices, debts, shops|y|3|
+188|Police work you can see||5|
+189|Rivals and men who act by themselves|y|5|
+190|What you own||5|
+191|Friendship and courting||6|
+192|Favours and secrets|y|2|
+193|Always something to do, never twice the same|y|3|
+194|The mix of humour, menace and warmth||8|
+195|Where the map ends||2|
+196|Cold, tiredness, pain||8|h
+197|Everything true to 1990|y|8|
+198|The story as a whole|y|6|
+199|After the ending||8|
+@Scenes and story
+91|About sixty acted scenes||3|
+92|One way to write a scene down||3|h
+93|Camera for people talking||3|
+94|From playing into a scene and back||3|
+95|All the words|y|6|
+96|Jobs, side stories, what is going on with people|y|6|
+97|Three endings||4|
+98|Crowds: market, match, march||6|
+99|People who say no, in word and body||2|
+100|Showing what the town thinks of you||3|
+101|Time that passes: sleep, cell, hospital||3|
+102|Coming back after a week away||5|
+@What the game tells you
+179|The first hour||3|
+180|Hints and subtitles|y|3|
+181|Sheila's book|y|3|
+182|The paper map||3|
+183|Clock, calendar, weather||3|
+184|Photo mode||8|
+185|Small messages: saved, picked up, disk full||8|
+186|Title picture and logo||8|h
+@The machine
+103|The rules running for seven weeks|y|6|
+104|Where everybody is at every hour|y|3|
+105|Rules and picture in one game|y|1|
+106|Browser or a program of our own|y|1|
+107|Jumping to any day to test it||1|
+108|From map to finished street||7|
+109|Simpler copies of houses and cars|y|1|
+110|One list of all parts and versions||1|h
+111|One form in which every piece is handed over|y|1|
+112|How much each piece may cost the card|y|1|
+113|Loading|y|1|
+114|Speed with many people|y|1|
+115|Kept runs that show what broke|y|1|
+116|Saving||3|
+117|Ten hours without slowing down||8|
+118|Other controllers and screens||8|
+119|Menus and settings||8|
+120|How the pad shakes||8|
+121|Camera indoors and in lanes||7|
+122|Camera behind you, at speed, in a chase||2|
+@Getting it sold
+123|Running on other PCs||F|
+124|Voices made on somebody else's PC||8|
+125|Our own server for live talk||F|h
+126|What live talk costs for a whole game||F|h
+127|Installing and updating|y|8|
+128|How big the download is||1|h
+129|Reports when it crashes||8|
+130|A second copy of all our work|y|W|
+131|Proof that we may use everything||S|h
+132|Consent for the voices||S|h
+133|Credits||S|h
+134|No invented name or face that is a real one||S|h
+135|Privacy paper||F|h
+136|Launch||S|h
+137|The price||S|h
+138|Mending after the sale||S|h
+139|A program nobody can break into||S|h
+140|Learning from play, with a yes||S|h
+141|What still works if we ever stop||S|h
+142|Telling players a machine speaks||F|
+143|Age rating and the store's form||S|h
+144|Name, firm, tax, contracts (only you)||S|h
+145|The shop page||S|h
+146|Who answers mail||S|h
+@Our own way of working
+200|What the whole costs|y|W|
+201|What the tenth person or room costs|y|W|
+202|What the runs cost|y|W|
+203|How many choices you have to make||1|h
+204|What good means, for each kind|y|W|
+205|People from outside who play||F|
+206|What is left out for good||W|
+207|If the model behind the talk changes||S|h
+208|One place for all your pages||W|h
+209|Accounts, limits, your PC|y|W|
+212|Machine players who test it|y|W|
