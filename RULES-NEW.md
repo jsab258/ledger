@@ -18,9 +18,10 @@ Two or three in 100 up or down are chance.
 | run, slow walk, crouch and noise | 5.5, 0.9, half | the same | stood |
 | over a low wall | 0.8 s, he 1.2 | the same; with the tin 1.15 | stood |
 | climb a high wall | open | 1.5 s; with the tin 2.1; onto the van 1.25 | [judged] long enough to be pulled down by the leg, short enough to be tried |
-| a drawer 2 s, a desk 4 | the same for all | only the drawer with the tin has a lock: 3.0 s by force and heard all over the yard, 9.0 s quietly, 0.9 s with his key; the others open at once | [said] "up to five drawers at five seconds each" was named dull by two of three. And the critic won 97 nights of 100 by one dash that fitted between two of his rounds. The long quiet drawer broke that, and it is what makes the key worth having |
+| a drawer 2 s, a desk 4 | the same for all | only the drawer with the tin has a lock: 3.0 s by force and heard all over the yard, 9.0 s quietly; with his key 2.2 s, or 4.0 s so that nobody hears it; the others open at once | [said] "up to five drawers at five seconds each" was named dull by two of three. And the critic won 97 nights of 100 by one dash that fitted between two of his rounds. The long quiet drawer broke that, and it is what makes the key worth having. With the key it was 0.9 s at first; the second critic won 95 nights of 100 with it |
 | forcing a door | loud | four blows, 0.8 s apart, each heard 20 m, the last 40 | [judged] one long bar would be a wait; blows can be stopped after the second, when he calls |
 | doors, windows, drawers | one way | two: tap is quick and loud, held is slow and quiet; both can be broken off | [said] listed by the game critic among the things to keep. The page has to tell it: nobody finds it alone. "I stood there and could not let go": now any step lets go |
+| his key | on a nail in the shed | on his belt 42 nights in 100, else by the wireless, in the door of the van or on the nail. He says where when he thinks of it. When he passes the empty nail he misses it and hangs a padlock on the office door | [runs] the second critic: "fetch the key, walk in, walk out" won 95 of 100. Now 65 |
 | caught | - | the first time one can tear loose within 1.7 s, it costs the coat and the tin; the second time it is over | [said] "Later, after he'd collared me, I knelt at the same drawer": the best stories came after it |
 
 ## Being seen
@@ -56,7 +57,7 @@ Metres at which a listening man hears a step: gravel 8.5 walking, 4.3 crouched, 
 
 ## Hunting
 
-- **He gets out of breath.** 4.7 m/s, not 5.2, for four to five seconds, then he leans on his knees for four. [runs] With RULES.md's constable, who runs 5.2 and never
+- **He gets out of breath.** 4.7 m/s, not 5.2, for three to four seconds, then he leans on his knees for four or five. [runs] With RULES.md's constable, who runs 5.2 and never
   tires, 21 in 100 get away instead of 51, and **of those seen 7 instead of 44**. In a town of lanes his numbers may be right; in a yard of 40 metres
   they mean: seen is lost. This is the largest single change.
 - Lost at once when he does not see you (was: after 7 s). He runs on to where you must be, then to the last place, then **two spots near it**, named before he goes there, and
@@ -67,7 +68,9 @@ Metres at which a listening man hears a step: gravel 8.5 walking, 4.3 crouched, 
 - **With the tin on you he runs for your way out, not for you**, and says which. He does it only when your heading has been clear for more than half a second. [said] "Cut off my way out": the impatient stranger got over the same wall four times with him a step behind.
 - **He doubts.** Half way across the yard he stops, "Hang on. Did I shut that window?", and goes back. And he passes his office after every one or two other places. [said] Without this one could count how long he would be gone, and the critic did.
 - **What he finds open he shuts for good.** A back window found open or broken is boarded up there and then, with a hammer one can hear. Before, one broken window stayed a door for the whole night.
-- He climbs after you onto the van, and pulls you off the coal. Two places where he could see you and never get you were the worst the critic found.
+- He climbs after you onto the van, also to its far side, and pulls you off the coal. Two places where he could see you and never get you were the worst the critics found.
+- **Locked out of his own office he goes round to the back window** and looks in there, instead of hammering at the front till you have the drawer open.
+- Whoever stands in the lane he looks at for two seconds, calls, and goes on with his round. He never leaves the yard. Before, one could hold him there as long as one liked by standing still.
 - Before he looks over his shoulder his light goes a little to that side, half a second early. [said] "Three times he turned round just as I got to his belt."
 - He never walks to a hidden man he has not noticed: his stories are given a last place, never yours. Tested on every run.
 

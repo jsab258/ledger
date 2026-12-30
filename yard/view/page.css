@@ -17,3 +17,4 @@ i.dot{position:fixed;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;b
 #edge{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 52%,#0000 55%,#03060b80 100%)}
 .own{position:absolute;right:20px;top:14px;margin:0;display:flex;gap:6px;--claude-color:#efe7d4;--claude-background:transparent}
 #last #tale{font-size:clamp(14px,1.15vw,18px);opacity:1;line-height:1.35;text-wrap:pretty}
+@media (max-width:900px){#tell{top:3.5vh;bottom:auto;max-width:44vw}#hint{font-size:15px;bottom:7%}}
