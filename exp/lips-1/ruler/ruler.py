@@ -7,9 +7,16 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 import man
 FPS = 60; SR = 16000
 class Mouth:
-    def __init__(s):
+    def __init__(s, other=os.environ.get('HEAD2')):
+        if other: return s.another(np.load(other))
         g = man.load(); I = man.identity(g); s.P = g.bind(I) * 1000; G = {k: np.where(v > .5)[0] for k, v in g.groups.items()}; z = np.load(os.path.join(man.WORK, 'moves.npz')); s.names = [str(n) for n in z['names']]; D = z['D'] * 1000.; P = s.P
         iu, il, ut, lt = G['inner_upper_lip'], G['inner_lower_lip'], G['upper_teeth'], G['lower_teeth']; mid = lambda i, w: i[np.abs(P[i, 0]) < w]; s.iu, s.il = iu[np.argsort(P[iu, 0])], il[np.argsort(P[il, 0])]; lr = np.concatenate([G['inner_lower_lip'], G['lower_lip_region']]); lr = np.unique(lr[(np.abs(P[lr, 0]) < 9) & (P[lr, 2] > 112)]); tu = mid(ut, 9); s.edge = tu[P[tu, 1] < P[tu, 1].min() + 1.0]; s.lr = lr; s.lt = mid(lt, 9); s.use = {k: (P[v], D[:, v]) for k, v in dict(iu=s.iu, il=s.il, edge=s.edge, lr=s.lr, lt=s.lt).items()}
+    def another(s, z):
+        """a head of another make, as carry.py wrote it"""
+        P = s.P = z['V'].astype(float); D = z['D'].astype(float); s.names = [str(n) for n in z['names']]; sd = z['side']; skin = (z['part'] == 1); up, low = z['up'], z['low']; x0 = np.abs(P[up, 0]).max(); near = lambda c, sg: np.array([v for v in np.where(skin & (np.abs(P[:, 0]) < x0) & (sd * sg > 0))[0] if np.linalg.norm(P[c] - P[v], axis=1).min() < 3.2]); U, L = near(up, -1), near(low, 1)
+        def line(ids, sg): o = [ids[(np.abs(P[ids, 0] - x) < 1.3)] for x in np.linspace(-x0 + 1.5, x0 - 1.5, 25)]; o = [i[np.argmin(sg * P[i, 1])] for i in o if len(i)]; o = np.array(list(dict.fromkeys(o))); return o[np.argsort(P[o, 0])]
+        s.iu, s.il = line(U, 1), line(L, -1); ends = z['up'][[0, -1]]; ends = ends[np.argsort(P[ends, 0])]; s.iu = np.r_[ends[0], s.iu, ends[1]]; ut, lt = z['upper_teeth'], z['lower_teeth']; m = ut[np.abs(P[ut, 0]) < 7]; s.edge = m[P[m, 1] < P[m, 1].min() + .6]; s.edge = s.edge[P[s.edge, 2] > np.median(P[s.edge, 2]) - .5]; s.lt = lt[np.abs(P[lt, 0]) < 7]; s.lr = np.where(skin & (np.abs(P[:, 0]) < 7) & (sd > .3) & (P[:, 1] > P[z['named'][57], 1] - 1) & (P[:, 1] < -20) & (P[:, 2] > P[s.edge, 2].mean() - 2))[0]
+        s.use = {k: (P[i], D[:, i]) for k, i in dict(iu=s.iu, il=s.il, lt=s.lt, edge=s.edge, lr=s.lr).items()}
     def track(s, W):
         """W: list of dicts of weights -> measures over time (mm)"""
         A = np.zeros((len(W), len(s.names))); ix = {n: i for i, n in enumerate(s.names)}

@@ -40,6 +40,8 @@ export function shapes(P, t, loud = .6, o = {}) {
   const w = {}; let sum = 1e-9; for (const e of P.soft) { const d = Math.abs(t - e.c); if (d > e.h + .32) continue; const x = Math.max(d - e.h * .55, 0) / (e.h * .45 + e.r), k = e.s * Math.exp(-Math.pow(x, 1.6) * 2.3); if (k < 1e-4) continue; sum += k; const g = e.v ? e.k * (.80 + .34 * loud) * (o.open ?? 1) : e.k; for (const n in e.w) w[n] = (w[n] || 0) + k * g * e.w[n]; } for (const n in w) w[n] /= sum; return w;
 }
 export function high(P, t) { let k = 1e-6, y = .4e-6; for (const e of P.soft) { const d = Math.abs(t - e.c); if (d > e.h + .2) continue; const x = Math.max(d - e.h * .6, 0) / (e.h * .4 + .034), g = Math.exp(-Math.pow(x, 1.7) * 2.2); k += g; y += g * e.y; } return y / k; }
+// teeth on the lower lip: how far the lip stands up over the edge of the upper teeth is known for every movement (m.B); what is missing is made up by pushing the lip up
+function lipup(out, bite, m) { if (!m.B?.press || bite < .001) return; let up = m.bite0; for (const n in out) up += (m.B[n] ?? 0) * out[n]; const need = 3.3 - up; if (need > 0) out.press = (out.press || 0) + bite * Math.min(.95, need / m.B.press); }
 // the tongue is laid where the sound wants it, whatever the jaw and the other movements did to it. out: what the mouth does; hi: wanted height (mm)
 function tongue(out, hi, h, m) { if (!m.O?.TL) { return out; } let over = m.over0, drop = 0; for (const n in out) if (n !== 'TT' && n !== 'KK' && n !== 'TL') over += (m.O[n] ?? 0) * out[n]; out.TL = clamp((over - hi) / -m.O.TL, -.7, 2.2); for (const n in out) if (n !== 'TT' && n !== 'KK') drop -= (m.T[n] ?? 0) * out[n]; if (h.tip > .001) out.TT = clamp(h.tip * (m.reach + drop) / 10, 0, 1.9); if (h.back > .001) out.KK = h.back * .9; return out; }
 export function holds(P, t) { const h = { shut: 0, bite: 0, tip: 0, back: 0, rest: 0, t: -1 }; for (const e of P.hard) { if (t < e.a - e.r0 || t > e.b + e.r1) continue; const v = e.k * bump(t, e.a, e.b, e.r0, e.r1); if (v > h[e.n]) { h[e.n] = v; if (e.n === 'shut') h.t = e.t; } } return h; }
@@ -47,7 +49,7 @@ export function holds(P, t) { const h = { shut: 0, bite: 0, tip: 0, back: 0, res
 export function close(w, h, m, o = {}) {
   const all = Object.keys(w).filter(n => n[0] === 'L' && n.length === 2); if (all.length) return closeAll(w, h, m, all);
   const gap = q => { let g = m.gap0; for (const n in q) g += (m.G[n] ?? 0) * q[n]; return g; }, out = { ...w };
-  if (h.bite > .001) { const f = 1 - .93 * h.bite; for (const n of ['AA', 'EH', 'EE', 'OH', 'OO', 'SS', 'SH', 'TH', 'RR']) if (out[n]) out[n] *= f; out.FV = Math.max(out.FV || 0, 0) * (1 - h.bite) + h.bite; }
+  if (h.bite > .001) { const f = 1 - .93 * h.bite; for (const n of ['AA', 'EH', 'EE', 'OH', 'OO', 'SS', 'SH', 'TH', 'RR']) if (out[n]) out[n] *= f; out.FV = Math.max(out.FV || 0, 0) * (1 - h.bite) + h.bite; lipup(out, h.bite, m); }
   if (h.rest > .001) { for (const n in out) if (n !== 'press') out[n] *= 1 - h.rest; const g = gap(out) + .12; if (g > 0) out.MB = (out.MB || 0) + h.rest * h.rest * Math.min(.6, g / -m.G.MB); }
   if (h.shut > .001) { const g = gap(out), want = mix(g, h.t ?? -.9, h.shut), free = g - (out.MB || 0) * m.G.MB; out.MB = (out.MB || 0) * (1 - h.shut) + .72 * h.shut; let open = 0; for (const n in out) if ((m.G[n] ?? 0) > 0) open += m.G[n] * out[n]; const need = want - m.gap0 - out.MB * m.G.MB; if (open > 1e-6) { const f = clamp(need / open, 0, 1); for (const n in out) if ((m.G[n] ?? 0) > 0) out[n] *= f; } }
   for (const n in out) if (out[n] < 0 && n !== 'MB') out[n] = 0; return tongue(out, h.high ?? -1.6, h, m);
@@ -56,7 +58,7 @@ export function close(w, h, m, o = {}) {
 function closeAll(w, h, m) {
   const out = { ...w }, G = n => m.G[n] ?? 0, opens = q => { let g = 0; for (const n in q) if (n !== 'MB' && n !== 'press') g += G(n) * q[n]; return g; };
   if (h.rest > .001) { for (const n in out) if (n !== 'press') out[n] *= 1 - h.rest; const g = m.gap0 + opens(out) + (out.MB || 0) * G('MB') + .12; if (g > 0) out.MB = (out.MB || 0) + h.rest * h.rest * Math.min(.6, g / -G('MB')); }
-  if (h.bite > .001) { const f = 1 - .90 * h.bite; for (const n in out) if (n !== 'MB' && n !== 'press') out[n] *= f; out.FV = (out.FV || 0) * (1 - h.bite) + h.bite; }
+  if (h.bite > .001) { const f = 1 - .90 * h.bite; for (const n in out) if (n !== 'MB' && n !== 'press') out[n] *= f; out.FV = (out.FV || 0) * (1 - h.bite) + h.bite; lipup(out, h.bite, m); }
   if (h.shut > .001) { const g = m.gap0 + opens(out) + (out.MB || 0) * G('MB'), want = mix(g, h.t ?? -.9, h.shut); out.MB = (out.MB || 0) * (1 - h.shut) + .72 * h.shut; const open = opens(out), need = want - m.gap0 - out.MB * G('MB'); if (open > 1e-6) { const f = clamp(need / open, 0, 1); for (const n in out) if (n !== 'MB' && n !== 'press') out[n] *= f; } }
   return tongue(out, h.high ?? -1.6, h, m);
 }
