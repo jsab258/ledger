@@ -5,11 +5,11 @@ import { roomAt, floorAt } from '../sim/map.js';
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v, FLOORS = ['gravel', 'setts', 'mud', 'water', 'coal', 'cinders', 'tin', 'boards', 'roof', 'lane'];
 const LOUD = { gravel: 0.8, setts: 0.75, mud: 0.6, water: 0.8, coal: 0.85, cinders: 0.75, tin: 1, boards: 0.8, roof: 0.95, lane: 0.6 };
 // what the game calls a sound -> which noise, how loud
-const KIND = { rattle: ['rattle', 0.5], tin: ['tindrop', 0.9], door: ['door', 0.8], sheet: ['sheet', 0.9], sash: ['sash', 0.6], glass: ['glass', 1], blow: ['blow', 1], crack: ['crack', 1.1], drawer: ['drawer', 0.7], handle: ['handle', 0.55], lock: ['lock', 0.5], key: ['key', 0.45], click: ['click', 0.5], tear: ['tear', 0.7], thud: ['thud', 0.8], roof: ['roof', 0.9], stone: ['stone', 0.8] };
+const KIND = { rattle: ['rattle', 0.5], tin: ['tindrop', 0.9], door: ['door', 0.8], sheet: ['sheet', 0.9], sash: ['sash', 0.6], glass: ['glass', 1], blow: ['blow', 1], crack: ['crack', 1.1], drawer: ['drawer', 0.7], handle: ['handle', 0.55], lock: ['lock', 0.5], key: ['key', 0.45], click: ['click', 0.5], tear: ['tear', 0.7], thud: ['thud', 0.8], roof: ['roof', 0.9], stone: ['stone', 0.8], creak: ['creak', 0.75], scuff: ['cinders', 1.1] };
 const MOODS = { calm: 0.55, uneasy: 0.85, hunt: 0.9, sees: 1.35 };
 
 export class Sound {
-  constructor(o = {}) { this.base = o.base || ''; this.live = []; this.volume = 0.9; this.ready = false; this.lib = {}; this.last = {}; this.humT = 4; this.ear = { x: 0, z: 0, yaw: 0 }; }
+  constructor(o = {}) { this.base = o.base || ''; this.live = []; this.volume = 1.25; this.ready = false; this.lib = {}; this.last = {}; this.humT = 4; this.ear = { x: 0, z: 0, yaw: 0 }; }
   /** only after a key or a click may a page make a noise */
   start() {
     if (this.C) { if (this.C.state === 'suspended') this.C.resume().catch(() => { }); return; } const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; let C; try { C = new AC({ latencyHint: 'interactive' }); } catch { return; } this.C = C; C.resume?.().catch(() => { });
@@ -47,7 +47,7 @@ export class Sound {
       this.play(this.one(n), e.x, e.z, { gain: v, reach: clamp(e.reach * 0.55, 3, 14), rate: 0.94 + Math.random() * 0.12 }); return;
     }
     if (e.type === 'say') this.speak(e, g); else if (e.type === 'grab') this.play(this.one('grab'), g.p.x, g.p.z, { gain: 1 }); else if (e.type === 'light') this.play(this.one('click'), 21.4, 7.7, { gain: 0.4 }); else if (e.type === 'puffed') { for (let i = 0; i < 3; i++) this.play(this.one('breath'), g.man.x, g.man.z, { gain: 0.8, reach: 6, who: g.man, after: 1.4 + i * 0.85, rate: 1 + Math.random() * 0.1 }); } else if (e.type === 'stance' || e.type === 'lean') this.play(this.one('cloth'), g.p.x, g.p.z, { gain: 0.10 });
-    else if (e.type === 'state' && e.to !== 'calm') this.hush();
+    else if (e.type === 'state' && e.to !== 'calm') this.hush(); else if (e.type === 'missed') { this.play(this.one('cloth'), g.man.x, g.man.z, { gain: 0.8, reach: 6 }); this.play(this.one('thud'), g.man.x, g.man.z, { gain: 0.5, reach: 6 }); }
   }
   /** a foot comes down. The game tells how loud; the ground tells how it sounds */
   foot(who, body, g) {
@@ -68,7 +68,10 @@ export class Sound {
     for (const l of g.map.lamps) hold('lamp' + l.id, l.on && !l.broken, '~buzz', l.x, l.z, { gain: 0.05, reach: 2.2 }); const K = g.map.tea.kettle; hold('simmer', g.kettle.state === 'heating', '~simmer', K.x, K.z, { gain: 0.05 + 0.4 * clamp((g.kettle.t || 0) / 12, 0, 1), reach: 3 }); hold('whistle', g.kettle.state === 'boiling', '~whistle', K.x, K.z, { gain: 0.32, reach: 12 }); const w = g.map.hut.wireless; hold('radio', g.wireless.on, '~band', w.x, w.z, { gain: g.wireless.loud ? 1.0 : 0.22, reach: g.wireless.loud ? 11 : 4.5 });
     // he hums while all is well; when it stops, he has noticed something
     const m = g.man, well = m.state === 'calm' && !g.done && m.hums; if (this.humming && (this.humming.end || !well)) { if (!this.humming.end) this.stop(this.humming, 0.15); this.humming = null; this.humK = (this.humK ?? 0) + 1; } if (well && !this.humming && !(this.talking && !this.talking.end)) this.humming = this.play(this.lib['~hum']?.[(this.humK ?? 0) % this.N.TUNES], m.x, m.z, { who: m, gain: 0.28, reach: 6 });
-    if ((this.hornT = (this.hornT ?? 18) - dt) < 0) { this.hornT = 45 + Math.random() * 60; const b = this.lib['~horn']?.[0]; if (b) { const s = C.createBufferSource(); s.buffer = b; const q = C.createGain(); q.gain.value = 0.045; s.connect(q); q.connect(this.out); const v = C.createGain(); v.gain.value = 0.10; s.connect(v); v.connect(this.yard); s.start(); } }
+    // running short of breath one hears before one sees it; and one's own heart, when he looks for one close by
+    if (m.state === 'sees' && m.breathLeft < 1.8 && m.speed > 2) { if ((this.pantT = (this.pantT ?? 0) - dt) < 0) { const q = clamp((1.8 - m.breathLeft) / 5, 0.15, 1); this.pantT = 0.62 - 0.16 * q; this.play(this.one('breath'), m.x, m.z, { who: m, gain: 0.35 + 0.65 * q, reach: 7, rate: 1.25 + 0.15 * q }); } }
+    { const d = Math.hypot(m.x - g.p.x, m.z - g.p.z), q = g.done || m.state === 'calm' || m.state === 'sees' || m.sitting ? 0 : clamp(1.25 - d / 7, 0, 1); this.fear = (this.fear || 0) + (q - (this.fear || 0)) * Math.min(1, dt * 1.6); if (this.fear > 0.12 && (this.heartT = (this.heartT ?? 0) - dt) < 0) { this.heartT = 0.95 - 0.3 * this.fear; const b = this.one('heart'); if (b) { const s = C.createBufferSource(), a = C.createGain(); s.buffer = b; a.gain.value = 0.5 * this.fear; s.connect(a); a.connect(this.out); s.start(); } } }
+    if ((this.hornT = (this.hornT ?? 18) - dt) < 0) { this.hornT = 45 + Math.random() * 60; const b = this.lib['~horn']?.[0]; if (b) { const s = C.createBufferSource(); s.buffer = b; const q = C.createGain(); q.gain.value = 0.02; s.connect(q); q.connect(this.out); const v = C.createGain(); v.gain.value = 0.05; s.connect(v); v.connect(this.yard); s.start(); } }
     if (this.wind) { const r = roomAt(g.p.x, g.p.z); set(this.wind.gain, r === 'office' ? 0.02 : r === 'shed' ? 0.045 : 0.085, 0.3); }
   }
 }

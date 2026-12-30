@@ -22,11 +22,11 @@ export class Place {
   ix(x) { return clamp(Math.floor((x - WORLD.x0 + 2) / this.cs), 0, this.nx - 1); }
   iz(z) { return clamp(Math.floor((z - WORLD.z0 + 2) / this.cs), 0, this.nz - 1); }
   near(x, z) { return this.net[this.ix(x) + this.iz(z) * this.nx]; }
-  /** a door leaf turns about its hinge: shut it fills the gap, open it stands along the wall. In between it counts as a short box */
+  /** a door leaf turns about its hinge: shut it fills the gap, open it lies flat along the wall. In between it counts as a short box */
   setLeaf(d) {
     const b = this.leaf[d.id], t = d.thick / 2, end = d.hinge ? d.w : 0, dir = d.hinge ? -1 : 1;
     if (d.a < 0.55) { if (d.axis === 'x') { b.x0 = d.x; b.x1 = d.x + d.w; b.z0 = d.z - t; b.z1 = d.z + t; } else { b.z0 = d.z; b.z1 = d.z + d.w; b.x0 = d.x - t; b.x1 = d.x + t; } if (d.a > 0.3) { if (d.axis === 'x') { if (d.hinge) b.x0 += d.w * d.a; else b.x1 -= d.w * d.a; } else if (d.hinge) b.z0 += d.w * d.a; else b.z1 -= d.w * d.a; } }
-    else { const s = d.opens, L = d.w * 0.92, h = (d.axis === 'x' ? d.x : d.z) + end; if (d.axis === 'x') { b.x0 = h - (dir > 0 ? 0 : 2 * t) - 0.02; b.x1 = b.x0 + 2 * t; b.z0 = s > 0 ? d.z : d.z - L; b.z1 = b.z0 + L; } else { b.z0 = h - (dir > 0 ? 2 * t : 0); b.z1 = b.z0 + 2 * t; b.x0 = s > 0 ? d.x : d.x - L; b.x1 = b.x0 + L; } }
+    else { const s = d.opens, L = d.w * 0.96, h = (d.axis === 'x' ? d.x : d.z) + end, lo = Math.min(h, h - dir * L), hi = Math.max(h, h - dir * L), c = (d.axis === 'x' ? d.z : d.x) + s * 0.19; if (d.axis === 'x') { b.x0 = lo; b.x1 = hi; b.z0 = c - t; b.z1 = c + t; } else { b.z0 = lo; b.z1 = hi; b.x0 = c - t; b.x1 = c + t; } }        // wide open it lies flat against the wall and is in nobody's way
     this.grid?.door(d);
   }
   /** height of the ground: the heap of coal; the tops of things are handled by whoever climbs them */
@@ -50,6 +50,12 @@ export class Place {
     // the heap of coal is no box
     const c = this.map.coal; if (lx < c.x1 && lz < c.z1 && hx > 0 && hz > 0) for (let i = 1; i < 8; i++) { const t = i / 8, x = ax + dx * t, z = az + dz * t; if (x > 0 && z > 0 && x < c.x1 && z < c.z1 && ay + dy * t < coalH(c, x, z) - 0.1) return this.coalBox ||= { kind: 'coal' }; }
     return null;
+  }
+  /** how far a ray of light gets */
+  ray(ox, oy, oz, dx, dy, dz, max) {
+    let best = dy < -1e-4 ? Math.min(max, (oy - 0.01) / -dy) : max; const ix = 1 / (dx || 1e-9), iy = 1 / (dy || 1e-9), iz = 1 / (dz || 1e-9);
+    for (const b of this.sight) { let p = (b.x0 - ox) * ix, q = (b.x1 - ox) * ix; if (p > q) { const s = p; p = q; q = s; } if (p > best || q < 0) continue; let t0 = p, t1 = q; p = (b.z0 - oz) * iz; q = (b.z1 - oz) * iz; if (p > q) { const s = p; p = q; q = s; } if (p > t0) t0 = p; if (q < t1) t1 = q; if (t0 > t1 || t0 > best || t1 < 0) continue; p = (b.y0 - oy) * iy; q = (b.y1 - oy) * iy; if (p > q) { const s = p; p = q; q = s; } if (p > t0) t0 = p; if (q < t1) t1 = q; if (t0 > t1 || t1 < 0) continue; if (t0 < best) best = Math.max(0.02, t0); }
+    const c = this.map.coal; if (ox + dx * best < c.x1 && oz + dz * best < c.z1) for (let i = 1; i <= 12; i++) { const t = best * i / 12, x = ox + dx * t, z = oz + dz * t; if (x > 0 && z > 0 && x < c.x1 && z < c.z1 && oy + dy * t < coalH(c, x, z)) { best = t; break; } } return best;
   }
   /** how much a wall takes from a sound on its way: 1 open air, 0.62 behind one house wall, 0.42 behind two. A door or window that stands open lets it through */
   muffle(ax, az, bx, bz) { let n = 0; const y = 1.4, dx = bx - ax, dz = bz - az, ix = Math.abs(dx) < 1e-9 ? 1e9 : 1 / dx, iz = Math.abs(dz) < 1e-9 ? 1e9 : 1 / dz; for (const b of this.sight) { if (!b.solidWall || b.low || b.y0 > y || b.y1 < y) continue; let p = (b.x0 - ax) * ix, q = (b.x1 - ax) * ix; if (p > q) { const s = p; p = q; q = s; } let t0 = Math.max(0, p), t1 = Math.min(1, q); p = (b.z0 - az) * iz; q = (b.z1 - az) * iz; if (p > q) { const s = p; p = q; q = s; } t0 = Math.max(t0, p); t1 = Math.min(t1, q); if (t0 <= t1) n += b.kind === 'office' || b.kind === 'shed' ? 1 : 0.7; } return n < 0.5 ? 1 : n < 1.5 ? 0.62 : n < 2.5 ? 0.45 : 0.34; }

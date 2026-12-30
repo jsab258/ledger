@@ -2,12 +2,12 @@
 // wall they do not see, what they see they know a quarter of a second later, and where he is when out of sight they guess from his steps and calls.
 import { Game, DT, NOHANDS, HANDS, harden } from '../yard/sim/game.js'; import { rng, roomAt, inYard, floorAt, FLOOR } from '../yard/sim/map.js'; import { wrap, clamp } from '../yard/sim/geom.js'; import { Log, even } from './log.mjs';
 
-const BASE = { react: 0.28, gait: 'walk', near: 'crouch', quiet: 0.6, patience: 6, fear: 8, light: 2.5, noise: 1.0, tear: 0.85, tearAt: 0.5, stones: 0, slip: 0, dash: 0.5, tau: 9, ways: {}, office: {}, hideFor: 1.0, watch: 3, look: 0.8, drop: 0.02 };
+const BASE = { react: 0.28, gait: 'walk', near: 'crouch', quiet: 0.6, patience: 6, fear: 8, light: 2.5, noise: 1.0, tear: 0.85, tearAt: 0.5, stones: 0, slip: 0, dash: 0.5, tau: 9, ways: {}, office: {}, hideFor: 1.0, watch: 3, look: 0.8, drop: 0.02, dodge: 0.7 };
 export const KINDS = {
   careful: { ...BASE, react: 0.30, gait: 'crouch', near: 'crouch', quiet: 0.97, patience: 16, fear: 11, light: 6, noise: 2.5, dash: 0.25, tau: 26, watch: 9, look: 1.8, office: { window: 0.8, force: 0.12, key: 0.9 }, hideFor: 1.6 },
   bold: { ...BASE, react: 0.26, gait: 'walk', near: 'crouch', quiet: 0.4, patience: 4, fear: 6.5, light: 1.5, noise: 0.6, dash: 0.8, tau: 20, watch: 4, look: 0.7, office: { window: 0.7, force: 1.0, key: 0.5 } },
   fast: { ...BASE, react: 0.24, gait: 'run', near: 'walk', quiet: 0.05, patience: 1, fear: 5, light: 0.4, noise: 0.2, dash: 1, tau: 12, watch: 1.5, look: 0.2, office: { window: 0.6, force: 1.0, key: 0.15 }, hideFor: 0.4 },
-  clumsy: { ...BASE, react: 0.50, gait: 'walk', near: 'crouch', quiet: 0.45, patience: 5, fear: 6.5, light: 1.0, noise: 0, slip: 0.35, tear: 0.65, tearAt: 0.8, dash: 0.6, tau: 30, watch: 4, look: 0.8, office: { window: 0.8, force: 0.9, key: 0.5 } },
+  clumsy: { ...BASE, react: 0.50, dodge: 0.35, gait: 'walk', near: 'crouch', quiet: 0.45, patience: 5, fear: 6.5, light: 1.0, noise: 0, slip: 0.35, tear: 0.65, tearAt: 0.8, dash: 0.6, tau: 30, watch: 4, look: 0.8, office: { window: 0.8, force: 0.9, key: 0.5 } },
   keys: { ...BASE, gait: 'walk', near: 'crouch', quiet: 0.85, patience: 9, fear: 9, light: 3.5, noise: 1.5, dash: 0.4, tau: 28, watch: 6, look: 1.2, office: { key: 1 } },
   stones: { ...BASE, gait: 'walk', near: 'crouch', quiet: 0.6, patience: 7, fear: 8, light: 2.5, noise: 1.0, stones: 1, tau: 24, watch: 5, look: 1.0, office: { window: 0.7, force: 0.9, key: 0.5 } },
 };
@@ -37,7 +37,7 @@ export class Bot {
     if (this.mood === 'sees' && this.name !== 'flee' && this.t > (this.fled || 0) + 1.2 && this.dist() < 26 && (inYard(p.x, p.z) || this.dist() < 3)) this.go(this.flee(), 'flee');
     else if (this.name !== 'flee' && this.glimpsedAt === this.t && inYard(p.x, p.z) && !(p.act && !p.act.free && p.act.kind !== 'two' && p.act.kind !== 'force')) this.go(this.hide(true), 'hide');
     else if (this.name !== 'flee' && this.name !== 'hide' && (roomAt(p.x, p.z) === 'office' ? this.dist() < 7 && this.age() < 2 && !(p.act && !p.act.free && p.act.kind !== 'two') && !(this.calmT > this.t) : this.danger())) this.go(roomAt(p.x, p.z) === 'office' ? this.slip() : this.hide(), 'hide');
-    if (this.tale) { const r = this.tale.next(); if (r.done) { this.tale = null; this.name = ''; } } else this.plan.next(); return h;
+    if (this.tale) { const r = this.tale.next(); if (r.done) { this.tale = null; this.name = ''; } } else this.plan.next(); if (ev.some(e => e.type === 'lunge')) { const l = this.R() < this.K.dodge ? this.t + this.K.react : 99; this.side = l; this.sideS = 0; } if (this.t > this.side && this.t < this.side + 0.45 && !(p.act && !p.act.free)) { const v = Math.hypot(p.vx, p.vz) || 1, ux = p.vx / v, uz = p.vz / v; if (!this.sideS) { const f = s => { let d = 0; for (; d < 3; d += 0.3) if (!g.pl.free(p.x - uz * s * d + ux * d * 0.4, p.z + ux * s * d + uz * d * 0.4, 0.28)) break; return d + this.R() * 0.4; }; this.sideS = f(1) > f(-1) ? 1 : -1; this.sideD = [-uz * this.sideS * 0.94 + ux * 0.34, ux * this.sideS * 0.94 + uz * 0.34]; } h.mx = this.sideD[0]; h.mz = this.sideD[1]; h.run = true; h.use = false; } return h;
   }
   go(tale, name) { this.tale = tale; this.name = name; this.trace.push([+this.t.toFixed(1), name]); }
   crouch(on) { const p = this.g.p; if (p.crouch !== on && this.cool <= 0 && !p.on) { this.h.crouch = true; this.cool = 0.25; } }
