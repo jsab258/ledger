@@ -22,4 +22,4 @@ Every morning before the 07:28 summary is written. Twenty minutes, no message of
 - Else a line in LOG.md; looked at when its piece's turn comes. The plan changes only by his word.
 
 ## Count
-LOG.md: day, finds, which of them he sent himself and the scan did not have. After a week (6 January) tell him what the scan missed: then the paid X search (about 5 dollars for a week) is a question again, not before.
+LOG.md: day, finds, which of them he sent himself and the scan did not have; what it misses shows which place to add. NO PAID X SEARCHES: his word, 30 December, 09:47. Never propose them again.
