@@ -1,6 +1,6 @@
 # STAND - the yard at night
 
-30 December 2026, 17:25, hour 9.9 of 10. The time was used up. Everything asked for stands; the list of what is missing is at the end.
+30 December 2026, 17:38, the ten hours are used up. Everything asked for stands; the list of what is missing is at the end.
 
 ## What stands
 
@@ -54,7 +54,7 @@ the middle 225 s, 57 of 100 between one and a half and six minutes. Both togethe
 No single way above four of ten successes, both lots together: in at most 26, into the office key 37, window 35, force 21, open door 8; out at most 33. (In the second lot alone the key was 44.)
 Length: one in ten under 75 s, the middle 224 s, the longest 480 s; **56 of 100 runs lie between one and a half and six minutes** (the middle does, not every run).
 
-After being put out once, twice 38, 25 of 100 get away (60 nights each, last version). After winning two nights, with the tin in the lorry, 68 (60 nights, last version).
+After being put out once, twice 38, 25 of 100 get away (60 nights each, last version). After winning two nights, with the tin in the lorry, 50 (60 nights).
 Tricks, 40 nights each: three sure tricks of the third breaker, 60 nights each with perfect hands: coal, back window, drawer, out 80 (was 96); show yourself, over the low wall, in by the shed 67 (was 98); the same over the coal 12 (was 99). With clumsy hands the first wins 40, the second 28 of 100.
 There is no graphics card in the workshop, so 60 pictures a second are reckoned (180 strokes a picture at most), not seen.
 
@@ -74,10 +74,14 @@ There is no graphics card in the workshop, so 60 pictures a second are reckoned 
 
 ## What is still missing
 
-- **A fourth fresh critic.** The last mend was tried by programs only. Whether there is again a sure trick, nobody fresh has said.
-- **The van's roof is not mended.** Run from end to end up there and he climbs after you again and again: 355 times in 20 nights of four minutes, and in 14 of the 20 he never got one. It wins nothing (the tin is not up there), but he looks a fool.
-  To do: after a second failed climb he waits below, by the end you are nearer to (`*ontoVan` in `yard/sim/man.js`).
+- **A fourth fresh critic.** The last mends were tried by programs only. Whether there is again a sure trick, nobody fresh has said.
 - 60 pictures a second on a real machine, a real pad on the private page, and a real hand.
+
+## Mended in the last minutes (17:33)
+
+- The van's roof: run from end to end up there and he climbed after you without end (355 times in 20 nights of four minutes, and got 6 of 20). Now, the second time, he stays up till he has you or has you down: 19 times, and he gets 15 of 20.
+- The key can no longer be lifted off his belt through the office wall. The lorry's lock takes 7.5 s by force and is heard at 32 m.
+- After that once more: `odd.mjs` and `bare.mjs` all right, the 300 nights from 71000 the same to the last figure, the three tricks 80, 67, 12.
 
 ## Next, if somebody goes on
 
@@ -85,4 +89,4 @@ There is no graphics card in the workshop, so 60 pictures a second are reckoned 
 2. **A pad on the private page.** The page asks for a click before it hears keys. Whether the browser hands a pad through to it could not be tried here.
 3. **Length.** 55 of 100 runs last between one and a half and six minutes. The rest are shorter (caught early) or run on till it gets light. The lever is `MAN` in `yard/sim/man.js` and the first thirty seconds of his round.
 4. **What repeats.** After ten nights one has seen the nailed window, the bar, the belt and the lorry. Next idea with the best return: a second habit of his that changes from night to night (a lorry that comes in, somebody at the gate, a night of rain).
-5. **Small things left**: shutting a door while standing in its opening pushes one 30 cm through the leaf; the key can be lifted off his belt through the thin office wall; the nights with the tin in the lorry are too easy (68 of 100 get away: make the cab lock louder and longer, `cabLoud`, `cabQuick`, `cabSlow` in `game.js`); the back window is still the best way in
+5. **Small things left**: shutting a door while standing in its opening pushes one 30 cm through the leaf; the nights with the tin in the lorry were too easy (68 of 100 got away; with a longer and louder lock now 50; `cabLoud`, `cabQuick`, `cabSlow` in `game.js`); the back window is still the best way in

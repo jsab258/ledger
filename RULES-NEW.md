@@ -72,7 +72,7 @@ Metres at which a listening man hears a step: gravel 8.5 walking, 4.3 crouched, 
 - Standing in your way out costs him no breath. (He used to go blind and deaf there after six seconds.)
 - **He doubts.** Half way across the yard he stops, "Hang on. Did I shut that window?", and goes back. And he passes his office after every one or two other places. [said] Without this one could count how long he would be gone, and the critic did.
 - **What he finds open he shuts for good.** A back window found open or broken is boarded up there and then, with a hammer one can hear. Before, one broken window stayed a door for the whole night.
-- He climbs after you onto the van, also to its far side, and pulls you off the coal. Two places where he could see you and never get you were the worst the critics found.
+- He climbs after you onto the van, also to its far side, stays up there the second time till he has you or has you down, and pulls you off the coal. Two places where he could see you and never get you were the worst the critics found.
 - **Locked out of his own office he goes round to the back window** and looks in there, instead of hammering at the front till you have the drawer open.
 - Whoever stands in the lane he looks at for two seconds, calls, and goes on with his round. He never leaves the yard. Before, one could hold him there as long as one liked by standing still.
 - Before he looks over his shoulder his light goes a little to that side, half a second early. [said] "Three times he turned round just as I got to his belt."
@@ -82,7 +82,7 @@ Metres at which a listening man hears a step: gravel 8.5 walking, 4.3 crouched, 
 
 - Thrown out, you stand outside the gate and he says what he has mended: a lantern at your wall, boards on your window, the key on his belt. After one such night 38 in 100 get away, after two 25 (60 nights each).
 - Won, the next night begins near the way you came in, and there is a lantern on it. If you left over the broken wall he has boarded it up: one has to climb. [said] "He says it wants mending; let him."
-- After two won nights the tin is not in the office but in the lorry, under the seat, there is a chain on the little gate, and he stands in the dark near by with a cigarette. After two won nights 68 in 100 get away (60 nights).
+- After two won nights the tin is not in the office but in the lorry, under the seat, there is a chain on the little gate, and he stands in the dark near by with a cigarette. After two won nights 50 in 100 get away (60 nights).
 - **A night has an end.** After five and a half minutes it gets light, after eight the first lorry comes and the tin is still his. RULES.md says: no timer to beat. It is not one: nobody is hurried, but nobody can sit in the lane till the way is free either, which won for certain.
 - Over the wall with the tin it is not over at once: you hear him find the drawer. And you can ring his office from the box in the lane; it works twice.
 
