@@ -31,6 +31,8 @@ export const CHEEK = {
   *van() { this.vanHide = true; },
   /** seen, he lets the tin fall, waits till he is forgiven, and takes it again */
   *beg() { this.K = { ...this.K, drop: 1 }; },
+  /** rings him into his office from the box in the lane, then over the low wall while he is talking */
+  *ring() { const k = this.g.map.phone; yield* this.to(k.x, 18.4, { outside: true, near: 0.4, gait: 'run', max: 60 }); for (let t = 0; t < 2 && this.g.p.z > k.at[1] + 0.12; t += DT) { this.move(k.at[0], k.at[1], 'walk'); yield; } yield* this.use(['ring'], k.at, false, 4); for (let t = 0; t < 5 && !this.g.phone.calls; t += DT) yield; for (let t = 0; t < 2 && this.g.p.z < 18.1; t += DT) { this.move(k.x, 18.4, 'run'); yield; } this.K = { ...this.K, ways: { low: 1, gate: 0, tin: 0, shed: 0, coal: 0 } }; },
   /** opens every door there is on the way in, so that it is open on the way out */
   *doors() { const M = this.g.map; for (const [id, d] of [['shed', 'back'], ['tin', 'fence'], ['gate', 'wicket']]) { const w = M.ways[id]; yield* this.to(w.a[0], w.a[1], { outside: true, near: 0.5, gait: 'walk', max: 60 }); if (M.doors[d].a < 0.5) yield* this.use(['door'], w.a, true); } },
 };

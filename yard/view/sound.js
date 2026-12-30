@@ -5,7 +5,7 @@ import { roomAt, floorAt } from '../sim/map.js';
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v, FLOORS = ['gravel', 'setts', 'mud', 'water', 'coal', 'cinders', 'tin', 'boards', 'roof', 'lane'];
 const LOUD = { gravel: 0.8, setts: 0.75, mud: 0.6, water: 0.8, coal: 0.85, cinders: 0.75, tin: 1, boards: 0.8, roof: 0.95, lane: 0.6 };
 // what the game calls a sound -> which noise, how loud
-const KIND = { rattle: ['rattle', 0.5], tin: ['tindrop', 0.9], door: ['door', 0.8], sheet: ['sheet', 0.9], sash: ['sash', 0.6], glass: ['glass', 1], blow: ['blow', 1], crack: ['crack', 1.1], drawer: ['drawer', 0.7], handle: ['handle', 0.55], lock: ['lock', 0.5], key: ['key', 0.45], click: ['click', 0.5], tear: ['tear', 0.7], thud: ['thud', 0.8], roof: ['roof', 0.9], stone: ['stone', 0.8], creak: ['creak', 0.75], scuff: ['cinders', 1.1], lever: ['lever', 1.1], fuse: ['fuse', 1], cough: ['cough', 0.9] };
+const KIND = { rattle: ['rattle', 0.5], tin: ['tindrop', 0.9], door: ['door', 0.8], sheet: ['sheet', 0.9], sash: ['sash', 0.6], glass: ['glass', 1], blow: ['blow', 1], crack: ['crack', 1.1], drawer: ['drawer', 0.7], handle: ['handle', 0.55], lock: ['lock', 0.5], key: ['key', 0.45], click: ['click', 0.5], tear: ['tear', 0.7], thud: ['thud', 0.8], roof: ['roof', 0.9], stone: ['stone', 0.8], creak: ['creak', 0.75], scuff: ['cinders', 1.1], lever: ['lever', 1.1], fuse: ['fuse', 1], cough: ['cough', 0.9], phone: ['phonebell', 0.95], dial: ['dial', 0.55] };
 const MOODS = { calm: 0.55, uneasy: 0.85, hunt: 0.9, sees: 1.35 };
 
 export class Sound {
@@ -42,6 +42,7 @@ export class Sound {
     this.g = g; if (!this.C || !this.ready) return; const mine = e.by !== 'man';
     if (e.type === 'sound') {
       if (e.kind === 'step' || e.kind === 'kettle' || e.kind === 'wireless' || e.kind === 'whoosh') { if (e.kind === 'whoosh') this.play(this.one('throw'), e.x, e.z, { gain: 0.35 }); return; } let k = KIND[e.kind]; if (e.kind === 'coal') k = ['coal', 0.8]; if (!k) return; let [n, v] = k; const soft = e.vol === 'soft' || e.reach < 3.4;
+      if (e.kind === 'phone' && this.boxed(g)) this.play(this.one('burr'), g.map.phone.x, g.map.phone.z, { gain: 0.35, reach: 2, wet: 0 });
       if (soft && n === 'door') n = 'doorsoft'; if (soft && n === 'sheet') n = 'sheetsoft'; if (soft && n === 'drawer') n = 'drawersoft'; if (n === 'glass' && e.by === 'stone') n = 'lampsmash'; if (soft) v *= 0.45;
       if (e.kind === 'stone') { const f = FLOORS.includes(e.floor) ? e.floor : { metal: 'roof', wood: 'boards' }[e.floor]; if (f && f !== 'lane' && f !== 'setts') this.play(this.one(f), e.x, e.z, { gain: f === 'tin' || f === 'roof' ? 0.9 : 0.7, reach: 8, rate: 1.3 }); if (f !== 'tin' && f !== 'mud') this.play(this.one('stone'), e.x, e.z, { gain: 0.6, reach: 8 }); return; }
       this.play(this.one(n), e.x, e.z, { gain: v, reach: clamp(e.reach * 0.55, 3, 14), rate: 0.94 + Math.random() * 0.12 }); return;
@@ -54,9 +55,11 @@ export class Sound {
     this.g = g; if (!this.ready) return; const me = who === 'player', q = me ? g.p : g.man; if (me && (q.act && q.act.kind !== 'force' || q.held)) return; const f = me && q.y > 1.6 ? 'roof' : floorAt(g.map, q.x, q.z), v = Math.hypot(q.vx || 0, q.vz || 0); if (v < 0.15) return; const run = v > 3, low = me && q.crouch, g0 = LOUD[f] * (me ? (run ? 0.85 : low ? (q.mode === 'slow' ? 0.10 : 0.17) : q.mode === 'slow' ? 0.16 : 0.34) : run ? 1.25 : 0.72);
     this.play(this.one(f), q.x, q.z, { gain: g0, reach: me ? 6 : f === 'tin' ? 12 : run ? 9 : 6.5, rate: (me ? 1.06 : 0.92) * (0.94 + Math.random() * 0.12) * (run ? 1.05 : 1) }); if (me && q.tin && run) this.play(this.one('rattle'), q.x, q.z, { gain: 0.2 });
   }
+  boxed(g) { const q = g.map.phone; return Math.hypot(g.p.x - q.x, g.p.z - q.z) < 1.3; }
   hush() { if (this.humming) { this.stop(this.humming, 0.12); this.humming = null; this.humT = 9; } }
   async speak(e, g) {
     this.hush(); if (this.talking) this.stop(this.talking, 0.05); this.talking = null; const w = this.words?.[e.text], id = this.sayId = (this.sayId || 0) + 1; if (!w) return; let b = this.said.get(e.text); if (!b) { try { b = await this.C.decodeAudioData(this.pack.slice(w[0], w[0] + w[1])); } catch { return; } if (this.said.size > 60) this.said.delete(this.said.keys().next().value); this.said.set(e.text, b); } if (id !== this.sayId) return;
+    if (g.phone.state === 'talking' && this.boxed(g)) this.play(b, g.map.phone.x, g.map.phone.z, { gain: 0.5, reach: 2, wet: 0 });                        // his voice in the receiver
     this.talking = this.play(b, g.man.x, g.man.z, { who: g.man, gain: MOODS[e.mood] ?? 0.8, reach: e.mood === 'calm' ? 7 : e.mood === 'sees' ? 16 : 11, y: 1.6, rate: 0.985 + Math.random() * 0.03, wet: e.mood === 'sees' ? 1.4 : 1 });
   }
 

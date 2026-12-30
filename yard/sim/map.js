@@ -63,6 +63,8 @@ export function makeMap(seed = 1, o = {}) {
   S.push(B('timber', 30.6, 33.8, 11.4, 12.6, 1.1)); S.push(B('cable', 27.9, 29.3, 21.2, 22.4, 1.3)); S.push(B('skip', 31.4, 34.4, 24.6, 26.4, 1.45)); S.push(B('blocks', 8.6, 11.2, 14.6, 15.6, 0.95)); S.push(B('pipes', 34.6, 36.0, 13.6, 16.6, 1.0));
   S.push(B('cart', 1.2, 2.8, -1.35, -0.5, 0.9));                                                                       // outside, by the coal: a step up to the wall
   S.push(B('bin', 41.0, 41.9, 13.2, 14.1, 1.1)); S.push(B('bin', -4.4, -3.5, 12.0, 12.9, 1.1)); S.push(B('skipOut', 28, 31, 34.4, 35.8, 1.4));
+  // ---- the red telephone box in the lane: open to the south. From there one can ring his office -------------------------------------
+  const phone = { x: -4.34, z: 16.96, x0: -4.80, x1: -3.88, z0: 16.50, z1: 17.42, at: [-4.34, 17.12], bell: { x: 17.2, z: 6.45, y: 0.95 }, stand: [17.05, 7.42] }; { const q = phone, g = (x0, x1, z0, z1) => S.push(B('phonebox', x0, x1, z0, z1, 2.4, { see: false })); g(q.x0, q.x0 + 0.06, q.z0, q.z1); g(q.x1 - 0.06, q.x1, q.z0, q.z1); g(q.x0, q.x1, q.z0, q.z0 + 0.08); g(q.x0 - 0.05, q.x0, q.z1, q.z1 + 0.80); }
   // ---- floors: what the ground is made of -------------------------------------------------------------------------------------
   const puddles = [[15.0, 12.2, 1.25], [24.6, 11.9, 1.0], [9.2, 18.4, 1.5], [19.2, 28.2, 1.2], [31.2, 8.3, 1.1], [35.2, 10.6, 1.3], [5.2, 13.0, 1.25], [29.6, 17.0, 1.2], [13.6, 20.6, 1.0], [-2.4, 16.5, 1.1], [12, 33, 1.4], [42.6, 21, 1.2]];
   const sheet = { x0: 24.4, x1: 27.0, z0: 7.9, z1: 9.2 };                                                                // the sheet of tin that lies about, just where one would cut the corner
@@ -124,7 +126,7 @@ export function makeMap(seed = 1, o = {}) {
   const tea = { x: 20.4, z: 6.15, sit: [19.5, 6.6], face: 0.15, kettle: { x: 21.4, y: 0.9, z: 6.0 } };
   const starts = [{ x: -1.7, z: 21.9, yaw: Math.PI * 0.56 }, { x: 26.0, z: -2.5, yaw: Math.PI * 0.5 }, { x: 42.7, z: 18.4, yaw: -Math.PI }, { x: 28.6, z: 32.3, yaw: -Math.PI * 0.5 }], start = first ? starts[0] : R.pick(starts);          // another night, another corner: always near one way in, never far from a second
   for (const b of S) if (OVER.has(b.kind) && b.x0 > 0 && b.y0 < 0.1 && b.y1 <= 1.32) b.over = true;
-  return { seed, first, solids: S, puddles, sheet, coal, cinders, lamps, ways, doors, front, window: window_, drawers, tinIn, keyAt, key: { ...keys[keyAt], belt }, keys, spots, stations, hut, tea, lorry, van, start };
+  return { seed, first, solids: S, puddles, sheet, coal, cinders, lamps, ways, doors, front, window: window_, drawers, tinIn, keyAt, key: { ...keys[keyAt], belt }, keys, spots, stations, hut, tea, phone, lorry, van, start };
 }
 
 function spotsOf(l, v) {

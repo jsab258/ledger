@@ -9,5 +9,6 @@ all(L.puffed, 'puff'); all(L.lost, 'hunt'); all(L.lostRun, 'hunt'); all(L.give, 
 for (const n of ['that wall', 'that tin fence', 'that shed door', 'that coal', 'that gate', 'that van']) put(`There’s a light on ${n} now.`, 'grip'); put('And I’ve nailed that window.', 'grip'); put('And that door’s barred.', 'grip'); put('And the key stops on my belt.', 'grip');
 for (const k of ['lunge', 'lockedIn', 'frontBroken']) all(L[k], 'shout'); for (const k of ['about', 'idleAfter', 'doorAfter', 'dropped', 'keyInIt']) deep([L[k]].flat(), 'hunt'); all(L.wreck, 'ask'); for (const w of ['Had the tin away last night, somebody.', 'Twice now they’ve had that tin.', 'Every blessed night, that tin.', 'No wireless for me tonight.', 'And I’ll be stood in the dark somewhere. Think on.']) put(w, 'grip'); put('I’ll stand here a bit with the light out.', 'calm');
 deep(L.cut, 'hunt'); all(L.tinWalked, 'ask'); for (const k of ['after', 'after2', 'fooled']) all(L[k], 'shout');
+all(L.phone.who, 'ask'); all(L.phone.again, 'ask'); all(L.phone.breath, 'ask'); all(L.phone.box, 'hunt');
 deep(L, 'calm');                        // and whatever has been forgotten above
 console.log(JSON.stringify([...out].map(([text, mood]) => ({ text, mood }))));

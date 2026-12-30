@@ -34,7 +34,7 @@ export class Game {
     if (this.fix.nailed) this.map.window.nailed = true; if (this.fix.barred) this.map.doors.office.barred = true; if (this.fix.belt) this.map.key.belt = true;
     const s = o.at || (o.near && NEAR[o.near]) || this.map.start; if (o.near && !o.at) this.map.start = s;
     this.p = { x: s.x, z: s.z, y: 0, vx: 0, vz: 0, yaw: s.yaw ?? 0, crouch: false, lean: null, act: null, on: null, held: null, stones: HANDS.stones, tin: false, key: false, coat: true, loose: 1, still: 0, walked: 0, light: 0, lamp: 0, near: null, hold: 0, useWas: false, gone: 0, room: 'out', speed: 0, aim: null, breath: 0 };
-    this.tin = { where: 'drawer', drawer: this.map.tinIn, x: 0, z: 0 }; this.stones = []; this.wireless = { on: false, loud: false }; this.kettle = { state: 'cold', t: 0 }; this.officeLight = false;
+    this.tin = { where: 'drawer', drawer: this.map.tinIn, x: 0, z: 0 }; this.stones = []; this.wireless = { on: false, loud: false }; this.kettle = { state: 'cold', t: 0 }; this.phone = { state: 'idle', t: 0, n: 0, calls: 0 }; this.officeLight = false;
     { const r = rng(this.seed * 7907 + 5); r(); this.big = this.map.lamps.find(l => l.flood); this.heat = 0; this.fuseAt = 24 + 20 * r(); this.fuse = null; } this.seenEver = 0; this.stats = { seen: 0, lost: 0, caught: 0, loose: 0, near: 0, nearAt: [], hunts: 0, way: {}, sounds: 0, firstSeen: null, looksNear: 0 };
     this.man = o.noman ? null : new Watchman(this, o.man || {});
   }
@@ -54,7 +54,7 @@ export class Game {
   // ---- light ---------------------------------------------------------------------------------------------------------
   /** light at a place, 0..1, from the lamps alone (his torch comes on top, in man.js) */
   lamp(x, y, z) {
-    let l = 0.1; for (const a of this.map.lamps) { if (!a.on || a.broken) continue; const dx = x - a.x, dz = z - a.z, dy = y - a.y, d2 = dx * dx + dz * dz + dy * dy; if (d2 > a.r * a.r) continue; let f = a.i * (1 - d2 / (a.r * a.r)); if (a.flood) { const h = Math.hypot(dx, dz) || 1, w = Math.acos(clamp((dx * a.dir[0] + dz * a.dir[1]) / h, -1, 1)); f *= clamp((a.half - w) / 0.12, 0, 1) * clamp((h - 1.2) / 1.5, 0, 1); } if (f < 0.03) continue; const b = this.pl.blocked(a.x, a.y - 0.15, a.z, x, y, z); if (b) continue; l += f; }
+    let l = 0.1; { const k = this.map.phone, d2 = (x - k.x) ** 2 + (z - k.z) ** 2; if (d2 < 9) l += 0.75 * (1 - d2 / 9); } for (const a of this.map.lamps) { if (!a.on || a.broken) continue; const dx = x - a.x, dz = z - a.z, dy = y - a.y, d2 = dx * dx + dz * dz + dy * dy; if (d2 > a.r * a.r) continue; let f = a.i * (1 - d2 / (a.r * a.r)); if (a.flood) { const h = Math.hypot(dx, dz) || 1, w = Math.acos(clamp((dx * a.dir[0] + dz * a.dir[1]) / h, -1, 1)); f *= clamp((a.half - w) / 0.12, 0, 1) * clamp((h - 1.2) / 1.5, 0, 1); } if (f < 0.03) continue; const b = this.pl.blocked(a.x, a.y - 0.15, a.z, x, y, z); if (b) continue; l += f; }
     const r = roomAt(x, z); if (r === 'office') { if (this.officeLight && !this.fuse) l += z > 5.4 ? 0.65 : (x < 16.4 ? 0.35 : 0.14); else l *= 0.7; } else if (r === 'shed') l = Math.min(l, 0.75) * 0.8;
     return Math.min(1, l);
   }
@@ -113,6 +113,7 @@ export class Game {
     for (const a of m.lamps) if (Math.hypot(a.sw.x - p.x, a.sw.z - p.z) > 1.4 || !open(a.sw.x, a.sw.z, a.lantern ? 1.2 : 1.3)) continue; else if (a.flood) { if (!a.broken && !this.fuse) add(a.sw.x, a.sw.z, { do: 'lever', lamp: a, text: a.on ? 'throw the big light off' : 'throw the big light on' }, 1.3, 0.1); } else if (a.on && !a.broken) add(a.sw.x, a.sw.z, { do: 'lamp', lamp: a, text: a.lantern ? 'put out the lantern' : 'switch off the ' + a.name }, a.lantern ? 1.3 : 1.15, 0.15); else if (!a.broken && !a.on && (a.lantern || !this.fuse)) add(a.sw.x, a.sw.z, { do: 'lampOn', lamp: a, text: 'switch the lamp on' }, 0.7, 0.9);
     { const w = m.hut.wireless; add(w.at[0], w.at[1], { do: 'wireless', text: this.wireless.loud ? 'turn the wireless down' : 'turn the wireless up' }, 1.3); }
     { const k = m.tea.kettle; add(k.x - 0.6, k.z, { do: 'kettle', text: this.kettle.state === 'cold' ? 'put the kettle on' : 'take the kettle off' }, 1.0, 0.25); }
+    { const k = m.phone; if (this.phone.state === 'idle' && Math.abs(p.x - k.x) < 0.42 && p.z > k.z0) add(k.at[0], k.at[1], { do: 'ring', text: 'ring the office' }, 1.0, -0.3, true); }
     if (!this.fuse && p.room === 'office') add(21.4, 6.9, { do: 'fuse', text: 'pull the fuse' }, 1.0, 0.3);
     { const o = this.overWhat(); if (o) add(o.x, o.z, { do: 'over', text: 'over it', ...o }, 1.9, 1.1); }
     { const w = m.ways.low; if (Math.abs(p.z - w.z) < w.half + 0.55) add(w.x, clamp(p.z, w.z - w.half, w.z + w.half), { do: 'vault', way: w, text: 'over the wall' }, 1.3); }
@@ -124,7 +125,7 @@ export class Game {
   /** the places a hand could do something: for the small marks in the picture */
   usable() {
     const p = this.p, m = this.map, o = [], add = (x, y, z, id) => o.push({ x, y, z, id }); for (const d of Object.values(m.doors)) if (d.a < 0.5) { const e = d.hinge ? 0.16 : 0.84; if (d.axis === 'x') add(d.x + d.w * e, 1.0, d.z + (p.z > d.z ? 0.08 : -0.08), d.id); else add(d.x + (p.x > d.x ? 0.08 : -0.08), 1.0, d.z + d.w * 0.5, d.id); }
-    add(17.95, 1.25, p.z > 2.52 ? 2.72 : 2.34, 'window'); m.drawers.forEach((d, i) => { if (d.a < 0.99) add(d.x, i === 3 ? 0.95 : 0.6, d.z, 'drawer' + i); }); if (!m.key.taken && !m.key.belt) add(m.key.x, m.key.y, m.key.z, 'key'); for (const a of m.lamps) if (a.flood) { if (!a.broken) add(a.sw.x, 1.45, a.sw.wz, 'swflood'); } else if (a.on && !a.broken) add(a.sw.x, a.lantern ? 1.1 : 1.25, a.sw.wz ?? a.sw.z, 'sw' + a.id); { const w = m.hut.wireless; add(w.x, w.y + 0.15, w.z, 'wireless'); } { const k = m.tea.kettle; add(k.x, k.y + 0.1, k.z, 'kettle'); }
+    add(17.95, 1.25, p.z > 2.52 ? 2.72 : 2.34, 'window'); m.drawers.forEach((d, i) => { if (d.a < 0.99) add(d.x, i === 3 ? 0.95 : 0.6, d.z, 'drawer' + i); }); if (!m.key.taken && !m.key.belt) add(m.key.x, m.key.y, m.key.z, 'key'); for (const a of m.lamps) if (a.flood) { if (!a.broken) add(a.sw.x, 1.45, a.sw.wz, 'swflood'); } else if (a.on && !a.broken) add(a.sw.x, a.lantern ? 1.1 : 1.25, a.sw.wz ?? a.sw.z, 'sw' + a.id); { const w = m.hut.wireless; add(w.x, w.y + 0.15, w.z, 'wireless'); } { const k = m.tea.kettle; add(k.x, k.y + 0.1, k.z, 'kettle'); } if (p.x < 0 && this.phone.state === 'idle') add(m.phone.x, 1.35, m.phone.z0 + 0.25, 'phone');
     if (!this.fuse) add(21.68, 1.55, 6.9, 'fuse'); if (this.tin.where === 'ground') add(this.tin.x, 0.25, this.tin.z, 'tin'); add(m.ways.low.x, 1.15, clamp(p.z, 19.8, 22.2), 'low'); if (p.z < 0) add(2.0, 1.5, -0.4, 'coal'); else add(2.0, 2.3, 0.05, 'coal'); add(m.van.x0, 1.2, clamp(p.z, m.van.z0 + 0.6, m.van.z1 - 0.4), 'van'); if (p.stones < HANDS.stones) for (const q of STONES(m)) add(q[0], 0.12, q[1], 'stones'); return o;
   }
   /** something low right in front of him with room to land behind it */
@@ -155,6 +156,7 @@ export class Game {
       case 'lampOn': go('pick', 0.22, { high: true, end: () => { n.lamp.on = true; this.sound('click', p.x, p.z, 2.2); this.ev('lamp', { id: n.lamp.id, on: true }); } }); break;
       case 'wireless': go('pick', 0.3, { high: true, end: () => { const w = this.wireless; if (w.loud) { w.loud = false; w.by = null; } else { w.on = true; w.loud = true; w.by = 'player'; w.t = this.t; } this.ev('wireless', { ...w }); } }); break;
       case 'kettle': go('pick', 0.35, { high: true, end: () => { const k = this.kettle; if (k.state === 'cold') { k.state = 'heating'; k.t = 0; k.by = 'player'; this.sound('click', p.x, p.z, 2.5); } else { k.state = 'cold'; k.t = 0; } this.ev('kettle', { state: k.state }); } }); break;
+      case 'ring': face(m.phone.x, m.phone.z - 0.6); go('pick', 2.7, { high: true, ring: true, end: () => { const f = this.phone; if (f.state === 'idle') { f.state = 'ringing'; f.t = 0; f.n = 9; f.calls++; this.note('ring'); } } }); this.sound('dial', p.x, p.z, 2); break;
       case 'vault': { const s = p.x > n.way.x ? -1 : 1; go('vault', p.tin ? H.vaultTin : H.vault, { from: [p.x, p.z], to: [n.way.x + s * 0.85, clamp(p.z, n.way.z - n.way.half, n.way.z + n.way.half)], h: 1.15, top: 1.12, flow: p.speed > 3 ? 1 : 0, end: () => { this.sound('thud', p.x, p.z, 4.5); this.pass('low', s); } }); break; }
       case 'over': { const run = p.speed > 3, v = [p.vx, p.vz]; go('vault', (run ? 0.30 : 0.42) + n.len * (run ? 0.16 : 0.19) + (p.tin ? 0.28 : 0), { from: [p.x, p.z], to: n.to, h: n.top + 0.12, top: n.top, flow: run ? 1 : 0, long: n.len, end: () => { this.sound('thud', p.x, p.z, run ? 7 : 4.5); if (h0.run) { const l = Math.hypot(...v) || 1, k = Math.min(l, 4.2) / l; p.vx = v[0] * k; p.vz = v[1] * k; } } }); p.crouch = false; this.note('over', n.b.kind); this.stats.overs = (this.stats.overs || 0) + 1; break; }
       case 'climb': { const s = p.z > n.way.z ? -1 : 1, x = clamp(p.x, n.way.x - n.way.half + 0.1, n.way.x + n.way.half - 0.1); go('climb', (p.tin ? H.climbTin : H.climb) * (s < 0 ? 0.85 : 1.1), { from: [p.x, p.z], to: [x, s > 0 ? 0.55 : -1.9], h: WALL_H + 0.1, top: WALL_H, wall: [x, n.way.z], y0: p.y, end: () => { if (s > 0) this.sound('coal', p.x, p.z, p.crouch ? 8 : 12); else this.sound('thud', p.x, p.z, 5); this.pass('coal', s); } }); break; }
@@ -215,11 +217,12 @@ export class Game {
   // ---- things that go on by themselves -------------------------------------------------------------------------------------
   things(dt) {
     this.stonesStep(dt); const k = this.kettle; if (k.state === 'heating') { k.t += dt; if (k.t > (k.by === 'player' ? 16 : 24)) { k.state = 'boiling'; k.t = 0; this.ev('kettle', { state: 'boiling' }); } } else if (k.state === 'boiling') { k.t += dt; if ((k.n = (k.n || 0) + dt) > 0.5) { k.n = 0; this.sound('kettle', 21.4, 6.0, 40, { by: 'kettle' }); } }
+    { const f = this.phone; if (f.state === 'ringing') { f.t += dt; if ((f.n += dt) > 3) { f.n = 0; if (f.t > 34) { f.state = 'idle'; this.ev('phone', { state: 'stops' }); } else this.sound('phone', this.map.phone.bell.x, this.map.phone.bell.z, 40, { by: 'phone' }); } } }
     if (this.wireless.on && (this.wireless.n = (this.wireless.n || 0) + dt) > 1) { this.wireless.n = 0; if (this.wireless.loud) this.sound('wireless', 26.75, 27.7, 34, { by: 'wireless' }); }
     if (this.big.on && !this.big.broken) { this.heat += dt; if (this.heat > this.fuseAt) this.blow(); }
   }
   /** how much of a sound he loses to the noise around him */
-  mask(x, z) { let k = 1; const w = this.wireless, d = Math.hypot(x - 26.75, z - 27.7); if (w.on) k = Math.min(k, w.loud ? clamp(0.35 + d / 34, 0.35, 0.85) : clamp(0.6 + d / 14, 0.6, 1)); if (this.kettle.state === 'boiling') { const e = Math.hypot(x - 21.4, z - 6); k = Math.min(k, clamp(0.35 + e / 30, 0.35, 0.9)); } return k; }
+  mask(x, z) { let k = 1; const w = this.wireless, d = Math.hypot(x - 26.75, z - 27.7); if (w.on) k = Math.min(k, w.loud ? clamp(0.35 + d / 34, 0.35, 0.85) : clamp(0.6 + d / 14, 0.6, 1)); if (this.kettle.state === 'boiling') { const e = Math.hypot(x - 21.4, z - 6); k = Math.min(k, clamp(0.35 + e / 30, 0.35, 0.9)); } if (this.phone.state === 'ringing' && this.phone.n < 1.4) { const e = Math.hypot(x - 17.2, z - 6.45); k = Math.min(k, clamp(0.4 + e / 26, 0.4, 0.95)); } return k; }
 
   /** he looks within three metres of him and does not find him */
   nearMiss(dt) {
