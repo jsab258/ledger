@@ -509,6 +509,17 @@
    "q": "speed"
   },
   {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "The second speed run, with a comparison for you",
+   "what": "Our street in the rain twice on your screen: as it is, and with the street drawn smaller while Frank and whoever is near him stay sharp. You are not told which is which.",
+   "wait": "in the week after Sunday, 3 January",
+   "fit": "If you cannot tell them apart, the time saved goes into trees, light and more people.",
+   "q": "speed",
+   "news": "From your find of 30 December, the browser games of Dhruv Saroha."
+  },
+  {
    "where": "later",
    "state": "waiting",
    "steps": [],
@@ -863,17 +874,6 @@
    "wait": "through Saturday night",
    "q": "places",
    "start": "2027-01-02T23:00"
-  },
-  {
-   "where": "pc",
-   "state": "waiting",
-   "steps": [],
-   "name": "The second speed run, with a comparison for you",
-   "what": "Our street in the rain twice on your screen: as it is, and with the street drawn smaller while Frank and whoever is near him stay sharp. You are not told which is which.",
-   "wait": "in the week after Sunday, 3 January",
-   "fit": "If you cannot tell them apart, the time saved goes into trees, light and more people.",
-   "q": "places",
-   "news": "From your find of 30 December, the browser games of Dhruv Saroha."
   }
  ],
  "parts_total": 1040,
