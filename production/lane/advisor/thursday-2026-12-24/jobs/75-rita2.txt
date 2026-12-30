@@ -1,0 +1,17 @@
+model: claude-opus-5-6
+effort: high
+not before: 2026-12-30 16:00
+
+/goal Six large portraits of one woman, Rita, face number 4, that all show the same head and the same skin. Met only when (1) front, left and right three quarters, left and right side, and the front once more in flat light without shadows lie in out\ as PNG, her face at 0.1 millimetre a point or finer (some 2,400 points from chin to hairline); (2) by align.py every one lies within 1.5 mm of the head rita.npz, index 3; (3) laid onto the head, the six agree: the same spots, creases and folds at the same places, checked on twenty named places a pair, and no eye, ear, tooth or ring that is there in one and gone in the next; (4) SHEET.jpg shows all six at one size beside the approved picture of number 4: it is plainly the same woman, about 56, no younger and no older; (5) REPORT.md, ten lines: how, minutes a picture, what is still wrong, worst first. Or at 20:50 today, or at PRICE: 0.6 points: then the best six, and what does not agree. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, end. Nobody answers; you decide.
+
+WHY. A run on another account builds Rita as a real head from Thursday on. It reads her creases, spots, colour and shine off these pictures instead of inventing them. Two pictures that disagree are worse for it than one that is missing.
+
+START. Read block "rita2" in ..\SOLVED.md and ..\HOUSE-RULES.md first. Everything that was learned on 27 December lies on branch lane-2026-11 of github.com/jsab258/ledger, production/lane/advisor/rita-1/faces (README.md whole, then heads, draw6, enc, align, fin, tohead, PROMPTS.json, chosen).
+
+THE ORDER. 1. Until 19:40, on the processor only: draw the grey bases for all six from the same head, light and hair as in the approved picture; prepare every step so that the card only paints. 2. 19:45 to 20:45 the card is yours, by the owner's word: write "rita2 19:45 to 20:45, by the owner's word" as the last line of ..\WINDOW.txt at 19:40, and "free" after it. Start his ComfyUI the way job faces2 did, one picture at the size that is known to work, look, then the rest. 3. Paint the front first and lay it onto the head; the next side begins from what the earlier ones have already painted there, so that a spot stays where it is; only what no picture has shown yet is painted freely. 4. Make them large in overlapping pieces with a weak pass, never by plain stretching; no seam. 5. After 20:45 no card: checks, sheet, report.
+
+THIS IS AN INVENTED WOMAN. Her face came by chance out of a model of heads. Name no real person in any word you give the picture model, use no photograph of one, and if she comes to look like somebody known, say so and do not deliver that picture. Dressed, collar and cardigan as in the approved picture.
+
+THIS PC. The setup is the owner's own: change no setting, no model, no file of his. Your pictures leave his input and output folders again, only yours, by name. Close ComfyUI by its number at 20:50 if you started it; if it already runs, he is using it: then do not touch it, write that down and end. 3 GB on C:.
+
+HOUSE. One helper at most. npm and pip packages in your own folder, nothing paid, no accounts, no installs. Stop only your own programs, by number; delete only what you made, never through a link. Never open a folder named keys. Change nobody else's folder. Push nothing.

@@ -833,3 +833,13 @@ Blueprint: 8.1.1, 8.11.1, in lane-2026-11, production/lane/blueprint.
 6. His four pictures of 22 December are the look he wants (mood, colour): hold C against them too, and say where a photograph and they disagree.
 7. The pictures go onto his one page of pictures; the advisor puts them there.
 Blueprint: 4.7, 5.3.3, in lane-2026-11, production/lane/blueprint.
+
+## rita2 (job 75, 30 December, 16:00)
+
+1. The owner's word, 30 December, 09:23: "sure", to using his own picture setup (ComfyUI, RealVisXL) from 19:45 to 20:45 today. From 21:00 the PC is his: be out by 20:50.
+2. His choice of 27 December: number 4, "square face, wide jaw, thin lips" (rita.npz, index 3). Plain hair going grey, not the perm; wedding ring, good wool coat or cardigan (casting sheet, REGULARS.md).
+3. What hangs on his card (RX 6700): ComfyUI's own encoder (use enc.py on the processor) and the size 896 x 1152. What works: 1024 x 1024, 1344 x 768, 768 x 1344, decoded in tiles (VAEDecodeTiled). 55 seconds a picture at 40 steps, strength .54.
+4. Age is touchy: "56" paints 65, "52" paints 45; "57, well kept, alert" came out at about 60. Without grain in the base the model answers with a drawing; with a small face it puts its own standard face over the head: large faces only.
+5. The older portraits: about .3 mm a point: enough for folds, not for lines. That is the gap you close.
+6. The flat light one is there so that colour can be read without shadows. Shadows in the others are welcome, they show how deep a fold is; note where each lamp stands.
+Blueprint: 5.1.1, in lane-2026-11, production/lane/blueprint.
