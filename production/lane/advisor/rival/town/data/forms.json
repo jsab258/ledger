@@ -219,7 +219,7 @@
  },
  "unowed": {"back_of_lorry": "{0} has a crate of transistor radios under a blanket in the yard, ten pounds each, and nobody is to ask where they were last week."},
  "later": {"S02": {"card": "S03", "flag": "envelope", "t": "the envelope that has to be handed over at the landing,"}},
- "beside": {
+ "beside": {"S10": "To take it over would be more than the cabs: the doors that pay by the week, the rank and the landing, as Mickey had them.", 
   "ASK2": "It has to be carried there tonight.",
   "ASK3": "{0} wants it carried to the landing tonight.",
   "ASK4b": "It is for the landing again, tonight.",
@@ -227,7 +227,7 @@
   "S05": "{0} wants to know who is to go round with it.",
   "S06": "The car is {0}'s, and was put there to see what Frank does about it.",
   "S07": "One of the cups is for Frank. {0} would like it if somebody came on Thursdays again.",
-  "S11": "{0} would let Frank have it.",
+  "S11": "{0} would let Frank have it. Whoever has the landing by night knows what comes ashore there; the dock firm and the police would both look his way.",
   "S12b": "They would both like to be left to it.",
   "F2": "They have not seen Frank, and do not want to be seen.",
   "S15": "The Widow wants the ferry fares for herself: no cab of Frank's is to get in.",

@@ -258,3 +258,23 @@ errands are led in lightly; the till is said to fill in the course of the day; t
 *Mended after this:* he only sets out for somebody who will still be there when he comes, and whoever looks as if he had something to say has it (of such visits, over 16 weeks by lot, 9 in 100 came
 to nothing before, 2 now); on Friday what he has on him counts for the wages; the damage is called a cost; the goods keep for two days.
 
+
+## Player 11 (seed 8112, 30 December, 164 answers)
+
+1. *Could you say each time who wants what and what it may cost?* **Yes: 0 of 164 unclear**, and every answer has a real note. "Some of those were thin": a promise over the radio that "may cost more"; "take it over"
+   from the old firm's man, and "he is taking it over, all of it", where he did not know what that would mean in practice; the third envelope, and who is at the other end of it.
+2. *The next week?* **"Yes, with reservations."** The bench sits the next morning, Gordon's bailiffs come the same day, Ron and Alf are still unpaid, and somebody is learning to drive in the yard. "I want to see how
+   the hearing goes, after lining up two people to speak for me and asking Ada to stay at home."
+3. *A choice that changed what came later?* **Yes, three.** The envelope carried on Wednesday 19:30: the arrest on Thursday 11:28 and the charge with Ada Vane's name under it, "the strongest one, and it changed how I
+   played the rest of the week". Julie's nine pounds struck out on Tuesday 14:55: on Wednesday the women at the launderette talk about it. The third envelope refused on Friday 19:30: a trap by Danny Cammack on Saturday.
+   *In the record:* all three go back to the choice that is named.
+4. *Dull or senseless:* he ate, "half an hour", with an hour to keep at 10:30, and had missed it; the police kept his crowbar on Thursday morning, and that night "Frank has what he needs with him"; half an hour for a
+   jacket at £45 with £42.50 in his pocket, and not a word about it; Alf and Ron wait for £134 each, and there was no way to pay them; the police announced for Friday 10:34, listed twice, and then nothing; a walk to
+   Danny that came to nothing without a word; "that comes of" pointing at the wrong choice; a beaten man who talks about the weather. The same crimes on the list again and again; driving as the answer to everything;
+   small favours whose answer is nearly always obvious; "money stopped mattering after I sold the tools on Friday, so the rent lost its bite".
+5. *Remembers best:* **Ada Vane**: three drafts for four lines about her parking ticket, two cups on the table because Mickey used to come on Thursdays, and then her name under the charge, "because she sees everything
+   from her window"; the man who walked off from the mission in two left shoes; Grace putting the key to her back door on the table.
+
+*Mended after this:* a meal is only offered when it fits between now and the hour, and says how long it takes with the way; what he breaks off to keep his word is said; what he cannot pay for from his pocket he fetches
+out of the tin first, and the page says so; whoever waits for a share can be gone to, and comes himself after a day and a half; a crowbar that lies at the station is missing from the job; a police visit that comes to
+nothing is said, and listed once; "that comes of" names the later of two choices; whoever was hurt lately speaks of it; a look that has been passed over four times, and a crime that has been let be, stay away longer.
