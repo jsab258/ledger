@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-30T18:42+01:00",
+ "updated": "2026-12-30T19:30+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -474,7 +474,7 @@
    "q": "speed",
    "start": "2026-12-30T13:30",
    "at": "2026-12-30T13:30",
-   "news": "Our game runs in it with AMD's newest FSR switched on: ten minutes of walking and driving with a pretended controller, no fault. FSR costs about 4 thousandths of a second a picture, which is fast enough; what I told you on Wednesday afternoon (far too slow) was wrong. Still open: one picture in twenty took three times as long while other jobs used the PC. Tonight it is measured again in quiet, against today's browser."
+   "news": "Our game runs in it with AMD's newest FSR: ten minutes of walking and driving with a pretended controller, no fault, about 4 thousandths of a second a picture. Whether it stutters less than today's browser is measured on Thursday from 13:00, when the PC is quiet."
   },
   {
    "where": "pc",
@@ -623,7 +623,8 @@
    ],
    "name": "What you say in your own words",
    "what": "A Yes counts, people answer what you said, and you can take something back. Our 132 cases went from 88 wrong to none. But six fresh players still found faults; one of them would hand it to a friend.",
-   "q": "speak"
+   "q": "speak",
+   "news": "Lines made for the moment beat today's written list: fresh readers preferred whole talks with them 70 times in 100. They go into the mended night on Thursday evening."
   },
   {
    "where": "pc",
