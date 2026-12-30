@@ -8,7 +8,7 @@ import { dress } from './jumper.js';
 const V3 = THREE.Vector3, M4 = THREE.Matrix4, half = a => { const q = new Uint16Array(a.length); for (let i = 0; i < a.length; i++) q[i] = THREE.DataUtils.toHalfFloat(a[i]); return q; };
 export class Man {
   constructor(renderer, opt = {}) {
-    this.r = renderer; renderer.autoClear = false; renderer.info.autoReset = false; this.o = { sheet: 1024, shadow: 2048, samples: 4, ...opt }; this.w = {}; this.n = 0; this.meshes = []; this.casters = [];
+    this.r = renderer; renderer.autoClear = false; renderer.info.autoReset = false; this.o = { sheet: 1024, shadow: 2048, samples: 4, ...opt }; this.w = {}; this.n = 0; this.meshes = []; this.casters = []; this.fine = this.o.samples === 4 && !!renderer.getContext().getExtension('OES_sample_variables');
     this.head = new M4(); this.gaze = [new V3(0, 0, 1), new V3(0, 0, 1)]; this.debug = 0;
     const u = v => ({ value: v }); const v3s = n => Array.from({ length: n }, () => new V3());
     this.U = { uTurn: u(new THREE.Vector4(0, 1, 0, 0)), uShut: u(new THREE.Vector2()), tPos: u(null), tNrm: u(null), tTan: u(null), tRest: u(null), uSeed: u(new THREE.Vector4()), uLh: u(v3s(9)), uLb: u(v3s(9)), uEnv: u(null), uEnvK: u(new THREE.Vector4(0, 1, 0, 0)), uKeyC: u(new THREE.Vector4()), uKeyP: u(new V3()), uKeyD: u(new V3()), uKeyX: u(new V3()), uKeyY: u(new V3()), uShM: u(new M4()), uShK: u(new THREE.Vector4(1 / 2048, .01, .5, 0)), tSh: u(null), tHz: u(null), tHo: u(null), uVP: u(new M4()), uEye: u(new V3()), uHead: u(this.head), uEyeC: u(v3s(2)), uGaze: u(this.gaze), uBall: u(new THREE.Vector4()), uDbg: u(new THREE.Vector4()), uBounce: u(new V3(.62, .36, .28)), uSk: u(new THREE.Vector4(1, 1, 0, 0)), uRes: u(new THREE.Vector2()) };

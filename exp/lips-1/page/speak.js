@@ -6,33 +6,54 @@ const VOWEL = new Set('AA AE AH AO AW AY EH ER EY IH IY OW OY UH UW'.split(' '))
 // (how far lips open and narrow on each sound is taken from films of some twenty men talking, films/table)
 // what each sound asks of the mouth: [where in the sound 0..1, shapes], how strongly it insists, how far it reaches into its neighbours (s)
 const V = (a, s = 1, r = .045) => ({ a, s, r }), SOUND = {
-  AA: V([[.5, { AA: .44, EH: .12 }]], 1.15, .050), AE: V([[.5, { EH: .56, AA: .15, EE: .06, UL: .12 }]], 1.15, .048), AH: V([[.5, { EH: .34, AA: .12 }]], .8, .042), AO: V([[.5, { OH: .26, OO: .12, AA: .07, UL: -.18 }]], 1.15, .050), EH: V([[.5, { EH: .54, EE: .04 }]], 1, .042), ER: V([[.5, { EH: .14, RR: .34, UL: -.12 }]], 1, .046), IH: V([[.5, { EE: .18, EH: .30 }]], .8, .042), IY: V([[.5, { EE: .34, EH: .32 }]], 1, .046), UH: V([[.5, { OO: .16, EH: .32 }]], .9, .046), UW: V([[.5, { OO: .34, EH: .14, UL: -.14 }]], 1.3, .055),
-  AY: V([[.3, { AA: .44, EH: .18 }], [.88, { EE: .28, EH: .26 }]], 1.1, .046), AW: V([[.3, { AA: .40, EH: .22 }], [.88, { OO: .26, OH: .10 }]], 1.1, .048), EY: V([[.25, { EH: .52, EE: .06, UL: .10 }], [.85, { EE: .30, EH: .32 }]], 1, .042), OW: V([[.25, { OH: .22, EH: .16 }], [.85, { OO: .32, EH: .09, UL: -.22 }]], 1.1, .050), OY: V([[.25, { OH: .40 }], [.88, { EE: .28, EH: .18 }]], 1.1, .048),
-  W: V([[.4, { OO: .39, EH: .17, UL: -.70 }]], 2.4, .052), R: V([[.5, { RR: .42, EH: .08, UL: -.20 }]], 1.1, .046), Y: V([[.5, { EE: .18, EH: .26, RR: .05 }]], .9, .042), L: V([[.5, { EH: .36 }]], .55, .038), HH: V([[.6, { EH: .40 }]], .15, .038),
+  AA: V([[.5, { AA: .44, EH: .12 }]], 1.15, .050), AE: V([[.5, { EH: .56, AA: .15, EE: .06, UL: .12 }]], 1.15, .048), AH: V([[.5, { EH: .34, AA: .12 }]], .8, .042), AO: V([[.5, { OH: .42, OO: .30, AA: .04 }]], 1.2, .050), EH: V([[.5, { EH: .54, EE: .04 }]], 1, .042), ER: V([[.5, { EH: .15, RR: .38, UL: -.10 }]], 1, .046), IH: V([[.5, { EE: .18, EH: .30 }]], .8, .042), IY: V([[.5, { EE: .34, EH: .32 }]], 1, .046), UH: V([[.5, { OO: .36, EH: .24 }]], .9, .046), UW: V([[.5, { OO: .78, EH: .11 }]], 1.6, .055),
+  AY: V([[.3, { AA: .44, EH: .18 }], [.88, { EE: .28, EH: .26 }]], 1.1, .046), AW: V([[.3, { AA: .40, EH: .22 }], [.88, { OO: .54, OH: .14 }]], 1.1, .048), EY: V([[.25, { EH: .52, EE: .06, UL: .10 }], [.85, { EE: .30, EH: .32 }]], 1, .042), OW: V([[.25, { OH: .38, OO: .24, EH: .05 }], [.85, { OO: .66, EH: .10 }]], 1.2, .050), OY: V([[.25, { OH: .42, OO: .26 }], [.88, { EE: .28, EH: .18 }]], 1.1, .048),
+  W: V([[.45, { OO: .86, UL: -.35 }]], 2.4, .054), R: V([[.5, { RR: .50, EH: .06, UL: -.20 }]], 1.2, .046), Y: V([[.5, { EE: .18, EH: .26, RR: .05 }]], .9, .042), L: V([[.5, { EH: .36 }]], .55, .038), HH: V([[.6, { EH: .40 }]], .15, .038),
   T: V([[.5, { SS: .50, EH: .24 }]], .6, .033), D: V([[.5, { SS: .44, EH: .24 }]], .6, .033), N: V([[.5, { SS: .30, EH: .32 }]], .55, .038), K: V([[.5, { EH: .46 }]], .35, .038), G: V([[.5, { EH: .46 }]], .35, .038), NG: V([[.5, { EH: .44 }]], .4, .038),
   S: V([[.5, { SS: .92, EH: .06, UL: .14 }]], 1.5, .038), Z: V([[.5, { SS: .84, EH: .04, UL: .12 }]], 1.4, .038), SH: V([[.5, { SH: .44, SS: .16, EH: .08 }]], 1.7, .046), CH: V([[.5, { SH: .42, SS: .16, EH: .08 }]], 1.6, .046), JH: V([[.5, { SH: .38, SS: .18, EH: .10 }]], 1.6, .046), ZH: V([[.5, { SH: .42, SS: .16, EH: .08 }]], 1.6, .046), TH: V([[.5, { TH: .58 }]], 1.5, .038), DH: V([[.5, { TH: .50 }]], 1.1, .033),
   M: V([[.5, { EH: .14 }]], .5, .03), B: V([[.5, { EH: .16 }]], .5, .03), P: V([[.5, { EH: .16 }]], .5, .03), F: V([[.5, { FV: .12 }]], .6, .03), V: V([[.5, { FV: .12 }]], .5, .03), SIL: V([[.5, {}]], 1.4, .05) };
 // how high the front of the tongue stands over the edge of the lower teeth (mm): low for the open vowels, up for ee and s; it is set for every sound, whatever moves the jaw
 const HIGH = { AA: -4.0, AE: -3.2, AH: -2.2, AO: -3.6, AW: -3.2, AY: -2.6, EH: -2.0, ER: -.6, EY: -1.0, IH: -.6, IY: .4, OW: -2.2, OY: -1.8, UH: -.9, UW: -.4, W: -.6, R: -.2, Y: .4, L: -1.0, HH: -2.0, T: -.2, D: -.2, N: -.2, K: -2.4, G: -2.4, NG: -2.4, S: .1, Z: .1, SH: .3, ZH: .3, CH: .3, JH: .3, TH: .3, DH: .3, SIL: -1.0 };
-const LIPS = { M: 1, B: .62, P: .55 }, BITE = { F: .94, V: .80 }, TIP = { T: .60, D: .66, N: .95, L: .95 }, BACK = { K: .7, G: .7, NG: .95 };
+const LIPS = { M: 1, B: .62, P: .55 }, BITE = { F: .94, V: .80 }, TIP = { T: .60, D: .66, N: .95, L: .95 }, BACK = { K: .7, G: .7, NG: .95 }, NEAR = { W: .9, R: 1.9 };
 // one bump: rises before a, full from a to b, falls after; r0, r1 how long it takes
 const bump = (t, a, b, r0, r1) => t < a ? ease((t - a + r0) / r0) : t <= b ? 1 : 1 - ease((t - b) / r1);
+// ---- where the voice opens up. A listener puts the end of a W, R, Y or L in the middle of the glide; the lips part 30 to 90 ms sooner, while the voice opens up. So this step is moved to the steepest rise of the loudness, as far as it has been heard; not yet heard, it is taken a little earlier by habit. (films/tune.py did the same for the filmed men.) top: how loud, every 5 ms
+const GLIDE = new Set(['W', 'R', 'Y', 'L']);
+export function tune(line, top, live = false) {
+  if (!top?.length) return line; const L = line.map(q => [...q]), n = top.length, at = k => Math.exp(top[Math.min(Math.max(k, 0), n - 1)]), s = k => Math.log((at(k - 1) + at(k) + at(k + 1)) / 3 + 1e-12);
+  for (let i = 1; i < L.length; i++) {
+    const a = L[i - 1], b = L[i], lip = a[0] in LIPS || a[0] in BITE; if (!GLIDE.has(a[0]) && !lip || !VOWEL.has(b[0])) continue; const lo = Math.max(a[1] + .3 * (a[2] - a[1]), b[1] - (lip ? .026 : .10)), hi = Math.min(b[1] + .5 * (b[2] - b[1]), b[1] + (lip ? .012 : .04)); let best = 1.2, t = null;
+    for (let k = Math.max(2, Math.ceil(lo / .005 - .5)); k <= Math.min(n - 3, Math.floor(hi / .005 - .5)); k++) { const v = s(k + 2) - s(k - 2); if (v > best) { best = v; t = (k + .5) * .005; } }
+    if (t === null && live && !lip && b[1] > n * .005) t = Math.max(b[1] - .027, a[1] + .02); if (t !== null) a[2] = b[1] = t;
+  }
+  return L;
+}
+// tongue sounds ask nothing of the lips: between round sounds the lips stay round (men: as narrow on the T of 'who told' as on its vowels)
+const ROUND = { UW: 1, W: 1, OW: .8, AO: .55, UH: .5, OY: .5, AW: .3, R: .45, ER: .45, SH: .5, CH: .5, JH: .4, ZH: .5 }, CLEAR = { T: 1, D: 1, N: 1, L: 1, K: 1, G: 1, NG: 1, HH: 1, TH: .6, DH: .7, S: .6, Z: .6 };
+function rounded(line, k) { const side = d => { let j = k + d, gone = 0; while (line[j] && (CLEAR[line[j][0]] || line[j][0] === 'SIL') && gone < .16) { gone += line[j][2] - line[j][1]; j += d; } const q = line[j]; return q && gone < .20 ? (q[0] === 'OW' && d > 0 ? .78 : q[0] === 'AW' && d > 0 ? 0 : ROUND[q[0]] || 0) * (1 - gone * 2.5) : 0; }, a = side(-1), b = side(1); return Math.max(.45 * a, .50 * b, .92 * Math.sqrt(a * b)); }
 // ---- the line turned into events
 export function plan(line, snd, o = {}) {
   const soft = [], hard = []; line.forEach(([p, a, b, i, h], k) => {
-    if (b <= a) return; const S = SOUND[p] ?? SOUND.AH, stress = i >= 0 && VOWEL.has(p) ? snd[i]?.s : null, d = b - a, big = VOWEL.has(p) ? (stress ? 1.26 : .82) : 1, long = VOWEL.has(p) ? clamp(.80 + 1.9 * (d - .06), .78, 1.12) : 1; const n = S.a.length;
-    S.a.forEach(([f, sh], q) => { const c = a + f * d, hw = p === 'SIL' ? d / 2 : n > 1 ? d * .22 : d * .5; soft.push({ c: p === 'SIL' ? (a + b) / 2 : c, h: hw, r: S.r, s: S.s * (n > 1 ? .95 : 1), w: sh, k: big * long, v: VOWEL.has(p), sil: p === 'SIL', y: HIGH[p] ?? 0 }); });
-    const prev = line[k - 1], next = line[k + 1], len = q => q ? q[2] - q[1] : 0;
+    if (b <= a) return; const S = SOUND[p] ?? SOUND.AH, stress = i >= 0 && VOWEL.has(p) ? snd[i]?.s : null, d = b - a, big = VOWEL.has(p) ? (stress ? 1.26 : .82) : 1, tail = line[k + 1] && (line[k + 1][0] === 'L' || line[k + 1][0] === 'R') && line[k + 1][3] === i ? .6 * (line[k + 1][2] - line[k + 1][1]) : 0, long = VOWEL.has(p) ? clamp(.80 + 1.9 * (d + tail - .06), .78, 1.12) : 1, fresh = VOWEL.has(p) && line[k - 1] && (line[k - 1][0] === 'SIL' || (line[k - 1][0] === 'HH' && line[k - 2]?.[0] === 'SIL')); const n = S.a.length, ro = CLEAR[p] ? CLEAR[p] * rounded(line, k) : 0;
+    S.a.forEach(([f, sh], q) => { const c = a + f * d, hw = p === 'SIL' ? d / 2 : n > 1 ? d * .22 : d * .5; soft.push({ c: p === 'SIL' ? (a + b) / 2 : c, h: hw, r: S.r * (fresh ? 1.45 : 1), s: S.s * (n > 1 ? .95 : 1) * (1 + 1.4 * ro), w: ro > .02 ? { ...Object.fromEntries(Object.entries(sh).map(([n, v]) => [n, v * (1 - .35 * ro)])), OO: (sh.OO || 0) + .64 * ro, UL: (sh.UL || 0) - .05 * ro } : sh, k: big * long, v: VOWEL.has(p), sil: p === 'SIL', y: HIGH[p] ?? 0 }); });
+    const prev = line[k - 1], next = line[k + 1], len = q => q ? q[2] - q[1] : 0, lippy = q => q && (q[0] in LIPS || q[0] in BITE);
+    // a held vowel does not stand still: past its first third the mouth slowly sinks together
+    if (VOWEL.has(p) && d > .10) hard.push({ n: 'sag', a: b, b: b, r0: d * .72, r1: .070, k: Math.min(.32, (d - .10) * 2.4) });
     // lips shut: the closing falls in the end of the sound before, the parting right after the held part; two lip sounds in a row are one closure
-    if (p in LIPS) { const again = next && next[0] in LIPS, bit = prev && prev[0] in BITE; hard.push({ n: 'shut', a: a + (bit ? Math.min(.014, d * .4) : -.004), b: again ? b : Math.max(a + d * LIPS[p] + (p === 'M' ? -.004 : 0), a + (bit ? .030 : .022)), r0: prev && prev[0] === 'SIL' ? .11 : bit ? .034 : clamp(prev ? len(prev) * .62 : .08, .055, .085), r1: .075, k: 1, t: p === 'M' ? -.55 : -1.0 }); }
+    if (p in LIPS) { const again = next && next[0] in LIPS, bit = prev && prev[0] in BITE; hard.push({ n: 'shut', a: a + (bit ? Math.min(.014, d * .4) : -.004), b: again ? b : Math.max(a + d * LIPS[p] + (p === 'M' ? -.004 : 0), a + (bit ? .030 : .022)), r0: prev && prev[0] === 'SIL' ? .11 : bit ? .034 : prev && len(prev) < .085 && lippy(line[k - 2]) ? .036 : clamp(prev ? len(prev) * .62 : .08, .055, .085), r1: next && VOWEL.has(next[0]) && len(next) < .08 ? .055 : .070, k: 1, t: p === 'M' ? -.55 : -1.0 }); }
     // teeth on the lower lip; if a lip sound follows at once he lets go sooner
-    if (p in BITE) { const lip = next && next[0] in LIPS; hard.push({ n: 'bite', a: a + (lip ? -.012 : .006), b: lip ? b - .010 : a + d * (p === 'F' ? .86 : .78), r0: line[k - 2] && line[k - 2][0] in BITE && len(prev) < .09 ? .034 : .062, r1: lip ? .034 : line[k + 2] && line[k + 2][0] in BITE && len(next) < .09 ? .036 : .062, k: BITE[p] }); }
+    if (p in BITE) { const lip = next && next[0] in LIPS; hard.push({ n: 'bite', a: a + (lip ? -.012 : .006), b: lip ? b - .010 : a + d * (next && len(next) < .085 && lippy(line[k + 2]) ? .60 : p === 'F' ? .86 : .78), r0: line[k - 2] && line[k - 2][0] in BITE && len(prev) < .09 ? .034 : .062, r1: lip ? .034 : line[k + 2] && lippy(line[k + 2]) && len(next) < .09 ? .036 : .062, k: BITE[p] }); }
+    // W and R before a vowel: the lips come so near that they almost touch, and part as the voice opens up (men: 1 mm on W, 2 on R)
+    if (p in NEAR && next && VOWEL.has(next[0])) hard.push({ n: 'near', a: Math.min(Math.max(a + .012, b - .085), b - .022), b: b - .018, r0: prev && prev[0] === 'SIL' ? .13 : clamp(len(prev) * .8, .045, .095), r1: .078, k: .95, t: NEAR[p] });
+    // the small round hole of 'who', 'you', 'told': the lips draw together in the middle of oo and towards the end of oh
+    if (p === 'UW') hard.push({ n: 'near', a: a + d * .30, b: a + d * .72, r0: .070, r1: .075, k: .80, t: 2.4 });
+    if (p === 'OW') hard.push({ n: 'near', a: a + d * .86, b: b + .004, r0: Math.max(.055, d * .55), r1: .070, k: .72, t: 3.0 });
     if (p in TIP) hard.push({ n: 'tip', a: a + .008, b: a + d * TIP[p] - .004, r0: .080, r1: p === 'L' ? .085 : .072, k: 1 });
     if (p in BACK) hard.push({ n: 'back', a: a + .008, b: a + d * BACK[p], r0: .070, r1: .070, k: 1 });
-    if (p === 'SIL' && (d > .15 || !line[k + 1] || !line[k - 1])) { const last = !line[k + 1], first = !line[k - 1]; hard.push({ n: 'rest', a: first ? a - 9 : a + Math.min(.155, d * .55), b: last ? b + 9 : b - .038, r0: .150, r1: .070, k: 1 }); }
+    if (p === 'SIL' && (d > .15 || !line[k + 1] || !line[k - 1])) { const last = !line[k + 1], first = !line[k - 1]; hard.push({ n: 'rest', a: first ? a - 9 : a + Math.min(.155, d * .55), b: last ? b + 9 : b - Math.min(.060, .038 + .12 * Math.max(0, d - .15)), r0: .150, r1: d < .2 || last ? .070 : clamp(.055 + .55 * (len(next) + (VOWEL.has(next[0]) ? 0 : len(line[k + 2]))), .085, .165), k: 1 }); }
   });
   // before the first sound and after the last his mouth is shut, whether or not the line itself holds any silence there
-  if (line.length && line[0][0] !== 'SIL') hard.push({ n: 'rest', a: -9, b: line[0][1] - .038, r0: .15, r1: .07, k: 1 }); if (line.length && line[line.length - 1][0] !== 'SIL' && o.over !== false) hard.push({ n: 'rest', a: line[line.length - 1][2] + .12, b: 1e9, r0: .15, r1: .07, k: 1 });
+  if (line.length && line[0][0] !== 'SIL') hard.push({ n: 'rest', a: -9, b: line[0][1] - .060, r0: .15, r1: .12, k: 1 }); if (line.length && line[line.length - 1][0] !== 'SIL' && o.over !== false) hard.push({ n: 'rest', a: line[line.length - 1][2] + .12, b: 1e9, r0: .15, r1: .07, k: 1 });
   return { soft, hard, end: line.length ? line[line.length - 1][2] : 0 };
 }
 // ---- the shapes at one moment, from the events. loud: 0..1
@@ -45,22 +66,28 @@ function lipup(out, bite, m) { if (!m.B?.press || bite < .001) return; let up = 
 // the tongue is laid where the sound wants it, whatever the jaw and the other movements did to it. out: what the mouth does; hi: wanted height (mm)
 function tongue(out, hi, h, m) { if (!m.O?.TL) { return out; } let over = m.over0, drop = 0; for (const n in out) if (n !== 'TT' && n !== 'KK' && n !== 'TL') over += (m.O[n] ?? 0) * out[n]; out.TL = clamp((over - hi) / -m.O.TL, -.7, 2.2); for (const n in out) if (n !== 'TT' && n !== 'KK') drop -= (m.T[n] ?? 0) * out[n]; if (h.tip > .001) out.TT = clamp(h.tip * (m.reach + drop) / 10, 0, 1.9); if (h.back > .001) out.KK = h.back * .9; return out; }
 // the chin muscle pushes the lower lip up: with shut lips, teeth on lip, and pursed lips
-export function chin(out, h, k = 1) { const v = .80 * h.shut + .62 * h.bite + .55 * Math.max(0, (out.OO || 0) - .12) + .5 * Math.max(0, out.press || 0); if (v > .002) out.CH = v * k; return out; }
-export function holds(P, t) { const h = { shut: 0, bite: 0, tip: 0, back: 0, rest: 0, t: -1 }; for (const e of P.hard) { if (t < e.a - e.r0 || t > e.b + e.r1) continue; const v = e.k * bump(t, e.a, e.b, e.r0, e.r1); if (v > h[e.n]) { h[e.n] = v; if (e.n === 'shut') h.t = e.t; } } return h; }
+export function chin(out, h, k = 1) { const v = 1.10 * h.shut + .62 * h.bite + .50 * Math.max(0, (out.OO || 0) - .20) + .5 * Math.max(0, out.press || 0); if (v > .002) out.CH = v * k; return out; }
+export function holds(P, t) { const h = { shut: 0, bite: 0, near: 0, sag: 0, tip: 0, back: 0, rest: 0, t: -1, n: 1 }; for (const e of P.hard) { if (t < e.a - e.r0 || t > e.b + e.r1) continue; const v = e.k * bump(t, e.a, e.b, e.r0, e.r1); if (v > h[e.n]) { h[e.n] = v; if (e.n === 'shut') h.t = e.t; else if (e.n === 'near') h.n = e.t; } } return h; }
 // ---- lips that must meet do meet, teeth that must touch the lip do: whatever the other shapes ask, the gap is brought to where the sound needs it. m: the measured effect of every movement (mm)
 export function close(w, h, m, o = {}) {
   const all = Object.keys(w).filter(n => n[0] === 'L' && n.length === 2); if (all.length) return closeAll(w, h, m, all);
   const gap = q => { let g = m.gap0; for (const n in q) g += (m.G[n] ?? 0) * q[n]; return g; }, out = { ...w };
   if (h.bite > .001) { const f = 1 - .93 * h.bite; for (const n of ['AA', 'EH', 'EE', 'OH', 'OO', 'SS', 'SH', 'TH', 'RR', 'UL']) if (out[n]) out[n] *= f; out.FV = Math.max(out.FV || 0, 0) * (1 - h.bite) + h.bite; lipup(out, h.bite, m); }
   if (h.rest > .001) { for (const n in out) if (n !== 'press') out[n] *= 1 - h.rest; const g = gap(out) + .12; if (g > 0) out.MB = (out.MB || 0) + h.rest * h.rest * Math.min(.6, g / -m.G.MB); }
+  if (h.sag > .001) for (const n in out) if (n !== 'OO' && n !== 'UL' && n !== 'SS' && (m.G[n] ?? 0) * out[n] > 0) out[n] *= 1 - h.sag;
+  if (h.near > .001) nearly(out, gap(out), h, m);
   if (h.shut > .001) { const g = gap(out), want = mix(g, h.t ?? -.9, h.shut), free = g - (out.MB || 0) * m.G.MB; out.MB = (out.MB || 0) * (1 - h.shut) + .72 * h.shut; let open = 0; for (const n in out) if ((m.G[n] ?? 0) > 0) open += m.G[n] * out[n]; const need = want - m.gap0 - out.MB * m.G.MB; if (open > 1e-6) { const f = clamp(need / open, 0, 1); for (const n in out) if ((m.G[n] ?? 0) > 0) out[n] *= f; } }
   for (const n in out) if (out[n] < 0 && n !== 'MB' && n !== 'UL') out[n] = 0; chin(out, h); return tongue(out, h.high ?? -1.6, h, m);
 }
+// brings the opening down to h.n mm by holding back whatever opens it, the pursing itself left alone; what is left the upper lip does
+function nearly(out, g, h, m) { const want = mix(g, Math.min(g, h.n), h.near); let open = 0; const it = n => n !== 'OO' && n !== 'UL' && (m.G[n] ?? 0) * out[n] > 0; for (const n in out) if (it(n)) open += m.G[n] * out[n]; let f = 1; if (open > 1e-6) { f = clamp(1 - (g - want) / open, 0, 1); for (const n in out) if (it(n)) out[n] *= f; } const left = g - want - (1 - f) * open; if (left > .02 && m.G.UL > 0) out.UL = Math.max(-1.1, (out.UL || 0) - left / m.G.UL); }
 // the same when the mouth comes from the films: what they give is one movement; while the lips must meet it is held back as a whole, just as far as needed, and the lips are pressed together
 function closeAll(w, h, m) {
   const out = { ...w }, G = n => m.G[n] ?? 0, opens = q => { let g = 0; for (const n in q) if (n !== 'MB' && n !== 'press') g += G(n) * q[n]; return g; };
   if (h.rest > .001) { for (const n in out) if (n !== 'press') out[n] *= 1 - h.rest; const g = m.gap0 + opens(out) + (out.MB || 0) * G('MB') + .12; if (g > 0) out.MB = (out.MB || 0) + h.rest * h.rest * Math.min(.6, g / -G('MB')); }
   if (h.bite > .001) { const f = 1 - .90 * h.bite; for (const n in out) if (n !== 'MB' && n !== 'press') out[n] *= f; out.FV = (out.FV || 0) * (1 - h.bite) + h.bite; lipup(out, h.bite, m); }
+  if (h.sag > .001) for (const n in out) if (n !== 'OO' && n !== 'UL' && n !== 'SS' && (m.G[n] ?? 0) * out[n] > 0) out[n] *= 1 - h.sag;
+  if (h.near > .001) nearly(out, m.gap0 + opens(out) + (out.MB || 0) * G('MB'), h, m);
   if (h.shut > .001) { const g = m.gap0 + opens(out) + (out.MB || 0) * G('MB'), want = mix(g, h.t ?? -.9, h.shut); out.MB = (out.MB || 0) * (1 - h.shut) + .72 * h.shut; const open = opens(out), need = want - m.gap0 - out.MB * G('MB'); if (open > 1e-6) { const f = clamp(need / open, 0, 1); for (const n in out) if (n !== 'MB' && n !== 'press') out[n] *= f; } }
   chin(out, h, .9); return tongue(out, h.high ?? -1.6, h, m);
 }
@@ -83,5 +110,5 @@ export const WAYS = {
   // 4. learned from films of men talking: the net alone; only when he has finished does he shut his mouth
   films: c => { const w = calm(c, 1), h = holds(c.plan, c.t); for (const n in w) w[n] *= 1 - h.rest; return tongue(w, -1.6, {}, c.m); },
   // 5. all together: how far and how fast from the films, what must touch from the words, the tongue from the words
-  together: c => { const h = { ...holds(c.plan, c.t), high: high(c.plan, c.t) }, r = tone(shapes(c.plan, c.t, c.loud(.045), c.mood), c), f = calm(c, c.mood?.open ?? 1), w = { ...f }, round = clamp(((r.OO || 0) + .55 * (r.SH || 0) + .45 * (r.RR || 0) + .3 * (r.OH || 0)) / .34, 0, 1), k = (c.share ?? .30) + .46 * round; for (const n in w) w[n] *= 1 - k; for (const n in r) w[n] = (w[n] || 0) + k * r[n]; return close(w, h, c.m); }
+  together: c => { const h = { ...holds(c.plan, c.t), high: high(c.plan, c.t) }, r = tone(shapes(c.plan, c.t, c.loud(.045), c.mood), c), f = calm(c, c.mood?.open ?? 1), w = { ...f }, round = clamp(((r.OO || 0) + .55 * (r.SH || 0) + .45 * (r.RR || 0) + .3 * (r.OH || 0)) / .40, 0, 1), k = (c.share ?? .30) + .58 * round; for (const n in w) w[n] *= 1 - k; for (const n in r) w[n] = (w[n] || 0) + k * r[n]; return close(w, h, c.m); }
 };

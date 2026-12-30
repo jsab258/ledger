@@ -26,6 +26,8 @@ const float ST[8]=float[8](.6180340,.7548777,.5698403,.8191725,.6710436,.5497005
 void main(){ float n=fract(h11(vR)+ign(gl_FragCoord.xy)-uSeed.x+fract(uSeed.w*ST[int(vR)&7])); 
 #ifdef SOFT
  float cov=clamp(vX.y,0.,1.); if(cov<.004) discard;                       // few and far between: laid over what is behind them
+#elif defined(FINE)
+ float cov=1.; int k_=int(clamp(vX.y,0.,1.)*4.+n); if(k_<1) discard; int m_=((1<<k_)-1)<<int(4.*fract(h11(vR+7.)*13.7+n*3.17+ign(gl_FragCoord.yx+5.))); gl_SampleMask[0]=(m_|(m_>>4))&15;        // each hair covers some of the four grains of a picture point, always others: layers add up and nothing fizzes when he moves
 #else
  float cov=1.; if(clamp(vX.y,0.,1.)<=n) discard;                      // each hair throws its own dice, so that layers add up
 #endif
@@ -66,7 +68,7 @@ export async function growHair(m, base, tick) {
   m.follow = new Pass(FOLLOW, { ...U, uLash: (m.uLash = u(new THREE.Vector2())), uSw: (m.uSw = u([0, 1, 2].map(() => new THREE.Vector3()))), tHr: u(dataTex(rest, HW, H, THREE.RGBAFormat, THREE.FloatType)), tHs: u(dataTex(str, HW, Hs, THREE.RGBAFormat, THREE.FloatType)), rPos: u(A.texture), rNrm: u(B.textures[0]), rTan: u(B.textures[1]) });
   m.hairs = []; m.hdark = [new THREE.Scene(), new THREE.Scene()];
   for (const g of M.groups) { const every = m.o.thin?.[g.name] ?? 1, ge = ribbonMesh(g.K, Math.floor(g.n / every)), G = { ...T, uG: u(new THREE.Vector4(g.first, g.point, g.K, every)), uHk: m.uHk };          // small pictures: fewer hairs, each as thick as those it stands for
-    const few = /^(pate|down|stubble|ear|lash)/.test(g.name), h = m.add(ge, m.mat(HAIR_V, (few ? '#define SOFT\n' : '') + HAIR_F, G, few ? SOFT : {})); h.name = g.name; h.renderOrder = 2; m.hairs.push(h);
+    const few = /^(pate|down|stubble|ear|lash)/.test(g.name), h = m.add(ge, m.mat(HAIR_V, (few ? '#define SOFT\n' : m.fine ? '#extension GL_OES_sample_variables : require\n#define FINE\n' : '') + HAIR_F, G, few ? SOFT : {})); h.name = g.name; h.renderOrder = 2; m.hairs.push(h);
     if (g.shadow) [FRONT_F, THICK_F].forEach((f, i) => { const d = new THREE.Mesh(ge, m.mat(DARK_V, f, { ...G, uVP: U.uShM }, i ? { depthTest: false, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor } : {})); d.frustumCulled = false; m.hdark[i].add(d); }); }
   m.hairLight = i => { if (i) return; const gl = r.getContext(), S = m.o.shadow; m.follow.run(r, m.hairP); if (!m.L.key) return; m.hz ??= target(S, S, { type: THREE.FloatType, format: THREE.RedFormat, depthBuffer: true }); m.ho ??= target(S, S); r.setRenderTarget(m.hz); r.setClearColor(0, 1); gl.clearColor(1e6, 1e6, 1e6, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); r.render(m.hdark[0], m.addp.c); U.tHz.value = m.hz.texture; r.setRenderTarget(m.ho); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); r.render(m.hdark[1], m.addp.c); U.tHo.value = m.ho.texture; };
   m.hairReady = true; m.hairTriangles = M.groups.reduce((a, g) => a + g.n * (g.K - 1) * 2, 0); return b.raw.skin ? b.get('skin') : null;
