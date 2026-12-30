@@ -469,6 +469,7 @@ Blueprint: 9.x (BLUEPRINT-09-machinery.md), in lane-2026-11, production/lane/blu
 4. Leads nobody tried: Electron can hand its finished picture to a program as a shared texture (then colour, depth and movement would have to travel in one picture, and 8 bits may be too few for depth); three.js on Dawn in node, which would mean its WebGPU renderer; ANGLE under our own window.
 5. ThreeRT is not for this job: slow in another's test, no network and no files for the game, and a program from outside needs the owner's yes.
 6. His floor: 60 pictures a second at 3440 x 1440, never under 30 (23 September). Standstills come from things made for the first time while he plays.
+7. ADDED 30 December, 09:35: the owner decided this morning to go on without Unreal, so this trial now serves speed and what the browser cannot do. One question more, at most half an hour: does your way (its own Chromium or another shell) give us WebGPU beside today's WebGL 2, in one window, on this card? The best water, hair and cloth of the last weeks (Three Waterworks, strands, NeDO) run on WebGPU only. Say what a change of the drawing part would cost; do not make it.
 Blueprint: 8.x (TECH-PLAN.md), in lane-2026-11, production/lane/blueprint.
 
 ## livevoice (job 41, 28 December)
@@ -759,6 +760,7 @@ Blueprint: 5.2, 1.6, 2.14, in lane-2026-11, production/lane/blueprint.
 4. Wet ground belongs to light2: do not touch the road. Read its REPORT.md on Wednesday: if it changed the light, your sky must feed the same light.
 5. If the road looks matte: the sky in the mirror was three times darker than the sky that lit the street (look-1-exp, HANDOFF.md). The same may happen to your water.
 6. The town: North Sea port, October 1990; far shore, sheds, cranes stand. No palms, no park, no green summer. Look pictures of the owner: the four of 22 December (RULINGS.md).
+7. ADDED 30 December, 09:35, the owner's find, out since last night: Three Waterworks, https://github.com/voyager-so/three-waterworks (0.4.1, 30473b0, MIT or Apache 2.0, by the maker of Physika). Its scene "port" is a harbour at night with long broken COLOURED streaks under red and yellow lamps: the nearest thing to part A anybody has shown. YOUR FIRST HALF HOUR: open https://voyager-so.github.io/three-waterworks/scenes/?scene=port&camera=orbit on this card at the owner's size, look at it moving, measure it (its maker: 4.7 ms, 6 at worst, on a far stronger laptop at 1920 x 1080: too dear for us as it stands), and the look "lake" in its playground for colour by day. BUT: the real thing runs on WebGPU only, our game is WebGL 2. Its WebGL 2 part (three-waterworks/webgl, docs/COMPATIBILITY.md) has swell, sky, tint by depth and foam at the shore, and NO mirror of houses and lamps, no wake; it wants three r188. So read how "port" makes its streaks (demo/, src/) and write that for our own mirror; code of theirs may be used with a line in CREDITS.md. Hold your water beside "port" in SIDE.jpg, with the photographs. If it cannot be done well in WebGL 2, say so with the reason: that is an answer too.
 Blueprint: 5.12, 4.7, in lane-2026-11, production/lane/blueprint.
 
 ## head1 (job 68, 31 December, 23:00)
