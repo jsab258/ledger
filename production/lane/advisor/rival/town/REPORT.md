@@ -13,7 +13,7 @@ Every number is measured by one command over 100 lives, the old town beside the 
 | **5. Answers that count.** Honest, careful and brutal end in three different towns | all three differ in 3 of 20 seeds | in 15 of 20; a fresh reader told 30 of 30 endings apart |
 | **No matter more than twice a week** unless it grows out of the last | 20 times a life | 0.3 times |
 
-**What the five players said.** Each played one week by hand and saw only what Frank sees. Four of the last five could say at every choice who wanted what and what it might cost; the fifth
+**What the five players said.** The players are programs like me, started fresh and told nothing. No person has played it yet. Each played one week by hand and saw only what Frank sees. Four of the last five could say at every choice who wanted what and what it might cost; the fifth
 missed it at 2 of 139. All five want the next week, most of them "not strongly". All five named choices that changed what came later, and the record bears them out. What they liked: the person who
 stands by him and says what she will not put up with, a taped envelope he had to leave shut or open, a trap he saw through. What they did not like: driving as the answer to every
 free hour, small favours that cost nothing, and money that stops mattering once the old debts are in.
@@ -21,7 +21,7 @@ free hour, small favours that cost nothing, and money that stops mattering once 
 **The three readers.** Two of three prefer the new town, the third the old one; all three call it close. All three want its next day.
 
 **What you should know behind the numbers.**
-- Eleven people played, not five. The first six found faults that I mended; only the last five count. What I mended after the eleventh has not been played.
+- Eleven of these helpers played, not five. The first six found faults that I mended; only the last five count. What I mended after the eleventh has not been played.
 - For some days the pages named hours after midnight a day too early. Players four to six may have met that.
 - The three ways of playing were played by programs, which are clearer in what they do than a person would be. "Different in money" is the weakest: 16 of 20 seeds.
 - The court reaches its number mostly through the brutal Frank, who is arrested most.
