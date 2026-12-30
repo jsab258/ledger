@@ -22,8 +22,8 @@ export class Life {
   meet(side, up) { this.eye[0] = Math.max(-.62, Math.min(.62, side)); this.eye[1] = Math.max(-.22, Math.min(.30, up)); }
   step(dt) { while (dt > 1e-6) { const h = Math.min(dt, 1 / 120); this.tick(h); dt -= h; } return this; }
   tick(dt) {
-    const t = this.t += dt, S = this.sp, N = this.next, T = t - this.said, busy = T > -.7 && T < 7.2;
-    while (busy && this.done < ACT.length && T >= ACT[this.done][0]) { const [, k, v] = ACT[this.done++]; if (k === 'blink') this.blink(v); else if (k === 'look') this.aim(...v); else S[k].to = v; }
+    const t = this.t += dt, S = this.sp, N = this.next, T = t - this.said, own = T > -.7 && T < 7.2, busy = own || this.talking;                                            // his one old line, or whoever else makes him speak
+    while (own && this.done < ACT.length && T >= ACT[this.done][0]) { const [, k, v] = ACT[this.done++]; if (k === 'blink') this.blink(v); else if (k === 'look') this.aim(...v); else S[k].to = v; }
     if (!busy && this.idle) {
       if (t > N.look) { if (Math.hypot(...this.look.b) > .08) { this.aim((this.r() - .5) * .03, (this.r() - .5) * .03); N.look = t + 2.6 + 4.5 * this.r(); S.turn.to = (this.r() - .5) * 2.4; } else { const a = (this.r() < .5 ? -1 : 1) * (.16 + .30 * this.r()), b = -.10 + .16 * this.r(); this.aim(a, b); N.look = t + .7 + 1.5 * this.r(); S.turn.to = a * 57.3 * (.30 + .25 * this.r()); S.nod.to = b * 57.3 * .4; } }
       if (t > N.shift) { S.turn.to += (this.r() - .5) * 2.6; S.nod.to = (this.r() - .55) * 2.6; S.tilt.to = (this.r() - .5) * 3.0; N.shift = t + 2.2 + 4.5 * this.r(); }

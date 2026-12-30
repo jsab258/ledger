@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset=utf-8><title>film bench</title><body style="margin:0;background:#222"><canvas id=c></canvas>
+<script type=module>
+// Draws him picture by picture from a list of states (what his face, head, eyes and breath do), for films made without a graphics card.
+import * as THREE from './three.module.min.js'; import { Man } from './man.js'; import { LIGHTS } from './lights.js';
+const canvas = document.getElementById('c'), r = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true }); r.outputColorSpace = THREE.LinearSRGBColorSpace; r.setPixelRatio(1);
+const man = window.man = new Man(r, { sheet: 512, shadow: 1024, samples: 4, thin: { wreath: 6, fade: 3, pate: 2, tash: 2, stubble: 3, down: 6, ear: 1 }, ...(window.OPT || {}) }); man.live = true; window.ready = man.load('./').then(() => true);
+const cut = document.createElement('canvas'), c2 = cut.getContext('2d', { alpha: false }); let cam, lens, n = 1, box = null, q = .93;
+window.begin = async o => { const { w, h, dist = .62, yaw = 0, pitch = 0, fov = 25, look = [0, .262, .05], light = 1 } = o; n = o.n ?? 1; q = o.q ?? .93; r.setSize(w, h, false); man.size(w, h); await man.light(LIGHTS[light], './'); cam = new THREE.PerspectiveCamera(fov, w / h, .02, 100); const y = yaw * Math.PI / 180, p = pitch * Math.PI / 180; cam.position.set(look[0] + dist * Math.sin(y) * Math.cos(p), look[1] + dist * Math.sin(p), look[2] + dist * Math.cos(y) * Math.cos(p)); cam.lookAt(...look); cam.updateMatrixWorld(); lens = { focus: dist - .11, radius: 0, back: .0125 }; man.mix = o.mix ?? .2; man.cut();
+  box = o.box || null; man.main.scissorTest = !!box; if (box) man.main.scissor.set(box[0], h - box[1] - box[3], box[2], box[3]); cut.width = box ? box[2] : w; cut.height = box ? box[3] : h; return [man.names, man.meta.mouth]; };
+window.draw = s => { man.w = { ...s.w }; man.open = s.wide; man.trunk(...(s.body || [0, 0, 0])); man.pose(s.head, s.gaze); man.breathe?.(s.breath || 0); man.swing(s.dt ?? 1 / 60); for (let i = 0; i < n; i++) man.sample(cam, lens); man.settle(cam); man.show(null); c2.drawImage(canvas, box ? -box[0] : 0, box ? -box[1] : 0); return cut.toDataURL('image/jpeg', q); };
+</script>

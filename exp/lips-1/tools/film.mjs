@@ -1,0 +1,12 @@
+// Films of him without a graphics card: node film.mjs job.json   job: { states: file.json, out: dir, first, last, step, ...what begin() takes }  -> dir/00000.jpg ...
+import { createRequire } from 'module'; import http from 'http'; import fs from 'fs'; import path from 'path'; const require = createRequire(import.meta.url); const { chromium } = require('playwright');
+const here = path.dirname(new URL(import.meta.url).pathname), dirs = [path.join(here, '../page'), path.join(here, '../../human-1/page'), process.env.HUMAN_OUT], types = { '.html': 'text/html', '.js': 'text/javascript', '.webp': 'image/webp' };
+const srv = http.createServer((a, s) => { const n = decodeURIComponent(a.url.split('?')[0]).slice(1); for (const d of dirs) { const f = path.join(d, n); if (n && fs.existsSync(f)) { s.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); return fs.createReadStream(f).pipe(s); } } s.writeHead(404); s.end(); }).listen(0); await new Promise(r => srv.on('listening', r));
+const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--use-gl=angle', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 1000, height: 1000 } }); p.on('pageerror', e => console.log('error:', String(e).slice(0, 600))); p.on('console', m => { const t = m.text(); if (!/GPU stall|Automatic fallback/.test(t)) console.log('page:', t.slice(0, 900)); });
+if (process.env.OPT) await p.addInitScript(`window.OPT=${process.env.OPT}`); await p.goto(`http://localhost:${srv.address().port}/film.html`); await p.waitForFunction(() => window.ready, null, { timeout: 60000 }); await p.evaluate(() => window.ready);
+for (const j of [].concat(JSON.parse(fs.readFileSync(process.argv[2], 'utf8')))) {
+  const { states, out, first = 0, last, step = 1, ...o } = j, S = Array.isArray(states) ? states : JSON.parse(fs.readFileSync(states, 'utf8')), end = Math.min(last ?? S.length, S.length); fs.mkdirSync(out, { recursive: true }); await p.evaluate(o => window.begin(o), o); const t0 = Date.now(); let k = 0;
+  for (let i = first; i < end; i += step) { const f = path.join(out, String(i).padStart(5, '0') + '.jpg'); const d = await p.evaluate(s => window.draw(s), S[i]); fs.writeFileSync(f, Buffer.from(d.slice(d.indexOf(',') + 1), 'base64')); k++; }
+  console.log(path.basename(out), k, 'pictures', Math.round((Date.now() - t0) / k), 'ms each');
+}
+await b.close(); srv.close();
