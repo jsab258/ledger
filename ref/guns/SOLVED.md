@@ -1,0 +1,11 @@
+# Settled before, binds this run
+
+The files named here lie beside this one: ROWS-GUNS.md is ROWS.md, GUNFIGHT-RULES-2026-12.md is RULES.md, COVER-PENETRATION-2026-12.md is COVER.md, 6.11.6 is RANGE.md. The buttons are in ../BUTTONS.md. sound.js of point 6 is the game's; here it is yard/view/sound.js.
+
+1. Do not measure again what stands in ROWS-GUNS.md (branch wip): revolver 2 shots a second, full reload 2.7 s, muzzle back in 0.1, second barrel 0.4, a man down 0.45 after a shotgun hit; the draw stays 1.5. Use the hour for what its last part calls not read: settling of the aim, hits in arm and leg.
+2. The range is designed, with its drills and hit shares: lane-2026-11, production/lane/blueprint/BLUEPRINT-06-interface.md 6.11.6 (revolver at 8 m on the body: 79 of 100).
+3. No crosshair, no scope, no hidden roll: the shot goes where the barrel points, and the sway shows in his arms (6.11.6). One fixed shoulder (RULINGS.md).
+4. Buttons have the owner's yes: blueprint/data/verbs.json and controls/CHANGE-2026-12-25.md: D-pad right held draws, tapped it opens the pick (put away first), L2 with a gun in hand aims, with empty hands it looks closer; LB speaks while the aim holds; R2 without aim loads one round.
+5. The rule files are called GUNFIGHT-RULES-2026-12.md and COVER-PENETRATION-2026-12.md.
+6. New on 27 December, 23:25, with the owner's yes: THE ECHO OF A SHOT IS WORKED OUT FROM THE WALLS ROUND IT (seen in a browser game, https://x.com/MrAndy/status/2137215522223620296 ; its code is not open, the way is yours). The street has one echo for everything today (sound.js, convolver "the street answers"). For a shot: about 40 rays in the flat from the muzzle against the solid boxes the game walks on anyway, two bounces; the six strongest come back as single delays (way there and back / 343 m a second, duller and quieter with length, from their own side), the share of rays that never meet a wall sets how long and how loud the tail is. Worked out once a shot, under 2 thousandths, never on the picture's time. Proof: the same shot in the shed, in the yard, in the street and on the open quay, recorded; the first echo stands within 10 thousandths of what the walls say; two helpers who hear the four without names put each to its place. SOUND-PLAN.md SND-20: 177 metres by day, then the street goes quiet.
+

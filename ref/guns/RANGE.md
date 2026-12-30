@@ -1,0 +1,33 @@
+### 6.11.6 The gun range
+
+- How it works:
+  - Drills:
+    - Targets at 3, 8 and 15 m.
+    - Moving targets.
+    - A hold-up, with the gun shown and not aimed (a short press of LT, CS-46) or aimed, its words by the pick (aiming, a tap of LB puts speech on the list with the aim held still; the verb book), and a warning shot (CS-39).
+    - Armed men who take cover, by CS-36 and CS-37 (gunfight pass of 2 Dec, cover by material of 3 Dec): when shot at, men without guns (a knife, a bat or nothing) run or take cover, and men with guns take cover hard before soft and show to shoot as their band allows; hard cover stops a shot and soft cover only hides. The drill holds both kinds; no cover rule is written for the range alone (6.11.1).
+    - Hard and soft cover: one of each of the eleven material classes and a car (its zones, a tyre and the fuel tank among them, and the gap under it, as CS-37's follow-up of 7 Dec sets them), shot at with the revolver from 8 m and with the sawn-off from 2 m and 6 m, Frank watching what comes out the back (CS-37; COVER-PENETRATION-2026-12.md section 8).
+    - A pinned man and a flanker: two armed men against Frank in a yard with two cars and a wall (CS-38 to CS-40).
+    - Counting shots: a man who rushes on the sixth, and one Frank catches by holding his last round back (CS-40).
+    - A hunted man: Frank hidden in the yard while two armed men search for him (CS-41).
+    - Heard from afar: lab listeners stand at set distances, by day and by night, indoors and out, and each shows his band's reading (flees or takes cover, looks the rough way, or nothing) and, with sound shown on, its words (CS-45). Lab figures only; nobody in the town hears it.
+    - A revolver and a sawn-off.
+    - Both weapons are fictional, with no real make or mark (canon, brands and law).
+  - Built from the blueprint's gun rules:
+    - CS-23: a gun is a weapon row with the highest menace. Men without guns run or take cover: hard cover stops a shot and soft cover only hides (CS-37). Armed men fight by CS-36 to CS-44 (cover, moving and flanking, pinning by fear, orders and counting shots, the hunt, giving up), and every shot is heard in CS-45's bands. A hold-up is a threat at menace 1.0 through CS-10. Where the shot goes is where the barrel points: the barrel sways with range, with Frank moving and with his wind, and the sway shows in Frank's arms and the gun. There is no reticle and never a hidden roll.
+    - CS-31: what each zone does. An aimed shot to the arm makes a man drop what that hand holds; one to the leg stops a runner; a miss on a small target may go into the body; the sawn-off's spread is by range.
+  - Targets are lab figures that take hits by CS-31's zone table and show its effects.
+  - First values: the simulator's gun table as CS-23 gives it (revision 1, aimed and steady):
+    - Revolver at 3 m aimed at the arm: hits it 63% (54% drop the weapon); strays into the body 37%.
+    - Revolver at 8 m aimed at the legs: hits them 47%; the body 44%; misses 9%.
+    - Revolver at 8 m aimed at the body: hits 79%.
+    - Sawn-off at the body: kills 50% at 3 m, 18% at 10 m and 1% at 20 m.
+  - The hold-up's first values are the simulator's threat table (CS-10): at the start (menace 0.3), a revolver shown folds 68% of lone men and 12% of two together.
+  - At 15 m the table gives no revolver row. Moving targets have no simulator value either. Both take design values set at build and logged.
+  - Every feel number is a data row marked "design value" until measured, and the gunfight pass's measured sheet replaces these rows when it lands ("feel numbers to be measured", RT-10 as CS-23 gives it). The feel numbers: time to draw from the coat, time to raise, sway by range, by movement and by wind, recoil and recovery, time between shots, and reload. The footage pass of 7 Dec 2026 (feel-footage-2026-12/ROWS-GUNS.md) gave the revolver's time between shots (2.0 a second), reload from empty (2.7 s) and recovery (0.1 s) as leads and kept the draw (1.5 s); the rest stay design values.
+  - Pad (verb book, the one home of bindings): LT, which is L2, draws; held, it aims; let go, the gun stays out held low, shown, so a short press shows it; RT, which is R2, fires only while LT is held, and not aiming reloads a round.
+  - The photosensitivity line shows once, before the first shot. 'Reduce flashing' and 'loud noise softening' apply (5.9, AX-03, AX-04).
+  - Guns in the town itself stay stage 3, rare and late (his ruling, CS-23). The range changes nothing in the town.
+- Standard: AAA when used, with feel numbers measured (CS-23, RT-10); the zone effects as CS-31. Test: B: a steady-aim bot (with 6.11.1's reaction time and aim error) fires 2,000 steady aimed shots in each of CS-23's cases, the simulator's own count (at 200 shots a 5-point gap comes by chance alone up to about one time in six, and the sway rows would be retuned on noise). Its hit shares sit within 5 points of the simulator's (chosen 13c), or the sway rows are retuned and logged. S: every feel row carries its source label. H: he shoots each drill and writes notes.
+- Source: his ruling of 1 Dec 15:48 (DESIGN-QUEUE item 14); BUILD-METHOD step B5; COMBAT-SYSTEM CS-10, CS-23 and CS-31 (RT-10's arm and leg shots kept there, Y1.5); the verb book's shoot row. Designed in: 5.9, AX-03, AX-04, AX-05 (aim assist three steps once guns exist).
+- Status: decided for zones and outcomes (CS-23, D3 yes); feel pending until measured. Coverage row: 6.11.6 (new). Stage 1 for the range; stage 3 for guns in the town.
