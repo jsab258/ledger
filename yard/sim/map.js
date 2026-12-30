@@ -40,15 +40,16 @@ export function makeMap(seed = 1, o = {}) {
   ow(14, 15.4, 8.15, 8.4); ow(17.4, 19.8, 8.15, 8.4); ow(20.75, 22, 8.15, 8.4); ow(15.4, 17.4, 8.15, 8.4, { y1: 0.95 }); ow(15.4, 17.4, 8.15, 8.4, { y0: 2.0 }); ow(19.8, 20.75, 8.15, 8.4, { y0: 2.05 });      // front: window, door
   ow(14, 17.4, 2.4, 2.65); ow(18.5, 22, 2.4, 2.65); ow(17.4, 18.5, 2.4, 2.65, { y1: 0.95 }); ow(17.4, 18.5, 2.4, 2.65, { y0: 1.95 });                                                                             // back: window
   ow(14, 14 + t, 2.65, 8.15); ow(22 - t, 22, 2.65, 8.15);
-  ow(15.7, 21.75, 5.3, 5.42, { inner: true });                                                                       // between the rooms; open at the west end
+  ow(15.7, 20.0, 5.3, 5.42, { inner: true }); ow(20.95, 21.75, 5.3, 5.42, { inner: true }); ow(20.0, 20.95, 5.3, 5.42, { inner: true, y0: 2.05 });          // between the rooms; open at the west end and by the stove, so one can go round
   S.push(B('desk', 19.5, 21.2, 2.95, 3.7, 0.78)); S.push(B('cabinet', 16.6, 18.4, 4.85, 5.3, 1.35)); S.push(B('table', 16.2, 17.8, 6.3, 6.95, 0.8)); S.push(B('stove', 21.1, 21.75, 5.55, 6.5, 0.85)); S.push(B('cupboard', 14.25, 14.72, 6.7, 7.7, 1.0));
   // ---- the shed: open to the south, a hole in the west side, the back door to the lane -------------------------------
   const sh = 3.0, sw = (x0, x1, z0, z1, o = {}) => S.push(B('shed', x0, x1, z0, z1, sh, { solidWall: true, ...o }));
   sw(28.5, 30.0, 6.4, 6.6); sw(32.4, 38, 6.4, 6.6); sw(30, 32.4, 6.4, 6.6, { y0: 2.4 }); sw(28.5, 28.7, 0, 2.3); sw(28.5, 28.7, 3.4, 6.4); sw(28.5, 28.7, 2.3, 3.4, { y0: 1.9 }); sw(37.8, 38, 0, 3.6); sw(37.8, 38, 4.7, 6.6); sw(37.8, 38, 3.6, 4.7, { y0: 1.9 });
-  S.push(B('bench', 34.8, 37.7, 5.5, 6.35, 0.9)); S.push(B('shelves', 36.9, 37.75, 0.6, 3.2, 1.9)); S.push(B('drums', 30.0, 31.2, 0.5, 1.5, 1.0));
+  S.push(B('bench', 34.8, 37.7, 5.5, 6.35, 0.9)); S.push(B('shelves', 36.9, 37.75, 0.6, 3.2, 1.9)); S.push(B('drums', 28.75, 30.0, 0.05, 1.3, 1.0));
+  S.push(B('tank', 38.1, 39.95, 0.05, 3.35, 1.7));                                                                     // the diesel tank fills the corner behind the shed: no dead end
   // ---- the hut beside the gate: open to the west, where he sits and looks at the gate ---------------------------------
   const hu = (x0, x1, z0, z1, o = {}) => S.push(B('hut', x0, x1, z0, z1, 2.3, { solidWall: true, ...o }));
-  hu(24.4, 27.4, 26.9, 27.05); hu(27.25, 27.4, 27.05, 30); S.push(B('shelf', 26.6, 27.25, 27.2, 28.2, 0.9));
+  hu(24.4, 27.4, 26.9, 27.05); hu(27.25, 27.4, 27.05, 30); S.push(B('shelf', 26.6, 27.25, 27.2, 28.2, 0.9)); S.push(B('box', 26.35, 27.25, 29.3, 30, 0.7));
   // ---- the lorry, the van ----------------------------------------------------------------------------------------------
   const L = LORRY[first ? 0 : Math.floor(R() * LORRY.length)], lx = L.along === 'x', lh = [lx ? 3.7 : 1.2, lx ? 1.2 : 3.7], lorry = { ...L, x0: L.x - lh[0], x1: L.x + lh[0], z0: L.z - lh[1], z1: L.z + lh[1] };
   S.push(B('lorry', lorry.x0, lorry.x1, lorry.z0, lorry.z1, 2.9, { y0: 0.62, L }));                              // one can see feet underneath
@@ -89,7 +90,7 @@ export function makeMap(seed = 1, o = {}) {
     office: { id: 'office', name: 'office door', x: 19.8, z: 8.28, w: 0.95, axis: 'x', hinge: 0, y1: 2.05, a: 0, state: 'shut', locked: true, quick: 0.45, slow: 1.9, loud: 7, soft: 1.8, thick: 0.08, opens: -1 },
   };
   const window_ = { id: 'window', name: 'back window', x0: 17.4, x1: 18.5, z: 2.52, sill: 0.95, a: 0, state: 'shut', quick: 0.55, slow: 7.0, loud: 45, soft: 2.6, out: [17.95, 1.85], in: [17.95, 3.2], nailed: false };
-  const NIGHT = first ? 1 : R(); if (NIGHT < 0.24) window_.nailed = true; else if (NIGHT < 0.42) doors.office.barred = true;                       // some nights one way in is worse than the other: one has to look
+  const NIGHT = first ? 1 : R(); if (NIGHT < 0.28) window_.nailed = true; else if (NIGHT < 0.43) doors.office.barred = true;                       // some nights one way in is worse than the other: one has to look
   // ---- drawers: one of them holds the tin ------------------------------------------------------------------------------------------------------
   const drawers = [                                                                                                        // x, z: the front of it; at: where one stands; face: the way one looks
     { id: 'desk', name: 'desk', x: 20.7, z: 3.72, at: [20.7, 4.15], face: Math.PI, a: 0 },

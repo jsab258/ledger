@@ -7,13 +7,13 @@ import { LINES } from './lines.js';
 
 /** the watchman: speeds in metres a second, times in seconds, angles in radians. What RULES.md said and what the hand changed is in RULES-NEW.md */
 export const MAN = {
-  round: 1.3, look: 1.6, hurry: 2.6, trot: 3.7, run: 5.0, tired: 3.8, breath: 7.0, puffed: 3.2, radius: 0.28, acc: 4.5, accRun: 7,
+  round: 1.3, look: 1.6, hurry: 2.6, trot: 3.7, run: 5.0, tired: 3.8, breath: 6.2, puffed: 3.2, radius: 0.28, acc: 4.5, accRun: 7,
   eye: 1.66, eyeSit: 1.22, full: 0.62, side: 1.32,          // he sees fully within 35 degrees of where he faces, nothing beyond 76
   sight: 26, still: 0.68, crouch: 0.62, lean: 0.6, run_: 1.5, shirt: 1.25, dark: 0.1, upright: 2.3, cue: 0.35, least: 0.45, leastFar: 0.075,
   torch: { r0: 0.15, r1: 0.31, half: 9.5 },                 // bright within 9 degrees, gone beyond 18; half as bright at 9.5 metres
   grab: 0.82, hearSit: 0.75, hearRun: 0.4, earGone: 0.10, wary: 45, lose: 1.0,
 };
-const P2 = Math.PI * 2;
+const P2 = Math.PI * 2, PIERCE = { glass: 0.85, crack: 0.75, blow: 0.6 };                            // what goes through walls at night
 
 export class Watchman {
   constructor(g, o = {}) {
@@ -94,7 +94,7 @@ export class Watchman {
   // ================================================================================================= his ears
   hear(e) {
     const g = this.g; if (g.done || this.state === 'hold' || this.state === 'stagger' || this.taleName === 'gate' || this.posture === 'puffed') return; const d = Math.hypot(e.x - this.x, e.z - this.z); if (e.kind === 'kettle' || e.kind === 'wireless') { this.called(e, d); return; }
-    let r = e.reach; if (d > r * 1.01) return; r *= g.pl.muffle(e.x, e.z, this.x, this.z) * g.mask(this.x, this.z) * (this.sitting ? this.h.hearSit : 1) * (this.speed > 3 ? this.h.hearRun : this.speed > 0.5 && floorAt(g.map, this.x, this.z) === 'gravel' ? 0.85 : 1) * (this.wary > 0 ? 1.12 : 1); if (d > r) return; const c = 1 - d / r, err = (0.3 + 0.10 * d) * (this.R() * 0.6 + 0.4), an = this.R() * P2, at = { x: e.x + Math.sin(an) * err, z: e.z + Math.cos(an) * err, kind: e.kind, floor: e.floor, run: e.mode === 'run', c, t: this.t, reach: e.reach, from: e.from, e }; at.x = clamp(at.x, 0.5, 39.5); at.z = clamp(at.z, 0.5, 29.5); e.heard = true; g.ev('heard', { x: e.x, z: e.z, kind: e.kind, c });
+    let r = e.reach; if (d > r * 1.01) return; r *= Math.max(g.pl.muffle(e.x, e.z, this.x, this.z), PIERCE[e.kind] || 0) * g.mask(this.x, this.z) * (this.sitting ? this.h.hearSit : 1) * (this.speed > 3 ? this.h.hearRun : this.speed > 0.5 && floorAt(g.map, this.x, this.z) === 'gravel' ? 0.85 : 1) * (this.wary > 0 ? 1.12 : 1); if (d > r) return; const c = 1 - d / r, err = (0.3 + 0.10 * d) * (this.R() * 0.6 + 0.4), an = this.R() * P2, at = { x: e.x + Math.sin(an) * err, z: e.z + Math.cos(an) * err, kind: e.kind, floor: e.floor, run: e.mode === 'run', c, t: this.t, reach: e.reach, from: e.from, e }; at.x = clamp(at.x, 0.5, 39.5); at.z = clamp(at.z, 0.5, 29.5); e.heard = true; g.ev('heard', { x: e.x, z: e.z, kind: e.kind, c });
     if (this.state === 'sees') { if (this.lostFor > 0.35 && e.by === 'player') { this.last = { ...this.last, x: at.x, z: at.z, t: this.t, vx: 0, vz: 0 }; this.lostFor = Math.min(this.lostFor, 0.6); } return; }
     if (this.state === 'hunt') { if (e.by === 'stone' && this.stoneCount >= 2) return; if (this.busy > 0 && c < 0.5) return; this.heardAt = at; return; }
     const loud = { stone: 1, glass: 1, crack: 1, blow: 1, sheet: 1, tin: 1 }[e.kind] || (e.floor === 'tin' && e.reach > 10); const w = loud ? 1.3 : e.mode === 'run' ? 0.42 + 0.8 * c : e.kind === 'step' ? 0.24 + 0.6 * c : 0.45 + 0.9 * c; this.ear += w * (this.wary > 0 ? 1.25 : 1);
@@ -167,6 +167,9 @@ export class Watchman {
     const g = this.g; this.wonderAt = at; this.wonderMore = false; this.posture = 'listen'; const n = this.wonders = (this.wonders || 0) + 1, face = { x: at.x, z: at.z, y: 0.7 }; yield* this.wait(0.35, face); const place = this.place(at.x, at.z); this.say(this.bother > 2.6 && this.R() < 0.5 ? LINES.twice : this.hearLine(at), { over: true, rank: 2, place, mood: 'uneasy' }); yield* this.wait(0.9, face);
     if (this.stoneCount >= 3 && at.kind === 'stone' && at.from) { this.say(LINES.thrower, { over: true, rank: 2, place: this.place(at.from[0], at.from[1]) || 'there', mood: 'uneasy' }); const f = { x: clamp(at.from[0], 0.6, 39.4), z: clamp(at.from[1], 0.6, 29.4) }; this.last = { ...f, t: this.t, vx: 0, vz: 0, heard: true }; yield* this.hunt('thrown'); return; }
     const small = at.c < 0.35 && !this.wonderMore && this.bother < 1.5 && at.kind === 'step' && !at.run; if (small) { yield* this.sweep(at.x, at.z, 1.8, 0.4); this.say(LINES.nothing); yield* this.wait(0.5); this.back(); return; }
+    if ((at.kind === 'glass' || at.kind === 'crack') && Math.hypot(at.x - 17.9, at.z - 5.4) < 8 && (at.kind === 'crack' || g.map.window.broken)) {     // his own office: he runs, and looks to his tin
+      const pane = at.kind === 'glass', q = pane ? [17.95, 1.5] : [20.3, 9.3]; this.posture = 'run'; this.bother += 0.6; yield* this.go(q[0], q[1], { v: () => { this.breathLeft -= this.dt; return this.breathLeft > 0 ? this.h.run : this.h.trot; }, near: 0.8, look: () => ({ x: at.x, z: at.z, y: 1.0 }), name: 'office' }); this.breathLeft = Math.max(this.breathLeft, this.h.breath * 0.5); if (pane) yield* this.windowUp(); else yield* this.checkOffice(); return;
+    }
     this.posture = 'search'; const loud = at.reach > 9.5 && at.kind !== 'step' && at.kind !== 'stone', v = loud || at.run ? this.h.trot : at.reach > 12 ? this.h.hurry : this.h.look; yield* this.go(at.x, at.z, { v, near: 1.5, look: () => ({ x: at.x, z: at.z, y: 0.5 }), name: 'noise' }); yield* this.sweep(at.x, at.z, 1.6, 0.7);
     if (this.bother > 2.6 || at.kind === 'crack') { this.last = { x: at.x, z: at.z, t: this.t, vx: 0, vz: 0, heard: true }; yield* this.hunt('heard'); return; }
     const back = Math.atan2(at.x - this.x, at.z - this.z) + Math.PI * (0.7 + 0.6 * this.R()); yield* this.dir(back, 1.1, 0.4); if (at.kind === 'stone' && this.R() < 0.7) this.say(LINES.fallen, { over: true, rank: 1 }); else this.say(place && this.R() < 0.5 ? LINES.nobody : LINES.nothing, { over: true, rank: 1, place }); yield* this.wait(0.8); this.back();
