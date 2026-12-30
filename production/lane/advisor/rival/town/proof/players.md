@@ -237,3 +237,24 @@ stands on a sheet and does it again before his day is kept in until then, and wh
 *Mended after this:* whoever knows of a plan against somebody speaks of it when he meets or rings that one, and that one is on guard from then on; a visit at which nothing comes up says so; small
 errands are led in lightly; the till is said to fill in the course of the day; the dog comes home.
 
+## Player 10 (seed 5407, 30 December, 129 answers)
+
+1. *Could you say each time who wants what and what it may cost?* **Yes, with a reservation: 0 of 129 were marked unclear, but ten of the notes were only the letter "x".** "That was my mistake, not a
+   fault in the pages." The ten pages were laid before the same player once more, with the request to be strict; all ten notes were then written from the page, none of them unclear. They were
+   written afterwards, by somebody who knew what had come of it. Thin, but sayable: "looks as if he had something to say", "may bring something", and "perhaps £30, there are bollards", which was
+   read as pay and was the damage.
+2. *The next week?* **"Yes."** Who the two unticked names on the list are, what the Widow's men do now that the landing was turned down, whether refusing Ron has lasting effects, and who is
+   learning to drive in the yard. "The people are better than the money game. I would not look forward to more long stretches of driving for fares."
+3. *A choice that changed what came later?* **Yes, three.** The envelope looked into on Friday 19:30: on Sunday the next one is glued and taped, and Ron says that Frank has seen the list. The car
+   lent to Sheila on Thursday 10:54: confetti and a slice of cake on Sunday. The two old brothers driven to their two addresses on Tuesday 22:50: on Wednesday 19:25 the second one rings for a cab.
+   *In the record:* all three go back to the choice that is named.
+4. *Dull or senseless:* driving is the answer to nearly every free stretch and brings only a line of takings; people who looked as if they had something to say, and had gone or spoke of the weather;
+   the radio asks in the same shape every time, and yes is almost automatic; the envelope four or five times; burglary, pockets and hold-ups on the list day after day "with nothing pushing Frank
+   toward them"; Ron's wages £20 short on Friday with £163.99 in the coat, and no way to pay him; Brenda's goods, spoilt "by Saturday", on a Saturday; small street errands that cost almost
+   nothing. **"Money stopped worrying me by Tuesday evening, once the debts came in."**
+5. *Remembers best:* the one bollard on the whole berth, and Arvids laughing until he had to sit on it; licking the flap shut after finding four hundred pounds and eleven names; Grace's covered
+   plate, her demand, and then the key to her back door; Tadeusz's £50 for a funeral, still £50 after £10 every Friday.
+
+*Mended after this:* he only sets out for somebody who will still be there when he comes, and whoever looks as if he had something to say has it (of such visits, over 16 weeks by lot, 9 in 100 came
+to nothing before, 2 now); on Friday what he has on him counts for the wages; the damage is called a cost; the goods keep for two days.
+

@@ -14,6 +14,7 @@ import { gbp, owed } from '../rules/purse.js';
 import { brings } from '../rules/deeds.js';
 import { worst } from '../rules/law.js';
 import { where } from '../rules/people.js';
+import * as Me from '../rules/me.js';
 import { teller, line, hanging, inHand, inWords, DULL, AWAY } from '../tell.mjs';
 import { say, cap, mins, risky, stands, nearby, adds, deedWords } from './say.mjs';
 import { look } from './look.mjs';
@@ -105,7 +106,7 @@ function freeWords(W, D, t, o) {
   const [l0, c, d0] = r.map(G), l = l0.replace(', who he hardly knows', ', whom he hardly knows'), l1 = nearby(W, D, t, o), d = l1 ? adds(d0, l1) : d0; return { label: l, cost: c, danger: f.late ? `${/^nothing/.test(d) ? '' : tidy(d) + '; '}he has to be indoors by ten, and somebody may knock` : d };
 }
 function menuFree(W, D, t, S, a) {
-  for (const o of a.opts) if (o.do === 'life.call') o.sign = !!W.mayBring?.(W, D, o.a?.p ?? o.a?.who); /* whoever has something on the mind shows it */
+  for (const o of a.opts) if (o.do === 'life.call') { const p = o.a?.p ?? o.a?.who, at = p && where(W, D, p, W.now + 15).at; o.sign = !!at && !!W.mayBring?.(W, D, p, W.now + Me.eta(W, D, at)); } /* whoever has something on the mind shows it */
   const by = (k) => a.opts.filter((o) => o.do === k), opt = (o, extra = {}) => ({ id: o.id, ...freeWords(W, D, t, o), ...extra }), l = [], used = new Set(), take = (o, x) => { if (!o || used.has(o.id)) return; used.add(o.id); l.push(opt(o, x)); };
   for (const o of a.opts) if (PRESS.has(o.do) && l.length < 5) take(o); const work = by('fares.work')[0], sleep = by('life.sleep')[0], wait = by('life.wait')[0], eat = by('life.eat')[0];
   if (work) { used.add(work.id); l.push({ id: work.id, macro: { do: 'drive', max: 420 }, label: `drive, and take what fares come, from the rank or over the radio${eat ? ', and eat on the way' : ''}`, cost: `until something comes up, or late in the evening, seven hours at most; seven whole hours bring about ${gbp(Math.max(200, Math.round((work.f.gain ?? 0) * 0.65 / 100) * 100))}`, danger: 'nothing to fear that he can see' }); }

@@ -313,6 +313,7 @@
   "paidout": {"crew.pay":"in wages","crew.hire":"to new hands","crew.standin":"through the man who stood in for him","crew.sign":"to a man of his who was sour","hold.car":"for a car","hold.terms":"to the car dealer","hold.share":"for a share in a shop","firm.rent":"in rent","firm.arrears":"in rent","hold.lend":"lent out","matters.takeback":"taken back from him","hands.robbed":"taken off him","hold.away":"for a share away from here","life.eat":"for food","hold.loan":"to the lender","trade.costs":"for the shop","trade.lease":"for the shop","trade.opens":"for the shop","hold.desk":"for the desk","rivals.turned":"to his informer","law.pockets":"to the police","law.search":"to the police","law.court":"in court","law.stop":"for the ticket","law.bought":"to have it squared","hold.brief":"to the solicitor","law.brief":"to the solicitor","rivals.paid":"to another firm","rivals.fixer":"to the Fixer","firm.mended":"at the garage","heads":"to people with a claim on him","story":"in what the day brought","jobs":"in what the day brought","street":"in the street","hold.buy":"for gear","fate.doctor":"to the doctor","foe":"because of the other firm","rivals.repair":"to the glazier","hold.policy":"for the policy","cars.paint":"for paint"},
   "lines": {
     "thread.in": ["{who} is standing there, and gets in.", "{who} has been standing at the door since a quarter to, and gets in.", "{who} gets in, and does not say much at first."],
+    "two.no": "{who} need not wait for Frank.",
     "goes.asking": "{who} goes to {to's} door, and has something to ask there.",
     "foe.warned": "Frank tells {to} what {head:nm} means to do, {hour:when}. [?knew:{to.He} knows it already: {knew:nm} has said it to {to.his} face.][!knew:{to.He} had not known it, and is quiet for a while.] [?stays:{to.He} will be at the office by then, as they have agreed.][!stays:{to.He} means to look twice before {to.he} opens the door to anybody.]",
     "two.either": "[?how=one:Frank means to be with {to} {hour:when}, and lets {other:nm} know that he cannot come.][?how=man:Frank means to be with {to} {hour:when}, and sends {man:nm} to {other:nm}.][?how=only:Frank says that he will come to {to} {hour:when}.][?how=none:Frank lets {to} and {other:nm} know that he can come to neither of them.][?how=not:Frank lets {to} know that he cannot come.][?broke: He had given {broke:nm} his word.]",
@@ -321,7 +322,7 @@
     "two.byman": "{who} is with {to} at {at} in Frank's place.",
     "two.vain": "[?how=said:{who} waits at {at} for Frank, who had promised to come.][?how=none:{who} waits at {at} for Frank, who had not said that he would not come.][?how=no:{who} does not wait for Frank any more.]",
     "two.reveals": "It is {from:nm} who talks about Frank, says {who}: {deed:deed} is what {from.he} tells.",
-    "two.watcher": "[?seen:It is {seen:nm} who stands there. {seen.He} knows of {deed:deed}.][!seen:It is nobody whom Frank has ever seen.]",
+    "two.watcher": "[?seen:It is {seen:nm} who stands there, says {who}, and has told {who.him} why: {seen.he} knows of {deed:deed}.][!seen:It is nobody whom Frank has ever seen.]",
     "two.spent": "{who} pays out {pence:gbp}, to others than Frank.",
     "two.paysq": "{who} pays {to} {pence:gbp}.",
     "two.getother": "{who} has {pence:gbp} of it.",

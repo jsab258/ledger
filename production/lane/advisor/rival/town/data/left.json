@@ -10,6 +10,18 @@
   "other": {"need": 0.5, "can": ["holds", "lets"]}
  },
  "cards": {
+  "S02": {"need": 0.6, "can": ["else", "holds"]},
+  "ASK2": {"need": 0.5, "can": ["else", "holds", "lets"]},
+  "ASK3": {"need": 0.5, "can": ["else", "holds", "lets"]},
+  "ASK4": {"need": 0.5, "can": ["else", "holds", "lets"]},
+  "ASK4b": {"need": 0.5, "can": ["else", "holds", "lets"]},
+  "S03": {"need": 0.5, "can": ["holds"]},
+  "F2": {"need": 0.4, "can": ["else", "lets"]},
+  "S21b": {"need": 0.5, "can": ["holds"]},
+  "S24": {"need": 0.6, "can": ["holds"]},
+  "S28": {"need": 0.6, "can": ["holds"]},
+  "S43": {"need": 0.4, "can": ["else", "lets"]},
+  "S44": {"need": 0.9, "can": ["holds"]},
   "S08": {"need": 0.6, "can": ["else", "holds", "lets"]},
   "S13": {"need": 0.4, "can": ["holds", "lets"]},
   "S14": {"need": 0.8, "can": ["alone", "holds"]},
@@ -24,7 +36,7 @@
   "S59": {"need": 0.6, "can": ["holds"]},
   "S60": {"need": 0.6, "can": ["holds"]}
  },
- "about": {"ride": "the ride", "job": "what was to be done by night", "head": "what stands between them"},
+ "about": {"ride": "the ride", "job": "what was to be done by night", "head": "what stands between them", "S44": "what the firm owes its drivers"},
  "else": {
   "ride": ["{who} has not waited for Frank: {other:nm} drove {who.him}.", "{who} has found another way without Frank. {other:nm} took {who.him} there."],
   "job": ["{who} has taken it to somebody else: {other:nm} has said yes to it.", "What {who} had for Frank by night has gone to {other:nm}."],

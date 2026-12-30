@@ -4223,7 +4223,7 @@
       1230
      ],
      "lays": 11,
-     "t": "{who} has {hurt}, and is to lie still for two weeks. The shop is shut. The goods lie at the wholesaler's, paid for, and by Saturday they will be worth nothing. {who.He} does not know whom else to ask.",
+     "t": "{who} has {hurt}, and is to lie still for two weeks. The shop is shut. The goods lie at the wholesaler's, paid for, and in two days they will be worth nothing. {who.He} does not know whom else to ask.",
      "o": [
       {
        "id": "fetch them and open up",
@@ -11639,7 +11639,7 @@
       {
        "id": "sit beside them",
        "l": "sit beside {who.him} for an hour",
-       "g": "there are bollards",
+       "g": "there is a bollard on the berth",
        "f": {
         "mins": 55,
         "warm": 0.09,

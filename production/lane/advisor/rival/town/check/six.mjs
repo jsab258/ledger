@@ -16,12 +16,12 @@ export function pairs(W, D) {
 }
 // ---- 2: of each such pair, whoever did not get him: is there anything that this one does about it before the next evening is out (not counting that he
 // waited), and does Frank see it or hear of it by then ----
-const WAITS = new Set(['two.vain', 'thread.vain', 'stayed.away', 'stands.waiting', 'waited.in.vain', 'lapses', 'word', 'hears', 'goes.home', 'mentions', 'greets', 'told.of']);
+const WAITS = new Set(['two.vain', 'thread.vain', 'stayed.away', 'stands.waiting', 'waited.in.vain', 'lapses', 'word', 'hears', 'goes.home', 'mentions', 'greets', 'told.of', 'two.no', 'ride.no', 'waited.for.him']);
 const NOT = new Set(['two.either', 'two.open', 'will.come', 'thread.starts', 'choice']);
 export function leftOut(W, D) {
   const me = D.roles.me, out = [], here = (m, p) => W.me.segs.some((s) => s.a <= m && s.b > m && s.at === p);
   for (const { d, a, b } of pairs(W, D)) { // served: he, or one of his men in his place, was with that one about it, a little before the hour or up to three hours after it
-    const got = (x) => { const due = Object.values(W.dues).find((u) => u.from === x.word), by = due?.by && at(W, due.by); if (by && ['stood.in', 'two.byman', 'ride.byman'].includes(by.k)) return true; return W.log.some((e) => e.m >= x.hour - 180 && e.m <= x.hour + 180 && (e.who === me || e.to === me || e.here?.includes(me)) && (e.who === x.p || e.to === x.p) && e.at && here(e.m, e.at) && !WAITS.has(e.k) && !NOT.has(e.k) && !e.k.startsWith('left.') && backTo(W, e, new Set([x.word, x.e.id]))); }; const ga = got(a), gb = got(b);
+    const got = (x) => { const due = Object.values(W.dues).find((u) => u.from === x.word), by = due?.by && at(W, due.by); if (by && (['stood.in', 'two.byman', 'ride.byman'].includes(by.k) || (due.how === 'kept' && ['card', 'answer', 'two.comes'].includes(by.k)))) return true; return W.log.some((e) => e.m >= x.hour - 180 && e.m <= x.hour + 180 && (e.who === me || e.to === me || e.here?.includes(me)) && (e.who === x.p || e.to === x.p) && e.at && here(e.m, e.at) && !WAITS.has(e.k) && !NOT.has(e.k) && !e.k.startsWith('left.') && backTo(W, e, new Set([x.word, x.e.id]))); }; const ga = got(a), gb = got(b);
     for (const [x, was] of [[a, ga], [b, gb]]) { if (was) continue; const end = (d + 2) * DAY, goals = new Set([x.word, x.e.id]), l = W.log.filter((e) => e.m > x.e.m && e.m < end && e.who === x.p && !WAITS.has(e.k) && !(e.k === 'thread' && e.m < x.hour) && backTo(W, e, goals)), e = l[0] ?? null; const heard = e && W.log.some((z) => z.m >= e.m && z.m < end && ((z.k === 'told.of' && z.n?.of === e.id) || (z.k === 'hears' && z.b?.includes(e.id)) || (z.id === e.id && z.to === me && z.at && here(z.m, z.at)))); out.push({ p: x.p, d, kind: String(x.e.n.row ?? x.e.n.card ?? x.e.n.head).split('.')[0], does: e?.k ?? null, heard: !!heard }); } } return out;
 }
 export function count(W, D) { return { pairs: pairs(W, D).length, left: leftOut(W, D) }; }
