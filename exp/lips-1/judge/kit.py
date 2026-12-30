@@ -1,9 +1,10 @@
 """A box for judges who are told nothing: for every line the films of all ways under letters mixed anew, and sheets of their pictures in order with the time, the word and the sound of that moment.
 usage: kit.py films_dir say_dir wav_dir out_dir seed [ways] [lines] [every: 2]      the key goes to out_dir + '.key.json', outside the box"""
 import sys, os, json, glob, subprocess, random, numpy as np, cv2
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from slit import words_of, main as slit
 PLAIN = dict(AA='ah', AE='a', AH='uh', AO='aw', AW='ow', AY='eye', EH='e', ER='er', EY='ay', IH='i', IY='ee', OW='oh', OY='oy', UH='oo', UW='oo', CH='ch', SH='sh', ZH='zh', JH='j', TH='th', DH='th', NG='ng', HH='h', SIL='')
 def sheet(film, d, out, name, every=2, cols=12, crop=(80, 262, 280, 246), size=(150, 132)):
-    c = cv2.VideoCapture(film); T = []; i = 0; lead = d['lead']; words = d['text'].replace(',', '').replace('.', '').replace('?', '').split(); snd = d['snd']
+    c = cv2.VideoCapture(film); T = []; i = 0; lead = d['lead']; words = words_of(d['text']); snd = d['snd']
     while True:
         ok, im = c.read()
         if not ok: break
@@ -30,7 +31,7 @@ def main(films, say, wavs, out, seed, ways=None, lines=None, every=2):
     order = [os.path.basename(f)[:-5] for f in sorted(glob.glob(os.path.join(say, '*.json')))]; order = [k for k in order if not lines or k in lines]; rng.shuffle(order)
     for n, k in enumerate(order, 1):
         d = json.load(open(f'{say}/{k}.json')); d['snd'] = L[k]['snd'] if k in L else []; ws = [w for w in (ways or d['ways']) if os.path.exists(f'{films}/{k}_{w}.mp4')]; rng.shuffle(ws); o = f'{out}/line{n}'; os.makedirs(o, exist_ok=True); key[f'line{n}'] = dict(line=k, kind=d['kind'], ways={chr(65 + i): w for i, w in enumerate(ws)}); open(o + '/what_he_says.txt', 'w').write(d['text'] + '\n')
-        for i, w in enumerate(ws): c = chr(65 + i); subprocess.run(['cp', f'{films}/{k}_{w}.mp4', f'{o}/{c}.mp4'], check=True); sheet(f'{films}/{k}_{w}.mp4', d, o, c, every); 
+        for i, w in enumerate(ws): c = chr(65 + i); subprocess.run(['cp', f'{films}/{k}_{w}.mp4', f'{o}/{c}.mp4'], check=True); sheet(f'{films}/{k}_{w}.mp4', d, o, c, every); slit(f'{films}/{k}_{w}.mp4', f'{say}/{k}.json', f'{wavs}/{k}.wav', f'{o}/{c}_sideways.jpg', words=d['snd'])
         wide(f'{films}/{k}_{ws[0]}.mp4', d, o, 'all')
     json.dump(key, open(out.rstrip('/') + '.key.json', 'w'), indent=1); print(json.dumps(key))
 if __name__ == '__main__': a = sys.argv; s = lambda i: a[i].split(',') if len(a) > i and a[i] != '-' else None; main(*a[1:6], s(6), s(7), int(a[8]) if len(a) > 8 else 2)

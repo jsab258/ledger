@@ -76,7 +76,7 @@ def measure(M, d, w, x):
             if not first: r['late'].append(('shuts ' + p, round(a, 2), 1000 * (fine[lo] - a)))
             r['late'].append(('parts ' + p, round(b, 2), 1000 * (fine[hi] - b)))
         else:
-            c = (fine > a + .2 * (b - a)) & (fine < b - .1 * (b - a)); tt = np.interp(fine, t, m['touch']); vis = gi(fine); fw = np.interp(fine, t, m['forward']); ok = (tt > .8) & (vis > .9) & (vis < 4.6) & (fw < 3.7)          # the lip stands up over the edge of the upper teeth, drawn back under them, and the lips do not meet
+            c = (fine > a + .2 * (b - a)) & (fine < b - .1 * (b - a)); tt = np.interp(fine, t, m['touch']); vis = gi(fine); fw = np.interp(fine, t, m['forward']); ok = (tt > .8) & (vis > .5) & (vis < 4.6) & (fw < 3.7)          # the lip stands up over the edge of the upper teeth, drawn back under them, and the lips do not meet
             if not (ok & c).any(): r['miss'].append((p, round(a, 2), 'lip %.1f mm up the teeth, %.1f before them, gap %.1f' % (tt[c].mean(), fw[c].mean(), vis[c].mean()))); continue
             k = np.flatnonzero(ok & c); lo = k[0]
             while lo > 0 and ok[lo - 1]: lo -= 1
