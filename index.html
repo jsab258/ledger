@@ -1,19 +1,15 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Walk without a clip</title>
-<meta name="claude:search" content="A small three.js quay with one grey figure to steer in third person by keyboard, game pad or touch: he walks, runs, turns, climbs kerb and steps and opens a door. Every joint is worked out by code. Three people and a second skeleton to choose from, and one button that swaps the code for a motion recording of a real person on the same path.">
+<html lang="en"><head><meta charset="utf-8"><title>One yard, one watchman</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;700;800&display=swap">
-<link rel="stylesheet" href="page/page.css">
+<link rel="stylesheet" href="yard/view/page.css">
 <script type="importmap">{"imports":{"three":"./ref/three.module.min.js"}}</script></head>
 <body>
-<canvas id="c" tabindex="0" aria-label="A quay with a grey figure that you steer"></canvas>
-<header><h1>Walk without a clip</h1><p id="who">Every joint comes from code. No recording is played.</p></header>
-<p id="help"></p>
-<div id="stick" hidden><i></i></div>
-<nav id="people" aria-label="Who walks"></nav>
-<nav id="walks" aria-label="Which walk" hidden></nav>
-<div id="act"><button id="swap" hidden></button><button id="mode">Compare with a recording</button></div>
-<p id="credit" hidden>Recordings: mocap.cs.cmu.edu, created with funding from NSF EIA-0196217. For comparing only, never part of the game.</p>
-<p id="wait">Loading…</p>
-<script type="module" src="page/app.js"></script>
+<canvas id="c" tabindex="0" aria-label="A haulier's yard at night, seen from behind the man you steer"></canvas>
+<p id="say" aria-live="polite"></p>
+<p id="hint" hidden></p>
+<p id="have"></p>
+<div id="end" hidden><p>Away with it.</p><p>Any key: another night</p></div>
+<div id="help" hidden></div>
+<p id="wait">Loading</p>
+<script type="module" src="yard/view/app.js"></script>
 </body></html>

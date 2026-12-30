@@ -1,0 +1,213 @@
+// game.js - one try at the yard, without a picture. step(dt, hands) sixty times a second. The page, the bots, the films
+// and the hand tool all run this same code, so what is measured is what is played.
+import { makeMap, rng, roomAt, inYard, floorAt, FLOOR, WALL_H } from './map.js';
+import { Place, wrap, clamp, mix, hyp } from './geom.js';
+import { Watchman } from './man.js';
+
+export const DT = 1 / 60;
+/** the hands of the player: speeds in metres a second, times in seconds. RULES.md says 1.6 / 1.2 / 0.9 / 5.5; what differs is explained in RULES-NEW.md */
+export const HANDS = {
+  walk: 2.1, crouch: 1.7, slow: 0.9, crouchSlow: 0.8, run: 5.5, runTin: 5.0, lean: 1.0,
+  acc: 16, accRun: 10, brake: 20, radius: 0.28,
+  stepWalk: 0.74, stepCrouch: 0.62, stepRun: 1.30,
+  noise: { slow: 0.4, crouch: 0.5, crouchSlow: 0.22, walk: 1, run: 2.6, lean: 0.25 }, tinRun: 13, tinWalk: 3.4, tinCrouch: 1.2,
+  tap: 0.20,                                       // shorter than this the button means: quickly
+  reach: 1.15, vault: 0.8, vaultTin: 1.15, climb: 1.5, climbTin: 2.1, van: 1.25, down: 0.55, window: 1.0, windowTin: 1.35,
+  force: 0.85, blows: 3, forceNoise: 9, crack: 14, drawerQuick: 0.8, drawerSlow: 2.3, drawerLoud: 6, drawerSoft: 1.5,
+  throwMax: 24, stones: 3, held: 1.7, grabFrom: 0.25,
+};
+/** how far a thing is heard when it lands on something */
+const LAND = { gravel: 9, setts: 11, mud: 7, water: 11, coal: 10, tin: 20, boards: 10, roof: 16, lane: 9, metal: 16, wood: 12, wall: 10, glass: 16 };
+const METAL = { lorry: 1, van: 1, bonnet: 1, skip: 1, skipOut: 1, barrels: 1, drums: 1, wheel: 0, pipes: 1, bin: 1 };
+
+export const NOHANDS = { mx: 0, mz: 0, run: false, slow: false, use: false, crouch: false, lean: false, aim: false, fire: false, tear: false, drop: false, tx: 0, ty: 0, tz: 0 };
+
+export class Game {
+  constructor(o = {}) {
+    this.o = o; this.seed = o.seed ?? 1; this.level = o.level ?? 0; this.fix = o.fix ?? { lanterns: [], nailed: false, barred: false, belt: false }; this.coatKnown = this.level > 0;
+    this.t = 0; this.events = []; this.log = []; this.R = rng(this.seed * 104729 + 3); this.done = null;
+    this.map = makeMap(this.seed, { first: o.first ?? this.seed === 1 }); this.pl = new Place(this.map);
+    for (const l of this.fix.lanterns) this.map.lamps.push({ id: 'lantern-' + l.id, lantern: true, name: 'lantern', x: l.x, y: l.y ?? 1.5, z: l.z, r: 6.0, i: 0.75, on: true, broken: false, sw: { x: l.x, z: l.z } });
+    if (this.fix.nailed) this.map.window.nailed = true; if (this.fix.barred) this.map.doors.office.barred = true; if (this.fix.belt) this.map.key.belt = true;
+    const s = o.at || this.map.start;
+    this.p = { x: s.x, z: s.z, y: 0, vx: 0, vz: 0, yaw: s.yaw ?? 0, crouch: false, lean: null, act: null, on: null, held: null, stones: HANDS.stones, tin: false, key: false, coat: true, loose: 1, still: 0, walked: 0, light: 0, lamp: 0, near: null, hold: 0, useWas: false, gone: 0, room: 'out', speed: 0, aim: null, breath: 0 };
+    this.tin = { where: 'drawer', drawer: this.map.tinIn, x: 0, z: 0 }; this.stones = []; this.wireless = { on: false, loud: false }; this.kettle = { state: 'cold', t: 0 }; this.officeLight = false;
+    this.seenEver = 0; this.stats = { seen: 0, lost: 0, caught: 0, loose: 0, near: 0, nearAt: [], hunts: 0, way: {}, sounds: 0, firstSeen: null, looksNear: 0 };
+    this.man = o.noman ? null : new Watchman(this, o.man || {});
+  }
+  ev(type, d = {}) { this.events.push({ type, t: this.t, ...d }); }
+  /** a sound in the world. reach: how far a listening man hears it in the open at night */
+  sound(kind, x, z, reach, o = {}) { const e = { type: 'sound', kind, x, z, y: o.y ?? 0, reach, by: o.by || 'player', t: this.t, vol: o.vol }; this.events.push(e); if (e.by === 'player' && reach > 3) this.stats.sounds++; if (this.man && e.by !== 'man') this.man.hear(e); return e; }
+  note(k, v) { this.log.push([+this.t.toFixed(2), k, v]); }
+
+  step(dt, h) {
+    this.events.length = 0; if (this.done) { this.t += dt; if (this.man) this.man.step(dt); return this.events; }
+    this.t += dt; this.things(dt); this.player(dt, h); this.light(); if (this.man) this.man.step(dt); this.nearMiss(dt); this.after(); return this.events;
+  }
+
+  // ---- light ---------------------------------------------------------------------------------------------------------
+  /** light at a place, 0..1, from the lamps alone (his torch comes on top, in man.js) */
+  lamp(x, y, z) {
+    let l = 0.1; for (const a of this.map.lamps) { if (!a.on || a.broken) continue; const dx = x - a.x, dz = z - a.z, dy = y - a.y, d2 = dx * dx + dz * dz + dy * dy; if (d2 > a.r * a.r) continue; const f = a.i * (1 - d2 / (a.r * a.r)); if (f < 0.03) continue; const b = this.pl.blocked(a.x, a.y - 0.15, a.z, x, y, z); if (b) continue; l += f; }
+    const r = roomAt(x, z); if (r === 'office') { if (this.officeLight) l += z > 5.4 ? 0.65 : (x < 16.4 ? 0.35 : 0.14); else l *= 0.7; } else if (r === 'shed') l = Math.min(l, 0.75) * 0.8;
+    return Math.min(1, l);
+  }
+  light() { const p = this.p; if ((this.tickL = (this.tickL || 0) + 1) % 3) return; const a = this.lamp(p.x, p.y + (p.crouch ? 0.7 : 1.25), p.z), b = this.lamp(p.x, p.y + 0.3, p.z); p.lamp = Math.max(a, b * 0.8); }
+
+  // ---- the player ----------------------------------------------------------------------------------------------------
+  player(dt, h) {
+    const p = this.p, H = HANDS; p.gone += dt; const press = h.use && !p.useWas, lift = !h.use && p.useWas; p.useWas = h.use;
+    const was = this.was ||= {}, edge = k => { const w = h[k] && !was[k]; was[k] = h[k]; return w; }, eC = edge('crouch'), eL = edge('lean'), eF = edge('fire'), eT = edge('tear'), eD = edge('drop');
+    if (p.held) { this.heldStep(dt, eT, h); return; }
+    if (p.act) { this.actStep(dt, h, press, lift); if (p.act && !p.act.free) return; }
+    // stance
+    if (eC && !(p.act && p.act.free)) { p.crouch = !p.crouch; p.lean = p.crouch ? p.lean : p.lean; this.ev('stance', { crouch: p.crouch }); }
+    let m = Math.hypot(h.mx, h.mz), mx = m > 1e-6 ? h.mx / m : 0, mz = m > 1e-6 ? h.mz / m : 0; m = Math.min(1, m);
+    if (eL) { if (p.lean) p.lean = null; else { p.lean = this.wallNear(p.x, p.z); if (p.lean) this.ev('lean', {}); } }
+    if (h.run && m > 0.3 && p.crouch && !p.on) { p.crouch = false; this.ev('stance', { crouch: false }); }
+    let v = 0, mode = 'still'; if (m > 0.05) { if (h.run && !p.lean) { v = p.tin ? H.runTin : H.run; mode = 'run'; if (p.on) { v = 2.2; mode = 'walk'; } } else if (p.crouch) { const slow = h.slow || m < 0.55; v = slow ? H.crouchSlow : H.crouch; mode = slow ? 'crouchSlow' : 'crouch'; } else { const slow = h.slow || m < 0.55; v = slow ? H.slow : H.walk; mode = slow ? 'slow' : 'walk'; } }
+    // along the wall
+    if (p.lean) { const L = p.lean, away = mx * L.nx + mz * L.nz; if (h.run && m > 0.3 || away > 0.8 && m > 0.5) p.lean = null; else { const s = mx * -L.nz + mz * L.nx; mx = -L.nz * Math.sign(s); mz = L.nx * Math.sign(s); v = Math.abs(s) > 0.3 && m > 0.05 ? Math.min(v, p.crouch ? 0.9 : H.lean) : 0; if (v) mode = 'lean'; const nx = p.x + mx * 0.34, nz = p.z + mz * 0.34, q = this.wallNear(nx, nz, L); if (v && !q) { v = 0; p.lean.edge = Math.sign(s); } else { p.lean.edge = 0; if (q && v) { p.lean = { ...q, edge: 0 }; } } p.yaw += wrap(Math.atan2(L.nx, L.nz) - p.yaw) * Math.min(1, dt * 14); } }
+    if (h.aim) { v = Math.min(v, 1.2); if (mode === 'run') mode = 'walk'; p.aim = [h.tx, h.ty, h.tz]; p.yaw += wrap(Math.atan2(h.tx - p.x, h.tz - p.z) - p.yaw) * Math.min(1, dt * 12); } else p.aim = null;
+    const tx = mx * v, tz = mz * v; p.tvx = tx; p.tvz = tz; const ax = tx - p.vx, az = tz - p.vz, al = Math.hypot(ax, az), lim = (v < 0.1 ? H.brake : Math.hypot(p.vx, p.vz) > 2.2 && v > 2.5 ? H.accRun : H.acc) * dt, k = al > lim ? lim / al : 1; p.vx += ax * k; p.vz += az * k;
+    const ox = p.x, oz = p.z; p.x += p.vx * dt; p.z += p.vz * dt; const tall = p.crouch ? 1.0 : 1.75;
+    if (p.on) this.onTop(ox, oz); else { p.y = this.pl.ground(p.x, p.z); const hit = this.pl.push(p, H.radius, p.y, tall); if (hit && dt > 0) { const rx = (p.x - ox) / dt, rz = (p.z - oz) / dt; if (Math.hypot(rx, rz) < Math.hypot(p.vx, p.vz)) { p.vx = p.tvx = rx; p.vz = p.tvz = rz; } } if (this.man && !this.man.away) { const m = this.man, dx = p.x - m.x, dz = p.z - m.z, d = Math.hypot(dx, dz); if (d < 0.5 && d > 1e-6 && Math.abs(p.y) < 1) { p.x = m.x + dx / d * 0.5; p.z = m.z + dz / d * 0.5; this.pl.push(p, H.radius, p.y, tall); m.touched(); } } }
+    p.speed = Math.hypot(p.vx, p.vz); p.mode = p.speed < 0.15 ? 'still' : mode; p.still = p.speed < 0.15 ? p.still + dt : 0; if (p.speed > 0.3 && !p.lean && !h.aim) p.yaw += wrap(Math.atan2(p.vx, p.vz) - p.yaw) * Math.min(1, dt * (p.speed > 3 ? 11 : 13));
+    p.room = roomAt(p.x, p.z); this.tread(Math.hypot(p.x - ox, p.z - oz), mode, dt);
+    // hands
+    p.near = this.reachFor(); if (press && p.near) this.use(p.near); if (eF && !p.act) this.throwStone(h); if (eD && p.tin) this.dropTin();
+    if (p.near && p.near.do === 'cross' && !h.run) p.near = p.near;
+  }
+  /** a wall to stand against: the nearest side of something at least as high as he stands */
+  wallNear(x, z, same = null) { let best = null, bd = 0.75; const need = this.p.crouch ? 0.85 : 1.25, y = this.p.y; for (const b of this.pl.near(x, z)) { if (b.y1 < y + need || b.y0 > y + 0.7) continue; const nx = clamp(x, b.x0, b.x1), nz = clamp(z, b.z0, b.z1), dx = x - nx, dz = z - nz, d = Math.hypot(dx, dz); if (d > bd || d < 1e-6) continue; let ux = dx / d, uz = dz / d; if (Math.abs(ux) > 0.02 && Math.abs(uz) > 0.02) continue; if (same && ux * same.nx + uz * same.nz < 0.9) continue; bd = d; best = { nx: Math.round(ux), nz: Math.round(uz), b, edge: 0 }; } return best; }
+  tread(way, mode, dt) {
+    const p = this.p, H = HANDS; if (p.on && p.speed < 0.2) return; p.walked += way; const len = mode === 'run' ? H.stepRun : p.crouch || p.lean ? H.stepCrouch : H.stepWalk; if (p.walked < len) return; p.walked = 0; const f = floorAt(this.map, p.x, p.z, p.y); p.floor = f; let r = FLOOR[f] * (H.noise[mode] ?? 1); if (f === 'tin') r = mode === 'crouchSlow' ? 5 : mode === 'crouch' ? 9 : mode === 'slow' ? 8 : 17;
+    this.sound('step', p.x, p.z, r, { y: p.y, floor: f, vol: mode }); const e = this.events[this.events.length - 1]; e.floor = f; e.mode = mode;
+    if (p.tin) { const q = mode === 'run' ? H.tinRun : mode === 'walk' ? H.tinWalk : H.tinCrouch; if (q > 1.5) { this.sound('rattle', p.x, p.z, q, { y: 1 }); } }
+  }
+  // ---- on top of the van ----
+  onTop(ox, oz) { const p = this.p, b = p.on, r = 0.18; p.y = b.top; p.x = clamp(p.x, b.x0 + r, b.x1 - r); p.z = clamp(p.z, b.z0 + r, b.z1 - r); }
+
+  // ---- what is within reach. A list in the order of what one most likely means ----------------------------------------------
+  reachFor() {
+    const p = this.p, m = this.map, H = HANDS; let best = null, bs = 1e9; const fx = Math.sin(p.yaw), fz = Math.cos(p.yaw);
+    const add = (x, z, o, r = H.reach, bias = 0, all = false) => { const dx = x - p.x, dz = z - p.z, d = Math.hypot(dx, dz); if (d > r) return; const f = d > 0.15 ? (dx * fx + dz * fz) / d : 1; if (!all && f < -0.25) return; const s = d - 0.6 * f + bias; if (s < bs) { bs = s; best = o; } };
+    if (p.on) { const b = p.on; if (b.id === 'van') { if (p.x > 38.4) add(39.6, p.z, { do: 'overVan', text: 'over the wall' }, 1.6, -0.6); const L = [[b.x0, p.z], [p.x, b.z0], [p.x, b.z1]]; for (const [x, z] of L) add(x, z, { do: 'down', text: 'climb down', x, z }, 0.95, 0.2); } return best; }
+    if (this.tin.where === 'ground') add(this.tin.x, this.tin.z, { do: 'pickTin', text: 'pick up the tin' }, 1.0, -0.8, true);
+    if (m.key && !m.key.taken && !m.key.belt && !p.key) add(m.key.at[0], m.key.at[1], { do: 'key', text: 'take the key' }, 1.0, -0.5);
+    if (m.key.belt && !p.key && this.man && !p.tin) { const w = this.man, back = (p.x - w.x) * Math.sin(w.yaw) + (p.z - w.z) * Math.cos(w.yaw); if (back < 0.1) add(w.x, w.z, { do: 'belt', text: 'lift the key off his belt' }, 0.95, -0.9); }
+    m.drawers.forEach((d, i) => { if (d.a < 0.99) add(d.at[0], d.at[1], { do: 'drawer', i, text: 'open the drawer', two: true }, 0.8, -0.1); });
+    for (const d of Object.values(m.doors)) { const [cx, cz] = d.axis === 'x' ? [d.x + d.w / 2, d.z] : [d.x, d.z + d.w / 2]; if (d.a < 0.5) { if (d.locked) add(cx, cz, p.key ? { do: 'unlock', door: d, text: 'unlock the door' } : { do: 'locked', door: d, text: d.barred ? 'locked and barred. Hold: put your shoulder to it' : 'locked. Hold: put your shoulder to it', two: true, force: true }, 1.2); else add(cx, cz, { do: 'door', door: d, text: d.sheet ? 'pull the tin aside' : d.id === 'wicket' ? 'open the gate' : 'open the door', two: true }, 1.2); } else { const e = this.leafEnd(d); add(e[0], e[1], { do: 'shut', door: d, text: 'close it' }, 0.9, 0.75); } }
+    { const w = m.window, out = p.z < 2.5; const q = out ? w.out : w.in; if (w.a > 0.9) add(q[0], q[1], { do: 'window', out, text: out ? 'climb in' : 'climb out' }, 0.95, -0.2); else add(q[0], q[1], { do: 'sash', out, text: w.nailed ? 'nailed up. Hold: break it in' : 'open the window', two: true, force: w.nailed }, 0.95, -0.1); }
+    for (const a of m.lamps) if (a.on && !a.broken) add(a.sw.x, a.sw.z, { do: 'lamp', lamp: a, text: a.lantern ? 'put out the lantern' : 'switch off the ' + a.name }, a.lantern ? 1.1 : 0.9, 0.1); else if (!a.broken && !a.on) add(a.sw.x, a.sw.z, { do: 'lampOn', lamp: a, text: 'switch the lamp on' }, 0.7, 0.9);
+    { const w = m.hut.wireless; add(w.at[0], w.at[1], { do: 'wireless', text: this.wireless.loud ? 'turn the wireless down' : 'turn the wireless up' }, 0.9); }
+    { const k = m.tea.kettle; add(k.x - 0.6, k.z, { do: 'kettle', text: this.kettle.state === 'cold' ? 'put the kettle on' : 'take the kettle off' }, 0.75, 0.25); }
+    { const w = m.ways.low; if (Math.abs(p.z - w.z) < w.half) add(w.x, p.z, { do: 'vault', way: w, text: 'over the wall' }, 0.95); }
+    { const w = m.ways.coal; if (Math.abs(p.x - w.x) < w.half + (p.z > 0 ? 1.0 : 0)) add(p.x, p.z > 0 ? 0.05 : -1.35, { do: 'climb', way: w, text: 'climb over the wall' }, p.z > 0 ? 0.85 : 0.85); }
+    { const v = m.van; if (p.y < 0.5) { const cx = clamp(p.x, v.x0, v.x1), cz = clamp(p.z, v.z0, v.z1 + 0.75); if (Math.hypot(cx - p.x, cz - p.z) < 0.75 && p.x < 39.4) add(cx, cz, { do: 'van', text: 'climb onto the van', x: cx, z: Math.min(cz, v.z1) }, 0.9, 0.35); } }
+    for (const q of [[m.coal.x1 - 0.5, m.coal.z1 - 0.4], [9.9, 14.3], [0.7, 23.3], [-0.8, 23.4]]) if (p.stones < H.stones) add(q[0], q[1], { do: 'stones', text: 'pick up stones' }, 1.0, 0.6);
+    return best;
+  }
+  leafEnd(d) { const b = this.pl.leaf[d.id]; return [(b.x0 + b.x1) / 2, (b.z0 + b.z1) / 2]; }
+
+  // ---- begin what the button means ----
+  use(n) {
+    const p = this.p, H = HANDS, m = this.map; const go = (kind, dur, o = {}) => { p.act = { kind, t: 0, dur, ...o }; p.lean = null; this.ev('act', { kind, dur }); return p.act; }, face = (x, z) => { p.wantYaw = Math.atan2(x - p.x, z - p.z); };
+    switch (n.do) {
+      case 'pickTin': face(this.tin.x, this.tin.z); go('pick', 0.4, { end: () => { if (this.tin.where === 'ground') { this.tin.where = 'player'; p.tin = true; this.sound('rattle', p.x, p.z, 3); this.ev('tin', { how: 'taken' }); } } }); break;
+      case 'key': face(m.key.x, m.key.z); go('pick', 0.35, { high: true, end: () => { p.key = true; m.key.taken = true; this.sound('key', p.x, p.z, 2.2); this.ev('key', {}); this.note('key'); } }); break;
+      case 'belt': go('pick', 0.55, { high: true, steal: true, end: () => { const w = this.man; if (Math.hypot(w.x - p.x, w.z - p.z) < 1.25) { p.key = true; m.key.taken = true; this.sound('key', p.x, p.z, 0.9); this.ev('key', { belt: true }); this.note('key', 'belt'); } } }); break;
+      case 'drawer': { const d = m.drawers[n.i]; face(d.x, d.z); go('two', H.drawerQuick, { slow: H.drawerSlow, loud: H.drawerLoud, soft: H.drawerSoft, sound: 'drawer', obj: d, at: d.at, end: () => { d.a = 1; if (this.tin.where === 'drawer' && this.tin.drawer === n.i) { this.tin.where = 'player'; p.tin = true; this.sound('rattle', p.x, p.z, 2.4); this.ev('tin', { how: 'taken' }); this.note('tin'); } else this.ev('empty', {}); } }); break; }
+      case 'unlock': face(n.door.x + (n.door.axis === 'x' ? n.door.w / 2 : 0), n.door.z); go('unlock', 0.6, { end: () => { n.door.locked = false; this.sound('lock', p.x, p.z, 2); this.stats.way.office = 'key'; } }); break;
+      case 'door': { const d = n.door, [cx, cz] = d.axis === 'x' ? [d.x + d.w / 2, d.z] : [d.x, d.z + d.w / 2]; face(cx, cz); if (d.id === 'office' && !this.stats.way.office) this.stats.way.office = d.byKey ? 'key' : 'open'; go('two', d.quick, { slow: d.slow, loud: d.loud, soft: d.soft, sound: d.sheet ? 'sheet' : 'door', obj: d, door: true, end: () => { d.a = 1; d.state = 'open'; d.moved = this.t; this.pl.setLeaf(d); } }); break; }
+      case 'shut': { const d = n.door; go('shut', 0.6, { obj: d, end: () => { d.a = 0; d.state = 'shut'; d.moved = null; this.pl.setLeaf(d); this.sound('door', p.x, p.z, d.sheet ? 3.5 : 2.2, { vol: 'soft' }); } }); break; }
+      case 'locked': { const d = n.door; face(d.x + d.w / 2, d.z); go('force', H.force, { n: 0, need: d.barred ? H.blows + 2 : H.blows, obj: d, name: 'door', done: () => { d.locked = false; d.broken = true; d.a = 1; d.state = 'open'; d.moved = this.t; this.pl.setLeaf(d); this.stats.way.office = 'force'; } }); this.sound('handle', p.x, p.z, 2.6); break; }
+      case 'sash': { const w = m.window; face(w.out[0], 2.52); if (w.nailed) go('force', H.force * 0.8, { n: 0, need: 2, obj: w, name: 'window', glass: true, done: () => { w.a = 1; w.state = 'open'; w.nailed = false; w.broken = true; w.moved = this.t; } }); else go('two', w.quick, { slow: w.slow, loud: w.loud, soft: w.soft, sound: 'sash', obj: w, end: () => { w.a = 1; w.state = 'open'; w.moved = this.t; } }); break; }
+      case 'window': { const w = m.window, a = [p.x, p.z], b = n.out ? w.in : w.out; go('through', p.tin ? H.windowTin : H.window, { from: a, to: b, h: 0.55, end: () => { this.sound('thud', p.x, p.z, p.tin ? 3.6 : 2.4); if (n.out && !this.stats.way.office) this.stats.way.office = 'window'; } }); break; }
+      case 'lamp': go('pick', 0.22, { high: true, end: () => { n.lamp.on = false; n.lamp.off = this.t; n.lamp.by = 'player'; this.sound('click', p.x, p.z, 2.2); this.ev('lamp', { id: n.lamp.id, on: false }); } }); break;
+      case 'lampOn': go('pick', 0.22, { high: true, end: () => { n.lamp.on = true; this.sound('click', p.x, p.z, 2.2); this.ev('lamp', { id: n.lamp.id, on: true }); } }); break;
+      case 'wireless': go('pick', 0.3, { high: true, end: () => { const w = this.wireless; if (w.loud) { w.loud = false; w.by = null; } else { w.on = true; w.loud = true; w.by = 'player'; w.t = this.t; } this.ev('wireless', { ...w }); } }); break;
+      case 'kettle': go('pick', 0.35, { high: true, end: () => { const k = this.kettle; if (k.state === 'cold') { k.state = 'heating'; k.t = 0; k.by = 'player'; this.sound('click', p.x, p.z, 2.5); } else { k.state = 'cold'; k.t = 0; } this.ev('kettle', { state: k.state }); } }); break;
+      case 'vault': { const s = p.x > n.way.x ? -1 : 1; go('vault', p.tin ? H.vaultTin : H.vault, { from: [p.x, p.z], to: [n.way.x + s * 0.85, p.z], h: 1.15, end: () => { this.sound('thud', p.x, p.z, 4.5); this.pass('low', s); } }); break; }
+      case 'climb': { const s = p.z > n.way.z ? -1 : 1, x = clamp(p.x, n.way.x - n.way.half + 0.1, n.way.x + n.way.half - 0.1); go('climb', (p.tin ? H.climbTin : H.climb) * (s < 0 ? 0.85 : 1.1), { from: [p.x, p.z], to: [x, s > 0 ? 0.55 : -1.9], h: WALL_H + 0.1, y0: p.y, end: () => { if (s > 0) this.sound('coal', p.x, p.z, p.crouch ? 5 : 8); else this.sound('thud', p.x, p.z, 5); this.pass('coal', s); } }); break; }
+      case 'van': { const v = m.van; go('mount', H.van, { from: [p.x, p.z], to: [clamp(n.x, v.x0 + 0.45, v.x1 - 0.45), clamp(n.z, v.z0 + 0.45, v.z1 - 0.45)], y0: p.y, y1: v.top, end: () => { p.on = { id: 'van', x0: v.x0, x1: v.x1, z0: v.z0, z1: v.z1, top: v.top }; p.crouch = true; this.sound('roof', p.x, p.z, 6); } }); break; }
+      case 'down': { const b = p.on; const dx = n.x - p.x, dz = n.z - p.z, d = Math.hypot(dx, dz) || 1, o = { x: n.x + dx / d * 0.75, z: n.z + dz / d * 0.75 }; if (n.z >= b.z1 - 0.01) o.z = b.z1 + 1.2; this.pl.push(o, H.radius, 0, 1.6); go('drop', H.down, { from: [p.x, p.z], to: [o.x, o.z], y0: b.top, y1: 0, end: () => { p.on = null; p.y = 0; this.sound('thud', p.x, p.z, 5); } }); break; }
+      case 'overVan': go('climb', p.tin ? 1.25 : 0.95, { from: [p.x, p.z], to: [40.95, p.z], h: WALL_H + 0.1, y0: p.on.top, end: () => { p.on = null; p.y = 0; this.sound('thud', p.x, p.z, 6); this.pass('van', -1); } }); break;
+      case 'stones': go('pick', 0.5, { end: () => { p.stones = H.stones; this.sound('stone', p.x, p.z, 2.5); this.ev('stones', { n: p.stones }); } }); break;
+    }
+  }
+  /** over, in or out: which way he came and went */
+  pass(id, s) { const w = this.stats.way; if (s > 0) { w.in = id; } else w.out = id; }
+  actStep(dt, h, press, lift) {
+    const p = this.p, a = p.act, H = HANDS; a.t += dt; p.vx *= 0.7; p.vz *= 0.7; p.tvx = p.tvz = 0; p.speed = 0; p.mode = 'act'; p.still = 0; if (p.wantYaw != null) p.yaw += wrap(p.wantYaw - p.yaw) * Math.min(1, dt * 16); this.near0 = null; p.near = null;
+    const end = () => { p.act = null; p.wantYaw = null; a.end && a.end(); };
+    if (a.kind === 'two') {                                            // quickly or quietly: the first fifth of a second is the same movement
+      if (!a.how) { if (!h.use) { a.how = 'quick'; a.t0 = a.t; } else if (a.t > H.tap) { a.how = 'slow'; a.p = a.t / a.slow; this.ev('how', { how: 'slow' }); } if (a.how === 'quick') this.sound(a.sound, p.x, p.z, a.loud, { vol: 'loud' }); }
+      if (a.how === 'quick') { a.p = (a.t - a.t0 + 0.05) / a.dur; } else if (a.how === 'slow') { if (h.use) { a.p += dt / a.slow; if ((a.n = (a.n || 0) + dt) > 0.55) { a.n = 0; this.sound(a.sound, p.x, p.z, a.soft, { vol: 'soft' }); } } else { a.rest = (a.rest || 0) + dt; if (Math.hypot(h.mx, h.mz) > 0.3 || a.rest > 1.2) { if (a.obj) a.obj.a = clamp(a.p, 0, 0.45); if (a.door) this.pl.setLeaf(a.obj); p.act = null; p.wantYaw = null; return; } } } else a.p = a.t / a.slow;
+      if (a.obj && !a.obj.id?.startsWith?.('desk')) { a.obj.a = Math.max(a.obj.a || 0, clamp(a.p, 0, 1)); if (a.door) this.pl.setLeaf(a.obj); } else if (a.obj) a.obj.a = clamp(a.p, 0, 0.98); if (a.p >= 1) end(); return;
+    }
+    if (a.kind === 'force') {                                          // one tries the handle; who holds on puts his shoulder to it
+      if (!h.use && a.t > 0.1 && a.n === 0 && !a.go) { p.act = null; p.wantYaw = null; this.ev('locked', {}); return; } if (h.use && a.t > 0.28) a.go = true; if (!a.go) return; if (!h.use && a.t > a.next) { p.act = null; p.wantYaw = null; a.obj.blows = a.n; return; }
+      if (a.next == null) { a.n = a.obj.blows || 0; a.next = 0.28 + a.dur * 0.55; } if (a.t >= a.next) { a.n++; a.obj.blows = a.n; a.next += a.dur; const last = a.n >= a.need; this.sound(a.glass ? 'glass' : last ? 'crack' : 'blow', p.x, p.z, last ? H.crack : H.forceNoise, { vol: 'loud' }); if (last) { p.act = null; p.wantYaw = null; a.done(); } } a.beat = clamp(1 - (a.next - a.t) / a.dur, 0, 1); return;
+    }
+    if (a.from) {                                                       // over, through, up, down: his hips go along a line
+      const u = clamp(a.t / a.dur, 0, 1), e = u * u * (3 - 2 * u); p.x = mix(a.from[0], a.to[0], e); p.z = mix(a.from[1], a.to[1], e); const y0 = a.y0 ?? this.pl.ground(...a.from), y1 = a.y1 ?? (a.kind === 'drop' ? 0 : this.pl.ground(...a.to)); p.wantYaw = Math.hypot(a.to[0] - a.from[0], a.to[1] - a.from[1]) > 0.1 ? Math.atan2(a.to[0] - a.from[0], a.to[1] - a.from[1]) : p.yaw;
+      if (a.kind === 'vault' || a.kind === 'through') p.y = mix(y0, y1, u) + a.h * 0.72 * Math.sin(Math.PI * Math.min(1, u * 1.05)) ** 0.8 * (u < 1 ? 1 : 0); else if (a.kind === 'climb') { const up = clamp(u / 0.55, 0, 1), dn = clamp((u - 0.68) / 0.32, 0, 1); p.y = mix(mix(y0, a.h - 0.35, up * up * (3 - 2 * up)), y1, dn * dn); const s = clamp((u - 0.38) / 0.34, 0, 1), q = s * s * (3 - 2 * s); p.x = mix(a.from[0], a.to[0], q); p.z = mix(a.from[1], a.to[1], q); } else if (a.kind === 'mount') { const up = clamp(u / 0.7, 0, 1); p.y = mix(y0, y1, up * up * (3 - 2 * up)); const s = clamp((u - 0.35) / 0.65, 0, 1), q = s * s * (3 - 2 * s); p.x = mix(a.from[0], a.to[0], q); p.z = mix(a.from[1], a.to[1], q); } else p.y = mix(y0, y1, u * u);
+      p.room = roomAt(p.x, p.z); if (u >= 1) { p.y = y1; end(); } return;
+    }
+    if (a.t >= a.dur) end();
+  }
+  // ---- a stone ----
+  throwStone(h) {
+    const p = this.p; if (p.stones <= 0) { this.ev('nostone', {}); return; } p.stones--; p.lean = null; let tx = h.tx, ty = h.ty, tz = h.tz; const dx = tx - p.x, dz = tz - p.z, d = Math.hypot(dx, dz) || 1, D = Math.min(d, HANDS.throwMax); tx = p.x + dx / d * D; tz = p.z + dz / d * D; const lamp = this.map.lamps.find(a => Math.hypot(a.x - tx, a.z - tz) < 0.5 && Math.abs(a.y - ty) < 0.6); const e = lamp ? 0.05 + 0.012 * D : 0.12 + 0.03 * D, g = () => (this.R() + this.R() + this.R() - 1.5) / 1.5; tx += g() * e; tz += g() * e; if (lamp) ty += g() * e;
+    const T = 0.30 + D / 17, y0 = p.y + (p.crouch ? 1.1 : 1.6); this.stones.push({ x: p.x, y: y0, z: p.z, vx: (tx - p.x) / T, vz: (tz - p.z) / T, vy: (ty - y0) / T + 4.905 * T, t: 0, by: 'player', fx: p.x, fz: p.z }); p.act = { kind: 'throw', t: 0, dur: 0.42, free: true }; p.yaw = Math.atan2(dx, dz); this.ev('throw', { n: p.stones }); this.sound('whoosh', p.x, p.z, 1.6);
+  }
+  stonesStep(dt) {
+    for (const s of this.stones) { if (s.rest != null) { s.rest += dt; continue; } const n = 2; for (let i = 0; i < n; i++) { const q = dt / n, ox = s.x, oy = s.y, oz = s.z; s.vy -= 9.81 * q; s.x += s.vx * q; s.y += s.vy * q; s.z += s.vz * q; s.t += q; let hit = null, mat = null;
+        for (const a of this.map.lamps) if (!a.broken && Math.hypot(a.x - s.x, a.y - s.y, a.z - s.z) < 0.34) { a.broken = true; a.on = false; a.off = this.t; a.by = 'player'; hit = 'lamp'; mat = 'glass'; this.ev('lamp', { id: a.id, on: false, broken: true }); break; }
+        if (!hit) { const g = this.pl.ground(s.x, s.z); if (s.y <= g + 0.03) { hit = 'ground'; mat = floorAt(this.map, s.x, s.z); s.y = g + 0.03; } else for (const b of this.pl.near(s.x, s.z)) if (s.x > b.x0 && s.x < b.x1 && s.z > b.z0 && s.z < b.z1 && s.y > b.y0 && s.y < b.y1) { hit = 'box'; mat = METAL[b.kind] ? 'metal' : b.kind === 'pane' ? 'glass' : b.solidWall ? 'wall' : 'wood'; if (oy >= b.y1 - 0.05 && s.vy < 0) { s.y = b.y1 + 0.03; hit = 'top'; } else { s.x = ox; s.z = oz; } break; } }
+        if (hit) { if (!s.hit) { s.hit = true; this.sound(mat === 'glass' ? 'glass' : 'stone', s.x, s.z, LAND[mat] ?? 9, { y: s.y, by: 'stone', from: [s.fx, s.fz] }); const e = this.events[this.events.length - 1]; e.floor = mat; e.from = [s.fx, s.fz]; } if (hit === 'lamp') { s.vx *= 0.2; s.vz *= 0.2; s.vy = -1; } else if (hit === 'box') { s.vx = s.vz = 0; } else { s.rest = 0; break; } } } }
+    if (this.stones.length > 12) this.stones.shift();
+  }
+  dropTin() { const p = this.p; p.tin = false; this.tin.where = 'ground'; const o = { x: p.x + Math.sin(p.yaw) * 0.45, z: p.z + Math.cos(p.yaw) * 0.45 }; this.pl.push(o, 0.14, p.y, 0.2); this.tin.x = o.x; this.tin.z = o.z; this.sound('tin', o.x, o.z, 9); this.ev('tin', { how: 'dropped' }); this.note('drop'); }
+
+  // ---- in his grip ----
+  heldStep(dt, tear, h) {
+    const p = this.p, H = HANDS, a = p.held; a.t += dt; p.vx = p.vz = p.tvx = p.tvz = p.speed = 0; p.mode = 'held'; p.near = null; const m = this.man; p.yaw += wrap(m.yaw + 0.3 - p.yaw) * Math.min(1, dt * 10);
+    if (tear && a.t > H.grabFrom && a.t < H.held && p.loose > 0) { p.loose--; p.held = null; p.coat = false; this.stats.loose++; this.ev('loose', {}); this.sound('tear', p.x, p.z, 6); m.shaken(); const dx = p.x - m.x, dz = p.z - m.z, d = Math.hypot(dx, dz) || 1; let ux = dx / d, uz = dz / d; const q = Math.hypot(h.mx, h.mz); if (q > 0.3) { ux = h.mx / q; uz = h.mz / q; } p.vx = ux * 4.5; p.vz = uz * 4.5; p.crouch = false; this.note('loose'); return; }
+    if (a.t >= H.held) this.throwOut();
+  }
+  /** he has you: hands on the collar */
+  grab() { const p = this.p; if (p.held || this.done) return; p.act = null; p.lean = null; if (p.on) { p.on = null; } p.y = this.pl.ground(p.x, p.z); this.pl.push(p, HANDS.radius, p.y, 1.7); p.held = { t: 0 }; p.crouch = false; this.stats.caught++; if (p.tin) { p.tin = false; this.tin.where = 'man'; this.ev('tin', { how: 'lost' }); } this.ev('grab', { again: p.loose <= 0 }); this.note('caught'); }
+  /** can he lay hands on him just now? Not when he is already over the top */
+  canGrab() { const p = this.p, a = p.act; if (p.held || this.done || p.y > 2.2) return false; if (a && a.from && a.kind !== 'mount' && a.t / a.dur > 0.5) return false; return !this.pl.blocked(this.man.x, 1.0, this.man.z, p.x, p.y + 0.8, p.z); }
+  throwOut() { this.done = 'caught'; this.ev('done', { how: 'caught' }); this.note('out'); }
+
+  // ---- things that go on by themselves -------------------------------------------------------------------------------------
+  things(dt) {
+    this.stonesStep(dt); const k = this.kettle; if (k.state === 'heating') { k.t += dt; if (k.t > (k.by === 'player' ? 16 : 24)) { k.state = 'boiling'; k.t = 0; this.ev('kettle', { state: 'boiling' }); } } else if (k.state === 'boiling') { k.t += dt; if ((k.n = (k.n || 0) + dt) > 0.5) { k.n = 0; this.sound('kettle', 21.4, 6.0, 40, { by: 'kettle' }); } }
+    if (this.wireless.on && (this.wireless.n = (this.wireless.n || 0) + dt) > 1) { this.wireless.n = 0; if (this.wireless.loud) this.sound('wireless', 26.75, 27.7, 34, { by: 'wireless' }); }
+    if (this.p.tin && this.p.speed > 0.1) { }
+  }
+  /** how much of a sound he loses to the noise around him */
+  mask(x, z) { let k = 1; const w = this.wireless, d = Math.hypot(x - 26.75, z - 27.7); if (w.on) k = Math.min(k, w.loud ? clamp(0.35 + d / 34, 0.35, 0.85) : clamp(0.6 + d / 14, 0.6, 1)); if (this.kettle.state === 'boiling') { const e = Math.hypot(x - 21.4, z - 6); k = Math.min(k, clamp(0.35 + e / 30, 0.35, 0.9)); } return k; }
+
+  /** he looks within three metres of him and does not find him */
+  nearMiss(dt) {
+    const m = this.man, p = this.p; if (!m || p.held || !inYard(p.x, p.z)) return; this.nmWait = Math.max(0, (this.nmWait || 0) - dt); if (m.state === 'sees' || m.sure > 0.3) { this.nm = 0; return; }
+    const g = m.gaze(); let near = false; if (g && !m.sitting) { const dx = g.x - m.x, dz = g.z - m.z, l2 = dx * dx + dz * dz || 1, t = clamp(((p.x - m.x) * dx + (p.z - m.z) * dz) / l2, 0, 1), d = Math.hypot(m.x + dx * t - p.x, m.z + dz * t - p.z); near = d < 3 && Math.hypot(p.x - m.x, p.z - m.z) < 12; }
+    if (near) { this.nm = (this.nm || 0) + dt; if (this.nm > 0.25 && !this.nmOn && this.nmWait <= 0) { this.nmOn = true; this.stats.near++; this.stats.nearAt.push(+this.t.toFixed(1)); this.ev('near', { d: Math.hypot(p.x - m.x, p.z - m.z) }); } } else { if (this.nmOn) this.nmWait = 4; this.nmOn = false; this.nm = 0; }
+  }
+  after() {
+    const p = this.p; if (this.done) return; const wasOut = this.wasOut ?? true, out = !inYard(p.x, p.z) && !p.act; if (out && !wasOut) { const w = this.nearWay(p); this.stats.way.out = w; if (p.tin && !this.done) { this.done = 'away'; this.ev('done', { how: 'away' }); this.note('away', w); } else this.ev('outside', { way: w }); } if (!out && wasOut && !p.act && inYard(p.x, p.z)) { this.stats.way.in = this.nearWay(p); this.note('in', this.stats.way.in); this.ev('inside', { way: this.stats.way.in }); } if (!p.act) this.wasOut = out;
+  }
+  nearWay(p) { let b = null, bd = 1e9; for (const w of Object.values(this.map.ways)) for (const q of [w.a, w.b]) { const d = Math.hypot(q[0] - p.x, q[1] - p.z); if (d < bd) { bd = d; b = w.id; } } if (b === 'low' && this.p.z < 15) b = 'coal'; return b; }
+}
+
+/** what changes in the yard after he has thrown somebody out: he mends what was used. Said aloud at the gate, and to be seen */
+export function harden(game) {
+  const f = { lanterns: [...game.fix.lanterns], nailed: game.fix.nailed, barred: game.fix.barred, belt: game.fix.belt }, w = game.stats.way, say = []; const AT = { low: { x: 1.0, z: 21.0, y: 1.5 }, tin: { x: 39.2, z: 10.0, y: 1.6 }, shed: { x: 33.0, z: 0.8, y: 1.9 }, coal: { x: 4.9, z: 1.0, y: 1.9 }, gate: { x: 22.4, z: 29.2, y: 1.7 }, van: { x: 36.8, z: 20.5, y: 1.6 } }, NAME = { low: 'that wall', tin: 'that tin fence', shed: 'that shed door', coal: 'that coal', gate: 'that gate', van: 'that van' };
+  const inn = w.in || 'low'; if (!f.lanterns.some(l => l.id === inn) && f.lanterns.length < 3) { f.lanterns.push({ id: inn, ...AT[inn] }); say.push(`There’s a light on ${NAME[inn]} now.`); }
+  const n = (f.nailed ? 1 : 0) + (f.barred ? 1 : 0) + (f.belt ? 1 : 0); if (w.office && n < 2) { if (w.office === 'window' && !f.nailed) { f.nailed = true; say.push('And I’ve nailed that window.'); } else if (w.office === 'force' && !f.barred) { f.barred = true; say.push('And that door’s barred.'); } else if (w.office === 'key' && !f.belt) { f.belt = true; say.push('And the key stops on my belt.'); } }
+  return { fix: f, say };
+}

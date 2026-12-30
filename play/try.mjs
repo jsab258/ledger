@@ -1,0 +1,4 @@
+// try.mjs - one night without a player: what he does and says.   node play/try.mjs [seed] [seconds]
+import { Game, DT, NOHANDS } from '../yard/sim/game.js';
+const seed = +process.argv[2] || 1, T = +process.argv[3] || 200, g = new Game({ seed }); console.log('first', g.map.first, 'lorry', g.map.lorry.x, g.map.lorry.z, 'tin', g.map.tinIn, 'key', g.map.key.name); console.log(g.man.night.list.join(' '), 'from', g.man.night.i);
+let a = performance.now(); for (let i = 0; i < T * 60; i++) { const ev = g.step(DT, NOHANDS); for (const e of ev) if (e.type === 'say') console.log(g.t.toFixed(1).padStart(6), g.man.state.padEnd(7), g.man.taleName.padEnd(8), `(${g.man.x.toFixed(1)}, ${g.man.z.toFixed(1)})`.padEnd(14), e.text); if (i % 600 === 0) console.log(g.t.toFixed(1).padStart(6), '   at', g.man.x.toFixed(1), g.man.z.toFixed(1), 'v', g.man.speed.toFixed(2), g.man.dest); } a = performance.now() - a; console.log('cost', (a / (T * 60)).toFixed(4), 'ms a step');

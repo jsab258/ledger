@@ -1,0 +1,8 @@
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0b0e13;color:#efe7d4;font:600 17px/1.35 "Overpass",system-ui,sans-serif}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none;transition:opacity .5s}body.dark #c{opacity:0}
+#say{position:fixed;margin:0;transform:translate(-50%,-100%) scale(var(--s,1));padding:2px 8px;font-size:21px;font-weight:700;color:#e9e2cd;text-shadow:0 1px 3px #000,0 0 10px #000;pointer-events:none;white-space:nowrap;opacity:0}
+#say.uneasy{color:#ffd98a}#say.hunt{color:#ffb35c}#say.sees{color:#ff7a5c;font-size:25px}#say.off{opacity:.85}
+#hint{position:fixed;left:50%;bottom:11%;transform:translateX(-50%);margin:0;padding:8px 14px 7px;background:#0b0e13b0;border-radius:6px;pointer-events:none;white-space:nowrap}#hint b{display:inline-block;min-width:26px;padding:1px 7px 0;margin-right:8px;text-align:center;background:#efe7d4;color:#14171c;border-radius:4px}#hint i{font-style:normal;opacity:.7;margin-left:12px}
+#have{position:fixed;right:18px;bottom:14px;margin:0;opacity:.75;font-size:15px;text-shadow:0 1px 3px #000;pointer-events:none}
+#end{position:fixed;inset:auto 0 16% 0;text-align:center;font-size:24px;text-shadow:0 1px 4px #000}#end p{margin:4px}
+#wait{position:fixed;inset:0;margin:auto;width:max-content;height:max-content}[hidden]{display:none!important}
