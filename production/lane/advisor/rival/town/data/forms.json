@@ -245,6 +245,9 @@
  },
  "silent": ["say nothing", "look away"],
   "instead": {
+  "Frank gives {thing} back.": "Frank gives it back.",
+  "{who} has come with a message from {firm~firms}. They want {asks}, {price:gbp}. Frank {how~toFirm}.": "{who} has come with a message from {firm~firms}. They want {asks}, {price:gbp}.[!how=pay: Frank {how~toFirm}.]",
+  "{who} goes to {to} about {deed:deed}[?named:, and gives a name].": "[?named:{who} goes to {to} about {deed:deed}, and gives a name.][!named:{who} has been to {to} about {deed:deed}, and could not say who it was.]",
   "{who} is kept in for {days} days.[?again: It is the second time he has raised his hand to an officer, and the bench does not let him out before the hearing.]": "[?sheet:Frank stands on a sheet already, and has done this since. He is not let out any more: he stays in until the bench sits, {hour:when}.][!sheet:{who} is kept in for {days:count|day|days}.][?again: It is the second time he has raised his hand to an officer, and the bench does not let him out before the hearing.]",
   "[?names:On the sheet stands {deed:deed}. ][?joined:It is heard with the rest, {hour:when}.][!joined:The bench sits {hour:when}.][?signed: Under it stands the name of {signed:nm}.][!signed: Nobody has put a name to it but the police.]": "[?names:On the sheet stands {deed:deed}. ][?joined:It is heard with the rest, {hour:when}.][!joined:The bench sits {hour:when}.][?signed: Under it stands the name of {signed:nm}.][!signed: Nobody has put a name to it but the police.][!joined: Until then he is out on his word: if he is taken for something he has done meanwhile, he stays in until that day.]",
   "The bench puts it off until {hour:when}, because Frank cannot come.": "The bench puts it off, because Frank cannot come. He is to stand there {hour:dh}.",
@@ -344,7 +347,7 @@
   "lure": "What {who} has been given money to say is this: a van with a bad lock will stand behind {place:pl} {hour:when}, with tobacco in it for a hundred and forty pounds, and nobody by it.",
   "told": "{who} has a second thing to say: what {who.he} told Frank about the van behind {place:pl}, {who.he} was paid for, and it was {from:nm} who paid."
  },
- "words": { "whynot": {"they are his own people": "{on:nm} is one of {who.his} own"}, "looks": {"calls after them": ["Frank goes over to {to}, and asks what this is about.", "Frank asks {to} what there is to look at.", "Frank stops {to}, and asks whether {to.he} has something to say to him."]},
+ "words": { "whynot": {"they are his own people": "{on:nm} is one of {who.his} own"}, "looks": {"holds the look": ["Frank looks back at {to} until {to.he} looks away.", "{to} looks Frank up and down. Frank looks back, until {to.he} finds something else to do.", "{to} stares, and Frank stares back."], "calls after them": ["Frank goes over to {to}, and asks what this is about.", "Frank asks {to} what there is to look at.", "Frank stops {to}, and asks whether {to.he} has something to say to him."]},
   "vows": {
    "cut his tyres": "see to Frank's car",
    "put his window in": "put Frank's window in",
@@ -387,13 +390,24 @@
   "a tenant three weeks behind": {"w": "The tenant at {place:pl}, {who}, is three weeks behind with the rent, and comes to say so.", "n": "the three weeks' rent that {who} owes"},
   "a letter with less in it than last week": {"w": "The weekly letter with Frank's share from away has less in it than last week. {who} wants to know whether that is let go.", "n": "the letter with less in it than last week"}
  },
+ "foe": {
+  "keeps": "{who} does not get up when Frank comes in at {at}. What {who.he} has, {who.he} says, {who.he} keeps, and whoever wants it back may come and ask for it: {hour:dh}.",
+  "leave it": "Frank does nothing about what {head:nm} is planning.",
+  "early": "Frank comes to {place:pl} two hours before the hour. The van is there already, and those who mean to catch him with it are not to come before {hour:hm}. [?watch:{watch:nm} sits across the road and sees him take it.][!watch:There is nobody by it yet.]"
+ },
  "deeds": {
+  "bait": {
+   "did": "{by} took a crate out of the van at {at}",
+   "noun": "the crate gone out of the van at {at}",
+   "now": "{who} takes the crate out of the van at {at}, worth {worth:gbp}, and drives off with it."
+  },
   "held": {
    "noun": "the locking up of {on}"
   },
   "envelope": {
    "noun": "the envelope that was carried to the landing",
-   "did": "{by} carried an envelope to the landing by night"
+   "did": "{by} carried an envelope to the landing by night",
+   "now": "{who} is paid {pence:gbp} for it."
   }
  }
 }

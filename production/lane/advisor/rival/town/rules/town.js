@@ -1,6 +1,6 @@
 // The loop. The town runs on its agenda; he runs on his steps. Whenever he is free, or something is put to him, the town
 // stops and asks, and nothing moves until an answer comes. begin, next, answer: the same three for a player and for a robot.
-// Owns: choices, tried, over, seed, off, without.
+// Owns: choices, tried, over, seed, off, without, eyes.
 import * as R from './record.js';
 import * as P from './people.js';
 import * as Bonds from './bonds.js';
@@ -25,7 +25,7 @@ const END = 49 * DAY;
 const wire = (W, D) => { const q = Fares.question(D), def = (k, v) => Object.defineProperty(W, k, { value: v, enumerable: false, configurable: true, writable: true }); def('ask0', (w, a, e, p) => q(w, a, e, p, W)); def('nextWord', (w) => nextWord(w)); def('mustBe', (w) => mustBe(w)); def('etaTo', (w, place) => Me.eta(w, D, place)); def('debtOf', (w, d) => Purse.owe(w, d)); const mine = new Set(); for (const m of EXTRA) for (const k in m.WIRE ?? {}) { if (mine.has(k)) throw new Error('two rules for one wire: ' + k); mine.add(k); def(k, m.WIRE[k]); } };
 export function begin(D, seed, o = {}) {
   const W = { seed, off: o.off ?? [], without: o.without ?? null, over: false, choices: [], tried: {} }; On.set(W, o.on ?? D.on); const m0 = o.from ?? 9 * 60 + 10; R.start(W, m0); P.start(W, D); Bonds.start(W, D); Purse.start(W, D); Mem.start(W, D); Body.start(W, D); Me.start(W, D); Fares.start(W, D); for (const m of EXTRA) m.start?.(W, D); wire(W, D);
-  R.plan(W, W.now + 20, 'memory.talk', { key: 'talk' }); R.plan(W, DAY - 1, 'town.day', { key: 'day' }); Purse.first(W, D); for (const m of EXTRA) m.first?.(W, D); return W;
+  R.plan(W, W.now + 20, 'memory.talk', { key: 'talk' }); R.plan(W, DAY - 1, 'town.day', { key: 'day' }); Purse.first(W, D); for (const m of EXTRA) m.first?.(W, D); if (['why', 'face', 'book'].some((k) => On.on(W, k))) W.eyes = 0; return W;
 }
 RUN['town.day'] = (W, D) => { for (const f of DAILY) f(W, D); Bonds.settle(W); if (W.now + DAY < END) R.plan(W, W.now + DAY, 'town.day', { key: 'day' }); };
 // the next hour he has given his word for
@@ -33,7 +33,7 @@ const nextWord = (W) => { let m = END + 600; for (const id in W.dues) { const d 
 // the same hour with its place: whoever plans something longer must be able to be there in time
 const mustBe = (W) => { let b = null; for (const id in W.dues) { const d = W.dues[id]; if (d.asks && !d.by && W.me.keeps[id] && d.place && d.at >= W.now && (!b || d.at < b.at)) b = d; } return b; };
 // whatever he is at, he breaks it off when the next step would make him late for an hour he gave his word for
-function pressed(W, D, s) { if (s.run || !W.me.where.at) return null; const m = mustBe(W); if (!m || m.at - W.now > 10 * 60 || s.go === m.place) return null; const at = W.me.where.at, r = s.go ? Me.route(W, D, s.go, s.how) : { by: 'foot', mins: s.stay ?? 0 }, to = s.go ?? at, back = to === m.place ? 0 : s.go ? (r.by === 'car' ? minutes(D, to, m.place, 'car') : Math.min(minutes(D, to, m.place), 16 + minutes(D, to, m.place, 'car'))) : Me.eta(W, D, m.place); return W.now + r.mins + back + 4 > m.at ? m : null; }
+function pressed(W, D, s) { if (s.run || !W.me.where.at) return null; const m = mustBe(W); if (!m || m.at - W.now > 10 * 60 || s.go === m.place) return null; const at = W.me.where.at, r = s.go ? Me.route(W, D, s.go, s.how) : { by: 'foot', mins: s.stay ?? 0 }, to = s.go ?? at; if (W.on && s.go && !s.how && r.by === 'foot') { const w = Me.eta(W, D, s.go); if (w < r.mins) { r.mins = w; r.by = 'car'; } } const back = to === m.place ? 0 : s.go ? (r.by === 'car' ? minutes(D, to, m.place, 'car') : Math.min(minutes(D, to, m.place), 16 + minutes(D, to, m.place, 'car'))) : Me.eta(W, D, m.place); return W.now + r.mins + back + 4 > m.at ? m : null; }
 // he gave his word while he stood waiting for fares or for nothing: the wait ends in time for the hour (in the new town only)
 const WAITING = /^(waits on the (rank|radio)|about the street|stands about)$/;
 function makesRoom(W, D) { const w = W.me.where; if (!W.on || W.ask || W.me.until <= W.now + 1 || !w.at || !WAITING.test(w.act ?? '') || Me.held(W)) return; const m = mustBe(W); if (!m) return; const z = W.me.segs.at(-1), to = z.at ?? z.to, way = to === m.place ? 0 : minutes(D, to, m.place, W.me.nocar ? undefined : 'car'); if (W.me.until + way + 4 <= m.at) return; R.use(W, 'me.makesroom'); Me.until(W, m.at - Me.eta(W, D, m.place) - 6); }
@@ -42,9 +42,13 @@ export const wayOf = (ask, o) => (ask.kind === 'free' ? `${o.do}:${o.a?.id ?? o.
 // what he has tried of his own accord he does not try again the same half day; only the round of the day comes back at once
 const ROUND = new Set(['fares.work', 'heads.keep', 'life.wait', 'life.sleep', 'life.eat', 'things.fence']);
 const tried = (W, id) => { const c = W.choices; for (let i = c.length - 1; i >= 0 && W.now - c[i][0] < 480; i--) if (c[i][1] === 'free' && c[i][2] === id) return true; return false; };
-export function offers(W, D) { const l = []; for (const f of OFFERS) for (const o of f(W, D)) if (ROUND.has(o.do) || !tried(W, o.id)) l.push(o); return W.shade?.(W, D, l) ?? l; }
+// what he could not finish before the next hour he gave his word for is not put to him (in the new town only)
+function fits(W, D, o, m) { if (!m || ROUND.has(o.do)) return true; const a = o.a ?? {}, p = a.at ?? a.place ?? (D.people[a.p ?? a.q] ? P.where(W, D, a.p ?? a.q).at : null); if (!D.place[p]) return true; const back = p === m.place ? 0 : Math.min(minutes(D, p, m.place), (W.me.nocar ? 1e4 : 0) + minutes(D, p, m.place, 'car')); return W.now + Me.eta(W, D, p) + back + 9 <= m.at; }
+export function offers(W, D) { const l = [], m = W.on ? mustBe(W) : null; for (const f of OFFERS) for (const o of f(W, D)) if ((ROUND.has(o.do) || !tried(W, o.id)) && fits(W, D, o, m)) l.push(o); return W.shade?.(W, D, l) ?? l; }
 const react = (W, D) => { for (const m of EXTRA) if (m.heard) for (const [p, d] of W.freshNow) m.heard(W, D, p, d); };
-function settleFresh(W, D) { let k = 0; while (W.fresh.length && k++ < 20) { Object.defineProperty(W, 'freshNow', { value: Mem.takeFresh(W), enumerable: false, configurable: true }); react(W, D); } }
+// some rules look at everything that has been written down, once and in its order; what they write themselves goes by them too
+const SEES = EXTRA.map((m) => m.sees).filter(Boolean);
+function settleFresh(W, D) { for (let n = 0; n < 9; n++) { let k = 0; while (W.fresh.length && k++ < 20) { Object.defineProperty(W, 'freshNow', { value: Mem.takeFresh(W), enumerable: false, configurable: true }); react(W, D); } if (W.eyes === undefined || W.eyes >= W.log.length) return; for (let g = 0; W.eyes < W.log.length && g < 500; g++) { const e = W.log[W.eyes++]; for (const f of SEES) f(W, D, e); } } }
 // the town runs on by itself up to a minute while he is somewhere it cannot reach; what is held back is not acted on until later
 export function alongside(W, D, until, later, kept) { shutFor(W.street2?.shut); for (let ev; (ev = R.nextEvent(W)) && ev.at <= until;) { R.takeEvent(W); R.setNow(W, Math.max(W.now, ev.at)); Me.arrive(W); RUN[ev.run](W, D, ev.a); const l = Mem.takeFresh(W); kept.push(...l.filter(later)); Mem.refresh(W, l.filter((x) => !later(x))); settleFresh(W, D); W.watch?.(W); } R.setNow(W, Math.max(W.now, until)); Me.arrive(W); }
 // run on until something is asked; null means the seven weeks are over

@@ -2,10 +2,13 @@
 
 ## Third round: branch `pc2/town-3` (from `pc2/town-2`), begun 30 December 2026. Ends when it is met, or on Friday 1 January 2027 at 20:00
 
-**Where it lies (Wednesday 30 December, 21:10).** Round two: player 11 has played: of the last five (7 to 11) four could say it after every choice, all five want the
-next week, all five name a choice that the record confirms. Now the readers, the endings, the helper with ADD.md, all conditions once more, the report. Round three: changes 1 and 2 are joined to the town, each behind its switch, and reach their numbers
-over 25 lives; not yet read for three days in all five ways of living, not yet run over 100 lives in both columns. **Round two alone is `TOWN=second`** (use it
-for every test of round two: nothing said means everything on, the new changes too). The one command of round three is `node check/six.mjs [workers] [seeds] [style ...]`.
+**Where it lies (Wednesday 30 December, 21:40).** Round two: the players, the readers and the endings are done. Of the last five players four could say after
+every choice who wants what; two of three fresh readers prefer the new town (narrowly), all three want its next day (`proof/readers-2.md`); the reader of the
+thirty endings had 30 of 30 right (`proof/endings-2.md`). Still to do for it: the long checks once more on this version, `check/five.mjs` with both columns
+over 100 lives, the rows in RULES.csv, the helper with ADD.md, REPORT.md. Round three: changes 1 and 2 are joined to the town, each behind its switch, and
+reach their numbers over 25 lives; change 3 is a first draft (`rules/why.js`, `data/why.json`): 96 in 100 over 15 lives, its words on the by-hand page, the
+Ledger's page and the rows in `check/causes.json` are missing. **Round two alone is `TOWN=second`** (use it for every test of round two: nothing said means
+everything on, the new changes too). The one command of round three is `node check/six.mjs [workers] [seeds] [style ...]`.
 
 First whatever is "to do" for round two (next section), then the whole seven weeks. After every change: commit, push to `pc2/town-3` only.
 
@@ -16,7 +19,7 @@ condition below still holds; each reaches its number over 100 lives, before and 
 |---|---|---|
 | 1 Two want him (`two`) | at least every second evening two named people want the same hours of him, both worth having, for different reasons; he can serve one | draft stands: `rules/two.js`, `data/two.json` (35 needs, five of them of people who dislike or fear him). Evenings on which two want him: 3 in 100 before, 61 now (25 lives); the brute has the fewest (37: he sits in custody for days) |
 | 2 The one left out answers (`left`) | by the next evening, out of temper and need: goes to somebody else, does it alone and badly, holds it against him, lets him off; in 9 of 10 cases he sees it or hears of it | draft stands: `rules/left.js`, `data/left.json`. Left out 30 times a life; 96 in 100 do something about it by the next evening, and he sees it or hears of it with 93 in 100 (25 lives). Whoever is told in time that he will not come does not wait for him |
-| 3 He can find out why (`why`) | for every shut door, refusal, higher price or call to the police a way to learn within a day who saw it and who told, in the Ledger or from a mouth: 95 of 100; never because the page simply knows | to do |
+| 3 He can find out why (`why`) | for every shut door, refusal, higher price or call to the police a way to learn within a day who saw it and who told, in the Ledger or from a mouth: 95 of 100; never because the page simply knows | first draft: 96 in 100 over 15 lives; words and checks missing |
 | 4 Every week its own job and its own end (`weeks`) | weeks two to six one big job each, two ways or more, which goes on when he is seen instead of being over; each week closes something, said by a person. Look hardest at week five | to do |
 | 5 An answer at once (`face`) | whatever he does to somebody's face is answered in the same scene; no deed comes back more than three times, each time from other eyes | to do |
 | 6 The last week reads the book (`book`) | before weeks three, six and seven the town lists what he did and nobody has answered; the three gravest are answered, or somebody says that they are forgotten. The ending names three or more of his own deeds; a reader who gets only the ending says for 24 of 30 how he was played | to do |

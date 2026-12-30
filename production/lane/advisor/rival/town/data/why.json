@@ -1,0 +1,63 @@
+{
+ "why": "He can find out why (switch: why). Which entries are a shut door, a refusal, a higher price or a word to the police; what may stand behind them; and how it is told. The rules are in rules/why.js.",
+ "n": {"every": 30, "days": 3, "says": 0.42, "keeps": 0.6, "perday": 3, "hears": 160, "dearer": 1.25, "dear": 1.15},
+ "kinds": {
+  "shuts.door": {"as": "door", "p": "who"},
+  "left.holds": {"as": "door", "p": "who", "if": {"how": "silent"}},
+  "will.not": {"as": "no", "p": "who"},
+  "not.along": {"as": "no", "p": "who"},
+  "will.not.speak": {"as": "no", "p": "who"},
+  "desk.no": {"as": "no", "p": "who"},
+  "poached": {"as": "no", "p": "who"},
+  "refuses.job": {"as": "no", "p": "who"},
+  "share.no": {"as": "no", "p": "to"},
+  "will.not.stand": {"as": "no", "p": "to"},
+  "loan.refused": {"as": "no", "p": "nobody"},
+  "shows": {"as": "no", "p": "who", "if": {"step": "refuse"}},
+  "asks.more": {"as": "price", "p": "who"},
+  "rings": {"as": "police", "p": "caller"},
+  "reports": {"as": "police", "p": "who"},
+  "gun.call": {"as": "police", "p": "who"},
+  "signs": {"as": "police", "p": "who"}
+ },
+ "slights": {
+  "left.holds": "Frank did not come when {who.he} waited for him",
+  "stayed.away": "Frank did not come when {who.he} waited for him",
+  "thread.vain": "Frank did not come when {who.he} waited for him",
+  "waited.for.him": "Frank did not come when {who.he} waited for him",
+  "two.no": "Frank had no time for {who.him}",
+  "left.alone": "Frank had no time for {who.him}",
+  "ride.no": "Frank had no time for {who.him}",
+  "paid.short": "{who.he} was paid short on a Friday",
+  "share.short": "{who.he} got less than {who.his} share",
+  "lets.him.sit": "Frank let one of his own sit in a cell",
+  "share.no": "Frank wanted a part of {who.his} takings",
+  "debt.pressed": "Frank came for his money in a way that {who.he} has not forgotten",
+  "debt.paid": "Frank came for his money in a way that {who.he} has not forgotten",
+  "looks.back": "Frank looked at {who.him} in a way that {who.he} has not forgotten",
+  "answer": "{who.he} has not forgotten what Frank said to {who.him} when they had it out",
+  "brings.job": "Frank wanted {who.him} to take less than was usual"
+ },
+ "slight": "there is something between the two of them that has not been put right",
+ "lines": {
+  "why.silent": ["{who} does not say why.", "Frank asks why. {who} shakes {who.his} head.", "{who} says no more than that."],
+  "why.known": "",
+  "why.nothing": ["{who} has heard nothing that Frank does not know[?listens:, and will keep {who.his} ears open].", "Frank asks {who} what is being said. Nothing that is worth a word, {who.he} says[?listens:; {who.he} will ask round].", "{who} thinks about it, and has heard nothing.[?listens: If there is anything, Frank will hear of it.]"],
+  "asks.more": "{who} wants {pence:gbp} for it. Others pay {usual:gbp}.",
+  "leaves.it": "Frank leaves it on the counter.",
+  "door": "{who} will not speak to Frank or serve him any more.",
+  "door.why": "{who} will not speak to Frank or serve him any more, over {deed:deed}."
+ },
+ "traits": {
+  "far": "{who.he} hardly knows him",
+  "nerve": "{who.he} has not the nerves for it",
+  "law": "{who.he} wants nothing to do with what the police ask about",
+  "greed": "there is nothing that {who.he} would need the money for",
+  "own": "{who.he} has enough to do with {who.his} own affairs",
+  "bank": "the book brings in too little by the week"
+ },
+ "did": {
+  "door": "does not open to him any more", "will.not": "would not work for him", "not.along": "would not go along with him", "will.not.speak": "would not speak for him", "desk.no": "would not sit at the night desk",
+  "poached": "has gone over to the others", "refuses.job": "would not do it", "share.no": "would not hear of a share", "will.not.stand": "would not stand with him", "price": "asks more of him than of others", "police": "has been to the police", "rings": "rang the police"
+ }
+}
