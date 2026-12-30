@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-30T21:33+01:00",
+ "updated": "2026-12-30T22:26+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -85,6 +85,11 @@
    "what": "A new week begins on the third account"
   },
   {
+   "at": "2026-12-31T07:28",
+   "what": "Mandy from head to foot, eight pictures",
+   "you": true
+  },
+  {
    "at": "2026-12-31T12:00",
    "what": "The envelope handed over anew, as a film",
    "you": true
@@ -157,7 +162,7 @@
    "q": "game",
    "at": "2026-12-30T18:36",
    "start": "2026-12-30T08:33",
-   "news": "Ready to play. Six strangers gave it 6 to 8 out of ten. About every second night is lost, and of those who are seen, four in ten still get away. No human hand has played it yet: you are the first."
+   "news": "You played it on 30 December: not bad, but you could not tell why he kept finding you. That gets mended first."
   },
   {
    "where": "cloud",
@@ -204,6 +209,19 @@
    "news": "Her face is chosen: number 4. Her wrinkles, spots and skin colour will be read from her portrait instead of made by rule.",
    "q": "people",
    "start": "2026-12-31"
+  },
+  {
+   "where": "pc",
+   "state": "running",
+   "at": "2026-12-30T22:25",
+   "start": "2026-12-30T22:25",
+   "steps": [],
+   "name": "Mandy from head to foot, eight pictures",
+   "what": "Evening clothes from four sides, work clothes, and two in a place, with the face and figure you chose.",
+   "wait": "until about 01:00 tonight",
+   "fit": "Her body and clothes are built after them.",
+   "q": "people",
+   "news": null
   },
   {
    "where": "cloud",
