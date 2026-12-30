@@ -7,7 +7,7 @@ import { Watchman } from './man.js';
 export const DT = 1 / 60;
 /** the hands of the player: speeds in metres a second, times in seconds. RULES.md says 1.6 / 1.2 / 0.9 / 5.5; what differs is explained in RULES-NEW.md */
 export const HANDS = {
-  walk: 2.0, crouch: 1.6, slow: 0.9, tinK: 0.88, crouchSlow: 0.8, run: 5.5, runTin: 4.6, lean: 1.0,
+  walk: 2.0, crouch: 1.6, slow: 0.9, tinK: 0.88, crouchSlow: 0.8, run: 5.5, runTin: 4.4, lean: 1.0,
   acc: 16, accRun: 10, brake: 20, radius: 0.28,
   stepWalk: 0.74, stepCrouch: 0.62, stepRun: 1.30,
   noise: { slow: 0.4, crouch: 0.5, crouchSlow: 0.22, walk: 1, run: 2.6, lean: 0.25 }, tinRun: 13, tinWalk: 3.4, tinCrouch: 1.2,
