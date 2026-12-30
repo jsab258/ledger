@@ -822,3 +822,14 @@ Blueprint: 2.4, 3.5.7, 6.2.1, 7.2, in lane-2026-11, production/lane/blueprint.
 6. The ruler: ..\ruler\night, node tools\ruler\ruler.mjs views <folder>, runs <folder>; tools\ruler\speed.mjs. It measures in a hidden window: a fifth too kind.
 7. Your result goes into Sunday's evening through "together" on Saturday: every change in a file of its own with one switch.
 Blueprint: 8.1.1, 8.11.1, in lane-2026-11, production/lane/blueprint.
+
+## quay4 (job 74, 2 January, 23:00)
+
+1. The owner's word, 30 December, 09:09: "go", on the question whether four pictures of our own quay shall be made (production/lane/advisor/without-unreal/X-GAPS.md, last part, 2).
+2. Way of working from a guide read whole: https://github.com/RezAIT00/agent-demos/tree/main/prompts/backyard-pov (prompt.md: "Quality loop"). Its film had 48 samples and cleaning, 9 s a picture on a faster card; blind viewers could not tell 48 from 96. You make single pictures: take more. Take the way only, none of its files.
+3. ..\light2 (REPORT.md, METHOD if it stands) has carried twenty metres of the street into Blender and back: begin with its tools. Known there: puddles at 20:00 black in the headlamps' glow, no shadow under the walking man at grey noon; water1 mends both on the night to Thursday.
+4. ..\look2: marks of fresh judges for the game's light: night 6.5 of 10, grey noon 5.5, low sun 5.7. What they named: road close to, puddles, far houses. ..\bar\BAR-final.md, rows 2, 4, 7, 8, 10, 24: where other AI games are ahead of us.
+5. What a harbour of 1990 has lying about, in our own papers: production/lane/advisor/thursday-2026-12-24/hook/STREET-BOOK.md (sizes, counts, dirt), EIGHT-ROADS.md (the Quay, road 1), production/cloud-week/targets/street-dressing and wear, branch lane-2026-11. Read them before you invent a thing.
+6. His four pictures of 22 December are the look he wants (mood, colour): hold C against them too, and say where a photograph and they disagree.
+7. The pictures go onto his one page of pictures; the advisor puts them there.
+Blueprint: 4.7, 5.3.3, in lane-2026-11, production/lane/blueprint.

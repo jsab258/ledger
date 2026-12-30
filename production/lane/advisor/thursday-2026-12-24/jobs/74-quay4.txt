@@ -1,0 +1,17 @@
+model: claude-opus-5-6
+effort: max
+not before: 2027-01-02 23:00
+
+/goal Find out what our quay lacks, light or things, with four views of it worked out in Blender. Met only when (1) for each of four views (grey noon, low sun, rain at dusk, night with the lamps lit), from the height and place the owner sees in the game, three pictures stand at 3440 x 1440: A the game as it is today; B the SAME houses, ground, things and surfaces, not one added, under Blender's full light; C the same as B after things, wear and dirt have been added in the round below; (2) five fresh helpers who are told nothing get A, B, C of each view unnamed and mixed beside one photograph of an English harbour of that time and that weather, order them by nearness to the photograph and name the three things that give each away; (3) ANSWER.md, half a page in plain words, says for each view how much of the way to the photograph light alone brings and how much things and wear bring, the ten additions that brought most, and what each would cost in the game; (4) TARGETS.md gives the numbers a builder needs (brightness of sky, road, wall, shade; colour of the lamps; how dirt lies), read off picture C; (5) twelve pictures and a sheet QUAY.jpg lie in out\. Or at Sunday 3 January, 07:00, or at PRICE: 2 points. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, STAND.md, end. Nobody answers; you decide.
+
+WHY. A film made by somebody else out of Blender shows a street by day better than anything we have. Nobody can walk in it. But it raises a question we cannot answer: is our street poorer because the game cannot light it, or because too little stands and lies in it? The pieces light, ground, water and dirt go into the game from the middle of January and need a target. The owner said go on 30 December.
+
+START. Read block "quay4" in ..\SOLVED.md and ..\HOUSE-RULES.md first. Take the newest state of the quay that starts (..\together if it stands, else ..\evening, with ..\light2 and ..\water1 where they belong to it), and light2's way of carrying the street into Blender.
+
+THE ORDER. 1. Carry it over and hold A against B: same camera, same lens, same things; a thing that is missing or doubled in B makes the answer worthless. 2. B in all four views, small first. 3. C in at least three rounds: look at the picture beside the photograph, write down the THREE things that most give it away, mend those, again. For every object ask what a photograph would really show: worn, off square, faded, patched, half used, wet where water runs. Nothing twice the same. Before you make a thing look how near and how long the camera sees it. 4. The helpers. 5. The two papers.
+
+FORBIDDEN. No people (they are another question), no brand, no drink, no gambling. No other game's pictures. The photographs in hook\ref are never handed on: into no picture, no page, no repository; the helpers see them here only. No picture made or bettered by a picture model.
+
+THIS PC. The card is yours from 23:00 to 07:00. 10 GB on the card, 10 GB of memory, 8 GB on C:. A visible game window of the owner comes before all.
+
+HOUSE. Two helpers at most at a time. Your own Blender; free scans whose page allows use in a sold game (CREDITS.md first); nothing paid, no accounts, no installs. Stop only your own programs, by number; delete only what you made, never through a link. Never open a folder named keys. Change nobody else's folder. Push nothing.

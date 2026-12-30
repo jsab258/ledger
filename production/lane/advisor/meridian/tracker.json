@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-30T09:04+01:00",
+ "updated": "2026-12-30T09:12+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -73,12 +73,13 @@
  "dates": [
   {
    "at": "2026-12-30",
-   "what": "Rita's portraits from more sides, made on your PC in the evening. You are asked first.",
+   "what": "Rita's portraits from more sides, on your PC before 21:00. You are asked first.",
    "you": true
   },
   {
    "at": "2026-12-30T13:30",
-   "what": "The jacket on the docker, standing still"
+   "what": "The docker's jacket, standing still: five poses",
+   "you": true
   },
   {
    "at": "2026-12-30T18:50",
@@ -92,7 +93,8 @@
   },
   {
    "at": "2026-12-30T19:30",
-   "what": "The yard at night: I look at it first"
+   "what": "The yard at night, to play with your controller, if I find it worth your evening",
+   "you": true
   },
   {
    "at": "2026-12-31T04:00",
@@ -115,6 +117,11 @@
   {
    "at": "2027-01-03",
    "what": "You play the evening again, with the improvements",
+   "you": true
+  },
+  {
+   "at": "2027-01-03T10:00",
+   "what": "Four pictures of our own quay",
    "you": true
   },
   {
@@ -814,6 +821,16 @@
    "name": "The other roads of the Hook",
    "what": "Each one dressed like Back Parade, with rooms behind the shop windows.",
    "wait": "after the ordinary days"
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "Four pictures of our own quay",
+   "what": "The same quay three times: as in the game, with a film's light, and with more things and wear. It shows whether our street lacks light or detail, and gives the builders a target.",
+   "wait": "through Saturday night",
+   "q": "places",
+   "start": "2027-01-02T23:00"
   }
  ],
  "parts_total": 1040,
