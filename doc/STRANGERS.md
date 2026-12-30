@@ -96,6 +96,6 @@ he climbs up to the far side too; a look into the lane lasts two seconds; he nev
 
 **The third (hour 8.9)** proved it wrong a third time, and more simply. Smash the back window, break the drawer, run: 96 nights of 100, in 34 seconds. Show yourself first, go out over the coal
 or the low wall, round the lane and in by the shed: 98 to 99 of 100. The reason: after every chase he looked for you where he had lost you, never where his tin was; and a drawer broken by force took three seconds.
-For the player no place to get stuck in 43,000 places and 30,000 seconds of wild hands; for the watchman there was one, the roof of the van.
-Mended in the last half hour: glass or his drawer and he drops everything and runs; the second time he stays by the tin; a forced drawer takes six and a half seconds and springs back when you leave it.
+For the player no place to get stuck in 43,000 places and 30,000 seconds of wild hands; for the watchman there is one, the roof of the van: run from end to end and he climbs after you without end. **That one is still open.**
+Mended in the last half hour, haste only: glass or his drawer and he drops everything and runs; the second time he stays by the tin; a forced drawer takes six and a half seconds and springs back when you leave it.
 The three recipes now win 80, 67 and 12 of 100 (60 nights each, a program's perfect hands; clumsy hands do much worse). **No fourth critic has seen this last version**, and the best haste is still the best single plan there is.

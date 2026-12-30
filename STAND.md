@@ -75,6 +75,8 @@ There is no graphics card in the workshop, so 60 pictures a second are reckoned 
 ## What is still missing
 
 - **A fourth fresh critic.** The last mend was tried by programs only. Whether there is again a sure trick, nobody fresh has said.
+- **The van's roof is not mended.** Run from end to end up there and he climbs after you again and again: 355 times in 20 nights of four minutes, and in 14 of the 20 he never got one. It wins nothing (the tin is not up there), but he looks a fool.
+  To do: after a second failed climb he waits below, by the end you are nearer to (`*ontoVan` in `yard/sim/man.js`).
 - 60 pictures a second on a real machine, a real pad on the private page, and a real hand.
 
 ## Next, if somebody goes on
