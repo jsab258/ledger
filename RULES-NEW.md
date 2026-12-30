@@ -7,7 +7,7 @@ every value that is different now, the reason, and at the end how the yard joins
 **How sure is a reason?** Three kinds, marked: **[runs]** the same 300 nights played by six kinds of program, once as it is now and once with that
 one value set back to RULES.md; **[said]** a stranger or a critic who played by hand said it; **[judged]** neither, I decided it by looking. To be read against: as
 it is now, those 300 nights end 47 in 100 away with the tin, of those seen 41 in 100 still get away, and a run lasts 184 seconds in the middle.
-Up to four or five in 100 up or down are chance. (Other 300 nights end a little better or worse: STAND.md has them all.) These comparisons were made at half past eight hours of work, before the last mend (his drawer comes first); after it the yard as it is ends 47 in 100 away, of those seen 41 still get away, 223 seconds in the middle. The differences between old and new values were not counted again.
+Up to four or five in 100 up or down are chance. (Other 300 nights end a little better or worse: STAND.md has them all.) These comparisons were made in the ninth hour of work, before the last mend (his drawer comes first); after it the yard as it is ends 46 in 100 away over 600 nights, of those seen 40 still get away, 224 seconds in the middle. The differences between old and new values were not counted again.
 
 ## The hands
 
@@ -80,9 +80,9 @@ Metres at which a listening man hears a step: gravel 8.5 walking, 4.3 crouched, 
 
 ## The night after
 
-- Thrown out, you stand outside the gate and he says what he has mended: a lantern at your wall, boards on your window, the key on his belt. After one such night 47 in 100 get away, after two 41, after three 33 (counted before the last mend, see below).
+- Thrown out, you stand outside the gate and he says what he has mended: a lantern at your wall, boards on your window, the key on his belt. After one such night 38 in 100 get away, after two 25 (60 nights each).
 - Won, the next night begins near the way you came in, and there is a lantern on it. If you left over the broken wall he has boarded it up: one has to climb. [said] "He says it wants mending; let him."
-- After two won nights the tin is not in the office but in the lorry, under the seat, there is a chain on the little gate, and he stands in the dark near by with a cigarette. After one won night 39 in 100 get away, after two 57, after three 45 (counted before the last mend): the lorry is still a little too easy.
+- After two won nights the tin is not in the office but in the lorry, under the seat, there is a chain on the little gate, and he stands in the dark near by with a cigarette. After two won nights 68 in 100 get away (60 nights).
 - **A night has an end.** After five and a half minutes it gets light, after eight the first lorry comes and the tin is still his. RULES.md says: no timer to beat. It is not one: nobody is hurried, but nobody can sit in the lane till the way is free either, which won for certain.
 - Over the wall with the tin it is not over at once: you hear him find the drawer. And you can ring his office from the box in the lane; it works twice.
 

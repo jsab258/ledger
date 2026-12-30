@@ -48,12 +48,14 @@
 | stones only | 42 | 38 | 37 | 1.47 |
 | **all** | **47** | **37** | **41** | **1.38** |
 
-No single way above four of ten successes: in 25 / 24 / 21 / 20 / 10, into the office window 35, key 29, force 26, open door 9; out at most 31.
-Length: one in ten under 73 s, the middle 223 s, the longest 480 s; **55 of 100 lie between one and a half and six minutes** (the middle does, not every run).
-These 300 are the same nights the last values were tuned on. Three hundred others were not counted in time: expect up to five in 100 up or down, which can put "of those seen" just under 40.
+These 300 are the nights the last values were tuned on. **300 others, never looked at before** (seeds from 71000): 46 away (each kind 40 to 50), of those seen **39**, near misses 1.35,
+the middle 225 s, 57 of 100 between one and a half and six minutes. Both together: 46 away, of those seen 40, which is exactly on the line and no more.
 
-After being put out once, twice, three times 47, 41, 33 of 100 get away; after winning one, two, three nights 39, 57, 45 (both rows counted at 15:42, before the last mend; see `doc/`).
-Tricks, 40 nights each: three sure tricks of the third breaker, 60 nights each with perfect hands: coal, back window, drawer, out 80 (was 96); show yourself, over the low wall, in by the shed 67 (was 98); the same over the coal 12 (was 99).
+No single way above four of ten successes, both lots together: in at most 26, into the office key 37, window 35, force 21, open door 8; out at most 33. (In the second lot alone the key was 44.)
+Length: one in ten under 75 s, the middle 224 s, the longest 480 s; **56 of 100 runs lie between one and a half and six minutes** (the middle does, not every run).
+
+After being put out once, twice 38, 25 of 100 get away (60 nights each, last version). After winning two nights, with the tin in the lorry, 68 (60 nights, last version).
+Tricks, 40 nights each: three sure tricks of the third breaker, 60 nights each with perfect hands: coal, back window, drawer, out 80 (was 96); show yourself, over the low wall, in by the shed 67 (was 98); the same over the coal 12 (was 99). With clumsy hands the first wins 40, the second 28 of 100.
 There is no graphics card in the workshop, so 60 pictures a second are reckoned (180 strokes a picture at most), not seen.
 
 ## Changed since hour 6
@@ -79,6 +81,6 @@ There is no graphics card in the workshop, so 60 pictures a second are reckoned 
 
 1. **Real hands first.** Everything here was tried by programs and by helpers who played picture by picture. Watch one person play for five minutes: do they find crouching, the held button, the first way in? The first card is the only help they get.
 2. **A pad on the private page.** The page asks for a click before it hears keys. Whether the browser hands a pad through to it could not be tried here.
-3. **Length.** 55 of 100 runs last between one and a half and six minutes. Most of the rest are shorter: caught early. The lever is `MAN` in `yard/sim/man.js` and the first thirty seconds of his round.
+3. **Length.** 55 of 100 runs last between one and a half and six minutes. The rest are shorter (caught early) or run on till it gets light. The lever is `MAN` in `yard/sim/man.js` and the first thirty seconds of his round.
 4. **What repeats.** After ten nights one has seen the nailed window, the bar, the belt and the lorry. Next idea with the best return: a second habit of his that changes from night to night (a lorry that comes in, somebody at the gate, a night of rain).
 5. **Small things left**: shutting a door while standing in its opening pushes one 30 cm through the leaf; the key can be lifted off his belt through the thin office wall; the lorry nights are a little too easy; the back window is still the best way in
