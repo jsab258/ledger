@@ -11,6 +11,9 @@ export function rng(seed) { let t = (seed >>> 0) || 1; const f = () => { t = (t 
 
 const B = (kind, x0, x1, z0, z1, y1, o = {}) => ({ kind, x0, x1, z0, z1, y0: o.y0 ?? 0, y1, ...o });
 
+/** what a young man goes over with one hand on it and the watchman walks round */
+const OVER = new Set(['crate', 'pallets', 'barrels', 'butt', 'tyres', 'timber', 'cable', 'blocks', 'pipes']);
+
 /** Where the lorry may stand. The night decides. */
 const LORRY = [
   { x: 21.2, z: 16.4, along: 'x', nose: 1 },
@@ -41,7 +44,7 @@ export function makeMap(seed = 1, o = {}) {
   S.push(B('desk', 19.5, 21.2, 2.95, 3.7, 0.78)); S.push(B('cabinet', 16.6, 18.4, 4.85, 5.3, 1.35)); S.push(B('table', 16.2, 17.8, 6.3, 6.95, 0.8)); S.push(B('stove', 21.1, 21.75, 5.55, 6.5, 0.85)); S.push(B('cupboard', 14.25, 14.72, 6.7, 7.7, 1.0));
   // ---- the shed: open to the south, a hole in the west side, the back door to the lane -------------------------------
   const sh = 3.0, sw = (x0, x1, z0, z1, o = {}) => S.push(B('shed', x0, x1, z0, z1, sh, { solidWall: true, ...o }));
-  sw(28.5, 30.0, 6.4, 6.6); sw(32.4, 38, 6.4, 6.6); sw(30, 32.4, 6.4, 6.6, { y0: 2.4 }); sw(28.5, 28.7, 0, 2.3); sw(28.5, 28.7, 3.4, 6.4); sw(28.5, 28.7, 2.3, 3.4, { y0: 1.9 }); sw(37.8, 38, 0, 6.6);
+  sw(28.5, 30.0, 6.4, 6.6); sw(32.4, 38, 6.4, 6.6); sw(30, 32.4, 6.4, 6.6, { y0: 2.4 }); sw(28.5, 28.7, 0, 2.3); sw(28.5, 28.7, 3.4, 6.4); sw(28.5, 28.7, 2.3, 3.4, { y0: 1.9 }); sw(37.8, 38, 0, 3.6); sw(37.8, 38, 4.7, 6.6); sw(37.8, 38, 3.6, 4.7, { y0: 1.9 });
   S.push(B('bench', 34.8, 37.7, 5.5, 6.35, 0.9)); S.push(B('shelves', 36.9, 37.75, 0.6, 3.2, 1.9)); S.push(B('drums', 30.0, 31.2, 0.5, 1.5, 1.0));
   // ---- the hut beside the gate: open to the west, where he sits and looks at the gate ---------------------------------
   const hu = (x0, x1, z0, z1, o = {}) => S.push(B('hut', x0, x1, z0, z1, 2.3, { solidWall: true, ...o }));
@@ -66,7 +69,7 @@ export function makeMap(seed = 1, o = {}) {
   // ---- lamps --------------------------------------------------------------------------------------------------------------------
   const lamps = [
     { id: 'gate', name: 'gate lamp', x: 16.4, y: 3.9, z: 29.6, r: 8.5, i: 0.85, sw: { x: 16.35, z: 29.55 }, on: true, broken: false },
-    { id: 'office', name: 'office lamp', x: 19.2, y: 2.75, z: 8.75, r: 7.5, i: 0.8, sw: { x: 21.35, z: 7.75, in: 'office' }, on: true, broken: false },
+    { id: 'office', name: 'office lamp', x: 13.72, y: 2.75, z: 6.2, r: 7.5, i: 0.8, sw: { x: 21.35, z: 7.75, in: 'office' }, on: true, broken: false },
     { id: 'shed', name: 'shed lamp', x: 28.9, y: 3.2, z: 7.0, r: 7.5, i: 0.8, sw: { x: 29.25, z: 6.1, in: 'shed' }, on: true, broken: false },
   ];
   // ---- ways into the yard. kind says what the hands do. a = outside, b = inside -------------------------------------------------------
@@ -85,7 +88,8 @@ export function makeMap(seed = 1, o = {}) {
     back: { id: 'back', name: 'shed door', x: 33.0, z: -0.15, w: 1.0, axis: 'x', hinge: 0, y1: 2.05, a: 0, state: 'shut', locked: false, quick: 0.55, slow: 2.8, loud: 10, soft: 2.6, thick: 0.08, opens: 1 },
     office: { id: 'office', name: 'office door', x: 19.8, z: 8.28, w: 0.95, axis: 'x', hinge: 0, y1: 2.05, a: 0, state: 'shut', locked: true, quick: 0.45, slow: 1.9, loud: 7, soft: 1.8, thick: 0.08, opens: -1 },
   };
-  const window_ = { id: 'window', name: 'back window', x0: 17.4, x1: 18.5, z: 2.52, sill: 0.95, a: 0, state: 'shut', quick: 0.55, slow: 7.5, loud: 20, soft: 2.6, out: [17.95, 1.85], in: [17.95, 3.2], nailed: false };
+  const window_ = { id: 'window', name: 'back window', x0: 17.4, x1: 18.5, z: 2.52, sill: 0.95, a: 0, state: 'shut', quick: 0.55, slow: 7.0, loud: 45, soft: 2.6, out: [17.95, 1.85], in: [17.95, 3.2], nailed: false };
+  const NIGHT = first ? 1 : R(); if (NIGHT < 0.24) window_.nailed = true; else if (NIGHT < 0.42) doors.office.barred = true;                       // some nights one way in is worse than the other: one has to look
   // ---- drawers: one of them holds the tin ------------------------------------------------------------------------------------------------------
   const drawers = [                                                                                                        // x, z: the front of it; at: where one stands; face: the way one looks
     { id: 'desk', name: 'desk', x: 20.7, z: 3.72, at: [20.7, 4.15], face: Math.PI, a: 0 },
@@ -115,6 +119,7 @@ export function makeMap(seed = 1, o = {}) {
   const hut = { x: 26.2, z: 28.6, face: -Math.PI / 2, wireless: { x: 26.75, y: 0.95, z: 27.7, at: [26.1, 27.75] } };
   const tea = { x: 20.4, z: 6.15, sit: [19.5, 6.6], face: 0.15, kettle: { x: 21.4, y: 0.9, z: 6.0 } };
   const start = { x: -1.7, z: 21.9, yaw: Math.PI * 0.56 };
+  for (const b of S) if (OVER.has(b.kind) && b.x0 > 0 && b.y0 < 0.1 && b.y1 <= 1.32) b.over = true;
   return { seed, first, solids: S, puddles, sheet, coal, cinders, lamps, ways, doors, window: window_, drawers, tinIn, keyAt, key: keys[keyAt], keys, spots, stations, hut, tea, lorry, van, start };
 }
 

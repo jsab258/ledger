@@ -9,7 +9,7 @@ import { LINES } from './lines.js';
 export const MAN = {
   round: 1.3, look: 1.6, hurry: 2.6, trot: 3.7, run: 5.0, tired: 3.8, breath: 7.0, puffed: 3.2, radius: 0.28, acc: 4.5, accRun: 7,
   eye: 1.66, eyeSit: 1.22, full: 0.62, side: 1.32,          // he sees fully within 35 degrees of where he faces, nothing beyond 76
-  sight: 26, still: 0.68, crouch: 0.62, lean: 0.6, run_: 1.5, shirt: 1.25, dark: 0.1, cue: 0.35, least: 0.85,
+  sight: 26, still: 0.68, crouch: 0.62, lean: 0.6, run_: 1.5, shirt: 1.25, dark: 0.1, cue: 0.35, least: 0.45, leastFar: 0.075,
   torch: { r0: 0.15, r1: 0.31, half: 9.5 },                 // bright within 9 degrees, gone beyond 18; half as bright at 9.5 metres
   grab: 0.82, hearSit: 0.75, hearRun: 0.4, earGone: 0.10, wary: 45, lose: 1.0,
 };
@@ -79,7 +79,7 @@ export class Watchman {
       this.sure = Math.min(1, this.sure + rate * 0.7 * dt); if (this.sure >= 1 && !this.g.done && this.taleName !== 'loiter' && (this.state === 'calm' || this.state === 'uneasy') && this.t > (this.loiterT || 0)) { this.shape = { x: p.x, z: p.z }; this.begin('uneasy', this.loiter(), 'loiter'); } if (this.sure > 0.5) this.shape = { x: p.x, z: p.z }; return;
     }
     if (rate > 0) {
-      this.sure = Math.min(this.sure + rate * dt, this.sure < h.cue ? h.cue + 0.02 : 1.01); if (this.sure >= h.cue && this.sure < 1 && d > 2.0 && this.state !== 'sees') { const quick = this.state === 'hunt' && this.lostFor < 8 ? 0.45 : h.least; this.sure = Math.min(this.sure, (this.cueFor = (this.cueFor || 0) + dt) >= quick ? 1.01 : 0.99); }
+      this.sure = Math.min(this.sure + rate * dt, this.sure < h.cue ? h.cue + 0.02 : 1.01); if (this.sure >= h.cue && d > 1.6 && this.state !== 'sees') { this.cueFor = (this.cueFor || 0) + dt; if (this.cueFor < clamp(h.least + d * h.leastFar, 0.5, 1.5) * (this.state === 'hunt' ? 0.6 : 1)) this.sure = Math.min(this.sure, 0.97); }
       if (this.sure >= h.cue) { this.seeing = true; const v = { x: p.x, z: p.z, y: p.y, vx: p.vx, vz: p.vz, t: this.t, tin: p.tin, on: !!p.on }; if (this.state === 'sees') { this.last = v; this.lostFor = 0; } else if (this.sure >= 1) { this.last = v; this.spot(v, d); } else { this.shape = v; if (this.state !== 'uneasy' || this.taleName !== 'glimpse') this.glimpsed(v); } }
     } else { this.sure = Math.max(0, this.sure - dt * (this.sure > h.cue ? 0.9 : 0.35)); if (this.sure < h.cue) this.cueFor = 0; if (this.state === 'sees') this.lostFor += dt; else this.lostFor += dt; }
   }
@@ -198,7 +198,7 @@ export class Watchman {
   *chase() {
     const g = this.g, h = this.h; this.posture = 'run'; let told = {}, rt = 0, path = null, pi = 0, circ = 0, la = null, spent = false; const p = () => this.last;
     for (let t = 0; ; t += this.dt) {
-      const q = p(), d = Math.hypot(q.x - this.x, q.z - this.z); if (t < 0.42 && this.lostFor < 0.1) { this.aimed = { x: q.x, z: q.z, y: 1.1 }; yield; continue; }                                 // a man needs a moment
+      const q = p(), d = Math.hypot(q.x - this.x, q.z - this.z); if (t < 0.55 && this.lostFor < 0.1) { this.aimed = { x: q.x, z: q.z, y: 1.1 }; yield; continue; }                                 // a man needs a moment
       if (!inYard(q.x, q.z) && this.lostFor < 0.4 + (d < 3 ? 1 : 0)) { yield* this.stopOut(); return; }
       if (this.lostFor > h.lose && (d < 1.4 || this.lostFor > 5)) { yield* this.hunt('lost'); return; }
       this.breathLeft -= this.dt; const v = this.breathLeft > 0 ? h.run : mix(h.run, h.tired, clamp(-this.breathLeft / 2.5, 0, 1)); if (this.breathLeft < -4.5) { yield* this.puff(); return; }
