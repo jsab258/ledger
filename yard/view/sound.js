@@ -5,7 +5,7 @@ import { roomAt, floorAt } from '../sim/map.js';
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v, FLOORS = ['gravel', 'setts', 'mud', 'water', 'coal', 'cinders', 'tin', 'boards', 'roof', 'lane'];
 const LOUD = { gravel: 0.8, setts: 0.75, mud: 0.6, water: 0.8, coal: 0.85, cinders: 0.75, tin: 1, boards: 0.8, roof: 0.95, lane: 0.6 };
 // what the game calls a sound -> which noise, how loud
-const KIND = { rattle: ['rattle', 0.5], tin: ['tindrop', 0.9], door: ['door', 0.8], sheet: ['sheet', 0.9], sash: ['sash', 0.6], glass: ['glass', 1], blow: ['blow', 1], crack: ['crack', 1.1], drawer: ['drawer', 0.7], handle: ['handle', 0.55], lock: ['lock', 0.5], key: ['key', 0.45], click: ['click', 0.5], tear: ['tear', 0.7], thud: ['thud', 0.8], roof: ['roof', 0.9], stone: ['stone', 0.8], creak: ['creak', 0.75], scuff: ['cinders', 1.1], lever: ['lever', 1.1], fuse: ['fuse', 1], cough: ['cough', 0.9], phone: ['phonebell', 0.95], dial: ['dial', 0.55] };
+const KIND = { rattle: ['rattle', 0.5], tin: ['tindrop', 0.9], door: ['door', 0.8], sheet: ['sheet', 0.9], sash: ['sash', 0.6], glass: ['glass', 1], blow: ['blow', 1], crack: ['crack', 1.1], drawer: ['drawer', 0.7], cab: ['door', 0.9], handle: ['handle', 0.55], lock: ['lock', 0.5], key: ['key', 0.45], click: ['click', 0.5], tear: ['tear', 0.7], thud: ['thud', 0.8], roof: ['roof', 0.9], stone: ['stone', 0.8], creak: ['creak', 0.75], scuff: ['cinders', 1.1], lever: ['lever', 1.1], fuse: ['fuse', 1], cough: ['cough', 0.9], phone: ['phonebell', 0.95], dial: ['dial', 0.55] };
 const MOODS = { calm: 0.55, uneasy: 0.85, hunt: 0.9, sees: 1.35 };
 
 export class Sound {

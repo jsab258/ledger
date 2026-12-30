@@ -21,6 +21,9 @@ const LORRY = [
   { x: 25.4, z: 15.6, along: 'z', nose: 1 },
 ];
 
+/** the driver's door, on the right as they are here: some nights the tin is under the seat. x, z: the door; at: where one stands before it */
+export function cabOf(L) { const y = L.along === 'x' ? (L.nose > 0 ? Math.PI / 2 : -Math.PI / 2) : (L.nose > 0 ? 0 : Math.PI), c = Math.round(Math.cos(y)), s = Math.round(Math.sin(y)), P = (u, w) => [L.x + u * c + w * s, L.z - u * s + w * c], [x, z] = P(-1.2, 2.32), at = P(-1.68, 1.92); return { id: 'cab', name: 'the lorry', cab: true, x, z, at, y: 1.4, yaw: y, hinge: P(-1.19, 3.45), face: Math.atan2(x - at[0], z - at[1]), a: 0, locked: true }; }
+
 /** One night: everything that differs from one night to the next comes out of the seed. */
 export function makeMap(seed = 1, o = {}) {
   const R = rng(seed * 7919 + 17); for (let i = 0; i < 3; i++) R();
@@ -95,7 +98,7 @@ export function makeMap(seed = 1, o = {}) {
   };
   const window_ = { id: 'window', name: 'back window', x0: 17.4, x1: 18.5, z: 2.52, sill: 0.95, a: 0, state: 'shut', quick: 0.55, slow: 6.2, loud: 45, soft: 2.8, out: [17.95, 1.85], in: [17.95, 3.2], nailed: false };
   const front = { x0: 15.4, x1: 17.4, z: 8.3, y0: 0.95, y1: 2.0, broken: false };                                                              // the front window has bars: nobody climbs in there, but a stone goes through the glass
-  const NIGHT = first ? 1 : R(); const belt = NIGHT >= 0.46 && NIGHT < 0.59; if (NIGHT < 0.32) window_.nailed = true; else if (NIGHT < 0.46) doors.office.barred = true;                       // some nights one way in is worse than the other: one has to look
+  const NIGHT = first ? 1 : R(); const belt = NIGHT >= 0.47 && NIGHT < 0.60; if (NIGHT < 0.34) window_.nailed = true; else if (NIGHT < 0.47) doors.office.barred = true;                       // some nights one way in is worse than the other: one has to look
   // ---- drawers: one of them holds the tin ------------------------------------------------------------------------------------------------------
   const drawers = [                                                                                                        // x, z: the front of it; at: where one stands; face: the way one looks
     { id: 'desk', name: 'desk', x: 20.7, z: 3.72, at: [20.7, 4.15], face: Math.PI, a: 0 },

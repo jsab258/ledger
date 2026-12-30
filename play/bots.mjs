@@ -82,7 +82,7 @@ export class Bot {
     }
   }
   // ---------------------------------------------------------------- seen
-  exits() { const w = this.g.map.ways, t = this.g.p.tin; return [['low', [0.55, clamp(this.g.p.z, 19.9, 22.1)], t ? 1.15 : 0.8], ['gate', w.gate.b, this.g.map.doors.wicket.a > 0.5 ? 0.1 : 0.7], ['tin', w.tin.b, this.g.map.doors.fence.a > 0.5 ? 0.1 : 0.85], ['shed', w.shed.b, this.g.map.doors.back.a > 0.5 ? 0.1 : 0.7], ['coal', w.coal.b, t ? 1.7 : 1.2], ['van', [37.1, clamp(this.g.p.z, 18, 21.6)], 2.0]]; }
+  exits() { const w = this.g.map.ways, t = this.g.p.tin; return [['low', [0.55, clamp(this.g.p.z, 19.9, 22.1)], t ? 1.15 : 0.8], ['gate', w.gate.b, this.g.map.doors.wicket.a > 0.5 ? 0.1 : 0.7], ['tin', w.tin.b, this.g.map.doors.fence.a > 0.5 ? 0.1 : 0.85], ['shed', w.shed.b, this.g.map.doors.back.a > 0.5 ? 0.1 : 0.7], ['coal', w.coal.b, t ? 1.7 : 1.2], ['van', [37.1, clamp(this.g.p.z, 18, 21.6)], 2.0]].filter(e => e[0] !== 'gate' || !this.g.map.doors.wicket.chain); }
   *flee() {
     const g = this.g, p = g.p, G = g.pl.grid, K = this.K; this.fled = this.t; let t0 = this.t, goal = null, rt = 0, path = null, i = 0, lost = 0; for (; ;) {
       const m = this.m || { x: 20, z: 15, vx: 0, vz: 0 }, d = this.dist(), busy = p.act && !p.act.free, los = this.open(p.x, p.z, p.crouch ? 0.8 : 1.4) && d < 24; rt -= DT; lost = los ? 0 : lost + DT;
@@ -112,7 +112,7 @@ export class Bot {
   // ---------------------------------------------------------------- what he came for
   pick(o) { const e = Object.entries(o).filter(q => q[1] > 0); let s = e.reduce((a, q) => a + q[1], 0) * this.R(); for (const [k, v] of e) { s -= v; if (s <= 0) return k; } return e.length ? e[e.length - 1][0] : null; }
   chance(p) { return this.R() < p; }
-  wayIn() { const g = this.g, G = g.pl.grid, p = g.p, W = g.map.ways, o = {}; for (const [id, w] of Object.entries(W)) { if (w.outOnly || id === this.badWay) continue; const L = Math.hypot(w.a[0] - p.x, w.a[1] - p.z) < 3 ? 3 : this.round(p.x, p.z, w.a[0], w.a[1]); let s = Math.exp(-(L / 4.5 + { low: 1, gate: 2.5, tin: 3, shed: 2.5, coal: 2.5 }[id]) / this.K.tau) * (this.K.ways[id] ?? 1); if (this.m && this.age() < 12 && Math.hypot(w.b[0] - this.m.x, w.b[1] - this.m.z) < 9) s *= 0.15; o[id] = s; } return this.pick(o); }
+  wayIn() { const g = this.g, G = g.pl.grid, p = g.p, W = g.map.ways, o = {}; for (const [id, w] of Object.entries(W)) { if (w.outOnly || id === this.badWay || w.door && g.map.doors[w.door].chain) continue; const L = Math.hypot(w.a[0] - p.x, w.a[1] - p.z) < 3 ? 3 : this.round(p.x, p.z, w.a[0], w.a[1]); let s = Math.exp(-(L / 4.5 + { low: 1, gate: 2.5, tin: 3, shed: 2.5, coal: 2.5 }[id]) / this.K.tau) * (this.K.ways[id] ?? 1); if (this.m && this.age() < 12 && Math.hypot(w.b[0] - this.m.x, w.b[1] - this.m.z) < 9) s *= 0.15; o[id] = s; } return this.pick(o); }
   /** how far round the outside */
   round(ax, az, bx, bz) { const f = (x, z) => x < 0 ? 30 - z : z < 0 ? 30 + x + 2 : x > 40 ? 72 + z : 104 + (40 - x); let d = Math.abs(f(ax, az) - f(bx, bz)); return Math.min(d, 146 - d); }
   *main() {
@@ -136,8 +136,10 @@ export class Bot {
     if (!best) return; this.lured = this.t; for (let t = 0; t < 0.6; t += DT) { this.crouch(true); this.h.aim = true; this.h.tx = best[0]; this.h.tz = best[1]; yield; } this.h.aim = this.h.fire = true; this.h.tx = best[0]; this.h.tz = best[1]; yield; for (let t = 0; t < 1.6 + this.R(); t += DT) { this.crouch(true); yield; }
   }
   *stonesUp() { const g = this.g, p = g.p; if (p.stones > 0) return; let b = null, bd = 16; for (const q of [[4.1, 3.8], [9.9, 14.2], [0.7, 23.3]]) { const d = Math.hypot(q[0] - p.x, q[1] - p.z); if (d < bd) { bd = d; b = q; } } if (b) { yield* this.to(b[0], b[1], { near: 0.6 }); yield* this.use(['stones'], b, false, 1.5); } }
+  /** the tin is in the lorry tonight: wait till he is off, then to the cab */
+  *cab() { const g = this.g, p = g.p, K = this.K, d = g.map.drawers[g.map.tinIn]; if (K.stones) { yield* this.stonesUp(); yield* this.lure(d.at[0], d.at[1]); } if (!(yield* this.to(d.at[0], d.at[1], { near: 7, max: 40 }))) return; yield* this.moment(d.at[0], d.at[1], 9); if (!(yield* this.to(d.at[0], d.at[1], { near: 0.3, max: 20 }))) return; if (this.near(6)) { yield* this.wait(1); return; } if (d.a > 0.97) { yield* this.wait(1); return; } yield* this.use(['drawer'], d.at, this.chance(K.quiet)); }
   *enterOffice() {
-    const g = this.g, p = g.p, K = this.K, D = g.map.doors.office, w = g.map.window; if (K.stones) { yield* this.stonesUp(); yield* this.lure(18, 5); }
+    const g = this.g, p = g.p, K = this.K, D = g.map.doors.office, w = g.map.window; if (g.map.drawers[g.map.tinIn].cab) { yield* this.cab(); return; } if (K.stones) { yield* this.stonesUp(); yield* this.lure(18, 5); }
     if (!this.how) { const o = { ...K.office }; if (w.nailed) o.window = (o.window || 0) * 0.35; if (D.barred) o.force = (o.force || 0) * 0.3; if (p.key) o.key = 3; else if (this.keyTip != null) o.key = (o.key || 0) * 1.6; if (g.map.key.belt && !p.key) o.key = (o.key || 0) * 0.5 + (this.kind === 'keys' ? 1 : 0); if (p.z < 8) o.window = (o.window || 0) * 1.5; else if (K.gait !== 'crouch') o.force = (o.force || 0) * 1.3; this.how = this.pick(o) || 'window'; }
     if (D.a > 0.5 && g.man && Math.hypot((this.m?.x ?? 0) - 20, (this.m?.z ?? 0) - 6) > 7 && !g.pl.blocked(p.x, 1.6, p.z, 20.3, 1.5, 9.2)) { if (yield* this.to(20.27, 7.3, { near: 0.4, max: 25 })) return; }
     if (w.a > 0.9 && this.how !== 'key') this.how = 'window';
