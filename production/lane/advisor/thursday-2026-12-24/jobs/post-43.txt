@@ -1,0 +1,8 @@
+model: claude-sonnet-5-6
+effort: low
+
+Read block "post-43" in ..\SOLVED.md. You are a messenger, three minutes, nothing else. Another Claude session on this PC is called "touch1" (background session, folder C:\Users\Jafar\ledger-work\touch1). Find it with ListAgents and give it this message with SendMessage, word for word:
+
+"From the advisor, 30 December 15:05. The owner has seen your first three as films: smoking and the crate 'were ok', the envelope 'was bad'. So the other seventeen go on your way, and GIVE is made anew, first of all, not mended. What is wrong, looked at picture by picture and measured from your own give_1.json, stands in ..\SOLVED.md, block touch1, points 10 to 12: read them now. In short: they stand 1.47 m apart and side-on (Danny's feet turned 80 to 84 degrees away from Frank, Frank's 44 to 72), nobody looks at anybody, Danny reaches before anything is offered, both hands stand still on the envelope for half a second, his free hand flies up to his chin and down again, and afterwards nobody does anything. CMU 22_13 with 23_13 was already refused once in job hands2: do not use it a third time. Your own film raw\42164 shows two people doing it right, whole bodies in view: take the act out of it as you did for the wall, the collar and the hold. The same five questions go over every movement with two people (talk, helping up, collar, hold) before the owner sees them. One evening for it, then the rest. Films near and far of the new one by Thursday noon if you can; the owner watches films now, not a .bat."
+
+Then write result.txt here: whether the session was found and what SendMessage answered. Send nothing to anybody else.

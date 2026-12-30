@@ -750,6 +750,17 @@ Blueprint: 9 (machinery), in lane-2026-11, production/lane/blueprint.
 7. Best single idea of the comparison with other AI games (bar, 29 December): people who stand about each do something of their own. That is why the standing ones come before the fights.
 9. Added 29 December, 22:15: the owner adds GTA V and VI to the measure (VI from public footage of ordinary play only, no story scenes).
 8. The film session of the owner's still stands open: what is missing in code.txt (a model, a file) name exactly in ASK.txt, the advisor fetches it.
+10. THE OWNER'S VERDICT, 30 December, 14:53, on films of the first three: "The envelope one was bad, I want you to carefully review it yourself. The others were ok." So the way holds (smoking and crate need no more than small mends: the arm's wide swing, the turn on the spot with the crate), and GIVE is made anew.
+11. What is wrong with GIVE (films give_near, give_far; feet from give_1.json):
+   a. They stand like two men at a bar and not opposite each other: 1.47 m between their feet, Danny's feet turned 80 and 84 degrees away from Frank, Frank's 44 and 72 away from Danny. So both reach out sideways with a nearly straight arm. In film 42164 they stand opposite, about an arm's length apart, elbows bent and near the body, the thing passes between their chests.
+   b. Eyes: Frank looks down at the envelope for 1.3 s, Danny past him; when Danny looks at the envelope Frank looks over his head. They never meet. In the film: a look at the face before he holds it out, both look at the thing, a look at the face when it has changed hands.
+   c. Order: Danny's hand leaves his side at 1.0 s, Frank begins to offer at 1.25 s: he takes before anything is given. The other way round: his hand follows the offer by .2 to .4 s.
+   d. Dead time: Frank's hands stand still from .5 to 1.1 s, both hands on the envelope from 1.55 to 2.1 s. Together on the thing .3 s at most, and never still: a small pull, a small give.
+   e. Danny's free hand goes from his thigh to his chin with spread fingers (1.8 to 2.3 s) and falls on the envelope. It has no reason: straight to the envelope by the short way, or it stays down.
+   f. Afterwards nothing: Danny stares at it for four seconds, Frank stares at him, arms like weights. An end: he weighs it or looks into it for a second, puts it into his jacket, looks up, a nod; Frank has let his hand sink and shifts his weight.
+   g. The envelope is a board 20 x 10 cm and 8 mm thick, held with the flat of the hand. Paper: 1 to 2 mm (with notes 4), bends, a flap; thumb above, two fingers below, at its edge.
+   h. The recording (CMU 22_13, 23_13) was tried in job hands2 and refused by him ("tried and judged not convincing", movebook M333). Not a third time.
+12. FIVE QUESTIONS for every movement with two people, before anybody sees it: do they stand to each other as people do (distance and turn of the feet beside a real film)? do they look at each other, and when? who begins, and how much later does the other follow? does anything stand still for more than .2 s while both are at it? what does each of them do afterwards? None of your numbers asked this, nor did the advisor, who called GIVE the best of the three. TALK has the same trouble: the woman in pink holds her hand at the other's throat for two seconds, at .6 m.
 Blueprint: 5.2, 1.6, 2.14, in lane-2026-11, production/lane/blueprint.
 
 ## water1 (job 67, 30 December, 23:00)
@@ -860,3 +871,9 @@ Blueprint: 5.1.1, in lane-2026-11, production/lane/blueprint.
 8. The liar's faults (..\outside4\VERDICT.txt): six typed answers that miss the point, "Yes." preselected on a question. mend5 mends the answers; the preselection is yours too: nothing that costs him something is ever preselected.
 9. livevoice has a server of its own for the live answers (..\livevoice\live2): keep the shape of the answer it reads, so that your picked lines are spoken too.
 Blueprint: 3.6.1, 3.6.2, 3.6.5, 3.6.6, 6.7, RT-14, RT2-20, in lane-2026-11, production/lane/blueprint.
+
+## post-43 (messenger to job touch1, 30 December, 15:05)
+
+1. One message, word for word, to the session "touch1"; nothing else is done or sent.
+2. Why: the owner's verdict of 14:53 on the first three movements; the facts stand in block touch1, points 10 to 12.
+Blueprint: 5.2, in lane-2026-11, production/lane/blueprint.
