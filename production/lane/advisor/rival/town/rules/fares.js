@@ -13,6 +13,8 @@ import * as Me from './me.js';
 import * as C from './contest.js';
 // the rank thinks less of him from now on
 export const badName = (W) => { W.cab.name.push(W.now); };
+// and what makes people ring for this firm rather than another (only the third town knows of it)
+export const goodName = (W) => { (W.cab.good ??= []).push(W.now); };
 // rows whose rider's own week never has him where he gets in: such a one goes out of his way for it, now and then, and waits there for a cab
 const neverThere = (W, D) => D.rides.filter((r) => { for (let d = 7; d < 14; d++) if (r.days.includes(wday(d * DAY))) for (let x = r.a; x <= r.b; x += 10) if (where(W, D, r.who, d * DAY + x).at === r.from) return false; return true; }).map((r) => r.id);
 export const start = (W) => { W.cab = { last: null, day: -1, n: 0, name: [], plates: [], done: {}, word: 1, took: 0 }; };
@@ -83,5 +85,5 @@ export const DO = { 'fares.work': (W, D, a, b) => { const e = note(W, { r: 'fare
 // first the car: he walks to where it stands, unless somebody brings it to him sooner
 RUN['fares.tocar'] = (W, D, a) => { const begin = { run: 'fares.begin', a }; if (metres(D, W.me.where.at, W.me.carAt) <= 45) { Me.steps(W, [begin]); return; } const w = Me.fetch(W, D, W.me.carAt); if (w) { Me.stay(W, w, 'waits for the car'); Me.brought(W); Me.steps(W, [begin]); } else Me.steps(W, [{ go: W.me.carAt, how: 'foot' }, begin]); };
 RUN['fares.begin'] = (W, D, a) => { Me.set(W, 'lift', false); Me.set(W, 'plan', { do: 'fares.next', until: a.until, e: a.e }); };
-export const settleDay = (W, D) => { const bad = W.cab.name.filter((m) => W.now - m < 7 * DAY).length, r = D.ids.reduce((s, p) => s + W.regard[p], 0) / D.ids.length; W.cab.word = clamp(1 + (r - 0.3) * 0.8 - bad * 0.05, 0.6, 1.3); W.cab.name = W.cab.name.filter((m) => W.now - m < 7 * DAY); use(W, 'fares.word'); };
+export const settleDay = (W, D) => { const bad = W.cab.name.filter((m) => W.now - m < 7 * DAY).length, r = D.ids.reduce((s, p) => s + W.regard[p], 0) / D.ids.length; W.cab.word = clamp(1 + (r - 0.3) * 0.8 - bad * 0.05 + (W.cab.good ? 0.04 * W.cab.good.filter((m) => W.now - m < 7 * DAY).length : 0), 0.6, 1.3); W.cab.name = W.cab.name.filter((m) => W.now - m < 7 * DAY); use(W, 'fares.word'); };
 export const onHand = onHim; export { hhmm, isDark, spend, stands };

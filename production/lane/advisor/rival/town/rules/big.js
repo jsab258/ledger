@@ -183,6 +183,6 @@ export const small = (W, D, id) => on(W, 'jobs') && D.big.small.includes(id);
 export const others = (W, D, p, id) => !small(W, D, id) || ((W.money['p:' + p] ?? 0) < D.big.n.thin_purse ? true : chance(W, `thin|${p}|${dayOf(W.now)}`) < D.big.n.others_open);
 export const WIRE = {
   // he has said that he will not come: then nobody goes there to wait for him, and it is taken to somebody else
-  turnsDown: (W, D, id, e, b) => { const u = W.dues[id], B = W.big; if (!B || !u || u.by || u.what !== 'job' || !u.a?.x) return; const p = u.who; if (u.a.arr != null && u.a.arr > W.now + 5) withdraw(W, p, u.place, u.a.arr); const z = note(W, { r: 'big.no', k: 'asks.elsewhere', who: p, to: me0(D), at: null, n: { place: u.a.x.at }, lifts: id, b: [e, b], v: 0 }); like(W, p, -0.02, z); B.no[p] = W.now + 9 * DAY; B.next = W.now + 1.5 * DAY; use(W, 'big.down'); },
+  turnsDown: (W, D, id, e, b) => { const u = W.dues[id], B = W.big; if (!B || !u || u.by || u.what !== 'job' || !u.a?.x) return; const p = u.who; if (u.a.arr != null && u.a.arr > W.now + 5) withdraw(W, p, u.place, u.a.arr); const z = note(W, { r: 'big.no', k: 'asks.elsewhere', who: p, to: me0(D), at: null, n: { place: u.a.x.at }, lifts: id, b: [e, b], v: 0 }); like(W, p, -0.02, z); B.no[p] = W.now + 9 * DAY; B.next = W.now + 1.5 * DAY; use(W, 'big.down'); W.leftOut?.(W, D, { key: id, p, e: z, hour: u.at, how: 'no', kind: 'job' }); },
   shareNow: (W, D, p) => { const s = W.big?.shares.find((q) => q.p === p); if (!s || W.ask) return false; s.at = Math.min(s.at, W.now); return share(W, D); } };
 export { STEPS };

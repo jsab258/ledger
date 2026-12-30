@@ -1,0 +1,47 @@
+{
+ "why": "The one left out answers (switch: left). How badly each kind of hour is needed, which of the four answers it can have, and how the answers read where a need has no words of its own. The rules are in rules/left.js.",
+ "n": {"luck": 0.5},
+ "kinds": {
+  "ride": {"need": 0.6, "can": ["else", "holds", "lets"]},
+  "job": {"need": 0.7, "can": ["else"]},
+  "card": {"need": 0.5, "can": ["else", "alone", "holds", "lets"]},
+  "head": {"need": 0.6, "can": ["holds"]},
+  "table": {"need": 0.6, "can": ["holds"]},
+  "other": {"need": 0.5, "can": ["holds", "lets"]}
+ },
+ "cards": {
+  "S08": {"need": 0.6, "can": ["else", "holds", "lets"]},
+  "S13": {"need": 0.4, "can": ["holds", "lets"]},
+  "S14": {"need": 0.8, "can": ["alone", "holds"]},
+  "S18": {"need": 0.4, "can": ["alone", "holds", "lets"]},
+  "S19": {"need": 0.5, "can": ["holds", "lets"]},
+  "F4": {"need": 0.9, "can": ["else", "holds"]},
+  "S25": {"need": 0.4, "can": ["holds", "lets"]},
+  "S31": {"need": 0.4, "can": ["holds", "lets"]},
+  "S32": {"need": 0.4, "can": ["holds", "lets"]},
+  "S35": {"need": 0.8, "can": ["alone", "holds"]},
+  "S49": {"need": 0.4, "can": ["holds", "lets"]},
+  "S59": {"need": 0.6, "can": ["holds"]},
+  "S60": {"need": 0.6, "can": ["holds"]}
+ },
+ "about": {"ride": "the ride", "job": "what was to be done by night", "head": "what stands between them"},
+ "else": {
+  "ride": ["{who} has not waited for Frank: {other:nm} drove {who.him}.", "{who} has found another way without Frank. {other:nm} took {who.him} there."],
+  "job": ["{who} has taken it to somebody else: {other:nm} has said yes to it.", "What {who} had for Frank by night has gone to {other:nm}."],
+  "card": ["{who} has not waited for Frank: {other:nm} has seen to it. It was about {what}.", "{who} has asked {other:nm} instead, and it is done. It was about {what}."]
+ },
+ "alone": {
+  "card": ["{who} has seen to it alone, and it went badly. It was about {what}.", "{who} did it alone in the end, and it has cost {who.him} a night and a good deal of temper. It was about {what}."]
+ },
+ "holds": {
+  "aloud": ["[?broke:{who} says before the whole rank what Frank's word is worth: one evening, and a cold supper.][!broke:{who} says before the whole rank that at Mickey's one used to get a yes.]", "[?broke:{who} wants to know in front of everybody whether Frank can read a clock.][!broke:{who} says in front of everybody that {who.he} will know the next time whom not to ask.]"],
+  "about": ["{who} has told it at the caff and at the launderette: [?broke:Frank had said that he would come.][!broke:{who.he} had asked Frank for one evening, and it was one too many.] It has grown on the way.", "{who} tells everybody who will listen that Frank [?broke:gives his word and is somewhere else.][!broke:has time for some people, and not for others.]"],
+  "table": ["{who} had a chair put for Frank, and has had it carried out again. That is told on every quay.", "{who} waited a quarter of an hour, and then had Frank's cup taken away. {who.He} does not ask twice for the same price."],
+  "silent": ["{who} has nothing to say to Frank for the time being, and looks past him in the street. It is because of [?broke:the evening for which he had given his word][!broke:the evening for which he had no time].", "{who's} door stays shut to Frank for some days. [?broke:He had said that he would come.][!broke:He had been asked, and had something else to do.]"]
+ },
+ "lets": {
+  "later": ["{who} lets him know that it is no matter: it can wait for some days, and {who.he} will ask again.", "{who} knows what Frank's evenings are like. It can be done another day, {who.he} says, and nothing is held against him."],
+  "over": ["{who} says that it is over and done with, and that Frank need not think about it.", "{who} says that {who.he} has missed an hour or two {who.self}, and lets it rest."]
+ },
+ "again": "It is the second time that {who} asks."
+}

@@ -245,6 +245,8 @@
  },
  "silent": ["say nothing", "look away"],
   "instead": {
+  "{who} is kept in for {days} days.[?again: It is the second time he has raised his hand to an officer, and the bench does not let him out before the hearing.]": "[?sheet:Frank stands on a sheet already, and has done this since. He is not let out any more: he stays in until the bench sits, {hour:when}.][!sheet:{who} is kept in for {days:count|day|days}.][?again: It is the second time he has raised his hand to an officer, and the bench does not let him out before the hearing.]",
+  "[?names:On the sheet stands {deed:deed}. ][?joined:It is heard with the rest, {hour:when}.][!joined:The bench sits {hour:when}.][?signed: Under it stands the name of {signed:nm}.][!signed: Nobody has put a name to it but the police.]": "[?names:On the sheet stands {deed:deed}. ][?joined:It is heard with the rest, {hour:when}.][!joined:The bench sits {hour:when}.][?signed: Under it stands the name of {signed:nm}.][!signed: Nobody has put a name to it but the police.][!joined: Until then he is out on his word: if he is taken for something he has done meanwhile, he stays in until that day.]",
   "The bench puts it off until {hour:when}, because Frank cannot come.": "The bench puts it off, because Frank cannot come. He is to stand there {hour:dh}.",
   "[?with:{who} and {with:nm} see][!with:{who} sees] him with the broom, and that he does it properly.": "[?with:{who} and {with:nm} see][!with:{who} sees] him with the broom, doing it properly.",
   "Frank wants {who} to {verb~todo}[ {on:nm}]. {who.he} will not: {why}.": "Frank wants {who} to {verb~todo}[ {on:nm}]. {who} will not do it: {why~whynot}.",
@@ -363,7 +365,7 @@
   "then": {
    "stays": "{to} does not turn {to.his} back on him."
   },
-  "face": {
+  "face": {"van": "Frank says that he does not go to vans that stand open.", 
    "say nothing": "Frank says nothing, and looks at {who.him} until {who.he} looks away."
   },
   "signs": {

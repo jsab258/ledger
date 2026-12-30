@@ -45,7 +45,7 @@ function comes(W, D, z, f = {}) {
 // whoever is spoken of was there: first the visit at that one's door, and the word of it afterwards
 function calls(W, D, z) {
   const N = W.near, p = N.p, at = D.people[p].home, h = D.near.visits[z.r.id], x = minOf(W.now), by = z.c.q ?? D.roles.detective, home = (m) => { const w = where(W, D, p, m); return w.at === at && !w.kept && !asleep(W, D, p, m); }; if (x < h[0] || x > h[1] || !home(W.now) || !home(W.now + 50) || !free(W, p) || !alive(W, by)) return;
-  const arr = send(W, D, by, at, W.now + 5, 20, 'has something to ask there', 45); if (arr == null) return; holdUp(W, D, p, arr + 15, 'has somebody at the door'); N.scene = 'visit'; plan(W, arr + 2, 'near.visits', { key: z.r.id, row: z.r.id, by, at, deed: z.c.deed });
+  const arr = send(W, D, by, at, W.now + 5, 20, 'has something to ask there', 45); if (arr == null) return; note(W, { r: 'near.calls', k: 'goes.asking', who: by, to: p, at: where(W, D, by).at, n: { place: at }, b: [N.e, z.c.deed ? W.deeds[z.c.deed]?.e : null, `row:thread:${z.r.id}`].filter(Boolean), v: 0 }); holdUp(W, D, p, arr + 15, 'has somebody at the door'); N.scene = 'visit'; plan(W, arr + 2, 'near.visits', { key: z.r.id, row: z.r.id, by, at, deed: z.c.deed });
 }
 export const RUN = {
   'near.visits': (W, D, a) => {

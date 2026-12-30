@@ -36,5 +36,7 @@ import * as Court from './court.js';
 import * as Threads from './threads.js';
 import * as Near from './near.js';
 import * as Moods from './moods.js';
+import * as Two from './two.js';
+import * as Left from './left.js';
 import * as Often from './often.js';
-export const EXTRA = [Things, Law, Beat, Call, Squad, Deeds, Matters, Asked, Heads, Fate, Firm, Crew, Hold, Rivals, Jobs, Story, Street, Days, Seen, Gear, Hands, Aid, Phone, Kept, Trade, Cars, Foe, Bars, Talked, Hearsay, Friends, Crowd, Big, Court, Threads, Near, Moods, Often];
+export const EXTRA = [Things, Law, Beat, Call, Squad, Deeds, Matters, Asked, Heads, Fate, Firm, Crew, Hold, Rivals, Jobs, Story, Street, Days, Seen, Gear, Hands, Aid, Phone, Kept, Trade, Cars, Foe, Bars, Talked, Hearsay, Friends, Crowd, Big, Court, Threads, Near, Moods, Two, Left, Often];

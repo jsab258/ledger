@@ -47,6 +47,9 @@
   "visit": [
    "{who} has something to ask him, now that he is here.", "{who} has been meaning to come to him about something.", "{who} waits until nobody else is near.", "{who} has been turning something over since yesterday.", "They have talked for a while when {who} comes out with it."
   ],
+  "light": [
+   "{who} has a small thing on {who.his} mind.", "There is something else, and {who} comes to it when Frank has his hand on the door already.", "{who} is glad that he has come by just now.", "{who} remembers something that {who.he} has wanted to ask for days."
+  ],
   "own": [
    "{who} is standing at {who.his} own door, and has been waiting for him.",
    "{who} opens the door to him, and does not let him go again at once.", "{who} has seen him from the window, and is at the door before he can knock."
@@ -7258,7 +7261,7 @@
      "what2": "the hire purchase for a washing machine"
     },
     {
-     "what2": "a will, a short one"
+     "what2": "the lease of a garage, two pages of it"
     }
    ],
    "s": {
@@ -7958,7 +7961,7 @@
          0.06
         ]
        ],
-       "t": "The night driver sees it behind the fish dock, with a head as long as his arm."
+       "t": "The night driver sees it behind the fish dock, with a head as long as his arm.", "after": {"d": 1, "h": 1150, "t": "{who} has fetched the dog home from behind the fish dock. It smells of herring, and has to sleep in the yard."}
       },
       {
        "id": "they come back",

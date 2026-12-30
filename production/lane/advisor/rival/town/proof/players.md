@@ -199,3 +199,41 @@ an hour he has agreed to says what it is about, and what it costs to stay away.
 
 *Mended after this:* whoever he has driven off for good is gone; wages are made up out of his coat, down to what he needs for petrol; an envelope that is paid
 for says so beforehand; a tip for a big job has three forms; he does not think of robbing somebody he has just done something for.
+
+## Player 8 (seed 6236, 30 December, 139 answers; stopped once from outside for ten hours, and gone on from the same page)
+
+1. *Could you say each time who wants what and what it may cost?* **Not twice: 2 of 139 were marked unclear.** Both belong to one trap. On Friday 16:51
+   somebody had been given £10 to tell Frank of an open van, and the page did not say who wanted what with it. On Sunday 11:55 he stood before Maureen Jensen,
+   and could say "that Dennis Iveson stays where he is": nobody had ever meant to move him.
+2. *The next week?* **"Yes."** Wants to know who is writing Frank down, what the list of eleven names with nine ticks means, and whether the Widow tries again.
+   "The town's people are good company." Held back by the middle of the days, "drive until something comes up".
+3. *A choice that changed what came later?* **Yes, three.** To stand in Arthur Brigham's shop (Wednesday 15:56): the collector buys a tin on Saturday 16:30. To go to
+   Sylvia first instead of helping Karen out (Friday 14:30): Karen sleeps on a bench, her tools locked in (Saturday 18:05); "the one that stung, because it was
+   the careful choice". Looking into the envelope (Friday 19:30): people talk of a man who carried one (Sunday 16:29).
+   *In the record:* the first two hang together cause by cause; the third comes of having carried the envelope at all, not of having looked into it.
+4. *Dull or senseless:* "drive" as the answer by habit; "looks as if he had something to say" so often that it means nothing; five envelopes, three dogs, two wills
+   in one week; being asked about the same trap again hours after he had left it alone; a trip that began and of which nothing more was heard; "whether it is true
+   that Frank carried an envelope", said to Frank's face; "one of the firm comes with the cab and fetches him", never explained.
+5. *Remembers best:* the hospital letter that was only about an umbrella; Terry, who never learnt to drive, getting round a circle that was nearly round.
+
+*Mended after this:* a sign that comes from one of somebody's people says who is behind it; whoever knows the whole of a plan is not told that nobody could tell him; a
+trap that he has left alone is not brought up again; a trip that comes to nothing says so; the two wills are one; the unclear lines are put right. And one rule: whoever
+stands on a sheet and does it again before his day is kept in until then, and what else has been signed for is settled at the same sitting.
+
+## Player 9 (seed 8317, 30 December, 136 answers)
+
+1. *Could you say each time who wants what and what it may cost?* **Yes: 0 of 136 were marked unclear.** Three places where the page left gaps to fill: driving for fares (nobody wants anything
+   there), "say that he will be there" when the summons only says "something by night", and a visit to somebody who "looks as if he had something to say".
+2. *The next week?* **"Yes."** The week stops a few hours before the noon at which Maureen Jensen means to drive Pauline Kitching out, and the player wants to see whether having her sit in the office
+   works, what it costs to have refused Ron and the old firm, and what the list of names is. "I would skim a lot of the in-between."
+3. *A choice that changed what came later?* **Yes, three.** To tell Maureen that Pauline stays (Saturday 12:07): a showdown on Monday, and Pauline is warned off on Frank's account (told on Sunday 07:31).
+   The car lent to Terry for a wedding (Tuesday 16:32): confetti and a slice of cake on Sunday. Looking into the envelope (Friday 19:39): the next one is taped as well as glued (Sunday 20:18).
+   *In the record:* all three hang together; the page itself had named the first two.
+4. *Dull or senseless:* driving as filler; "has been turning something over since yesterday" before a very small errand; the same five answers for every debtor; the same shop offered for a hold-up
+   again and again, with a sum that swung from £35 to £230 for no reason given; too many envelopes. **"This broke the story most for me":** Frank telephoned Pauline after the threat against her, and not
+   a word was said about it. A visit at which nothing at all was told. A lost dog that was sighted, and then dropped.
+5. *Remembers best:* Mickey's unopened hospital letter about an umbrella ("quiet, and it landed hard"); a man in two left shoes; the wedding cake on the dashboard.
+
+*Mended after this:* whoever knows of a plan against somebody speaks of it when he meets or rings that one, and that one is on guard from then on; a visit at which nothing comes up says so; small
+errands are led in lightly; the till is said to fill in the course of the day; the dog comes home.
+
