@@ -289,7 +289,10 @@ def hair_zones(s):
 
 def border(s):
     """the red of the lips, with a real edge that wavers a little"""
-    a = s.grp('full_lips', .45) + .13 * noise(s.P, s.m, 2.6, 121, 2) + .07 * noise(s.P, s.m, .9, 122, 2); return (sstep(.34, .62, a) * (s.grp('full_lips', 1.5) > .02)).astype(np.float32)
+    a = s.grp('full_lips', .45) + .13 * noise(s.P, s.m, 2.6, 121, 2) + .07 * noise(s.P, s.m, .9, 122, 2); return (sstep(.34, .62, a) * (s.grp('full_lips', 1.5) > .02) * (1 - within(s))).astype(np.float32)
+def within(s):
+    """the patch of the sheet that paints the inside of the lower lip: no edge of the red runs through it, or its ragged rim shows as dark drips when he opens his mouth"""
+    return ((s.u > .855) & (s.v > .885)).astype(np.float32)
 def colour(s, o, Z, seed=9, log=print):
     R, m, md = s.R, s.m, s.md; N = lambda mm, sd, oc=3: noise(s.Q, m, mm, sd, oc); B = lambda *a, **k: s.both(s.bump, *a, **k); rng = np.random.default_rng(seed); t0 = time.time()
     y = s.Pf[..., 1]; lips, ears, nose, lids = o['lips'], o['ears'], o['nose'], o['lids']
@@ -309,7 +312,7 @@ def colour(s, o, Z, seed=9, log=print):
     # creases hold blood and shade, pores hold dirt
     cr = np.clip(o['col'], 0, 1.2); h += .13 * cr; me += .07 * cr; me += .26 * o['pore'] * (.4 + .6 * o['wide']); h += .10 * o['pore']
     # lips: thin skin, much blood, a little brown
-    part = np.exp(-((y - (233.6 - .0008 * s.Pf[..., 0] ** 2)) / 1.5) ** 2) * lips; lips = o['red']; roll = np.clip(blur(lips, 1.1, md) - lips, 0, 1) * (y < 233); h -= .16 * roll; me -= .14 * roll; h = h * (1 - lips) + lips * (.62 + .50 * part + .13 * N(2.4, 97, 2) + .08 * N(.9, 101, 2) + .09 * o['lipc']); me = me * (1 - .5 * lips) + lips * (.33 + .50 * part + .06 * N(3.1, 102, 2) + .05 * o['lipc'])
+    part = np.exp(-((y - (233.6 - .0008 * s.Pf[..., 0] ** 2)) / 1.5) ** 2) * lips; lips = o['red']; roll = np.clip(blur(lips, 1.1, md) - lips, 0, 1) * (y < 233); h -= .16 * roll; me -= .14 * roll; h = h * (1 - lips) + lips * (.62 + .30 * part + .13 * N(2.4, 97, 2) + .08 * N(.9, 101, 2) + .09 * o['lipc']); me = me * (1 - .5 * lips) + lips * (.33 + .20 * part + .06 * N(3.1, 102, 2) + .05 * o['lipc'])
     rim = np.exp(-(o['edge'] / 1.15) ** 4) * m; h = h * (1 - .8 * rim) + .8 * rim * .74; me = me * (1 - .85 * rim) + .85 * rim * .13; ho = np.clip(1.5 * blur(o['hole'], 1.5, md), 0, 1); h += .5 * ho; me += 1.5 * ho + .5 * o['hole']
     h = h + .55 * o['sock']; h = np.clip(h, .05, 2.4); me = np.clip(me, .04, 3.2)
     base = np.array([.815, .690, .600], np.float32); c = base * np.exp(-(me[..., None] * MEL + h[..., None] * HEM)); c *= 1 - (.46 * ears * np.clip(-o['ear_h'] / 2.6, 0, 1))[..., None] * np.array([.8, 1, 1.05], np.float32)      # hollows of the ear

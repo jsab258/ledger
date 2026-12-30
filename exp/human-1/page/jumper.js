@@ -4,7 +4,7 @@ import { readBox, dataTex, image } from './lib.js';
 import { HEAD, NOISE, SH, ENV, TRUNK } from './glsl.js';
 import { ribbonMesh, HAIR_V, HAIR_F, SOFT } from './hair.js';
 const u = v => ({ value: v });
-export const BREATH = TRUNK + `uniform float uBreath; vec3 breathe(vec3 p){ float w=smoothstep(.17,.02,p.y); return trunk(p+uBreath*w*vec3(p.x*.014,.0030,.0045*smoothstep(-.06,.10,p.z))); }`;
+export const BREATH = TRUNK + `uniform float uBreath; vec3 breathe(vec3 p){ float w=smoothstep(.17,.02,p.y),u=smoothstep(.168,.088,p.y); return trunk(p+uBreath*vec3(p.x*.014*w,.0016*w+.0088*u,.0045*w*smoothstep(-.06,.10,p.z))); }`;
 const V = HEAD + SH + BREATH + `uniform mat4 uVP; uniform vec3 uKeyP,uKeyD; in vec3 position,normal; in vec4 tang; in vec2 uv; in vec3 part; in vec4 a0,a1,a2,a3,a4; out vec3 vP,vN,vT,vE,vC; out vec4 vK; out vec2 vU,vS; out float vZ;
 void main(){ vS=part.yz; vP=breathe(position); vN=trunkv(normal); vT=trunkv(tang.xyz); vU=uv; vK=vec4(clamp(a0.x/.886227,0.,1.),part.x,0.,tang.w); float t[9],b[9]; t[0]=a0.x;t[1]=a0.y;t[2]=a0.z;t[3]=a0.w;t[4]=a1.x;t[5]=a1.y;t[6]=a1.z;t[7]=a1.w;t[8]=a2.x; b[0]=a2.y;b[1]=a2.z;b[2]=a2.w;b[3]=a3.x;b[4]=a3.y;b[5]=a3.z;b[6]=a3.w;b[7]=a4.x;b[8]=a4.y; vE=vec3(0.);vC=vec3(0.); for(int k=0;k<9;k++){vE+=uLb[k]*t[k];vC+=uLb[k]*b[k];} vE=max(vE,vec3(0.));vC=max(vC,vec3(0.)); vZ=dot(vP-uKeyP,uKeyD); gl_Position=uVP*vec4(vP,1.); }`;
 const F = HEAD + NOISE + SH + ENV + `in vec3 vP,vN,vT,vE,vC; in vec4 vK; in vec2 vU,vS; uniform vec3 uEye,uWool; uniform vec4 uDbg,uKn; uniform sampler2D tKnit; layout(location=0) out vec4 o;
