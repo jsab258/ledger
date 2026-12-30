@@ -1,6 +1,7 @@
 # What is going on with people today: draft 1 (30 December 2026, 10:16)
 
-His words: a need that comes out while he types is "cool, players usually love these details, as long as they are able to be found"; "the idea is good but not mature enough. need to think through this more thoroughly"; people should also have "their current situation (waiting for something from another NPCs, out of money, need to go from A to B and would walk if no alternative found but ideally can get a cab, etc)". NOTHING HERE IS DECIDED.
+His words: a need that comes out while he types is "cool, players usually love these details, as long as they are able to be found"; "the idea is good but not mature enough. need to think through this more thoroughly"; people should also have "their current situation (waiting for something from another NPCs, out of money, need to go from A to B and would walk if no alternative found but ideally can get a cab, etc)". 
+**His word, 30 December, 10:25:** chains: "yes, love it". What Frank can do with it (help, lend, sell, use, walk on): "yes!". "doesn't have to be negative only". "ok" to the order: from Friday evening the second account builds and tests this in the rule town, THEN the everyday lines. The rest of this draft is still open; no blueprint row changes before the test and his word on it.
 
 ## 1. What we have, counted
 | | Have | Where |
@@ -16,7 +17,8 @@ His words: a need that comes out while he types is "cool, players usually love t
 
 ## 2. The layer: one row a situation
 who | what he needs | WHY (a record that exists) | until when | what he does if nobody helps | what would help (two ways or more) | who else knows | how it shows | how much it shames him.
-Eight families, few and combinable: short of money; has to get somewhere or get something there; waits for somebody; something lost or broken; body; somebody he cares for; fear; a wish.
+Ten families, few and combinable: short of money; has to get somewhere or get something there; waits for somebody; something lost or broken; body; somebody he cares for; fear; a wish; GOOD NEWS (a job, a clear chest, money in, a visit); SOMETHING TO LOOK FORWARD TO OR BE PROUD OF (a show, a day that counts, a present).
+**Good ones (his word, 10:25): at least half of all that is going on at any time, counted in the test.** They follow the same rules: cause, deadline, own way out, signs, chains, and they can be used like the others (the happy man's shop stands empty; a man in a good mood talks). The rule town records no good thing at all today; the count above could only find trouble because trouble is all it writes down.
 **Where they come from, in this order:** a deed (Frank's or another's); another person's situation (the van is broken, so the hampers wait, so the hotel has no sheets); calendar and weather (rent on Friday, ferry late, rain); his card (the long wish). Never bare dice.
 **The way of a journey** (his example): reason, hour, load, weather, distance, purse, legs. He takes the best he can get: a friend's lift, bus, cab, bicycle, on foot. So a fare is a piece of somebody's day, and he who has no money walks past Frank's rank in the rain. The number of fares stays (few, each a person; not a taxi game).
 
@@ -41,8 +43,8 @@ The same weakness is a kindness or a hold: help (money, a lift, a word, a thing)
 6. The AI invents: it gets the row and the step (hint, half, all) from the rules, and the claim check as today.
 
 ## 6. How it grows up
-a. this draft with twelve worked examples, half of them ending without Frank;
-b. rule town behind a switch: 100 lives; share of people with something going on; chains; eight weeks without Frank; does an honest Frank's week get fuller; helpers who type to people;
+a. DONE 30 Dec: twelve worked examples (page/build.py; seven with something good; two come to him, four to notice, six go by without him), shown to him;
+b. rule town behind a switch (second account, Friday 1 January after 20:00): 100 lives; share of people with something going on; share of good ones; chains of three links or more; no sample of the page typed in as a row: the rules must bring their like about; eight weeks without Frank; does an honest Frank's week get fuller; helpers who type to people;
 c. three of them in the two evenings; eight fresh players: six find at least one without help.
 **Order:** before the everyday lines (second account, from Friday evening): what somebody says on an ordinary day should come out of what is going on with him. Else the lines are small talk about nothing.
 
