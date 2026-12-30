@@ -908,3 +908,12 @@ Blueprint: 5.13, in lane-2026-11, production/lane/blueprint.
 5. Faults of the grey figure of 27 December that must not come through: lumpy shoes, dull rough hair, a stiff hand, a skirt like a tube, a doll's face, red cloth that shows the body like paint.
 6. Age is touchy: "24" came out at about 30 with heavy make-up. Ask for mid twenties, little powder, fresh skin.
 Blueprint: 5.1.1, in lane-2026-11, production/lane/blueprint.
+
+## studio1 (job 78, 30 December, 23:35)
+
+1. The owner, 30 December, 23:33: a page on his PC to run mandy2's workflow himself, the prompt filled in and open to change. Told him at the same time: adult and dressed stay fixed, in the server, not only in the field.
+2. The way: grey figure, chosen face laid on, whole figure at 768 x 1344 (strength .72, 30 steps, seed 11, face held back), 1536 x 2688 in six overlapping pieces (.34, 14 steps), head alone at 1024 with face 2b laid in again (.46, 22), hands (.50, 18), shoes (.46, 18). RealVisXL V5.0, dpmpp_2m_sde, karras, cfg 4.5.
+3. What hangs on his card (RX 6700): ComfyUI's own encoder (use enc.py on the processor) and the size 896 x 1152. Decode in tiles.
+4. The clothes also lie on the grey figure as shapes: words that go far from them (a long coat over a short skirt) come out half and half. Say so on the page, or let him free the clothes more by one slider.
+5. He likes it plain: no terms of the trade on the surface, everything else under "More". His own window is 21:00 to 23:00, but he may press the button whenever he likes.
+Blueprint: 5.1.1, in lane-2026-11, production/lane/blueprint.

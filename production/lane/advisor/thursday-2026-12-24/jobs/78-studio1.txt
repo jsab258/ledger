@@ -1,0 +1,19 @@
+model: claude-opus-5-6
+effort: high
+not before: 2026-12-30 23:35
+
+/goal A page on the owner's PC with which he makes full-length pictures of Mandy himself, by exactly the way job mandy2 makes them tonight. Met only when (1) START.bat in this folder, double-clicked, opens the page in his browser, with his ComfyUI running behind it; (2) the page shows the prompt of the chosen view, filled in and open to change, and one button "Make the picture"; (3) one picture made through the page with nothing changed looks like mandy2's own of the same view, and one with another jacket, skirt and place in the words follows the words and is still the same woman: both lie in SIDE.jpg; (4) a fresh helper who was told nothing makes a picture with it by hand, without a question; (5) REPORT.md, ten lines, plain words: how he starts it, minutes a picture, what does not work. Or at Thursday 31 December, 01:30, or at PRICE: 0.6 points: then what works, and say what is missing. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, end. Nobody answers; you decide.
+
+WHY. The owner, tonight, 23:33: "Give me a page on my pc where I can run this exact workflow myself with this prompt prefilled but editable." He is no programmer. Later the same page serves for the pictures of the whole cast, so keep people and views as data.
+
+START. Read block "studio1" in ..\SOLVED.md and ..\HOUSE-RULES.md first, then ..\mandy2 (NOTES.md, tools\paint.py, card.py, enc.py, base.py, fig.py). COPY what you need into your folder and never write into ..\mandy2, it is still working; look once more after it has ended whether its tools changed.
+
+THE PAGE. One small local server in Python, only on 127.0.0.1, one page, no build. Left: which of the eight views, as small pictures of the grey figure. Middle: the prompt in one large field, filled in; the negative prompt below it, folded; "back to the original" for both. Folded away under "More": seed (with "another one"), the strengths and steps of each stage as mandy2 has them, each with one line of plain words what it does. Two buttons: "Quick look" (first stage only) and "Make the picture" (all stages). While it works: which stage, minutes left from real times, the picture as it grows, Stop. Below: everything made so far, newest first, with its words and settings, "use these again", "open the folder". Pictures go to pictures\ here, never deleted by you. Close and open again: everything is as it was.
+
+WHAT STAYS FIXED, in the server and said plainly on the page: she is an adult and dressed. The words teenager, child, girl, nudity, lingerie are always added to the negative prompt; a prompt that asks for nakedness, underwear or sexual acts, or for anybody under twenty, is not run, with one friendly sentence why.
+
+THE CARD. Before a run the page looks into ..\WINDOW.txt and says who has the card. When he presses the button all the same, he comes first: it writes "owner HH:MM, at his picture page" as the last line and "free" when it is done. Your own test: mandy2 has the card until 00:40; you from then until 01:10 at the latest, then water1 (write it in). If ComfyUI answers already, use it as it stands and leave it running; else start it the way mandy2 did. The page closes ComfyUI only if it started it, and only when he closes the page's window.
+
+THIS PC. The setup is his: change no setting, no model, no file of his; files of ours in ComfyUI's input and output are called studio1- and go away after each run. 2 GB on C: at most.
+
+HOUSE. One helper at most. npm and pip packages in your own folder, nothing paid, no accounts, no installs. Stop only your own programs, by number; delete only what you made, never through a link. Never open a folder named keys. Change nobody else's folder. Push nothing.
