@@ -2985,7 +2985,7 @@
         "tag": "cold",
         "near": 1
        },
-       "t": "Yes, {who} says, {who.he} must. An hour later the shutters are closed at {who.his} house. {who.He} has left the key with a neighbour, and nothing for him.",
+       "t": "Yes, {who} says, {who.he} must. {who.He} goes across without looking round, and the shutters come down at {who.his} house. The key is left with a neighbour, and nothing for him.",
        "do": [
         [
          "near",

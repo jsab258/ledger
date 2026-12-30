@@ -122,3 +122,32 @@ answer; whoever he does not find is told; what he has refused is no longer expec
 missing, and he can put it into the tin; a debt paid in talk says what it takes off and what is left; shares come within a day, or when he looks in on
 that person, and the page says who waits for one; whoever sent him knows him and is not a witness; the lure is told as he has heard it, and that it was
 paid for only once he knows; fewer crimes on the first list, and in more than one form of words; the thief in eight; the notes in plain words.
+
+## Player 5 (seed 1279, 30 December, 166 answers)
+
+1. *Could you say each time who wants what and what it may cost?* **Not three times: 3 of 166 were marked unclear.** Rita "wants Frank to say it before
+   everybody", and will otherwise "take it back": "I could not tell what 'it' was, or why a woman who bought stolen goods wanted a public confession."
+   Colin Mastin and the people "of his" in the doorways: "the page did not say who they are, why they do it, or what stopping it would cost." Dawn Pybus
+   and the window's rent: "I could not tell whose window it is or who pays what. 'Go on paying the difference' was marked 'costs nothing'." It was not
+   nothing: it was £6 a week, and the page did not say so.
+2. *The next week?* **"Yes.** The week ends with the bench on Tuesday still to come, after I had lined up two people to speak for Frank and persuaded Ada
+   to stay at home. I want to know if that works, and whether Kevin and the cab-firm-only promise hold. My reservation is that the quiet stretches were
+   filler, and another week of them would wear thin."
+3. *A choice that changed what came later?* **Yes.** Looking into the envelope (Friday 19:30): arrested over it on Saturday 15:04, £558.70 kept, charged at
+   21:46 with Ada's name under it. Asking Kevin straight out to stay (Friday 09:03): on Sunday 18:06 he told the solicitor's man no and pushed the money
+   back. Lending Ron a car for the wedding (Tuesday 19:20): it came back on Sunday 07:52 with confetti and a slice of cake for the driver.
+   *In the record:* all three hang together cause by cause.
+4. *Dull or senseless:* driving as filler (14 of the 166 answers were that); "looks as if he had something to say" for a small errand; the man who "has
+   stood across from the rank all morning", three times with different names; the same talk about the envelope with the same answers to it; a tenth asked,
+   and "Frank takes it on, for a fifth" without a word why; the diary that said he did not mean to go where he had said yes; Darren, turned down, who
+   "has waited for him at the office, and goes again"; notes that name a far-fetched reason ("Ada signing against me, and Raine agreeing to speak, were
+   both put down to asking for a solicitor"); a Friday called "yesterday" on Sunday morning; "call after him" to a man who stood before him.
+5. *Remembers best:* "Harry Holt at the rail looking into every face for a brother who went to Rotterdam in 1984 and means to be home before winter. Close
+   behind are Kevin's reasons for staying ('a grave, a window and two people') and the jackdaw walking out of Eddie's chimney as if we were late."
+
+*Mended after this:* whoever has bought what came out of a deed is in it and calls nobody to account for it; a threat says by when and what exactly
+("If she has got nothing by tomorrow at 08:30, she will come by night and take its worth out of the tin"); what an answer costs or brings every week
+stands on the page; 44 small street scenes now say who wants what; whoever is told no does not come, and takes it to somebody else; a refused tenth is
+said; two calls in one minute have each their own answer; no note names the answer just given, or one further back in its place; the day is the right one
+in the morning too; a third firm in a week does not post a man at the rank. From the checks: whoever hears a loud deed close by may look out and see
+him; somebody who holds back because others were there before him says so in the record.

@@ -426,7 +426,7 @@
         ]
        ],
        "to": "end:thanked",
-       "t": "{who} puts the envelope away again. By the evening it is told in every shop in Copper Row."
+       "t": "{who} puts the envelope away again. Two people at the counter have heard it, and one of them is already on the way to tell it."
       },
       {
        "id": "give both back",
@@ -1453,7 +1453,7 @@
         ]
        },
        "win": {
-        "t": "{who} has the room with the lock that works. {q:nm} stands before a dark house for three nights, and then no more.",
+        "t": "{who} has the room with the lock that works. {q:nm} will stand before a dark house tonight.",
         "to": "4a"
        },
        "lose": {
@@ -1628,7 +1628,7 @@
         ]
        ],
        "to": "end:away",
-       "t": "{who} sits in the front, with a suitcase on {who.his} knees. For two weeks there is no light in that window, and then there is again."
+       "t": "{who} sits in the front, with a suitcase on {who.his} knees. There will be no light in that window for a while."
       },
       {
        "id": "say that he will see to it",
@@ -2142,7 +2142,7 @@
         ]
        ],
        "to": "end:paid up",
-       "t": "[?paid:Frank takes it. They are even.][!paid:It takes {who.him} until spring. {q:nm} says that {q.he} has seen worse people pay less.]"
+       "t": "[?paid:Frank takes it. They are even.][!paid:It will take {who.him} until spring. {q:nm} says that {q.he} has seen worse people pay less.]"
       },
       {
        "id": "keep it",
@@ -5158,7 +5158,7 @@
         0.2
        ]
       ],
-      "t": "For a week he sees the sun come up over the cold stores. The other car has to stand behind him, where the puddle is."
+      "t": "He sees the sun come up over the cold stores. The other car has to stand behind him, where the puddle is."
      },
      {
       "id": "ring up the regulars",
@@ -6463,7 +6463,7 @@
          -0.04
         ]
        ],
-       "t": "{who} says that this is how it ought to be. {q:nm} hears of it, and drives with his mouth shut for two days."
+       "t": "{who} says that this is how it ought to be. {q:nm} hears of it, and drives on with {q.his} mouth shut."
       },
       {
        "id": "stand by the other",
@@ -6595,7 +6595,7 @@
          0.08
         ]
        ],
-       "t": "The car stands under the lamp all night, and looks tired."
+       "t": "The car stands under the lamp tonight, and looks tired."
       },
       {
        "id": "not this week",
@@ -7487,7 +7487,7 @@
         ]
        },
        "lose": {
-        "t": "{who} says that it will have been a twenty, then. {who.He} gives him his change into the hand from that day on, coin by coin.",
+        "t": "{who} says that it will have been a twenty, then. {who.He} gives him his change into the hand now, coin by coin.",
         "do": [
          [
           "like",
@@ -7847,7 +7847,7 @@
       540,
       1080
      ],
-     "t": "{who} has found something in the books that is in his favour. The telephone company has credited £38 to Mickey's that belong to somebody else, and nobody has noticed it.",
+     "t": "{who} has found something in the books that is in his favour. The telephone company has credited £38 to Mickey's that belong to somebody else, and nobody has noticed it. {who.He} wants to know what is to be done about it.",
      "o": [
       {
        "id": "write to them",
@@ -8836,7 +8836,7 @@
         "warm": 0.03,
         "tag": "open"
        },
-       "t": "The stall keeper turns a crate round for her. When he comes by again an hour later both of them are laughing at something."
+       "t": "The stall keeper turns a crate round for her. As he drives off both of them are laughing at something."
       },
       {
        "id": "the landing",
@@ -9763,7 +9763,7 @@
          500
         ]
        ],
-       "t": "It goes, with the baker steering. At the bridge the rope breaks once. Nine shops of the eleven have bread at six."
+       "t": "It goes, with the baker steering. At the bridge the rope breaks once. Nine shops of the eleven will have their bread by six, the baker reckons."
       },
       {
        "id": "the garage",
@@ -10121,7 +10121,7 @@
          200
         ]
        ],
-       "t": "He ties a knot in his handkerchief for it. On the sixth Friday a postcard comes for the driver of the green cab, with a light on it."
+       "t": "He ties a knot in his handkerchief for it.", "after": {"wd": 4, "h": 610, "t": "Frank puts the first of the six letters into the box."}
       },
       {
        "id": "all at once",
@@ -10586,7 +10586,7 @@
          0.008
         ]
        ],
-       "t": "By the evening four people have stopped before it, and each of them knows another name for her."
+       "t": "Before the hammer is put away two people have stopped in front of it, and each of them knows another name for her."
       },
       {
        "id": "put it away",
@@ -10995,7 +10995,7 @@
          0.01
         ]
        ],
-       "t": "{who} nods, and has told it to six people by the evening. It sounds less interesting than the other thing."
+       "t": "{who} nods, and will tell it to the next six people {who.he} meets. It sounds less interesting than the other thing."
       },
       {
        "id": "ask who says so",
@@ -11280,7 +11280,7 @@
         "kind": 0.4
        },
        "win": {
-        "t": "{q:nm} had thought that nobody could hear it. {q.He} practises in the boat shed from now on, and people go there to complain.",
+        "t": "{q:nm} had thought that nobody could hear it. {q.He} will practise in the boat shed from now on.", "after": {"d": 3, "h": 1110, "t": "{q:nm} practises in the boat shed now, and people go there to complain."},
         "do": [
          [
           "like",
@@ -12762,8 +12762,8 @@
    }
   },
 {"id":"glasses","n":"a letter and no spectacles","who":{"age":[55,120]},"w":1,"s":{"1":{"how":"comes","face":true,"h":[540,1200],"t":"{who} has sat on {who.his} spectacles, and has a letter that has to be answered today. {who.He} can see that it is from the pension office, by the window in it.","o":[{"id":"read it out","l":"read it out to {who.him}","g":"nothing to fear","f":{"mins":8,"warm":0.04,"tag":"kind"},"do":[["like",0.06]],"t":"It says that the last letter was a mistake, and is to be disregarded. {who} has him read that line twice."},{"id":"the optician","l":"drive {who.him} to the optician","g":"nothing to fear","f":{"mins":22,"warm":0.05,"tag":"kind"},"do":[["like",0.07]],"t":"The optician puts in a screw that is smaller than an eyelash, and takes nothing for it."},{"id":"no time","l":"say that he has no time for letters","g":"nothing to fear","f":{"tag":"cold"},"do":[["like",-0.03]],"t":"{who} holds it as far away as {who.his} arm goes."}]}}},
-{"id":"umbrella","n":"an umbrella left in a car","who":{"mouth":[0.2,1]},"w":1,"s":{"1":{"how":"comes","face":true,"h":[500,1260],"t":"{who} left an umbrella in one of his cars in September, and can describe it: black, with a handle.","o":[{"id":"look in the yard","l":"go through the lost things in the yard with {who.him}","g":"nothing to fear","f":{"mins":10,"warm":0.03,"tag":"kind"},"try":{"base":0.5},"win":{"t":"It is the eleventh of fourteen. {who} opens it in the yard, to be sure.","do":[["like",0.06]]},"lose":{"t":"There are fourteen umbrellas, and none of them is the one. {who} takes none, on principle.","do":[["like",0.02]]}},{"id":"any umbrella","l":"give {who.him} one that nobody has asked for","g":"nothing to fear","f":{"mins":4,"warm":0.02,"tag":"open"},"do":[["like",0.04]],"t":"It has a duck's head. {who} says that it is not {who.hers}, and carries it all winter."},{"id":"a month","l":"say that things are kept for a month","g":"nothing to fear","f":{"tag":"cold"},"do":[["like",-0.03]],"t":"{who} says that it has been raining for a month."}]}}},
-{"id":"wakeup","n":"a call at four in the morning","who":{"age":[30,120]},"w":1,"s":{"1":{"how":"comes","h":[1080,1700],"t":"{who} has to be up at four tomorrow, for the first time in years, and does not trust the clock. {who.He} would like somebody to ring.","o":[{"id":"ring himself","l":"ring {who.him} himself","g":"nothing to fear; it is four in the morning","f":{"mins":4,"warm":0.04,"tag":"kind"},"do":[["like",0.07]],"t":"It rings once. {who} had been sitting beside it since three."},{"id":"the night desk","l":"have the office do it","g":"nothing to fear","f":{"mins":2,"warm":0.02,"tag":"send"},"do":[["like",0.03]],"t":"The office rings twice, to be sure, and wakes the whole house."},{"id":"not a clock","l":"say that this is a cab firm, and not a clock","g":"nothing to fear","f":{"tag":"cold"},"do":[["like",-0.04]],"t":"{who} sits up in the kitchen all night, in {who.his} coat."}]}}},
+{"id":"umbrella","n":"an umbrella left in a car","who":{"mouth":[0.2,1]},"w":1,"s":{"1":{"how":"comes","face":true,"h":[500,1260],"t":"{who} left an umbrella in one of his cars in September, and can describe it: black, with a handle.","o":[{"id":"look in the yard","l":"go through the lost things in the yard with {who.him}","g":"nothing to fear","f":{"mins":10,"warm":0.03,"tag":"kind"},"try":{"base":0.5},"win":{"t":"It is the eleventh of fourteen. {who} opens it in the yard, to be sure.","do":[["like",0.06]]},"lose":{"t":"There are fourteen umbrellas, and none of them is the one. {who} takes none, on principle.","do":[["like",0.02]]}},{"id":"any umbrella","l":"give {who.him} one that nobody has asked for","g":"nothing to fear","f":{"mins":4,"warm":0.02,"tag":"open"},"do":[["like",0.04]],"t":"It has a duck's head. {who} says that it is not {who.hers}, and puts it up."},{"id":"a month","l":"say that things are kept for a month","g":"nothing to fear","f":{"tag":"cold"},"do":[["like",-0.03]],"t":"{who} says that it has been raining for a month."}]}}},
+{"id":"wakeup","n":"a call at four in the morning","who":{"age":[30,120]},"w":1,"s":{"1":{"how":"comes","h":[1080,1700],"t":"{who} has to be up at four tomorrow, for the first time in years, and does not trust the clock. {who.He} would like somebody to ring.","o":[{"id":"ring himself","l":"ring {who.him} himself","g":"nothing to fear; it is four in the morning","f":{"mins":4,"warm":0.04,"tag":"kind"},"do":[["like",0.07]],"t":"It rings once. {who} had been sitting beside it since three."},{"id":"the night desk","l":"have the office do it","g":"nothing to fear","f":{"mins":2,"warm":0.02,"tag":"send"},"do":[["like",0.03]],"t":"The office rings twice, to be sure, and wakes the whole house."},{"id":"not a clock","l":"say that this is a cab firm, and not a clock","g":"nothing to fear","f":{"tag":"cold"},"do":[["like",-0.04]],"t":"{who} says that {who.he} will have to sit up in the kitchen, then.", "after": {"d": 1, "h": 480, "t": "{who} has sat up in the kitchen all night, in {who.his} coat, so as not to oversleep."}}]}}},
 {"id":"benchsun","n":"a bench in the shade","who":{"age":[60,120],"hook":true},"w":1,"s":{"1":{"how":"comes","face":true,"h":[540,1000],"t":"{who} would like the bench before the chapel moved, by thirty yards, into the sun. It belongs to nobody, {who.he} says, and it is heavy.","o":[{"id":"one end","l":"take one end of it","g":"nothing to fear","f":{"mins":16,"warm":0.05,"tag":"kind"},"do":[["like",0.07],["street",0.01]],"t":"It is heavier than it looks. Then it stands in the sun.", "after": {"d": 1, "h": 785, "t": "Three people sit on the bench before the chapel who have not spoken since the spring. They do not speak now either, but in the sun."}},{"id":"two drivers","l":"send two of the drivers over","g":"nothing to fear","f":{"mins":3,"warm":0.02,"tag":"send"},"do":[["like",0.03]],"t":"They put it down facing the wall, because that was the shorter way."},{"id":"let it stand","l":"say that it has always stood there","g":"nothing to fear","f":{"tag":"mild"},"do":[["like",-0.02]],"t":"{who} says that this is what is wrong with it."}]}}},
 {"id":"oneword","n":"one word is missing","who":{"age":[35,120],"mouth":[0.25,1]},"w":1,"s":{"1":{"how":"comes","h":[600,1700],"t":"{who} is short of one word, of eleven letters, and has rung three shops because of it. It is a thing that one gives back.","o":[{"id":"think","l":"think about it","g":"nothing to fear","f":{"mins":4,"warm":0.03,"tag":"open"},"try":{"base":0.5},"win":{"t":"It fits. {who} is back ten minutes later, because now another one does not.","do":[["like",0.05]]},"lose":{"t":"It has twelve letters. {who} had been nearly sure for a moment.","do":[["like",0.02]]}},{"id":"ask the cars","l":"ask all the cars over the radio","g":"nothing to fear","f":{"mins":5,"warm":0.02,"tag":"open"},"do":[["like",0.04]],"t":"Four cars answer, with four words, and one of them is right. It is not the one that they agree on."},{"id":"working","l":"say that people are working here","g":"nothing to fear","f":{"tag":"cold"},"do":[["like",-0.02]],"t":"{who} counts the letters of that."}]}}},
 {"id":"nineshoes","n":"nine pairs of shoes","who":{"age":[58,120]},"w":1,"s":{"1":{"how":"comes","face":true,"h":[540,1200],"t":"There are nine pairs of a dead man's shoes in {who's} hall, all of one size, and they are to be out of the house by Sunday. {who} has looked at Frank's feet.","o":[{"id":"one pair","l":"take a pair of them","g":"nothing to fear","f":{"mins":6,"warm":0.04,"tag":"open"},"do":[["like",0.07]],"t":"They fit, which nobody had expected, and {who} least of all. {who.He} watches them go down the street."},{"id":"the seamen","l":"drive them to the seamen's mission","g":"nothing to fear","f":{"mins":26,"warm":0.05,"tag":"kind"},"do":[["like",0.07],["street",0.01]],"t":"They are tried on in the doorway. Somebody walks off in two left ones, and does not come back."},{"id":"no hall","l":"say that he has no room for them","g":"nothing to fear","f":{"tag":"mild"},"do":[["like",-0.02]],"t":"{who} shuts the hall door on them again."}]}}},
@@ -12774,6 +12774,6 @@
 {"id":"ribbon","n":"a white ribbon on a car","who":{"age":[40,120]},"w":1,"s":{"1":{"how":"comes","face":true,"h":[560,1230],"t":"{who's} niece is to be married on Saturday, and the car that was promised has gone to a funeral. {who} has the ribbon with {who.him}, in tissue paper.","o":[{"id":"for nothing","l":"let them have a car for the morning","g":"nothing to fear; it is a morning of fares","f":{"mins":6,"warm":0.06,"tag":"kind","gain":-800},"do":[["like",0.09],["street",0.01]],"to":"2","t":"{who} ties the ribbon round the key at once, so that nobody forgets which car it is."},{"id":"eight pounds","l":"let them have it for £8","g":"nothing to fear","f":{"mins":5,"warm":0.02,"tag":"work","gain":800},"do":[["get",800],["like",0.03]],"to":"2","t":"{who} pays in advance, and ties the ribbon {who.self}, twice."},{"id":"it has to work","l":"say that the cars have to work on Saturdays","g":"nothing to fear","f":{"tag":"cold"},"do":[["like",-0.04]],"t":"They go on the bus, all eleven of them, and the bus waits outside the chapel."}]},"2":{"how":"news","past":5,"t":"{who's} niece is married. The car was back by two with confetti under the mats, and on the dashboard lay a slice of cake in a paper napkin, for whoever drives it.","do":[["like",0.03]],"to":"end:cake"}}},
 {"id":"coinbox","n":"a telephone box that keeps the money","who":{"hook":true},"w":1,"s":{"1":{"how":"comes","face":true,"h":[560,1320],"t":"The telephone box at the corner has kept {who's} money for the third time this week. {who.He} has written to them, and they have asked {who.him} to ring.","o":[{"id":"the right place","l":"hit it where Mickey used to hit it","g":"nothing to fear","f":{"mins":5,"warm":0.03,"tag":"bold"},"try":{"base":0.6},"win":{"t":"It gives back ninety pence. Forty of them are {who's}.","do":[["like",0.05]]},"lose":{"t":"It keeps his as well.","do":[["like",0.02]]}},{"id":"from the office","l":"let {who.him} ring from the office","g":"nothing to fear","f":{"mins":7,"warm":0.03,"tag":"open"},"do":[["like",0.06]],"t":"{who} rings a sister, and speaks very loudly, as if across a field."},{"id":"three weeks","l":"say that somebody will come and mend it","g":"nothing to fear","f":{"tag":"mild"},"do":[["like",0.01]],"t":"Somebody does. He puts his own money in, to try it, and has to ring them too."}]}}},
 {"id":"oldrank","n":"where the first rank stood","who":{"age":[55,120]},"w":1,"s":{"1":{"how":"comes","h":[560,1260],"t":"{who} is to give a talk at the chapel hall, about the town as it was, and would like to know where Mickey's first rank stood. Nobody can tell {who.him}, and everybody has tried.","o":[{"id":"the drivers","l":"ask the drivers","g":"nothing to fear","f":{"mins":5,"warm":0.02,"tag":"open"},"do":[["like",0.04]],"t":"They name four places, and would swear to each of them."},{"id":"the old books","l":"look in the old books of the firm","g":"nothing to fear","f":{"mins":17,"warm":0.04,"tag":"kind","know":0.3},"do":[["like",0.08]],"t":"There is a bill for white paint, from 1958, for thirty yards of kerb. It was across from where it is now."},{"id":"not known","l":"say that he does not know","g":"nothing to fear","f":{"tag":"plain"},"do":[["like",0.01]],"t":"{who} writes down that it is not known."}]}}},
-{"id":"wetsteps","n":"leaves on the steps","who":{"hook":true,"age":[60,120]},"w":1,"s":{"1":{"how":"comes","h":[340,620],"t":"There are wet leaves on the steps before {who's} house, nine steps, and {who} has been down two of them today sitting. {who.He} has to go out twice more.","o":[{"id":"broom","l":"go over with the broom","g":"nothing to fear","f":{"mins":12,"warm":0.05,"tag":"kind"},"do":[["like",0.07]],"t":"{who} goes down them like somebody in a procession."},{"id":"his arm","l":"fetch {who.him} at the door whenever {who.he} has to go out today","g":"nothing to fear","f":{"mins":24,"warm":0.06,"tag":"kind"},"do":[["like",0.1]],"t":"It is three times, in the end. The third time {who.he} had only wanted to see whether he would come."},{"id":"take care","l":"say that {who.he} should take care","g":"nothing to fear","f":{"tag":"cold"},"do":[["like",-0.03]],"t":"{who} says that {who.he} had not thought of that."}]}}}
+{"id":"wetsteps","n":"leaves on the steps","who":{"hook":true,"age":[60,120]},"w":1,"s":{"1":{"how":"comes","h":[340,620],"t":"There are wet leaves on the steps before {who's} house, nine steps, and {who} has been down two of them today sitting. {who.He} has to go out twice more, and would be glad if they were swept.","o":[{"id":"broom","l":"go over with the broom","g":"nothing to fear","f":{"mins":12,"warm":0.05,"tag":"kind"},"do":[["like",0.07]],"t":"{who} goes down them like somebody in a procession."},{"id":"his arm","l":"fetch {who.him} at the door whenever {who.he} has to go out today","g":"nothing to fear","f":{"mins":24,"warm":0.06,"tag":"kind"},"do":[["like",0.1]],"t":"They go down one step at a time. {who} says that {who.he} may have to go out again.", "after": {"d": 0, "h": 1130, "t": "It was three times, in the end, that {who} wanted an arm on the steps. The third time {who.he} had only wanted to see whether he would come."}},{"id":"take care","l":"say that {who.he} should take care","g":"nothing to fear","f":{"tag":"cold"},"do":[["like",-0.03]],"t":"{who} says that {who.he} had not thought of that."}]}}}
 ]
 }

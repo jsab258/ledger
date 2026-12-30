@@ -1,5 +1,28 @@
 # Where the rival town stands
 
+## Third round: branch `pc2/town-3` (from `pc2/town-2`), begun 30 December 2026. Ends when it is met, or on Friday 1 January 2027 at 20:00
+
+First whatever is "to do" for round two (next section), then the whole seven weeks. After every change: commit, push to `pc2/town-3` only.
+
+**The order, in short.** Six changes, each behind its own switch in `rules/on.js`; all six off = round two to the letter over 100 lives; all on, every
+condition below still holds; each reaches its number over 100 lives, before and after, by one command.
+
+| Change | Its number | Stands |
+|---|---|---|
+| 1 Two want him (`two`) | at least every second evening two named people want the same hours of him, both worth having, for different reasons; he can serve one | to do |
+| 2 The one left out answers (`left`) | by the next evening, out of temper and need: goes to somebody else, does it alone and badly, holds it against him, lets him off; in 9 of 10 cases he sees it or hears of it | to do |
+| 3 He can find out why (`why`) | for every shut door, refusal, higher price or call to the police a way to learn within a day who saw it and who told, in the Ledger or from a mouth: 95 of 100; never because the page simply knows | to do |
+| 4 Every week its own job and its own end (`weeks`) | weeks two to six one big job each, two ways or more, which goes on when he is seen instead of being over; each week closes something, said by a person. Look hardest at week five | to do |
+| 5 An answer at once (`face`) | whatever he does to somebody's face is answered in the same scene; no deed comes back more than three times, each time from other eyes | to do |
+| 6 The last week reads the book (`book`) | before weeks three, six and seven the town lists what he did and nobody has answered; the three gravest are answered, or somebody says that they are forgotten. The ending names three or more of his own deeds; a reader who gets only the ending says for 24 of 30 how he was played | to do |
+
+Then: a fresh critic told to break it, everything once more; ten fresh helpers, one after the other, told nothing, play by hand from saves of ordinary
+lives (two each in weeks two, three, four, five to six, and seven; three days each) and say after every day "go on" or "stop" and why: nine of ten go on
+to the end of their days, and the dullest stretch is mended and played again by two new ones; then `WHOLE-GAME.md`, two pages of plain words (what each
+week is like, honest and crooked; the best and the dullest day; where the ten stopped and why; what the design of the game should change, each with its
+number). The story's 65 cards are the owner's: say what is wrong with them, change none. No spoken lines; no crime names a real person; no children, no
+drink, no gambling. Stay in this folder, install nothing, one helper at a time.
+
 ## Second round: branch `pc2/town-2` (from `pc2/rival-1`), begun 27 December 2026
 
 Five changes and one small one, each behind its own switch in `rules/on.js`: `jobs, court, honest, lose, answers, repeats`. `TOWN=old` turns all off,
@@ -18,7 +41,10 @@ Five changes and one small one, each behind its own switch in `rules/on.js`: `jo
 | No kind of matter more than twice a week (`repeats`) | stands: `rules/often.js`. Whoever would be the third in a week waits, or takes another way. A third time in a week by itself: 19 times a life before, 0.5 now. The sentences that come most often have two or three forms more (`data/forms.json`, new town only) |
 | All conditions of the first round with everything on | run once on 29 December at 16:00 (all held); much mended since; 17:05: old town 100 of 100 to the letter, truth 100 lives (one list of reasons mended after it), writers 0, names 0, by hand no hole, told no hole; the others to be run again on the last version |
 | A fresh critic | has reported; fifteen findings, all looked into, what became of each stands in `proof/critic-2.md`. |
-| Once more over everything; then five players, three readers, thirty endings, a helper with ADD.md alone, `REPORT.md` | to do, in this order; the draw for the three readers lies in `proof/readers-2.md`; the thirty endings are seeds 41 to 50, never used for tuning |
+| Five players, one week each by hand | under way: players 1 to 5 have played (`proof/players.md`: their words, what the record says to them, what was mended after each). All five want the next week, all five name a choice that the record confirms; after every single choice only two of them (2 and 3) could say who wants what (unclear in all: 21 of 813 answers, 16 of them with player 1). Next: player 6 (seed 9486), then 7269 and 6236. The last five players count, and the report says how many played in all |
+| What shows later | new rule after player 4: a result may carry `after` (a day and an hour), and that part is told when its day comes (`rules/threads.js`, RUN `threads.after`; ADD.md). A story answer that leads somewhere takes him there (`trips` in `data/forms.json`, `rules/story.js`). Whoever hears a loud deed close by may look out and see him (`rules/memory.js`, switch `answers`) |
+| What came of player 5 | nobody waits for him after he has said no, about a job (`rules/big.js`) or a ride (`rules/threads.js`), and a man sent in his place drives the rider; whoever bought what came out of a deed is in it; a threat says by when and what; what an answer costs every week stands on the page; some eighty small scenes and cards say who wants what (`instead` in `data/forms.json`) |
+| Then: all conditions once more on the last version, `five.mjs` with both columns, three readers, thirty endings, a helper with ADD.md alone, `lives.mjs` and `check/rules.mjs` for RULES.csv, `REPORT.md` | to do, in this order; the draw for the three readers lies in `proof/readers-2.md`; the thirty endings are seeds 41 to 50, never used for tuning |
 
 By hand: `node play/hand.mjs <game> new [seed] [days]`, then `node play/hand.mjs <game> <number>`.
 
