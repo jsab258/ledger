@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-30T16:33+01:00",
+ "updated": "2026-12-30T17:25+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -473,7 +473,7 @@
    "q": "speed",
    "start": "2026-12-30T13:30",
    "at": "2026-12-30T13:30",
-   "news": "Our game runs in it, still without a measurement. AMD's newest enlarger was measured on your card on Tuesday and is far too slow, so it now looks for stutters, the long first start and the delay of the controller."
+   "news": "Our game runs in it with AMD's newest FSR switched on: ten minutes of walking and driving with a pretended controller, no fault. FSR costs about 4 thousandths of a second a picture, which is fast enough; what I told you on Wednesday afternoon (far too slow) was wrong. Still open: one picture in twenty took three times as long while other jobs used the PC. Tonight it is measured again in quiet, against today's browser."
   },
   {
    "where": "pc",
