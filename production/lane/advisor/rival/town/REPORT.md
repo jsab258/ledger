@@ -1,40 +1,37 @@
-# The rival town: report
+# The rival town, second round: report
 
-27 December 2026
+30 December 2026. The first report stands in `proof/report-1.md`.
 
-**What it can do.** One command lives Frank's seven weeks (Monday 15 October to Sunday 2 December 1990) in about two seconds and tells them dry, day by
-day. 119 people have their own hours, purse, friends and temper, and nobody knows a thing that he has not seen, heard or been told. Whatever Frank does
-hurts somebody, and that one acts by his temper: he asks round, finds his goods at the pawnshop, goes to the police, hits back, or sets Frank an hour. At
-that hour he is there, and Frank must choose. Around it stand the police with their questions, cells and court; his men, who want their wages; three firms,
-of which one nearly always has a plan against him; the county's detectives after a killing; what he owns; the 65 cards of the story; and an ending that reads
-what he did.
+Every number is measured by one command over 100 lives, the old town beside the new one. With the changes switched off the town is the old one to the letter.
 
-An example that nobody wrote. The head of the lock-up crew means to have Frank taken with stolen goods. His man gives the pawnbroker £10 to tell Frank of a
-van with a bad lock and tobacco in it, at half past ten on Wednesday night. Frank says that he will be there. That morning a constable lets him know who has
-been telling the police so. Frank comes two hours early and takes a crate worth £140; at half past ten the others find an empty van. (Life 4, days 8 to 10.)
+| What was asked | Before | Now |
+|---|---|---|
+| **1. Fewer and bigger.** Half the small thefts out; about one job a week that takes days and can fail at each step; four to seven of ten succeed | 60 thefts a life, no such job | 27 thefts; one job a week for an ordinary Frank; 5 of ten succeed; it fails at every step, and somebody always knows of it |
+| **2. The law finishes.** Of ten arrests at least five end before a court, with a date, a voice and a sentence | 1.7 reach a court, none with all of it | 7.1 reach a court, 5.8 with all of it |
+| **3. The honest Frank.** Six matters or more; never eight waking hours alone | 4.5 matters, 0 in the poorest life; 25 hours alone | 10.7 matters, 7 in the poorest life; 6.8 hours at most |
+| **4. Somebody to lose,** only by his own choice, and he knows it | nobody | somebody in every life; lost in 17 of 100, each time by an answer that said so |
+| **5. Answers that count.** Honest, careful and brutal end in three different towns | all three differ in 3 of 20 seeds | in 15 of 20; a fresh reader told 30 of 30 endings apart |
+| **No matter more than twice a week** unless it grows out of the last | 20 times a life | 0.3 times |
 
-**Your eight conditions are met;** the figures stand in STAND.md. Three things you should know behind them:
-- "Caught" means found out. A careless Frank is named 56 times in a hundred, arrested 32 times and charged five.
-- Of forty parts drawn by lot, 34 are really met. Another lot would reach the 32 only every second time, because 61 of the 418 parts are pictures, sound and screens and have no rule here.
-- All three readers wanted the next day. But no person has played it: my five Franks choose by weights.
+**What the five players said.** Each played one week by hand and saw only what Frank sees. Four of the last five could say at every choice who wanted what and what it might cost; the fifth
+missed it at 2 of 139. All five want the next week, most of them "not strongly". All five named choices that changed what came later, and the record bears them out. What they liked: the person who
+stands by him and says what she will not put up with, a taped envelope he had to leave shut or open, a trap he saw through. What they did not like: driving as the answer to every
+free hour, small favours that cost nothing, and money that stops mattering once the old debts are in.
 
-**What never happens.** No line is spoken. Nobody drinks or gambles, and there are no children. These have rules and still did not happen in the last hundred lives:
-the detective takes money; a constable refuses it; Frank buys his way out of a county cell, or has somebody swear to the county's detectives where he was; a
-body is moved; a man with a gun is rushed; a constable's notebook is taken; a share is bought in another man's name. An ordinary Frank kills nobody on purpose.
+**The three readers.** Two of three prefer the new town, the third the old one; all three call it close. All three want its next day.
 
-**Where it is dull.**
-- An honest Frank has two or three matters in seven weeks and gives four or five answers. His longest stretch with nobody coming to him is fifteen waking hours.
-- Small things repeat: somebody asks him to find out who it was, and the wireless is gone again. All three readers marked "does not repeat itself" lowest.
-- His answers change who stands round him: friends, enemies, shut doors. They hardly change his money or his ending.
-- Crime stays small. There can be three in a night, and none that takes days to prepare and can then fail.
-- A share in a shop does not pay back in seven weeks, and few arrests end in court.
+**What you should know behind the numbers.**
+- Eleven people played, not five. The first six found faults that I mended; only the last five count. What I mended after the eleventh has not been played.
+- For some days the pages named hours after midnight a day too early. Players four to six may have met that.
+- The three ways of playing were played by programs, which are clearer in what they do than a person would be. "Different in money" is the weakest: 16 of 20 seeds.
+- The court reaches its number mostly through the brutal Frank, who is arrested most.
+- That the tenth theft still brings a third of the first holds, but the figure swings a lot: between 24 and 136 in 100 on different days.
+- Of forty rules drawn by lot 33 are met by an ordinary Frank, and 32 were asked. Another lot would reach that only every second time.
+- To measure the new town I had to change seven of the old checks. Which and why stands in STAND.md.
 
-**What it cost.** About seventeen hours of work, from Saturday 17:56 to Sunday 11:50, an hour of pauses taken off. Five helpers, one after the other: one added a kind of
-deed in 15 minutes, three read, one spent 43 minutes breaking it. Nothing was bought or installed.
+**Where it is still dull.** The honest Frank always comes to the same ending. On night shifts he meets nobody he knows. The envelopes come four or five times in a week and read alike. Asked for
+two things a day, one gives the first his mind and the others the back of his hand: more happens, and each thing weighs a little less.
 
-**What I would change.**
-1. Let a person play one week of it from the lists before anything is built on it. Only a person can tell whether a choice is one.
-2. Fewer things and bigger ones: half the small thefts out, and one job a week in that takes days to prepare.
-3. Let the law finish what it starts.
-4. Give the honest Frank something of his own: a rival cab firm, or a rider whose story runs over weeks.
-5. Give him one person whom he can lose by his own choice, and who he knows is at stake when he chooses.
+**What it cost.** About eleven hours of work between Sunday 27 and Wednesday 30 December, and a night in which the laptop slept with its lid shut. Twenty helpers, one after the other: eleven
+players, three who looked only for unclear pages, three readers, one critic, one who told the endings apart, and one who added a new kind of deed by the guide alone, in four minutes. Nothing was
+bought or installed.

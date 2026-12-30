@@ -2,11 +2,10 @@
 
 ## Third round: branch `pc2/town-3` (from `pc2/town-2`), begun 30 December 2026. Ends when it is met, or on Friday 1 January 2027 at 20:00
 
-**Where it lies (Wednesday 30 December, 21:40).** Round two: the players, the readers and the endings are done. Of the last five players four could say after
-every choice who wants what; two of three fresh readers prefer the new town (narrowly), all three want its next day (`proof/readers-2.md`); the reader of the
-thirty endings had 30 of 30 right (`proof/endings-2.md`). Still to do for it: the long checks once more on this version, `check/five.mjs` with both columns
-over 100 lives, the rows in RULES.csv, the helper with ADD.md, REPORT.md. Round three: changes 1 and 2 are joined to the town, each behind its switch, and
-reach their numbers over 25 lives; change 3 stands as a draft and reaches its number over 30 lives. Next: change 4 (`rules/weeks.js`). **Round two alone is `TOWN=second`** (use it for every test of round two: nothing said means
+**Where it lies (Wednesday 30 December, 22:10).** Round two is done: every condition and every number holds on its last version (`REPORT.md`; the results
+stand in the table below), and it is frozen in `check/second.txt` (`node check/old.mjs [workers] second` compares; never write that file again). Round three:
+changes 1, 2 and 3 are joined to the town, each behind its switch, and reach their numbers over 25 to 30 lives. Next: change 4 (`rules/weeks.js`,
+`rules/ways.js`). **Round two alone is `TOWN=second`** (use it for every test of round two: nothing said means
 everything on, the new changes too). The one command of round three is `node check/six.mjs [workers] [seeds] [style ...]`.
 
 First whatever is "to do" for round two (next section), then the whole seven weeks. After every change: commit, push to `pc2/town-3` only.
@@ -54,7 +53,9 @@ Five changes and one small one, each behind its own switch in `rules/on.js`: `jo
 | What shows later | new rule after player 4: a result may carry `after` (a day and an hour), and that part is told when its day comes (`rules/threads.js`, RUN `threads.after`; ADD.md). A story answer that leads somewhere takes him there (`trips` in `data/forms.json`, `rules/story.js`). Whoever hears a loud deed close by may look out and see him (`rules/memory.js`, switch `answers`) |
 | What came of player 6 | the owner's cards are word for word the owner's again; what a card leaves open the page says in a line of its own (`beside` in `data/forms.json`), and `hand.json` says what else can be foreseen (`sees`, `wrong`, `keeps`, `loses`). Three readers, one after the other, who only looked for unclear pages found 51 of 267, 16 of 320 and 18 of 299 (13 of these 18 in a piece out of a later week, where a man was sent to frighten somebody and the page did not say what for); all are mended (`play/say.mjs`, `play/hand.mjs`, `data/hand.json`, `data/forms.json`, `data/threads.json`). Two real faults came to light with them: an arrest and a visit to somebody who was out were never told, and after midnight everything to come was named a day too early (players 4 to 6 may have met it) |
 | What came of player 5 | nobody waits for him after he has said no, about a job (`rules/big.js`) or a ride (`rules/threads.js`), and a man sent in his place drives the rider; whoever bought what came out of a deed is in it; a threat says by when and what; what an answer costs every week stands on the page; some eighty small scenes and cards say who wants what (`instead` in `data/forms.json`) |
-| Then: all conditions once more on the last version, `five.mjs` with both columns, three readers, thirty endings, a helper with ADD.md alone, `lives.mjs` and `check/rules.mjs` for RULES.csv, `REPORT.md` | to do, in this order; the draw for the three readers lies in `proof/readers-2.md`; the thirty endings are seeds 41 to 50, never used for tuning |
+| All conditions on the last version (30 December, 21:30 to 22:03) | old town 100 of 100 to the letter; truth 100 lives without a fault (423,754 entries, 581,845 causes); planted 23 of 23; names 0; writers 0 of 1,543 fields; by hand no hole; told 849 words a day; without: 40 of 40 change the week, no loose end, 6 of 6 leaks; tenth 136 in 100 (60 seeds; it swings); care 54 caught, 81 away; save 100 of 100, biggest 1.29 MB; wednesday, data, sums, pace, again, same, lot hold; lives 100 of 100; rules by lot 33 of 40 (another lot: every second time); ADD.md 4 minutes; readers 2 of 3; endings 30 of 30 |
+| Which of the old checks were changed, and why | `planted` (a lie more for each new kind of cause), `without` (a deed taken out may be one of the new kinds), `care` (leaves the prepared jobs out: they are never careless), `causes` and `causes.json` (rows for the new kinds), `truth` (asks more: courts, hours, whoever saw and told), `tenth` (counts per deed done, with the bench's money), `kind` (names the new entries). None asks for less than before |
+| `RULES.csv` | the 418 parts of the plan, counted again over 100 lives. The rules of the second and third round belong to none of these parts and stand in `RULES-2.csv` (written by the same command) |
 
 By hand: `node play/hand.mjs <game> new [seed] [days]`, then `node play/hand.mjs <game> <number>`.
 
