@@ -31,17 +31,20 @@ def lay(pcm, words):
             if m: at.setdefault(int(m[1]), [p.start * .01, 0])[1] = (p.start + p.duration) * .01
             out.append([p.name if m else 'SIL', p.start * .01, (p.start + p.duration) * .01, int(m[1]) if m else -1])
     return out, at
-def one(f, said):
-    x = np.load(f)['x']; L = []; tried = 0
-    for s in stretches(json.load(open(said))):
-        a, b = max(0, s[0][1] - .22), min(len(x) / 16000, s[-1][2] + .25); tried += 1
-        try: r = lay(x[int(a * 16000):int(b * 16000)], [w[0] for w in s])
-        except Exception: r = None
-        if r is None: continue
+def cut(x, s, W):
+    """the stretch alone: up to the words before and after it, soft edges, a little quiet on both sides -> samples, time of the first"""
+    i0 = next(i for i, w in enumerate(W) if abs(w[1] - s[0][1]) < 1e-6); i1 = i0 + len(s) - 1; a = max(0, s[0][1] - .16, W[i0 - 1][2] + .01 if i0 else 0); b = min(len(x) / 16000, s[-1][2] + .18, W[i1 + 1][1] - .02 if i1 + 1 < len(W) else 1e9); y = x[int(a * 16000):int(b * 16000)].astype(np.float64); n = min(320, len(y) // 4); r = np.linspace(0, 1, n); y[:n] *= r; y[-n:] *= r[::-1]; g = np.random.default_rng(1).normal(size=3200) * max(4., np.percentile(np.abs(y), 5)); return np.concatenate([g, y, g]).clip(-32768, 32767).astype(np.int16), a - .2
+def fit(x, s, W, deep=0):
+    y, a = cut(x, s, W)
+    try: r = lay(y, [w[0] for w in s])
+    except Exception: r = None
+    if r is not None:
         o, at = r; off = [abs((at[i][0] + at[i][1]) / 2 + a - (w[1] + w[2]) / 2) for i, w in enumerate(s) if i in at]
-        if len(off) < len(s) or np.median(off) > .09 or np.mean(np.array(off) > .2) > .15: continue
-        L.append([[p, round(q + a, 3), round(e + a, 3), i] for p, q, e, i in o])
-    return L, tried
+        if len(off) == len(s) and np.median(off) < .09 and np.mean(np.array(off) > .2) < .15: return [[[p, round(q + a, 3), round(e + a, 3), i] for p, q, e, i in o]]
+    if len(s) < 6 or deep > 1: return []
+    k = max(range(2, len(s) - 2), key=lambda i: s[i][1] - s[i - 1][2]); return fit(x, s[:k], W, deep + 1) + fit(x, s[k:], W, deep + 1)                 # no way through: in two halves, at the longest pause
+def one(f, said):
+    x = np.fromfile(said[:-5] + '.raw', np.int16); W = json.load(open(said))['W']; st = stretches(W); return [q for s in st for q in fit(x, s, W)], len(st)
 if __name__ == '__main__':
     os.makedirs(sys.argv[3], exist_ok=True); tot = 0
     for f in sorted(glob.glob(os.path.join(sys.argv[1], '*.npz'))):

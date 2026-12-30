@@ -1,0 +1,4 @@
+"""learned.npz -> the small text file the page reads. usage: pack.py learned.npz films.json"""
+import sys, json, base64, numpy as np
+z = np.load(sys.argv[1]); b = lambda a: base64.b64encode(np.asarray(a, np.float16).tobytes()).decode(); nets = [dict(e=b(z['e%d' % j]), aw=b(z['a_weight%d' % j]), ab=b(z['a_bias%d' % j]), bw=b(z['b_weight%d' % j]), bb=b(z['b_bias%d' % j]), cw=b(z['c_weight%d' % j]), cb=b(z['c_bias%d' % j])) for j in range(int(z['n']))]
+o = dict(snd=[str(s) for s in z['snd']], off=z['off'].tolist(), loff=z['loff'].tolist(), k=int(z['L'].shape[0]), h=int(z['a_bias0'].shape[0]), e=int(z['e0'].shape[1]), gain=z['gain'].round(3).tolist(), mid=z['mid'].round(4).tolist(), nets=nets); json.dump(o, open(sys.argv[2], 'w'), separators=(',', ':')); print(len(json.dumps(o)) // 1000, 'KB,', sum(z[k].size for k in z.files if k[:-1] in ('e', 'a_weight', 'a_bias', 'b_weight', 'b_bias', 'c_weight', 'c_bias')), 'numbers')

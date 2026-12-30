@@ -82,5 +82,11 @@ def cords(g, P):
         for _ in range(3): o_ = (o_[nn] * ww[..., None]).sum(1)          # laid smoothly over the skin: the outline of the neck may not ripple
         out[n] = 0 * o; out[n][ids] = o_ * 1.5
     return out
+def learned(g, names, E, D, log=print):
+    """ten more movements, found in films of men talking (exp/lips-1/films): they come as sets of the same 383 numbers; tongue and cheeks go along as they do with his own mouth shapes"""
+    f = os.path.join(man.WORK, 'learned.npz')
+    if not os.path.exists(f): return names, E, D
+    L = np.load(f)['L'].astype(np.float64); B = g.expression_basis.astype(np.float64); sh = [names.index(n) for n in ('AA', 'EH', 'EE', 'OH', 'OO', 'SS', 'SH', 'RR', 'MB', 'FV')]; see = np.unique(np.concatenate([np.where(g.groups[n] > .5)[0] for n in ('full_lips', 'chin_region', 'lower_teeth')])); b = B[:, see].reshape(383, -1) * 1000; X, Y = E[sh] @ b, L @ b; k = np.linalg.solve(X @ X.T + .02 * np.trace(X @ X.T) / len(sh) * np.eye(len(sh)), X @ Y.T).T
+    more = D[sh] - np.einsum('mk,kva->mva', E[sh], B) * (np.abs(D).max() > .5 and 1000 or 1); scale = 1000 if np.abs(D).max() > .5 else 1; N = np.einsum('mk,kva->mva', L, B) * scale + np.einsum('ks,sva->kva', k, more); log('learned movements', len(L), 'largest shift', np.linalg.norm(N, axis=2).max(1).round(4)); return names + ['L%d' % i for i in range(len(L))], np.concatenate([E, L]), np.concatenate([D, N])
 if __name__ == '__main__':
-    g = man.load(); I = man.identity(g); names, E, D, bare, rim = build(g, I); np.savez_compressed(os.path.join(man.WORK, 'moves.npz'), names=names, E=E, D=D.astype(np.float32), bare=bare.astype(np.float32), rim=rim.astype(np.float32))
+    g = man.load(); I = man.identity(g); names, E, D, bare, rim = build(g, I); names, E, D = learned(g, names, E, D); np.savez_compressed(os.path.join(man.WORK, 'moves.npz'), names=names, E=E, D=D.astype(np.float32), bare=bare.astype(np.float32), rim=rim.astype(np.float32))
