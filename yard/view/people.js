@@ -3,7 +3,7 @@
 // searching, running, out of breath, holding on.
 import { Walker, wrap } from '../../src/walker.js';
 import { makeBody, J, NJ } from '../../src/body.js';
-import { trunk, arm, leg, turn, clamp, mix, smooth } from './pose.js';
+import { trunk, arm, leg, turn, soften, clamp, mix, smooth } from './pose.js';
 
 const QUICK = { accNow: 11, accWalk: 12, accRun: 15, accDown: 16, tauU: 0.07, jerkTau: 0.03, turnMax: 7, turnAcc: 60, turnSpot: 6, turnAcc0: 60 };
 export const SHEETS = {
@@ -20,10 +20,13 @@ export class Person {
   follow(dt, a, face, look) {
     const w = this.w; if (Math.hypot(a.x - w.bx - this.sx, a.z - w.bz - this.sz) > 2.5) { this.place({ x: a.x, z: a.z, yaw: a.yaw }); } const ux = a.vx, uz = a.vz, gx = (a.tvx ?? ux) - ux, gz = (a.tvz ?? uz) - uz, d = Math.hypot(gx, gz), T = d / (a.acc || 12), k = 3.2, W = this.W ||= [0, 0, 0];
     const plan = (t, x, z, o) => { const u = Math.min(t, T), f = T > 1e-6 ? u / T : 1, c = T > 1e-6 ? (u * u / 2 + T * Math.max(0, t - T)) / T : t; o[0] = ux + gx * f + k * (a.x + ux * t + gx * c - x); o[1] = uz + gz * f + k * (a.z + uz * t + gz * c - z); const s = Math.hypot(o[0], o[1]); if (s < 0.16 && Math.hypot(ux, uz) < 0.1) { o[0] = o[1] = 0; } o[2] = face; };
-    plan(0.05, w.bx, w.bz, W); this.inp ||= {}; const inp = this.inp; inp.vx = W[0]; inp.vz = W[1]; inp.face = face; inp.plan = plan; inp.look = look || null; w.step(dt, inp); this.land[0] = w.f[0].down && !this.d0; this.land[1] = w.f[1].down && !this.d1; this.d0 = w.f[0].down; this.d1 = w.f[1].down;
+    plan(0.05, w.bx, w.bz, W); this.inp ||= {}; const inp = this.inp; inp.vx = W[0]; inp.vz = W[1]; inp.face = face; inp.plan = plan; inp.look = look || null; w.step(dt, inp); { let q = 0; for (let j = 0; j < NJ * 3; j++) q += w.P[j]; if (!(q - q === 0)) { this.mended = (this.mended || 0) + 1; this.place({ x: a.x, z: a.z, yaw: a.yaw, y: this.y }); w.step(dt, { vx: 0, vz: 0 }); } }                        // a leg that cannot be worked out: he stands anew, at once
+    this.land[0] = w.f[0].down && !this.d0; this.land[1] = w.f[1].down && !this.d1; this.d0 = w.f[0].down; this.d1 = w.f[1].down;
     // what the feet cannot make up at once is slipped, softly; a hand's breadth he may lag
     const ex = a.x - w.bx, ez = a.z - w.bz, e = Math.hypot(ex, ez), m = 0.10, q = e > m ? (e - m) / e : 0; this.sx += (ex * q - this.sx) * (1 - Math.exp(-dt * 14)); this.sz += (ez * q - this.sz) * (1 - Math.exp(-dt * 14)); this.P.set(w.P); this.Q.set(w.Q); this.y += ((a.y || 0) - this.y) * (1 - Math.exp(-dt * 26)); for (let j = 0; j < NJ; j++) { this.P[3 * j] += this.sx; this.P[3 * j + 1] += this.y; this.P[3 * j + 2] += this.sz; }
   }
+  /** the last thing of every step, when nothing more is laid over him */
+  settle(dt) { if (soften(this.b, this.P, this.Q, this.soft ||= {}, dt) && this.kind === 'watch') { const h = 3 * J.handR; for (let i = 0; i < 3; i++) this.hand[i] = this.P[h + i]; } }
   at(f, u, s, yaw, y0 = this.y) { const P = this.P, sn = Math.sin(yaw), cs = Math.cos(yaw), o = this.o3 ||= [0, 0, 0]; o[0] = P[0] + sn * f + cs * s; o[1] = y0 + u; o[2] = P[2] + cs * f - sn * s; return o; }        // a point before him: forward, up from the ground, to his left
 
   // ================================================================================================= Frank

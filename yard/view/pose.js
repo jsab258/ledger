@@ -45,4 +45,24 @@ export function trunk(b, P, Q, yaw, o) {
   follow(b, P, Q, ORDER[0]); follow(b, P, Q, [J.thighL, J.thighR]);
   for (let i = 0; i < 2; i++) { const j = i ? J.thighR : J.thighL, h = 3 * j; let [ax, ay, az] = F[i]; if (o.feet) { ax = o.feet[i][0]; ay = o.feet[i][1]; az = o.feet[i][2]; } const L = b.thigh + b.shin - 0.004, d = Math.hypot(ax - P[h], ay - P[h + 1], az - P[h + 2]); if (d > L) { const q = L / d; ax = P[h] + (ax - P[h]) * q; ay = P[h + 1] + (ay - P[h + 1]) * q; az = P[h + 2] + (az - P[h + 2]) * q; } const w = i ? -1 : 1, out = 0.22 + 0.25 * clamp((o.low || 0) * 2.5, 0, 1); leg(b, P, Q, i, ax, ay, az, kn[i][0] * 3 + fx + lx * w * out, kn[i][1] * 3 + 0.05, kn[i][2] * 3 + fz + lz * w * out); }
 }
+/** nothing in a body jumps. What a change of pose turns a joint in one step, far quicker than the step before, is held back and given
+ *  out again over a tenth of a second; the same for where the hips are. S is the memory of one body */
+const LIST = Array.from({ length: NJ - 1 }, (_, i) => i + 1), A = new Float64Array(NJ * 3), B = new Float64Array(NJ * 3), QS = new Float64Array(NJ * 4);
+export function soften(b, P, Q, S, dt) {
+  if (!S.q) { S.q = Float64Array.from(Q); S.w = new Float64Array(NJ); S.d = new Float64Array(NJ * 4); for (let j = 0; j < NJ; j++) S.d[4 * j + 3] = 1; S.p = [P[0], P[1], P[2]]; S.v = [0, 0, 0]; S.e = [0, 0, 0]; return 0; }
+  const k = Math.exp(-dt / 0.055); let on = 0;
+  for (let j = 0; j < NJ; j++) {
+    const o = 4 * j, x = Q[o], y = Q[o + 1], z = Q[o + 2], w = Q[o + 3], a = S.q[o], c = S.q[o + 1], e = S.q[o + 2], f = S.q[o + 3], ang = 2 * Math.acos(Math.min(1, Math.abs(x * a + y * c + z * e + w * f))), D = S.d;
+    if (ang > 0.16 && ang > 2.0 * S.w[j] + 0.05) { // held back: D * old * inverse(new)
+      const px = f * -x + a * w + c * -z - e * -y, py = f * -y - a * -z + c * w + e * -x, pz = f * -z + a * -y - c * -x + e * w, pw = f * w - a * -x - c * -y - e * -z, dx = D[o], dy = D[o + 1], dz = D[o + 2], dw = D[o + 3];
+      D[o] = dw * px + dx * pw + dy * pz - dz * py; D[o + 1] = dw * py - dx * pz + dy * pw + dz * px; D[o + 2] = dw * pz + dx * py - dy * px + dz * pw; D[o + 3] = dw * pw - dx * px - dy * py - dz * pz;
+    } else S.w[j] = ang;
+    { let s = D[o + 3] < 0 ? -1 : 1, m = Math.hypot(D[o], D[o + 1], D[o + 2]); if (m > 0.004) { on++; const h = Math.atan2(m, D[o + 3] * s) * k, q = Math.sin(h) / m * s; D[o] *= q; D[o + 1] *= q; D[o + 2] *= q; D[o + 3] = Math.cos(h); } else { D[o] = D[o + 1] = D[o + 2] = 0; D[o + 3] = 1; } }
+    S.q[o] = x; S.q[o + 1] = y; S.q[o + 2] = z; S.q[o + 3] = w;
+  }
+  const v = [P[0] - S.p[0], P[1] - S.p[1], P[2] - S.p[2]], j = Math.hypot(v[0] - S.v[0], v[1] - S.v[1], v[2] - S.v[2]); for (let i = 0; i < 3; i++) { S.p[i] = P[i]; if (j > 0.035) S.e[i] -= v[i] - S.v[i]; else S.v[i] = v[i]; S.e[i] *= k; } if (j > 0.035) for (let i = 0; i < 3; i++) S.v[i] *= 0.8;
+  const far = Math.hypot(...S.e); if (far > 0.6) for (let i = 0; i < 3; i++) S.e[i] *= 0.6 / far; if (!on && far < 0.002) { S.e[0] = S.e[1] = S.e[2] = 0; return 0; }
+  for (let i = 0; i < NJ * 4; i += 4) { const D = S.d, dx = D[i], dy = D[i + 1], dz = D[i + 2], dw = D[i + 3], x = Q[i], y = Q[i + 1], z = Q[i + 2], w = Q[i + 3]; QS[i] = dw * x + dx * w + dy * z - dz * y; QS[i + 1] = dw * y - dx * z + dy * w + dz * x; QS[i + 2] = dw * z + dx * y - dy * x + dz * w; QS[i + 3] = dw * w - dx * x - dy * y - dz * z; }
+  A[0] = A[1] = A[2] = B[0] = B[1] = B[2] = 0; follow(b, A, QS, LIST); follow(b, B, Q, LIST); for (let i = 0; i < NJ * 3; i++) P[i] += A[i] - B[i] + S.e[i % 3]; Q.set(QS); return on || 1;
+}
 export { J, NJ, clamp, mix };
