@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-30T11:01+01:00",
+ "updated": "2026-12-30T13:27+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -82,13 +82,13 @@
    "you": true
   },
   {
-   "at": "2026-12-30T18:50",
-   "what": "Ron, third round, and first tries for Haigh, Rita and Ada",
+   "at": "2026-12-30T13:30",
+   "what": "The first three of twenty movements, on dressed people",
    "you": true
   },
   {
-   "at": "2026-12-30T19:00",
-   "what": "The first three of twenty movements, on dressed people",
+   "at": "2026-12-30T18:50",
+   "what": "Ron, third round, and first tries for Haigh, Rita and Ada",
    "you": true
   },
   {
@@ -328,16 +328,15 @@
   },
   {
    "where": "pc",
-   "state": "running",
+   "state": "done",
    "steps": [],
    "name": "The jacket, standing still",
    "what": "Clothes without movement: you turn him yourself, he holds five poses. Collar, something underneath, the longer cut, real creases.",
-   "wait": "until Wednesday 13:00",
    "fit": "In motion again once the walking man is finished, after Thursday.",
    "q": "clothes",
    "start": "2026-12-29T09:35",
-   "at": "2026-12-29T19:15",
-   "news": "Collar, length, shoulders and wool are mended. Creases only in part: twisted, his back stays too smooth. The advisor looks at it on Wednesday before it comes to you."
+   "at": "2026-12-30T13:03",
+   "news": "Close up the wool, collar and shoulders hold. From three metres it still looks padded, and there is a dark notch at his right elbow. Ready for you to turn."
   },
   {
    "where": "pc",
@@ -712,8 +711,8 @@
    "q": "move",
    "start": "2026-12-29T23:05",
    "wait": "until Thursday 18:00",
-   "at": "2026-12-29T23:05",
-   "news": "It works on the first three: leaning at the rail and smoking, handing something over, lifting a box. You see them on Wednesday, about 19:00."
+   "at": "2026-12-30T12:35",
+   "news": "The first three stand ready for you on the quay: smoking at the rail, handing over an envelope, lifting a crate. The other seventeen are made and being mended."
   },
   {
    "where": "main",
@@ -1954,7 +1953,7 @@
      {
       "name": "Clothes",
       "state": "making",
-      "text": "The docker's jacket and trousers, being mended in five still poses.",
+      "text": "The docker's jacket and trousers, mended in five still poses. It still looks padded from three metres.",
       "fit": "Their folds are worked out for five recorded movements, while the new movements are invented on the spot. Folds that follow any pose are tried on this jacket before a second garment."
      },
      {
