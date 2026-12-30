@@ -82,7 +82,7 @@ export class Bot {
     }
   }
   // ---------------------------------------------------------------- seen
-  exits() { const w = this.g.map.ways, t = this.g.p.tin; return [['low', [0.55, clamp(this.g.p.z, 19.9, 22.1)], t ? 1.15 : 0.8], ['gate', w.gate.b, this.g.map.doors.wicket.a > 0.5 ? 0.1 : 0.7], ['tin', w.tin.b, this.g.map.doors.fence.a > 0.5 ? 0.1 : 0.85], ['shed', w.shed.b, this.g.map.doors.back.a > 0.5 ? 0.1 : 0.7], ['coal', w.coal.b, t ? 1.7 : 1.2], ['van', [37.1, clamp(this.g.p.z, 18, 21.6)], 2.0]].filter(e => e[0] !== 'gate' || !this.g.map.doors.wicket.chain); }
+  exits() { const w = this.g.map.ways, t = this.g.p.tin; return [['low', [0.55, clamp(this.g.p.z, 19.9, 22.1)], w.low.boarded ? t ? 2.1 : 1.5 : t ? 1.15 : 0.8], ['gate', w.gate.b, this.g.map.doors.wicket.a > 0.5 ? 0.1 : 0.7], ['tin', w.tin.b, this.g.map.doors.fence.a > 0.5 ? 0.1 : 0.85], ['shed', w.shed.b, this.g.map.doors.back.a > 0.5 ? 0.1 : 0.7], ['coal', w.coal.b, t ? 1.7 : 1.2], ['van', [37.1, clamp(this.g.p.z, 18, 21.6)], 2.0]].filter(e => e[0] !== 'gate' || !this.g.map.doors.wicket.chain); }
   *flee() {
     const g = this.g, p = g.p, G = g.pl.grid, K = this.K; this.fled = this.t; let t0 = this.t, goal = null, rt = 0, path = null, i = 0, lost = 0; for (; ;) {
       const m = this.m || { x: 20, z: 15, vx: 0, vz: 0 }, d = this.dist(), busy = p.act && !p.act.free, los = this.open(p.x, p.z, p.crouch ? 0.8 : 1.4) && d < 24; rt -= DT; lost = los ? 0 : lost + DT;
