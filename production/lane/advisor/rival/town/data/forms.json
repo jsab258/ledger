@@ -7,8 +7,8 @@
    "{who} will not keep {deed:deed} to {who.self} any longer: {who.he} means to go to the police."
   ],
   "[?to:{to} waits for Frank at {place:pl}.][!to:Frank is waited for at {place:pl}.]{end}": [
-   "[?to:{to} is at {place:pl} at the hour, and Frank is not.][!to:At {place:pl} they look at the clock, and Frank is not there.]{end}",
-   "[?to:{to} sits at {place:pl} and looks at the door.][!to:Nobody comes to {place:pl}, and Frank had been expected.]{end}"
+   "[?to:{to} stands at {place:pl} at the hour, and looks about for Frank.][!to:At {place:pl} they look at the clock, and Frank is not there.]{end}",
+   "[?to:{to} waits at {place:pl}, and looks at the clock.][!to:Nobody comes to {place:pl}, and Frank had been expected.]{end}"
   ],
   "[?out:Frank pays {pence:gbp} a week for {what}.][!out:{who} brings {pence:gbp} for {what}.]": [
    "[?out:{pence:gbp} goes out for {what}, as every week.][!out:For {what} {who} counts out {pence:gbp}.]",
@@ -32,7 +32,7 @@
   ],
   "He is allowed one telephone call. [?to:He rings {to}.][!to:He rings nobody.][?ok: {to.he} says {to.he} will be there.][?deaf: {to.he} puts the receiver down.]": [
    "There is one telephone call. [?to:It goes to {to}.][!to:He does not want it.][?ok: {to.he} says {to.he} will be there.][?deaf: {to.he} puts the receiver down.]",
-   "They push the telephone across to him, once. [?to:He rings {to}.][!to:He pushes it back.][?ok: {to.he} says {to.he} will be there.][?deaf: {to.he} puts the receiver down.]"
+   "They push the telephone across to him, once. [?to:Frank rings {to}.][!to:He pushes it back.][?ok: {to} will come.][?deaf: {to.he} puts the receiver down.]"
   ],
   "{who} holds up {what} at {at} and asks whose it is.[ {got:nm} knows it.]": [
    "At {at} {who} lays {what} on the counter, and asks whether anybody has seen it before.[ {got:nm} has.]",
@@ -68,7 +68,7 @@
   ],
   "{who} will not speak to Frank or serve him any more, over {deed:deed}.": [
    "{who} looks past Frank from now on, over {deed:deed}.",
-   "For {who} Frank is not there any more, since {deed:deed}."
+   "{who} looks through Frank as if he was not there, since {deed:deed}."
   ],
   "Frank stands before the bench, upstairs at the station, over {deeds:deed}.[?fetched: He has been brought up from the cell.][?against: Against him: {against:nm}.][!against: Against him there is only the sergeant with his sheet.][?for: For him: {for:nm}.][?own: Nobody had asked {own:nm} to come.][!for: Nobody has come to speak for him.]": [
    "They call him upstairs, before the bench, over {deeds:deed}.[?fetched: He comes from the cell, without a tie.][?against: Against him: {against:nm}.][!against: Against him there is the sergeant, who reads from a sheet.][?for: For him: {for:nm}.][?own: Nobody had asked {own:nm} to come.][!for: On the other side there is an empty chair.]"
@@ -150,7 +150,7 @@
    "S10": "the week's figures, and what this firm is to be",
    "S11": "the landing by night, and who is to have it",
    "S12": "a first driving lesson",
-   "S12b": "a learner in the yard, and one of his cars",
+   "S12b": "somebody who is learning to drive in the yard, and whom Frank is to have a look at",
    "S13": "somebody who is out of work and could drive for him",
    "S14": "car two, which does not answer",
    "F2": "a van with a price on it",
@@ -201,7 +201,7 @@
    "J02": "a job at night: a tray of medals in a window",
    "J03": "standing at a door on show night, for pay",
    "J04": "standing at a door when the rent man comes",
-   "J05": "finding out where somebody takes her letters",
+   "J05": "following a woman from the customs house, to see where she takes her letters",
    "J06": "what lorries go through the dock gate at night, for pay",
    "J07": "a job at night: tobacco under seal",
    "J08": "the hours at which lorries stand loaded, for a price",
@@ -218,7 +218,7 @@
   "ASK2": "It has to be carried there tonight.",
   "ASK3": "{0} wants it carried to the landing tonight.",
   "ASK4b": "It is for the landing again, tonight.",
-  "S04": "The half line is the hour of last night's envelope.",
+  "S04": "The half line is the hour at which last night's envelope was to go.",
   "S05": "{0} wants to know who is to go round with it.",
   "S06": "The car is {0}'s, and was put there to see what Frank does about it.",
   "S07": "One of the cups is for Frank. {0} would like it if somebody came on Thursdays again.",
@@ -233,18 +233,29 @@
   "F3": "Somebody wants him to be late.",
   "S21b": "{0} wants him to see that she knows it.",
   "S23": "The load has to get away from the landing, and {0} wants to know by which of them.",
-  "S24": "{0} and {1} mean to have it for the Widow.",
+  "S22": "{0} sells what he knows, and holds the landing out to Frank: whoever has it can take money from everybody who lands a load there. The firm that has it now will not like it.", "S24": "{0} and {1} mean to have it for the Widow.",
   "S34b": "One of the three has told the Widow the sum, and {0} is one of the three.",
   "F5": "It is the cage on the landing stage, and nobody has fetched what stands in it.",
   "S53": "She offers to let one charge drop for one name from another firm."
  },
  "silent": ["say nothing", "look away"],
   "instead": {
+  "The bench puts it off until {hour:when}, because Frank cannot come.": "The bench puts it off, because Frank cannot come. He is to stand there {hour:dh}.",
+  "[?with:{who} and {with:nm} see][!with:{who} sees] him with the broom, and that he does it properly.": "[?with:{who} and {with:nm} see][!with:{who} sees] him with the broom, doing it properly.",
+  "Frank wants {who} to {verb~todo}[ {on:nm}]. {who.he} will not: {why}.": "Frank wants {who} to {verb~todo}[ {on:nm}]. {who} will not do it: {why~whynot}.",
+  "{who} says that there is a tap at home. There is blood on his coat.": "{who} says that there is a tap at home. There is blood on Frank's coat.",
+  "A hand goes into the papers at {0}'s shop, and out of the door with them.": "Somebody takes a paper from the rack at {0}'s shop, and walks out of the door with it.",
+  "He gets away: {end~ends}.": "[?to:{to} comes after him. ]Frank gets away: {end~ends}.",
+  "He does not get away: {end~ends}.": "[?to:{to} comes after him. ]Frank does not get away: {end~ends}.",
+  "Frank says that he has heard nothing[?seen:, and {to} can see that it is not so].": "[?mind:Frank says that it is none of his business.][!mind:Frank says that he has heard nothing][?seen:, and {to} can see that it is not so][!mind:.]",
+  "He tells it at the caff for weeks.": "He will tell it at the caff for weeks.",
+  "He makes one of them wipe it.": "The other three look at the floor, and then at the door.",
+  "Name, street, two minutes. She reads it upside down and nods.": "Name, street, two minutes. {0} reads it upside down, and nods.",
     "{who} has given {to} {pence:gbp} to say something to Frank": "{who} has given {to} {pence:gbp} to tell Frank of a van that stands open somewhere",
-    "{who} has been asking {to} what {to.he} knows of him": "{who} has been asking what {to} knows of Frank",
+    "{who} has been asking {to} what {to.he} knows of him": "{who} has been asking {to} what {to.he} knows of Frank",
   "Detectives come from town and take over what was done at {place:pl}: {pairs:count|pair|pairs} of them, asking from door to door.": "{to} is dead of what was done to {to.him} at {place:pl}. Detectives come from town, {pairs:count|pair|pairs} of them, and ask from door to door who it was.",
   "{who} points at Frank.": "{who} tells the detectives that it was Frank, over the death of {of:nm}.",
-  "{0}'s old boat was broken up, and her name board went for scrap.": "{0}'s old boat was broken up, and her name board went for scrap. He would give a good deal to have it back, and has not got it.",
+  "{0}'s old boat was broken up, and her name board went for scrap.": "{0}'s old boat was broken up, and her name board went for scrap. He would give a good deal to have it back, and has not the money.",
   "One of {0}'s lodgers drives for the lock-ups and is three weeks behind. Mickey would have had a word.": "One of {0}'s lodgers drives for the lock-ups and is three weeks behind with his rent, twelve pounds. Mickey would have had a word with him, she says, and looks at Frank.",
   "The laundry kept back {0}'s last weeks' money when they let her go.": "The laundry kept back {0}'s last weeks' money when they let her go: thirty-six pounds. She would like to have it.",
   "{0} has a parcel that came back on the boat marked not known: letters that Mickey sent to his daughter, eleven of them.": "{0} wants to hand a parcel over to Frank that came back on the boat marked not known: letters that Mickey sent to his daughter, eleven of them.",
@@ -326,19 +337,48 @@
   "lure": "What {who} has been given money to say is this: a van with a bad lock will stand behind {place:pl} {hour:when}, with tobacco in it for a hundred and forty pounds, and nobody by it.",
   "told": "{who} has a second thing to say: what {who.he} told Frank about the van behind {place:pl}, {who.he} was paid for, and it was {from:nm} who paid."
  },
- "words": {
+ "words": { "whynot": {"they are his own people": "{on:nm} is one of {who.his} own"}, "looks": {"calls after them": ["Frank goes over to {to}, and asks what this is about.", "Frank asks {to} what there is to look at.", "Frank stops {to}, and asks whether {to.he} has something to say to him."]},
   "vows": {
+   "cut his tyres": "see to Frank's car",
+   "put his window in": "put Frank's window in",
    "take it back": "come by night and take its worth out of the tin at the office"
   },
   "vowed": {
+   "cut his tyres": "Frank's car will be seen to",
+   "put his window in": "a window of Frank's will go in",
    "take it back": "{who.he} will come by night and take its worth out of the tin"
   },
   "asks": {
    "sorry": "Frank to say before everybody who stands there that it was him"
   },
+  "tailed": {
+   "drive on": "He drives on, as if there was nothing.",
+   "lose them": "[?lost:Three corners later it is gone.][!lost:Three corners later it is still there.]"
+  },
+  "then": {
+   "stays": "{to} does not turn {to.his} back on him."
+  },
+  "face": {
+   "say nothing": "Frank says nothing, and looks at {who.him} until {who.he} looks away."
+  },
   "signs": {
    "asks for his cut early": "asks for {who.his} money early"
   }
+ },
+ "unpaid": ["ASK2"],
+ "paidout": {"court.solicitor": "to the solicitor"},
+ "trouble": {
+  "a machine broken": {"w": "A machine has broken down at {place:pl}, and as long as it stands still the place earns nothing. {who} wants to know what to do.", "n": "the broken machine at {place:pl}"},
+  "a hand in the till": {"w": "There is money missing from the till at {place:pl}: somebody there has had a hand in it. {who} wants to know what to do.", "n": "the money missing from the till at {place:pl}"},
+  "lads who will not leave": {"w": "Some lads sit at {place:pl} until late, pay for nothing, and will not leave. {who} wants to know what to do.", "n": "the lads who will not leave {place:pl}"},
+  "a shopkeeper who cannot pay this week": {"w": "{who} cannot pay this week's money, and says so before it is fetched.", "n": "the week's money that {who} cannot pay"},
+  "a second firm asking at the same door": {"w": "Another firm has asked {who} for money as well, and {who} cannot pay two. {who.He} wants to know what Frank does about it.", "n": "the other firm that asks {who} for money as well"},
+  "a car with a bald tyre and a constable looking at it": {"w": "A constable stands at {place:pl} beside one of Frank's cars, and looks at a bald tyre. {who}, who drives it, wants to know what to do.", "n": "the car with the bald tyre"},
+  "a driver who took a fare off the book": {"w": "{who} has driven a fare and put the money into {who.his} own pocket. It has come out, and {who.he} waits to hear what Frank does about it.", "n": "the fare that {who} kept"},
+  "a clutch gone on the north road": {"w": "The clutch of one of Frank's cars has gone, out on the north road. {who} sits in it, and wants to know what to do.", "n": "the clutch that went on the north road"},
+  "his man at the post asked to move on": {"w": "{who}, who stands at {place:pl} for Frank, has been told by another firm's man to move on.", "n": "{who}, who was told to move on from {place:pl}"},
+  "a tenant three weeks behind": {"w": "The tenant at {place:pl}, {who}, is three weeks behind with the rent, and comes to say so.", "n": "the three weeks' rent that {who} owes"},
+  "a letter with less in it than last week": {"w": "The weekly letter with Frank's share from away has less in it than last week. {who} wants to know whether that is let go.", "n": "the letter with less in it than last week"}
  },
  "deeds": {
   "held": {
@@ -346,7 +386,7 @@
   },
   "envelope": {
    "noun": "the envelope that was carried to the landing",
-   "did": "{by} carried an envelope to the landing by night, and was paid for it"
+   "did": "{by} carried an envelope to the landing by night"
   }
  }
 }

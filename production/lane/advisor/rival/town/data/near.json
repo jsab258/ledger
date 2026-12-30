@@ -2053,7 +2053,7 @@
       480,
       1330
      ],
-     "t": "{who} has had a letter since Tuesday, and has not opened it. The writing is that of {who.his} sister, who has not written for eleven years. {who.He} asks whether he can stay here while {who.he} does it.",
+     "t": "{who} has had a letter since Tuesday, and has not opened it. The writing is that of {who.his} sister, who has not written for eleven years. {who.He} asks Frank to stay until it is done.",
      "o": [
       {
        "id": "stay",
