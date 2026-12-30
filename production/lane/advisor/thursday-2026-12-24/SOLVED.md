@@ -470,6 +470,7 @@ Blueprint: 9.x (BLUEPRINT-09-machinery.md), in lane-2026-11, production/lane/blu
 5. ThreeRT is not for this job: slow in another's test, no network and no files for the game, and a program from outside needs the owner's yes.
 6. His floor: 60 pictures a second at 3440 x 1440, never under 30 (23 September). Standstills come from things made for the first time while he plays.
 7. ADDED 30 December, 09:35: the owner decided this morning to go on without Unreal, so this trial now serves speed and what the browser cannot do. One question more, at most half an hour: does your way (its own Chromium or another shell) give us WebGPU beside today's WebGL 2, in one window, on this card? The best water, hair and cloth of the last weeks (Three Waterworks, strands, NeDO) run on WebGPU only. Say what a change of the drawing part would cost; do not make it.
+8. ADDED 30 December, 15:45, my omission: both questions have been MEASURED ON THIS CARD by job stress, night to 29 December (..\stress\NUMBERS.md). Part 7b: FSR 4.1.2 costs 16.6 ms at 3440 x 1440 whatever it is drawn at (9.8 at 2580 x 1080, 4.5 at 1720 x 720); FSR 3.1.6 2.8 to 8.0, FSR 2.3.4 2.8 to 7.5. The guess in point 2 was wrong by four times. Part 6: one road of ours, 20 people near, 40 far, 3440 x 1440: WebGL 132 to 155 pictures a second, WebGPU as three.js gives it 87 to 95, with its orders written down once 120 to 126. So this trial is about late pictures, first start, threads, delay and memory; WebGPU beside the picture only for sums.
 Blueprint: 8.x (TECH-PLAN.md), in lane-2026-11, production/lane/blueprint.
 
 ## livevoice (job 41, 28 December)
@@ -882,4 +883,10 @@ Blueprint: 5.2, in lane-2026-11, production/lane/blueprint.
 
 1. One message, word for word, to the session "movement"; nothing else is done, deleted or sent by the messenger.
 2. Why: the broom measured 119.28 GB in ledger-work at 14:58; over 120 no new job starts, so rita2 (16:00, with the owner's own picture setup at 19:45) and water1 (23:00) would stand still. movement holds 24.67 GB and may hold 15.
+Blueprint: 5, 1, in lane-2026-11, production/lane/blueprint.
+
+## post-45 (messenger to job program, 30 December, 15:45)
+
+1. One message, word for word, to the session "program"; nothing else is done or sent.
+2. Why: its order asks for a measurement job stress has already made; the facts stand in block program, point 8.
 Blueprint: 5, 1, in lane-2026-11, production/lane/blueprint.
