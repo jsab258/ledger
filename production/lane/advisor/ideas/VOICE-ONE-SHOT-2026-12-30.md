@@ -2,7 +2,7 @@
 
 His words: a one shot "but for audio ... the perfect voice for a character from A to Z done by AI completely ... And then I listen instead of going back and forth. That means the listening AI supports with listening, choosing the voices, then adjusting, making sure we have the right age, the appropriate voice for the character, that it sounds natural ... The benchmark is a paid voice actor in a real AAA game ... also consistency across characters in terms of quality ... not that one voice sounds like it was recorded in the studio and one sounds like it was recorded in a different studio or on the street."
 
-State: an idea; NOT an order until he says so. Builds on ledger-work/livevoice (EXPERIMENTS.md E1 to E10, the way that made Ron right), KNOWN.md "Voices", and the two ear tests below.
+State: HE SAID 'could we start that now w astra?' at 18:13: RUNNING since then inside job livevoice (PICK-4.json holds the order), Danny first, then Rita. Builds on ledger-work/livevoice (EXPERIMENTS.md E1 to E10, the way that made Ron right), KNOWN.md "Voices", and the two ear tests below.
 
 1. Casting sheet to about twenty voices, mixed from volunteers near the true age (that is what made Ron right; a dial for age did not).
 2. Programs throw out by number: lost words, age, accent, flat melody, noise.
@@ -11,4 +11,4 @@ State: an idea; NOT an order until he says so. Builds on ledger-work/livevoice (
 5. One studio: every person through the same finishing (one computed room, one distance, one loudness, one noise floor), measured across persons, not only within one; the street, the cab or the shop is added by the game afterwards.
 6. He listens once: the finished person beside a professional actor, unmarked, same lines. Pass: he cannot say which is the actor, or does not mind.
 
-Open: the measure (professional British actors with the same kind of lines; the LibriVox readers are amateurs); the accent of the Humber (kind 210). First person proposed: Danny (young, so the opposite of Ron). Not before livevoice has ended (Friday 1 January, evening).
+Open: the measure (professional British actors with the same kind of lines; the LibriVox readers are amateurs); the accent of the Humber (kind 210). First person proposed: Danny (young, so the opposite of Ron). Began 30 December, 18:30, inside livevoice.

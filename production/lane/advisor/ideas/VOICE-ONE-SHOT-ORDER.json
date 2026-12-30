@@ -1,0 +1,37 @@
+{
+ "round": 4,
+ "picks": {
+  "a1": "B",
+  "b1": "1"
+ },
+ "note": "",
+ "done": true,
+ "last": "2026-12-30 18:13:30",
+ "from": "the advisor, 18:25: his own picks out of the page; he wrote 'Done' at 18:13.",
+ "read": [
+  "RITA: B = midwo (three women in their fifties, older, higher, clearer, 171 Hz). 'Still not right'. No note.",
+  "GPT-6.3 Astra got the same four clips before he answered, four times, every clip in every place: B best by its mean place (1.75; A today's 2.25, C drywo 2.25, D sixty 3.75), every time 'none of them' and 'still not right'. What it named as wrong: 'breaths feel placed, the melody too carefully shaped'; 'vocal colour shifts, the phrasing intermittently manufactured'; 'breath and emphasis disconnected from the thought'; 'the same little breath repeats, her voice changes weight abruptly between lines'.",
+  "So B is the direction; the breath that is set in and the jump from line to line are the first things to look at (each line is a take of its own)."
+ ],
+ "order": "HE SAID at 17:11: one run that makes the perfect voice for a character from A to Z, he listens once at the end; measure: a paid actor in a real AAA game; the right age, the right voice for the character, natural; all characters as out of one studio. At 18:13, to the six steps below: 'could we start that now w astra?' So it starts now, with you, inside your price of 6. DANNY FIRST, then Rita by the same way.",
+ "ears": {
+  "what": "GPT-6.3 Astra is your second ear. It hears like him in 10.5 of 16 (his 22 answers), tells a real reader from our voice 6 of 6, is steady 20 of 23 when the order turns; it takes for 58 what he calls a bit too young, and is weak where two of our voices lie close. It throws out and names faults; it never decides.",
+  "how": "git clone -q -b ears https://github.com/jsab258/ledger-reading ears (inside livevoice; private; the PC's own git login). Read ears/README.md. PYTHONUTF8=1 python ears/ask.py order|pair|room NAME --who ... --words ... clips.mp3. It pushes, a cloud session answers in one to three minutes, day and night. If git asks for a login or a window opens: do not type anything, write it into STAND.md, go on without this ear.",
+  "money": "at most US$3 in all (serve.py stops there); a turn costs 1 to 3 cents, a question has as many turns as clips. No other cost of any kind.",
+  "never": "no clip of a film, a game or a broadcast goes to it or into git; only our own voices and free recordings (public domain, CC0, CC BY)."
+ },
+ "next": [
+  "0. DANNY CAMMACK, 27, Grimsby side of the Humber, head of the new crew: fast and loud, laughing at his own lines, wiry, restless, a smoker, loud money (production/casting/danny-cammack/SHEET.md, whole). The opposite of Ron. Today's voice is a London man of 22: the wrong accent, known. The owner took voice 2 for him on 24 December: that one is your measure on the page's side of today.",
+  "1. WIDE: about twenty voices that differ in kind, mixed three at a time from volunteers of 23 to 32, men, North of England and Lincolnshire first if there are any; as they are, and with body, pace and colour. Not degrees of one voice.",
+  "2. SORT BY NUMBER: lost words, years (24 to 31 by your listener; his ear hears people younger than your program does), accent, flat melody, noise, a source that can still be recognised. Six to eight remain.",
+  "3. THE EAR: (a) your own programs, taught on real speakers against ours, on the files as they lie in the game, sharpened after every round of mending; (b) Astra, 'order' in fours, then 'pair' against a real man on the same words. Mend what they name, one thing at a time, ask again. Before you trust (a) for a choice it has to pass his answers of rounds 1 to 4: 11 of 17 picks or more, by voices it was not taught on; if it does not, say so and use it only to throw out.",
+  "4. THE WHOLE RANGE in the one chosen voice: calm, joking (he laughs at his own lines), angry, loud across a yard, frightened, tired, low and close. A laugh and a cough: thirty minutes for a way, then say honestly whether it is there or missing.",
+  "5. ONE STUDIO: a table over Ron worn, Haigh, Ada, Rita B and Danny, recorded and live: loudness, noise between words, brightness of the top, room, distance, breath; the same finishing for all, without touching what he approved in Ron (if Ron would have to move, move the others). First finding, 18:20: Astra put four clips of rounds 3 and 4 side by side; twice of two HAIGH FELL OUT: 'closer, cleaner, fuller, more polished', the others 'slightly distant, grainy, a faint noisy room bed'. My own numbers on those clips: quiet between words 38 dB under the speech for Haigh, 41 Ron, 42 Rita, 36 Ada; the top (6 to 12 kHz) -25 dB Haigh, -26 Ada, -30 Rita, -38 Ron. Street, cab and shop are laid on top by the game, never by you.",
+  "6. HE LISTENS ONCE: ROUND-5.html, at most ninety seconds. Danny beside a professional actor, unmarked, the same words by both, three pairs ('Which one is the actor?', and 'cannot say'); then Danny alone in three moods ('Is this Danny?' no, nearly, yes); one line for what is wrong. The professional: thirty minutes to find a British actor or a trained speaker whose recordings are free, dialogue rather than reading, a man of 20 to 35; Danny speaks HIS words. If there is none, the best dramatic reader, and the page says so plainly.",
+  "MARKS, fixed now, all of them before he hears Danny: every word right; years 24 to 31 by both listeners; Astra takes ours for the living one in at least four of ten turns against the professional; first in at least three of four orders against its rivals; your own ears tell ours from real at most 60 times in 100; 'room' names nobody in two of two. Whatever is missed after three honest rounds stands in STAND.md with its number, and the best goes to him all the same.",
+  "WHEN: begin at once on what needs no card (volunteers, words, the free actor, the clone of ears). Card 18:50 to 19:00 for the first batch, then by WINDOW.txt; between 21:00 and 23:00 nothing on the card and at most half of the processor. The page as soon as it stands; good would be Thursday 18:45, at the latest Friday noon. Write READY into STAND.md, the advisor puts it up the same hour.",
+  "RITA runs through steps 3 and 5 right behind him, from B, no new page before the marks hold.",
+  "PRICE: Danny at most 1.4 points, Rita .4. What was promised stays: Ron's lines in 'worn', and Ron, Haigh and Ada live in the playable copy by Friday evening. If both cannot be had, the live talk goes first and you say so in STAND.md. Darren and Sheila wait.",
+  "At the end: WAY.md, one page, what to do for the next person in which order with which numbers, so that it can run for all people of the town. Nobody has to answer you before the page."
+ ]
+}

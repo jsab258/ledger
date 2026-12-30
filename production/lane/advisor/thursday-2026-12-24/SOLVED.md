@@ -496,6 +496,7 @@ Blueprint: 8.x (TECH-PLAN.md), in lane-2026-11, production/lane/blueprint.
    e. ROUND 2, tomorrow by 18:50: the same Ron in three or four ages and origins (at least one of each kind that works), today's best of round 1 among them, unmarked. The question is two: "Which one is Ron?" and "Does he sound 58?" A new voice for Ron is the owner's choice alone; nothing changes in the game before it.
    f. models\small was deleted for room. Fetch it again only when c needs it, for one night or one half day, and let it go again.
 9. HIS EAR, ROUND 3, 30 December, 16:26 (PICK-3.json): RON = "worn", and he sounds 58: "Right"; settled. Haigh and Ada: yours beat today's, two of two each. Rita: neither on one line, no pick on the other: ROUND 4 for her alone, from women in their fifties, her page the hour it stands. What to do next, whole: PICK-3.json, "next".
+10. HIS EAR, ROUND 4, 30 December, 18:13 (PICK-4.json): Rita B (women in their fifties, older, higher, clearer), 'still not right'. AND HIS NEW ORDER, 17:11 and 18:13: one run from the casting sheet to the finished voice, he listens once at the end; the measure is a paid actor in an AAA game; all people as out of one studio; GPT-6.3 Astra as second ear (at most US$3, branch ears of ledger-reading). DANNY first. Whole: PICK-4.json, "order", "ears", "next"; it binds.
 Blueprint: 5.13, 3.6 and 8.x, in lane-2026-11, production/lane/blueprint.
 
 ## clothes2 (job 42, written anew 27 December, 13:30)
