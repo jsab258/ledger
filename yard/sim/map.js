@@ -93,7 +93,7 @@ export function makeMap(seed = 1, o = {}) {
   };
   const window_ = { id: 'window', name: 'back window', x0: 17.4, x1: 18.5, z: 2.52, sill: 0.95, a: 0, state: 'shut', quick: 0.55, slow: 6.2, loud: 45, soft: 2.8, out: [17.95, 1.85], in: [17.95, 3.2], nailed: false };
   const front = { x0: 15.4, x1: 17.4, z: 8.3, y0: 0.95, y1: 2.0, broken: false };                                                              // the front window has bars: nobody climbs in there, but a stone goes through the glass
-  const NIGHT = first ? 1 : R(); const belt = NIGHT >= 0.43 && NIGHT < 0.56; if (NIGHT < 0.28) window_.nailed = true; else if (NIGHT < 0.43) doors.office.barred = true;                       // some nights one way in is worse than the other: one has to look
+  const NIGHT = first ? 1 : R(); const belt = NIGHT >= 0.46 && NIGHT < 0.59; if (NIGHT < 0.32) window_.nailed = true; else if (NIGHT < 0.46) doors.office.barred = true;                       // some nights one way in is worse than the other: one has to look
   // ---- drawers: one of them holds the tin ------------------------------------------------------------------------------------------------------
   const drawers = [                                                                                                        // x, z: the front of it; at: where one stands; face: the way one looks
     { id: 'desk', name: 'desk', x: 20.7, z: 3.72, at: [20.7, 4.15], face: Math.PI, a: 0 },

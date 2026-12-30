@@ -16,7 +16,7 @@ export class Show {
   size(w, h, r) { this.w = w; this.h = h; this.stage.size(w, h, r); }
   start(o = {}) {
     this.game = new Game(o); this.stage.build(this.game); const g = this.game, s = g.p; this.frank = new Person('frank', { x: s.x, z: s.z, yaw: s.yaw }); this.man = new Person('watch', { x: g.man.x, z: g.man.z, yaw: g.man.yaw }); this.f1 = { F: snap(this.frank), M: snap(this.man) }; this.f0 = { F: snap(this.frank), M: snap(this.man) };
-    if (!this.fF) { this.fF = this.o.figure('frank', this.frank.b); this.fM = this.o.figure('watch', this.man.b); } this.stage.sc.add(this.fF.root, this.fM.root); this.view.yaw = s.yaw; this.view.pitch = 0.22; this.view.free = 0; this.eye = null; this.cut = null; this.inRoom = null; this.endT = 0; this.calls = []; this.t = 0; return g;
+    if (!this.fF) { this.fF = this.o.figure('frank', this.frank.b); this.fM = this.o.figure('watch', this.man.b); } this.stage.sc.add(this.fF.root, this.fM.root); this.view.yaw = s.yaw; this.view.pitch = 0.22; this.view.free = 0; this.eye = null; this.cut = null; this.inRoom = null; this.endT = 0; this.calls = []; this.call = null; this.t = 0; this.camera(DT, { aim: false }); return g;
   }
   /** one sixtieth of a second */
   step(h) {
