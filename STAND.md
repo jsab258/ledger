@@ -1,7 +1,6 @@
 # STAND - the yard at night
 
-Hour 5.9 of 10. Everything has been made twice: the first draft, two critics on it, then all once more. Three new strangers are playing a
-frozen copy by hand now. After them comes a critic whose only task is to break it.
+30 December 2026, 17:25, hour 9.9 of 10. The time was used up. Everything asked for stands; the list of what is missing is at the end.
 
 ## What stands
 
@@ -12,8 +11,10 @@ frozen copy by hand now. After them comes a critic whose only task is to break i
   in numbers, `heap.js` and `dress.js` the things, `night.js` ground, sky, water, beam, `clothes.js` the two men, `cut.js` walls that
   are left out when they stand before the room he is in, `people.js`, `pose.js` and `run.js` what their bodies do, `show.js` camera and
   calls, `sound.js` and `noises.js` all sounds, `app.js` keys, pad, words, `plan.js` the plan of the last try.
-- `yard/sound/` his voice, some 720 lines (`play/voice/` makes it).
+- `yard/sound/` his voice, some 750 lines (`play/voice/` makes it).
 - `play/` tools, below. `doc/` the papers of the older walking work.
+
+- `films/bold-hour8.mp4` a bold run (version of 15:24) and `films/keys-hour9.mp4` a thief of keys, seen once, lost twice, away over the coal (16:30). Both older than the last mend. The other films are of the walking work.
 
 ## Commands (in this folder)
 
@@ -29,35 +30,55 @@ frozen copy by hand now. After them comes a critic whose only task is to break i
     node play/one.mjs bold 23 out.run            one run by program, told step by step
     node play/hand.mjs help                      play by hand from a command line, with pictures
     node play/film.mjs out.run out.mp4 0 40 --sheet 20 --cols 4      a film and a sheet of pictures of a run
+    node play/_endcard.mjs PREFIX                the card after a won night, and the first picture of the next
+    node play/pack.mjs FOLDER                    the page alone, as it goes onto the private page
     node play/_scene.mjs SCENE.mjs out.jpg       a scene set up by hand;  play/_look.mjs, play/_cam.mjs  the yard from fixed places
 
 ## Measures (wanted in brackets)
 
-| | 600 runs, hour 5.5 | 300 other runs, hour 5.8 |
-|---|---|---|
-| each kind of player gets away (25 to 75) | careful 70, bold 56, fast 50, clumsy 36, keys 53, stones 59 | 62, 52, 52, 36, 58, 66 |
-| largest single way (not over 40) | in: coal 26. Office: window 37, key 36. Out: shed 27 | in: shed 33. Office: window 42 (over, by a little). Out: shed 25 |
-| seen, and still away (40 or more) | 45 | 45 |
-| a run lasts 90 to 360 s | 64 of 100; middle run of every kind 106 to 165 s | 59 of 100; 102 to 178 s |
-| near miss a minute (1) | 1.20 | 1.21 |
+300 nights, 50 of each kind, seeds from 54000, last version (17:22):
 
-After being caught once, twice, three times 41, 42, 42 of 100 get away; after winning one, two, three nights 39, 42, 44.
-Tricks, 30 nights each: nothing a cheeky player tried wins more than 73 of 100 (going straight in, carefully, wins 67). Every pair of ways in every
-manner: the best plan is over the coal and in at the window, about 80 of 100; since then coming down on the coal is heard further.
+| | away 25-75 | caught | of those seen, away >= 40 | near misses a minute >= 1 |
+|---|---|---|---|---|
+| careful | 44 | 26 | 30 | 1.35 |
+| bold | 58 | 30 | 54 | 1.44 |
+| fast | 64 | 30 | 63 | 1.48 |
+| clumsy | 28 | 60 | 18 | 1.28 |
+| thief of keys | 44 | 38 | 36 | 1.26 |
+| stones only | 42 | 38 | 37 | 1.47 |
+| **all** | **47** | **37** | **41** | **1.38** |
+
+No single way above four of ten successes: in 25 / 24 / 21 / 20 / 10, into the office window 35, key 29, force 26, open door 9; out at most 31.
+Length: one in ten under 73 s, the middle 223 s, the longest 480 s; **55 of 100 lie between one and a half and six minutes** (the middle does, not every run).
+These 300 are the same nights the last values were tuned on. Three hundred others were not counted in time: expect up to five in 100 up or down, which can put "of those seen" just under 40.
+
+After being put out once, twice, three times 47, 41, 33 of 100 get away; after winning one, two, three nights 39, 57, 45 (both rows counted at 15:42, before the last mend; see `doc/`).
+Tricks, 40 nights each: three sure tricks of the third breaker, 60 nights each with perfect hands: coal, back window, drawer, out 80 (was 96); show yourself, over the low wall, in by the shed 67 (was 98); the same over the coal 12 (was 99).
 There is no graphics card in the workshop, so 60 pictures a second are reckoned (180 strokes a picture at most), not seen.
 
-## Changed in the second pass
+## Changed since hour 6
 
-- Bodies run with their own strides, vault, climb, throw themselves, stagger. The camera stands behind him from the first picture and never in a wall.
-- Light no longer comes through the joints of a wall. The yard has lamps with shadows, wet ground, coal, a crane and a town behind it.
-- He puts signs together: two odd things within a minute and he knows somebody is in. He forgives once, when you leave the tin. From the
-  second loss on he cuts off your way out and says so, and looks in more places. After two won nights he stands in the dark with a cigarette.
-- Over the wall with the tin the night does not stop: he shouts, his light comes over the wall, and the plan of the try is drawn.
-- Every line is spoken. The next night begins near the way in that was used last.
-- New: a red telephone box in the lane. Ring his office: once is a wrong number, twice is not, the third time he lets it ring.
+- The first critic told to break the yard found a sure recipe (97 of 100 nights) and five holes. The recipe now wins about 41; the holes are mended.
+- The second (hour 8) found two more: his key from the nail (95 of 100) and the far side of the van's roof after two wins (96). Now the key hangs in other places, more often on his belt, and an empty nail makes him hang a padlock on the door; and he climbs after you to the far side. They win 65 and 0 (both counted before the last mend).
+- The third (hour 8.9) found that haste alone won nearly every night, because after a chase he looked for you and never for his tin. Mended at 17:22: glass or his drawer and he runs there from whatever he does, the second time he stays by the tin, a forced drawer takes 6.5 s and springs back. To pay for it he is a little slower to be sure, his arm is shorter, he staggers longer, and you run faster with the tin (4.9 m/s).
+- The drawer with the tin takes eight quiet seconds, or six and a half that wake the yard, or two to four with his key.
+- He runs for your way out when you have the tin, doubts and turns back, comes by the office more often, boards a window he finds open, climbs onto the van after you, keeps his foot in a door.
+- After two won nights the tin is in the lorry, the little gate is chained and he stands in the dark near by. Leave over the broken wall, and it is boarded up the next night.
+- A night ends after eight minutes: it gets light and the first lorry comes.
+- The card after a win says what he will have done by tomorrow. A slow hand shows how far it has got; any step lets go. The mark of a stone turns amber where he would hear it.
+- Locked out of his office he runs round to the back window. He looks at whoever stands in the lane for two seconds, calls, and goes on. He never leaves the yard.
+- In the picture: the lorry has a cover again (it was inside out), the lanterns hang on iron pins, the camera no longer cuts the houses open, his words on the plan stand clear of the lines.
+- The roof goes off the house you are in; what hangs before the eye fades; his torch stays on his side of a shut door.
 
-## Next
+## What is still missing
 
-1. The strangers' reports; mend what they call unfair, dull or broken.
-2. A critic who looks for tricks that always win and for places to get stuck.
-3. Measure once more; the page, RULES-NEW.md, REPORT.md, doc/STRANGERS.md.
+- **A fourth fresh critic.** The last mend was tried by programs only. Whether there is again a sure trick, nobody fresh has said.
+- 60 pictures a second on a real machine, a real pad on the private page, and a real hand.
+
+## Next, if somebody goes on
+
+1. **Real hands first.** Everything here was tried by programs and by helpers who played picture by picture. Watch one person play for five minutes: do they find crouching, the held button, the first way in? The first card is the only help they get.
+2. **A pad on the private page.** The page asks for a click before it hears keys. Whether the browser hands a pad through to it could not be tried here.
+3. **Length.** 55 of 100 runs last between one and a half and six minutes. Most of the rest are shorter: caught early. The lever is `MAN` in `yard/sim/man.js` and the first thirty seconds of his round.
+4. **What repeats.** After ten nights one has seen the nailed window, the bar, the belt and the lorry. Next idea with the best return: a second habit of his that changes from night to night (a lorry that comes in, somebody at the gate, a night of rain).
+5. **Small things left**: shutting a door while standing in its opening pushes one 30 cm through the leaf; the key can be lifted off his belt through the thin office wall; the lorry nights are a little too easy; the back window is still the best way in
