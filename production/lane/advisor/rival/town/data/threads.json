@@ -45,7 +45,7 @@
  },
  "words": {
   "visit": [
-   "{who} has something to ask him, now that he is here.", "{who} would have come to him with it anyway.", "{who} lets him sit down first.", "{who} has been turning something over since yesterday.", "They have talked for a while when {who} comes out with it."
+   "{who} has something to ask him, now that he is here.", "{who} has been meaning to come to him about something.", "{who} lets him sit down first.", "{who} has been turning something over since yesterday.", "They have talked for a while when {who} comes out with it."
   ],
   "own": [
    "{who} is standing at {who.his} own door, and has been waiting for him.",
@@ -1783,7 +1783,7 @@
       },
       {
        "id": "lend them the money",
-       "l": "lend {who.him} the £60, and no cases",
+       "l": "lend {who.him} the three weeks' rent, £60, and no cases",
        "g": "£60, and nothing but {who.his} word that it comes back",
        "f": {
         "gain": -3500,
@@ -3755,7 +3755,7 @@
    },
    "vars": [
     {
-     "about": "a gate between two yards, which one of them always leaves open and the other always finds shut",
+     "about": "a gate between two yards, which one of them always leaves open and the other always shuts",
      "tale": "found that gate nailed up"
     },
     {
@@ -5941,11 +5941,11 @@
       500,
       1290
      ],
-     "t": "{who} has left {thing} in a cab, and thinks that it was his. {who.He} describes the seat.",
+     "t": "{who} has left {thing} in a cab, and thinks that it was one of Frank's. {who.He} describes the seat. It was one of his: it has been lying in his glove box since the morning.",
      "o": [
       {
        "id": "bring it out",
-       "l": "look under the seat, and give it to {who.him}",
+       "l": "take it out of the glove box, and give it to {who.him}",
        "g": "nothing to fear",
        "f": {
         "warm": 0.03,
@@ -5958,7 +5958,7 @@
          0.05
         ]
        ],
-       "t": "It has slid under the driver's side. {who} counts what is in it only after he has turned away."
+       "t": "{who} looks into it only after he has turned away."
       },
       {
        "id": "take something for it",
@@ -5978,12 +5978,12 @@
          -0.02
         ]
        ],
-       "t": "{who} pays it. It is not the pound."
+       "t": "{who} pays it, and looks at him for a moment longer. It is not on account of the pound."
       },
       {
        "id": "nothing was found",
-       "l": "say that nothing has been found",
-       "g": "it lies in the glove box, and {who.he} may see it",
+       "l": "say that nothing has been found, and keep it",
+       "g": "{who.he} may see it in the glove box",
        "f": {
         "gain": 900,
         "risk": 0.07,
@@ -9375,11 +9375,11 @@
       1080,
       1770
      ],
-     "t": "The young woman types for a shipping office. She has a carbon copy in her handbag, folded very small. It says that the pumps of a ship have not been looked at since March, and that it need not be mentioned. The ship goes out on Thursday, with fourteen men.",
+     "t": "The young woman types for a shipping office. She has a carbon copy in her handbag, folded very small. It says that the pumps of a ship have not been looked at since March, and that it need not be mentioned. The ship goes out on Thursday, with fourteen men. She has told nobody, and asks him what one does with such a thing.",
      "o": [
       {
        "id": "the harbour office",
-       "l": "drive her past the letter box of the harbour office",
+       "l": "drive her past the harbour office, where there is a letter box",
        "g": "she may lose her place by it",
        "f": {
         "mins": 10,
@@ -9403,7 +9403,7 @@
       {
        "id": "not his affair",
        "l": "say that it is nothing to do with either of them",
-       "g": "nothing to fear; for him",
+       "g": "nothing to fear for him",
        "f": {
         "tag": "cold"
        },
@@ -9545,7 +9545,7 @@
      "o": [
       {
        "id": "by the book",
-       "l": "drive as it stands in the book, and write out the receipt",
+       "l": "drive by the shortest way, as the rules want it, and write out the receipt",
        "g": "nothing to fear",
        "f": {
         "mins": 4,
@@ -11066,7 +11066,7 @@
       560,
       1050
      ],
-     "t": "There are two feet of yard between {who's} wall and {q's}, and each of them has a paper which says that they are {who.his}. Now there is a dustbin on them. {who} asks Frank to come with a rule, because he has nothing to do with it.",
+     "t": "There are two feet of yard between {who's} wall and {q's}, and each of them has a paper which says that the two feet belong to {who.his} own house. Now there is a dustbin on them. {who} asks Frank to come with a rule, because he has nothing to do with it.",
      "o": [
       {
        "id": "measure it",
@@ -11542,7 +11542,7 @@
       {
        "id": "look at all of them",
        "l": "go round all of his cars with a lamp",
-       "g": "it may cost him a door",
+       "g": "if it was one of his, he has to pay for it",
        "f": {
         "mins": 25,
         "warm": 0.03,
@@ -11763,7 +11763,7 @@
       },
       {
        "id": "the drawer",
-       "l": "put it into the drawer with the others",
+       "l": "put it into the drawer where Mickey's other letters lie",
        "g": "nothing to fear",
        "f": {
         "tag": "mild"
@@ -12769,7 +12769,7 @@
 {"id":"nineshoes","n":"nine pairs of shoes","who":{"age":[58,120]},"w":1,"s":{"1":{"how":"comes","face":true,"h":[540,1200],"t":"There are nine pairs of a dead man's shoes in {who's} hall, all of one size, and they are to be out of the house by Sunday. {who} has looked at Frank's feet.","o":[{"id":"one pair","l":"take a pair of them","g":"nothing to fear","f":{"mins":6,"warm":0.04,"tag":"open"},"do":[["like",0.07]],"t":"They fit, which nobody had expected, and {who} least of all. {who.He} watches them go down the street."},{"id":"the seamen","l":"drive them to the seamen's mission","g":"nothing to fear","f":{"mins":26,"warm":0.05,"tag":"kind"},"do":[["like",0.07],["street",0.01]],"t":"They are tried on in the doorway. Somebody walks off in two left ones, and does not come back."},{"id":"no hall","l":"say that he has no room for them","g":"nothing to fear","f":{"tag":"mild"},"do":[["like",-0.02]],"t":"{who} shuts the hall door on them again."}]}}},
 {"id":"infog","n":"fog by the water","who":{"works_night":true},"w":1,"s":{"1":{"how":"comes","h":[1290,1770],"t":"There is fog by the water, so thick that {who} has walked past {who.his} own door twice. {who.He} has a telephone in there, and no lamp.","o":[{"id":"talk","l":"stay on the line until {who.he} has found the switch","g":"nothing to fear","f":{"mins":11,"warm":0.04,"tag":"kind"},"do":[["like",0.06]],"t":"It takes eleven minutes. They speak about hinges."},{"id":"the headlamps","l":"drive out and stand there with the headlamps on","g":"nothing to fear; it is slow going","f":{"mins":26,"warm":0.05,"tag":"bold"},"do":[["like",0.08]],"t":"He finds the water by the sound of it. The door is six yards from where both of them are looking."},{"id":"until morning","l":"say that fog lifts by itself","g":"nothing to fear","f":{"tag":"cold"},"do":[["like",-0.03]],"t":"It does, at ten to six."}]}}},
 {"id":"paraffin","n":"a stove that has gone out","who":{"hook":true,"age":[50,120],"poor":true},"w":1,"s":{"1":{"how":"comes","h":[1110,1420],"t":"{who's} stove has gone out, and there is no paraffin in the house. The ironmonger has shut. It is not so cold yet, {who.he} says, with a scarf on.","o":[{"id":"fetch a can","l":"fetch a can from the yard, and carry it up","g":"nothing to fear; a can is £2","f":{"mins":20,"warm":0.06,"tag":"kind"},"do":[["cost",200],["like",0.09]],"t":"It burns blue, and then yellow, and then as it should. {who} takes the scarf off."},{"id":"the stove at the office","l":"lend {who.him} the small stove from the office","g":"nothing to fear","f":{"mins":14,"warm":0.04,"tag":"open"},"do":[["like",0.07]],"t":"{who} carries it off under a blanket, as one carries something alive.", "after": {"wd": 0, "h": 565, "t": "The small stove is back in the office, and {who} has blackleaded it."}},{"id":"a blanket","l":"say that a second blanket helps","g":"nothing to fear","f":{"tag":"cold"},"do":[["like",-0.04]],"t":"{who} has three on the bed."}]}}},
-{"id":"toothache","n":"a tooth in the night","who":{"age":[18,99]},"w":1,"s":{"1":{"how":"comes","h":[1290,1690],"t":"{who} has a tooth, and the dentist opens at nine. {who.He} has tried cold water, warm water and walking about.","o":[{"id":"the Infirmary","l":"drive {who.him} to the Infirmary","g":"nothing to fear","f":{"mins":30,"warm":0.05,"tag":"kind"},"do":[["like",0.08]],"t":"They are out again in half an hour. {who} carries it home in a matchbox."},{"id":"oil of cloves","l":"knock at the chemist's back door","g":"nothing to fear","f":{"mins":14,"warm":0.04,"tag":"bold"},"try":{"base":0.6},"win":{"t":"The chemist comes down in his slippers. The cab smells of cloves.","do":[["like",0.08]]},"lose":{"t":"Nobody comes down. {who} is grateful for the knocking at least.","do":[["like",0.04]]}},{"id":"nine soon","l":"say that it will soon be nine","g":"nothing to fear","f":{"tag":"cold"},"do":[["like",-0.04]],"t":"It is a long night. {who} counts the bells from the harbour."}]}}},
+{"id":"toothache","n":"a tooth in the night","who":{"age":[18,99]},"w":1,"s":{"1":{"how":"comes","h":[1290,1690],"t":"{who} has toothache, and the dentist does not open before nine. {who.He} has tried cold water, warm water and walking about.","o":[{"id":"the Infirmary","l":"drive {who.him} to the Infirmary","g":"nothing to fear","f":{"mins":30,"warm":0.05,"tag":"kind"},"do":[["like",0.08]],"t":"They are out again in half an hour. {who} carries it home in a matchbox."},{"id":"oil of cloves","l":"knock at the chemist's back door","g":"nothing to fear","f":{"mins":14,"warm":0.04,"tag":"bold"},"try":{"base":0.6},"win":{"t":"The chemist comes down in his slippers. The cab smells of cloves.","do":[["like",0.08]]},"lose":{"t":"Nobody comes down. {who} is grateful for the knocking at least.","do":[["like",0.04]]}},{"id":"nine soon","l":"say that it will soon be nine","g":"nothing to fear","f":{"tag":"cold"},"do":[["like",-0.04]],"t":"It is a long night. {who} counts the bells from the harbour."}]}}},
 {"id":"paypacket","n":"a pay packet in the gutter","who":{"law":[0.35,1]},"w":1,"s":{"1":{"how":"comes","face":true,"h":[560,1290],"t":"{who} has found a pay packet in the gutter, with £84 in it, and a number on it instead of a name. {who.He} would feel better if somebody else knew that {who.he} has it.","o":[{"id":"go round","l":"go round the gates with it","g":"nothing to fear","f":{"mins":26,"warm":0.05,"tag":"kind"},"try":{"base":0.7},"win":{"t":"It belongs to somebody at the cold stores, who had already gone home and said so. {who} is given a fish.","do":[["like",0.07],["street",0.02]]},"lose":{"t":"Nobody at four gates knows the number. It goes to the police station, against a receipt.","do":[["like",0.04]]}},{"id":"the station","l":"say that it belongs at the police station","g":"nothing to fear","f":{"mins":5,"warm":0.02,"tag":"lawful"},"do":[["like",0.03]],"t":"The sergeant writes it down: eighty-four pounds, one gutter."},{"id":"halves","l":"say that half of it is £42","g":"{who} may not like it","f":{"mins":4,"tag":"shady","gain":1700,"risk":0.05},"try":{"base":0.4},"win":{"t":"{who} counts it out without looking at him, and puts {who.his} own half into the lifeboat box on the way home.","do":[["found",4200],["like",-0.08]]},"lose":{"t":"{who} puts the packet back into {who.his} coat, and buttons it.","do":[["like",-0.12]]}}]}}},
 {"id":"ribbon","n":"a white ribbon on a car","who":{"age":[40,120]},"w":1,"s":{"1":{"how":"comes","face":true,"h":[560,1230],"t":"{who's} niece is to be married on Saturday, and the car that was promised has gone to a funeral. {who} has the ribbon with {who.him}, in tissue paper.","o":[{"id":"for nothing","l":"let them have a car for the morning","g":"nothing to fear; it is a morning of fares","f":{"mins":6,"warm":0.06,"tag":"kind","gain":-800},"do":[["like",0.09],["street",0.01]],"to":"2","t":"{who} ties the ribbon round the key at once, so that nobody forgets which car it is."},{"id":"eight pounds","l":"let them have it for £8","g":"nothing to fear","f":{"mins":5,"warm":0.02,"tag":"work","gain":800},"do":[["get",800],["like",0.03]],"to":"2","t":"{who} pays in advance, and ties the ribbon {who.self}, twice."},{"id":"it has to work","l":"say that the cars have to work on Saturdays","g":"nothing to fear","f":{"tag":"cold"},"do":[["like",-0.04]],"t":"They go on the bus, all eleven of them, and the bus waits outside the chapel."}]},"2":{"how":"news","past":5,"t":"{who's} niece is married. The car was back by two with confetti under the mats, and on the dashboard lay a slice of cake in a paper napkin, for whoever drives it.","do":[["like",0.03]],"to":"end:cake"}}},
 {"id":"coinbox","n":"a telephone box that keeps the money","who":{"hook":true},"w":1,"s":{"1":{"how":"comes","face":true,"h":[560,1320],"t":"The telephone box at the corner has kept {who's} money for the third time this week. {who.He} has written to them, and they have asked {who.him} to ring.","o":[{"id":"the right place","l":"hit it where Mickey used to hit it","g":"nothing to fear","f":{"mins":5,"warm":0.03,"tag":"bold"},"try":{"base":0.6},"win":{"t":"It gives back ninety pence. Forty of them are {who's}.","do":[["like",0.05]]},"lose":{"t":"It keeps his as well.","do":[["like",0.02]]}},{"id":"from the office","l":"let {who.him} ring from the office","g":"nothing to fear","f":{"mins":7,"warm":0.03,"tag":"open"},"do":[["like",0.06]],"t":"{who} rings a sister, and speaks very loudly, as if across a field."},{"id":"three weeks","l":"say that somebody will come and mend it","g":"nothing to fear","f":{"tag":"mild"},"do":[["like",0.01]],"t":"Somebody does. He puts his own money in, to try it, and has to ring them too."}]}}},

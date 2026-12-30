@@ -28,7 +28,7 @@ export const flag = (W, k) => W.flags[k]?.v; const done = (W, id) => !!W.story.p
 export const setFlag = (W, k, v, e) => { W.flags[k] = { v, e }; use(W, 'story.flag'); };
 export function first(W, D) { for (const c of D.cards.cards) if (c.first) { const m = dayOf(W.now) * DAY + c.h[1], l = cast(W, D, c, m); if (l) due(W, D, c, m, l, ['row:card:' + c.id], true); } direct(W, D); for (const x of TURNS) if (x > minOf(W.now)) { plan(W, dayOf(W.now) * DAY + x, 'story.day', { key: 'day' }); break; } }
 // ---- who a card means, and who stands in for them ----
-function role(W, D, r) {
+export function role(W, D, r) {
   const r2 = D.roles, [a, k] = r.split(':'); if (k) { const f = W.rivals.firms[k]; if (!f || f.fallen) return null; return a === 'head' ? f.head : a === 'lt' ? f.lieutenant : f.men.find((p) => alive(W, p) && !where(W, D, p).kept) ?? null; }
   if (r === 'cand') return r2.candidates.filter((p) => alive(W, p) && !W.crew.men[p] && !where(W, D, p).kept).sort((x, y) => (owed(W, y, r2.me).length ? 1 : 0) - (owed(W, x, r2.me).length ? 1 : 0) || chance(W, `cand|${x}`) - chance(W, `cand|${y}`))[0] ?? null; if (D.people[r]) return r;
   if (r === 'friend') return W.friend?.at && alive(W, W.friend.at) ? W.friend.at : r2.friends.filter((p) => alive(W, p) && !D.place[D.people[p].home]?.off).sort((x, y) => (W.regard[y] ?? 0) - (W.regard[x] ?? 0) || (x < y ? -1 : 1))[0] ?? null;

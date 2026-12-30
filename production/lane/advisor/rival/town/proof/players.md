@@ -151,3 +151,30 @@ stands on the page; 44 small street scenes now say who wants what; whoever is to
 said; two calls in one minute have each their own answer; no note names the answer just given, or one further back in its place; the day is the right one
 in the morning too; a third firm in a week does not post a man at the rank. From the checks: whoever hears a loud deed close by may look out and see
 him; somebody who holds back because others were there before him says so in the record.
+
+## Player 6 (seed 9486, 30 December, 138 answers)
+
+1. *Could you say each time who wants what and what it may cost?* **Not four times: 4 of 138 were marked unclear.** After the envelope had been opened
+   (Monday 19:42) the page did not say whether it was still to be delivered, and to whom. The detectives (Thursday 08:24) came about "a grave matter" and
+   did not say which. Twice somebody said something about him (Shaun Hewson on Friday 18:23, Darren Milner on Sunday 19:03), and the page did not say
+   what; asking got no answer. "Look in on somebody" and "let the time pass" could be said "only vaguely".
+2. *The next week?* **"Yes", but not eagerly.** Wants to know about the landing by night, about Danny Cammack and Sheila when the paid peace runs out on
+   the 30th, about Tracey's condition. Held back by "how much of the week was pressing 'drive' to earn three or four pounds" (21 of the 65 pages on which
+   his time was his own; and 65 of the 138 pages were such pages).
+3. *A choice that changed what came later?* **Yes, three.** Ten pence for each of Terry's callers (Monday 16:18): Terry on Saturday 10:15. A car lent to
+   Keith Garbutt for the niece's wedding (Tuesday 16:34): confetti and cake on Sunday 08:06. Maureen Jensen paid to be left alone (Friday 09:48): Danny
+   Cammack's people stand across from Sheila on Saturday 20:55, and he pays again on Sunday 07:48.
+   *In the record:* all three hang together cause by cause (the third by way of the payment that called the first firm off).
+4. *Dull or senseless:* driving as filler; Julie's nine pounds thrown back at him four times; "looks as if he had something to say", and then "they talk
+   about nothing much"; threads that led nowhere (Alf's job inland, Kevin's paper for the washing machine, Ron watching Danny's men); "the old firm's man
+   tells him that the old firm's man"; the same two sentences in the street; petty crimes on the list without a reason; the tin that grew overnight and
+   nobody said why; the week that ended at the door of the landing.
+5. *Remembers best:* Alf saying what keeps him in the town (a grave, a window and two people); the man on the kerb whose brother's trawler is under tow;
+   Tracey's key; the fourteen umbrellas.
+
+*Mended after this:* the page says what is still to be done with an envelope that has been opened; the detectives say whose death it is; what somebody says
+about him is said; what his cars bring into the tin is told; one step of driving goes on until something comes up. The owner's 65 cards stand word for
+word again: where a card leaves open who wants what, the page adds a line of its own under it. Then a reader who only looked for unclear pages (three weeks
+by lot, 267 pages) found 51 of them, most of them out of some sixty wordings; all of those were mended: a danger has one reason, and the right one; a
+card says who will like an answer and who will not; a sum is his own part, after the others have had theirs; a scene a few steps away says where it is;
+an hour he has agreed to says what it is about, and what it costs to stay away.

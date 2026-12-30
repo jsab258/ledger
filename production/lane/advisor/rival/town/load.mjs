@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SECOND } from './rules/on.js';
 export const HOME = path.dirname(fileURLToPath(import.meta.url));
 export const BLUE = path.join(HOME, '../../../blueprint/data');
 const j = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -48,7 +49,7 @@ export function loadTown() {
   D.jobs = fs.readdirSync(path.join(BLUE, 'jobs')).filter((f) => f.endsWith('.json')).map((f) => j(path.join(BLUE, 'jobs', f))).map((s) => ({ id: s.id, kind: s.kind, giver: s.giver, rung: s.rung_min ?? 1, pay: s.pay?.pence ?? 0, at: (s.steps ?? []).map((x) => x.at) }));
   D.letters = blue('letters-and-print').letters.map((l) => ({ id: l.id, from: l.from })); D.rooms = blue('rooms');
   for (const f of ['deeds', 'moves', 'heads', 'cards', 'happens', 'crew', 'shop', 'tell', 'ops', 'rivals', 'styles', 'holdings', 'street', 'squad', 'jobs', 'world', 'fight', 'evening', 'plans', 'hand', 'big', 'bench', 'threads', 'near', 'moods', 'forms']) if (fs.existsSync(path.join(HOME, 'data', f + '.json'))) { if (f === 'jobs') D.jobRows = own(f).jobs; else D[f] = own(f); } D.cards.cards.push(...D.jobRows);
-  // which of the second town's changes are on: TOWN=old for none, TOWN=jobs,court for these two, nothing for all
-  const T = process.env.TOWN; D.on = T === undefined || T === 'new' ? undefined : T === 'old' ? [] : T.split(',');
+  // which changes are on: TOWN=old for none, TOWN=second for the six of the second town, TOWN=second,two for these and one more, nothing for all
+  const T = process.env.TOWN; D.on = T === undefined || T === 'new' ? undefined : T === 'old' ? [] : T === 'second' ? SECOND : T.split(',').flatMap((k) => (k === 'second' ? SECOND : [k]));
   return D;
 }
