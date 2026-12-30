@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-30T22:32+01:00",
+ "updated": "2026-12-30T23:11+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -222,6 +222,17 @@
    "fit": "Her body and clothes are built after them.",
    "q": "people",
    "news": null
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "Pictures of the cast, before anybody is built",
+   "what": "The 14 main people: face, half turned, full length, then all of them side by side. About 30 regulars: one full-length picture each.",
+   "wait": "after Mandy's pictures have shown that the way holds; in the week of 4 January at the latest",
+   "fit": "You approve a person in a minute, before hours go into building.",
+   "q": "people",
+   "news": "Your decision of 30 December: pictures first, you approve, then we build."
   },
   {
    "where": "cloud",
