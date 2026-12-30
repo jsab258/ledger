@@ -12,4 +12,4 @@ i.dot{position:fixed;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;b
 #wait{position:fixed;inset:0;margin:auto;width:max-content;height:max-content}[hidden]{display:none!important}
 #hum{position:fixed;left:0;top:0;opacity:0;font-style:normal;font-size:20px;color:#dfe3e6;text-shadow:0 1px 3px #000;pointer-events:none;transition:opacity .15s}
 #word{position:fixed;left:50%;top:15%;transform:translateX(-50%);margin:0;font-size:clamp(17px,1.7vw,24px);font-weight:700;text-shadow:0 1px 3px #000,0 0 14px #000;pointer-events:none;opacity:0;white-space:nowrap}
-#edge{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 52%,#0000 46%,#03060bcc 100%)}
+#edge{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 52%,#0000 55%,#03060b80 100%)}

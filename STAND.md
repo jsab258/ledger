@@ -1,8 +1,8 @@
 # STAND - the yard at night
 
-Hour 2.8 of 10. The yard is no longer boxes: brick, wet gravel, a lorry, lamps, sky and quay, two dressed men, all worked out by code.
-Two of three first strangers have played it (marks 7 and 8 of 10; both could say for every try why it ended and what they would try next).
-What they called unfair or broken is mended or in work.
+Hour 3.4 of 10. The first round is done: three strangers, each eight tries or more, marks 7, 8 and 7 of 10. All three could say for every
+try why it ended and what they would try next. What they called unfair, too easy or broken is mended (see below); the second round
+comes after a critic has been at it.
 
 ## What stands
 
@@ -21,6 +21,7 @@ What they called unfair or broken is mended or in work.
     python3 -m http.server                       then open http://localhost:8000/
     node play/bare.mjs                           the five hearts, each alone: yes or NO for every claim
     node play/measure.mjs 50 --from 1000         300 runs by six kinds of player and all measures (half a minute)
+    node play/odd.mjs                            the odd corners: locked doors, broken panes, wild hands, a voice for every line
     node play/ways.mjs 8                         every way in and out forced: is one of them too good?
     node play/twoways.mjs                        from every place two ways out?
     node play/one.mjs bold 23 out.run            one run by program, told step by step
@@ -28,25 +29,30 @@ What they called unfair or broken is mended or in work.
     node play/film.mjs out.run out.mp4 0 40 --sheet 20 --cols 4      a film and a sheet of pictures of a run
     node play/_look.mjs out.jpg a                the yard from fixed places;  play/_cam.mjs  through the player's own camera
 
-## Measures, 300 runs, hour 2.6 (wanted in brackets)
+## Measures, 300 runs, hour 3.3 (wanted in brackets)
 
 | | |
 |---|---|
-| each kind of player gets away (25 to 75) | careful 54, bold 56, fast 36, clumsy 40, thief of keys 54, stones 50 |
-| largest single way (under 40) | in: shed 25. Into the office: key 37, window 37. Out: shed 28 |
-| seen, and still away (40 or more) | 41 |
-| a run lasts 90 to 360 s | 67 of 100; the middle run of every kind is between 101 and 184 s |
-| near miss a minute (1) | 1.23 |
+| each kind of player gets away (25 to 75) | careful 70, bold 58, fast 44, clumsy 36, thief of keys 60, stones 48 |
+| largest single way (under 40) | in: tin fence 25. Into the office: key 39, window 35. Out: shed 27 |
+| seen, and still away (40 or more) | 45 |
+| a run lasts 90 to 360 s | 66 of 100; the middle run of every kind is between 98 and 207 s |
+| near miss a minute (1) | 1.19 |
 
 ## Changed after the strangers
 
-He comes when something bangs again and again; a man in his full light is always seen; at arm's length he does not ask where you are; the tin on the
-ground is fetched at once; he shouts and throws himself at you once when he is close and out of breath (step aside); his breath is
-never the same length; lock his door behind you and he has to climb out of his own window; a stone through the front window; open doors
-lie flat; after a night that went well he has lit and mended what you used.
+- He comes when something bangs again and again; a man in his full light, or beside him under a lamp, is always seen; at arm's length he does
+  not ask where you are; once he has seen a man nothing is "a cat" any more; the tin on the ground is fetched at once.
+- He shouts and throws himself at you once when he is close and out of breath (step aside); his breath is never the same length.
+- Lock his door behind you and he shouts, bangs, and climbs out of his own window: fifteen seconds and more.
+- Only the drawer with the tin has a lock on it, and one can see it. The others open at once. No more luck, no more five long drawers.
+- Every night begins at another corner outside, always near one way in. No more long walks round the wall.
+- After a good night he has lit and mended what you used; after two he leaves the wireless off; some nights the key hangs on his belt.
+- The button means what you look at, and its mark is the big one. A ring of sound turns to lamp colour where it reaches his ears.
+- The camera never stands in a wall; a shadow leaves with its man; words on the plan of the last try do not lie on each other.
 
 ## Next
 
-1. Third stranger's report; what is still unfair goes first.
-2. Frames a second, darkness, the edge of the picture as a sign of being in the light.
-3. A critic, everything once more; then three new strangers; then a critic who looks for tricks.
+1. A critic of the whole, then everything once more: picture, sound, his ways, the ends.
+2. Three new strangers on a fresh copy; then a critic who looks for tricks that always win and for places to get stuck.
+3. The page, RULES-NEW.md, REPORT.md.

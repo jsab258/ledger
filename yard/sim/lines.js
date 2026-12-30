@@ -17,7 +17,7 @@ export const LINES = {
     wireless: ['Sit down a minute.', 'See what’s on the wireless.', 'Five minutes with the wireless.'],
   },
   idle: { door: ['Locked. Good.', 'Shut. Good.'], pane: ['All dark. Good.', 'Nobody in.'], gate: ['Nobody.', 'Quiet night.'], low: ['Nobody.', 'They’ll never mend that.'], coal: ['Still there.', 'All there.'], shed: ['Mice.', 'All right in here.'], van: ['Still got its wheels.'], lorry: ['Leaks, that lorry.', 'All right, that.'], crates: ['Nobody.', 'Right.'], rear: ['Dark as a boot.', 'Nobody.'], fence: ['Holding.', 'That’ll do.'] },
-  keyTip: { 0: 'Key’s on its nail in the shed.', 1: 'Key’s by the wireless.', 2: 'Key’s on the bench in the shed.' },
+  keyTip: { 0: 'Key’s on its nail in the shed.', 1: 'Key’s by the wireless.', 2: 'Key’s on the bench in the shed.', belt: 'Key’s on my belt. Where it stops.' },
   tinTip: { 0: 'Tin’s in the back desk. Good.', 1: 'Tin’s in the back desk. Good.', 2: 'Tin’s in the front table. Good.', 3: 'Tin’s in the cabinet. Good.', 4: 'Tin’s in the cupboard. Good.' },
   tea: { on: ['Come on, boil.', 'There.'], whistle: ['All right, all right. I’m coming.', 'That’s my kettle.'], sit: ['Ah.', 'That’s better.', 'Two sugars. Don’t tell the wife.'], up: ['Right. Round again.', 'No rest.'], moved: ['I never took that off.', 'That kettle was on.'], who: ['I never put that on.', 'Who’s lit that?'] },
   radio: { on: ['Two nil down. Oh dear.', 'Rubbish, that.', 'Turn it up? No.'], loud: ['Who’s turned that up?', 'I never had it that loud.'], loud2: ['That’s no loose knob. That’s somebody.', 'Twice? Somebody’s at my wireless.'], up: ['Right. Round again.', 'That’s enough of that.'] },
@@ -29,7 +29,7 @@ export const LINES = {
   look: ['Hm.', 'Eh?', 'Somebody there?', 'Is that somebody?'], shape: ['Who’s that, by {place}?', 'You there, by {place}?', 'Is that somebody by {place}?'],
   peek: ['Look behind {place}.', 'See behind {place}.', 'Quick look behind {place}.'],
   loiter: ['What do you want?', 'Nothing here for you.', 'Go home.'],
-  nothing: ['Nothing.', 'Cat.', 'Wind.', 'Rats.', 'Getting old.'], cat: ['Cat again.', 'Blasted cat.'], nobody: ['Nobody by {place}.', 'Nothing at {place}.'],
+  nothing: ['Nothing.', 'Cat.', 'Wind.', 'Rats.', 'Getting old.'], about: ['He’s about somewhere.', 'Not there, then.', 'I know you’re in here.', 'I’ll have you yet.'], idleAfter: ['Not here.', 'Nobody.', 'He’s about somewhere.', 'Come out, then.'], cat: ['Cat again.', 'Blasted cat.'], nobody: ['Nobody by {place}.', 'Nothing at {place}.'],
   wreck: ['Look at that door.', 'That door’s had it.'], fallen: ['A stone. Who threw that?', 'That’s been thrown.'], thrower: ['That came from over by {place}.', 'Thrown from {place}, that was.'],
   twice: ['That’s twice now.', 'There’s somebody in here.', 'I’m not daft. Come out.'],
   // he has seen him
@@ -42,7 +42,7 @@ export const LINES = {
   outside: ['And stop out!', 'Go on, clear off!', 'I’ll not come after you out there.'],
   // things out of place
   lampOff: ['That lamp’s out.', 'Who’s had that lamp off?'], lampOn: ['There. On again.', 'That’s better.'], lampBroken: ['Glass. Somebody’s broken that.', 'That’s been smashed.'],
-  doorOpen: { wicket: ['That gate’s open.'], fence: ['That tin’s been pulled aside.'], back: ['That shed door’s open.'], office: ['The office is open!'] }, shutIt: ['Shut. Now then.', 'I shut that myself.'], windowOpen: ['That window’s up!'], windowBroken: ['That window’s broken!'], frontBroken: ['My window! Look at that.'],
+  doorOpen: { wicket: ['That gate’s open.'], fence: ['That tin’s been pulled aside.'], back: ['That shed door’s open.'], office: ['The office is open!'] }, doorAfter: { wicket: ['So that’s how he comes. My gate.'], fence: ['So that’s how he comes. That fence.'], back: ['So that’s how he comes. The shed.'] }, shutIt: ['Shut. Now then.', 'I shut that myself.'], windowOpen: ['That window’s up!'], windowBroken: ['That window’s broken!'], frontBroken: ['My window! Look at that.'],
   dropped: ['That’s more like it. Now clear off.', 'Leave it there. Good lad.'], keyInIt: ['Locked. And the key’s in it. You’re in there.', 'Locked himself in, has he?'],
   lockedIn: ['Who’s locked this?', 'Open this door! I know you’re there!', 'Right. Window, then. At my age.', 'Lock me in, would you?'],
   tinGone: ['The tin! He’s had the tin!'], tinSafe: ['Tin’s still there. Good.'], tinBack: ['There’s my tin. That goes back.'], tinAway: ['Back in its drawer.'], drawers: ['Somebody’s been at them drawers.'],

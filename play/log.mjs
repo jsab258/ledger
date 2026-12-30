@@ -8,6 +8,6 @@ export class Log {
 }
 export const load = file => { const b = fs.readFileSync(file); return JSON.parse(b[0] === 0x1f ? zlib.gunzipSync(b) : b); };
 /** the hands of every step. h is exactly what was written, so the run repeats to the last bit */
-export function* hands(o) { for (const s of o.steps) { const h = { mx: s[1], mz: s[2], tx: s[6] ?? 0, ty: s[7] ?? 0, tz: s[8] ?? 0 }; F.forEach((k, i) => { h[k] = !!(s[3] & (1 << i)); }); for (let i = 0; i < s[0]; i++) yield { h, yaw: s[4], pitch: s[5] }; } }
+export function* hands(o) { for (const s of o.steps) { const h = { mx: s[1], mz: s[2], tx: s[6] ?? 0, ty: s[7] ?? 0, tz: s[8] ?? 0 }; F.forEach((k, i) => { h[k] = !!(s[3] & (1 << i)); }); if (o.look) h.look = s[4]; for (let i = 0; i < s[0]; i++) yield { h, yaw: s[4], pitch: s[5] }; } }
 /** the bots round their wishes the same way before the game sees them */
 export function even(h) { h.mx = r(h.mx, 200); h.mz = r(h.mz, 200); if (h.aim || h.fire) { h.tx = r(h.tx, 50); h.ty = r(h.ty, 50); h.tz = r(h.tz, 50); } else { h.tx = h.ty = h.tz = 0; } return h; }

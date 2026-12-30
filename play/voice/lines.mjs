@@ -7,4 +7,6 @@ all(L.tea.moved, 'ask'); all(L.tea.who, 'ask'); all(L.radio.loud, 'ask'); all(L.
 for (const k of ['see', 'again', 'knows', 'hasTin', 'turn', 'tinGone', 'loose', 'outside']) all(L[k], 'shout'); deep(L.chase, 'shout'); all(L.hold, 'grip'); all(L.hold2, 'grip'); all(L.out, 'grip'); all(L.out2, 'grip');
 all(L.puffed, 'puff'); all(L.lost, 'hunt'); all(L.lostRun, 'hunt'); all(L.give, 'hunt'); deep(L.guard, 'hunt'); for (const s of g.map.spots) all(s.call, 'hunt');
 for (const n of ['that wall', 'that tin fence', 'that shed door', 'that coal', 'that gate', 'that van']) put(`There’s a light on ${n} now.`, 'grip'); put('And I’ve nailed that window.', 'grip'); put('And that door’s barred.', 'grip'); put('And the key stops on my belt.', 'grip');
+for (const k of ['lunge', 'lockedIn', 'frontBroken']) all(L[k], 'shout'); for (const k of ['about', 'idleAfter', 'doorAfter', 'dropped', 'keyInIt']) deep([L[k]].flat(), 'hunt'); all(L.wreck, 'ask'); for (const w of ['Had the tin away last night, somebody.', 'Twice now they’ve had that tin.', 'Every blessed night, that tin.', 'No wireless for me tonight.']) put(w, 'grip');
+deep(L, 'calm');                        // and whatever has been forgotten above
 console.log(JSON.stringify([...out].map(([text, mood]) => ({ text, mood }))));

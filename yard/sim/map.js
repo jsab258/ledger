@@ -71,7 +71,7 @@ export function makeMap(seed = 1, o = {}) {
   const lamps = [
     { id: 'gate', name: 'gate lamp', x: 16.4, y: 3.9, z: 29.6, r: 8.5, i: 0.85, sw: { x: 16.35, z: 29.55 }, on: true, broken: false },
     { id: 'office', name: 'office lamp', x: 13.72, y: 2.75, z: 6.2, r: 7.5, i: 0.8, sw: { x: 21.2, z: 8.12, in: 'office' }, on: true, broken: false },
-    { id: 'shed', name: 'shed lamp', x: 28.9, y: 3.2, z: 7.0, r: 7.5, i: 0.8, sw: { x: 29.25, z: 6.1, in: 'shed' }, on: true, broken: false },
+    { id: 'shed', name: 'shed lamp', x: 28.9, y: 3.2, z: 7.0, r: 7.5, i: 0.8, sw: { x: 29.25, z: 6.1, wz: 6.37, in: 'shed' }, on: true, broken: false },
   ];
   // ---- ways into the yard. kind says what the hands do. a = outside, b = inside -------------------------------------------------------
   const ways = {
@@ -91,7 +91,7 @@ export function makeMap(seed = 1, o = {}) {
   };
   const window_ = { id: 'window', name: 'back window', x0: 17.4, x1: 18.5, z: 2.52, sill: 0.95, a: 0, state: 'shut', quick: 0.55, slow: 5.2, loud: 45, soft: 2.6, out: [17.95, 1.85], in: [17.95, 3.2], nailed: false };
   const front = { x0: 15.4, x1: 17.4, z: 8.3, y0: 0.95, y1: 2.0, broken: false };                                                              // the front window has bars: nobody climbs in there, but a stone goes through the glass
-  const NIGHT = first ? 1 : R(); if (NIGHT < 0.28) window_.nailed = true; else if (NIGHT < 0.43) doors.office.barred = true;                       // some nights one way in is worse than the other: one has to look
+  const NIGHT = first ? 1 : R(); const belt = NIGHT >= 0.43 && NIGHT < 0.56; if (NIGHT < 0.28) window_.nailed = true; else if (NIGHT < 0.43) doors.office.barred = true;                       // some nights one way in is worse than the other: one has to look
   // ---- drawers: one of them holds the tin ------------------------------------------------------------------------------------------------------
   const drawers = [                                                                                                        // x, z: the front of it; at: where one stands; face: the way one looks
     { id: 'desk', name: 'desk', x: 20.7, z: 3.72, at: [20.7, 4.15], face: Math.PI, a: 0 },
@@ -100,7 +100,7 @@ export function makeMap(seed = 1, o = {}) {
     { id: 'deskcabinet', name: 'cabinet', x: 17.5, z: 4.83, at: [17.5, 4.38], face: 0, a: 0 },
     { id: 'deskcupboard', name: 'cupboard', x: 14.74, z: 7.2, at: [15.18, 7.2], face: -Math.PI / 2, a: 0, front: true },
   ];
-  const tinIn = first ? 1 : Math.floor(R() * 5), keyAt = first ? 0 : Math.floor(R() * 3);
+  const tinIn = first ? 1 : Math.floor(R() * 5), keyAt = first ? 0 : Math.floor(R() * 3); drawers[tinIn].locked = true;            // the drawer that is locked is the one worth opening
   const keys = [{ x: 28.9, y: 1.5, z: 5.0, at: [29.3, 5.0], name: 'on a nail in the shed' }, { x: 26.9, y: 1.0, z: 27.6, at: [26.25, 27.7], name: 'by the wireless' }, { x: 37.3, y: 1.0, z: 5.6, at: [36.4, 5.05], name: 'on the bench in the shed' }];
   // ---- hiding places: what he calls them, where a man would crouch, and from where he looks ------------------------------------------------------------
   const spots = spotsOf(lorry, van);
@@ -120,9 +120,9 @@ export function makeMap(seed = 1, o = {}) {
   };
   const hut = { x: 26.2, z: 28.6, face: -Math.PI / 2, wireless: { x: 26.75, y: 0.95, z: 27.7, at: [26.1, 27.75] } };
   const tea = { x: 20.4, z: 6.15, sit: [19.5, 6.6], face: 0.15, kettle: { x: 21.4, y: 0.9, z: 6.0 } };
-  const start = { x: -1.7, z: 21.9, yaw: Math.PI * 0.56 };
+  const starts = [{ x: -1.7, z: 21.9, yaw: Math.PI * 0.56 }, { x: 26.0, z: -2.5, yaw: Math.PI * 0.5 }, { x: 42.7, z: 18.4, yaw: -Math.PI }, { x: 28.6, z: 32.3, yaw: -Math.PI * 0.5 }], start = first ? starts[0] : R.pick(starts);          // another night, another corner: always near one way in, never far from a second
   for (const b of S) if (OVER.has(b.kind) && b.x0 > 0 && b.y0 < 0.1 && b.y1 <= 1.32) b.over = true;
-  return { seed, first, solids: S, puddles, sheet, coal, cinders, lamps, ways, doors, front, window: window_, drawers, tinIn, keyAt, key: keys[keyAt], keys, spots, stations, hut, tea, lorry, van, start };
+  return { seed, first, solids: S, puddles, sheet, coal, cinders, lamps, ways, doors, front, window: window_, drawers, tinIn, keyAt, key: { ...keys[keyAt], belt }, keys, spots, stations, hut, tea, lorry, van, start };
 }
 
 function spotsOf(l, v) {
