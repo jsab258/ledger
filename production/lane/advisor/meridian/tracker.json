@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-30T20:16+01:00",
+ "updated": "2026-12-30T20:29+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -190,7 +190,8 @@
    "fit": "So that you have room on that account until then. Before Rita, so that she gets them too.",
    "q": "speak",
    "start": "2026-12-30T20:28",
-   "news": "New, from your find: it also learns from films of real people talking."
+   "news": "New, from your find: it also learns from films of real people talking.",
+   "at": "2026-12-30T20:28"
   },
   {
    "where": "cloud",
@@ -310,15 +311,15 @@
   },
   {
    "where": "pc",
-   "state": "running",
+   "state": "done",
    "steps": [],
    "name": "Live talk with the pad",
    "what": "You never type, and still nobody is scripted: the lines you can pick are made for the moment, out of what you have seen and heard, and people answer them live. First as text, against today's written list and against what typing players really said.",
-   "wait": "until Friday evening",
    "fit": "Into Sunday's evening only if blind readers prefer it to today's.",
    "q": "speak",
    "start": "2026-12-30T11:05",
-   "at": "2026-12-30T11:05"
+   "at": "2026-12-30T19:00",
+   "news": "Lines made for the moment beat today's written list: fresh readers preferred whole talks with them 70 times in 100. They go into the mended night on Thursday evening."
   },
   {
    "where": "pc",
@@ -625,8 +626,7 @@
    ],
    "name": "What you say in your own words",
    "what": "A Yes counts, people answer what you said, and you can take something back. Our 132 cases went from 88 wrong to none. But six fresh players still found faults; one of them would hand it to a friend.",
-   "q": "speak",
-   "news": "Lines made for the moment beat today's written list: fresh readers preferred whole talks with them 70 times in 100. They go into the mended night on Thursday evening."
+   "q": "speak"
   },
   {
    "where": "pc",
