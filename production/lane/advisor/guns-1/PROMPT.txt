@@ -1,0 +1,23 @@
+/goal Make guns in a yard of their own so that one shot has weight and a fight is a story one tells. No pay, no score, no levels. Met only when (1) the page below stands and he plays at once, pad or keyboard; (2) MEASURE holds; (3) in two separate rounds three fresh helpers each, told nothing, play by hand (play/hand.mjs, made fit for guns) at least eight times and watch films of real runs: five of six can say why the last fight went as it did and what they would try next; (4) a fresh critic told to break it finds no trick that always wins and no way to get stuck. Or after 10 hours of work (a pause at the account's limit does not count): then the best, and what is missing. Print clock and hours every turn. Nobody answers; you decide.
+
+WHY. LEDGER is a crime game in a British port town, October 1990, third person, in the browser (three.js). Guns are rare: two in the whole game, a worn six-shot revolver and a sawn-off shotgun, no real makes. One shot frightens a street and brings the police. Few rounds.
+
+START. Fetch branch exp/guns of this repository (nothing else, it is large) and work there. Older rules in this session do not count. In it lies a finished yard with one watchman who hears, sees, hunts and speaks (STAND.md, REPORT.md), a man who walks by code (METHOD.md, src/), and ref/guns/: SOLVED.md binds you; RULES.md, COVER.md and RANGE.md were never tried by a hand: where play proves one wrong, change it and say so; ROWS.md: times from other games. Buttons: ref/BUTTONS.md.
+
+THE PLACE. A wharf yard at dusk: shed, two cars, walls, crates; beside it a street with people. Four things to do, reached at once from the first picture:
+1. The range: tins, crockery, boards, a swinging sack at 3 to 25 metres, both guns, loading by hand, the click when empty.
+2. Menace: a man at gunpoint gives up, runs or reaches for his own, by his nerve. No shot needed. He remembers.
+3. The fight: two armed men take cover, move, shout, count Frank's shots, flee or give up. Frank uses cover, moves, fires a snap or a warning shot, can yield. He never dies, he goes down.
+4. The one shot: fired in the yard, heard in the street. Windows light up, people run, freeze, telephone. A constable without a gun comes, stops, keeps people back.
+
+THE HEART. No crosshair: the shot goes where the barrel points, and his arms show the sway. Draw, raise, kick, return, reload: each alone, bare, until it feels heavy, before the next. A man hit holds the place, drops things, limps, lies, is helped. Glass, wood, brick, tin and cars each take a shot their own way, seen and heard. The echo comes from the walls around (SOLVED.md, 6). What men shout is true and useful.
+
+MEASURE, by program, 300 fights by six kinds of player (careful, hasty, cover, rusher, one who only threatens, one who runs): each kind comes out well 25 to 75 times in a hundred; a fight lasts 20 seconds to three minutes; at least a third end without a man badly hurt; hit shares within five points of RANGE.md; every button answers within a tenth of a second. 60 pictures a second, page under 25 MB.
+
+HOW GOOD WORK IS MADE HERE. Plain boxes until it is good; then light, smoke, sound. Finished is the first draft: then a fresh critic, then all once more. What three tweaks do not cure is built anew. Judge films at true speed. No new rule in the last hour without a fresh player after it.
+
+SAVE every hour to exp/guns: code, STAND.md (what stands, what is next, exact commands), films under 5 MB. No other branch. Two helpers at a time.
+
+HOUSE. Nothing paid, no accounts, no keys. Only code and sounds a sold game may use (CREDITS.md). No child, no alcohol, little blood, no slow motion.
+
+END. A private artifact page; JOIN.md: how it joins our game, and all numbers in guns.json; REPORT.md, half a page of plain words: what is good, what is dull, what is not proven. Last message: the link.

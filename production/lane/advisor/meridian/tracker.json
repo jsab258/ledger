@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-30T19:30+01:00",
+ "updated": "2026-12-30T20:16+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -100,13 +100,13 @@
    "you": true
   },
   {
-   "at": "2027-01-01T18:00",
-   "what": "The guns are finished, in a yard of their own. You try them there",
+   "at": "2027-01-01T20:00",
+   "what": "Talk out loud with Ron, Haigh and Ada in a test copy, if it is ready",
    "you": true
   },
   {
-   "at": "2027-01-01T20:00",
-   "what": "Talk out loud with Ron, Haigh and Ada in a test copy, if it is ready",
+   "at": "2027-01-02T12:00",
+   "what": "The guns are finished, in a yard of their own, if they begin on Thursday. You try them there",
    "you": true
   },
   {
@@ -186,7 +186,7 @@
    "steps": [],
    "name": "Lips that move with speech",
    "what": "For recorded and live voices, on the new man.",
-   "wait": "you start it, any time after 04:00",
+   "wait": "you start it tonight; it goes on after its new week begins, Thursday 04:00",
    "fit": "So that you have room on that account until then. Before Rita, so that she gets them too.",
    "q": "speak",
    "start": "2026-12-31",
@@ -446,8 +446,9 @@
    "what": "Our one real-looking man stands on the quay, near, alive and fast enough, without a visible switch while you walk up to him.",
    "fit": "The first seam between a single piece and the game.",
    "q": "people",
-   "start": "2026-12-31T23:00",
-   "wait": "through Thursday night"
+   "start": "2027-01-04T23:00",
+   "wait": "through the night after Monday, 4 January",
+   "news": "Moved by your choice of 30 December: Sunday's evening first."
   },
   {
    "where": "pc",
@@ -477,15 +478,16 @@
    "news": "Our game runs in it with AMD's newest FSR: ten minutes of walking and driving with a pretended controller, no fault, about 4 thousandths of a second a picture. Whether it stutters less than today's browser is measured on Thursday from 13:00, when the PC is quiet."
   },
   {
-   "where": "pc",
+   "where": "cloud",
    "state": "waiting",
    "steps": [],
    "name": "Guns, from A to Z",
    "what": "Range, menace, a fight with cover, one shot in the street. New: the echo of a shot is worked out from the walls around it.",
-   "wait": "nine hours at most; they go into your evening in the week after",
-   "fit": "After movement, and before everything costs double on 4 January.",
+   "wait": "you start it when the lips are finished; ten hours of work",
+   "fit": "In a yard of their own, like the hiding yard, so that the PC works for the evening you play on Sunday.",
    "q": "game",
-   "start": "2027-01-01T07:00"
+   "start": "2026-12-31",
+   "news": "Your choice of 30 December. They begin from the finished yard: its watchman already hears, hunts and speaks."
   },
   {
    "where": "later",
@@ -2198,14 +2200,14 @@
   },
   {
    "piece": "Guns",
-   "made": "Fri 1 January, in a yard of their own",
-   "into": "week of 4 January, first in line",
+   "made": "about Fri 1 to Sat 2 January, third account, in a yard of their own",
+   "into": "week of 4 January, once you have tried them",
    "week": 1
   },
   {
    "piece": "The docker with his real face",
-   "made": "night to Fri 1 January, in a copy of the game",
-   "into": "week of 4 January",
+   "made": "night to Tue 5 January, in a copy of the game",
+   "into": "week of 4 January, late",
    "week": 1
   },
   {
