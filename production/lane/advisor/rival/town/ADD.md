@@ -40,7 +40,7 @@ These are only there when they are needed:
 |---|---|
 | `ways` | for `break`: how one gets in, out of `back`, `bar` (needs a crowbar), `glass`, `pick` (needs picks), `roof` |
 | `only` | only places of these kinds, for `shop` and `store`. With `aim` `shop` any kind of place that has an owner: `pawnbroker`, `coin_shop`, `second_hand_shop`, `caff`, `chip_shop`, `barber`, `snooker_hall`, `launderette`, `stall`, `boarding_house`, `allotments`, `pigeon_loft`, `boxing_club`, `cab_rank`, `chapel` ... With `aim` `store` one of: `warehouse`, `cold_store`, `scrap_yard`, `garage`, `ship_chandler`, `gate`, `dock`, `landing`, `chapel`, `ruin` (these last five are only used when `only` names them) |
-| `gain` | what it brings, in pence. Any of: `"till": 0.4` (that share of the till), `"purse": [500, 3500]` (cash off the person, least and most), `"cash": [2000, 6000]` (cash from somebody who pays for it), `"thing": "a car wireless", "worth": [2500, 6000]` (goods to be sold; a buyer gives about a third), `"weekly": [1000, 2500]` (they pay every week) |
+| `gain` | what it brings, in pence. Any of: `"till": 0.4` (that share of the till), `"purse": [500, 3500]` (cash off the person, least and most), `"cash": [2000, 6000]` (cash from somebody who pays for it), `"thing": "a car wireless", "worth": [2500, 6000]` (goods to be sold; a buyer gives about a third, and any buyer takes anything: nobody can use the goods himself), `"weekly": [1000, 2500]` (they pay every week) |
 | `loss` | what the damage costs the other, in pence, when nothing is taken |
 | `quiet` | 0 to 1: how little there is to notice (0.55 in the open, 0.8 well hidden; 0.4 when left out) |
 | `noise` | how many metres it can be heard by day (a wireless pulled out 8, a car started 20, glass 45) |
@@ -86,7 +86,13 @@ node check/kind.mjs <id>
 Less than half a minute. Thirty lives of 49 days are played by five unlike Franks. It says how often the deed was open to each, how often it was
 done, seen, came to a name, ended in a cell, and what the hurt ones did about it. Then come the first that came off and the first that went
 wrong, each with the command that shows it in its day: `node run.mjs <life> <which Frank> <first day> <last day>`. Run **both** and read
-what comes of the deed over the next three days: most faults sit in the one that went wrong. Other numbers show other lives.
+what comes of the deed over the next three days: most faults sit in the one that went wrong. Other numbers show other lives. A day is told from morning
+to the small hours, so a deed at 02:00 stands at the end of the day before. Three days are a hundred lines about everybody: search them for the name of
+the one it was done to, and for a word out of your `noun`. A court sits up to three weeks later.
+
+What the counts mean: **seen by somebody** is an eye that saw it or the one it was done to feeling it; **came to a name** is everybody who has learned since that it was
+him, from a mark, a button, a buyer, a slip of the tongue, so it can be more than were there; **matters against him** is how often somebody hurt by it set out to do
+something about it; **others did it** is everybody but Frank.
 
 **Never done, or never open?**
 - Never open: `when` and `aim` do not meet (a `shop` at `night` is `shut`), `only` names a kind of place without an owner, `rung` is too high, or it is `spite` and he has no quarrel. Homes stand `empty` mostly by day.
@@ -97,7 +103,8 @@ what comes of the deed over the next three days: most faults sit in the one that
 
 If other people should also do it, add the `id` to somebody's `rows` in `data/rivals.json` under `loose` (the light-fingered of the town), or to
 the `rows` inside `own` in `data/crew.json` (what Frank's men do on their own account). The three firms have their own lists, `trades` in
-`data/rivals.json`. Nothing else is needed.
+`data/rivals.json`. Pick whoever already has rows like yours. Nothing else is needed, but every number of step 4 moves with it: run step 4 once more, and
+look at "others did it".
 
 ## Step 6: has anything broken?
 

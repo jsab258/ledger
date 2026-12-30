@@ -43,6 +43,7 @@
   "why.silent": ["{who} does not say why.", "Frank asks why. {who} shakes {who.his} head.", "{who} says no more than that."],
   "why.known": "",
   "why.nothing": ["{who} has heard nothing that Frank does not know[?listens:, and will keep {who.his} ears open].", "Frank asks {who} what is being said. Nothing that is worth a word, {who.he} says[?listens:; {who.he} will ask round].", "{who} thinks about it, and has heard nothing.[?listens: If there is anything, Frank will hear of it.]"],
+  "page": "WHO SAW IT AND WHO TOLD", "empty": "Nobody has shut a door to him or gone to the police over him, as far as he has been told.",
   "asks.more": "{who} wants {pence:gbp} for it. Others pay {usual:gbp}.",
   "leaves.it": "Frank leaves it on the counter.",
   "door": "{who} will not speak to Frank or serve him any more.",
@@ -57,7 +58,7 @@
   "bank": "the book brings in too little by the week"
  },
  "did": {
-  "door": "does not open to him any more", "will.not": "would not work for him", "not.along": "would not go along with him", "will.not.speak": "would not speak for him", "desk.no": "would not sit at the night desk",
+  "door": "does not open to him any more", "no": "said no to him", "shows": "turns away from him", "loan.refused": "would lend him nothing", "will.not": "would not work for him", "not.along": "would not go along with him", "will.not.speak": "would not speak for him", "desk.no": "would not sit at the night desk",
   "poached": "has gone over to the others", "refuses.job": "would not do it", "share.no": "would not hear of a share", "will.not.stand": "would not stand with him", "price": "asks more of him than of others", "police": "has been to the police", "rings": "rang the police"
  }
 }

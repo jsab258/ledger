@@ -8,9 +8,10 @@ import { where, alive } from './people.js';
 import { stands, refuses } from './bonds.js';
 import * as M from './memory.js';
 import * as T from './things.js';
+import { known } from './why.js';
 const me = (D) => D.roles.me, mine = (W, D, d) => W.deeds[d]?.by === me(D), seenBy = (W, D, d) => { const x = W.deeds[d], i = W.index[x.e] ?? 0; for (let j = i; j < Math.min(W.log.length, i + 40); j++) if (W.log[j].k === 'eyes' && W.log[j].b.includes(x.e)) return W.log[j].n.saw; return []; };
 // the people he has met: how they stood to him when he last saw them, not how they stand now
-export const people = (W, D) => Object.keys(W.knows).filter((p) => p !== me(D)).map((p) => { const s = W.shown[p]; return { p, met: W.knows[p].how, called: D.n.called[Math.min(3, W.calls[p] ?? 0)], last: s ? { m: s.m, step: s.step } : null, shut: refuses(W, p) || undefined, owes: W.debts.filter((q) => q.open && q.who === p && q.to === me(D)).reduce((a, q) => a + q.pence, 0) || undefined, dead: !alive(W, p) || undefined }; });
+export const people = (W, D) => Object.keys(W.knows).filter((p) => p !== me(D)).map((p) => { const s = W.shown[p]; return { p, met: W.knows[p].how, called: D.n.called[Math.min(3, W.calls[p] ?? 0)], last: s ? { m: s.m, step: s.step } : null, shut: (W.why ? refuses(W, p) && known(W).some((z) => z.as === 'door' && z.p === p) : refuses(W, p)) || undefined, owes: W.debts.filter((q) => q.open && q.who === p && q.to === me(D)).reduce((a, q) => a + q.pence, 0) || undefined, dead: !alive(W, p) || undefined }; });
 // the day book: what he did, and what was done or said to his face
 export const daybook = (W, D, d = dayOf(W.now)) => W.log.filter((x) => dayOf(x.m) === d && x.v >= 1 && (x.who === me(D) || x.to === me(D)));
 // what is open: hours he gave or was given, and matters that somebody has put to him
@@ -34,9 +35,12 @@ export const hour = (W, D) => { const at = W.me.where.at, x = minOf(W.now); retu
 export const cues = (W, D) => { const at = W.me.where.at; if (!at) return null; const l = light(D, W.now, at), eyes = D.ids.filter((p) => p !== me(D) && where(W, D, p).at === at && alive(W, p)).length; return { lit: l >= 0.9 ? 'plain to see' : l >= 0.6 ? 'under a lamp' : l >= 0.2 ? 'a shape' : 'nobody', eyes }; };
 // one line of belief under a question: what he thinks it hangs on
 export const belief = (W, D, ask) => { if (!ask) return null; const p = ask.who, s = p && W.shown[p]; if (ask.kind === 'scene') return { eyes: ask.a.eyes, k: ask.a.eyes ? 'eyes' : 'nobody about' }; if (s) return { k: 'showed', step: s.step, p }; if (p && W.knows[p]) return { k: 'thinks', stands: stands(W, p) === 'against him' ? 'no friend' : 'nothing against him', p }; return null; };
+// who would not, who asks more, who has been to the police: and, as far as somebody has told him, who saw it and who told
+export const whys = (W) => known(W).slice(0, 8);
 const PAGES = { people, daybook, open, money, reading, holdings, arrangements, claims, map, hour, cues };
 export const page = (W, D, name) => { const r = PAGES[name](W, D), full = Array.isArray(r) ? r.length : r && Object.values(r).some((v) => (Array.isArray(v) ? v.length : v)); if (full) use(W, 'pages.' + name); return r; };
 export const all = (W, D) => { const o = {}; for (const k in PAGES) o[k] = page(W, D, k); return o; };
+export const told = (W, D) => { const r = whys(W, D); if (r.length) use(W, 'pages.whys'); return r; };
 export const under = (W, D, ask) => { const r = belief(W, D, ask); if (r) use(W, 'pages.belief'); return r; };
 export const asks = (W, D, place) => { const r = way(W, D, place); if (r) use(W, 'pages.way'); return r; };
 export { T, M };
