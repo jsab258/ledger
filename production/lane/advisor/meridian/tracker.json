@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-30T18:22+01:00",
+ "updated": "2026-12-30T18:42+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -76,8 +76,8 @@
    "what": "Rita's portraits from more sides are made on your PC, 19:45 to 20:45"
   },
   {
-   "at": "2026-12-30T19:30",
-   "what": "The yard at night, to play with your controller, if I find it worth your evening",
+   "at": "2026-12-30T18:55",
+   "what": "The yard at night is ready to play: https://claude.ai/artifact/1yXRHPZZJfQtJ8g1KELX92",
    "you": true
   },
   {
@@ -148,15 +148,16 @@
   },
   {
    "where": "main",
-   "state": "running",
+   "state": "done",
    "steps": [],
    "name": "A yard at night",
    "what": "One haulier's yard, one watchman, one thing to get out. Hiding and getting away, until being seen is half the fun and not the end.",
    "wait": "ten hours at most, until this evening",
    "fit": "The study says players remember this first, and it is what we have least of.",
    "q": "game",
-   "at": "2026-12-30T08:33",
-   "start": "2026-12-30T08:33"
+   "at": "2026-12-30T18:36",
+   "start": "2026-12-30T08:33",
+   "news": "Ready to play. Six strangers gave it 6 to 8 out of ten. About every second night is lost, and of those who are seen, four in ten still get away. No human hand has played it yet: you are the first."
   },
   {
    "where": "cloud",
@@ -718,7 +719,7 @@
    "start": "2026-12-29T23:05",
    "wait": "until Thursday 18:00",
    "at": "2026-12-30T14:53",
-   "news": "You: smoking and the crate are ok, the envelope was bad. It is made anew from a film of two people who do it right. The other seventeen go on."
+   "news": "You: smoking and the crate are ok, the envelope was bad. It has been made anew and is far better, but Frank still waves the letter about and Danny bows. Both are being mended; you get the film on Thursday about noon."
   },
   {
    "where": "main",
