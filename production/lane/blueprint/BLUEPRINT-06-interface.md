@@ -84,6 +84,7 @@ Frank's notebook of people and events: the one place he sees where he stands.
 - Status: decided. Coverage row: 6.2.1.
 - System pass (item 4, the Ledger): tabs by surname and one tab for his men. Each entry holds what Frank holds of the person and what he believes the person holds of him (6.2.1 above); for his men, their terms in his words, read from their obligation rows (a wage, a cut, a retainer: B.8); for a woman he courts, what she said and did. A person he has heard of but not met is headed by the description he was given until he learns the name (ledger-texts.json people_cards). Law 1. Rules: G26, G08, G04. Stage 1. Source: Ledger v2 L2 (People row).
 - Data (run 5): exact values in production/lane/blueprint/data/ledger-texts.json (data build wave 1, 24 Nov, checked by tools/validate_data.py and reviewed; open points in the file and DATA-BUILD-STATUS.md). Data sweep class C.
+- Study of five games, his yes of 30 Dec 2026 (08:55), he can find out why (NEW-07): for every shut door, refusal, higher price or call to the police there is a way to learn within a game day who saw it and who told, in the Ledger or from a mouth; never because the page simply knows. (source: advisor/study1/RULES.md, NEW-07)
 
 ### 6.2.2 Day book
 

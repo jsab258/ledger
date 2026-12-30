@@ -39,6 +39,7 @@ One game day: an easy day, a tightening dusk, the job, getting home, the count, 
 - Standard: At least 7 of 8 panel players recommend the evening, and the one who does not names no reason from the players study's top punished list (bugs or PC version, boring or same loop, slow controls, thin story). M1 milestone after the one-shot stays 4 of 8. 48 real minutes a game day, the evening 12 (his clock ruling of 24 Nov; was 24 and 6 on 21 Nov; (recomputed for the 48-minute day, his ruling of 24 Nov)). Test: H: the evening run and the panel
 - Source: PANEL-BAR-2026-11-21.md: Steam positive shares KCD2 92.9%, RDR2 92.1%, GTA V 83.8% (players study, 20 Nov); 7 of 8 passes a KCD2-grade game 89% of the time (reference game). Designed in: PANEL-BAR-2026-11-21; DESIGN §1, §3; BUILD-ORDER M1; DEFINITIONS clock table CLK-05; GAME-DESCRIPTION-COPY-2 §2; his ruling of 24 Nov (RULINGS on wip, his decisions page) (R2)
 - Status: pending (a reference-game lead; measured only when STATUS.md marks it solid). Coverage row: 7.2. Conflicts settled: C-126, C-127, C-307.
+- Study of five games, his yes of 30 Dec 2026 (08:55), two want him (NEW-05, NEW-06): on at least every second evening of ALL seven weeks two named people want the same hours of Frank, both worth having, for different reasons; he can serve one. The one left out answers by the next evening, out of his temper and need, seen by Frank or told to him in nine of ten cases. It replaces the single collision of week one and the single one of weeks two to six. (source: advisor/study1/RULES.md, NEW-05 and NEW-06)
 
 ## 7.3 A week
 
@@ -70,6 +71,7 @@ State-fired beats across Act II's five weeks (weeks 2 to 6, to Garbutt's Monday 
 - Data (run 5): exact values in production/lane/blueprint/data/happenings.json (data build wave 2, 24 Nov, checked by tools/validate_data.py and reviewed; open points in the file and DATA-BUILD-STATUS.md). Data sweep class C.
 - Story needs (paper, 24 Nov): length, seven game weeks kept, sleeping and waiting skip empty hours, the main story about 20 hours measured in the first loops (Frank's deeds test). Partly covered: seven weeks and skips exist; the 20 hours differs from the part's figures (see CONFLICT).
 - Story conflict C-344 (run 5): The gap between Act II's 18.6 to 28 hours of full clock and the main story's aim of about 20 hours (his ruling of 24 Nov), reached by skipping empty hours (sleeping and waiting), measured first. Settled 30 Nov by CLK-06's depth audit line (2b.15, his decision 16): the about 20 hours is the median of the measured playthroughs, and a miss is fixed by content density and what waiting offers, never by the clock, the calendar or a beat.
+- Study of five games, his yes of 30 Dec 2026 (08:55), every week its own job and its own end: each of weeks two to six has one big planned job with two ways or more that goes on when he is seen, and each week closes something, said by a person. Week five is the weakest on paper (things only happen to him) and is made first. Order of making and testing: the first hour, the first week, THE LAST WEEK AND THE ENDINGS in rough, then the middle; this replaces WQ-04's order. (source: advisor/study1/RULES.md, WQ-03 and WQ-04 corrected)
 
 ### GD-03 Jobs done out of order and sequence breaks
 
@@ -148,6 +150,7 @@ Nine sources of tension; a retellable moment each evening.
 - Status: unmeasured (the ten tests are decided; none has been run). Coverage row: 7.6.
 - Story needs (measure): a full moment passes four tests (the player chose; it could have gone another way by replay; a named person was there; it came back and reached him); pass mark at least one in the first 30 minutes and two in every later hour, at least 5 in a three-hour evening, half from witnesses, recognition or returns, a third with a mark, 6 of 8 panel players naming a person and a consequence (EMERGENT-MEASURE T1 to T3, T10). Partly covered: the part holds the three-test retellable moment and the 5 of 8 panel bar; the replay test, the mark share and the 6 of 8 retelling are missing.
 - Rules (question passes, 25 Nov; BLUEPRINT-12): G28.
+- Study of five games, his yes of 30 Dec 2026 (08:55), what players retell: first their own idea and the answer to it in the same scene, then the late return. Every deed done to somebody's face is answered in that scene. One deed comes back at most three times, each time from other eyes, made out of the deed's facts and never as a written branch. The test asks: what did YOU do, and who answered? (source: advisor/study1/RULES.md, STORY-03, STORY-08 corrected, NEW-09)
 
 ### GD-05 Humour and a mix of tones
 

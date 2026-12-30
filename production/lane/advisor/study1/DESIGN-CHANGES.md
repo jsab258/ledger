@@ -1,6 +1,6 @@
 # What the study of five games changes in the WHOLE game (30 December 2026, his question of 08:24)
 
-Read against the blueprint (7.2 to 7.5, 3.1.2, 3.1.4, 3.5.7, 3.5.3, CS-41, GD-08) and the nine studies. His yes is open; after it each goes into the blueprint under the part named.
+Read against the blueprint (7.2 to 7.5, 3.1.2, 3.1.4, 3.5.7, 3.5.3, CS-41, GD-08) and the nine studies. HIS YES: 30 December, 08:55. In the blueprint since then, under the parts named.
 
 ## Stays (confirmed)
 Seven weeks, about 20 hours, three endings read from what he did; any way that works counts; no levels, no needs that drain, no bar of good and bad; police know only what somebody saw; clothes and car as a mark; talk under a third.

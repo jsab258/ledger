@@ -1,0 +1,18 @@
+model: claude-opus-5-6
+effort: max
+
+/goal Put the town's rules under the evening the owner plays, so that what he does on Wednesday comes back to him on a Thursday he can play. Met only when, in a copy of the game, (1) every fact (who did, saw, knows, holds, owes, owns) has ONE owner, the town's record; SEAM.md lists each fact, who writes it, who reads it, and each order the picture takes by name; (2) switch off: the ruler's kept runs and all 270 evenings are the same as in the game he plays now; (3) switch on: his Wednesday plays on as he knows it while 119 people live behind it, then Thursday 17:15 to 23:00 can be played in the same street: two named people come to him because of what he did or left on Wednesday, two want him for the same hours, and the one he turns down has answered before the evening ends; (4) in twenty pairs a Frank who did nothing and one who broke the window and lied get different Thursdays, every difference with its cause by name; (5) two fresh helpers, told nothing, each play both evenings on the pad and type their own words: no crash, nobody knows what he cannot know, nobody is in two places; (6) saved and loaded over midnight, nothing changes; (7) no slower than now; (8) PLAY.bat, REPORT.md (half a page, plain words). Or at Sunday 3 January, 12:00, or at PRICE: 8 points. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, STAND.md, end. Nobody answers; you decide.
+
+WHY. LEDGER's idea is a town that remembers and acts. Without a picture it does, for seven weeks; in the game he plays, one evening ends and nothing carries over. The owner today: the pieces go into the game one after the other. This is the biggest one.
+
+START. Read block "join1" in ..\SOLVED.md and ..\HOUSE-RULES.md first. The town: github.com/jsab258/ledger, branch pc2/town-2, folder production/lane/advisor/rival/town (fetch blob-filtered and sparse; STAND.md, REPORT.md, ADD.md, check/wednesday.mjs: his old Wednesday already runs in it to the letter). The game: a copy of the build ..\evening\PLAY.bat starts.
+
+THE ORDER. 1. Read both, write SEAM.md, before any code. 2. One owner of the facts, switch off, the same to the letter. 3. The town lives behind the Wednesday. 4. The Thursday, plain: only people who have a body and a voice today come before him; the others are heard of or stand in the book. 5. Words: a written line where one fits; else the live voice says what the rules have decided, and never more. 6. A fresh critic told to break it, then once more over everything.
+
+TWO JOBS CHANGE THE SAME GROUND. mend5 mends the night until Thursday, 20:00: touch the evening's own rule files as little as you can, and after it has ended take its changes over by their diff. The third round of the town (pc2/town-3) goes on until Friday, 20:00: take it on Saturday only if its checks hold and nothing of yours breaks.
+
+NOT YOURS: looks, movement, clothes, new places, the words of the story's cards. The Wednesday he knows can always be started. Changes to the town stay in files of their own, so that its next round fits in.
+
+THIS PC. 32 GB and many jobs: four cores, 5 GB of memory, 8 GB on C:. Most of this needs no window; for the rest ..\WINDOW.txt says whose turn it is. 21:00 to 23:00 and every visible game window of the owner come before all.
+
+HOUSE. Two helpers at most, one after the other. npm packages, nothing paid, no accounts, no installs. Stop only your own programs, by number; delete only what you made, never through a link. Never open a folder named keys. Change nobody else's folder. Push nothing.

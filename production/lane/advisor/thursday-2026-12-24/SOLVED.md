@@ -798,3 +798,27 @@ Blueprint: 7.2 to 7.18, in lane-2026-11, production/lane/blueprint.
 1. Starts the yard (one yard, one watchman: is hiding, breaking in and getting away fun by itself?). The owner's word, 30 December, 08:24: "ok but we can probably do it here on this account". The run's order is ..\cloudtest\yard.txt (repository: production/lane/advisor/yard/PROMPT.txt), its branch exp/yard.
 2. The same way started walk-code and two-people on 28 December at the first try (job walkstart, ..\walkstart\RESULT.md).
 Blueprint: 1.1.5, 1.4, 1.6, CS-41, in lane-2026-11, production/lane/blueprint.
+
+## join1 (job 72, 30 December, 09:15)
+
+1. The owner's words, 30 December, 08:55: "wihtout unreal: yes for now, design changes yes." His B of 28 December (the town's rules join the game first in the new plan) is pulled forward by it. He plays the evening again on Sunday from ANOTHER build (job "together" makes it): yours goes to him when it stands, no hurry breaks it.
+2. The last join (22 to 23 December, 70 lines between the driving game and the older town): a crash was seen, told, remembered after a restart. Twenty-four clashes, nearly all because two sides owned the same fact. Worst: people told each other without meeting (22 of 26). The save grew from 74 to 949 KB. The picture chose movements by the first words of English phrases: orders by name instead.
+3. The night's rules were freed on 25 December and carried into a Thursday (production/lane/advisor/rival/ground: BRIEF.md, REPORT.md, after/LIFT.md, after/COMES-BACK.md, after/DAY.md). The new town grew out of them; its check/wednesday.mjs plays the 270 old evenings. But the night has been mended since (mend4 on 26 December, mend5 now): what the freed copy lacks is the first list you make.
+4. That Thursday was mostly SILENT: 27 written lines instead of 82, and 328 of 345 minutes in pauses of more than half an hour. So people come to him; he does not have to find them.
+5. A new crime runs at once and is wrong in small ways until somebody has read every line that comes of it (LIFT.md, 2): read them, a check does not find it.
+6. A question somebody was asked is a record like a debt: it names its deed, stands open, and is closed by yes, no, silence or walking away.
+7. The six changes to the design he said yes to today: advisor/study1/DESIGN-CHANGES.md; yours are 1 (two want him, the one left out answers) and 4 (he can find out why, in the book or from a mouth).
+8. The ruler: in ..\ruler\night: node tools\ruler\ruler.mjs all <folder of the game>, about 12 minutes in quiet; `rules .` for the evenings alone.
+9. Live answers cost money on his login only; they get the result of the rules and never make one. gate.mjs once let 11 of 326 planted false sentences through: "I did not catch that" is better.
+Blueprint: 2.4, 3.5.7, 6.2.1, 7.2, in lane-2026-11, production/lane/blueprint.
+
+## fast1 (job 73, 1 January, 23:00)
+
+1. The owner, 26 December, 18:55: "as a general principle we should maximize quality (to see what is even possible, maybe more than UE) and then optimize performance". 30 December, 08:55: later, or maybe regularly, one shots "fully focused on improving efficiency and optimizing performance at the quality bar(s). maybe worth a try on one specific thing soon". You are that try.
+2. ..\stress (28 to 29 December) is the ground: REPORT.md, NUMBERS.md, NOTES.md. The two levers: LEVER=worker,farone; crowdlink.js (page) and crowdworker.js (second thread) in play\game\src. Its first ruler was WRONG for an hour and a half (a message loop that never ended): prove yours before you believe it.
+3. What fills the page at 20 people (stress, 23:31): people 5.3 ms, drawing 7.8. In rain at his full size the card is full first (16.7 ms against 14.4 with and without the far people in one go): so page and card both.
+4. Seventeen late pictures were looked at: 4 the browser's memory clearing (8.6 to 14.6 ms), 4 an order that hung on the way to the card, 9 unexplained.
+5. Precedent: the new light could not be played on 25 December and ran at 66 to 103 pictures a second on 26 December at the same picture (look2, one point).
+6. The ruler: ..\ruler\night, node tools\ruler\ruler.mjs views <folder>, runs <folder>; tools\ruler\speed.mjs. It measures in a hidden window: a fifth too kind.
+7. Your result goes into Sunday's evening through "together" on Saturday: every change in a file of its own with one switch.
+Blueprint: 8.1.1, 8.11.1, in lane-2026-11, production/lane/blueprint.

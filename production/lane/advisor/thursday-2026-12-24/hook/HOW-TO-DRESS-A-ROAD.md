@@ -105,3 +105,7 @@ The two files, your list of places, the six pictures, and ten lines: what you ma
 | Basin Road | | | | |
 | Basin Top | | | | |
 | Warehouse Row | | | | |
+
+## Rooms behind the glass (added 30 December 2026, after a find of the owner's)
+
+A room seen from the pavement is one flat pane that works out where the look hits walls, floor and back (src/rooms.js does it with the caff's room, lent to others). From now on a shop gets a room of its OWN kind: grocer, ironmonger, barber, launderette, chandler, pawnbroker, hall, and two parlours for homes without nets; each by day, lit in the evening, shut and dark. The near 0.6 to 1 m behind the glass stays real things. One room serves many windows only if nobody can see two of them at once. The counts of nets and curtains in STREET-BOOK.md stay.

@@ -12,3 +12,6 @@
 11. "map" (since 28 December): every part of the game in four groups. state: game (in the game he starts), beside (stands, not joined), making (a job runs), next (its job is laid or named), open. "fit": what it must fit or what comes first. Change it in the same hour in which a job ends; nothing becomes "game" before it is in the build he starts.
 
 Since 29 December 2026 there is no ArtifactData tool here: use mcp__claude-artifacts__db_write_files (op set, path tracker/DOC_ID, file_path OUT.json, no ifVersion). The app may ask him each time, so at most one write in a turn, at its end.
+
+join.json (30 December): every piece with two dates, finished on its own and in his game. It feeds this page AND the plan page (plan-2026-12-30/build.py). Change it there only, copy it into tracker.json, build both pages. push_tracker.py refuses if they differ.
+When the page itself is written anew (publish_files, index.html with the skeleton round it), its built-in copy of the data is newer than the database, so no second write is needed.

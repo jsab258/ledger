@@ -71,6 +71,8 @@ def main():
         sys.exit(__doc__)
     raw = open(src, encoding="utf-8").read()
     t = json.loads(raw)
+    if t.get("join") != json.load(open(os.path.join(here, "join.json"), encoding="utf-8")):
+        sys.exit("Nothing written: join in tracker.json is not the same as join.json. The plan page is built from join.json too: change it there, copy it into tracker.json, build both pages.")
     bad = faults(t)
     if bad:
         sys.exit("Nothing written.\n- " + "\n- ".join(bad))

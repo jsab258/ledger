@@ -1,0 +1,19 @@
+model: claude-opus-5-6
+effort: max
+not before: 2027-01-01 23:00
+
+/goal Same picture, faster: the quay in rain at dusk with twenty people near. Met only when (1) the ruler's twenty views and ten more of the quay in rain show the same picture: by program they differ no more than two starts of the old build do, or, where they do, two fresh pairs of eyes shown old and new unnamed are right in at most 12 of 20; (2) in a real window at 3440 x 1440 on this card, standing, walking and driving, never under 60 pictures a second in any second of ten minutes, and at most one picture a minute over 33 ms (today 45 to 51 and five); (3) the kept runs hold; (4) COSTS.md says where every thousandth of a second goes, before and after, and what each change won, each behind its own switch; (5) BUDGET.md says in one table what a person near, a person far, clothes, a street, light, water and rain may cost from now on; (6) METHOD.md lets a stranger do the same with the next piece, with hours and points; (7) PLAY.bat opens it, one button changes between old and new. Or at Saturday 2 January, 07:00, or at PRICE: 3 points. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, STAND.md, end. Nobody answers; you decide.
+
+WHY. The owner's principle: first the best quality we can reach, however slow, then runs that do nothing but make it fast at that same quality. This is the first such run. It shows how much one wins and what it costs; after it the pieces that go into the game get theirs.
+
+START. Read block "fast1" in ..\SOLVED.md and ..\HOUSE-RULES.md first, then ..\stress\REPORT.md and NUMBERS.md whole. The game: a copy of the newest build that ..\evening\PLAY.bat starts, with the walk of ..\movement if it stands there.
+
+THE ORDER. 1. Measure an hour, change nothing: page and card, stage by stage, in a REAL window (a hidden one is about a fifth faster and proves nothing). 2. The two changes "stress" has proven: people worked out beside the page, far people drawn in one go. 3. The largest thing left, then the next: about 3 ms more are needed on the page. 4. The late pictures: what the page throws away every picture and the browser then clears; orders that hang on their way to the card; things made for the first time while he plays. 5. Only if points are left: the first start, 126 seconds, 106 of them one standstill.
+
+FORBIDDEN. Fewer people, smaller or softer pictures, less light, shorter sight, less rain, longer waits, limits on what he may do. A trick that changes the picture is no win, even if nobody has complained yet.
+
+HOW. One change at a time, measured alone, three times, old and new by turns. Give the WORST second, never only the average. A change that wins under 0.2 ms goes out again: it only makes the code harder. Judge moving at 60 pictures a second too: a switch between near and far must not be seen.
+
+THIS PC. The card is yours from 23:00 to 07:00. Numbers count only while nothing else computes: look before each run, name what ran beside it. 8 GB on C:. A visible game window of the owner comes before all.
+
+HOUSE. Two helpers at most. npm packages, nothing paid, no accounts, no installs, no driver or Windows setting changed. Stop only your own programs, by number; delete only what you made, never through a link. Never open a folder named keys. Change nobody else's folder. Push nothing.
