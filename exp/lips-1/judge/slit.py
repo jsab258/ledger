@@ -11,12 +11,12 @@ def pictures(src):
         if not ok: return
         yield im
 def still(src):
-    """the picture round the mouth with the head held still, told by the nose"""
+    """the picture round the mouth with the head held still, told by the bridge of the nose"""
     ref = None; P = np.zeros(2)
     for im in pictures(src):
         im = cv2.resize(im, (880, 1120), interpolation=cv2.INTER_AREA) if im.shape[1] != 880 else im; g = cv2.GaussianBlur(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), (0, 0), 2)
-        if ref is None: ref = g[430:590, 340:560].copy(); o = np.array([340, 430])
-        x0, y0 = np.clip(o + P - 50, 0, None).astype(int); r = cv2.matchTemplate(g[y0:y0 + 260, x0:x0 + 320], ref, cv2.TM_CCOEFF_NORMED); _, _, _, m = cv2.minMaxLoc(r); fx = fy = 0.
+        if ref is None: ref = g[350:490, 360:520].copy(); o = np.array([360, 350])
+        x0, y0 = np.clip(o + P - 50, 0, None).astype(int); r = cv2.matchTemplate(g[y0:y0 + 240, x0:x0 + 260], ref, cv2.TM_CCOEFF_NORMED); _, _, _, m = cv2.minMaxLoc(r); fx = fy = 0.
         if 0 < m[0] < r.shape[1] - 1 and 0 < m[1] < r.shape[0] - 1: a, b, c = r[m[1], m[0] - 1:m[0] + 2]; fx = .5 * (a - c) / (a - 2 * b + c + 1e-9); a, b, c = r[m[1] - 1:m[1] + 2, m[0]]; fy = .5 * (a - c) / (a - 2 * b + c + 1e-9)
         P = np.array([x0 + m[0] + fx, y0 + m[1] + fy]) - o; yield cv2.warpAffine(im, np.float32([[1, 0, -P[0] - 180], [0, 1, -P[1] - 500]]), (460, 380), flags=cv2.INTER_LINEAR)
 def main(src, say, wav, out, z=6, words=None):

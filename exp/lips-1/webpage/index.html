@@ -45,12 +45,13 @@ blockquote{font-size:25px;line-height:1.2;font-weight:600;min-height:3.6em}
 .after{display:none}
 .shown .after{display:block}
 .pts{display:grid;gap:12px}
-.pts div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:4px 16px;align-items:center}
-.bar{display:block;height:26px;background:var(--line);position:relative}
-.bar i{display:block;height:100%;background:var(--soft)}
+.pts div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:4px 16px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.bar{display:grid;grid-template-columns:8.6em minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-size:16px;color:var(--soft)}
+.bar i{display:block;height:20px;background:var(--soft)}
+.bar b{font:700 20px/1 "Barlow Semi Condensed",sans-serif;color:var(--ink);text-align:right}
 .top .bar i{background:var(--brick)}
-.bar b{position:absolute;right:8px;top:0;font:600 17px/26px Barlow,sans-serif}
-.pair{display:grid;gap:4px}
+.top>span:first-child{font-weight:600}
+.pair{display:grid;gap:5px}
 .heads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
 .heads video{width:100%;aspect-ratio:11/14;background:var(--deep);border-radius:6px;display:block}
 .heads p{padding-top:6px;color:var(--soft);font-size:16px}
@@ -58,6 +59,13 @@ blockquote{font-size:25px;line-height:1.2;font-weight:600;min-height:3.6em}
 .bench{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;padding-top:32px;min-height:100vh;align-items:center}
 .stage{max-width:none;width:min(100%,calc((100vh - 64px)*11/14));margin:0 0 0 auto}
 h1{font-size:46px} blockquote{font-size:30px}
+}
+@media(max-width:899px){
+.bench{gap:12px;padding-top:12px;max-width:560px}
+.side{display:contents}
+.stage{width:min(100%,calc(54vh*11/14));width:min(100%,calc(54svh*11/14));order:1}
+h1{font-size:26px;order:0} .letters{order:2} .keep{order:3} blockquote{order:4;font-size:23px;min-height:0} .kind{order:5} .steps{order:6} #show{order:7} .names{order:8} #intro{order:9;color:var(--soft)}
+.shown .names{order:3}
 }
 @media(max-width:520px){.pts div{grid-template-columns:1fr}}
 </style>
@@ -125,7 +133,7 @@ $('show').onclick = () => { const on = $('root').classList.toggle('shown'); $('s
 $('steps').append(...D.lines.map((q, i) => el('button', { id: 'line' + i, textContent: i + 1, ariaLabel: 'Line ' + (i + 1), onclick: () => { touring = true; load(i); } })));
 addEventListener('keydown', e => { const i = e.key.toUpperCase().charCodeAt(0) - 65; if (e.key.length === 1 && i >= 0 && i < films.length && !e.ctrlKey && !e.metaKey) { touring = false; go(i, true); } });
 $('judges').textContent = D.judges; $('headnote').textContent = D.headnote;
-$('points').append(...D.points.map(p => { const d = el('div', { className: p.way === D.best ? 'top' : '' }), s = el('span', { className: 'pair' }); d.append(el('span', { textContent: NAMES[p.way] })); for (const [k, n] of [['prepared', 'made beforehand'], ['live', 'live']]) { const b = el('span', { className: 'bar', title: n }), i = el('i'); i.style.width = p[k] + '%'; b.append(i, el('b', { textContent: `${n} ${p[k]}` })); s.append(b); } d.append(s); return d; }));
+$('points').append(...D.points.map(p => { const d = el('div', { className: p.way === D.best ? 'top' : '' }), s = el('span', { className: 'pair' }); d.append(el('span', { textContent: NAMES[p.way] })); for (const [k, n] of [['prepared', 'made beforehand'], ['live', 'live']]) { const b = el('span', { className: 'bar' }), t = el('span'), i = el('i'); i.style.width = p[k] + '%'; t.append(i); b.append(el('span', { textContent: n }), t, el('b', { textContent: p[k] })); s.append(b); } d.append(s); return d; }));
 $('heads').append(...D.heads.map(h => { const d = el('div'), v = el('video', { src: h.src, controls: true, playsInline: true, preload: 'metadata' }); d.append(v, el('p', { textContent: h.text })); return d; })); if (!D.heads.length) $('second').remove();
 load(0);
 if (window.claude?.use) window.claude.use('db').then(async d => { db = d; if (!db) return; try { const s = await db.collection('picks').get(); for (const q of s.docs) if (!picks[q.id]) picks[q.id] = q.data(); draw(); } catch {} });
