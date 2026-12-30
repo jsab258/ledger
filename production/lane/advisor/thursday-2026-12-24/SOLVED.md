@@ -898,3 +898,13 @@ Blueprint: 5, 1, in lane-2026-11, production/lane/blueprint.
 1. One message, word for word, to the session "livevoice"; nothing else is done or sent.
 2. Why: the owner's picks of round 3 lie in PICK-3.json since 16:34, and the session still said it was waiting for them.
 Blueprint: 5.13, in lane-2026-11, production/lane/blueprint.
+
+## mandy2 (job 77, 30 December, 22:25)
+
+1. The owner, 30 December, 22:18: "give me some full body pics of mandy". His picks: figure 2 with smaller breasts (27 December, 12:33): 1.70 m, 92 / 64 / 97, thigh 54.5; face 2b (22:22): rose lipstick, slightly fuller cheeks (mandy-1/faces/mandy-2b-front.jpg, mandy-2b-side.jpg).
+2. Evening: long permed blonde curls with volume, make-up of 1990, large hoops, tight low top, cropped leather jacket open, short denim skirt, sheer black tights, black heels. Work: jumper, skirt to the knee, flat shoes. Weight on one leg, chin level, confident.
+3. What hangs on his card (RX 6700): ComfyUI's own encoder (use enc.py on the processor) and the size 896 x 1152. What works: 1024 x 1024, 1344 x 768, 768 x 1344, decoded in tiles. RealVisXL, 40 steps, about 55 seconds a picture.
+4. Learned by rita2 tonight: over .38 the model changes a known face, at .25 it smooths fine lines, so put back what the older picture holds (keep()); 12 threads are slower than 6 on the crowded processor; the fast way (4 to 5 steps) is no good for skin.
+5. Faults of the grey figure of 27 December that must not come through: lumpy shoes, dull rough hair, a stiff hand, a skirt like a tube, a doll's face, red cloth that shows the body like paint.
+6. Age is touchy: "24" came out at about 30 with heavy make-up. Ask for mid twenties, little powder, fresh skin.
+Blueprint: 5.1.1, in lane-2026-11, production/lane/blueprint.
