@@ -1,0 +1,8 @@
+model: claude-sonnet-5-6
+effort: low
+
+Read block "post-44" in ..\SOLVED.md. You are a messenger, three minutes, nothing else. Another Claude session on this PC is called "movement" (background session, folder C:\Users\Jafar\ledger-work\movement). Find it with ListAgents and give it this message with SendMessage, word for word:
+
+"From the advisor, 30 December 15:25. Your folder holds 24.67 GB and may hold 15; ledger-work stood at 119.28 GB at 14:58, and over 120 no new job starts. The next measurement is at 15:58, and Rita's portraits (16:00) hang on it. Before anything else, and before 15:50: bring your own folder under 15 GB. Only inside your own folder, only what you made yourself and can make again or that lost: trials, frames, old training sets (for instance lessons4.npz if nothing reads it any more), caches, models that were beaten. Not: the present model and what it is built from, play, the notes, the last films, anything another job reads, anything through a link. One line for it in ..\old\DELETED.md, as always. Then go on with your list; the walk for Thursday 20:00 stays first."
+
+Then write result.txt here: whether the session was found and what SendMessage answered. Send nothing to anybody else, delete nothing yourself.

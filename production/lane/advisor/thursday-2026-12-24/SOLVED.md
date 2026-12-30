@@ -877,3 +877,9 @@ Blueprint: 3.6.1, 3.6.2, 3.6.5, 3.6.6, 6.7, RT-14, RT2-20, in lane-2026-11, prod
 1. One message, word for word, to the session "touch1"; nothing else is done or sent.
 2. Why: the owner's verdict of 14:53 on the first three movements; the facts stand in block touch1, points 10 to 12.
 Blueprint: 5.2, in lane-2026-11, production/lane/blueprint.
+
+## post-44 (messenger to job movement, 30 December, 15:25)
+
+1. One message, word for word, to the session "movement"; nothing else is done, deleted or sent by the messenger.
+2. Why: the broom measured 119.28 GB in ledger-work at 14:58; over 120 no new job starts, so rita2 (16:00, with the owner's own picture setup at 19:45) and water1 (23:00) would stand still. movement holds 24.67 GB and may hold 15.
+Blueprint: 5, 1, in lane-2026-11, production/lane/blueprint.
