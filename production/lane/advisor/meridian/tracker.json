@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-31T09:10+01:00",
+ "updated": "2026-12-31T09:11+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -136,8 +136,8 @@
    "at": "2026-12-30T08:55",
    "news": "Paused on your work Mac on Thursday morning with seven of ten players done. It is finished on the third account: the last three players, the dull hours of a working day, then the report on the whole game.",
    "q": "game",
-   "wait": "third account, right after the lips",
-   "start": "2026-12-31T14:00"
+   "wait": "third account, right after the guns",
+   "start": "2026-12-31T21:00"
   },
   {
    "where": "main",
@@ -274,7 +274,7 @@
    "steps": [],
    "name": "What is going on with everybody",
    "what": "Everybody in the town gets a life of his own: good news, trouble, somebody he waits for, somewhere he must be. One thing leads to the next, with or without you, and you must be able to find every one of them. First as text in the town's rules, a hundred lives.",
-   "wait": "third account, after the guns",
+   "wait": "third account, after the town",
    "fit": "Your idea of 30 December. It comes before the everyday lines, so that people have something to talk about. Then three of them go into the two evenings.",
    "q": "game",
    "start": "2027-01-02"
@@ -514,10 +514,10 @@
    "steps": [],
    "name": "Guns, from A to Z",
    "what": "Range, menace, a fight with cover, one shot in the street. New: the echo of a shot is worked out from the walls around it.",
-   "wait": "you start it when the town is finished, about Thursday evening; ten hours of work",
+   "wait": "you start it when the lips are finished, about 11:00 on Thursday; ten hours of work",
    "fit": "In a yard of their own, like the hiding yard, so that the PC works for the evening you play on Sunday.",
    "q": "game",
-   "start": "2026-12-31T18:00",
+   "start": "2026-12-31T11:00",
    "news": "Your choice of 30 December. They begin from the finished yard: its watchman already hears, hunts and speaks."
   },
   {
