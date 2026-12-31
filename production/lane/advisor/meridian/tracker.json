@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-31T09:02+01:00",
+ "updated": "2026-12-31T09:10+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -482,19 +482,19 @@
   },
   {
    "where": "pc",
-   "state": "waiting",
+   "state": "running",
    "steps": [
     "1.1",
     "1.3"
    ],
    "name": "The night, mended",
    "what": "What the liar found: answers that miss the point, Ron's repeated sentence, talks the constable never holds, and an ending that says what became of everybody.",
-   "wait": "stopped at its price on Thursday 08:35; a new build stands",
+   "wait": "until Friday morning",
    "fit": "Before you play it again on Sunday. Your friends come in a few weeks.",
    "q": "game",
    "start": "2026-12-30T07:00",
    "at": "2026-12-30T07:00",
-   "news": "Two strangers played the new build. One would go on. The one who lied to everybody says no: the last page tells him the opposite of what he saw a minute before. That has to be mended before Sunday."
+   "news": "Goes on at your word of Thursday 09:08. Mended now: the last page contradicted what was seen, going to bed at nine, Ron missing on Thursday morning. Then a fresh player who lies to everybody."
   },
   {
    "where": "pc",
@@ -514,10 +514,10 @@
    "steps": [],
    "name": "Guns, from A to Z",
    "what": "Range, menace, a fight with cover, one shot in the street. New: the echo of a shot is worked out from the walls around it.",
-   "wait": "you start it when the town is finished; ten hours of work",
+   "wait": "you start it when the town is finished, about Thursday evening; ten hours of work",
    "fit": "In a yard of their own, like the hiding yard, so that the PC works for the evening you play on Sunday.",
    "q": "game",
-   "start": "2027-01-01",
+   "start": "2026-12-31T18:00",
    "news": "Your choice of 30 December. They begin from the finished yard: its watchman already hears, hunts and speaks."
   },
   {
