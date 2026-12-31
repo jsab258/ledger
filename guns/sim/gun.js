@@ -15,7 +15,7 @@ export class Gun {
   /** hold: the button is still down, so he goes on until it is full */
   step(dt, hold = false, say = () => { }) {
     this.cool = Math.max(0, this.cool - dt); const a = this.act; if (!a) { if (this.open) { this.idle = (this.idle || 0) + dt; if (hold || this.idle > 1.1) { this.idle = 0; if (hold) this.next(); else this.shut(); } } return; }
-    this.idle = 0; a.t += dt;
+    if (!a.begun) { a.begun = true; say(a.k === 'open' ? 'open' : a.k === 'round' ? 'rounding' : 'closing'); } this.idle = 0; a.t += dt;
     if (a.k === 'open' && !a.out && a.t > a.dur * 0.62) { a.out = true; const n = this.spent; this.ch = this.ch.map(c => c === 'spent' ? 'empty' : c); say('cases', n); }
     if (a.k === 'round' && !a.in && a.t > a.dur * 0.7) { a.in = true; const i = this.ch.indexOf('empty'); if (i >= 0 && this.loose > 0) { this.ch[i] = 'live'; this.loose--; say('round', this.live); } }
     if (a.t < a.dur) return; this.act = null;

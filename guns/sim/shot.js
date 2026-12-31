@@ -8,9 +8,9 @@ const [ph, pe, ch, nk, hd, cr] = [J.pelvis, J.spine, J.chest, J.neck, J.head, J.
 /** which bones carry which zone: [zone, from joint, to joint, radius, side shift at a, side shift at b, lift a, lift b] */
 const PARTS = [
   ['head', hd, cr, 0.098, 0, 0, 0.03, -0.085], ['neck', nk, hd, 0.062, 0, 0, 0.02, 0],
-  ['body', ph, ch, 0.112, 0.068, 0.082, -0.03, 0.03], ['body', ph, ch, 0.112, -0.068, -0.082, -0.03, 0.03], ['body', ch, nk, 0.088, 0.07, 0.045, 0.02, -0.03], ['body', ch, nk, 0.088, -0.07, -0.045, 0.02, -0.03],
-  ['armL', J.armL, J.foreL, 0.053], ['armL', J.foreL, J.handL, 0.045], ['armL', J.handL, J.fingL, 0.046], ['armR', J.armR, J.foreR, 0.053], ['armR', J.foreR, J.handR, 0.045], ['armR', J.handR, J.fingR, 0.046],
-  ['legL', J.thighL, J.shinL, 0.080], ['legL', J.shinL, J.footL, 0.056], ['legL', J.footL, J.toeL, 0.045], ['legR', J.thighR, J.shinR, 0.080], ['legR', J.shinR, J.footR, 0.056], ['legR', J.footR, J.toeR, 0.045],
+  ['body', ph, ch, 0.108, 0.082, 0.074, -0.08, 0.03], ['body', ph, ch, 0.108, -0.082, -0.074, -0.08, 0.03], ['body', ch, nk, 0.088, 0.07, 0.045, 0.02, -0.03], ['body', ch, nk, 0.088, -0.07, -0.045, 0.02, -0.03],
+  ['armL', J.armL, J.foreL, 0.047], ['armL', J.foreL, J.handL, 0.043], ['armL', J.handL, J.fingL, 0.042], ['armR', J.armR, J.foreR, 0.047], ['armR', J.foreR, J.handR, 0.043], ['armR', J.handR, J.fingR, 0.042],
+  ['legL', J.thighL, J.shinL, 0.106, 0.030, 0.018], ['legL', J.shinL, J.footL, 0.064, 0.012, 0], ['legL', J.footL, J.toeL, 0.045], ['legR', J.thighR, J.shinR, 0.106, -0.030, -0.018], ['legR', J.shinR, J.footR, 0.064, -0.012, 0], ['legR', J.footR, J.toeR, 0.045],
 ];
 const PART = { head: 'head', neck: 'head', body: 'body', armL: 'arm', armR: 'arm', legL: 'leg', legR: 'leg' };
 export const part = z => PART[z] || z;
@@ -26,6 +26,8 @@ export function rod(ox, oy, oz, dx, dy, dz, q) {
   let best = -1; const a = bb - bd * bd, b = bb * dm - bm * bd, c = bb * mm - bm * bm - r * r * bb; if (a > 1e-9) { const h = b * b - a * c; if (h >= 0) { const t = (-b - Math.sqrt(h)) / a, y = bm + t * bd; if (t >= 0 && y > 0 && y < bb) return t; } }
   for (const [x, y, z] of [[mx, my, mz], [mx - bx, my - by, mz - bz]]) { const B = x * dx + y * dy + z * dz, C = x * x + y * y + z * z - r * r, h = B * B - C; if (h >= 0) { const t = -B - Math.sqrt(h); if (t >= 0 && (best < 0 || t < best)) best = t; } } return best;
 }
+/** a limb cut only at its rim: it stings, but the hand keeps what it holds and the leg still carries */
+const rim = (P, zone, ox, oy, oz, dx, dy, dz, q) => { let m = 9; for (let i = 0; i <= 16; i++) { const k = i / 16, x = q[1] + (q[4] - q[1]) * k, y = q[2] + (q[5] - q[2]) * k, z = q[3] + (q[6] - q[3]) * k; m = Math.min(m, passes(ox, oy, oz, dx, dy, dz, 99, x, y, z)); } return m > q[7] * 0.86; };
 /** nearest a straight piece (o + t d, t 0..L) comes to a point */
 export const passes = (ox, oy, oz, dx, dy, dz, L, x, y, z) => { const t = clamp((x - ox) * dx + (y - oy) * dy + (z - oz) * dz, 0, L); return hyp(ox + dx * t - x, oy + dy * t - y, oz + dz * t - z); };
 /** nearest the line comes to the middle line of the chest and head: how bad a hit in the trunk is */
@@ -41,12 +43,12 @@ function bend(d, a, R) { if (!a) return d; const e = [R.bell() * a * 0.6, R.bell
 function fly(w, o, d, who, shot, max = 140) {
   const R = w.R, r = { path: [[...o]], hits: [], body: null, prop: [], d0: d }; let str = 3, gone = 0, last = null, n = 0; let x = o[0], y = o[1], z = o[2];
   for (; n < 9; n++) { // from one thing to the next; every bend starts a new straight piece
-    const L = max - gone, things = w.place.through(x, y, z, d[0], d[1], d[2], L); let first = null; for (const t of things) { if (t.b === last || t.t1 < 0.004) continue; if (t.f < 0 && !t.b.hollow) { if (t.t1 < 0.3) continue; } first = t; break; }
-    let tb = first ? first.t0 : L, body = null; for (const b of w.bodies) { if (b === who) continue; const P = b.P; if (passes(x, y, z, d[0], d[1], d[2], L, P[0], P[1], P[2]) > 1.25) continue; for (const q of b.zones()) { const t = rod(x, y, z, d[0], d[1], d[2], q); if (t >= 0 && t < tb) { tb = t; body = [b, q[0]]; } } }
+    const L = max - gone, things = w.place.through(x, y, z, d[0], d[1], d[2], L); let first = null; for (const t of things) { if (t.b === last || t.t1 < 0.004 || t.b.gone) continue; if (t.f < 0 && !t.b.hollow) { if (t.t1 < 0.3) continue; } first = t; break; }
+    let tb = first ? first.t0 : L, body = null; for (const b of w.bodies) { if (b === who) continue; const P = b.P; if (passes(x, y, z, d[0], d[1], d[2], L, P[0], P[1], P[2]) > 1.25) continue; for (const q of b.zones()) { const t = rod(x, y, z, d[0], d[1], d[2], q); if (t >= 0 && t < tb) { tb = t; body = [b, q[0], q]; } } }
     let prop = null; for (const p of w.props) { if (p.gone || p === last) continue; const t = p.hit(x, y, z, d[0], d[1], d[2], tb); if (t >= 0 && t < tb) { tb = t; prop = p; body = null; } }
     let tg = d[1] < -1e-5 ? y / -d[1] : 1e9; if (tg < tb && tg < L) { x += d[0] * tg; z += d[2] * tg; y = 0; const cls = w.wet?.(x, z) ? 'water' : 'ground:' + (w.floor?.(x, z) || 'gravel'); r.path.push([x, 0, z]); r.hits.push({ x, y: 0, z, n: [0, 1, 0], cls, d: [...d], str, stop: true, far: gone + tg, flat: Math.abs(d[1]) < 0.17 }); return r; }
     x += d[0] * tb; y += d[1] * tb; z += d[2] * tb; gone += tb; r.path.push([x, y, z]); if (gone >= max - 0.01) return r;
-    if (body) { r.body = { who: body[0], zone: body[1], str, x, y, z, d: [...d], far: gone, core: core(body[0].P, x - d[0] * tb, y - d[1] * tb, z - d[2] * tb, d[0], d[1], d[2], body[1]) }; return r; }
+    if (body) { r.body = { who: body[0], zone: body[1], str, x, y, z, d: [...d], far: gone, core: core(body[0].P, x - d[0] * tb, y - d[1] * tb, z - d[2] * tb, d[0], d[1], d[2], body[1]), graze: /^(arm|leg)/.test(body[1]) && rim(body[0].P, body[1], x - d[0] * tb, y - d[1] * tb, z - d[2] * tb, d[0], d[1], d[2], body[2]) }; return r; }
     if (prop) { r.prop.push({ prop, x, y, z, d: [...d], str, far: gone }); r.hits.push({ x, y, z, n: [-d[0], -d[1], -d[2]], cls: prop.cls, d: [...d], str, prop, far: gone }); last = prop; if (prop.stops) return r; str -= prop.less || 0; if (str <= 0) return r; continue; }
     // a wall of some kind
     const b = first.b, nm = first.f < 0 ? [-d[0], -d[1], -d[2]] : w.place.normal(b, first.f), C = N.cover[b.cls] || N.cover.masonry, sin = Math.abs(nm[0] * d[0] + nm[1] * d[1] + nm[2] * d[2]), hit = { x, y, z, n: nm, cls: b.cls, box: b, d: [...d], str, far: gone, face: first.f }; r.hits.push(hit); const g10 = sin < Math.sin(10 * D2R), g30 = !g10 && C.glance && sin < Math.sin(30 * D2R);
@@ -63,7 +65,7 @@ function fly(w, o, d, who, shot, max = 140) {
 export function fire(w, o, d, kind, who = null) {
   const s = { kind, o: [...o], d: [...d], who, rays: [], hits: [], props: [], bodies: [], near: [] }, W = N.wounds; d = unit([...d]);
   if (kind === 'revolver') {
-    const r = fly(w, o, d, who, false); s.rays.push(r); s.hits = r.hits; s.props = r.prop; const b = r.body; if (b) { const mortal = b.str >= 3 && (b.zone === 'body' && b.core < W.mortalRound || part(b.zone) === 'head' && b.core < W.headRound); s.bodies.push({ who: b.who, zone: b.zone, str: b.str, mortal, x: b.x, y: b.y, z: b.z, d: b.d, far: b.far }); }
+    const r = fly(w, o, d, who, false); s.rays.push(r); s.hits = r.hits; s.props = r.prop; const b = r.body; if (b) { const mortal = b.str >= 3 && (b.zone === 'body' && b.core < W.mortalRound || part(b.zone) === 'head' && b.core < W.headRound); s.bodies.push({ who: b.who, zone: b.zone, str: b.graze ? 1 : b.str, graze: b.graze, core: b.core, mortal, x: b.x, y: b.y, z: b.z, d: b.d, far: b.far }); }
   } else {
     const G = N.sawnoff, sum = new Map(), h = hyp(d[0], d[2]) || 1e-6, rx = -d[2] / h, rz = d[0] / h, ux = -rz * d[1], uy = rz * d[0] - rx * d[2], uz = rx * d[1], seen = new Set();
     for (let i = 0; i < G.pellets; i++) { // spread grows from the first metre on: offset a at 1 m beyond it

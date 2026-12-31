@@ -8,12 +8,12 @@ import { zones } from '../sim/shot.js';
 
 const QUICK = { accNow: 11, accWalk: 12, accRun: 15, accDown: 16, tauU: 0.07, jerkTau: 0.03, turnMax: 7, turnAcc: 60, turnSpot: 6, turnAcc0: 60 };
 export const SHEETS = {
-  frank: { body: { height: 1.80 }, sheet: { vigour: 1.1, looks: 0.3, headDown: 0.6, uneven: 0.8 }, seed: 11, how: QUICK },
-  terry: { body: { height: 1.86, shoulderWidth: 0.112 }, sheet: { stride: 1.0, heavy: 1.25, round: 1.2, vigour: 0.9, sway: 1.2, toeD: 6, looks: 0, headDown: 0.6, standWide: 1.25 }, seed: 5, how: QUICK },
-  col: { body: { height: 1.73, shoulderWidth: 0.101 }, sheet: { stride: 0.97, vigour: 1.25, looks: 0.2, headDown: 0.7, uneven: 1.1 }, seed: 23, how: QUICK },
-  len: { body: { height: 1.77, shoulderWidth: 0.106 }, sheet: { heavy: 1.1, round: 1.2, vigour: 1.0, looks: 0.2, headDown: 0.7 }, seed: 31, how: QUICK },
-  constable: { body: { height: 1.84, shoulderWidth: 0.110 }, sheet: { stride: 1.02, heavy: 1.1, vigour: 1.0, looks: 0, standWide: 1.2 }, seed: 41, how: QUICK },
-  man: { body: { height: 1.76 }, sheet: { heavy: 1.1, round: 1.3 }, seed: 3, how: QUICK }, woman: { body: { height: 1.64, shoulderWidth: 0.095, hipWidth: 0.052 }, sheet: { vigour: 1.05 }, seed: 9, how: QUICK }, old: { body: { height: 1.68 }, sheet: { round: 2.0, heavy: 1.3, stride: 0.86, vigour: 0.7 }, seed: 17, how: QUICK }, slim: { body: { height: 1.79, shoulderWidth: 0.099 }, sheet: { vigour: 1.2 }, seed: 27, how: QUICK },
+  frank: { body: { height: 1.80 }, sheet: { vigour: 1.1, looks: 0.3, headDown: 0.3, uneven: 0.8, standWide: 1.3 }, seed: 11, how: QUICK },
+  terry: { body: { height: 1.86, shoulderWidth: 0.112 }, sheet: { stride: 1.0, heavy: 1.25, round: 1.2, vigour: 0.9, sway: 1.2, toeD: 6, looks: 0, headDown: 0.15, standWide: 1.6 }, seed: 5, how: QUICK },
+  col: { body: { height: 1.73, shoulderWidth: 0.101 }, sheet: { stride: 0.97, vigour: 1.25, looks: 0.2, headDown: 0.2, uneven: 1.1, standWide: 1.3 }, seed: 23, how: QUICK },
+  len: { body: { height: 1.77, shoulderWidth: 0.106 }, sheet: { heavy: 1.1, round: 1.2, vigour: 1.0, looks: 0.2, headDown: 0.2, standWide: 1.3 }, seed: 31, how: QUICK },
+  constable: { body: { height: 1.84, shoulderWidth: 0.110 }, sheet: { stride: 1.02, heavy: 1.1, vigour: 1.0, looks: 0, headDown: 0.1, standWide: 1.5 }, seed: 41, how: QUICK },
+  man: { body: { height: 1.76 }, sheet: { heavy: 1.1, round: 1.3, headDown: 0.3, standWide: 1.2 }, seed: 3, how: QUICK }, woman: { body: { height: 1.64, shoulderWidth: 0.095, hipWidth: 0.052 }, sheet: { vigour: 1.05, headDown: 0.2 }, seed: 9, how: QUICK }, old: { body: { height: 1.68 }, sheet: { round: 2.0, heavy: 1.3, stride: 0.86, vigour: 0.7 }, seed: 17, how: QUICK }, slim: { body: { height: 1.79, shoulderWidth: 0.099 }, sheet: { vigour: 1.2 }, seed: 27, how: QUICK },
 };
 const ease = (o, k, to, dt, w) => { const v = o[k] ?? 0; return o[k] = v + (to - v) * (1 - Math.exp(-dt * w)); };
 const [CH, NK, HD, AR, AL, HR, HL, FR, FL] = [J.chest, J.neck, J.head, J.armR, J.armL, J.handR, J.handL, J.fingR, J.fingL].map(j => 3 * j);
@@ -61,11 +61,12 @@ export class Person {
     rn.legs(b, P, Q, this.y);
     const sn = Math.sin(yaw), cs = Math.cos(yaw), F = (f, u, q) => [P[CH] + sn * f + cs * q, P[CH + 1] + u, P[CH + 2] + cs * f - sn * q], R = (i, q, k, e = E0, tws = 0) => { const sg = i ? -1 : 1; arm(b, P, Q, i, q[0], q[1], q[2], k, sn * e[0] + cs * e[2] * sg, e[1], cs * e[0] - sn * e[2] * sg, tws); };
     const L0 = m.hurtArm === 'armL', R0 = m.hurtArm === 'armR';
+    { const hg = ease(s, 'hang', sp < 0.35 && !low && !kneel && !sit ? 1 : 0, dt, 6) * (1 - rw); if (hg > 0.02) for (const i of [0, 1]) R(i, F(0.035 + 0.012 * Math.sin(t * 0.7 + i * 2), -0.565, (i ? -1 : 1) * (0.226 + 0.006 * Math.sin(t * 0.9 + i))), hg * 0.9, [-1, -0.25, 0.35]); }
     if (rw > 0.02) for (const i of [0, 1]) { const q = this.pump(i, [0, 0, 0]); R(i, F(q[0], q[1], q[2]), rw * (1 - A), [-1, -0.45, 0.25]); }
     if (low > 0.02) { const g = 0.08 * Math.sin(t * 5.2) * sneak; R(0, F(0.36 + g, -0.30, 0.17), low * 0.8); R(1, F(0.36 - g, -0.30, -0.17), low * 0.8); }
     // the gun low at his side, shown: muzzle down and a little forward
     const gun = ease(s, 'gun', m.gun ? 1 : 0, dt, 14), two = m.two || 0; if (gun > 0.02 && !R0) { const c = low * 0.6, f = mix(0.13, 0.34, Math.max(c, rw * 0.5)), u = mix(-0.47, -0.27, Math.max(c, rw * 0.6)); if (two > 0.5) { R(1, F(0.16, -0.42 + 0.1 * c, -0.20), gun, [-1, -0.5, 0.6]); R(0, F(0.36, -0.36 + 0.1 * c, 0.02), gun, [-0.2, -1, 0.5]); } else R(1, F(f + 0.03 * Math.sin(t * 1.3), u, -0.28), gun, [-1, -0.35, 0.35]); }
-    if (w.ready > 0.02 && !R0) { R(1, F(0.36, -0.16, -0.13), w.ready * (1 - A), [-0.6, -1, 0.5]); if (two > 0.5) R(0, F(0.52, -0.20, 0.04), w.ready * (1 - A), [0, -1, 0.5]); }
+    if (w.ready > 0.02 && !R0) { R(1, F(0.35, -0.20, -0.015), w.ready * (1 - A), [-0.6, -1, 0.75]); if (two > 0.5) R(0, F(0.52, -0.20, 0.04), w.ready * (1 - A), [0, -1, 0.5]); }
     if (w.up > 0.02) { const q = 0.012 * Math.sin(t * 9) * (m.shake || 0); if (!L0) R(0, F(0.16 + q, 0.40 + q, 0.33), w.up, [-0.1, -0.7, 1]); if (!R0) R(1, F(0.16 - q, 0.40 - q, -0.33), w.up, [-0.1, -0.7, 1]); }
     if (w.calm > 0.02) { const q = 0.02 * Math.sin(t * 2.3); if (!L0) R(0, F(0.44, 0.0 + q, 0.20), w.calm, [-0.3, -1, 0.6]); if (!R0 && !(m.gun && w.calm < 0.5)) R(1, F(0.42, -0.02 - q, -0.22), w.calm * (m.gun ? 0.2 : 1), [-0.3, -1, 0.6]); }
     if (cower > 0.02) { R(0, F(0.16, 0.30, 0.10), cower, [0.5, 0.2, 1]); R(1, F(0.16, 0.30, -0.10), cower, [0.5, 0.2, 1]); }

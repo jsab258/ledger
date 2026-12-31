@@ -6,6 +6,7 @@ import { plainYard } from './plain.js';
 import { GunMesh } from './gunmesh.js';
 import { Man } from './clothes.js';
 import { Fx } from './fx.js';
+import { PropMesh } from './propmesh.js';
 
 export class Show {
   constructor(canvas, o = {}) {
@@ -13,21 +14,23 @@ export class Show {
   }
   size(w, h, ratio = 1) { this.R.setPixelRatio(ratio); this.R.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }
   begin(game) {
-    this.game = game; if (!this.sc) this.build(game.map); for (const f of this.figs.values()) { this.sc.remove(f.man.root); for (const k in f.guns) this.sc.remove(f.guns[k].root); } this.figs.clear(); this.t = 0; this.fx.clear();
+    this.game = game; if (!this.sc) this.build(game.map); for (const f of this.figs.values()) { this.sc.remove(f.man.root); for (const k in f.guns) this.sc.remove(f.guns[k].root); } this.figs.clear(); for (const p of this.pm || []) this.sc.remove(p.root); for (const m of this.im?.values() || []) this.sc.remove(m.root); this.im = new Map(); this.pm = game.props.map(p => { const m = new PropMesh(p); this.sc.add(m.root); return m; }); this.t = 0; this.fx.clear();
   }
   build(map) {
     const sc = this.sc = new THREE.Scene(); sc.background = new THREE.Color(0x5b6884); sc.fog = new THREE.FogExp2(0x5b6884, 0.008); sc.add(new THREE.HemisphereLight(0xb9c8e8, 0x5a5044, 2.0)); const sun = this.sun = new THREE.DirectionalLight(0xffb27a, 2.2); sun.position.set(-30, 16, -14); sun.target.position.set(18, 0, 13); sun.castShadow = true; Object.assign(sun.shadow.camera, { left: -34, right: 34, top: 26, bottom: -26, near: 1, far: 90 }); sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sc.add(sun, sun.target); sc.add(plainYard(map)); this.fx = new Fx(sc);
   }
   fig(who) { let f = this.figs.get(who); if (!f) { f = { man: new Man(who.look || who.body.kind, who.body.b, this.o.cheap ? 0.02 : 0.0135), guns: {} }; this.sc.add(f.man.root); this.figs.set(who, f); } return f; }
   people(dt) {
-    const g = this.game; for (const w of [g.frank, ...g.men]) { const f = this.fig(w); f.man.show(w.body, w); for (const k of ['revolver', 'sawnoff']) { const has = w.gun === k; if (!has && !f.guns[k]) continue; const m = f.guns[k] ||= (() => { const m = new GunMesh(k); this.sc.add(m.root); return m; })(); m.root.visible = has; if (has) m.set(w.body.gun, w.guns?.[k], dt, w.t - (w.fired ?? -9), w.trig != null ? 1 - clamp(w.trig / N[k].hammer, 0, 1) : 0); } }
+    const g = this.game; for (const w of [g.frank, ...g.men]) { const f = this.fig(w); if (w.gone) { f.man.root.visible = false; for (const k in f.guns) f.guns[k].root.visible = false; continue; } f.man.root.visible = true; f.man.show(w.body, w); for (const k of ['revolver', 'sawnoff']) { const has = w.gun === k; if (!has && !f.guns[k]) continue; const m = f.guns[k] ||= (() => { const m = new GunMesh(k); this.sc.add(m.root); return m; })(); m.root.visible = has; if (has) m.set(w.body.gun, w.guns?.[k], dt, w.t - (w.fired ?? -9), w.trig != null ? 1 - clamp(w.trig / N[k].hammer, 0, 1) : 0); } }
   }
+  /** guns that lie about */
+  lying() { const L = this.im ||= new Map(), I = this.game.items; for (const [i, m] of L) if (!I.includes(i)) { this.sc.remove(m.root); L.delete(i); } for (const i of I) { let m = L.get(i); if (!m) { m = new GunMesh(i.kind); this.sc.add(m.root); L.set(i, m); } const c = Math.cos(i.a), s = Math.sin(i.a), k = i.tip || 0; m.root.visible = true; m.set({ k: i.kind, x: i.x, y: i.y + 0.02, z: i.z, d: [s, 0.02, c], u: [c * k, 1 - k * 0.97, -s * k], open: 0 }, i.gun, 1 / 60, 9, 0); } }
   /** behind his right shoulder; with the gun up, on the line of its sights */
   camera(dt) {
     const F = this.game.frank, c = this.cam, A = N.aim, k = smooth(F.up), cy = Math.cos(F.vy), sy = Math.sin(F.vy), cp = Math.cos(F.vp), sp = Math.sin(F.vp), d = [sy * cp, sp, cy * cp]; const h = this.ph = ease(this.ph ?? 1.62, mix(1.62, 1.22, clamp(F.cr, 0, 1)), dt, 10), right = 0.48, piv = [F.x - cy * right, h, F.z + sy * right], far = 2.15; let D = Math.min(far, Math.max(0.35, this.game.place.ray(piv[0], piv[1], piv[2], -d[0], -d[1], -d[2], far + 0.25) - 0.25)); const y0 = piv[1] - d[1] * D; if (y0 < 0.25) D = Math.max(0.3, (piv[1] - 0.25) / Math.max(1e-3, d[1])); this.D = ease(this.D ?? D, D, dt, D < (this.D ?? 9) ? 30 : 5); const E = F.eyeAt, s = this.shake;
     const p = [0, 1, 2].map(i => mix(piv[i] - d[i] * this.D, E[i], k)); c.position.set(...p); c.up.set(0, 1, 0); c.lookAt(p[0] + d[0], p[1] + d[1], p[2] + d[2]); s.v += (-900 * s.p - 34 * s.v) * dt; s.p += s.v * dt; s.rv += (-700 * s.r - 26 * s.rv) * dt; s.r += s.rv * dt; c.rotateX(s.p); c.rotateZ(s.r); const wide = clamp(this.cam.aspect / (16 / 9), 0.6, 1); c.fov = mix(A.fovFree, A.fov, k) / wide; c.updateProjectionMatrix(); if (this.film) this.film(c, this);
   }
   events(ev) { for (const e of ev) { if (e.kind === 'shot' && e.who === this.game.frank) { const K = N[e.gun].kick; this.shake.v += 0.5 * K.body; this.shake.rv += (Math.random() - 0.5) * 0.5 * K.body; } this.fx?.event(e, this); } }
-  frame(dt) { if (!this.game) return; this.t += dt; this.people(dt); this.camera(dt); this.fx?.step(dt, this); }
+  frame(dt) { if (!this.game) return; this.t += dt; this.people(dt); this.lying(); for (const p of this.pm) p.set(); this.camera(dt); this.fx?.step(dt, this); }
   draw() { this.R.render(this.sc, this.cam); }
 }
