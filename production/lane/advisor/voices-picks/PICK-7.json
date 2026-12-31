@@ -1,0 +1,35 @@
+{
+ "round": 7,
+ "at": "2026-12-31 23:51",
+ "from": "the owner, by ear, page of 18:32; his words at 23:52: 'Voices done but the ron ones are all strung together like one sentence'",
+ "picks": {
+  "a1": "B = south, his own accent",
+  "b1": "A: I cannot say",
+  "b2": "B: I cannot say",
+  "b3": "C: I cannot say",
+  "c1": "A = bare",
+  "c2": "A = dressed",
+  "d1": "Yes"
+ },
+ "astra": "blind, before him: B from London or the south-east, 88 of 100, most real; A (full north) 72, C (light north) 65, 'almost two different men either side of know'. Danny bare 91 and 92, dressed 68 and 65, 'slight doubling'; tired 84.",
+ "ron": {
+  "is": "south: the bare engine, no northern sign, nothing after the engine. This is Ron's voice from now on. The town itself is not decided: no word of dialect changes yet.",
+  "fault": "strung together like one sentence. Measured on the page's B: between 'not here to ask.' and 'They'd sooner know.' .12 s, and the first ends HIGHER (97 Hz) than the second begins (82); 'he owes, boss.' ends at 143 Hz, the next begins at 125; 'you're after here.' to 'What do I tell them?' .30 s. So no pause and no close: the way 'one breath' speaks several sentences.",
+  "mend": [
+   "Every sentence is a sentence: it closes (the last strong syllable falls clearly under where it began), and the next begins anew, higher.",
+   "Between sentences a pause a man takes, uneven, never twice the same: shorter where the second hangs on the first, longer where he thinks. Measure it in real unrehearsed talk of older men, not in read sentences; as a first guess .45 to .9 s.",
+   "Inside a sentence nothing changes: his pace of today (he was called very slow twice, flat twice), no gap before 'boss' or a name.",
+   "Not every pause filled with a breath; no pause of dead silence.",
+   "The same rule for Danny, Haigh, Rita and Ada is only measured and reported, nothing of theirs is changed."
+  ]
+ },
+ "danny": {
+  "is": "bare, for every line: he took bare once and dressed once, so he hears little between them, and the doubling he named on ROUND-6 is gone in bare. Tired: approved. Danny's voice is settled. His lines are spoken anew only AFTER job rhythm1 (6 January), not before."
+ },
+ "next": [
+  "1. Ron first, cheaply: ROUND-8.html, three little talks of two to four sentences each, new words out of his own lines, ONE way only, your best; question: 'Is this Ron?' No / Nearly / Yes, and one line for what is wrong. Before it: our own numbers for pause, close and new beginning, sentence by sentence, beside real ones. By Friday 1 January 12:00, READY in STAND.md. The advisor puts it through Astra, then up.",
+  "2. Then the measurement of the live talk, Friday 10:00 in the window, as written in WINDOW.txt.",
+  "3. If he says Yes: Ron's 524 lines Friday night, for the joining on Saturday from 10:00."
+ ],
+ "price": "6 points stand. The advisor asks the owner for a little more; until he says so, stop at 6 as always and leave everything saved."
+}
