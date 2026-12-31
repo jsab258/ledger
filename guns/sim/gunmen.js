@@ -55,7 +55,7 @@ export class Gunman extends Man {
   }
   say3(t, key, p) { this.g.later(t, () => { if (this.able && !this.yielded) this.call(key, p); }); }
   /** now or never: his gun is empty or open */
-  eager() { this.keen = this.g.t; if (this.act.k === 'hide' || this.act.k === 'keep') this.act.dur = Math.min(this.act.dur || 9, this.act.t + 0.2 + 0.5 * this.R()); }
+  eager() { this.keen = this.g.t; if (this.gang.cap === 6) { this.fear *= 0.4; this.fearT = Math.min(this.fearT, 0.4); } if (this.act.k === 'hide' || this.act.k === 'keep') this.act.dur = Math.min(this.act.dur || 9, this.act.t + 0.2 + 0.5 * this.R()); }
   /** a shot went by, m metres off */
   nearMiss(m, sky) { if (!this.able || this.yielded) return; if (!sky) this.gang.talk = 0; const k = m < M.missNearAt ? M.missNear : M.missFar; this.scare(k * (sky ? 0.5 : 1), M.fear + (this.fearT > 0 ? M.fearMore : 0)); if (m < 1 && this.R() < 0.3) this.say3(0.3, 'near'); this.gang.near = this.g.t; if (this.act.k === 'peek' && this.fear > 0.35 + 0.4 * this.nerve + (this.chance ? 0.25 : 0)) this.duck(); if (this.act.k === 'rush' && this.fear > 0.5 + 0.4 * this.nerve) { this.toCover({ haste: 1.1 }); } }
   wasHit(out, h, by) {
@@ -68,7 +68,8 @@ export class Gunman extends Man {
   duck(hard) { if (this.act.k === 'rush' && !hard) return; const s = this.spotAt; this.want.aim = null; if (s && hyp(s.x - this.x, s.z - this.z) < 0.9) { this.want.low = s.low ? 1 : 0; this.now('hide', { dur: this.R.span(...M.hide) * (hard ? 1.4 : this.chance ? 0.35 : 1) }); } else this.toCover({ haste: 1 }); }
   /** Frank's barrel lies on him, and he can see it */
   pressed(dt) {
-    if (this.act.k === 'held') return; const F = this.g.frank, on = F.up > 0.6 && !F.out && this.sight > 0 && this.g.aimsAt(F, this); this.aimed = on ? (this.aimed || 0) + dt : 0; if (!on || this.yielded || this.aimed < 0.35) return; const d = this.far(F), near = d < X.nearAt ? X.near : 0; if (this.aimed > 0.35 && (this.markT = (this.markT || 0) - dt) <= 0) { this.markT = 1.2; this.scare((this.up > 0.5 ? 0.015 : 0.05) + near * 0.6, 2.5); }
+    if (this.act.k === 'held') return; { const F = this.g.frank; if (this.sees && F.gun && !F.out && F.speed > 3 && this.act.k !== 'come') { const dx = this.x - F.x, dz = this.z - F.z, d = hyp(dx, dz) || 1; if (d < 11 && (F.vx * dx + F.vz * dz) / d > 2.5) this.scare(M.rushed * dt, 2.8); } }                  // he runs right at him with a gun in his hand
+    const F = this.g.frank, on = F.up > 0.6 && !F.out && this.sight > 0 && this.g.aimsAt(F, this); this.aimed = on ? (this.aimed || 0) + dt : 0; if (!on || this.yielded || this.aimed < 0.35) return; const d = this.far(F), near = d < X.nearAt ? X.near : 0; if (this.aimed > 0.35 && (this.markT = (this.markT || 0) - dt) <= 0) { this.markT = 1.2; this.scare((this.up > 0.5 ? 0.015 : 0.05) + near * 0.6, 2.5); }
     if (d < M.yieldAt && this.g.t - this.tested > 1.3) { const w = this.will() - near - (this.up < 0.5 ? 0.12 : 0) - (this.gun && this.G.live === 0 ? 0.15 : 0) - (F.saidAt && this.g.t - F.saidAt < 2.5 ? X.words : 0); if (w < M.down + 0.03) { this.tested = this.g.t; this.yield(); } }
   }
   /** Frank has shouted at them: what: drop, warn, walk */
