@@ -11,7 +11,7 @@ export class Place {
     this.map = map; const W = this.W = map.world; this.all = map.solids; this.cs = 2; this.nx = Math.ceil((W.x1 - W.x0) / this.cs) + 2; this.nz = Math.ceil((W.z1 - W.z0) / this.cs) + 2;
     for (const b of this.all) this.bounds(b);
     this.net = Array.from({ length: this.nx * this.nz }, () => []); for (const b of this.all) if (b.walk !== false) { const e = b.box; for (let i = this.ix(e[0] - 0.8); i <= this.ix(e[1] + 0.8); i++) for (let k = this.iz(e[2] - 0.8); k <= this.iz(e[3] + 0.8); k++) this.net[i + k * this.nx].push(b); }
-    this.sight = this.all.filter(b => b.see !== false); this.stop = this.all.filter(b => b.shot !== false); this.grid = new Grid(this);
+    this.sight = this.all.filter(b => b.see !== false); this.stop = this.all.filter(b => b.shot !== false); this.door = this.all.find(b => b.leaf); if (this.door) this.door.gone = true; this.grid = new Grid(this); if (this.door) this.door.gone = false;
   }
   bounds(b) { if (!b.g) { b.box = [b.x0, b.x1, b.z0, b.z1]; return; } const P = [[b.x0, b.z0], [b.x1, b.z0], [b.x0, b.z1], [b.x1, b.z1]].map(([x, z]) => toWorld(b.g, x, z)); b.box = [Math.min(...P.map(p => p[0])), Math.max(...P.map(p => p[0])), Math.min(...P.map(p => p[1])), Math.max(...P.map(p => p[1]))]; }
   ix(x) { return clamp(Math.floor((x - this.W.x0) / this.cs) + 1, 0, this.nx - 1); }
@@ -20,11 +20,11 @@ export class Place {
   /** pushes a round man out of every box he touches; o = {x, z}. Says what stopped him */
   push(o, r, y = 0, h = 1.6) {
     let hit = null; for (let n = 0; n < 3; n++) { let any = false; for (const b of this.near(o.x, o.z)) {
-      if (b.y1 <= y + 0.12 || b.y0 >= y + h) continue; const [lx, lz] = toLocal(b.g, o.x, o.z), nx = clamp(lx, b.x0, b.x1), nz = clamp(lz, b.z0, b.z1); let dx = lx - nx, dz = lz - nz, d = dx * dx + dz * dz; if (d >= r * r) continue; let px, pz;
+      if (b.leaf && b.gone) continue; if (b.y1 <= y + 0.12 || b.y0 >= y + h) continue; const [lx, lz] = toLocal(b.g, o.x, o.z), nx = clamp(lx, b.x0, b.x1), nz = clamp(lz, b.z0, b.z1); let dx = lx - nx, dz = lz - nz, d = dx * dx + dz * dz; if (d >= r * r) continue; let px, pz;
       if (d < 1e-9) { const s = [lx - b.x0, b.x1 - lx, lz - b.z0, b.z1 - lz], k = s.indexOf(Math.min(...s)); px = k === 0 ? b.x0 - r : k === 1 ? b.x1 + r : lx; pz = k === 2 ? b.z0 - r : k === 3 ? b.z1 + r : lz; } else { d = Math.sqrt(d); px = nx + dx / d * r; pz = nz + dz / d * r; }
       const [wx, wz] = toWorld(b.g, px, pz); o.x = wx; o.z = wz; hit = b; any = true; } if (!any) break; } return hit;
   }
-  free(x, z, r, y = 0, h = 1.6) { for (const b of this.near(x, z)) { if (b.y1 <= y + 0.12 || b.y0 >= y + h) continue; const [lx, lz] = toLocal(b.g, x, z), dx = lx - clamp(lx, b.x0, b.x1), dz = lz - clamp(lz, b.z0, b.z1); if (dx * dx + dz * dz < r * r) return false; } return true; }
+  free(x, z, r, y = 0, h = 1.6) { for (const b of this.near(x, z)) { if (b.leaf && b.gone) continue; if (b.y1 <= y + 0.12 || b.y0 >= y + h) continue; const [lx, lz] = toLocal(b.g, x, z), dx = lx - clamp(lx, b.x0, b.x1), dz = lz - clamp(lz, b.z0, b.z1); if (dx * dx + dz * dz < r * r) return false; } return true; }
   /** where a straight line goes into and out of a box: [t0, t1, face] in parts of (dx dy dz), or null. face: 0 1 x, 2 3 y, 4 5 z */
   slab(b, ox, oy, oz, dx, dy, dz, max) {
     if (b.g) { const [a, c] = toLocal(b.g, ox, oz), u = dx * b.g.c - dz * b.g.s, w = dx * b.g.s + dz * b.g.c; ox = a; oz = c; dx = u; dz = w; }
@@ -35,12 +35,12 @@ export class Place {
   /** does anything stand between two points? Gives the box, or null. list: what counts (this.sight for a look, this.stop for a shot) */
   blocked(ax, ay, az, bx, by, bz, list = this.sight, skip = null) {
     const dx = bx - ax, dy = by - ay, dz = bz - az, lx = Math.min(ax, bx), hx = Math.max(ax, bx), lz = Math.min(az, bz), hz = Math.max(az, bz);
-    for (const b of list) { const e = b.box; if (b === skip || e[1] < lx || e[0] > hx || e[3] < lz || e[2] > hz) continue; const h = this.slab(b, ax, ay, az, dx, dy, dz, 1); if (h && h[1] >= 0 && h[0] <= 1) return b; } return null;
+    for (const b of list) { const e = b.box; if (b === skip || b.leaf && b.gone || e[1] < lx || e[0] > hx || e[3] < lz || e[2] > hz) continue; const h = this.slab(b, ax, ay, az, dx, dy, dz, 1); if (h && h[1] >= 0 && h[0] <= 1) return b; } return null;
   }
   /** everything a straight line goes through, nearest first: [{ b, t0, t1, f }] */
   through(ox, oy, oz, dx, dy, dz, max, list = this.stop) { const o = []; for (const b of list) { const h = this.slab(b, ox, oy, oz, dx, dy, dz, max); if (h && h[1] > 1e-4 && h[0] < max) o.push({ b, t0: Math.max(0, h[0]), t1: h[1], f: h[0] < 0 ? -1 : h[2] }); } return o.sort((p, q) => p.t0 - q.t0); }
   /** how far a ray gets before it meets something */
-  ray(ox, oy, oz, dx, dy, dz, max, list = this.sight) { let best = dy < -1e-4 ? Math.min(max, oy / -dy) : max; for (const b of list) { const h = this.slab(b, ox, oy, oz, dx, dy, dz, best); if (h && h[0] < best && h[1] > 0) best = Math.max(0.01, h[0]); } return best; }
+  ray(ox, oy, oz, dx, dy, dz, max, list = this.sight) { let best = dy < -1e-4 ? Math.min(max, oy / -dy) : max; for (const b of list) { if (b.leaf && b.gone) continue; const h = this.slab(b, ox, oy, oz, dx, dy, dz, best); if (h && h[0] < best && h[1] > 0) best = Math.max(0.01, h[0]); } return best; }
   length(ax, az, bx, bz) { return this.grid.length(ax, az, bx, bz); }
 }
 

@@ -90,7 +90,8 @@ export class Person {
   grasp(m, k, two) { this.hand(1, 1); if (two > 0.5) this.hand(0, 0.7); }
   aimArm(m, A, two, dt) {
     const h = m.hold, { d, u, g } = h, l = [u[1] * d[2] - u[2] * d[1], u[2] * d[0] - u[0] * d[2], u[0] * d[1] - u[1] * d[0]], b = this.b, P = this.P, Q = this.Q, ey = m.elbow ?? 0.22; const wx = g[0] - d[0] * 0.075 - l[0] * 0.026 - u[0] * 0.016, wy = g[1] - d[1] * 0.075 - l[1] * 0.026 - u[1] * 0.016, wz = g[2] - d[2] * 0.075 - l[2] * 0.026 - u[2] * 0.016;
-    // the shoulder goes forward with a long reach
+    // the shoulder goes forward with a long reach: the arm that aims is all but straight
+    { const ax = wx - P[AR], ay = wy - P[AR + 1], az = wz - P[AR + 2], e = Math.hypot(ax, ay, az) || 1, q = clamp(e - (b.uarm + b.farm) * (m.gun === 'sawnoff' ? 0.80 : 0.994), m.gun === 'sawnoff' ? 0 : -0.05, 0.075) * A / e; P[AR] += ax * q; P[AR + 1] += ay * q; P[AR + 2] += az * q; }
     arm(b, P, Q, 1, wx, wy, wz, A, -l[0] * ey, -1, -l[2] * ey); this.hand(1, 1, [d[0] - u[0] * 0.10, d[1] - u[1] * 0.10, d[2] - u[2] * 0.10], l, A);
     const t2 = Math.max(two, m.braced || 0); if (t2 > 0.02 && !(m.hurtArm === 'armL')) { const f = m.gun === 'sawnoff' ? 0.23 : 0.012, dn = m.gun === 'sawnoff' ? 0.005 : -0.035, sd = m.gun === 'sawnoff' ? 0.012 : 0.040; const x = g[0] + d[0] * f + u[0] * dn + l[0] * sd - d[0] * 0.05, y = g[1] + d[1] * f + u[1] * dn + l[1] * sd - d[1] * 0.05 - 0.03, z = g[2] + d[2] * f + u[2] * dn + l[2] * sd - d[2] * 0.05; arm(b, P, Q, 0, x, y, z, A * t2, l[0] * 0.5, -1, l[2] * 0.5); this.hand(0, 0.85, [d[0] - l[0] * 0.35, d[1] + 0.25, d[2] - l[2] * 0.35], [l[0], l[1] + 0.4, l[2]], A * t2); }
   }
