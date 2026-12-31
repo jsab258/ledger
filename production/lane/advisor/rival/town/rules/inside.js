@@ -1,7 +1,7 @@
 // A day inside is a day as well. The door is shut, but whoever wants something of him knows where he sits: in the afternoon somebody is let in to him, every
 // day somebody else, and brings a thing that only he can answer. The sergeant has work for whoever would like to be out sooner. And in the evening there is
 // whoever has the watch. Who comes is read off what stands between them: money that he owes, a deed of his, a car that nobody drives, somebody who likes him.
-// Owns: inside (this stay, who has been let in to him, which scenes have been, who drives his car).
+// Owns: inside (this stay, who has been let in to him, which scenes have been and when, who drives his car).
 import { DAY, dayOf, minOf } from './time.js';
 import { note, use, chance, plan } from './record.js';
 import { where, alive, asleep, send, hold as holdUp } from './people.js';
@@ -17,7 +17,7 @@ import { knowsOther, takeOther } from './law.js';
 import { inPlay } from './known.js';
 const me0 = (D) => D.roles.me, N = (D) => D.inside.n, S = (D) => D.roles.station, officer = (D, p) => D.roles.officers.includes(p) || p === D.roles.detective;
 const shut = (W, D, e) => W.me.where.at === S(D) && W.me.where.act === 'in custody' && W.inside.e === e;
-export function start(W) { if (W.weeks) W.inside = { e: null, seen: {}, used: {}, wheel: null }; }
+export function start(W) { if (W.weeks) W.inside = { e: null, seen: {}, used: {}, days: {}, wheel: null }; }
 // the hours that a stay has: one in the afternoon, one in the evening, and the morning on which somebody is wanted for the corridor
 function daysIn(W, D, a) {
   if (!W.inside || a.hours < N(D).least) return; const n = N(D), end = a.from + a.hours * 60, x = W.log[W.index[a.e]]; W.inside.e = a.e;
@@ -33,20 +33,20 @@ const FOR = {
   owed: (W, D) => W.debts.filter((d) => d.open && d.who === me0(D) && D.people[d.to] && d.pence >= 500 && worth(W) >= d.pence).map((d) => ({ p: d.to, f: { pence: d.pence, debt: d.id } })),
   lost: (W, D) => D.ids.flatMap((p) => { const h = (W.holds[p] ?? []).filter((q) => { const x = W.deeds[q.d]; return x.by === me0(D) && x.on === p && q.who === 4 && !x.settled && x.sev < 0.8 && W.now - x.m < 20 * DAY && W.mayRaise(W, D, p, q.d) !== false; }).sort((x, y) => W.deeds[y.d].sev - W.deeds[x.d].sev || (x.d < y.d ? -1 : 1))[0]; return h ? [{ p, deed: h.d }] : []; }),
   law: (W, D) => { const h = knowsOther(W, D), z = h && W.deeds[h.d], x = W.log[W.index[W.inside.e]]; return h && x?.k === 'sentence' && W.now - z.m < 10 * DAY && !where(W, D, z.by).kept ? [{ p: D.roles.detective, q: z.by, deed: h.d, f: { odeed: h.d } }] : []; },
-  next: (W, D) => { const t = T.held(W, me0(D)).find((q) => q.d && W.deeds[q.d]); return D.ids.filter((p) => metres(D, D.people[p].home, D.roles.office) < 260 && W.regard[p] >= 0).map((p) => ({ p, f: t ? { hot: t.what, hotdeed: t.d } : {} })); },
+  next: (W, D) => { const l = T.held(W, me0(D)).filter((q) => q.d && W.deeds[q.d]); return D.ids.filter((p) => metres(D, D.people[p].home, D.roles.office) < 260 && W.regard[p] >= 0).map((p) => { const t = l.find((q) => !W.face || W.mayRaise(W, D, p, q.d) !== false); return { p, f: t ? { hot: t.what, hotdeed: t.d } : {} }; }); },
   work: (W, D) => [{ p: D.roles.custody }], watch: (W, D) => D.roles.officers.filter((p) => p !== D.roles.custody || !here(W, D).length).map((p) => ({ p })),
   paper: (W, D) => (Object.values(W.why?.list ?? {}).some((z) => z.as === 'police' && !z.got && z.p && W.law.signed.some((s) => s.d === z.d) && !W.deeds[z.d]?.settled) ? FOR.watch(W, D) : []),
 };
 const here = (W, D) => D.roles.officers.filter((p) => p !== D.roles.custody && where(W, D, p).at === S(D) && !asleep(W, D, p));
 const may = (W, D, p, on1) => p && p !== me0(D) && alive(W, p) && !where(W, D, p).kept && (on1 ? where(W, D, p).at === S(D) && !asleep(W, D, p) : !officer(D, p) || p === D.roles.detective) && !refuses(W, p) && !(W.inside.seen[p] > W.now - N(D).again * DAY);
 function wants(W, D, kinds, on1) {
-  const K = inPlay(W, D) ?? {}, l = []; for (const r of D.inside.rows) { if (!kinds.includes(r.for)) continue; for (const c of FOR[r.for](W, D)) if (may(W, D, c.p, on1) && Th.fits(W, D, c.p, r.who)) l.push({ row: r.id, ...c, w: r.w * (0.5 + chance(W, `in|${r.id}|${c.p}|${dayOf(W.now)}`)) + 0.4 * (K[c.p] ?? 0) - 1.3 * (W.inside.used[r.id] ?? 0) }); }
+  const K = inPlay(W, D) ?? {}, l = []; for (const r of D.inside.rows) { if (!kinds.includes(r.for) || (W.inside.days[r.id] ?? []).filter((m) => m > W.now - 7 * DAY).length > 1) continue; for (const c of FOR[r.for](W, D)) if (may(W, D, c.p, on1) && Th.fits(W, D, c.p, r.who)) l.push({ row: r.id, ...c, w: r.w * (0.5 + chance(W, `in|${r.id}|${c.p}|${dayOf(W.now)}`)) + 0.4 * (K[c.p] ?? 0) - 1.3 * (W.inside.used[r.id] ?? 0) }); }
   // whoever likes him, or works for him, may come for no reason of his own: he asks what is to be done
   if (!on1) for (const p of D.ids) if (may(W, D, p) && (W.hisMan?.(W, D, p) || W.regard[p] >= 0.4) && D.people[p].kind !== 'rival_man' && W.bars.rang !== p) l.push({ row: null, p, w: 0.3 + 0.7 * chance(W, `asks|${p}|${dayOf(W.now)}`) + 0.4 * W.regard[p] - 0.8 * (W.inside.used.asks ?? 0) });
   return l.sort((a, b) => b.w - a.w || (`${a.row}${a.p}` < `${b.row}${b.p}` ? -1 : 1));
 }
 const again = (W, a, run) => { if ((a.t ?? 0) < 8) plan(W, W.now + 12, run, { ...a, t: (a.t ?? 0) + 1 }); };
-const opens = (W, D, c) => { const r = D.inside.rows.find((q) => q.id === c.row), end = W.me.until, f = { out: end, early: evening(W, D), ...c.f }; W.inside.seen[c.p] = W.now; W.inside.used[c.row] = (W.inside.used[c.row] ?? 0) + 1; use(W, `inside.${c.row.slice(3)}`); const t = Th.opens(W, D, r, { p: c.p, q: c.q ?? null, deed: c.deed ?? null }, true, { inside: true, f }); Th.asks(W, D, t, r.s['1'], c.p, undefined, S(D)); };
+const opens = (W, D, c) => { const r = D.inside.rows.find((q) => q.id === c.row), end = W.me.until, f = { out: end, early: evening(W, D), ...c.f }; W.inside.seen[c.p] = W.now; W.inside.used[c.row] = (W.inside.used[c.row] ?? 0) + 1; (W.inside.days[c.row] ??= []).push(Math.round(W.now)); use(W, `inside.${c.row.slice(3)}`); const t = Th.opens(W, D, r, { p: c.p, q: c.q ?? null, deed: c.deed ?? null }, true, { inside: true, f }); Th.asks(W, D, t, r.s['1'], c.p, undefined, S(D)); };
 const evening = (W, D) => { void D; const at = dayOf(W.me.until - 1) * DAY - DAY + 1080; return at > W.now + 420 ? at : dayOf(W.now) * DAY + 1260; };
 export const RUN = {
   'inside.visit': (W, D, a) => { if (!shut(W, D, a.e) || W.me.until - W.now < 110) return; if (W.ask) { again(W, a, 'inside.visit'); return; } let n = 0; for (const c of wants(W, D, ['hand', 'warm', 'owed', 'lost', 'law', 'next'])) { if (n++ > 7) return; const at = where(W, D, c.p).at === S(D), arr = at ? W.now + 1 : send(W, D, c.p, S(D), W.now + 5, 25, 'is let in to him', 70); if (arr == null) continue; plan(W, arr + 1, c.row ? 'inside.sits' : 'bars.sits', c.row ? { key: a.key, e: a.e, c } : { key: a.key, e: a.e, p: c.p, t: 0 }); if (!c.row) { W.inside.seen[c.p] = W.now; W.inside.used.asks = (W.inside.used.asks ?? 0) + 1; use(W, 'inside.asks'); } return; } },

@@ -6,6 +6,7 @@
 "blow": ["beating", "struck", "shove", "knockdown", "runover", "shooting"],
 "lines": {
   "there and then": "Frank has it out with {to} there and then.",
+  "was.here": "{who} was in the yard by night, {night:when}[, and has taken {pence:gbp} out of the tin][, and has taken back {thing}].",
   "nobody.there": ["Frank looks for {to} at {at}, and does not find {to.him} there.", "{to} is not at {at}. Nobody there can tell Frank where {to.he} is."],
   "no.comer": "[?why=out:{who} comes up the steps of the station as he goes down them. {who.He} came as soon as {who.he} could, and walks a part of the way with him.][?why=late:{who} said that {who.he} would come, and did not. {who.He} could not get away.][?why=held:{who} did not come: the police are keeping {who.him} as well.]",
   "fine too": "[?left:Of the other fine {pence:gbp} is put down beside it. {left:count|Friday|Fridays} more.][!left:The last {pence:gbp} of the other fine is put down beside it.]",

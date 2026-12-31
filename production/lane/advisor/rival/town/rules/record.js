@@ -21,6 +21,8 @@ export const entry = (W, id) => W.log[W.index[id]];
 const close = (W, due, by, how) => { const d = W.dues[due]; if (!d || d.by) return; d.by = by; d.how = how; d.done = W.now; };
 // a word given for an hour: what, who gave it, to whom, where, and which entry said it. "run" is called at that minute.
 export function promise(W, d) { let id = `due.${Math.round(d.at)}.${d.what}.${d.who}`; while (W.dues[id]) id += "'"; W.dues[id] = { id, at: Math.round(d.at), what: d.what, who: d.who, to: d.to ?? null, place: d.place ?? null, from: d.from, a: d.a ?? null, asks: !!d.asks, mt: d.mt ?? null }; plan(W, d.at, d.run, { due: id, ...(d.a ?? {}) }); return id; }
+// he is on the road there when the hour strikes: whoever expects him waits the few minutes, and the hour is when he comes
+export const lateBy = (W, id, at) => { const d = W.dues[id]; d.late = d.at; d.at = Math.round(at); use(W, 'record.waits'); };
 export const openDue = (W, id) => W.dues[id] && !W.dues[id].by;
 // the hour stays, the place moves: what was to be at a table that is no longer there
 export function moveDue(W, id, to) { const d = W.dues[id], from = d.place; d.place = to; if (d.a?.at === from) d.a.at = to; for (const e of W.agenda) if (e.a.due === id && e.a.at === from) e.a.at = to; }

@@ -51,12 +51,19 @@ const SEES = EXTRA.map((m) => m.sees).filter(Boolean);
 function settleFresh(W, D) { for (let n = 0; n < 9; n++) { let k = 0; while (W.fresh.length && k++ < 20) { Object.defineProperty(W, 'freshNow', { value: Mem.takeFresh(W), enumerable: false, configurable: true }); react(W, D); } if (W.eyes === undefined || W.eyes >= W.log.length) return; for (let g = 0; W.eyes < W.log.length && g < 500; g++) { const e = W.log[W.eyes++]; for (const f of SEES) f(W, D, e); } } }
 // the town runs on by itself up to a minute while he is somewhere it cannot reach; what is held back is not acted on until later
 export function alongside(W, D, until, later, kept) { shutFor(W.street2?.shut); for (let ev; (ev = R.nextEvent(W)) && ev.at <= until;) { R.takeEvent(W); R.setNow(W, Math.max(W.now, ev.at)); Me.arrive(W); RUN[ev.run](W, D, ev.a); const l = Mem.takeFresh(W); kept.push(...l.filter(later)); Mem.refresh(W, l.filter((x) => !later(x))); settleFresh(W, D); W.watch?.(W); } R.setNow(W, Math.max(W.now, until)); Me.arrive(W); }
+// whoever expects him sees his lamps at the corner, and waits
+const STAYS = new Set(['evening', 'ride', 'visit', 'job', 'the favour']);
+function waitsYet(W, ev) {
+  const d = W.weeks && ev.a?.due ? W.dues[ev.a.due] : null; if (!d || d.by || !STAYS.has(d.what)) return false;
+  if (d.late === undefined) { if (ev.at !== d.at || !d.asks || !d.place || W.me.keeps[d.id] === false || !Me.coming(W, d.place, 20)) return false; R.lateBy(W, d.id, W.me.where.arrive + 1); } else if (ev.at !== d.late) return false;
+  R.plan(W, d.at, ev.run, ev.a); return true;
+}
 // run on until something is asked; null means the seven weeks are over
 export function next(W, D) {
   shutFor(W.street2?.shut);
   for (let guard = 0; guard < 200000; guard++) {
     if (W.ask) { W.minds?.(W, D, W.ask); return W.ask; } if (W.over) return null; const ev = R.nextEvent(W), t = Math.min(ev ? ev.at : 1e12, W.me.until); if (t >= END) { R.setNow(W, END); W.over = true; for (const m of EXTRA) m.last?.(W, D); return null; }
-    if (ev && ev.at <= W.me.until) { R.takeEvent(W); R.setNow(W, Math.max(W.now, ev.at)); Me.arrive(W); const f = RUN[ev.run]; if (!f) throw new Error('no rule for ' + ev.run); f(W, D, ev.a); settleFresh(W, D); W.watch?.(W, ev); continue; }
+    if (ev && ev.at <= W.me.until) { R.takeEvent(W); R.setNow(W, Math.max(W.now, ev.at)); Me.arrive(W); if (waitsYet(W, ev)) continue; const f = RUN[ev.run]; if (!f) throw new Error('no rule for ' + ev.run); f(W, D, ev.a); settleFresh(W, D); W.watch?.(W, ev); continue; }
     R.setNow(W, Math.max(W.now, W.me.until)); Me.arrive(W); const s = Me.nextStep(W);
     if (s) { const m = s.must ? null : pressed(W, D, s); if (m) { R.use(W, 'me.breaksoff'); if (W.on && (s.run || W.me.steps.some((q) => q.run))) R.note(W, { r: 'me.breaksoff', k: 'breaks.off', who: D.roles.me, to: m.who === D.roles.me ? m.to : m.who, at: W.me.where.at, n: { hour: m.at, place: m.place }, b: [m.from], v: 1 }); Me.clearSteps(W); Me.steps(W, [{ go: m.place, must: true }, { run: 'heads.hold', a: { at: m.at } }]); continue; } if (s.go) { const w = s.how || W.me.lift ? 0 : Me.fetch(W, D, s.go); if (w) { Me.stay(W, w, 'waits for the car'); Me.brought(W); Me.first(W, s); } else Me.go(W, D, s.go, s.how); } else if (s.stay != null) Me.stay(W, s.stay, s.why); else if (s.run) { RUN[s.run](W, D, s.a ?? {}); settleFresh(W, D); } continue; }
     if (W.me.plan) { RUN[W.me.plan.do](W, D); if (W.me.until > W.now || W.me.steps.length || W.ask) continue; if (W.me.plan) { const n = R.nextEvent(W); if (n && n.at <= W.now) continue; } }

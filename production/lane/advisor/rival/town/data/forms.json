@@ -365,7 +365,11 @@
    "drive on": "He drives on, as if there was nothing.",
    "lose them": "[?lost:Three corners later it is gone.][!lost:Three corners later it is still there.]"
   },
+  "answers": {
+   "time": "[?pence:Frank puts down {pence:gbp}, and asks {to.him} to wait for the rest until Friday.][!pence:Frank asks {to.him} to wait until Friday.]"
+  },
   "then": {
+   "will not wait": "{to.he} does not want to hear of Friday.",
    "stays": "{to} does not turn {to.his} back on him."
   },
   "face": {"van": "Frank says that he does not go to vans that stand open.", 
