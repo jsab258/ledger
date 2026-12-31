@@ -8,5 +8,6 @@
 // Owns: on.
 export const SECOND = ['jobs', 'court', 'honest', 'lose', 'answers', 'repeats'], THIRD = ['two', 'left', 'why', 'weeks', 'face', 'book'];
 export const ALL = [...SECOND, ...THIRD];
-export const set = (W, l) => { const q = ALL.filter((k) => (l ?? ALL).includes(k)); if (q.length) W.on = q; };
+// whoever switches on one of the six new ones gets the second town with it: they stand on its rules
+export const set = (W, l) => { const has = l ?? ALL, under = has.some((k) => THIRD.includes(k)) ? SECOND : [], q = ALL.filter((k) => has.includes(k) || under.includes(k)); if (q.length) W.on = q; };
 export const on = (W, k) => !!W.on && W.on.includes(k);

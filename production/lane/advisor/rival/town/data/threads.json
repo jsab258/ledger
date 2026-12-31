@@ -75,6 +75,11 @@
    "{who} has something for him.",
    "{who} calls him over."
   ],
+  "cab": [
+   "{who} stands at the kerb at {place:pl} with one arm up, and gets in. {who.He} does not want to go anywhere.",
+   "{who} waves the cab down at {place:pl}, and sits down in front.",
+   "At {place:pl} {who} steps off the kerb, and gets in. He may drive on, {who.he} says."
+  ],
   "ride": [
    "Somebody gets into the cab.",
    "A fare gets in.",

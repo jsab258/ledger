@@ -41,7 +41,9 @@ export function open(W, D) {
   // what he did to the same one a second time stands for the first as well
   for (let i = l.length - 1; i >= 0; i--) if (l[i].p && l.some((q) => q !== l[i] && q.p === l[i].p && W.deeds[q.d].k === W.deeds[l[i].d].k && q.m > l[i].m)) l.splice(i, 1);
   for (const id in B.acts) { const a = B.acts[id]; if (!a.ans && a.m <= old && about(W, D, a.p)) l.push({ id: 'a:' + id, a: id, w: r2(Math.min(0.95, Math.abs(a.by) * N(D).scale)), e: id, m: a.m, p: a.p }); }
-  for (const w in B.lists) for (const z of B.lists[w].items) if (z.how) { const i = l.findIndex((q) => q.id === z.id); if (i >= 0) l.splice(i, 1); } return l.sort((a, b) => b.w - a.w || b.m - a.m || (a.id < b.id ? -1 : 1));
+  for (const w in B.lists) for (const z of B.lists[w].items) if (z.how) { const i = l.findIndex((q) => q.id === z.id); if (i >= 0) l.splice(i, 1); }
+  // what he has done to people comes first, by its weight; what he has done for them stands there when there is nothing worse
+  const rank = (q) => (q.d ? (q.w >= N(D).grave ? 2 : 1) : B.acts[q.a].by < 0 ? 1 : 0); return l.sort((a, b) => rank(b) - rank(a) || b.w - a.w || b.m - a.m || (a.id < b.id ? -1 : 1));
 }
 // three of them, each with somebody else: nobody stands there twice in one week
 const gravest = (W, D, l) => { const had = new Set(), out = []; for (const q of l) if (out.length < N(D).items && !had.has(q.p ?? q.id)) { had.add(q.p ?? q.id); out.push(q); } return out; };
@@ -84,7 +86,7 @@ const begins = (W, D, z, c) => { if (z.d) heardOf(W, D, c.p, z.d); const t = Th.
 export const RUN = {
   'book.open': (W, D, a) => {
     const me = me0(D), w = W.me.where, held = Me.held(W); if (!held && a.n < 40 && (W.ask || !w.at || w.act === 'asleep' || Me.BUSY.test(w.act ?? ''))) { plan(W, W.now + 25, 'book.open', { ...a, key: a.key, n: a.n + 1 }); return; }
-    const l = open(W, D), top = gravest(W, D, l), e = note(W, { r: 'book.open', k: 'book.open', who: me, at: w.at, n: { items: top.map((q) => q.id), w: a.w, more: l.length > top.length || undefined, where: held ? 'cell' : [D.roles.office, D.roles.flat].includes(w.at) ? 'ledger' : 'head' }, b: [...top.map((q) => q.e), `row:book:${a.w}`], v: 2 });
+    const l = open(W, D), top = gravest(W, D, l), e = note(W, { r: 'book.open', k: 'book.open', who: me, at: w.at, n: { items: top.map((q) => q.id), w: a.w, more: l.length > top.length || undefined, good: top.filter((q) => q.a && W.book.acts[q.a].by > 0).length || undefined, where: held ? 'cell' : [D.roles.office, D.roles.flat].includes(w.at) ? 'ledger' : 'head' }, b: [...top.map((q) => q.e), `row:book:${a.w}`], v: 2 });
     W.book.lists[a.w] = { m: Math.round(W.now), e, all: l.length, items: top.map((q) => ({ id: q.id, d: q.d, a: q.a, w: q.w })) }; use(W, 'book.open'); if (!held) Me.stay(W, 6, 'goes over the book');
     top.forEach((q, i) => { const m = (a.w * 7 + N(D).days[i]) * DAY + N(D).from + Math.round(N(D).spread * chance(W, `book|${a.w}|${i}`)); plan(W, m, 'book.due', { key: `${a.w}|${i}`, w: a.w, i, n: 0 }); plan(W, Math.min(m + N(D).late * DAY, (a.w + 1) * 7 * DAY - 300), 'book.late', { key: `${a.w}|${i}`, w: a.w, i }); });
   },

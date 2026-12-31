@@ -5,7 +5,7 @@
 // Owns: friend.
 import { DAY } from './time.js';
 import { note, use, plan, put } from './record.js';
-import { where, alive, asleep, send, free } from './people.js';
+import { where, alive, forGood, asleep, send, free } from './people.js';
 import { like, refuse, refuses } from './bonds.js';
 import * as M from './memory.js';
 import * as Me from './me.js';
@@ -23,7 +23,7 @@ const onMind = (W, D, p) => his(W, D).filter((x) => x.sev >= 0.15 && !(W.on && i
 const lied = (W, D, p) => (W.holds[p] ?? []).find((h) => { const x = W.deeds[h.d]; return h.lied && h.who === 4 && h.sure >= 0.5 && x.by === D.roles.me && !x.settled && W.now - h.m < 14 * DAY; }) ?? null;
 const killed = (W, D, p) => (W.holds[p] ?? []).find((h) => { const x = W.deeds[h.d]; return h.who === 4 && h.sure >= 0.75 && x.by === D.roles.me && x.sev >= 1; }) ?? null;
 // the five things, for one of the four; the first that fails is why he is not there
-export function stands(W, D, p) { const s = W.friend.seen[p] ?? 0, t = (W.friend.told[p] ?? []).length, why = !alive(W, p) ? 'dead' : where(W, D, p).kept ? 'away' : killed(W, D, p) ? 'killing' : lied(W, D, p) ? 'lie' : refuses(W, p) ? 'door' : s < D.n.close_calls ? 'seldom' : !t ? 'untold' : null; return { p, seen: s, told: t, why, d: (killed(W, D, p) ?? lied(W, D, p))?.d }; }
+export function stands(W, D, p) { const s = W.friend.seen[p] ?? 0, t = (W.friend.told[p] ?? []).length, why = forGood(W, p) ? 'dead' : where(W, D, p).kept ? 'away' : killed(W, D, p) ? 'killing' : lied(W, D, p) ? 'lie' : refuses(W, p) ? 'door' : s < D.n.close_calls ? 'seldom' : !t ? 'untold' : null; return { p, seen: s, told: t, why, d: (killed(W, D, p) ?? lied(W, D, p))?.d }; }
 export const close = (W, D) => { const l = D.roles.close.map((p) => stands(W, D, p)); W.friend.at = l.filter((q) => !q.why).sort((a, b) => (W.regard[b.p] ?? 0) - (W.regard[a.p] ?? 0) || (a.p < b.p ? -1 : 1))[0]?.p ?? null; return l; };
 export const WIRE = {
   // he has sat with one of them; when there is something on his mind, it lies on his tongue

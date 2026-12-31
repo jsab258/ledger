@@ -5,7 +5,7 @@
 import { DAY, dayOf, minOf, clamp, pick, isDark } from './time.js';
 import { isOpen, tableAt } from './map.js';
 import { note, use, chance, plan, promise, put, openDue } from './record.js';
-import { where, send, alive, asleep, keep, release, at as peopleAt } from './people.js';
+import { where, send, alive, forGood, asleep, keep, release, at as peopleAt } from './people.js';
 import { move, out, onHim, owed, strike } from './purse.js';
 import { like, scare, tie, refuse } from './bonds.js';
 import * as M from './memory.js';
@@ -117,7 +117,7 @@ export const RUN = {
     if (P.guard && where(W, D, P.guard).at === P.place) { const p = odds(W, D, P, l, [P.guard]), won = chance(W, `foe|${P.n}|guard`) < p, e = note(W, { r: 'foe.guard', k: 'foe.guard', who: P.guard, to: l[0], at: P.place, n: { ...facts(P), p, ok: won }, b: [...b, P.guardE], v: 2 }); use(W, 'foe.guard'); like(W, P.guard, won ? 0.05 : -0.03, e); if (!won && chance(W, `foe|${P.n}|hurt`) < 0.5) W.harmed?.(W, D, P.guard, 2, e, l[0]); if (won) ends(W, D, P, 'his man', [e]); else takes(W, D, P, l[0], [e]); return; }
     if (P.law && chance(W, `foe|${P.n}|law`) < 0.7) { ends(W, D, P, 'the constable', b, P.lawE); return; } if (P.warnE && !P.eased && chance(W, `foe|${P.n}|warned`) < 0.35) { ends(W, D, P, 'warned', b, P.warnE); return; } if (P.eased && chance(W, `foe|${P.n}|eased`) < P.eased) { ends(W, D, P, 'ready', b, P.easedE); return; } takes(W, D, P, l[0], b);
   },
-  'foe.returns': (W, D, a) => { const p = a.p; if (!W.foe.away[p]) return; const e = W.foe.away[p]; delete W.foe.away[p]; if (!alive(W, p)) return; release(W, p); const x = note(W, { r: 'foe.returns', k: 'comes.back', who: p, to: me0(D), at: null, n: { why: a.why }, b: [e, a.b], v: 1 }); W.tellHim?.(W, D, x, p); },
+  'foe.returns': (W, D, a) => { const p = a.p; if (!W.foe.away[p]) return; const e = W.foe.away[p]; delete W.foe.away[p]; if (forGood(W, p)) return; release(W, p); const x = note(W, { r: 'foe.returns', k: 'comes.back', who: p, to: me0(D), at: null, n: { why: a.why }, b: [e, a.b], v: 1 }); W.tellHim?.(W, D, x, p); },
 };
 // ---- what the head asks for letting it be, and what stands against what at the hour ----
 const owes = (W, D, P) => { const c = W.firm.cars.find((q) => q.id === P.car); return P.id === 'debt' ? owed(W, me0(D), 'landlord').reduce((z, d) => z + d.pence, 0) : c?.terms ? Math.min(rowOf(D, 'paper').weeks, c.terms.left) * c.terms.week : 0; };

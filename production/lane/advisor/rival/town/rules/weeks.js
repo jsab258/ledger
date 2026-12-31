@@ -86,16 +86,17 @@ export const RUN = {
   'weeks.sits': (W, D, a) => { const t = Th.get(W, a.id); if (!t || t.asked || t.end || !Me.held(W)) return; const at = W.me.where.at, arr = D.place[at] && at === D.roles.station && !a.n ? send(W, D, t.p, at, W.now + 10, 15, 'is let in to him', 120) : null; if (arr != null) { plan(W, arr, 'weeks.sits', { ...a, n: 1, at }); return; } const here = where(W, D, t.p).at === at, e = note(W, { r: 'weeks.visit', k: 'week.visit', who: t.p, to: me0(D), at: here ? at : null, n: { th: t.id, row: t.row, p: t.p, q: t.q ?? undefined, f: { ...t.f }, letter: here ? undefined : true }, b: [t.e], v: 1 }); X1(W, t, e); use(W, 'weeks.visit'); Th.goes(W, D, t, 'end:said'); },
 };
 const X1 = (W, t, e) => { const w = t.f.w; W.weeks.closed[w] = e; };
-// ---- the last word of a week ----
+// ---- the last word of a week, and not the same one twice running ----
+const X0 = (W) => W.weeks;
 function closes(W, D, w, Q, j) {
   const me = me0(D), can = (p) => p && D.people[p] && alive(W, p) && !B.held(W, D, p) && p !== me, x = Q ? { place: Q.at ?? undefined, named: j?.named || undefined, tried: !!(Q.d || j?.deed || j?.seen) || undefined } : {}, cast = (row, p, q, deed, more) => (can(p) ? { row, p, q: q && D.people[q] ? q : null, deed: deed ?? null, f: { w, ...x, ...more } } : null);
   let c = Q && !['told', 'nothing'].includes(Q.how) ? said(W, D, Q, j, cast) : null; const from = w * 7 * DAY;
   // nothing was meant this week, or whoever could say it is not about: then something else that has come to an end
-  c ??= ended(W, D, from, cast); c ??= quiet(W, D, w, from, cast, Q); if (!c) return; const t = Th.opens(W, D, Th.rowOf(D, c.row), { p: c.p, q: c.q, deed: c.deed }, true, { f: c.f, stays: true }); t.prev = Q?.e && Q.how !== 'told' ? (j?.endE ?? Q.e) : undefined; t.k = 0; Th.goes(W, D, t, '1'); W.weeks.closed[w] = t.e; use(W, 'weeks.closes'); use(W, 'weeks.row.' + c.row.slice(3)); plan(W, (w * 7 + 6) * DAY + 840, 'weeks.sits', { key: t.id, id: t.id, n: 0 });
+  const S = (X0(W).said ??= {}), last = S.last; if (!c && last === 'wk.matter') { c = quiet(W, D, w, from, cast, Q); if (c?.row !== 'wk.story') c = null; } c ??= ended(W, D, from, cast); c ??= quiet(W, D, w, from, cast, Q); if (!c) return; const row = Th.rowOf(D, c.row), t = Th.opens(W, D, row, { p: c.p, q: c.q, deed: c.deed }, true, { f: c.f, stays: true, ...(row.vars ? { v: (S[c.row] ?? 0) % row.vars.length } : {}) }); S[c.row] = (S[c.row] ?? 0) + 1; S.last = c.row; t.prev = Q?.e && Q.how !== 'told' ? (j?.endE ?? Q.e) : undefined; t.k = 0; Th.goes(W, D, t, '1'); W.weeks.closed[w] = t.e; use(W, 'weeks.closes'); use(W, 'weeks.row.' + c.row.slice(3)); plan(W, (w * 7 + 6) * DAY + 840, 'weeks.sits', { key: t.id, id: t.id, n: 0 });
 }
 // who has something to say about the job of this week, and what
 function said(W, D, Q, j, cast) {
-  const t = Q.twist, tip = Q.p, done = j?.end === 'done', won = done ? j.deed : null, self = Q.won && Q.other === tip, who = (p, d) => { if (p && alive(W, p) && d && !M.has(W, p, d)) M.learn(W, D, p, { d, how: 'told', from: 'street', at: null, sure: 0.6, who: 4, e: W.deeds[d].e }); };
+  const t = Q.twist, tip = Q.p, done = j?.end === 'done', won = done ? j.deed : null, self = Q.won && Q.other === tip, who = (p, d) => { if (p && alive(W, p) && d && !(M.has(W, p, d)?.who === 4)) M.learn(W, D, p, { d, how: 'told', from: 'street', at: null, sure: 0.6, who: 4, e: W.deeds[d].e }); };
   if (j?.end === 'moved') return cast('wk.moved', Q.o, tip); if (j?.end === 'agreed') return cast('wk.agreed', Q.o, j.got.wheel?.p); if (j?.row === 'offer' && j.end === 'offer') return cast('wk.notagreed', Q.o, j.rival);
   if (t === 'debt') { const x = settles(W, D, Q, done || self); return cast(x.whole || (done || self) && x.pence ? 'wk.debt.done' : 'wk.debt.not', tip, Q.q, null, { short: x.short, whole: x.whole || undefined }); }
   if (t === 'race' && done) return cast('wk.race.done', Q.q, tip, won); if (t === 'race') { if (Q.won) who(tip, Q.d); return cast(Q.won ? 'wk.race.lost' : 'wk.race.not', tip, Q.q, Q.won ? Q.d : null); }

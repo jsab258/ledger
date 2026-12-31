@@ -1,4 +1,5 @@
 {
+ "unheard": "{who} had wanted Frank at {place:pl} {hour:when}, and the word had not reached him.",
  "why": "The one left out answers (switch: left). How badly each kind of hour is needed, which of the four answers it can have, and how the answers read where a need has no words of its own. The rules are in rules/left.js.",
  "n": {"luck": 0.5},
  "kinds": {
