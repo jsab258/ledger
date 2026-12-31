@@ -82,6 +82,7 @@ export class Person {
     if (cower > 0.02) { R(0, F(0.16, 0.30, 0.10), cower, [0.5, 0.2, 1]); R(1, F(0.16, 0.30, -0.10), cower, [0.5, 0.2, 1]); }
     if (w.point > 0.02) { const q = m.pointAt, yw = q ? wrap(Math.atan2(q[0] - P[AR], q[1] - P[AR + 2]) - yaw) : 0; R(1, [P[AR] + Math.sin(yaw + yw) * 0.55, P[AR + 1] - 0.02, P[AR + 2] + Math.cos(yaw + yw) * 0.55], w.point, [0, -1, 0.4]); }
     if (w.phone > 0.02) R(1, [P[HD] - cs * 0.10 + sn * 0.05, P[HD + 1] + 0.02, P[HD + 2] + sn * 0.10 + cs * 0.05], w.phone, [0.3, -1, 0.8]);
+    if (w.temple > 0.02) R(0, [P[HD] + cs * 0.11 + sn * 0.05, P[HD + 1] + 0.07, P[HD + 2] - sn * 0.11 + cs * 0.05], w.temple, [0.4, -1, 0.8]);
     if (w.mouth > 0.02) R(0, [P[HD] + sn * 0.15 + cs * 0.02, P[HD + 1] + 0.01, P[HD + 2] + cs * 0.15 - sn * 0.02], w.mouth, [0, -1, 0.6]);
     if (w.reach > 0.02) { const q = m.reachK ?? 1; R(1, F(mix(0.18, 0.10, q), mix(-0.32, -0.20, q), mix(-0.20, 0.10, q)), w.reach, [-0.2, -0.8, 1]); }        // a hand goes into the coat
     if (w.help > 0.02 && m.helpAt) { const q = m.helpAt; R(0, [q[0] + cs * 0.14, q[1] + 0.12, q[2] - sn * 0.14], w.help, [0, -0.4, 1]); if (!m.gun || w.help > 0.8) R(1, [q[0] - cs * 0.14, q[1] + 0.12, q[2] + sn * 0.14], w.help, [0, -0.4, 1]); }
@@ -126,5 +127,5 @@ export class Person {
     const P = this.P, sn = Math.sin(yaw), cs = Math.cos(yaw), o = this.sf ||= [[0, 0, 0], [0, 0, 0]]; for (let i = 0; i < 2; i++) { const s = i ? -0.13 : 0.13, a = 3 * (i ? J.footR : J.footL), x = P[a], z = P[a + 2], kf = i ? -0.42 : 0.30, k = kneel, sf = i ? 0.62 : 0.50; o[i][0] = mix(mix(x, P[0] + sn * kf + cs * s, k), P[0] + sn * sf + cs * s * 1.5, sit); o[i][1] = P[a + 1] + (i ? 0.03 * k : 0); o[i][2] = mix(mix(z, P[2] + cs * kf - sn * s, k), P[2] + cs * sf - sn * s * 1.5, sit); } return o;
   }
 }
-const NONE = {}, E0 = [0.1, -1, 0.5], WAYS = ['up', 'calm', 'cower', 'point', 'phone', 'mouth', 'reach', 'help', 'pick', 'belly', 'wave', 'radio', 'kneel', 'sit', 'slump', 'ready'], SPEED = { up: 11, reach: 13, cower: 10, kneel: 6, sit: 4, ready: 13, pick: 9, help: 6, mouth: 12 };
+const NONE = {}, E0 = [0.1, -1, 0.5], WAYS = ['up', 'calm', 'cower', 'point', 'phone', 'mouth', 'reach', 'help', 'pick', 'belly', 'temple', 'wave', 'radio', 'kneel', 'sit', 'slump', 'ready'], SPEED = { up: 11, reach: 13, cower: 10, kneel: 6, sit: 4, ready: 13, pick: 9, help: 6, mouth: 12 };
 export { J, NJ };
