@@ -1,7 +1,8 @@
 # shout.py - makes every voice of the guns yard. The free speech model Kokoro-82M (Apache 2.0) reads a line calmly; then its pitch, pace and
 # colour are bent by our own rules into what a man does with his voice across a yard: higher, wider, brighter, the loud vowels held.
 #   node play/voice/gunlines.mjs > lines.json
-#   python shout.py MODELDIR lines.json OUTDIR [only-this-who]      needs: kokoro-onnx, praat-parselmouth, numpy, scipy, ffmpeg (tools only, nothing of them is in the game)
+#   python shout.py MODELDIR lines.json OUTDIR [only-this-who]      ADD=guns/sound: keeps the voices that stand there and reads only the new sentences
+#        needs: kokoro-onnx, praat-parselmouth, numpy, scipy, ffmpeg (tools only, nothing of them is in the game)
 # writes OUTDIR/voice.mp3 (all lines one after the other) and OUTDIR/voice.json (id -> [first byte, bytes, seconds])
 import json, os, re, subprocess, sys, tempfile, zlib
 import numpy as np, parselmouth; from parselmouth.praat import call
@@ -38,7 +39,9 @@ def finish(y, mood):
     m = MOOD[mood]; y = sosfilt(butter(2, [90, 9500], 'band', fs=SR, output='sos'), y); y = y / (np.percentile(np.abs(y), 99.5) + 1e-9); env = np.sqrt(np.convolve(y * y, np.ones(600) / 600, 'same')); y = y / (0.5 - 0.2 * min(1, m['k']) + env) * 0.8; y = np.tanh(y * m['drive']) / np.tanh(m['drive'])
     a = np.where(np.abs(y) > 0.03)[0]; y = y[max(0, a[0] - 240):a[-1] + 1200] if len(a) else y; f = min(len(y) // 4, 700); y[:100] *= np.linspace(0, 1, 100); y[-f:] *= np.linspace(1, 0, f); return y * 0.85 / (np.abs(y).max() + 1e-9)
 if __name__ == '__main__':
-    d, lines, out = sys.argv[1:4]; only = sys.argv[4] if len(sys.argv) > 4 else None; K = Kokoro(os.path.join(d, 'kokoro-v1.0.onnx'), os.path.join(d, 'voices-v1.0.bin')); L = json.load(open(lines)); os.makedirs(out, exist_ok=True); idx = {}; blob = b''; style = {}
+    d, lines, out = sys.argv[1:4]; only = sys.argv[4] if len(sys.argv) > 4 else None; K = Kokoro(os.path.join(d, 'kokoro-v1.0.onnx'), os.path.join(d, 'voices-v1.0.bin')); L = json.load(open(lines)); os.makedirs(out, exist_ok=True); idx = {}; blob = b''; old = os.environ.get('ADD')
+    if old: idx = json.load(open(os.path.join(old, 'voice.json'))); blob = open(os.path.join(old, 'voice.mp3'), 'rb').read(); L = [l for l in L if l['id'] not in idx]; print('new', len(L), flush=True)
+    style = {}
     for w in WHO: style[w] = sum(K.get_voice_style(v) * k for v, k in WHO[w][0])
     with tempfile.TemporaryDirectory() as tmp:
         for i, l in enumerate(L):

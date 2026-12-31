@@ -28,7 +28,7 @@ export class Hands {
       // RT: fires while LT aims, or up to a tenth of a second before it; alone it loads a round
       if (this.hit(g, 7, 0.4)) { if (lt || f.up > 0.4) h.fire = true; else this.rt = this.t; } if (this.rt > 0 && lt && this.t - this.rt <= 0.12) { h.fire = true; this.rt = -9; } if (this.rt > 0 && this.t - this.rt > 0.12) { h.load = true; this.rt = -9; } if (V(7) > 0.4 && !lt) h.loadHeld = true;
       if (this.hit(g, 1)) h.crouch = true; if (this.hit(g, 0)) { h.use = true; this.o.any('padA'); } if (this.hit(g, 11)) h.center = true; if (this.hit(g, 9)) this.o.any('padMenu'); if (this.hit(g, 8)) this.o.any('padView');
-      const D = [12, 15, 13, 14].map(i => this.hit(g, i)); if (lt) { D.forEach((d, i) => { if (d && i < words) h.say = i + 1; }); this.dr = null; } else { if (D[1]) this.dr = this.t; if (this.dr != null) { if (V(15) > 0.5) { if (this.t - this.dr > 0.28) { h.draw = true; this.dr = null; } } else { h.swap = true; this.dr = null; } } }
+      const D = [12, 13, 14, 15].map(i => this.hit(g, i)); D.forEach((d, i) => { if (d && i < words && (lt || i < 3)) h.say = i + 1; }); if (lt) this.dr = null; else { if (D[3]) this.dr = this.t; if (this.dr != null) { if (V(15) > 0.5) { if (this.t - this.dr > 0.28) { h.draw = true; this.dr = null; } } else { h.swap = true; this.dr = null; } } }
     }
     const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } h.f = Math.round(y * 100) / 100; h.r = Math.round(x * 100) / 100; if (h.center) { h.dpitch = -f.vp * 0.9; h.dyaw = Math.atan2(Math.sin(f.yaw - f.vy), Math.cos(f.yaw - f.vy)); } h.dyaw = Math.round(h.dyaw * 1e5) / 1e5; h.dpitch = Math.round(h.dpitch * 1e5) / 1e5; for (const c in o) o[c] = false; return h;
   }

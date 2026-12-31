@@ -24,10 +24,11 @@
     "_why": "sway 1.0 each way steady, x2 moving, x1.5 winded, x3 for a snap shot, settling in 0.4: RULES CS-23 and ROWS. low and braced, tired arm: hand",
     "sway": 1.0, "snap": 3.0, "settle": 0.40, "moving": 2.0, "movingAt": 1.4, "winded": 1.5, "flinch": 1.5, "flinchFor": 1.0, "low": 0.80, "braced": 0.65,
     "holdFree": 7, "holdFull": 14, "tired": 1.6, "walk": 1.25, "pitchUp": 60, "pitchDown": 50,
-    "eyeBack": 0.72, "arm": 0.745, "armTwo": 0.46, "right": 0.33, "eyeUp": 1.60, "eyeUpLow": 1.04, "fov": 36, "fovSteady": 29, "fovFree": 56, "stance": 0.56, "twist": 0.36,
+    "eyeBack": 0.72, "arm": 0.745, "armTwo": 0.42, "right": 0.33, "eyeUp": 1.60, "eyeUpLow": 1.04, "fov": 36, "fovSteady": 29, "fovFree": 56, "stance": 0.56, "twist": 0.36, "stanceTwo": -0.40, "twistTwo": -0.40, "sideTwo": 0.10, "overFor": 0.5, "over": 0.075,
     "leans": [0, 0.18, 0.34, 0.50, 0.64], "rises": [0, 0.25, 0.5, 0.75, 1.0], "leanFor": 0.20
   },
 
+  "body": { "_why": "what a shot and a hit do to a whole body. kick: how far trunk and shoulder go back with the gun (times kick.body); step: the sawn-off costs half a step, m/s at once; lean: a hit throws the trunk, about 15 to 25 degrees; shove: and moves him, m/s, for shoveFor; reel: seconds without aim, and per strength. All by hand, on films", "kick": 0.26, "kickTwist": 0.20, "kickKnee": 0.25, "step": 1.35, "lean": 1.25, "shove": 0.75, "shovePer": 0.40, "shoveFor": 0.16, "reel": 0.35, "reelPer": 0.16, "clutch": 1.6 },
   "wounds": {
     "_why": "RULES CS-31: a hit in the arm makes a man drop what that hand holds, one in the leg stops a runner. Three strengths: 3 full, 2 after one layer, 1 after two; under 1 it does not come through. mortal: a strike this near the middle of chest or head. deep: this near, and he goes down; further out it is a wound in the side and he keeps his feet, once. shot (birdshot): how many of the 40 bundles, times what is left of their push at that range, make which strength; mortalShot: by range, how near its middle passes to the middle of the chest",
     "full": 3, "deepRound": 0.044, "deepShot": 0.5, "mortalRound": 0.052, "headRound": 0.075,
@@ -79,11 +80,11 @@
     "_why": "RULES CS-36 to CS-42: bands of will, near misses, covering fire each 1.5, rush within 1 s of the last counted shot, a flank needs a held man, raise at least 0.4 before a shot. aim: hand, so that all six players of MEASURE come out between 25 and 75",
     "press": 0.60, "hold": 0.35, "down": 0.15, "missNear": 0.25, "missFar": 0.10, "missNearAt": 1.0, "missFarAt": 3.0, "fear": 3.6, "fearMore": 0.6, "fearCap": 10,
     "coverWithin": 7, "dash": 5.2, "up": 0.5, "covering": 1.5, "friend": 1.0, "rush": 1.0, "flankFar": 40, "flankLong": 20, "yieldAt": 8, "again": 0.5, "grudge": 0.6, "hunt": 120,
-    "raise": 0.45, "look": 0.22, "sway": 1.48, "swayMove": 2.0, "lag": 0.22, "settle": 0.9, "between": [0.75, 1.5], "peek": [1.4, 3.2], "hide": [1.2, 3.4], "walk": 1.5, "run": 4.9, "react": [0.28, 0.55]
+    "raise": 0.45, "look": 0.22, "sway": 1.62, "swayMove": 2.0, "lag": 0.22, "settle": 0.9, "between": [0.75, 1.5], "peek": [1.4, 3.2], "hide": [1.2, 3.4], "walk": 1.5, "run": 4.9, "react": [0.28, 0.55]
   },
 
   "street": {
     "_why": "RULES CS-45 and the goal: windows light, people run, freeze, telephone; a constable without a gun comes, stops, keeps people back. times: hand, close to what one waits for with patience",
-    "freeze": [0.5, 1.6], "run": 3.9, "walk": 1.25, "windowFrom": 1.2, "windowTo": 9, "darkShare": 0.25, "phoneAfter": 3.0, "phoneFor": 9, "constable": 24, "constableStop": 27, "keep": 20
+    "freeze": [0.5, 1.6], "run": 3.9, "walk": 1.25, "windowFrom": 1.2, "windowTo": 9, "darkShare": 0.25, "phoneAfter": 3.0, "phoneFor": 9, "constable": 21, "constableStop": 15, "keep": 13
   }
 }

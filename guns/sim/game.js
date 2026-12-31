@@ -3,7 +3,7 @@
 import { N } from './num.js';
 import { rng, hyp, clamp, wrap, D2R } from './util.js';
 import { makeMap, placeName, thingName } from './map.js';
-import { Place } from './geom.js';
+import { Place, frame } from './geom.js';
 import { fire, passes } from './shot.js';
 import { Frank } from './frank.js';
 import { rangeProps, lampProps } from './props.js';
@@ -18,13 +18,19 @@ let MAP = null, PLACE = null, SPOTS = null;
 const START = { range: { x: 27, z: 2.7, yaw: -Math.PI / 2 }, menace: { x: 19.6, z: 18.3, yaw: -2.23 }, fight: [{ x: 21.6, z: 10.9, yaw: 0.10 }, { x: 13.4, z: 14.4, yaw: 0.75 }, { x: 27.6, z: 13.4, yaw: -0.35 }], shot: { x: 24.2, z: 20.4, yaw: 0 } };
 export class Game {
   constructor(o = {}) {
-    this.o = o; this.seed = o.seed ?? 1; this.R = rng(this.seed); this.map = MAP ||= makeMap(); this.place = PLACE ||= new Place(MAP); this.spots = SPOTS ||= makeSpots(MAP, PLACE); this.t = 0; this.n = 0; this.ev = []; this.men = []; this.props = []; this.items = []; this.log = []; this.track = []; this.wait = []; this.over = null; this.done = false; this.siren = null; this.fear = 0; this.scene = o.scene || 'range'; this.said = new Map();
+    this.o = o; this.seed = o.seed ?? 1; this.R = rng(this.seed); this.map = MAP ||= makeMap(); this.place = PLACE ||= new Place(MAP); this.spots = SPOTS ||= makeSpots(MAP, PLACE); this.t = 0; this.n = 0; this.ev = []; this.men = []; this.props = []; this.items = []; this.log = []; this.track = []; this.wait = []; this.over = null; this.done = false; this.siren = null; this.fear = 0; this.scene = o.scene || 'range'; this.said = new Map(); this.cars = []; this.place.dyn();
     for (const l of this.map.lamps) l.out = false; for (const b of this.map.solids) if (b.gone) b.gone = false; for (const w of this.map.windows) { w.on = w.lit; w.broken = false; } const S0 = START[this.scene] || START.range; this.frank = new Frank(this, o.at || (Array.isArray(S0) ? S0[(o.place ?? this.seed) % S0.length] : S0)); this.props.push(...rangeProps(this), ...lampProps(this, this.map)); this.w = { place: this.place, bodies: [this.frank], props: this.props, R: this.R, wet: this.map.wet, floor: this.map.floor }; const S = { fight, menace, shot: street }[this.scene]; this.dir = S ? S(this, o) : null; if (this.scene === 'range') { const G = this.frank.guns; G.revolver.loose = 30; G.sawnoff.loose = 16; } this.w.bodies = [this.frank, ...this.men]; if (this.scene !== 'fight') this.openDoor(null);
   }
   step(h) {
     const dt = 1 / N.clock.hz; this.ev.length = 0; this.t += dt; this.n++; if (h.say && !this.over) this.speak(h.say); this.frank.step(dt, h); for (const m of this.men) m.step(dt); for (const p of this.props) if (!p.gone && (!p.rest || p.kind === 'sack')) p.step(dt); for (const i of this.items) this.fallItem(i, dt);
-    if (this.wait.length) { const w = this.wait; this.wait = []; for (const q of w) if (this.t < q.t) this.wait.push(q); else q.f(); } this.dir?.step(dt, h); if (this.n % 15 === 0) this.track.push([+this.t.toFixed(2), ...[this.frank, ...this.men].flatMap(m => m.gone ? [null, null] : [+m.x.toFixed(1), +m.z.toFixed(1)])]); return this.ev;
+    if (this.wait.length) { const w = this.wait; this.wait = []; for (const q of w) if (this.t < q.t) this.wait.push(q); else q.f(); } for (const c of this.cars) this.roll(c, dt); this.dir?.step(dt, h); if (this.n % 15 === 0) this.track.push([+this.t.toFixed(2), ...[this.frank, ...this.men].flatMap(m => m.gone ? [null, null] : [+m.x.toFixed(1), +m.z.toFixed(1)])]); return this.ev;
   }
+  /** a motor in the street: { kind, x, z, yaw, v, to (speed it wants), acc, stopX } */
+  roll(c, dt) {
+    if (c.gone) return; if (c.stopX != null && c.v > 0) { const l = (c.stopX - c.x) * Math.sin(c.yaw); c.v = Math.min(c.v, Math.sqrt(Math.max(0, 2 * 4.6 * l))); if (l < 0.06) { c.v = 0; c.stopX = null; c.there = this.t; this.stands(c); } } else if (c.to != null) c.v = Math.min(c.to, c.v + (c.acc || 3) * dt);
+    c.x += Math.sin(c.yaw) * c.v * dt; c.z += Math.cos(c.yaw) * c.v * dt; if (Math.abs(c.x - 19) > 90) c.gone = true;
+  }
+  stands(c) { const g = frame(c.x, c.z, c.yaw), b = (y0, y1, z0, z1, q) => ({ kind: 'motor', cls: 'car_body', name: 'the motor', g, x0: -0.83, x1: 0.83, z0, z1, y0, y1, ...q }); this.place.dyn([b(0.3, 0.92, -2.15, 2.15, {}), b(0.92, 1.36, -1.25, 0.7, { see: false })]); }
   /** the door at the end of the quay. In the fight it is locked until one of the two comes through it */
   openDoor(who) { const d = this.place.door; if (!d || d.gone) return; d.gone = true; this.doorAt = this.t; if (who) { this.say2('noise', { what: 'door', x: 45.2, z: 1.5, gain: 1, reach: 45 }); this.note('door', { who }); } }
   later(t, f) { this.wait.push({ t: this.t + t, f }); }

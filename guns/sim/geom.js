@@ -13,6 +13,13 @@ export class Place {
     this.net = Array.from({ length: this.nx * this.nz }, () => []); for (const b of this.all) if (b.walk !== false) { const e = b.box; for (let i = this.ix(e[0] - 0.8); i <= this.ix(e[1] + 0.8); i++) for (let k = this.iz(e[2] - 0.8); k <= this.iz(e[3] + 0.8); k++) this.net[i + k * this.nx].push(b); }
     this.sight = this.all.filter(b => b.see !== false); this.stop = this.all.filter(b => b.shot !== false); this.door = this.all.find(b => b.leaf); if (this.door) this.door.gone = true; this.grid = new Grid(this); if (this.door) this.door.gone = false;
   }
+  /** things that stand here only for this try, a motor in the street: walked round and shot at like the rest, but unknown to the ways on foot */
+  dyn(L = []) {
+    const o = this.base ||= { sight: this.sight, stop: this.stop }; for (const b of this.dynL || []) for (const n of this.net) { const i = n.indexOf(b); if (i >= 0) n.splice(i, 1); } this.dynL = L;
+    for (const b of L) { this.bounds(b); const e = b.box; for (let i = this.ix(e[0] - 0.8); i <= this.ix(e[1] + 0.8); i++) for (let k = this.iz(e[2] - 0.8); k <= this.iz(e[3] + 0.8); k++) this.net[i + k * this.nx].push(b); } this.sight = L.length ? [...o.sight, ...L.filter(b => b.see !== false)] : o.sight; this.stop = L.length ? [...o.stop, ...L] : o.stop;
+  }
+  /** what the eye behind Frank's shoulder may not go through: walls, and the inside of a car */
+  get solid() { return this.solidL?.of === this.sight ? this.solidL : Object.assign(this.solidL = [...this.sight, ...this.all.filter(b => b.kind === 'hull')], { of: this.sight }); }
   bounds(b) { if (!b.g) { b.box = [b.x0, b.x1, b.z0, b.z1]; return; } const P = [[b.x0, b.z0], [b.x1, b.z0], [b.x0, b.z1], [b.x1, b.z1]].map(([x, z]) => toWorld(b.g, x, z)); b.box = [Math.min(...P.map(p => p[0])), Math.max(...P.map(p => p[0])), Math.min(...P.map(p => p[1])), Math.max(...P.map(p => p[1]))]; }
   ix(x) { return clamp(Math.floor((x - this.W.x0) / this.cs) + 1, 0, this.nx - 1); }
   iz(z) { return clamp(Math.floor((z - this.W.z0) / this.cs) + 1, 0, this.nz - 1); }
