@@ -13,6 +13,7 @@ const $ = i => document.getElementById(i), Q = new URLSearchParams(location.sear
 const keep = (() => { try { return JSON.parse(localStorage.getItem('guns') || '{}'); } catch { return {}; } })(), put = () => { try { localStorage.setItem('guns', JSON.stringify(keep)); } catch { } };
 const sound = DRIVE && !Q.has('sound') ? null : new Sound({ base: 'guns/', softer: keep.softer }); const show = new Show($('c'), { keep: DRIVE, aa: !DRIVE || Q.has('aa'), plain: Q.has('plain') }), fine = { k: 1, t: 0, n: 0, s: 0 }, size = () => show.size(innerWidth, innerHeight, DRIVE ? +(Q.get('ratio') || 1) : Math.max(0.5, Math.min(devicePixelRatio, 1.5) * fine.k)); addEventListener('resize', size); size(); show.softer(keep.flash);
 const FOUR = [['range', 'The range', 'Tins, crockery, boards and a sack, 3 to 25 metres off'], ['menace', 'A man at gunpoint', 'He gives up, runs, or reaches for his own. He remembers'], ['fight', 'The fight', 'Two armed men have come to fetch you'], ['shot', 'The one shot', 'Fire once in the yard. The street hears it']];
+if (DRIVE) document.documentElement.classList.add('drive');
 const run = { scene: 'range', seed: +(Q.get('seed') || 0) || 1 + Math.floor(Math.random() * 1e6), n: 0, paused: false, listed: true, t: 0, past: {}, end: 0, shot: false };
 let game = null, hands = null; const calls = [];
 
@@ -61,5 +62,5 @@ function pace(dt) { if (document.hidden || dt > 0.09) return; fine.t += dt; fine
 hands = new Hands({ canvas: $('c'), any, asleep: () => run.paused }); hands.speed = keep.speed || 1; show.still = keep.still;
 begin({ seed: run.seed, scene: DRIVE ? Q.get('scene') || 'range' : 'range' }); run.past.range = { n: 1 };
 if (!DRIVE) { list(true); tell(); const go = () => { $('wait')?.remove(); try { window.focus(); $('c').focus({ preventScroll: true }); } catch { } requestAnimationFrame(frame); }; Promise.race([show.ready(), new Promise(r => setTimeout(r, 12000))]).then(go, go); } else $('wait')?.remove();
-window.yard = { J, show, begin, start, step, run, hands, calls, T, draw: () => { if (Q.has('calls')) write(1 / 30); show.draw(); }, write, after, story, drawPlan, sound, get game() { return game; } };
+window.yard = { J, show, begin, start, step, run, hands, calls, T, draw: () => { if (Q.has('calls')) write(0); show.draw(); }, write, after, story, drawPlan, sound, get game() { return game; } };
 void N;

@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { N } from '../sim/num.js';
 import { D2R, clamp, mix, smooth, ease } from '../sim/util.js';
 import { plainYard } from './plain.js';
+import { dressYard } from './dress.js';
 import { GunMesh } from './gunmesh.js';
 import { Man } from './clothes.js';
 import { Fx } from './fx.js';
@@ -16,10 +17,10 @@ export class Show {
   }
   size(w, h, ratio = 1) { this.R.setPixelRatio(ratio); this.R.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }
   begin(game) {
-    this.game = game; if (!this.sc) this.build(game.map); for (const f of this.figs.values()) { this.sc.remove(f.man.root); if (f.bag) this.sc.remove(f.bag); for (const k in f.guns) this.sc.remove(f.guns[k].root); } this.figs.clear(); for (const p of this.pm || []) this.sc.remove(p.root); for (const m of this.im?.values() || []) this.sc.remove(m.root); this.im = new Map(); this.pm = game.props.map(p => { const m = new PropMesh(p); this.sc.add(m.root); return m; }); this.t = 0; this.fx.clear();
+    this.game = game; if (!this.sc) this.build(game.map); for (const f of this.figs.values()) { this.sc.remove(f.man.root); if (f.bag) this.sc.remove(f.bag); for (const k in f.guns) this.sc.remove(f.guns[k].root); } this.figs.clear(); for (const p of this.pm || []) this.sc.remove(p.root); for (const m of this.im?.values() || []) this.sc.remove(m.root); this.im = new Map(); this.pm = game.props.map(p => { const m = new PropMesh(p); this.sc.add(m.root); return m; }); this.t = 0; this.fx.clear(); this.yard?.begin();
   }
   build(map) {
-    const sc = this.sc = new THREE.Scene(); sc.background = new THREE.Color(0x5b6884); sc.fog = new THREE.FogExp2(0x5b6884, 0.008); sc.add(new THREE.HemisphereLight(0xb9c8e8, 0x5a5044, 2.0)); const sun = this.sun = new THREE.DirectionalLight(0xffb27a, 2.2); sun.position.set(-30, 16, -14); sun.target.position.set(18, 0, 13); sun.castShadow = true; Object.assign(sun.shadow.camera, { left: -34, right: 34, top: 26, bottom: -26, near: 1, far: 90 }); sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sc.add(sun, sun.target); sc.add(plainYard(map)); this.fx = new Fx(sc); this.fx.soft = this.soft ? 0.35 : 1;
+    const sc = this.sc = new THREE.Scene(); if (this.o.plain) { sc.background = new THREE.Color(0x5b6884); sc.fog = new THREE.FogExp2(0x5b6884, 0.008); sc.add(new THREE.HemisphereLight(0xb9c8e8, 0x5a5044, 2.0)); const sun = new THREE.DirectionalLight(0xffb27a, 2.2); sun.position.set(-30, 16, -14); sun.target.position.set(18, 0, 13); sun.castShadow = true; Object.assign(sun.shadow.camera, { left: -34, right: 34, top: 26, bottom: -26, near: 1, far: 90 }); sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sc.add(sun, sun.target); sc.add(plainYard(map)); } else this.yard = dressYard(sc, map, this.R, this.o); this.fx = new Fx(sc); this.fx.soft = this.soft ? 0.35 : 1;
   }
   fig(who) { let f = this.figs.get(who); if (!f) { f = { man: new Man(who.look || who.body.kind, who.body.b, this.o.cheap ? 0.02 : 0.0135), guns: {} }; this.sc.add(f.man.root); this.figs.set(who, f); } return f; }
   people(dt) {
@@ -35,7 +36,7 @@ export class Show {
   events(ev) { for (const e of ev) { if (e.kind === 'shot' && e.who === this.game.frank && !this.still) { const K = N[e.gun].kick; this.shake.v += 0.5 * K.body; this.shake.rv += (Math.random() - 0.5) * 0.5 * K.body; } this.fx?.event(e, this); } }
   /** the quay door, on its hinges */
   door(dt) { let d = this.leaf; if (!d) { d = this.leaf = new THREE.Group(); const m = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.08, 1.18), new THREE.MeshStandardMaterial({ color: 0x3e5a4c, roughness: 0.6, metalness: 0.3 })); m.position.set(0, 1.04, -0.59); m.castShadow = m.receiveShadow = true; d.add(m); d.position.set(45.31, 0, 2.09); } if (d.parent !== this.sc) this.sc.add(d); const on = this.game.place.door.gone; this.dk = ease(this.dk ?? (on ? 1 : 0), on ? 1 : 0, dt, 7); d.rotation.y = 1.85 * this.dk; }
-  frame(dt) { if (!this.game) return; this.t += dt; this.door(dt); this.people(dt); this.lying(); for (const p of this.pm) p.set(); this.camera(dt); this.fx?.step(dt, this); }
+  frame(dt) { if (!this.game) return; this.t += dt; this.door(dt); this.people(dt); this.lying(); for (const p of this.pm) p.set(); this.camera(dt); this.yard?.tick(dt, this); this.fx?.step(dt, this); }
   draw() { this.R.render(this.sc, this.cam); }
   ready() { return this.R.compileAsync(this.sc, this.cam); }
   softer(on) { this.soft = on; if (this.fx) this.fx.soft = on ? 0.35 : 1; }

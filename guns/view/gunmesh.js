@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { Heap } from '../../yard/view/heap.js';
 import { N } from '../sim/num.js';
 
-let MAT = null; const mats = () => MAT ||= { steel: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.42, metalness: 0.72, envMapIntensity: 1.1 }), wood: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6 }), paint: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, emissive: 0xffffff, emissiveIntensity: 0.42 }), brass: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.35, metalness: 0.8 }), hole: new THREE.MeshBasicMaterial({ color: 0x050505 }) };
+let MAT = null; const mats = () => MAT ||= { steel: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.36, metalness: 0.62, envMapIntensity: 2.6 }), wood: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6 }), paint: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, emissive: 0xffffff, emissiveIntensity: 0.42 }), brass: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.35, metalness: 0.8 }), hole: new THREE.MeshBasicMaterial({ color: 0x050505 }) };
 const group = f => { const h = new Heap(); f(h); const g = new THREE.Group(); for (const o of h.meshes(n => mats()[n])) { o.castShadow = true; g.add(o); } return g; };
 const S = 0x3c3e42, S2 = 0x2b2c30, S3 = 0x55575b, W = 0x5a3a22;
 
