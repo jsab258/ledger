@@ -1,6 +1,6 @@
 # The ten players of round three
 
-Each of them was told nothing, sat down in the middle of an ordinary life (one that the town had lived by itself up to that morning), played three days by hand with nothing but the page that Frank sees, and said after every day whether to go on or to stop, and why. Two each in weeks two, three, four, five to six, and seven. What a player calls a consequence was looked up in the record of that life.
+Each of them was told nothing, sat down in the middle of an ordinary life (one that the town had lived by itself up to that morning), played three days by hand with nothing but the page that Frank sees, and said after every day whether to go on or to stop, and why. Two each in weeks two, three, four, five to six, and seven. Players eleven and after sat down on working days only, to see whether the free hours are still the dullest. What a player calls a consequence was looked up in the record of that life.
 
 | player | life | days | went on after | unclear answers | a choice that counted, and is it true |
 |---|---|---|---|---|---|
@@ -14,6 +14,7 @@ Each of them was told nothing, sat down in the middle of an ordinary life (one t
 | 8 | 4108 | 37 to 39 | all three | 3 of 83 | three named, all three in the record |
 | 9 | 4109 | 43 to 45 | all three | 4 of 113 | three named, all three in the record |
 | 10 | 4110 | 47 to 49 | all three | 2 of 94 | three named, all three in the record |
+| 11 | 4116 | 17 to 19 (working days, for the free hours) | all three | 2 of 97 | six named, all six in the record |
 
 ## Player 1 (week two, Monday 22 to Wednesday 24 October)
 
@@ -227,3 +228,25 @@ The game that was begun on the other machine is lost; this is a fresh player in 
 - "Her" in the scene with car two stands again as the card has it (this was my own slip after player nine); who speaks from the car is a riddle of the card itself, and goes to the owner.
 - Found by the checks: whoever sold stolen goods for somebody else passed on more than he knew; now he passes on what he knows.
 - Left open, and named in STAND.md: the men of a firm that has fallen ask for work, and nothing on the page answers them.
+
+## Player eleven (life 4116, Wednesday 31 October to Friday 2 November: working days, for the free hours)
+
+- **Went on** after all three days. After Wednesday "a clear yes" (the operation of Terry's sister, what Kevin did with the solicitor's man, whether the wirelesses get away before Rodney comes). After Thursday "a weaker yes" ("several talks that day had ended without telling me anything"). After Friday "yes, mostly for Stathers this morning and for standing in Wayne's shop on Monday when Dougie Saltmarsh comes, both of which I brought on myself, though I would be glad of fewer lists and of being told what people actually said". A fourth day: yes.
+- **Unclear, 2 of about 97:** a friend says aloud that Frank sold somebody, and the page does not say whether it is true; whether he has to be there when the fine is paid at noon. Half clear: a promise for the North Road without knowing whether Harrison's lies on it; money for "the damage", though he only "meant to" break in; who owes whom in "three weeks' wages"; £110 of wages on Friday, first shown on Thursday.
+- **Dullest: Thursday 10:03 to 16:54, the free hours of the one day of the three on which nobody had a trouble.** Rodney only repeats his sentence, Clive pays with news and the page does not say what, the call to Rodney is no more than "glad that he has rung", and three favours with nothing at stake (a dog, a purse, a lease). Bright spots: the name board of the old boat, the ship with the bad pumps. So the free hours were still dull, but only on the day in between.
+- **Best:** Friday 18:31 to 19:52: Rodney in the front seat, the chapel, Wayne asking what the others do. "Something could be lost each time."
+- **Counted:** he warned Wayne instead of breaking in at his place (Wednesday 10:43), and asked for his driving instead of money (Thursday 18:00): £15 on Friday, Rodney's empty night, and Wayne asking him for help (Friday 19:49); June's dog, put out over the radio (Thursday 11:09), was home again on Friday 19:10; Ron, sent in his place, had held Herbert's lamp (Saturday 01:31). All of it is in the record. Elsewhere often not: he told Sheila the truth about the robbery, and she said nothing to it; Ron was to watch the solicitor's people and never reported.
+- **Made no sense or came too often:** he had promised to be at the dock gate at 05:40, a wreck lay across the yard, and the game broke his word for him without saying so; Eddie had his crate back on Wednesday at 18:51, and on Thursday at 08:44 he wanted £98 for it; one man "does not open to him any more" and is "civil to him" on the same page; the detective sits at the office and on the next page in the back of the cab; a driver who is let off likes him less for it; the list of the free time about thirty times, with the same two ways to drive; about ten small favours of one shape, "the kind answer nearly always number 1, with nothing to fear"; three people in three days saying that nobody asks about his deeds any more; sending Ron, always the obvious answer when two want the same hour.
+- **Remembers:** Terry with his list of what he must not say to his sister, and then saying all of it; somebody clapping with gloves on in the chapel; "that man stands before him now"; Wayne asking what it costs.
+
+**Mended after player 11.**
+
+- **The day after a trouble has something of its own now.** Whoever gave way yesterday comes in the morning with what has become of it, and what he comes with follows from how it ended (`data/day.json`, rows `dy.next.*`, `rules/day.js`): whoever was threatened asks by daylight whether it was meant; whoever has his word would rather have the money; whoever was paid and is greedy has done the sum again; whoever was named knows who said it; whoever was told a story has asked at the landing; whoever's hand was forged has seen the line; whoever sat in a cell for him is out again; whoever was sent away stands there with what he lost. Fourteen such scenes, three to six of them in a life, each with three or four answers that lie apart, and none before half past nine or on a Sunday.
+- Small favours come singly: one by day and one in the evening, and first those whose answers lie apart. Somebody with nothing to say does not stand in the list any more, neither to be visited nor to be rung.
+- The answers of a scene stand in changing order, so that the kind one is not always the first.
+- Whoever has his word waits an hour for him, and the page says that he is waiting, since when, and whether he can still be reached.
+- What was brought back is not asked for a second time; but if the owner hears who had taken it, he comes with that.
+- What is not meant for the air (a watcher's report) reaches him from a call box after two hours. Ron's report had lain at the office for twenty hours, because he had not been there.
+- Whoever hears the truth from him answers, one way or another. "It is not worth much" is now "Frank knows it already". Behind what is said of him the page says whether it is true.
+- The detective does not ask at the office and in the cab on the same day. A driver who is let off is glad of it.
+- The men of a firm that has fallen ask for work, and can be taken on, asked what they know, or sent away (left open after player ten).

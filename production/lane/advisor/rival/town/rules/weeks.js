@@ -15,6 +15,8 @@ import * as Dd from './deeds.js';
 import * as B from './big.js';
 import * as V from './ways.js';
 import * as Th from './threads.js';
+import * as Cr from './crew.js';
+import * as Life from './life.js';
 import { on } from './on.js';
 const me0 = (D) => D.roles.me, tem = (D, p) => D.people[p].temper, weekOf = (m) => Math.floor(m / DAY / 7), r100 = (x) => Math.round(x / 100) * 100;
 export function start(W, D) { if (!on(W, 'weeks')) return; W.weeks = { jobs: {}, rows: [], tries: {}, closed: {}, favour: {} }; for (let w = 0; w < 7; w++) plan(W, (w * 7 + 5) * DAY + D.weeks.n.end, 'weeks.end', { key: String(w), w, n: 0 }); }
@@ -83,6 +85,8 @@ export const RUN = {
   'weeks.lock': (W, D, a) => { const j = B.byId(W, a.id), o = B.owner(D, j.at), w = alive(W, o) && where(W, D, o); if (!w || w.kept) return; if (!w.at || asleep(W, D, o)) { if ((a.n ?? 0) < 8) plan(W, W.now + 40, 'weeks.lock', { ...a, n: (a.n ?? 0) + 1 }); return; } const e = note(W, { r: 'weeks.lock', k: 'saw.the.lock', who: o, to: me0(D), at: w.at, n: { place: j.at, what: j.what, phone: 'rings' }, b: [a.e, j.endE], v: 0 }); like(W, o, 0.05, e); W.wordTo?.(W, D, { e, p: o, quiet: true }); use(W, 'weeks.lock'); },
   // whoever brought him the job goes there in one of the nights and finds nothing; he has talked to one man about it
   'weeks.goesby': (W, D, a) => { const j = B.byId(W, a.id), p = j?.tip; if (!p || !alive(W, p) || B.held(W, D, p) || refuses(W, p) || W.now > j.until || W.log.some((e) => e.k === 'job.across' && e.to === p && e.m >= j.m)) return; const arr = send(W, D, p, j.at, W.now + 25, 12, 'comes for it', 90); if (arr == null) { if (a.n < 3) plan(W, W.now + DAY, 'weeks.goesby', { ...a, n: a.n + 1 }); return; } plan(W, arr + 3, 'weeks.empty', { key: j.id, id: j.id }); },
+  // the men of a firm that has fallen: whoever has asked for work comes for the answer
+  'weeks.work': (W, D, a) => { const p = a.p; if (!alive(W, p) || W.crew.men[p] || B.held(W, D, p)) return; if (!Th.canCome(W, D, p) || refuses(W, p)) { if (a.n < 6) plan(W, W.now + 0.4 * DAY, 'weeks.work', { ...a, key: p, n: a.n + 1 }); return; } const t = Th.opens(W, D, Th.rowOf(D, 'wk.work'), { p, q: a.q }, true, { f: {}, stays: true }); t.prev = a.e; t.k = 0; Th.goes(W, D, t, '1'); use(W, 'weeks.work'); },
   'weeks.empty': (W, D, a) => { const j = B.byId(W, a.id), p = j.tip; if (!alive(W, p) || where(W, D, p).at !== j.at) return; const e = note(W, { r: 'weeks.empty', k: 'finds.nothing', who: p, at: j.at, n: { place: j.at, what: j.what }, b: [j.endE, j.e], c: ['p:' + me0(D)], v: 0 }), row = Th.rowOf(D, 'wk.empty'), S = (W.weeks.said ??= {}); B.saysNo(W, p, 14); const t = Th.opens(W, D, row, { p, q: B.owner(D, j.at), deed: null }, true, { f: { place: j.at, what: j.what, named: j.named || undefined }, stays: true, v: (S['wk.empty'] ?? 0) % row.vars.length }); S['wk.empty'] = (S['wk.empty'] ?? 0) + 1; t.prev = e; t.k = 0; Th.goes(W, D, t, '1'); use(W, 'weeks.empty'); },
   'weeks.comes': (W, D, a) => { if (!openDue(W, a.due)) return; const p = a.p, me = me0(D), b = [W.dues[a.due].from], X = W.weeks; if (where(W, D, p).at !== a.at || B.held(W, D, p)) { note(W, { r: 'big.lapse', k: 'lapses', who: alive(W, p) ? p : null, to: null, n: { why: 'did not get there', of: p }, settles: a.due, b, v: 0 }); X.next = W.now + 300; return; }
     const ok = W.me.where.at === a.at && W.me.where.act !== 'asleep' && !Me.held(W); if (ok && !B.job(W)) { holdUp(W, D, p, W.now + 15, 'talks with him'); tells(W, D, a.w, p, a.x, b, a.due); return; } const e = note(W, { r: 'big.vain', k: 'waited.for.him', who: p, to: me, at: a.at, n: { place: a.at, held: Me.held(W) || undefined }, settles: a.due, b, v: 1 }); if (W.me.keeps[a.due] !== undefined) { like(W, p, -0.05, e); B.saysNo(W, p, 5); } X.next = W.now + 0.4 * DAY; use(W, 'weeks.vain'); },
@@ -123,6 +127,9 @@ const DOES = {
   quiet: (W, D, t, e) => { const d = t.deed ?? t.f?.about; if (d && M.has(W, t.p, d)) M.hush(W, t.p, d, e); use(W, 'weeks.quiet'); },
   // a voice on the telephone: whoever was robbed has a name now
   owner: (W, D, t, e) => { const o = B.owner(D, t.f.place), d = t.deed; if (!d || !D.people[o] || !alive(W, o) || M.has(W, o, d)?.who === 4) return; M.learn(W, D, o, { d, how: 'told', from: me0(D), at: null, sure: 0.8, who: 4, e }); use(W, 'weeks.owner'); },
+  // whoever has nobody to work for any more gets his answer
+  hires: (W, D, t, e) => { if (!W.crew.men[t.p]) Cr.hire(W, D, t.p, 'need', e); use(W, 'weeks.hires'); },
+  says: (W, D, t, e) => { Life.tells(W, D, t.p, e, where(W, D, t.p).at); use(W, 'weeks.says'); },
   favour: (W, D, t) => { W.weeks.favour[t.p] = W.now; use(W, 'weeks.favour'); },
   owns: (W, D, t, e) => { if (t.deed && !M.has(W, t.p, t.deed)) M.learn(W, D, t.p, { d: t.deed, how: 'told', from: me0(D), at: where(W, D, t.p).at === W.me.where.at ? W.me.where.at : null, sure: 1, who: 4, e }); use(W, 'weeks.owns'); },
   names: (W, D, t, e) => { const d = t.deed, h = d && M.has(W, me0(D), d); if (!d || M.has(W, t.p, d)?.who === 4) return; if (!(h?.who >= 4)) M.learn(W, D, me0(D), { d, how: 'told', from: 'street', at: null, sure: 0.7, who: 4, e }); M.learn(W, D, t.p, { d, how: 'told', from: me0(D), at: where(W, D, t.p).at === W.me.where.at ? W.me.where.at : null, sure: h?.sure ?? 0.7, who: 4, e }); use(W, 'weeks.names'); },
