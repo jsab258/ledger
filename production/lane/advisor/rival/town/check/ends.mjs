@@ -1,0 +1,4 @@
+// endings, shuffled and unmarked, and the key apart, for a reader who is told nothing: node check/ends.mjs <first seed> <seeds> <out.txt> <key.txt>
+import fs from 'node:fs'; const { loadTown } = await import('../load.mjs'), { live } = await import('../run.mjs'), { before } = await import('../tell.mjs'), { rnd } = await import('../rules/time.js');
+const D = loadTown(), a = Number(process.argv[2]), n = Number(process.argv[3]), l = []; for (let s = a; s < a + n; s++) for (const y of ['honest', 'careful', 'brute']) { const W = live(D, s, y); l.push([s, y, before(W, D, true)]); }
+l.sort((p, q) => rnd(`mix|${p[0]}|${p[1]}`) - rnd(`mix|${q[0]}|${q[1]}`)); fs.writeFileSync(process.argv[4], l.map((r, i) => `ENDING ${i + 1}\n${r[2].trim()}\n`).join('\n')); fs.writeFileSync(process.argv[5], l.map((r, i) => `${i + 1} ${r[1]} ${r[0]}`).join('\n') + '\n'); console.log(l.length, 'endings', fs.statSync(process.argv[4]).size, 'bytes');

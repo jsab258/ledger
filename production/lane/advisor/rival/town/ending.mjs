@@ -2,6 +2,8 @@
 // and the count of the last evening (rules/moods.js); how he was played is nowhere written down, and is not said.
 import { dayOf } from './rules/time.js';
 import { gbp } from './rules/purse.js';
+import { DAY } from './rules/time.js';
+import { remembered } from './rules/book.js';
 export function ending(W, D, t, { hanging, cap, list, num, more }) {
   const E = W.end2, S = W.street2, C = D.moods, X = D.tell.before, me = D.roles.me, out = [], date = (m) => t.date(dayOf(m)); t.at(W.now);
   // money, and where it came from
@@ -17,6 +19,8 @@ export function ending(W, D, t, { hanging, cap, list, num, more }) {
   // the one who stood by him, those whose story he saw through, and those who waited
   const N = W.near; if (N?.p) out.push(t.fill({ m: W.now, who: N.p, to: null, n: {} }, N.lost ? `{who} stood by him from the first week, and does not come any more, since ${date(N.lost.m)}: ${D.near.words.lost[N.lost.how]}.` : '{who} stood by him from the first week, and stands by him still.'));
   const T = Object.values(W.threads?.list ?? {}).filter((q) => q.p && !W.dead[q.p]), done = [...new Set(T.filter((q) => q.end && q.asked >= 3 && !(q.vain >= 2) && !q.f.absent && q.row !== D.threads.cabs.id && W.regard[q.p] >= 0.3).map((q) => q.p))].slice(0, 4), vain = [...new Set(T.filter((q) => q.vain >= 2 || q.f.absent).map((q) => q.p))].filter((p) => !done.includes(p)).slice(0, 3); if (done.length) out.push(`${cap(list(done.map(t.nm)))} came to him with something, and he saw it through.`); if (vain.length) out.push(`${cap(list(vain.map(t.nm)))} waited for him in vain.`);
+  // what he did, by its name: the heaviest of it, and what the town makes of it
+  if (W.book) { t.at(W.now + 9 * DAY); for (const [k, l] of remembered(W, D, once)) out.push(D.book.end[k].replace('{l}', l.map((id) => t.item(id)).filter(Boolean).join('; '))); t.at(W.now); }
   // the law
   const H = W.court?.heard ?? [], open = Object.values(W.dues).some((d) => d.what === 'court' && d.who === me && !d.by), stage = Math.max(W.law.stage, open ? 1 : 0), off = W.court?.ban > W.now ? ` He may not drive until ${date(W.court.ban)}.` : ''; out.push(`${H.length && !stage ? C.words.sheet.filed : C.words.sheet[stage] ?? C.words.sheet[3]}${H.length ? ` He has stood before the bench ${H.length === 1 ? 'once' : H.length === 2 ? 'twice' : num(H.length) + ' times'}${E.cells >= 1 ? `, and has been ${E.cells === 1 ? 'a day' : num(E.cells) + ' days'} behind a locked door` : ''}.` : ' He has not stood before a court.'}${off}`);
   const o = hanging(W, D, t, W.now); if (o.length) out.push(`${X.beyond}: ${o.slice(0, 4).join('; ')}.`); out.push(C.words.picture[E.kind]); return `\n${X.over}\n` + out.map((s) => '  ' + s.replace(/ +/g, ' ').trim()).join('\n');

@@ -179,7 +179,7 @@ function early(W, D, P, e) { const at = P.at - rowOf(D, 'trap').early; P.early =
 export const ANSWER = {
   // the head of a firm in the back of his cab
   ridehead: (W, D, ask, o, b) => {
-    const k = ask.a.k, p = ask.who, h = o.id, P = W.foe.plan?.head === p ? W.foe.plan : null, asks = h === 'ask what is wanted of him', open = !!P && !rowOf(D, P.id).hidden, week = W.firm.weeks.at(-1)?.in, r = h === 'say less' ? C.lie(W, D, p, { key: `rides|${ask.a.e}`, sure: 0.35, fit: 0.1 }) : null, ok = r ? r.ok : asks ? open : undefined;
+    const k = ask.a.k, p = ask.who, h = o.id, P = W.foe.plan?.head === p ? W.foe.plan : null, asks = h === 'ask what is wanted of him', open = !!P && !rowOf(D, P.id).hidden, wk = W.firm.weeks.at(-1), week = W.why && wk ? Math.max(0, wk.by.wheel + wk.by.cars) || undefined /* what the cars took, and not what the bank lent */ : wk?.in, r = h === 'say less' ? C.lie(W, D, p, { key: `rides|${ask.a.e}`, sure: 0.35, fit: 0.1 }) : null, ok = r ? r.ok : asks ? open : undefined;
     const e = note(W, { r: 'foe.rides', k: 'head.rides', who: me0(D), to: p, at: ask.at, n: { ...(asks && open ? facts(P) : {}), firm: k, how: h, ok, p: r?.p, dest: ask.a.to, sum: week, less: week && Math.round(week * 0.006) * 100 }, b: [ask.a.e, b, asks && P ? P.e : null], v: 2 }); use(W, 'foe.rides');
     W.foe.rode[k] = W.now; if (h === 'say what they take') { like(W, p, 0.05, e); W.foe.heard[k] = 1.15; } if (r) { like(W, p, r.ok ? 0.01 : -0.06, e); W.foe.heard[k] = r.ok ? 0.75 : 1; } if (asks && open) { W.foe.met[p] = W.now; P.known.push(-1); learns(W, D, P, null, e); } Me.steps(W, [{ run: 'fares.paid', a: ask.a }]);
   },
