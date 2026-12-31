@@ -917,3 +917,13 @@ Blueprint: 5.1.1, in lane-2026-11, production/lane/blueprint.
 4. The clothes also lie on the grey figure as shapes: words that go far from them (a long coat over a short skirt) come out half and half. Say so on the page, or let him free the clothes more by one slider.
 5. He likes it plain: no terms of the trade on the surface, everything else under "More". His own window is 21:00 to 23:00, but he may press the button whenever he likes.
 Blueprint: 5.1.1, in lane-2026-11, production/lane/blueprint.
+
+## cast1 (job 79, 31 December, 08:10)
+
+1. The owner, 30 December, 23:10: pictures first, he approves, then we build ("yes lets do it that way"); 31 December, 08:07: Mandy's eight pictures "ok", so the way holds. He laughed at "the picture AI tends to make people too pretty": he sees it.
+2. Faces that are FROZEN by his word and stay: Ron P2, Sheila S4 with its hair, Darren S6, Frank L1 (KNOWN.md). Pictures: production/casting/ron-kirby, sheila-dunn, darren-milner (front.jpg, profile.jpg, full.jpg); Frank: tom-nowak/SHEET.md and CLOSEST-2026-10-08.md say where; "Tom" may never be seen or heard. Ada and Danny: hair and clothes by their sheets are approved, their faces were made by job people (..\people).
+3. No face yet: Haigh (45), Peart, Jason (20): production/lane/blueprint/data/people. Pauline Kitching (44, short brown hair going grey, V-neck jumper) and Brenda Laverack (50, blonde-grey perm under a scarf, stout, red hands): regulars/REGULARS.md.
+4. The town's looks in numbers (CASTING.md, census of 1991): half of those over 55 without own teeth, one in seven very heavy, three in ten smoke, people slightly shorter than now and older for their age; perms and sets on older women, moustaches on many middle-aged men, big glasses.
+5. Learned by faces2, rita2, mandy2: small faces become the model's own standard face, so heads large; over .38 it changes a known face, at .25 it smooths lines; 896 x 1152 and ComfyUI's own encoder hang the card.
+6. Later his picture page (..\studio1) gets a folder for each person: keep heads, mattes and measures in that shape where it costs nothing (studio1\NOTES.md).
+Blueprint: 5.1.1, in lane-2026-11, production/lane/blueprint.

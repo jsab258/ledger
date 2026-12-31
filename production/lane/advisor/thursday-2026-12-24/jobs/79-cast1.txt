@@ -1,0 +1,19 @@
+model: claude-opus-5-6
+effort: high
+not before: 2026-12-31 23:00
+
+/goal Faces of the eleven people the player meets in the evening, as photographs, for the owner to choose from before anybody is built. Met only when (1) out\ holds, each at least 1024 x 1344, front and three quarters: for Haigh, Peart, Jason, Pauline and Brenda four different faces each; for Frank, Sheila, Ron, Darren, Ada and Danny their OWN approved face, painted as a photograph and still plainly them; (2) SHEET.jpg shows for each the row of choices with name and age under it, and TOWN.jpg all eleven beside one another in one light, true to height, head and shoulders; (3) two fresh helpers, told only "October 1990, a port town in the north of England", lay TOWN.jpg beside at least twelve photographs of ordinary people of that time and place and find nobody who looks like an actor, a model or a man of today; whoever they name is made again; (4) no face looks like a known person to them, and no two like brother and sister; (5) REPORT.md, twelve lines, worst first. Or at Friday 1 January, 05:00, or at PRICE: 0.8 points: then the best, and say what is missing. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, end. Nobody answers; you decide.
+
+WHY. The owner, 30 December: pictures first, he approves, then we build. This is the first half, the faces; from the ones he picks full-length pictures are made the way mandy2 did.
+
+START. Read block "cast1" in ..\SOLVED.md and ..\HOUSE-RULES.md first, then ..\mandy2 and ..\rita2 (NOTES.md, REPORT.md: take their tools) and, on branch lane-2026-11 of github.com/jsab258/ledger, production/lane/advisor/rita-1/faces (README.md: how his choice of six faces was made), production/lane/advisor/cast-pictures/NOTES.md, production/casting/CASTING.md and each person's sheet.
+
+THE WAY. The bones are heads one can build (the chance heads of rita-1/faces, chosen by age, sex and build), skin and hair painted over them with RealVisXL, not free invention: what he picks must be buildable. For the six with a face: from their approved pictures, held back enough that they stay themselves.
+
+NOT TOO PRETTY. That is the whole difficulty. The model makes models out of everybody. Write tired skin, broken veins, bad and missing teeth behind a shut mouth, uneven eyes, heavy lids, big ears, thin or greasy hair, home perms, cheap cuts, shaving cuts, smokers' lines, weight where people carry it; plain collars and jumpers of ten years ago. No beard groomed as today, no plucked brows, no white teeth, no make-up that nobody asked for. Not ugly either: people one knows from the bus.
+
+EVERYBODY is grown up: Jason is 20 and must never look younger; when in doubt make him older. Dressed as on their sheet. No real person's name in any word and no photograph of one as a base.
+
+THIS PC. The card is yours from 23:00 to 05:00, after join1's players if they ask in ..\WINDOW.txt; write every use there. The picture setup is the owner's own: change no setting, no model, no file of his; what of yours lies in its folders goes away again, only yours, by name. If ComfyUI answers already and its queue is empty for ten minutes, use it as it stands and leave it running; else start it the way mandy2 did and close it by its number. It may be New Year's Eve at his desk: a line "owner" in WINDOW.txt, or a game in front, and you wait. 3 GB on C: at most, and leave under 0.5 GB behind.
+
+HOUSE. Two helpers at a time at most. npm and pip packages in your own folder, nothing paid, no accounts, no installs. Stop only your own programs, by number; delete only what you made, never through a link. Never open a folder named keys. Change nobody else's folder. Push nothing.

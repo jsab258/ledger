@@ -87,6 +87,11 @@
    "you": true
   },
   {
+   "at": "2027-01-01T07:28",
+   "what": "Faces of the eleven people of the evening, for five of them you choose one of four",
+   "you": true
+  },
+  {
    "at": "2027-01-01T20:00",
    "what": "Talk out loud with Ron, Haigh and Ada in a test copy, if it is ready",
    "you": true
@@ -123,15 +128,15 @@
  "jobs": [
   {
    "where": "mac",
-   "state": "running",
+   "state": "waiting",
    "steps": [],
    "name": "The town, whole game",
    "what": "Round two gets finished. Then all seven weeks are played by hand by ten fresh players, with six changes out of the study of five games.",
    "fit": "Mends what its own report calls dull, before anybody writes the lines.",
    "at": "2026-12-30T08:55",
-   "news": "You started it this morning. Ten fresh players go through all seven weeks by hand, with the six changes in it.",
+   "news": "Six of ten players have gone through the seven weeks, their points are mended and saved.",
    "q": "game",
-   "wait": "until Friday evening"
+   "wait": "paused at your word on Thursday morning: that account stands at 59 % after one day"
   },
   {
    "where": "main",
@@ -202,7 +207,7 @@
    "what": "Evening clothes from four sides, work clothes, and two in a place, with the face and figure you chose.",
    "fit": "Her body and clothes are built after them.",
    "q": "people",
-   "news": "All eight are on your picture page."
+   "news": "You said ok on Thursday: these are the pattern for building her."
   },
   {
    "where": "pc",
@@ -222,10 +227,11 @@
    "steps": [],
    "name": "Pictures of the cast, before anybody is built",
    "what": "The 14 main people: face, half turned, full length, then all of them side by side. About 30 regulars: one full-length picture each.",
-   "wait": "after Mandy's pictures have shown that the way holds; in the week of 4 January at the latest",
+   "wait": "the faces tonight, the full-length pictures after your choice",
    "fit": "You approve a person in a minute, before hours go into building.",
    "q": "people",
-   "news": "Your decision of 30 December: pictures first, you approve, then we build."
+   "news": "Begins tonight with the faces of the eleven people you meet in the evening. Five of them are new, four to choose from each.",
+   "start": "2026-12-31T23:00"
   },
   {
    "where": "cloud",
@@ -267,7 +273,7 @@
    "steps": [],
    "name": "What is going on with everybody",
    "what": "Everybody in the town gets a life of his own: good news, trouble, somebody he waits for, somewhere he must be. One thing leads to the next, with or without you, and you must be able to find every one of them. First as text in the town's rules, a hundred lives.",
-   "wait": "after the town's third round, from Friday evening",
+   "wait": "open, because the account on your work Mac has to pause",
    "fit": "Your idea of 30 December. It comes before the everyday lines, so that people have something to talk about. Then three of them go into the two evenings.",
    "q": "game",
    "start": "2027-01-01"
@@ -458,7 +464,7 @@
    "fit": "Three areas where other AI games were far ahead of us.",
    "q": "places",
    "start": "2026-12-30T23:00",
-   "news": "Water that carries the lamps, bare trees and ivy, puddles that shine. About one thousandth of a second a picture. Goes into the game you play once you like it.",
+   "news": "Your word on Thursday: a clear improvement. It goes into the evening you play on Sunday.",
    "at": "2026-12-31T06:46"
   },
   {
@@ -2232,6 +2238,12 @@
    "week": 0
   },
   {
+   "piece": "Water, bare trees, puddles",
+   "made": "night to Thu 31 December",
+   "into": "Sun 3 January",
+   "week": 0
+  },
+  {
    "piece": "Guns",
    "made": "about Fri 1 to Sat 2 January, third account, in a yard of their own",
    "into": "week of 4 January, once you have tried them",
@@ -2259,12 +2271,6 @@
    "piece": "Light and ground",
    "made": "Wed 30 December, for twenty metres",
    "into": "week of 11 January, after a smaller way to store the light",
-   "week": 2
-  },
-  {
-   "piece": "Water, sky, bare trees",
-   "made": "night to Thu 31 December",
-   "into": "week of 11 January",
    "week": 2
   },
   {
