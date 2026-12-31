@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-31T08:45+01:00",
+ "updated": "2026-12-31T08:46+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -179,11 +179,11 @@
    "steps": [],
    "name": "Lips that move with speech",
    "what": "For recorded and live voices, on the new man.",
-   "wait": "nothing saved since 01:10; it probably needs your \"continue\"",
+   "wait": "",
    "fit": "So that you have room on that account until then. Before Rita, so that she gets them too.",
    "q": "speak",
    "start": "2026-12-30T20:28",
-   "news": "New, from your find: it also learns from films of real people talking.",
+   "news": "Runs again since Thursday morning: both lips close now, and breath runs into the first word.",
    "at": "2026-12-30T20:28"
   },
   {
@@ -516,7 +516,7 @@
    "wait": "you start it when the town is finished; ten hours of work",
    "fit": "In a yard of their own, like the hiding yard, so that the PC works for the evening you play on Sunday.",
    "q": "game",
-   "start": "2026-12-31",
+   "start": "2027-01-01",
    "news": "Your choice of 30 December. They begin from the finished yard: its watchman already hears, hunts and speaks."
   },
   {
