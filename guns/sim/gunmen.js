@@ -217,7 +217,9 @@ export class Gunman extends Man {
   }
   /** two blows, the third opens it. Then he steps back behind the pier, listens, and comes in */
   do_gate(dt, a) {
-    const g = this.g, T = this.lag; this.alert = true; if (a.out) { this.want.face = Math.PI; if (g.t > a.out + 2.1) { this.lag = 0; this.now('come'); } return; } this.want.face = Math.PI; a.n ||= 0;
+    const g = this.g, T = this.lag; this.alert = true; if (a.out) { this.want.face = Math.PI; if (g.t > a.out + 2.1) { this.lag = 0; const F = g.frank;
+      if (F.gun && !F.out && g.gang.phase !== 'fight' && hyp(F.x - 23.8, F.z - 26) < 15 && !g.place.blocked(26.4, 1.55, 26.5, F.x, 1.35, F.z)) { this.gang.tell({ x: F.x, z: F.z, t: g.t, how: 'saw' }); g.dir.shown = true; this.call(F.gun === 'sawnoff' ? 'shotgun' : 'gun', null, { urgent: true }); g.note('gatewait', { who: this }); this.now('guard'); g.startFight('gun'); return; }                  // he looks round the pier first: into a gun that waits for him he does not walk
+      this.now('come'); } return; } this.want.face = Math.PI; a.n ||= 0;
     if (a.n < 2 && g.t > T - 1.6 + 0.8 * a.n) { a.n++; g.gateHit(this); this.body.knock?.(0.30, 0, 0, 1, 0.2); } if (g.t > T || g.place.open) { g.openGate(this); a.out = g.t; this.speedK = 1.2; this.go(28.0, 26.9, { near: 0.35, run: true }); }
   }
   do_come(dt, a) { const g = this.g, F = g.frank; this.alert = true; this.speedK = 1.12; if (g.t < this.lag) return; if (!a.on) { a.on = true; const s = g.standAt(this); this.go(s[0], s[1], { near: 0.4 }); } if (this.sight > 0) this.want.face = Math.atan2(F.x - this.x, F.z - this.z); if (this.sees && this.far(F) < 8.5) this.stop(); if (this.arrived) this.now('stand', {}); }

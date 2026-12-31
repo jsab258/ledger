@@ -1,8 +1,8 @@
 # STAND: guns in a yard of their own
 
-Started 2026-12-31 10:03 UTC. The session broke off twice: 11:35 to 12:25 and 13:31 to 17:02 UTC. Those 4 h 22 min are not work and do not count. This file says what stands, what is next, and the exact commands. (The first yard's own papers are STAND_YARD.md and REPORT_YARD.md; its page is yard.html.)
+Started 2026-12-31 10:03 UTC. The account's limit broke the work off three times: 11:35 to 12:25, 13:31 to 17:02 and 19:26 to 22:01 UTC. Those 6 h 57 min do not count. Ten hours of work end at about 03:00 UTC on 1 January. This file says what stands, what is next, and the exact commands. (The first yard's own papers are STAND_YARD.md and REPORT_YARD.md; its page is yard.html.)
 
-## What stands (19:00 UTC, 8 h 57 min after the start, about 4 h 35 min of work)
+## What stands (22:05 UTC, 12 h 2 min after the start, about 5 h 5 min of work)
 
 - `index.html` is the guns page: four things to do, one key each (1 range, 2 a man at gunpoint, 3 the fight, 4 the one shot). Keyboard, mouse and pad. All its code is in `guns/`: `sim/` runs without a picture, `view/` draws, `sound/` makes the sounds, `guns.json` holds the numbers.
 - The first draft was seen by a fresh critic (twelve faults) and a first stranger (eight fights by hand, could say why). The second draft answers all twelve in the code; strangers have not tried it yet.
@@ -22,10 +22,10 @@ Started 2026-12-31 10:03 UTC. The session broke off twice: 11:35 to 12:25 and 13
 
 ## Measured last
 
-- 300 fights (18:59 UTC, seeds from 7000): careful 70, hasty 84, cover 50, rusher 40, threat 64, runner 44 in a hundred come out well; 44 in a hundred without a man badly hurt; 96 in a hundred last between 20 seconds and 3 minutes. Hasty is too high (limit 75): being mended.
-- Fourteen cheap tricks (19:01 UTC, 24 fights each): sitting in the far corner 79, standing in the open and shooting 71, running out of the gate 58, waiting by the shed with the sawn-off 54, the quay door 46; all others under 30. The first is too good: being mended.
-- Hit shares: ten, all within five points of RANGE.md (18:15 UTC, to be done again).
-- Slowest button 0.033 s (12:25, to be done again). One step of the game 0.5 to 0.7 ms. Page 6.4 MB.
+- 300 fights (19:15 UTC, seeds from 7000): careful 58, hasty 74, cover 46, rusher 48, threat 48, runner 36 in a hundred come out well; 38 in a hundred without a man badly hurt; 95 in a hundred last between 20 seconds and 3 minutes. (To be counted again: the gate man now looks round the pier before he walks in.)
+- Cheap tricks (19:20 to 19:26 UTC, 30 fights each): far corner 63, standing in the open 63, shooting through the shut gate 60, running out of the gate 58, the quay door 48, waiting by the gate with the sawn-off 47; all others 30 or less. "Gun on the gate, drop it" had won 90 and now wins 17.
+- Hit shares: ten, all within five points of RANGE.md (19:15 UTC).
+- Slowest button 0.033 s (19:17 UTC). One step of the game 0.45 ms. 112 draw calls. Page 6.5 MB, 54 files.
 
 ## Commands
 
