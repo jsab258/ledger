@@ -12,6 +12,7 @@ Each of them was told nothing, sat down in the middle of an ordinary life (one t
 | 6 | 4106 | 25 to 27 | all three | 3 of 36 | three named, all three in the record |
 | 7 | 4107 | 30 to 32 | all three | 2 of 63 | three named, all three in the record |
 | 8 | 4108 | 37 to 39 | all three | 3 of 83 | three named, all three in the record |
+| 9 | 4109 | 43 to 45 | all three | 4 of 113 | three named, all three in the record |
 
 ## Player 1 (week two, Monday 22 to Wednesday 24 October)
 
@@ -182,3 +183,25 @@ The game that was begun on the other machine is lost; this is a fresh player in 
 - Wages that were made good are off the list; nobody is rung up who sits in the same room; the curfew goes from the page when it has ended; the same shop is held out to him once a day at the most; three kinds of scenes do not happen in somebody's own house; "for days" is not said of a thing of this morning.
 - Found on the way, by the check of the record: a man who is given another post still set out for an old appointment from where he had stood before, and came twelve minutes too early to be true.
 - Not mended, because it is the owner's or because it is the size of the thing: the names of the cards, the drawer of coins that is told in one line, and how many people there are.
+
+## Player nine (life 4109, Monday 26 to Wednesday 28 November)
+
+- **Went on** after Monday ("it was close": the whole day pointed to the table at three, and he could not say what had come of it; Steve Brannigan, who would not ask a third time, and the detective in the morning kept him), after Tuesday ("easy": Christine had stayed, Mark Billany would sell him the Widow's plans, a trap was set for Thursday), and would play a fourth day: "I want to see the van at 22:30, now that I know the constable has been told". But: "If the van ended in one dry line like the table did, I would stop there."
+- **Unclear, 4 of 113:** whether Keith's caff at three and the table at three were the same; who the three heads are and what Frank holds on them; who had beaten Shane Boddy; what lies in the car at the checkpoint.
+- **Dullest:** Monday from 15:00 to 17:53: the table that "ended in one pretty sentence with no result", three pages of lists, a visit to Mickey's daughter that gave one line, and the question about Grace's till twice, word for word.
+- **Best:** Tuesday 18:00 to 23:34: Christine's letter, Julie's promise, Keith in the cab, the dog, the brass band, the van, the seaman at the telephone. "Each page had one person with one wish, and the answers really differed. Two earlier choices came home within half an hour." The day's trouble (Keith Garbutt, who has seen too much until 18:00) lies in this stretch.
+- **Counted:** he stayed at the dock gate (Tuesday 01:19), and there were fish heads on the back seat (02:40); he went to Mark Billany for Keith and paid £22 (Tuesday 11:04), and Keith got in at 18:51, said that nobody had come, and wanted to give him £25; he stood beside Jimmy and the Widow's man (Monday 11:10), and Jimmy left him (known Wednesday 10:56). All three are in the record. "With people I felt that what I did counts. With the big things I did not."
+- **Made no sense or came too often:** the page named the man who had set the fire at Holt's garage, and Frank could never tell Harry Holt; £1,017 at the bank that could not be touched; the detective, announced a day ahead, "does not put her questions after all"; £30 for "3 things", and not which; a war with the Widow's people that stood nowhere; Billany asking what he waits for while Frank is on his way to him; Jimmy, who leaves him, scolds him before everybody and in the evening chats about a telephone box; Joyce Ellerby on the list some twenty times; five answers that differed only in the number of the car; two confessions taken on the same page; "too many names".
+- **Remembers:** the two brothers in one coat ("it is the long way, it always was"); Neville, beside the telephone since three; Christine folding the letter; three firms driving behind a minicab. "The small things are the best part of this game."
+
+**Mended after player 9.**
+
+- What the table comes to is said: until which day none of the three comes against him, or who is at whom from now on. The page names the three, and what he holds on each, out of what he knows.
+- The recap says how far each of the three firms has gone with him, and what the steps are.
+- Found by the player, true in every life: a deed that Frank only hears of in the street was told with the name of the one who did it, although he did not know it. Now he has the name when three people in the town know it, and can pass it on; if not, it was "somebody".
+- What lies at the bank can be fetched, at the hours of the bank. Nobody offers him savings while it lies there.
+- News that is bought says which deeds they hold on him. The checkpoint says what he had better not be found with. Whoever has seen too much says whom he has seen.
+- Whoever has left him, or has said before everybody what he thinks of him, says that first when Frank comes to him, and brings no small thing on that visit.
+- The same question about a place of his does not come a second time while he is on his way to see to it. A firm's man does not ask what he waits for while he is on an errand there.
+- What he could own up to stands on the first list twice a day and then on the second. The car board names one car for each rank. The small openings ("is glad that he has come by just now") come one after the other, twelve of them; a confession is taken by temper, in four ways.
+- Not mended: how many names there are; the lists behind "something else"; whether Frank is nearer to owning the Hook. These are in WHOLE-GAME.md.

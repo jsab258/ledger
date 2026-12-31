@@ -88,6 +88,7 @@ export const RUN = {
   // he stands where the better fares are, and it is noticed: one of them comes over and asks
   'wheel.comes': (W, D, a) => {
     const end = W.me.plan?.end, f = W.rivals.firms[a.k]; if (!end || end.at !== a.at || Me.held(W) || calm(W, a.k)) return; const later = () => { if (a.n < 9) plan(W, W.now + 13, 'wheel.comes', { ...a, n: a.n + 1 }); };
+    if (W.weeks && W.me.steps.some((s) => s.run && !/^(fares|wheel)\./.test(s.run))) { later(); return; } /* he has come about something, and does that first */
     const no = refused(W, a.k); if (no.length >= 2) { if (W.me.where.at !== a.at || W.ask) { later(); return; } marks(W, D, a, no.at(-1)[1]); return; } /* twice is enough: after that nobody asks him any more */
     if ((W.wheel.used['wl.ground'] ?? []).filter((m) => W.now - m < 7 * DAY).length >= 3) { use(W, 'wheel.letbe'); return; } /* that they know by now */
     if (a.p && where(W, D, a.p).at === a.at) { if (W.me.where.at !== a.at || W.ask || W.nextWord(W) - W.now < 15) { later(); return; } shows(W, D, D.wheel.rows.find((r) => r.for === 'ground'), theirs(W, D, a.k, a.p, a.at)); return; }

@@ -38,7 +38,7 @@ function facts(W, D, p, h, r) {
   const f = { what: h.what, till: h.by, at: h.at }, q = h.id && W.matters[h.id], holds = h.d && M.has(W, p, h.d)?.who === 4; if (h.q === p) return null;
   switch (r.id) {
     case 'st.goes': case 'st.word': { const half = Math.round(h.pence / 200) * 100, can = half >= 500 && purse(W) >= half; if (!holds || (r.has === 'half') !== can || h.what !== 'matter' || h.pence < N(D).worth) return null; const tip = tipOf(D, W, q); return tip ? { ...f, half, whole: h.pence || undefined, over: h.d, tip, near: tied(D, p, h.q) >= N(D).near || undefined } : null; }
-    case 'st.lends': { const have = purse(W), want = h.short; if (!(want >= N(D).cost)) return null; const lend = Math.floor(Math.min(want * 1.15, 0.4 * (W.money['p:' + p] ?? 0), 12000) / 500) * 500; return lend >= Math.max(1000, want * 0.4) ? { ...f, short: h.pence, have, lend, part: Math.round(lend / 200) * 100 } : null; }
+    case 'st.lends': { const bank = W.weeks ? W.money.bank : 0, have = purse(W) + bank, want = h.short; if (!(want >= N(D).cost) || bank >= want) return null; const lend = Math.floor(Math.min(want * 1.15, 0.4 * (W.money['p:' + p] ?? 0), 12000) / 500) * 500; return lend >= Math.max(1000, want * 0.4) ? { ...f, short: h.pence, have, lend, part: Math.round(lend / 200) * 100 } : null; }
     case 'st.sits': return W.stake.guard && W.stake.guard.night >= dayOf(h.by) ? null : { ...f, mv: h.mv };
     case 'st.bench': return W.court?.for[p] || W.law.signed.some((s) => s.p === p) || p === W.near?.p ? null : f;
     case 'st.sheet': return W.hold.licence.sheet ? null : f;

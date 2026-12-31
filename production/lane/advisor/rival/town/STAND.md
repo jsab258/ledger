@@ -2,9 +2,9 @@
 
 ## Third round: branch `pc2/town-3` (from `pc2/town-2`), begun 30 December 2026. Ends when it is met, or on Friday 1 January 2027 at 20:00
 
-**Where it lies (Thursday 31 December, 17:05 UTC, taken up again on another machine; nothing of `out/` came along).** Round two is done and frozen in `check/second.txt` (`node check/old.mjs [workers] second` compares; never write
+**Where it lies (Thursday 31 December, 17:50 UTC, taken up again on another machine; nothing of `out/` came along).** Round two is done and frozen in `check/second.txt` (`node check/old.mjs [workers] second` compares; never write
 that file again). Round three: all six changes stand, each behind its switch, and reach their numbers over 100 lives; a fresh critic's 15 findings are answered in
-`proof/critic-3.md`. **Player eight sat down again, went on after all three days, and is written up; so seven of eight have gone on. Players one to seven of ten are written up (`proof/players-3.md`): one, three, four, five, six and seven went on after each of their three days, two went on twice and said "stop" after
+`proof/critic-3.md`. **Players eight (the seat of the other machine again) and nine went on after all three days; so eight of nine have gone on; player ten sits in life 4110 from day 47. All are written up in `proof/players-3.md`: one and three to nine went on after each of their three days, two went on twice and said "stop" after
 the third, the last.** What they all called dull, the free hours of a working day, is mended: he goes by himself where he has given his word and a drive goes on after a small scene (`play/hand.mjs`:
 `runOn`, `goesOn`), the town turns first to people he already has to do with (`rules/known.js`, used by `threads.js`, `two.js`, `left.js`, `life.js`,
 `fares.js`), the list of a free hour has six answers at most and learns what this player passes over (`untaken`, `passes`), what is coming stands in full once
@@ -25,7 +25,7 @@ stands:** the home rank is safe and poor; at an end that one of the firms calls 
 stay, or get out). Whoever says no twice in a week finds out how that firm says it a third time. A small scene in which somebody "goes to the police" now
 reaches the police (`law.tell` was handed the wrong name; mended for the third round only).
 
-**Built, but not yet proved.** The mends after players seven and eight, and **the day's trouble** (`rules/day.js`, `data/day.json`, switch `weeks`): on a free morning, every
+**Built, but not yet proved.** The mends after players eight and nine (what the table comes to is said, `rules/story.js` `table.comes`; money can be fetched from the bank, `rules/hold.js` `hold.draw`; whoever has left him says so first, `rules/life.js` `sore`; a deed heard in the street has a name only when three know it, `rules/threads.js` `heard`), and **the day's trouble** (`rules/day.js`, `data/day.json`, switch `weeks`): on a free morning, every
 second or third day, somebody he has to do with has a trouble that ends between 18:00 and 19:00 the same day. Six kinds, each read out of the record (`KINDS`): a stolen thing that turns
 up, blame for what another did, something seen, a signature, a man short, money owed. Whoever has it in hand wants one of seven things (`wants`: cash, a word said to the face, news, his word,
 the word of somebody stronger, an hour of work, a paper), out of greed, grudge, mouth, liking, nerve and law. At most three stations; the offer stands first on the free page, the hour in a line under the date
