@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-31T11:01+01:00",
+ "updated": "2026-12-31T11:04+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -518,7 +518,8 @@
    "fit": "In a yard of their own, like the hiding yard, so that the PC works for the evening you play on Sunday.",
    "q": "game",
    "start": "2026-12-31T11:04",
-   "news": "Started by you on Thursday at 11:04, beside the lips."
+   "news": "Started by you on Thursday at 11:04, beside the lips.",
+   "at": "2026-12-31T11:04"
   },
   {
    "where": "later",
