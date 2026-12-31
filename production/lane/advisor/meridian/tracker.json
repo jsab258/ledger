@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-31T09:11+01:00",
+ "updated": "2026-12-31T11:01+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -335,7 +335,7 @@
    "fit": "By Friday evening you can talk to Ron, Haigh and Ada out loud in a test copy.",
    "q": "speak",
    "start": "2026-12-28T13:10",
-   "news": "Since 18:25 one run makes a whole voice from start to finish, Danny first, with OpenAI's Astra as a second ear. You listen once, at the end. Rita: you chose B, still not right; she goes the same way after him.",
+   "news": "Danny is ready for your ear on the voices page since Thursday 11:00, half a minute, and one line of Ron twice. Rita's lines are being recorded anew.",
    "at": "2026-12-29T20:50"
   },
   {
@@ -763,7 +763,7 @@
    "start": "2026-12-29T23:05",
    "wait": "until Thursday 18:00",
    "at": "2026-12-30T14:53",
-   "news": "You: smoking and the crate are ok, the envelope was bad. It has been made anew and is far better, but Frank still waves the letter about and Danny bows. Both are being mended; you get the film on Thursday about noon."
+   "news": "The envelope is made for the third time: no waving, no bowing. You got the film on Thursday at 11. Still weak: Frank stands stiff, and Danny never really opens the envelope."
   },
   {
    "where": "main",
