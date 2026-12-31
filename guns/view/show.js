@@ -1,0 +1,33 @@
+// show.js - draws one try: the yard, the people, the guns, smoke and light, and where the camera stands.
+import * as THREE from 'three';
+import { N } from '../sim/num.js';
+import { D2R, clamp, mix, smooth, ease } from '../sim/util.js';
+import { plainYard } from './plain.js';
+import { GunMesh } from './gunmesh.js';
+import { Man } from './clothes.js';
+import { Fx } from './fx.js';
+
+export class Show {
+  constructor(canvas, o = {}) {
+    this.o = o; const R = this.R = new THREE.WebGLRenderer({ canvas, antialias: o.aa !== false, preserveDrawingBuffer: !!o.keep, powerPreference: 'high-performance' }); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.2; this.cam = new THREE.PerspectiveCamera(56, 16 / 9, 0.05, 220); this.figs = new Map(); this.film = null; this.shake = { p: 0, v: 0, r: 0, rv: 0 };
+  }
+  size(w, h, ratio = 1) { this.R.setPixelRatio(ratio); this.R.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }
+  begin(game) {
+    this.game = game; if (!this.sc) this.build(game.map); for (const f of this.figs.values()) { this.sc.remove(f.man.root); for (const k in f.guns) this.sc.remove(f.guns[k].root); } this.figs.clear(); this.t = 0; this.fx.clear();
+  }
+  build(map) {
+    const sc = this.sc = new THREE.Scene(); sc.background = new THREE.Color(0x5b6884); sc.fog = new THREE.FogExp2(0x5b6884, 0.008); sc.add(new THREE.HemisphereLight(0xb9c8e8, 0x5a5044, 2.0)); const sun = this.sun = new THREE.DirectionalLight(0xffb27a, 2.2); sun.position.set(-30, 16, -14); sun.target.position.set(18, 0, 13); sun.castShadow = true; Object.assign(sun.shadow.camera, { left: -34, right: 34, top: 26, bottom: -26, near: 1, far: 90 }); sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sc.add(sun, sun.target); sc.add(plainYard(map)); this.fx = new Fx(sc);
+  }
+  fig(who) { let f = this.figs.get(who); if (!f) { f = { man: new Man(who.look || who.body.kind, who.body.b, this.o.cheap ? 0.02 : 0.0135), guns: {} }; this.sc.add(f.man.root); this.figs.set(who, f); } return f; }
+  people(dt) {
+    const g = this.game; for (const w of [g.frank, ...g.men]) { const f = this.fig(w); f.man.show(w.body, w); for (const k of ['revolver', 'sawnoff']) { const has = w.gun === k; if (!has && !f.guns[k]) continue; const m = f.guns[k] ||= (() => { const m = new GunMesh(k); this.sc.add(m.root); return m; })(); m.root.visible = has; if (has) m.set(w.body.gun, w.guns?.[k], dt, w.t - (w.fired ?? -9), w.trig != null ? 1 - clamp(w.trig / N[k].hammer, 0, 1) : 0); } }
+  }
+  /** behind his right shoulder; with the gun up, on the line of its sights */
+  camera(dt) {
+    const F = this.game.frank, c = this.cam, A = N.aim, k = smooth(F.up), cy = Math.cos(F.vy), sy = Math.sin(F.vy), cp = Math.cos(F.vp), sp = Math.sin(F.vp), d = [sy * cp, sp, cy * cp]; const h = this.ph = ease(this.ph ?? 1.62, mix(1.62, 1.22, clamp(F.cr, 0, 1)), dt, 10), right = 0.48, piv = [F.x - cy * right, h, F.z + sy * right], far = 2.15; let D = Math.min(far, Math.max(0.35, this.game.place.ray(piv[0], piv[1], piv[2], -d[0], -d[1], -d[2], far + 0.25) - 0.25)); const y0 = piv[1] - d[1] * D; if (y0 < 0.25) D = Math.max(0.3, (piv[1] - 0.25) / Math.max(1e-3, d[1])); this.D = ease(this.D ?? D, D, dt, D < (this.D ?? 9) ? 30 : 5); const E = F.eyeAt, s = this.shake;
+    const p = [0, 1, 2].map(i => mix(piv[i] - d[i] * this.D, E[i], k)); c.position.set(...p); c.up.set(0, 1, 0); c.lookAt(p[0] + d[0], p[1] + d[1], p[2] + d[2]); s.v += (-900 * s.p - 34 * s.v) * dt; s.p += s.v * dt; s.rv += (-700 * s.r - 26 * s.rv) * dt; s.r += s.rv * dt; c.rotateX(s.p); c.rotateZ(s.r); const wide = clamp(this.cam.aspect / (16 / 9), 0.6, 1); c.fov = mix(A.fovFree, A.fov, k) / wide; c.updateProjectionMatrix(); if (this.film) this.film(c, this);
+  }
+  events(ev) { for (const e of ev) { if (e.kind === 'shot' && e.who === this.game.frank) { const K = N[e.gun].kick; this.shake.v += 0.5 * K.body; this.shake.rv += (Math.random() - 0.5) * 0.5 * K.body; } this.fx?.event(e, this); } }
+  frame(dt) { if (!this.game) return; this.t += dt; this.people(dt); this.camera(dt); this.fx?.step(dt, this); }
+  draw() { this.R.render(this.sc, this.cam); }
+}

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>One yard, one watchman</title>
+<meta name="claude:search" content="A small hiding game that plays at once in the browser, with keyboard and mouse or a pad. A haulier's yard by the docks at night, October 1990: get the cash tin out of the office past one watchman with a torch, and get away again. No score, no levels, no story.">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<link rel="stylesheet" href="yard/view/page.css">
+<script type="importmap">{"imports":{"three":"./ref/three.module.min.js"}}</script></head>
+<body>
+<canvas id="c" tabindex="0" aria-label="A haulier's yard at night, seen from behind the man you steer"></canvas>
+<p id="say" aria-live="polite"></p>
+<i id="hum">♪</i>
+<p id="hint" hidden></p>
+<p id="have"></p>
+<p id="mute" hidden>For sound: click once, or press any key</p>
+<p id="word" aria-live="polite"></p>
+<div id="edge"></div>
+<div id="tell"></div>
+<div id="last" hidden><canvas></canvas><p id="tale"></p><p>Your way white, his way brown. Cross: he saw you. Ring: he had you.</p></div>
+<div id="end" hidden><p>You are away, with the tin.</p><p>Any key: another night</p></div>
+<div id="help" hidden></div>
+<p id="wait">Loading</p>
+<script type="module" src="yard/view/app.js"></script>
+</body></html>

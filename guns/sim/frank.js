@@ -1,0 +1,97 @@
+// frank.js - the player's man. The view is his wish (vy, vp); his arm follows it as well as an arm can: it sways, tires, is
+// thrown up by the shot and comes back. The eye of the camera sits on the line of the gun's own sights (eye()), so whatever the
+// front sight covers is what the bullet flies at. There is no crosshair because none is needed.
+import { N } from './num.js';
+import { Gun } from './gun.js';
+import { Person } from '../body/person.js';
+import { D2R, clamp, mix, smooth, wrap, hyp, ease, toward, Wander } from './util.js';
+
+const A = N.aim, F = N.frank, UP = [0, 1, 0];
+const STANDS = []; for (const l of A.leans) for (const r of A.rises) for (const s of l ? [1, -1] : [1]) STANDS.push({ ln: l * s, up: r, cost: l * 1.25 + r * 0.55 + (s < 0 ? 0.06 : 0) }); STANDS.sort((a, b) => a.cost - b.cost);
+export const dir = (y, p) => [Math.sin(y) * Math.cos(p), Math.sin(p), Math.cos(y) * Math.cos(p)];
+
+export class Frank {
+  constructor(g, at) {
+    this.g = g; this.name = 'Frank'; this.x = at.x; this.z = at.z; this.y = 0; this.yaw = this.vy = at.yaw || 0; this.vp = 0; this.vx = this.vz = this.tvx = this.tvz = 0; this.body = new Person('frank', at); const R = g.R;
+    this.guns = { revolver: new Gun('revolver'), sawnoff: new Gun('sawnoff') }; this.gun = null; this.last = 'revolver'; this.act = null; this.up = 0; this.set = 0; this.held = 0; this.crouch = false; this.cr = 0; this.ln = 0; this.lnv = 0; this.crv = 0; this.wind = 1; this.near = 0; this.kick = []; this.queue = 0; this.snap = 0; this.out = null; this.hurt = null; this.limp = null; this.pain = 0; this.stand = null; this.look = 0; this.m = { do: {}, look: { yaw: 0, pitch: 0 } };
+    this.sw = [0, 1].map(() => new Wander(R, [[0.17, 1], [0.41, 0.72], [0.93, 0.34], [2.3, 0.13], [6.1, 0.07]])); this.hold = { g: [0, 0, 0], d: [0, 0, 1], u: [0, 1, 0] }; this.eyeAt = [0, 1.6, 0]; this.line = { o: [0, 1.6, 0], d: [0, 0, 1] }; this.t = 0; this.still = 0; this.fired = -9;
+  }
+  get P() { return this.body.P; }
+  zones() { return this.body.zones(); }
+  get G() { return this.gun ? this.guns[this.gun] : null; }
+  get num() { return N[this.gun] || N.revolver; }
+  get aiming() { return this.up > 0.5; }
+  get speed() { return hyp(this.vx, this.vz); }
+  get free() { return !this.out && !this.g.over; }
+  /** the way the barrel points this moment, sway and kick and all */
+  get barrel() { return this.line.d; }
+
+  step(dt, h) {
+    this.t += dt; const g = this.g; if (this.out) return this.lying(dt, h);
+    // ---- where he looks -------------------------------------------------------------------------------------------------------
+    this.vy = wrap(this.vy + (h.dyaw || 0)); this.vp = clamp(this.vp + (h.dpitch || 0), -A.pitchDown * D2R, A.pitchUp * D2R);
+    if (h.crouch) { this.crouch = !this.crouch; g.say2('stance', { who: this, low: this.crouch }); }
+    this.hands(dt, h); this.walk(dt, h); this.sights(dt, h); this.shoot(dt, h); this.dress(dt);
+  }
+  // ============================================================================================================= hands
+  hands(dt, h) {
+    const g = this.g, G = this.G, say = (k, n) => g.gunSound(this, k, n), A_ = this.act; for (const k of ['revolver', 'sawnoff']) if (k !== this.gun) this.guns[k].cool = Math.max(0, this.guns[k].cool - dt);
+    if (h.swap && this.has('revolver') && this.has('sawnoff') && !(A_ && A_.k === 'draw' && A_.t < 0.2)) { const to = (this.gun || this.last) === 'revolver' ? 'sawnoff' : 'revolver'; this.last = to; if (this.gun) { this.begin('away', N[this.gun].away * 0.8); this.act.then = to; } else this.begin('draw', N[to].draw); }
+    else if (h.draw) { if (A_?.k === 'draw') { this.begin('away', N[this.last].away, 1 - clamp(A_.t / A_.dur, 0, 1)); } else if (this.gun) this.begin('away', N[this.gun].away); else if (this.has(this.last)) this.begin('draw', N[this.last].draw, A_?.k === 'away' ? 1 - clamp(A_.t / A_.dur, 0, 1) : 0); }
+    else if ((h.aim || h.fire) && !this.gun && !A_ && this.has(this.last)) this.begin('draw', N[this.last].draw);                       // who wants to aim must first have it in his hand
+    if (this.act) { const a = this.act; a.t += dt; if (a.k === 'draw' && !this.gun && a.t > a.dur * 0.46) { this.gun = this.last; g.gunSound(this, 'out'); g.showed?.(this); } if (a.k === 'away' && this.gun && a.t > a.dur * 0.6) { this.gun = null; g.gunSound(this, 'in'); } if (a.t >= a.dur) { this.act = null; if (a.then) this.begin('draw', N[a.then].draw * 0.8); else if (a.done) a.done(); } }
+    if (G) { const calm = !h.aim && this.up < 0.3 && !this.act; if (h.load && calm) { const r = G.load(); if (r === 'close' && !G.act) g.gunSound(this, 'full'); } if (G.busy && (h.aim || h.fire)) G.hurry(); G.step(dt, !!h.loadHeld && calm, say); }
+  }
+  begin(k, dur, from = 0) { const G = this.G; if (G?.busy) { G.act = null; G.open = false; } this.act = { k, t: from * dur, dur }; }
+  has(k) { return !this.lost?.has(k); }
+  // ============================================================================================================= feet
+  walk(dt, h) {
+    let f = h.f || 0, r = h.r || 0; const l = hyp(f, r); if (l > 1) { f /= l; r /= l; } const s = Math.min(1, l), aim = this.up > 0.25 || h.aim && this.gun, hurry = h.run && s > 0.3 && !this.limp && !(this.G?.busy) && !(aim) && this.wind > 0;
+    if (hurry && this.crouch) this.crouch = false; const top = hurry ? F.run : aim ? F.aimWalk : this.crouch ? F.creep : F.walk, v = top * s * (this.limp ? F.limp : 1) * (this.pain > 0 ? 0.6 : 1) * (this.G?.busy ? 0.85 : 1), sn = Math.sin(this.vy), cs = Math.cos(this.vy);
+    this.tvx = l > 0.05 ? (sn * f - cs * r) / Math.max(l, 1e-6) * v : 0; this.tvz = l > 0.05 ? (cs * f + sn * r) / Math.max(l, 1e-6) * v : 0; const dx = this.tvx - this.vx, dz = this.tvz - this.vz, d = hyp(dx, dz), m = F.acc * dt, k = d > m ? m / d : 1; this.vx += dx * k; this.vz += dz * k; const ox = this.x, oz = this.z; this.x += this.vx * dt; this.z += this.vz * dt;
+    this.g.place.push(this, F.radius, 0, this.cr > 0.6 ? 1.0 : 1.6); for (const q of this.g.men) if (!q.flat) { const ex = this.x - q.x, ez = this.z - q.z, e = hyp(ex, ez); if (e < 0.55 && e > 1e-6) { this.x += ex / e * (0.55 - e); this.z += ez / e * (0.55 - e); } } this.vx = clamp((this.x - ox) / dt, -8, 8) * 0.6 + this.vx * 0.4; this.vz = clamp((this.z - oz) / dt, -8, 8) * 0.6 + this.vz * 0.4;
+    this.run = hurry; const sp = this.speed; this.wind = hurry && sp > 3 ? Math.max(0, this.wind - dt / F.wind) : Math.min(1, this.wind + dt / F.windBack); this.still = sp < 0.15 ? this.still + dt : 0; this.pain = Math.max(0, this.pain - dt); this.near = Math.max(0, this.near - dt);
+    // which way his body stands: with the walk; behind the gun when it is up
+    const stance = this.vy + A.stance * (this.gun === 'sawnoff' ? 1.15 : 1), go = this.up > 0.02 || aim && this.gun; let to = this.yaw; if (go) to = stance; else if (sp > 0.3) to = Math.atan2(this.vx, this.vz); else if (Math.abs(wrap(this.vy - this.yaw)) > 1.2) to = this.vy; const e = wrap(to - this.yaw), rate = go ? 13 : sp > 3 ? 10 : 8; this.yaw = wrap(this.yaw + clamp(e, -rate * dt, rate * dt) * (Math.abs(e) < 0.02 ? 0.3 : 1));
+  }
+  // ============================================================================================================= sights
+  /** the point his shoulder turns about, for a stand: how low, how far to the side */
+  shoulder(cr, ln, vy = this.vy) { const s = A.right + ln; return [this.x - Math.cos(vy) * s, mix(A.eyeUp, A.eyeUpLow, cr) - 0.05 * Math.abs(ln), this.z + Math.sin(vy) * s]; }
+  clear(S, d, far = 1.9) { const pl = this.g.place, lx = -Math.cos(this.vy), lz = Math.sin(this.vy); this.cov ||= pl.stop.filter(b => b.cls !== 'glass' && b.cls !== 'windscreen'); let least = 99; for (const [s, u] of [[0, 0], [0.07, -0.03], [-0.07, -0.03], [0, -0.10]]) { const x = S[0] + lx * s, y = S[1] + u, z = S[2] + lz * s; for (const b of this.cov) { const e = b.box; if (e[0] > x + far || e[1] < x - far || e[2] > z + far || e[3] < z - far) continue; const t = pl.slab(b, x, y, z, d[0], d[1], d[2], far); if (t && t[1] > 0 && t[0] < least) least = t[0]; } } return least; }
+  sights(dt, h) {
+    const g = this.g, G = this.G, n = this.num, ready = this.gun && !this.act && !G.busy && !this.hurt?.armR, want = (h.aim || this.snap > 0 || this.warn) && ready, was = this.up; this.snap = Math.max(0, this.snap - dt); this.up = want ? Math.min(1, this.up + dt / n.raise) : Math.max(0, this.up - dt / n.lower); if (want && was === 0) { this.set = 0; this.held = 0; g.gunSound(this, 'raise'); g.showed?.(this); } if (this.up >= 1) { this.set += dt; this.held += dt; } else { this.set = 0; if (!want) this.held = Math.max(0, this.held - dt * 2); }
+    // ---- how he stands behind his cover: rises or leans just as far as the line needs ----------------------------------------------
+    const d = dir(this.vy, this.vp), base = this.crouch ? 1 : 0; let to = { ln: 0, up: 0 }; if (want || this.up > 0.3) { this.lookT = (this.lookT || 0) - dt; const now = this.stand; if (now && (now.ln || now.up)) to = now; if (this.lookT <= 0 || !now) { this.lookT = 0.08; const free = q => this.clear(this.shoulder(base * (1 - q.up), q.ln), d); const f0 = free(STANDS[0]); to = STANDS[0]; if (f0 < 1.7) { let best = null; if (now && now !== STANDS[0] && free(now) > 1.85) best = now; for (const q of STANDS) { if (best && q.cost >= best.cost - 0.12) break; if (q.up && !base) continue; if (free(q) > 1.88 && this.g.place.free(this.x - Math.cos(this.vy) * q.ln * 0.8, this.z + Math.sin(this.vy) * q.ln * 0.8, 0.14, 0.5, 0.7)) { best = q; break; } } to = best || STANDS[0]; } this.stand = to; } } else this.stand = null;
+    const w = 1 / A.leanFor * 2.2, sp = (x, v, t) => { this[v] += (w * w * (t - this[x]) - 2 * w * this[v]) * dt; this[x] += this[v] * dt; }; sp('cr', 'crv', base * (1 - to.up)); sp('ln', 'lnv', to.ln); this.cr = clamp(this.cr, -0.02, 1.02);
+    // ---- sway: what is asked of the arm, and how steady it can be ----------------------------------------------------------------
+    const still = this.crouch && this.speed < 0.2 ? A.low : 1, br = to !== STANDS[0] && (to.ln || to.up) ? A.braced : 1, tired = 1 + (A.tired - 1) * smooth((this.held - A.holdFree) / (A.holdFull - A.holdFree)), k = A.sway * mix(A.snap, 1, smooth(this.set / A.settle)) * Math.min(still, br) * tired * mix(1, A.moving, clamp(this.speed / A.movingAt, 0, 1)) * (this.wind < 0.4 ? mix(A.winded, 1, this.wind / 0.4) : 1) * (this.near > 0 ? A.flinch : 1) * (this.limp ? 1.15 : 1) * (this.hurt?.armL && this.gun === 'sawnoff' ? 1.8 : 1); this.swayK = ease(this.swayK ?? k, k, dt, 9); const sy = this.sw[0].at(this.t) * this.swayK * D2R, sx = this.sw[1].at(this.t + 7) * this.swayK * D2R;
+    // ---- kick: up at once, back like something heavy ----------------------------------------------------------------------------------
+    let up = 0, side = 0, flip = 0, push = 0, rock = 0; this.kick = this.kick.filter(q => this.t - q.t < 1.4); for (const q of this.kick) { const t = this.t - q.t, K = N[q.kind].kick, s = t < K.peak ? Math.sin(Math.PI / 2 * t / K.peak) : back((t - K.peak) / (K.back - K.peak)), s2 = t < K.peak * 0.8 ? Math.sin(Math.PI / 2 * t / (K.peak * 0.8)) : back((t - K.peak * 0.8) / (K.handBack - K.peak * 0.8)); up += K.line * s; side += q.side * s; flip += K.hand * s2; push += K.push * s2; rock += K.body * back(t / 0.5) * smooth(t / 0.05); } this.rock = rock;
+    // ---- weight: the arm comes after the eye, a breath late and a hair too far --------------------------------------------------------
+    const K2 = n.heft; if (this.up < 0.02 || this.ay == null) { this.ay = this.vy; this.ap = this.vp - 0.10; this.ayv = this.apv = 0; } const ey = wrap(this.vy - this.ay), ep = this.vp - this.ap; this.ayv += (K2.w * K2.w * ey - 2 * K2.z * K2.w * this.ayv) * dt; this.apv += (K2.w * K2.w * ep - 2 * K2.z * K2.w * this.apv) * dt; this.ay = wrap(this.ay + this.ayv * dt); this.ap += this.apv * dt;
+    const S = this.shoulder(this.cr, this.ln), yaw = this.ay + sy - side * D2R, pit = this.ap + sx + up * D2R, d1 = dir(yaw, pit), arm = this.gun === 'sawnoff' ? A.armTwo : A.arm; let bk = A.eyeBack; if (this.up > 0) { bk = Math.min(bk, Math.max(0.12, g.place.ray(S[0], S[1], S[2], -d[0], -d[1], -d[2], A.eyeBack + 0.15) - 0.15)); } this.back = ease(this.back ?? bk, bk, dt, bk < (this.back ?? 1) ? 40 : 6);
+    const E = this.eyeAt; for (let i = 0; i < 3; i++) E[i] = S[i] - d[i] * this.back; const L = this.line; for (let i = 0; i < 3; i++) { L.o[i] = E[i] + d1[i] * this.back; L.d[i] = d1[i]; }
+    // the gun as it is drawn: on that line, thrown up in the hand for the first moment after a shot
+    const H = this.hold, r = [-Math.cos(yaw), 0, Math.sin(yaw)], u1 = [r[1] * d1[2] - r[2] * d1[1], r[2] * d1[0] - r[0] * d1[2], r[0] * d1[1] - r[1] * d1[0]], c = Math.cos(flip * D2R), s = Math.sin(flip * D2R), roll = this.gun === 'sawnoff' ? 0 : 0.0; const reach = this.back + arm - push; for (let i = 0; i < 3; i++) { H.d[i] = d1[i] * c + u1[i] * s; H.u[i] = u1[i] * c - d1[i] * s + r[i] * roll; H.g[i] = E[i] + d1[i] * reach - u1[i] * n.sightUp; }
+  }
+  // ============================================================================================================= the shot
+  shoot(dt, h) {
+    const G = this.G, g = this.g; if (h.fire) this.queue = 0.55; else this.queue = Math.max(0, this.queue - dt); if (!G || this.act) return; if (h.fire && !h.aim && !this.warn) this.snap = Math.max(this.snap, 0.75);
+    if (this.trig != null) { this.trig -= dt; if (this.trig <= 0) { this.trig = null; this.bang(); } return; }
+    if (this.queue > 0 && this.up > 0.86 && !G.busy && G.cool <= 0) { this.queue = 0; this.trig = N[this.gun].hammer; g.gunSound(this, 'cock'); if (this.warn) this.warn = Math.min(this.warn, 0.7); }
+    if (this.warn) { this.warn = Math.max(0, this.warn - dt); if (this.warn < 0.02) this.warn = 0; }
+  }
+  bang() {
+    const G = this.G, g = this.g, r = G.pull(); if (r === 'click') { g.gunSound(this, 'click'); g.clicked?.(this); return; } const K = N[this.gun].kick; this.kick.push({ t: this.t, kind: this.gun, side: g.R.bell() * K.side }); this.fired = this.t; this.shots = (this.shots || 0) + 1; const n = this.num, L = this.line, m = this.muzzle(); g.shot(this, L.o, L.d, this.gun, m); this.vp += 0.6 * D2R * K.body * 0.5; this.vy += g.R.bell() * 0.25 * D2R;
+  }
+  muzzle() { const n = this.num, L = this.line, r = this.back + (this.gun === 'sawnoff' ? A.armTwo : A.arm) + n.muzzle, E = this.eyeAt; return [E[0] + L.d[0] * r, E[1] + L.d[1] * r - 0.012, E[2] + L.d[2] * r]; }
+  // ============================================================================================================= his bones
+  dress(dt) {
+    const m = this.m, G = this.G, two = this.gun === 'sawnoff' ? 1 : 0; m.x = this.x; m.z = this.z; m.y = 0; m.vx = this.vx; m.vz = this.vz; m.tvx = this.tvx; m.tvz = this.tvz; m.yaw = this.yaw; m.run = this.run; m.cr = clamp(this.cr, 0, 1); m.ln = this.ln * smooth(this.up); m.gun = this.gun; m.raise = this.up; m.hold = this.hold; m.two = two; m.twist = A.twist; m.kickBack = -0.055 * (this.rock || 0); m.braced = !two && this.gun ? smooth(this.set / 0.3) * (this.crouch || this.stand?.ln ? 1 : 0) : 0; m.look.yaw = this.vy; m.look.pitch = this.up > 0.4 ? -this.vp * 0.6 : clamp(-this.vp, -0.3, 0.5) * 0.7; m.limp = this.limp; m.hurtArm = this.hurt?.armR ? 'armR' : this.hurt?.armL ? 'armL' : null; m.puff = this.wind < 0.35;
+    const a = this.act, q = G?.act; m.act = a && (a.k === 'draw' || a.k === 'away') ? { k: a.k, u: clamp(a.t / a.dur, 0, 1) } : G?.busy ? { k: q?.k || 'open', u: q ? clamp(q.t / q.dur, 0, 1) : 1, w: this.loadW = ease(this.loadW || 0, 1, dt, 14) } : null; if (!G?.busy && this.loadW) this.loadW = ease(this.loadW, 0, dt, 14); this.body.pose(dt, m);
+  }
+  lying(dt) { this.vx = this.vz = 0; this.dress(dt); }
+}
+/** comes back as a heavy thing does: quickly at first, a breath too far, then still */
+const back = s => s <= 0 ? 1 : s >= 1.6 ? 0 : Math.exp(-3.2 * s) * (Math.cos(2.1 * s) + 0.35 * Math.sin(2.1 * s));
+export { back };
