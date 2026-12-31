@@ -12,7 +12,7 @@ The docker from exp/human-1 speaks six lines he was never fitted to, in five way
 5. together, the best so far: 70 % films, 30 % words (nearly all words on round sounds, because the film reader sees the rounding of lips only by half), and what must touch does touch.
 Everything besides the mouth (`page/being.js`) is the same for all five: breath, head, brows, eyes, blinks, seven moods.
 
-**Measured, best way, on the teeth and lips as drawn** (31 Dec, 09:49): no M, B, P, F, V missed on any line; at most 28 ms late and 36 ms early; shut within 0.2 s of silence; no trembling; at the joins of live pieces the mouth moves no more than at the same moments of the same lines made beforehand (.41 mm a picture against .43, `ruler/joins.py`); other sound from a given moment on changes nothing before it could have been heard (`ruler/ahead.py`). The other ways miss 14 (loudness), 8 (sound) and 13 (films alone) of these sounds; words alone miss none. The best way costs about .1 ms a picture and .7 to 6 ms a piece of sound; he starts 80 ms after the first piece came.
+**Measured, best way, on the teeth and lips as drawn** (31 Dec, 10:36): no M, B, P, F, V missed on any line; at most 28 ms late and 36 ms early; shut within 0.2 s of silence; no trembling; at the joins of live pieces the mouth moves no more than at the same moments of the same lines made beforehand (.39 mm a picture against .40, `ruler/joins.py`); other sound from a given moment on changes nothing before it could have been heard (`ruler/ahead.py`). The other ways miss 14 (loudness), 8 (sound) and 13 (films alone) of these sounds; words alone miss none. The best way costs about .1 ms a picture and .7 to 6 ms a piece of sound; he starts 80 ms after the first piece came.
 
 **Round one** (two fresh helpers, told nothing; films of 31 Dec 00:09). Points of 100, prepared / live:
 words 70 / 71, together 69 / 71, sound 45 / 42, films alone 32 / 31, loudness 10 / 13. Best minus loudness: +59 on both kinds. The helpers are models: they study the pictures in order against the sounds, they do not hear him.
@@ -50,6 +50,12 @@ words 70 / 71, together 69 / 71, sound 45 / 42, films alone 32 / 31, loudness 10
 - tongue: flat first, then forward, back the same way, never through shut teeth; its tip follows the back of the lower teeth
 - live: a t before a stressed vowel and a strong h are no longer swallowed by the listener ("Who told")
 
+**Mended after round three** (`films/before.py` measures it on the men, `ruler/before.py` on him):
+- breath before a line: one arch, lips part over three tenths of a second, widest a fifth before the voice, never still: 17 to 28 mm a second (were 3 to 18; the men 24)
+- f and v shut at .8 to 2.4 mm a picture (were up to 3.2; the men 1.9), and beside a vowel 2.3 mm of mouth stay open above the lip, so that some of the upper teeth are seen
+- out of w and r into the vowel at most 2.7 mm a picture (was 3.4)
+- round vowels close together ("don't know", "will you") keep one round mouth instead of one pucker each
+
 **Against the men, sound by sound** (what each part of the face does on a sound, told by the same reader): his upper lip goes .95 as far as theirs, the corners .99, the lower lip and chin 1.3 times; openings and speeds lie inside the men's range on all six lines.
 
 **The second head** (`head2/`): ICT-FaceKit's head (MIT, nobody in particular). 53 named points and a soft bend carry every movement of the docker over in 2 to 4 seconds; eyelids are the head's own. Round the corners of the mouth the carried movement is evened out along the skin, or they crumple when the lips draw in.
@@ -67,4 +73,4 @@ words 70 / 71, together 69 / 71, sound 45 / 42, films alone 32 / 31, loudness 10
 - a box for judges: `LINES=L python judge/side.py films out V box seed ways [lines]`; the key lies outside the box. Besides the films it holds the mouths of all ways in order, one row a film, and the films seen sideways over one another (a slit through the mouth over time, above sound and words). `judge/kit.py` makes one set of sheets a film, for a critic
 - the page: `python webpage/build.py films out page_folder seed points.json` (usage on top)
 
-**Next**: what round three still saw (above): a breath that moves, slower f and v, a slower step from w and r into the vowel. The page (private) and REPORT.md stand with the films and points of round three.
+**Next**: the films are drawn again with the last mends and two new judges (round four) are looking at them. Then: their points into REPORT.md, `judge/points.json` and the page (private, "Ron speaks six lines"; until then it shows the films and points of round three). Known and not mended: the tongue on th is a thin strip.
