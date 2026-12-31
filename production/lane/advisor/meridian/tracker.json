@@ -136,7 +136,7 @@
    "at": "2026-12-30T08:55",
    "news": "Paused on your work Mac on Thursday morning with seven of ten players done. It is finished on the third account: the last three players, the dull hours of a working day, then the report on the whole game.",
    "q": "game",
-   "wait": "third account, right after the guns",
+   "wait": "third account, after the guns",
    "start": "2026-12-31T21:00"
   },
   {
@@ -179,7 +179,7 @@
    "steps": [],
    "name": "Lips that move with speech",
    "what": "For recorded and live voices, on the new man.",
-   "wait": "",
+   "wait": "one to two more hours",
    "fit": "So that you have room on that account until then. Before Rita, so that she gets them too.",
    "q": "speak",
    "start": "2026-12-30T20:28",
@@ -510,15 +510,15 @@
   },
   {
    "where": "cloud",
-   "state": "waiting",
+   "state": "running",
    "steps": [],
    "name": "Guns, from A to Z",
    "what": "Range, menace, a fight with cover, one shot in the street. New: the echo of a shot is worked out from the walls around it.",
-   "wait": "you start it when the lips are finished, about 11:00 on Thursday; ten hours of work",
+   "wait": "until about 21:00 to 23:00 on Thursday",
    "fit": "In a yard of their own, like the hiding yard, so that the PC works for the evening you play on Sunday.",
    "q": "game",
-   "start": "2026-12-31T11:00",
-   "news": "Your choice of 30 December. They begin from the finished yard: its watchman already hears, hunts and speaks."
+   "start": "2026-12-31T11:04",
+   "news": "Started by you on Thursday at 11:04, beside the lips."
   },
   {
    "where": "later",
