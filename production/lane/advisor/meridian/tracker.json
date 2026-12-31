@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-31T23:51+01:00",
+ "updated": "2026-12-31T23:58+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -347,13 +347,26 @@
    "where": "pc",
    "state": "running",
    "steps": [],
+   "name": "The town moves to the south-east coast",
+   "what": "England, still 1990. Finds the exact stretch of coast, counts everything northern in our work and writes the rules for the change.",
+   "wait": "one page for you on Friday evening",
+   "fit": "Before any more lines are recorded.",
+   "q": "speak",
+   "start": "2027-01-01T00:05",
+   "news": "Your word of Thursday 23:56: A, properly and thoroughly. Ron's lines go first.",
+   "at": "2027-01-01T00:05"
+  },
+  {
+   "where": "pc",
+   "state": "running",
+   "steps": [],
    "name": "Live voices",
    "what": "First the best voice your PC can make, then fast. A two minute page for your ear, the first one this evening.",
-   "wait": "until Friday evening",
+   "wait": "Ron for your ear on Friday",
    "fit": "By Friday evening you can talk to Ron, Haigh and Ada out loud in a test copy.",
    "q": "speak",
    "start": "2026-12-28T13:10",
-   "news": "Round 7 is on the voices page: Ron in three accents, Danny without the doubled sound. Waits for your ear.",
+   "news": "You took Ron in his own south-eastern accent, and Danny is settled. Now Ron's sentences get real pauses; one version of him comes on Friday.",
    "at": "2026-12-29T20:50"
   },
   {
@@ -961,9 +974,10 @@
    "steps": [],
    "name": "Four pictures of our own quay",
    "what": "The same quay three times: as in the game, with a film's light, and with more things and wear. It shows whether our street lacks light or detail, and gives the builders a target.",
-   "wait": "through Saturday night",
+   "wait": "night of Wednesday 6 January",
    "q": "places",
-   "start": "2027-01-02T23:00"
+   "start": "2027-01-02T23:00",
+   "news": "Moved by four days, so that they show the harbour of the new place."
   }
  ],
  "parts_total": 1040,

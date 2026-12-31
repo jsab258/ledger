@@ -14,7 +14,9 @@ canon lines it changes, and canon cites the record at those lines.
 - LEDGER: open-town crime sim and social RPG. Single player, PC first.
 - Third-person, never first-person. PC only, on Windows. (Jafar, 2026-09-24,
   after an audit prompt wrongly called it first-person.)
-- Town: Meridian, a fictional British port town. One map, seven districts:
+- Town: Meridian, a fictional port town on the south-east coast of England (Jafar,
+  31 December 2026: "A but do it properly and thoroughly"; before that only "British",
+  and northern in the blueprint). One map, seven districts:
   the Hook (old port, Mickey's, the player's minicab office), Copper Row (market quarter), the Exchange
   (offices, lawyers), the Parade (nightlife), Fairview (residential hills), Ironside
   (industrial), Gullwing (faded resort waterfront).
