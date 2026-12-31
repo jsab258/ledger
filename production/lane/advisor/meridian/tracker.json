@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-31T11:04+01:00",
+ "updated": "2026-12-31T11:23+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -335,7 +335,7 @@
    "fit": "By Friday evening you can talk to Ron, Haigh and Ada out loud in a test copy.",
    "q": "speak",
    "start": "2026-12-28T13:10",
-   "news": "Danny is ready for your ear on the voices page since Thursday 11:00, half a minute, and one line of Ron twice. Rita's lines are being recorded anew.",
+   "news": "Your ear, Thursday 11:21: Danny is nearly there, too fast and too high when he is lively. Ron is too slow and a bit flat. Both are being mended, Ron first; a new page tonight or on Friday at noon.",
    "at": "2026-12-29T20:50"
   },
   {
@@ -764,7 +764,19 @@
    "start": "2026-12-29T23:05",
    "wait": "until Thursday 18:00",
    "at": "2026-12-30T14:53",
-   "news": "The envelope is made for the third time: no waving, no bowing. You got the film on Thursday at 11. Still weak: Frank stands stiff, and Danny never really opens the envelope."
+   "news": "The envelope goes into Sunday's evening as it is, at your word. Its faults are mended after that, in a job of its own."
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "The envelope, mended for good",
+   "what": "The first twenty for the evening, made with lists of touches on the game's own dressed people: smoking at the rail, handing something over, carrying a box, tea, the newspaper, sweeping, two who talk, a door, a car.",
+   "fit": "So that it is not forgotten: it is already laid in on your PC.",
+   "q": "move",
+   "start": "2027-01-05T07:00",
+   "wait": "begins on Tuesday, 5 January, 07:00",
+   "news": "Your word of 31 December: it really needs fixing. Frank gives with his whole body, Danny really opens it, no thumb goes through the paper. The same stiffness is looked for in all twenty movements."
   },
   {
    "where": "main",

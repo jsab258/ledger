@@ -927,3 +927,12 @@ Blueprint: 5.1.1, in lane-2026-11, production/lane/blueprint.
 5. Learned by faces2, rita2, mandy2: small faces become the model's own standard face, so heads large; over .38 it changes a known face, at .25 it smooths lines; 896 x 1152 and ComfyUI's own encoder hang the card.
 6. Later his picture page (..\studio1) gets a folder for each person: keep heads, mattes and measures in that shape where it costs nothing (studio1\NOTES.md).
 Blueprint: 5.1.1, in lane-2026-11, production/lane/blueprint.
+
+## touch2 (job 80, 5 January, 07:00)
+
+1. The owner, 31 December, 11:21, on the envelope, third time (..\touch1\films\show\01_give.mp4): "Envelope A but really needs fixing dont forget". A = it goes into Sunday's evening as it is; the faults are mended after that. That is this job.
+2. The faults, worst first, named by the advisor from pictures, by GPT-6.3 Astra and by a Claude who knew nothing (the same day, 11:00): (a) Frank stands like a post: only his arm moves, chest, hips, legs and head do nothing from .9 to 5.6 s, and he leans back a little; (b) Danny never opens the envelope: he tilts it about and puts it away, so the look inside is none; (c) at 7.8 to 8.2 s of the film Danny's thumb goes through the paper; (d) pocketing: shoulder and hip do not help, the hand only vanishes behind him; (e) Frank's right hand jumps two centimetres at 5.6 s.
+3. Two were recorded alone and set together by rule. What a giver does with his body: weight goes onto the front foot, the shoulder on the giving side comes forward, the other goes back, the head dips to the thing and comes up to the face; after it the weight goes back. Look at it in films of two people (..\touch1\films\raw, film 42164) picture by picture before anything is changed. Third time by rule on his arm alone is enough: take a recording in which somebody gives with his whole body, or let the walk's learned body (..\movement) carry the arm.
+4. The same fault, a body that does nothing while an arm works, is to be looked for in ALL twenty movements by a number (how far chest, hips and head travel while a hand travels more than 30 cm, beside the recordings), and the worst three are mended too.
+5. Checks as in touch1 (tools\check.py) and the five questions (block touch1, 12). Films at 60 pictures a second; nobody's praise counts, only his eye.
+Blueprint: 5.2, 1.6, 2.14, in lane-2026-11, production/lane/blueprint.

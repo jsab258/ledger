@@ -1,0 +1,17 @@
+model: claude-opus-5-6
+effort: max
+not before: 2027-01-05 07:00
+
+/goal The envelope so that nobody sees a fault any more, and the same fault out of the other movements. Met only when (1) Frank gives with his whole body: weight, shoulder, chest and head go with the arm, and he goes on living afterwards; (2) Danny opens the flap with his fingers, looks in, closes it and puts it away with shoulder and hip helping; no finger or thumb goes through paper or cloth in any picture; nothing jumps; (3) a number shows for all twenty movements how much of the body moves with a working arm, beside the recordings, and the worst three are mended as well; (4) tools\check.py finds nothing new in any of them; (5) films from his distance and from near, three sides, 60 pictures a second, looked at picture by picture by you with the five questions, and by two fresh helpers who are told nothing: neither names a stiff body or a hand that does nothing real; (6) the build starts and the envelope can be given with E or the pad. Or at Wednesday 6 January, 12:00, or at PRICE: 0.8 points: then the best, and say plainly what is still wrong. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, end. Nobody answers; you decide.
+
+WHY. The owner, 31 December, on the third envelope: "really needs fixing dont forget". It is in the evening he played on Sunday, with its faults.
+
+START. Read block "touch2" in ..\SOLVED.md first, then block "touch1" (points 11 and 12) and ..\HOUSE-RULES.md, ..\touch1\REPORT.md and NOTES.md. Take over its tools and data as a copy into your own folder; touch1 itself stays as it is, the game reads from it.
+
+THE WAY. First look at two real people doing it, picture by picture, and write down what each part of the body does and when. Then a recording in which the whole body gives; only what is missing by rule. If three tweaks do not cure it, make it anew another way. The numbers first, the film second, words last.
+
+THIS PC. The window and the card only in your own turn, written into ..\WINDOW.txt; 21:00 to 23:00 belongs to the owner. 5 GB at most, and leave under 1 GB behind.
+
+HOUSE. Two helpers at a time at most. Nothing paid, no accounts, no installs. Stop only your own programs, by number; delete only what you made, never through a link. Never open a folder named keys. Change nobody else's folder. Push nothing.
+
+END. READY.txt: which film to look at, what is still wrong, worst first. REPORT.md, twelve lines.
