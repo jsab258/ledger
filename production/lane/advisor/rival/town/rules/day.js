@@ -75,7 +75,7 @@ function facts(W, D, T) {
 }
 const pick = (W, D, T, k) => { const l = D.eve[k]; return l[Math.floor(chance(W, `${k}|${T.id}`) * l.length)]; };
 // ---- the morning ----
-const roomy = (W) => { if (W.nextWord(W) - W.now < 115) return false; let n = 0; for (const u of Object.values(W.dues)) if (!u.by && u.asks && u.place && W.me.keeps[u.id] !== false && u.at > W.now && u.at < at0(W, 1080)) n++; return n < 2; };
+const roomy = (W) => { if (W.nextWord(W) - W.now < 40) return false; /* an hour he has given his word for does not keep it away: he sees to it afterwards */ let n = 0; for (const u of Object.values(W.dues)) if (!u.by && u.asks && u.place && W.me.keeps[u.id] !== false && u.at > W.now && u.at < at0(W, 1080)) n++; return n < 3; };
 const ends = (W, D) => N(D).ends.find((x) => !Object.values(W.dues).some((u) => !u.by && u.asks && W.me.keeps[u.id] !== false && Math.abs(u.at - at0(W, x)) < 50)) ?? N(D).ends[0];
 // what somebody comes with he has to know himself
 const tells = (W, D, T, e) => { const me = me0(D), d = T.d; if (!d || M.has(W, me, d)) return; const h = M.has(W, T.p, d); if (h) M.learn(W, D, me, { d, how: 'told', from: T.p, at: where(W, D, T.p).at === W.me.where.at ? W.me.where.at : null, sure: Math.round(h.sure * 90) / 100, who: h.who, hop: (h.hop ?? 0) + 1, e }); };
@@ -85,7 +85,7 @@ function begins(W, D, c) {
   S.list[id] = T; const t = Th.brings(W, D, Th.rowOf(D, `dy.${T.kind}`), { p: T.p, q: T.q, more: { f: facts(W, D, T), eve: id, prev: e } }); if (!t) { delete S.list[id]; return false; } T.th = t.id; if (T.stage === 'comes') S.cur = id; return true;
 }
 // it is before him now: from here on it has its hour
-const asked = (W, D, t) => { const S = W.eve, T = S.list[t.eve]; if (!T || T.stage !== 'comes') return; T.stage = 'asked'; S.cur = T.id; S.next = dayOf(W.now) + N(D).every[0] + (chance(W, `next|${T.id}`) < 0.5 ? 0 : N(D).every[1] - N(D).every[0]); S.kinds.push(T.kind); S.wants.push(T.want); T.e = t.e; if (T.kind === 'owes' && !T.debt) T.debt = owe(W, { who: T.p, to: T.q, what: 'money', pence: T.pay, why: 'lay ready until it was taken', from: t.e }); tells(W, D, T, t.e); plan(W, T.end - 60, 'day.before', { key: T.id, id: T.id }); plan(W, T.end, 'day.ends', { key: T.id, id: T.id }); use(W, 'day.' + T.kind); use(W, 'day.wants.' + T.want); };
+const asked = (W, D, t) => { const S = W.eve, T = S.list[t.eve]; if (!T || T.stage !== 'comes') return; T.stage = 'asked'; S.cur = T.id; S.next = dayOf(W.now) + N(D).every[0] + (chance(W, `next|${T.id}`) < 0.7 ? 0 : N(D).every[1] - N(D).every[0]); S.kinds.push(T.kind); S.wants.push(T.want); T.e = t.e; if (T.kind === 'owes' && !T.debt) T.debt = owe(W, { who: T.p, to: T.q, what: 'money', pence: T.pay, why: 'lay ready until it was taken', from: t.e }); tells(W, D, T, t.e); plan(W, T.end - 60, 'day.before', { key: T.id, id: T.id }); plan(W, T.end, 'day.ends', { key: T.id, id: T.id }); use(W, 'day.' + T.kind); use(W, 'day.wants.' + T.want); };
 // he goes there, and whoever it is waits for him
 function off(W, D, T, b) {
   const p = whom(T); let at = null; T.tries++; for (const x of [...new Set([spot(W, D, p), homeOf(D, p)])]) { if (!x || D.place[x].off) continue; const m = W.now + Me.eta(W, D, x); if ((where(W, D, p).at === x && hold(W, D, p, m + 30, 'is there still')) || send(W, D, p, x, Math.max(W.now + 1, m - 2), 40, 'is there at that hour', 30) != null) { at = x; break; } }
@@ -94,6 +94,12 @@ function off(W, D, T, b) {
 // when and where somebody can be found next, as those who stand about there know it
 const nextAt = (W, D, p, end) => { for (let m = W.now + 10; m < end - 25; m += 10) { const w = where(W, D, p, m); if (w.at && !w.kept && !D.place[w.at].off && !asleep(W, D, p, m) && W.now + Me.eta(W, D, w.at) <= m + 5) return { place: w.at, hour: m }; } return {}; };
 const settled = (T, how, e) => { T.how = how; T.stage = 'done'; T.e = e; };
+// what he got rid of with one word at the first place holds only if it was what the other one wants. If not, that one comes to him the same afternoon
+const QUICK = new Set(['lent', 'alibi', 'quiet', 'self']), quick = (W, D, T, how, e) => { settled(T, how, e); const m = Math.min(W.now + 80 + 70 * chance(W, `back|${T.id}`), T.end - 85); if (m > W.now + 30) plan(W, m, 'day.back', { key: T.id + '|b', id: T.id }); };
+function holds(W, D, T) {
+  const t = tp(D, T.q), u = tp(D, T.p), c = chance(W, `holds|${T.id}`); if (T.how === 'lent') return T.want === 'cash' ? c > 0.2 + 0.8 * t.greed : c < 0.12;
+  if (T.how === 'alibi') return c < clamp(0.45 + 0.3 * W.regard[T.q] - 0.3 * t.law + (T.f.mine ? 0 : 0.05), 0.1, 0.8); if (T.how === 'self') return c < clamp(0.36 + 0.25 * u.nerve - 0.3 * t.grudge + 0.2 * tied(D, T.p, T.q), 0.08, 0.7); return c < clamp(0.45 - 0.35 * t.grudge + (T.f.upright ? -0.15 : 0.1), 0.08, 0.7);
+}
 // ---- what comes of an answer ----
 const DOES = {
   on: (W, D, T, t, e, now) => { T.stage = 'on'; T.took = true; T.at = 'q'; if (now) off(W, D, T, e); }, no: (W, D, T) => { T.stage = 'left'; }, leaves: (W, D, T) => { T.stage = 'left'; }, shuts: (W, D, T) => { T.stage = 'left'; T.shut = true; use(W, 'day.shuts'); },
@@ -111,8 +117,8 @@ const DOES = {
   confess: (W, D, T, t, e, keeps) => { M.learn(W, D, t.p, { d: T.d, how: 'told', from: me0(D), at: W.me.where.at, sure: 1, who: 4, hop: 1, e }); if (keeps) M.hush(W, t.p, T.d, e); }, tellsp: (W, D, T, t, e) => M.learn(W, D, t.p, { d: T.d, how: 'told', from: me0(D), at: W.me.where.at, sure: 0.9, who: 4, hop: 1, e }),
   hushes: (W, D, T, t, e) => { if (T.d && M.has(W, t.p, T.d)) M.hush(W, t.p, T.d, e); }, speaks: (W, D, T, t, e) => { const p = t.q, at = spot(W, D, p); if (where(W, D, p).at === at) hold(W, D, p, W.now + Me.eta(W, D, at) + 30, 'is there still'); Me.steps(W, [{ go: at }, { run: 'day.spoken', a: { id: T.id, p, e } }]); },
   crosses: (W, D, T, t, e) => like(W, T.w, -0.1, e), owed: (W, D, T, t, e) => { owe(W, { who: me0(D), to: T.w, what: 'favour', why: 'a hand taken away', from: e }); },
-  gave: (W, D, T) => { T.stage = 'left'; T.gave = true; }, alibi: (W, D, T, t, e) => settled(T, 'alibi', e), self: (W, D, T, t, e) => settled(T, 'self', e), lent: (W, D, T, t, e) => settled(T, 'lent', e), man: (W, D, T, t, e) => { const m = t.f.man; if (m) send(W, D, m, spot(W, D, T.p), W.now + 15, 100, 'does some work there', 60); T.sent = m; settled(T, 'man', e); },
-  quiet: (W, D, T, t, e) => { M.hush(W, T.p, T.d, e); settled(T, 'quiet', e); }, sign: (W, D, T, t, e) => { T.stage = 'on'; T.took = true; T.said.signed = true; plan(W, W.now + 40, 'law.tell', { key: `dy|${T.p}|${T.d}`, who: T.p, d: T.d, e }); },
+  gave: (W, D, T) => { T.stage = 'left'; T.gave = true; }, alibi: (W, D, T, t, e) => quick(W, D, T, 'alibi', e), self: (W, D, T, t, e) => quick(W, D, T, 'self', e), lent: (W, D, T, t, e) => quick(W, D, T, 'lent', e), man: (W, D, T, t, e) => { const m = t.f.man; if (m) send(W, D, m, spot(W, D, T.p), W.now + 15, 100, 'does some work there', 60); T.sent = m; settled(T, 'man', e); },
+  quiet: (W, D, T, t, e) => { M.hush(W, T.p, T.d, e); quick(W, D, T, 'quiet', e); }, sign: (W, D, T, t, e) => { T.stage = 'on'; T.took = true; T.said.signed = true; plan(W, W.now + 40, 'law.tell', { key: `dy|${T.p}|${T.d}`, who: T.p, d: T.d, e }); },
   work: (W, D, T, t, e) => { T.stage = 'on'; T.took = true; Me.steps(W, [{ go: spot(W, D, T.p) }, { stay: 100, why: 'has a load to carry' }, { run: 'day.worked', a: { id: T.id, b: e } }]); },
   turn: (W, D, T, t, e) => { owe(W, { who: T.p, to: me0(D), what: 'favour', why: 'one evening that ended well', from: e }); use(W, 'day.turn'); }, even: (W, D, T, t, e) => { const q = W.matters[T.mt]; if (q?.open) Mt.shut(W, D, q, 'thanked', e, 'a hand held out'); use(W, 'day.even'); }, eased: (W, D, T, t, e) => { const P = W.foe?.plan; if (P) W.foeEased(W, P.n, 0.35, e); use(W, 'day.eased'); },
 };
@@ -126,13 +132,21 @@ export const RUN = {
     if (where(W, D, p).at !== here) { const n = a.waits ?? 0, z = (W.errands[p] ?? []).find((x) => x.at === here && x.from > W.now && x.from - W.now <= 40), arr = n > 1 ? null : z ? z.from : send(W, D, p, here, W.now + 2, 30, 'comes in', 45); if (arr != null && arr < T.end - 10) { if (!n) note(W, { r: 'day.waits', k: 'day.waits', who: me0(D), to: p, at: here, b: [T.e, a.b], v: 1 }); Me.stay(W, Math.max(1, Math.ceil(arr - W.now)), 'waits at the door'); Me.steps(W, [{ run: 'day.there', a: { ...a, waits: n + 1 } }]); return; } note(W, { r: 'day.nobody', k: 'day.nobody', who: me0(D), to: p, at: here, n: nextAt(W, D, p, T.end), b: [T.e, a.b], v: 1 }); use(W, 'day.nobody'); Me.stay(W, 5, 'finds nobody'); return; }
     if (T.at === 'p') { comes(W, D, T, a); return; } const row = Th.rowOf(D, T.at === 'w' ? `dy.by.${T.want}` : T.at === 'face' ? 'dy.by.sorry' : `dy.at.${T.want}`), t = Th.opens(W, D, row, { p, q: T.p }, true, { f: facts(W, D, T), v: T.v, eve: T.id, prev: a.b && !String(a.b).startsWith('choice:') ? a.b : T.e }); hold(W, D, p, W.now + 30, 'talks with him'); Th.asks(W, D, t, row.s['1'], p); T.e = t.e; use(W, `day.at.${T.at}`);
   },
+  // the one who has it in hand comes himself: what was settled so quickly was not what he wants
+  'day.back': (W, D, a) => {
+    const T = W.eve.list[a.id], q = T?.q; if (!T || T.stage !== 'done' || !QUICK.has(T.how) || T.held || W.now > T.end - 60 || !alive(W, q) || refuses(W, q) || where(W, D, q).kept) return; if (holds(W, D, T)) { T.held = true; use(W, 'day.holds'); return; } if (Me.held(W) || W.nextWord(W) - W.now < 25 || !Th.canCome(W, D, q)) { plan(W, W.now + 15, 'day.back', a); return; }
+    const me = me0(D), how = T.how, lent = T.pay, row = Th.rowOf(D, `dy.back.${T.want}`), more = how === 'lent' && T.want === 'cash'; let e = T.e;
+    if (how === 'lent') { const b = W.debts.find((z) => z.open && z.who === T.p && z.to === me && z.from === T.e); if (purse(W, T.p) < lent) { T.held = true; return; } if (more) { e = move(W, { ...base(W, D, T, 'pays', { who: T.p, to: q, b: [T.e] }), n: { pence: lent } }, [['p:' + T.p, 'p:' + q, lent]]); T.pay = round(clamp(lent * 0.3, 500, 2500)); } else { e = move(W, { ...base(W, D, T, 'brings', { who: q, to: me, b: [T.e] }), n: { pence: lent, q: T.p } }, [['p:' + T.p, 'pocket', lent]]); if (b) lower(W, b.id, b.pence, e); } }
+    else e = note(W, base(W, D, T, 'doubts', { who: q, to: T.p, b: [T.e], n: { how } })); T.e = e; T.back = how; T.how = null; T.took = true; T.stage = 'on'; T.at = 'q'; W.eve.cur = T.id;
+    const t = Th.opens(W, D, row, { p: q, q: T.p }, true, { f: { ...facts(W, D, T), back: more ? 'more' : how, lent }, v: T.v, eve: T.id, until: T.end - 5 }); t.prev = e; t.k = 0; Th.goes(W, D, t, '1'); use(W, 'day.back.' + how);
+  },
   'day.worked': (W, D, a) => { const T = W.eve.list[a.id]; if (T?.stage !== 'on') return; const e = note(W, { r: 'day.worked', k: 'day.work', who: me0(D), to: null, at: W.me.where.at, b: [a.b], v: 1 }); settled(T, 'himself', e); use(W, 'day.worked'); },
   // half an hour before the time whoever means it sets out
   'day.before': (W, D, a) => { const T = W.eve.list[a.id]; if (!T || T.how || !['seen', 'owes'].includes(T.kind) || !alive(W, T.p) || !alive(W, T.q)) return; const w = where(W, D, T.p, T.end), at = T.kind === 'owes' ? homeOf(D, T.p) : w.at && !D.place[w.at].off ? w.at : homeOf(D, T.p); T.place = at; if (where(W, D, T.q).at === at) hold(W, D, T.q, T.end + 10, 'has something to do there'); else send(W, D, T.q, at, T.end - 1, 12, 'has something to do there', 25); if (where(W, D, T.p).at === at) hold(W, D, T.p, T.end + 10, 'is at home'); else send(W, D, T.p, at, T.end - 4, 25, 'waits there', 25); },
   'day.ends': (W, D, a) => {
     const S = W.eve, T = S.list[a.id]; if (!T || T.stage === 'over') return; const c = chance(W, `ends|${T.id}`), t = tp(D, T.q), u = tp(D, T.p), gone = !alive(W, T.p) || !alive(W, T.q) || where(W, D, T.p).kept || where(W, D, T.q).kept; T.stage = 'over'; S.cur = null; if (gone) { use(W, 'day.nothing'); return; }
-    if (T.how === 'alibi' && c > clamp(0.62 + 0.3 * W.regard[T.q] - 0.3 * t.law + (T.f.mine ? 0 : 0.05), 0.15, 0.9)) { const e = note(W, { r: 'day.lied', k: 'day.lied', who: T.p, to: T.q, at: null, c: ['p:' + me0(D)], b: [T.e], v: 0 }); T.how = null; T.e = e; like(W, T.q, -0.1, e); use(W, 'day.lied'); }
-    if (T.how === 'self') { const ok = c < clamp(0.42 + 0.25 * u.nerve - 0.3 * t.grudge + 0.2 * tied(D, T.p, T.q), 0.1, 0.8), e = note(W, { r: 'day.self', k: 'day.self', who: T.p, to: T.q, at: null, n: { ok }, c: ['p:' + me0(D)], b: [T.e], v: 0 }); T.e = e; if (!ok) T.how = null; use(W, 'day.self'); }
+    if (T.how === 'alibi' && !T.held && c > clamp(0.62 + 0.3 * W.regard[T.q] - 0.3 * t.law + (T.f.mine ? 0 : 0.05), 0.15, 0.9)) { const e = note(W, { r: 'day.lied', k: 'day.lied', who: T.p, to: T.q, at: null, c: ['p:' + me0(D)], b: [T.e], v: 0 }); T.how = null; T.e = e; like(W, T.q, -0.1, e); use(W, 'day.lied'); }
+    if (T.how === 'self') { const ok = T.held || c < clamp(0.42 + 0.25 * u.nerve - 0.3 * t.grudge + 0.2 * tied(D, T.p, T.q), 0.1, 0.8), e = note(W, { r: 'day.self', k: 'day.self', who: T.p, to: T.q, at: null, n: { ok }, c: ['p:' + me0(D)], b: [T.e], v: 0 }); T.e = e; if (!ok) T.how = null; use(W, 'day.self'); }
     if (!T.how && !T.took && c < 0.16) { T.how = 'alone'; const e = note(W, { r: 'day.gets', k: 'day.gets', who: T.p, to: null, at: null, n: { away: true }, c: ['p:' + me0(D)], b: [T.e], v: 0 }); W.tellHim?.(W, D, e, null); use(W, 'day.alone'); return; } if (T.how) well(W, D, T); else ill(W, D, T); morrow(W, D, T);
   },
   // the day after: whoever gave way, whoever has his word, whoever was named or was sent away comes with what has become of it
@@ -179,4 +193,14 @@ function ill(W, D, T) {
 function back(W, D, p, d) {
   const T = W.eve && Object.values(W.eve.list).find((z) => z.kind === 'thing' && z.d === d && z.p === p && z.how); if (!T) return false; if (!T.knew && W.deeds[d]?.by === me0(D) && M.has(W, p, d)?.who === 4) { T.knew = true; plan(W, W.now + 40, 'day.after', { key: T.id + '|k', id: T.id, how: 'knew', who: p, q: T.q }); } return true;
 }
-export const WIRE = { eveBack: back, eveAsked: asked, eveDoes: (W, D, t, e, what, ...x) => { const T = W.eve.list[t.eve]; if (T) DOES[what](W, D, T, t, e, ...x); } };
+// whoever has nothing on the mind speaks of what is true all the same: where the one is that was looked for in vain, the night
+// they were out together, or what the day has brought
+function idles(W, D, p, e) {
+  const me = me0(D), say = (k, n, b) => { const x = note(W, { r: 'day.idle', k: 'idle.' + k, who: p, to: me, at: W.me.where.at, n, b: [e, ...b], v: 1 }); use(W, 'day.idle.' + k); return x; };
+  const l = []; let z = null, w = null, y = null; for (let i = W.log.length - 1; i >= 0 && W.log[i].m > W.now - 2.5 * DAY; i--) { const x = W.log[i]; if (!z && x.m > W.now - DAY && x.who === me && ['nobody.there', 'misses', 'day.nobody'].includes(x.k) && x.to !== p && alive(W, x.to)) z = x; if (!w && x.k === 'job.night' && x.to === p) w = x; if (x.m > W.now - 1.2 * DAY && DAYS.has(x.k) && x.who !== me && x.to !== me && !x.c?.includes('p:' + me) && !W.eve.told?.includes(x.id)) { if (x.who === p || x.to === p) y ??= x; else if ((W.knows[x.who] || W.knows[x.to]) && !(x.b ?? []).some((q) => W.log[W.index[q]]?.who === me)) l.push(x); } }
+  const at = z && nextAt(W, D, z.to, W.now + 660); if (at?.place) { say('where', { q: z.to, ...at }, [z.id]); return; } if (w) { say('night', { place: w.at, far: tp(D, p).nerve < 0.5 || undefined }, [w.id]); return; } y ??= l.sort((g, h) => near(D, p, h) - near(D, p, g) || h.m - g.m)[0]; if (y) { (W.eve.told ??= []).push(y.id); say('day', { of: y.id, own: y.who === p || y.to === p || undefined }, [y.id]); }
+}
+const near = (D, p, x) => Math.max(...[x.who, x.to].filter((q) => D.people[q]).map((q) => tied(D, p, q)), 0) + (x.at && x.at === homeOf(D, p) ? 0.5 : 0);
+// what somebody tells of the day: money that came or went, and what was done to them
+const DAYS = new Set(['blames', 'two.paysq', 'buys.back', 'sits.up', 'looks.for', 'week.pays', 'sells.goods', 'lets.lie', 'shows.it', 'grumbles', 'day.pays', 'day.lost', 'day.earns']);
+export const WIRE = { nextAt: (W, D, p, end) => { const x = nextAt(W, D, p, end ?? W.now + 700); return x.place ? x : { none: true }; }, idles, eveBack: back, eveAsked: asked, eveDoes: (W, D, t, e, what, ...x) => { const T = W.eve.list[t.eve]; if (T) DOES[what](W, D, T, t, e, ...x); } };
