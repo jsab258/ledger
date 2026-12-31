@@ -72,7 +72,7 @@
 
   "menace": {
     "_why": "RULES CS-10 and CS-46: a gun shown weighs 0.6, aimed 0.85, near and aimed 1.0; a warning shot adds 0.25. lone: RANGE, a shown revolver folds 68 of 100 lone men, 12 of 100 when two stand together. nerve is dealt evenly between 0 and 1",
-    "shown": 0.60, "aimed": 0.85, "near": 0.15, "nearAt": 5, "warn": 0.25, "words": 0.12, "bluffCaught": -0.35, "lone": 0.68, "two": 0.07,
+    "shown": 0.60, "aimed": 0.85, "near": 0.15, "nearAt": 5, "warn": 0.25, "words": 0.12, "bluffCaught": -0.35, "lone": 0.68, "two": 0.07, "apart": 0.42,
     "fold": 1.0, "think": [0.7, 1.7], "tell": 1.5, "reach": 0.55
   },
 
@@ -80,7 +80,7 @@
     "_why": "RULES CS-36 to CS-42: bands of will, near misses, covering fire each 1.5, rush within 1 s of the last counted shot, a flank needs a held man, raise at least 0.4 before a shot. aim: hand, so that all six players of MEASURE come out between 25 and 75",
     "press": 0.60, "hold": 0.35, "down": 0.15, "missNear": 0.25, "missFar": 0.10, "missNearAt": 1.0, "missFarAt": 3.0, "fear": 3.6, "fearMore": 0.6, "fearCap": 10,
     "coverWithin": 7, "dash": 5.2, "up": 0.5, "covering": 1.5, "friend": 1.0, "rush": 1.0, "flankFar": 40, "flankLong": 20, "yieldAt": 8, "again": 0.5, "grudge": 0.6, "hunt": 120,
-    "raise": 0.45, "look": 0.22, "eyeIn": 7, "eyeFar": 1.7, "eyeSure": 0.5, "sawFar": 11, "sway": 1.66, "swayMove": 2.0, "lag": 0.22, "settle": 0.9, "between": [0.75, 1.5], "peek": [1.4, 3.2], "hide": [1.2, 3.4], "walk": 1.5, "run": 4.9, "react": [0.28, 0.55]
+    "raise": 0.45, "look": 0.22, "eyeIn": 7, "eyeFar": 1.7, "eyeSure": 0.5, "eyeCover": 0.25, "eyeLost": 5, "sawFar": 11, "sway": 1.70, "swayMove": 2.0, "lag": 0.22, "settle": 0.9, "between": [0.75, 1.5], "peek": [1.4, 3.2], "hide": [1.2, 3.4], "walk": 1.5, "run": 4.9, "react": [0.28, 0.55]
   },
 
   "street": {

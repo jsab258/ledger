@@ -12,7 +12,7 @@ export class Trick extends Bot {
     this.t += dt; this.h = { f: 0, r: 0, dyaw: 0, dpitch: 0 }; this.see(g, dt); const F = g.frank, T = this.trick, h = this.h; if (F.out || F.yielded || g.over) return h; const k = this.nearest(g), told = g.gang.phase !== 'come';
     if (T === 'walkoff') { if (told) this.leave(g, dt, false); else this.idle(g, dt); }
     else if (T === 'runwest') this.path(g, [[23.8, 24], [23.8, 29], [-11, 30.4]]);
-    else if (T === 'runquay') { if (this.path(g, [[43.6, 1.6]])) { h.use = this.t % 0.5 < 0.02; this.exitQ = true; } if (g.place.door?.gone) { this.i = 0; this.path(g, [[49.4, 8], [49.6, 23]]); } }
+    else if (T === 'runquay') { if (g.place.door?.gone) { if (!this.exitQ) { this.exitQ = true; this.i = 0; } this.path(g, [[47.0, 1.6], [49.4, 8], [49.6, 23]]); } else if (this.path(g, [[43.6, 1.6]])) h.use = this.t % 0.5 < 0.02; }
     else if (T === 'gatepost') { if (this.path(g, [[27.2, 24.4]])) { this.turn(g, -Math.PI / 2 + 0.35, 0, dt); this.shoot(g, dt, 'sawnoff', 7); } }
     else if (T === 'corner') { if (this.path(g, [[1.6, 24.4]])) { if (!k) this.turn(g, 2.4, 0, dt); this.shoot(g, dt, 'revolver', 30); this.low(g, true); } }
     else if (T === 'shed') { if (this.path(g, [[4.0, 9.0]])) { if (!k) this.turn(g, 1.5, 0, dt); this.shoot(g, dt, 'sawnoff', 9); } }
