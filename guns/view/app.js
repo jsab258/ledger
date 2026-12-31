@@ -7,6 +7,7 @@ import { Hands, none } from './hands.js';
 import { Sound } from '../sound/sound.js';
 import { story } from './story.js';
 import { drawPlan } from './plan.js';
+import { J } from '../../src/body.js';
 
 const $ = i => document.getElementById(i), Q = new URLSearchParams(location.search), DRIVE = Q.has('drive'), DT = 1 / 60;
 const keep = (() => { try { return JSON.parse(localStorage.getItem('guns') || '{}'); } catch { return {}; } })(), put = () => { try { localStorage.setItem('guns', JSON.stringify(keep)); } catch { } };
@@ -60,5 +61,5 @@ function pace(dt) { if (document.hidden || dt > 0.09) return; fine.t += dt; fine
 hands = new Hands({ canvas: $('c'), any, asleep: () => run.paused }); hands.speed = keep.speed || 1; show.still = keep.still;
 begin({ seed: run.seed, scene: DRIVE ? Q.get('scene') || 'range' : 'range' }); run.past.range = { n: 1 };
 if (!DRIVE) { list(true); tell(); const go = () => { $('wait')?.remove(); try { window.focus(); $('c').focus({ preventScroll: true }); } catch { } requestAnimationFrame(frame); }; Promise.race([show.ready(), new Promise(r => setTimeout(r, 12000))]).then(go, go); } else $('wait')?.remove();
-window.yard = { show, begin, start, step, run, hands, calls, T, draw: () => { if (Q.has('calls')) write(1 / 30); show.draw(); }, write, after, story, drawPlan, sound, get game() { return game; } };
+window.yard = { J, show, begin, start, step, run, hands, calls, T, draw: () => { if (Q.has('calls')) write(1 / 30); show.draw(); }, write, after, story, drawPlan, sound, get game() { return game; } };
 void N;
