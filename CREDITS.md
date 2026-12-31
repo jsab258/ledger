@@ -29,3 +29,22 @@ What the page is made of, and under what terms a sold game may use it:
 - **Overpass**, the letters (`yard/view/overpass-600.woff2`, `overpass-700.woff2`), SIL Open Font License 1.1, copyright 2021 The Overpass Project Authors; the licence lies beside them.
 - Tools that stay here and are not shipped: Flite, Praat through parselmouth (GPL), numpy, scipy, Node, Playwright, ffmpeg.
 - Names on walls and lorries are made up or plain words ("SKERRY & SON, HAULAGE, DOCK SIDE, TEL. 4417", "TELEPHONE").
+
+## The guns yard (branch exp/guns)
+
+What the page is made of, and under what terms a sold game may use it:
+
+- **Everything in `guns/`**: written here, with parts of our own `src/` (the walking man) and `yard/view/` (surfaces, building of shapes, some
+  noises). Every surface, shape, car, gun, man and sound is worked out by code when the page opens. No picture, model or recording is loaded,
+  except the voices. The two guns are of no real make.
+- **The voices**, `guns/sound/voice.mp3`: our own sentences (`guns/sim/lines.js`), read by the free speech model **Kokoro-82M** (Apache License
+  2.0; its makers allow use in sold products; voices bm_george, bm_lewis, bm_daniel, bm_fable, bf_emma, bf_alice), then bent into shouts by
+  our own program (`play/voice/shout.py`). The model itself is not in the page. No real person's voice was copied by us. A sold game should
+  have actors say the lines.
+- **three.js r180**, MIT licence (`ref/THREE-LICENSE.txt`), copyright 2010-2025 three.js authors.
+- **Overpass**, the letters (`guns/fonts/`), SIL Open Font License 1.1, copyright 2021 The Overpass Project Authors; the licence lies beside them.
+- Tools that stay here and are not shipped: kokoro-onnx 0.7.0 and onnxruntime 1.32.0 (both MIT, they only run the model),
+  phonemizer 3.6.0 (GPL 3), espeakng-loader 0.2.4 (carries eSpeak NG, GPL 3), praat-parselmouth 0.4.7 (GPL 3), numpy, scipy (BSD), ffmpeg, Node,
+  Playwright. Only what they put out, our own sentences as sound, is in the page.
+- Numbers and habits taken from sources (how often men hit, how echoes return, how long loading takes) are named with their sources in `ref/guns/`.
+- Names on walls, lorries and shop fronts are made up.

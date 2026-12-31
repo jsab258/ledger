@@ -31,7 +31,7 @@
   "body": { "_why": "what a shot and a hit do to a whole body. kick: how far trunk and shoulder go back with the gun (times kick.body); step: the sawn-off costs half a step, m/s at once; lean: a hit throws the trunk, about 15 to 25 degrees; shove: and moves him, m/s, for shoveFor; reel: seconds without aim, and per strength. All by hand, on films", "kick": 0.26, "kickTwist": 0.20, "kickKnee": 0.25, "step": 1.35, "lean": 1.25, "shove": 0.75, "shovePer": 0.40, "shoveFor": 0.16, "reel": 0.35, "reelPer": 0.16, "clutch": 1.6 },
   "wounds": {
     "_why": "RULES CS-31: a hit in the arm makes a man drop what that hand holds, one in the leg stops a runner. Three strengths: 3 full, 2 after one layer, 1 after two; under 1 it does not come through. mortal: a strike this near the middle of chest or head. deep: this near, and he goes down; further out it is a wound in the side and he keeps his feet, once. shot (birdshot): how many of the 40 bundles, times what is left of their push at that range, make which strength; mortalShot: by range, how near its middle passes to the middle of the chest",
-    "full": 3, "deepRound": 0.044, "deepShot": 0.5, "mortalRound": 0.052, "headRound": 0.075,
+    "full": 3, "sideDrop": 0.5, "deepRound": 0.031, "deepShot": 0.5, "mortalRound": 0.021, "headRound": 0.075,
     "shotPush": [[0, 1.0], [3, 1.0], [6, 0.72], [10, 0.50], [20, 0.16], [30, 0.05]],
     "shotDown": 9, "shotHurt": 3.2, "shotSting": 0.6, "mortalShot": [[3, 0.035], [10, 0.051], [20, 0.009], [30, 0]]
   },
@@ -72,7 +72,7 @@
 
   "menace": {
     "_why": "RULES CS-10 and CS-46: a gun shown weighs 0.6, aimed 0.85, near and aimed 1.0; a warning shot adds 0.25. lone: RANGE, a shown revolver folds 68 of 100 lone men, 12 of 100 when two stand together. nerve is dealt evenly between 0 and 1",
-    "shown": 0.60, "aimed": 0.85, "near": 0.15, "nearAt": 5, "warn": 0.25, "words": 0.12, "bluffCaught": -0.35, "lone": 0.68, "two": 0.07, "apart": 0.42,
+    "shown": 0.60, "aimed": 0.85, "near": 0.15, "nearAt": 5, "warn": 0.25, "words": 0.12, "bluffCaught": -0.35, "lone": 0.68, "two": 0.07, "apart": 0.50,
     "fold": 1.0, "think": [0.7, 1.7], "tell": 1.5, "reach": 0.55
   },
 

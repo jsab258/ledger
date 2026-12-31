@@ -13,6 +13,7 @@ export class Trick extends Bot {
     if (T === 'walkoff') { if (told) this.leave(g, dt, false); else this.idle(g, dt); }
     else if (T === 'runwest') this.path(g, [[23.8, 24], [23.8, 29], [-11, 30.4]]);
     else if (T === 'runquay') { if (g.place.door?.gone) { if (!this.exitQ) { this.exitQ = true; this.i = 0; } this.path(g, [[47.0, 1.6], [49.4, 8], [49.6, 23]]); } else if (this.path(g, [[43.6, 1.6]])) h.use = this.t % 0.5 < 0.02; }
+    else if (T === 'slipquay') { if (g.place.door?.gone) { if (!this.exitQ) this.exitQ = g.t; if (g.t - this.exitQ > 0.9) { if (!this.on) { this.on = true; this.i = 0; } this.path(g, [[47.0, 1.6], [49.4, 8], [49.6, 23]]); } else this.low(g, true); } else { const d = hyp(43.9 - F.x, 0.9 - F.z); if (this.path(g, [[43.9, 0.9]], d > 12)) this.low(g, true); } }
     else if (T === 'gatepost') { if (this.path(g, [[27.2, 24.4]])) { this.turn(g, -Math.PI / 2 + 0.35, 0, dt); this.shoot(g, dt, 'sawnoff', 7); } }
     else if (T === 'corner') { if (this.path(g, [[1.6, 24.4]])) { if (!k) this.turn(g, 2.4, 0, dt); this.shoot(g, dt, 'revolver', 30); this.low(g, true); } }
     else if (T === 'shed') { if (this.path(g, [[4.0, 9.0]])) { if (!k) this.turn(g, 1.5, 0, dt); this.shoot(g, dt, 'sawnoff', 9); } }
@@ -26,7 +27,7 @@ export class Trick extends Bot {
     return h;
   }
 }
-export const TRICKS = { walkoff: 'walks off while they talk', runwest: 'runs out of the gate at once', runquay: 'breaks the quay door at once', gatepost: 'waits by the gate with the sawn-off', corner: 'sits in the far corner and shoots what comes', shed: 'waits by the shed with the sawn-off', hide: 'hides in the corner till the siren', rush: 'runs at them with the sawn-off', words: 'aims and only shouts', over: 'only fires over their heads', stand: 'stands in the open and shoots', circle: 'runs round a car, firing from the hip', nothing: 'does nothing at all' };
+export const TRICKS = { walkoff: 'walks off while they talk', runwest: 'runs out of the gate at once', runquay: 'runs to the quay door and slips out', slipquay: 'creeps to the quay door and slips out behind him', gatepost: 'waits by the gate with the sawn-off', corner: 'sits in the far corner and shoots what comes', shed: 'waits by the shed with the sawn-off', hide: 'hides in the corner till the siren', rush: 'runs at them with the sawn-off', words: 'aims and only shouts', over: 'only fires over their heads', stand: 'stands in the open and shoots', circle: 'runs round a car, firing from the hip', nothing: 'does nothing at all' };
 export function one(kind, seed) { const g = new Game({ seed, scene: 'fight' }), b = new Trick(kind, seed); try { while (!g.done && g.t < 300) g.step(b.hands(g)); } catch (e) { return { kind, seed, how: 'broke', t: g.t, left: 0, why: e.message, log: g.log.slice(-16).map(l => `${l.t.toFixed(1)} ${l.k} ${l.who?.name || ''} ${l.text || l.out || l.zone || ''}`), men: g.men.map(m => `${m.name} ${m.act.k} gun ${m.gun} has ${Object.keys(m.guns).join('+')} put ${m.put}`) }; } return { kind, seed, how: g.over?.how || 'time', t: g.over?.t ?? g.t, left: g.men.filter(m => m.able && !m.yielded).length }; }
 if (!isMainThread) parentPort.postMessage(workerData.jobs.map(j => one(...j)));
 else if (process.argv[1] === fileURLToPath(import.meta.url)) {
