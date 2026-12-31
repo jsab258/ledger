@@ -2,17 +2,20 @@
 
 ## Third round: branch `pc2/town-3` (from `pc2/town-2`), begun 30 December 2026. Ends when it is met, or on Friday 1 January 2027 at 20:00
 
-**Where it lies (Thursday 31 December, 04:00).** Round two is done and frozen in `check/second.txt` (`node check/old.mjs [workers] second` compares; never write
+**Where it lies (Thursday 31 December, 06:15).** Round two is done and frozen in `check/second.txt` (`node check/old.mjs [workers] second` compares; never write
 that file again). Round three: all six changes stand, each behind its switch, and reach their numbers over 100 lives; a fresh critic's 15 findings are answered in
-`proof/critic-3.md`. **Players one and two of ten have played (`proof/players-3.md`): one went on to the end, two stopped after the third day.** What both
-called dull, the middle of a working day, is mended: he goes by himself where he has given his word and a drive goes on after a small scene (`play/hand.mjs`:
+`proof/critic-3.md`. **Players one, two and three of ten have played (`proof/players-3.md`): one and three went on after each of their three days, two went on twice and said "stop" after
+the third, the last.** What all three called dull, the free hours of a working day, is mended: he goes by himself where he has given his word and a drive goes on after a small scene (`play/hand.mjs`:
 `runOn`, `goesOn`), the town turns first to people he already has to do with (`rules/known.js`, used by `threads.js`, `two.js`, `left.js`, `life.js`,
 `fares.js`), the list of a free hour has six answers at most and learns what this player passes over (`untaken`, `passes`), what is coming stands in full once
 a day. Whoever is kept in stands before the bench the next morning (`rules/court.js` `soon`, `forward`). A day inside is a day as well (`rules/inside.js`, `data/inside.json`, switch `weeks`):
 somebody who wants something is let in to him every afternoon, the watch in the evening, work or a name lets him out sooner; and a sentence is two to four
-days, not three to eight. Whoever may not drive sits down at the radio in the office (`rules/fares.js` `desk`).
+days, not three to eight. Whoever may not drive sits down at the radio in the office (`rules/fares.js` `desk`). **What hangs over him is on other people's
+minds too** (`rules/stake.js`, `data/stake.json`, switch `weeks`): somebody who likes him and has heard of a threat, a plan against him, a day in court or the
+rent goes round there for him, lends him some of it, speaks for him or sits up with him; and on the night of a sworn blow he can sit in the office without a
+light himself, or have a man sit there, and stand before whoever comes. An hour that was called off no longer strikes (`heads.come`, `matters.vow`).
 
-**What is next.** Players three to ten, one after the other: seeds 4103 to 4110 from day 15, 18, 22, 25, 30, 37, 43 and 47, three days each
+**What is next.** Players four to ten, one after the other: seeds 4104 to 4110 from day 18, 22, 25, 30, 37, 43 and 47, three days each
 (`node play/hand.mjs <game> from <day> [seed] [days]` begins in the middle of an ordinary life); after each: look their words up in the record, write them into
 `proof/players-3.md`, mend, check, commit. Then the dullest stretch of all ten mended and played again by two new ones, the long checks and the numbers
 once more on the last version, then `WHOLE-GAME.md`, measured with `node check/weeks.mjs [workers] [seeds] [style ...]`.

@@ -6,6 +6,7 @@ Each of them was told nothing, sat down in the middle of an ordinary life (one t
 |---|---|---|---|---|---|
 | 1 | 4101 | 8 to 10 | all three | 1 of 79 | three named, all three in the record |
 | 2 | 4102 | 11 to 13 | the first two; **stopped after the third** | 1 of 44 | three named; one in the record, one is only what the scene itself says, one came to nothing and the page did not say so |
+| 3 | 4103 | 15 to 17 | all three | 0 of 77 | three named, all three in the record |
 
 ## Player 1 (week two, Monday 22 to Wednesday 24 October)
 
@@ -38,3 +39,23 @@ Went on after Thursday ("to see whether the search finds anything and what the W
 - Whoever is kept in stands before the bench the next morning, not the next Tuesday. Hours in a cell until the bench: 47 in the middle of all cases before, 13 now.
 - The search is told, and what was taken; money that comes in while he is away is told; an hour that somebody had set him and that went by is told; whoever he rang from the cell comes too late, or says why not.
 - Beating a price down ends in a sum he can pay, or the page says that he has not got it. The people page says who has cooled towards him, and since when.
+
+Mended as well before player 3 sat down: the days inside (a day in a cell has its visits, its work and its people: whole days without a choice went from 13 of 13 to 0 of 2 in ten ordinary lives), the desk at the radio when he may not drive, and shorter sentences.
+
+## Player 3 (week three, Monday 29 to Wednesday 31 October)
+
+Went on after every day. After Monday: "because the window is due at half past eight, Danny Cammack is watching Ada Vane and George Cammidge has his bailiffs on Wednesday, and I want to see how those come out". After Tuesday: "mostly to see George Cammidge's bailiffs at ten past ten and whether the window and the Ada Vane business ever come due, though the lists of visits were getting samey". After Wednesday: "I would play a fourth day for Ada Vane at noon and the rent on Friday, though not many more unless the old threads stop repeating and start to close." No choice was unclear; three were shaky (being asked about Ada Vane a second time; going to the old firm's man without a word about what it costs or settles; "do more about it" without what can be done).
+
+- **Dullest:** Tuesday 19:45 to 21:00 and Wednesday 14:39 to 19:30: "filling time before an appointment or the curfew with drives and visits that brought a disputed pound, a lost umbrella and a broken phone box. None of it pressed on anything."
+- **Best:** Monday 17:54 to 19:00: the old firm's man names £216 by half past eight in the morning, and then Norman Dent puts a stamped envelope on the table at supper. Wednesday 09:26 to 10:16, the bailiffs at George Cammidge's, close behind.
+- **Counted:** keeping the evening for Malcolm Ruddock and not for Lily Tang (Tuesday 09:40), and from that Peter Tang standing up in the chapel hall in his place (told Wednesday 07:58); turning down the job of following a woman (Tuesday 08:11), and from that somebody doing it alone and badly (Wednesday 07:58); keeping the evening for Tadeusz Wrona and not for Norman Dent (Wednesday 09:40), and from that Dent going from shop to shop himself (21:49). All three are in the record. "The feeling that it counts was there, but uneven. Most of what came back arrived as a short note after the fact. The biggest blows, such as the window, came from choices made before I took over, so they did not feel like mine."
+- **Made no sense or came too often:** the window went by at 08:30, came at 23:33, and stood on the list after it as before; "Frank says no" twice without having been asked; the tin (£128.79, then £7.18); half of £126 shown as £63 and paid as £69; two dates for the robbery at the newsagent's; holding a witness against his will offered out of nowhere; the old firm's man and Bernard Gill at the head of nearly every list; "looks as if they had something to say", and then a trivial errand; "something else (16 more)"; very many names.
+- **Remembers:** the bailiff's list with "the tools of a trade may not be taken" in small print, and the man who had hoped nobody would read that far; Norman Dent so surprised by a good morning that he says it twice.
+
+**Mended after player 3.** The dull hours had one thing in common: what hung over him was on nobody's mind but his. Now it is on other people's minds too (`rules/stake.js`):
+
+- Whoever likes him and has heard of it (or is close to the other one) comes, rings or stops him because of it: offers to go round there and speak for him, or to take half the money along; lends towards the sum; sits in the office on the night that has been promised; stands up before the bench, or is asked for more than that; goes from door to door with a sheet before the licence hearing; has a word with one of those who plan something against him; or asks whether it is true. What comes of it is told: it is settled, cheaper, no better, or worse.
+- Against a blow that has been promised for a night he can sit up in the dark office himself, or pay a man to: then somebody stands there with half a brick, and he chooses (call the name, put the light on and ask what it would take, watch and hold it against them, take hold of them).
+- "Looks as if they had something to say" comes with such a thing first, and the list says what it is about.
+- Somebody who expects him waits a few minutes when he is on the way; he can put down what he has and ask for the rest until Friday; half is half; a deed is brought up by three people at the most, wherever they are; whoever gave him the job is the one left out, not the woman he was to follow.
+- "Do more about it" says what can be done; the long list comes in pages of eight; the second robbery at a place is called the second; money put through the book is told; what presses, but has been passed over twice, no longer heads every list.
