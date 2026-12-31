@@ -16,7 +16,7 @@ canvas#c{display:block;width:100vw;height:100vh;outline:0}
 #tell{position:fixed;left:34px;bottom:26px;max-width:min(46rem,90vw);transition:opacity .8s;text-shadow:0 1px 3px #000c;font-size:0.941rem;color:var(--dim)}
 #tell span{display:inline-block;margin:0 18px 4px 0}#tell b,#hint b,#stop b,#rounds b,#next b{color:var(--ink);font-weight:700;background:#0b0e14a8;border-radius:3px;padding:1px 7px 0;margin-right:6px}
 #calls p{position:fixed;left:0;top:0;white-space:nowrap;font-weight:700;font-size:1.235rem;text-shadow:0 1px 2px #000,0 0 10px #000a;will-change:transform}
-#calls p.terry{color:#ffd9a0}#calls p.col{color:#bfe0ff}#calls p.len{color:#d9f0c0}#calls p.constable{color:#cfd6ff}#calls p.frank{color:#fff}#calls p.m1,#calls p.w1{color:#e8dccb;font-size:1.059rem}
+#calls p.terry{color:#ffd9a0}#calls p.col{color:#bfe0ff}#calls p.len{color:#d9f0c0}#calls p.constable,#calls p.officer{color:#cfd6ff}#calls p.frank{color:#fff}#calls p.m1,#calls p.w1{color:#e8dccb;font-size:1.059rem}
 #calls p.l:before{content:'\25C2\00a0'}#calls p.r:after{content:'\00a0\25B8'}#calls p.b:before{content:'\25BE\00a0'}
 #words{position:fixed;right:30px;bottom:5.2rem;opacity:.86;margin:0;padding:0;list-style:none;text-shadow:0 1px 3px #000c;font-size:1.059rem}#words li{padding:2px 0}#words b{color:var(--lamp);display:inline-block;min-width:1.5em;text-align:right;margin-right:9px}
 #hint{position:fixed;left:50%;bottom:15%;transform:translateX(-50%);text-shadow:0 1px 3px #000c;font-size:1.059rem}

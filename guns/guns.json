@@ -72,7 +72,7 @@
 
   "menace": {
     "_why": "RULES CS-10 and CS-46: a gun shown weighs 0.6, aimed 0.85, near and aimed 1.0; a warning shot adds 0.25. lone: RANGE, a shown revolver folds 68 of 100 lone men, 12 of 100 when two stand together. nerve is dealt evenly between 0 and 1",
-    "shown": 0.60, "aimed": 0.85, "near": 0.15, "nearAt": 5, "warn": 0.25, "words": 0.12, "bluffCaught": -0.35, "lone": 0.68, "two": 0.07, "apart": 0.50,
+    "shown": 0.60, "aimed": 0.85, "near": 0.15, "nearAt": 5, "warn": 0.25, "words": 0.12, "bluffCaught": -0.35, "lone": 0.68, "two": 0.07, "apart": 0.50, "hurt": 0.32,
     "fold": 1.0, "think": [0.7, 1.7], "tell": 1.5, "reach": 0.55
   },
 

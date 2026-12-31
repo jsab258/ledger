@@ -12,7 +12,7 @@ from kokoro_onnx import Kokoro
 SR = 24000
 # who: voices mixed, pitch when he talks and when he shouts, size (bigger man < 1), pace
 WHO = { 'terry': ([('bm_george', 1)], 104, 168, 0.96, 1.06), 'col': ([('bm_lewis', 0.7), ('bm_daniel', 0.3)], 138, 226, 1.03, 1.18), 'frank': ([('bm_daniel', 1)], 118, 176, 0.99, 1.08), 'len': ([('bm_fable', 0.6), ('bm_lewis', 0.4)], 132, 214, 1.02, 1.12),
-        'constable': ([('bm_george', 0.45), ('bm_fable', 0.55)], 120, 182, 1.0, 1.05), 'm1': ([('bm_fable', 0.5), ('bm_daniel', 0.5)], 130, 206, 1.0, 1.12), 'w1': ([('bf_emma', 0.6), ('bf_alice', 0.4)], 214, 330, 1.0, 1.12) }
+        'constable': ([('bm_george', 0.45), ('bm_fable', 0.55)], 120, 182, 1.0, 1.05), 'officer': ([('bm_george', 0.6), ('bm_daniel', 0.4)], 126, 196, 0.98, 1.10), 'm1': ([('bm_fable', 0.5), ('bm_daniel', 0.5)], 130, 206, 1.0, 1.12), 'w1': ([('bf_emma', 0.6), ('bf_alice', 0.4)], 214, 330, 1.0, 1.12) }
 # force: 0 talks, 1 shouts
 MOOD = { 'talk': dict(k=0.0, swing=1.1, lift=0.0, drive=1.05, hold=0.0, end=-1.5), 'firm': dict(k=0.45, swing=1.15, lift=4.0, drive=1.6, hold=0.10, end=-2.0), 'shout': dict(k=1.0, swing=1.35, lift=8.0, drive=2.4, hold=0.25, end=-3.0), 'fear': dict(k=1.15, swing=1.55, lift=7.0, drive=2.0, hold=0.15, end=1.0) }
 SAY = [(r'’', "'"), (r'\bAh!', 'Aah!'), (r'\bCol\b', 'Coll'), (r'four-one-seven', 'four one seven')]
