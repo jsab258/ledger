@@ -60,7 +60,7 @@ def measure(M, d, w, x):
     for q, m in zip(Q, d['ways'][w]):
         for n, v in m.items(): q[n] = q.get(n, 0) + v
     # the breath before a sentence is measured by itself: the times of the sounds are taken without it, the silence with it
-    air = d.get('air') if w in ('words', 'films', 'together') else None; full = None
+    air = d.get('air') if w in ('words', 'films', 'together') else None; air = air.get(w) if isinstance(air, dict) else air; full = None
     if air and any(air):
         full = M.track(Q)['gap']; Q = [{n: v - a.get(n, 0) for n, v in q.items()} for q, a in zip(Q, air)]
     m = M.track(Q); t = np.arange(len(Q)) / FPS - d['lead']; g = m['gap']; r = dict(late=[], miss=[], notes=[]); line = d['true']; f = lambda s: int(np.clip(round((s + d['lead']) * FPS), 0, len(g) - 1)); gi = lambda s: np.interp(s, t, g)
