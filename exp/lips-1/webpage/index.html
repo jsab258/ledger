@@ -134,7 +134,7 @@ $('steps').append(...D.lines.map((q, i) => el('button', { id: 'line' + i, textCo
 addEventListener('keydown', e => { const i = e.key.toUpperCase().charCodeAt(0) - 65; if (e.key.length === 1 && i >= 0 && i < films.length && !e.ctrlKey && !e.metaKey) { touring = false; go(i, true); } });
 $('judges').textContent = D.judges; $('headnote').textContent = D.headnote;
 $('points').append(...D.points.map(p => { const d = el('div', { className: p.way === D.best ? 'top' : '' }), s = el('span', { className: 'pair' }); d.append(el('span', { textContent: NAMES[p.way] })); for (const [k, n] of [['prepared', 'made beforehand'], ['live', 'live']]) { const b = el('span', { className: 'bar' }), t = el('span'), i = el('i'); i.style.width = p[k] + '%'; t.append(i); b.append(el('span', { textContent: n }), t, el('b', { textContent: p[k] })); s.append(b); } d.append(s); return d; }));
-$('heads').append(...D.heads.map(h => { const d = el('div'), v = el('video', { src: h.src, controls: true, playsInline: true, preload: 'metadata' }); d.append(v, el('p', { textContent: h.text })); return d; })); if (!D.heads.length) $('second').remove();
+$('heads').append(...D.heads.map(h => { const d = el('div'), v = el('video', { src: h.src, poster: h.poster || '', controls: true, playsInline: true, preload: 'none' }); d.append(v, el('p', { textContent: h.text })); return d; })); if (!D.heads.length) $('second').remove();
 load(0);
 if (window.claude?.use) window.claude.use('db').then(async d => { db = d; if (!db) return; try { const s = await db.collection('picks').get(); for (const q of s.docs) if (!picks[q.id]) picks[q.id] = q.data(); draw(); } catch {} });
 }

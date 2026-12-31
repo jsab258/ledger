@@ -10,6 +10,6 @@ def main(films, say, out, seed, points, crf=23):
         d = json.load(open(f'{say}/{k}.json')); ws = WAYS[:]; rng.shuffle(ws); code = ''.join(rng.choice('bcdfghjkmnpqrstvwxz') for _ in range(4)); lines.append(dict(id=k, code=code, text=d['text'], kind=d['kind'], ways=ws))
         for i, w in enumerate(ws): f = f'{out}/films/{code}{"abcde"[i]}.mp4'; small(f'{films}/{k}_{w}.mp4', f, crf); total += os.path.getsize(f)
     heads = []
-    for i, h in enumerate(P.get('heads', [])): f = f'films/other{i + 1}.mp4'; small(h['film'], f'{out}/{f}', crf); total += os.path.getsize(f'{out}/{f}'); heads.append(dict(src=f, text=h['text']))
+    for i, h in enumerate(P.get('heads', [])): f = f'films/other{i + 1}.mp4'; small(h['film'], f'{out}/{f}', crf, 440, 560); total += os.path.getsize(f'{out}/{f}'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '1.0', '-i', f'{out}/{f}', '-frames:v', '1', '-q:v', '4', f'{out}/{f[:-4]}.jpg'], check=True); heads.append(dict(src=f, poster=f[:-4] + '.jpg', text=h['text']))
     data = dict(best=P.get('best', 'together'), names=NAMES, lines=lines, points=P['points'], judges=P['judges'], headnote=P.get('headnote', ''), heads=heads); open(out + '/data.js', 'w').write('window.DATA = ' + json.dumps(data, indent=1) + ';\n'); shutil.copy(here + '/index.html', out + '/index.html'); print(f'{total / 1e6:.1f} MB,', max((os.path.getsize(f'{out}/films/{f}'), f) for f in os.listdir(out + '/films')))
 if __name__ == '__main__': a = sys.argv; main(*a[1:6], *(a[6:7]))
