@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-31T11:46+01:00",
+ "updated": "2026-12-31T12:31+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -136,8 +136,8 @@
    "at": "2026-12-30T08:55",
    "news": "Paused on your work Mac on Thursday morning with seven of ten players done. It is finished on the third account: the last three players, the dull hours of a working day, then the report on the whole game.",
    "q": "game",
-   "wait": "third account, after the guns",
-   "start": "2026-12-31T21:00"
+   "wait": "third account, from 13:05 beside the guns, or after them",
+   "start": "2026-12-31T13:05"
   },
   {
    "where": "main",
@@ -175,16 +175,16 @@
   },
   {
    "where": "cloud",
-   "state": "running",
+   "state": "done",
    "steps": [],
    "name": "Lips that move with speech",
    "what": "For recorded and live voices, on the new man.",
-   "wait": "one to two more hours",
+   "wait": "",
    "fit": "So that you have room on that account until then. Before Rita, so that she gets them too.",
    "q": "speak",
    "start": "2026-12-30T20:28",
-   "news": "Runs again since Thursday morning: both lips close now, and breath runs into the first word.",
-   "at": "2026-12-30T20:28"
+   "news": "Finished on Thursday at 12:07: films and words together, recorded and live the same. You got the films; your eye decides whether it goes on every face.",
+   "at": "2026-12-31T12:07"
   },
   {
    "where": "cloud",
