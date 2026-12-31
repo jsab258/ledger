@@ -118,7 +118,7 @@ export const charge = (W, c) => { W.law.charges.push({ ...c, m: W.now }); }; exp
 export const raise = (W, n, e) => { W.law.stage = Math.min(3, W.law.stage + n); W.law.since = W.now; use(W, 'law.raised'); void e; };
 export function dropCharge(W, e) { const c = W.law.charges.find((q) => !q.done); if (!c) return; c.done = W.now; M.markDeed(W, c.d, 'settled', e); const x = note(W, { r: 'law.dropped', k: 'charge.dropped', who: D0(W), n: { deed: c.d }, b: [e], lifts: W.law.charges.some((q) => q !== c && !q.done && q.due === c.due) ? null : c.due, v: 2 }); void x; use(W, 'law.dropped'); }
 const D0 = (W) => W.dues[W.law.charges.at(-1)?.due]?.who ?? null;
-export { spend, stands, pick, clamp };
+export { spend, stands, pick, clamp, knowsOther, takeOther };
 export const sawMe = (W, p) => { W.law.seen[p] = W.now; };
 // the squad takes his prints, and leaves a zone on edge
 export const printed = (W) => { W.law.prints = true; }; export const setEdge = (W, zone, days) => { W.law.edge[zone] = W.now + days * DAY; };

@@ -8,7 +8,9 @@ that file again). Round three: all six changes stand, each behind its switch, an
 called dull, the middle of a working day, is mended: he goes by himself where he has given his word and a drive goes on after a small scene (`play/hand.mjs`:
 `runOn`, `goesOn`), the town turns first to people he already has to do with (`rules/known.js`, used by `threads.js`, `two.js`, `left.js`, `life.js`,
 `fares.js`), the list of a free hour has six answers at most and learns what this player passes over (`untaken`, `passes`), what is coming stands in full once
-a day. Whoever is kept in stands before the bench the next morning (`rules/court.js` `soon`, `forward`).
+a day. Whoever is kept in stands before the bench the next morning (`rules/court.js` `soon`, `forward`). A day inside is a day as well (`rules/inside.js`, `data/inside.json`, switch `weeks`):
+somebody who wants something is let in to him every afternoon, the watch in the evening, work or a name lets him out sooner; and a sentence is two to four
+days, not three to eight. Whoever may not drive sits down at the radio in the office (`rules/fares.js` `desk`).
 
 **What is next.** Players three to ten, one after the other: seeds 4103 to 4110 from day 15, 18, 22, 25, 30, 37, 43 and 47, three days each
 (`node play/hand.mjs <game> from <day> [seed] [days]` begins in the middle of an ordinary life); after each: look their words up in the record, write them into

@@ -30,5 +30,5 @@ export const ANSWER = {
   wall: (W, D, ask, o, b) => { const p = ask.who, e = note(W, { r: 'bars.wall', k: 'wall', who: p, to: D.roles.me, at: D.roles.station, n: { how: o.id }, b: [ask.a.e, b], v: 2 }); if (o.id !== 'talk to him') return; like(W, p, 0.06, e); tells(W, D, p, e, D.roles.station); },
 };
 // the door shuts: from here on
-const jailed = (W, D, a) => { W.bars = { rang: null, came: null, wall: null }; if (a.hours < 5) return; plan(W, a.from + 85, 'bars.call', { key: a.e, e: a.e, t: 0 }); plan(W, a.from + 170, 'bars.knocks', { key: a.e, e: a.e, t: 0 }); };
+const jailed = (W, D, a) => { W.bars = { rang: null, came: null, wall: null }; if (a.hours < 5) return; W.daysIn?.(W, D, a); plan(W, a.from + 85, 'bars.call', { key: a.e, e: a.e, t: 0 }); plan(W, a.from + 170, 'bars.knocks', { key: a.e, e: a.e, t: 0 }); };
 export const WIRE = { jailed };
