@@ -56,5 +56,17 @@
   "later": ["{who} lets him know that it is no matter: it can wait for some days, and {who.he} will ask again.", "{who} knows what Frank's evenings are like. It can be done another day, {who.he} says, and nothing is held against him."],
   "over": ["{who} says that it is over and done with, and that Frank need not think about it.", "{who} says that {who.he} has missed an hour or two {who.self}, and lets it rest."]
  },
+ "held": {
+  "holds": {
+   "aloud": ["{who} says before the whole rank that whoever sits in a cell should not give his word for an evening.", "{who} wants to know in front of everybody who pays for the hour that {who.he} stood there, while Frank sat behind a door."],
+   "about": ["{who} has told it at the caff and at the launderette: Frank did not come, because the police had him. It has grown on the way.", "{who} tells everybody who will listen where Frank was when {who.he} waited for him."],
+   "table": ["{who} had a chair put for Frank, and has had it carried out again. Where Frank sat instead is told on every quay.", "{who} waited a quarter of an hour, and then had Frank's cup taken away. {who.He} has heard since where he was."],
+   "silent": ["{who} has nothing to say to Frank for the time being. {who.He} knows where he was, and does not want to be seen with it.", "{who's} door stays shut to Frank for some days. {who.He} has heard where he sat."]
+  },
+  "lets": {
+   "later": ["{who} has heard where Frank was. It can wait for some days, {who.he} lets him know, and {who.he} will ask again.", "{who} lets him know that nobody can keep an hour from behind a door, and that {who.he} will ask again."],
+   "over": ["{who} has heard where Frank was, and says that nobody can keep an hour from behind a door.", "{who} lets him know that it is no matter: {who.he} has heard since who kept him."]
+  }
+ },
  "again": ["It is the second time that {who} asks.", "It is the third time that {who} asks."]
 }

@@ -29,6 +29,7 @@ function weighs(W, D, e) {
 }
 const itemOf = (W, th) => { for (const w in W.book.lists) for (const z of W.book.lists[w].items) if (z.th === th) return z; return null; };
 export function sees(W, D, e) {
+  if (W.weeks && e.k === 'makes.good') for (const id in W.book?.acts ?? {}) { const a = W.book.acts[id]; if (a.key === 'K paid.short/' && a.p === e.to) a.ans ??= e.id; } // the wages that were missing are paid: that is off the list
   const B = W.book; if (!B) return; for (const [d] of brought(W, D, e)) B.said[d] ??= e.id;
   const th = e.n?.th; if (th && ['thread', 'thread.news', 'thread.after'].includes(e.k)) { const z = itemOf(W, th); if (z) { if (!z.how) closed(W, z, ['heard', 'gone'].includes(z.as) ? 'forgotten' : z.as === 'self' ? 'himself' : 'said', e); } else for (const id in B.acts) { const a = B.acts[id]; if (a.th === th && !a.ans && a.m < e.m) a.ans = e.id; } }
   if (e.who === me0(D)) weighs(W, D, e);

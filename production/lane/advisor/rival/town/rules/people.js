@@ -18,7 +18,10 @@ function dutyRows(D, p, q, d) {
 const dutyAt = (W, p, m) => { const l = W.duty[p]; if (l) for (let i = l.length - 1; i >= 0; i--) if (m >= l[i].from && (l[i].to == null || m < l[i].to)) return l[i]; return null; };
 export const onDuty = (W, p) => { const l = W.duty[p]?.at(-1); return l && l.to == null ? l : null; };
 // one piece of work a person: a new one ends the old one. It begins at the next midnight, so that nobody is moved in the middle of a day.
-export function duty(W, D, p, q) { const l = (W.duty[p] ??= []), z = l.at(-1), from = (dayOf(W.now) + 1) * DAY; if (z && z.to == null) { if (q && z.as === q.as && z.at === q.at && z.a === q.a) return; z.to = from; if (z.from >= from) l.pop(); } if (q) { l.push({ from, to: null, rest: D.roles.caff, ...q }); use(W, 'people.duty'); } }
+export function duty(W, D, p, q) { const l = (W.duty[p] ??= []), z = l.at(-1), from = (dayOf(W.now) + 1) * DAY; if (z && z.to == null) { if (q && z.as === q.as && z.at === q.at && z.a === q.a) return; z.to = from; if (z.from >= from) l.pop(); } if (q) { l.push({ from, to: null, rest: D.roles.caff, ...q }); use(W, 'people.duty'); }
+  // from another post the way is another one: what he had promised for the days after is set off for from there (third round)
+  if (D) anew(W, D, p, from); else W.anew?.(W, p, from); }
+export function anew(W, D, p, from) { const later = W.weeks ? (W.errands[p] ?? []).filter((x) => x.leave >= from && x.to > x.from) : []; if (later.length) { W.errands[p] = W.errands[p].filter((x) => !later.includes(x)); for (const x of later) send(W, D, p, x.at, x.from, x.to - x.from, x.why, 5); use(W, 'people.duty.later'); } }
 const rowsOf = (W, D, p, m) => { const q = W.duty[p] ? dutyAt(W, p, m) : null; return q ? dutyRows(D, p, q, wday(m)) : D.day[p][wday(m)]; };
 export const level = (D, p) => (['principal', 'firm', 'rival_man', 'officer'].includes(D.people[p]?.kind) ? 1 : D.people[p] ? 2 : 3);
 const how = (D, a, b) => (metres(D, a, b) <= 200 ? 'foot' : 'bike');

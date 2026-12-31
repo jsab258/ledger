@@ -45,6 +45,7 @@ import * as Often from './often.js';
 import * as Inside from './inside.js';
 import * as Stake from './stake.js';
 import * as Wheel from './wheel.js';
+import * as Day from './day.js';
 import * as Face from './face.js';
 import * as Book from './book.js';
-export const EXTRA = [Things, Law, Beat, Call, Squad, Deeds, Matters, Asked, Heads, Fate, Firm, Crew, Hold, Rivals, Jobs, Story, Street, Days, Seen, Gear, Hands, Aid, Phone, Kept, Trade, Cars, Foe, Bars, Talked, Hearsay, Friends, Crowd, Big, Court, Threads, Near, Moods, Two, Left, Why, Ways, Weeks, Often, Inside, Stake, Wheel, Face, Book];
+export const EXTRA = [Things, Law, Beat, Call, Squad, Deeds, Matters, Asked, Heads, Fate, Firm, Crew, Hold, Rivals, Jobs, Story, Street, Days, Seen, Gear, Hands, Aid, Phone, Kept, Trade, Cars, Foe, Bars, Talked, Hearsay, Friends, Crowd, Big, Court, Threads, Near, Moods, Two, Left, Why, Ways, Weeks, Often, Inside, Stake, Wheel, Day, Face, Book];

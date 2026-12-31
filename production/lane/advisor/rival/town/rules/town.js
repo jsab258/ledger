@@ -22,7 +22,7 @@ for (const m of MODS) { join(RUN, m.RUN, 'run'); join(DO, m.DO, 'do'); join(ANSW
 for (const m of [...MODS]) if (m.settleDay) DAILY.push(m.settleDay); DAILY.push(Purse.settleDay); const WAITS = MODS.map((m) => m.waits).filter(Boolean);
 const END = 49 * DAY;
 // what a life carries besides its state: a few ways in for rule files that must not know each other
-const wire = (W, D) => { const q = Fares.question(D), def = (k, v) => Object.defineProperty(W, k, { value: v, enumerable: false, configurable: true, writable: true }); def('ask0', (w, a, e, p) => q(w, a, e, p, W)); def('nextWord', (w) => nextWord(w)); def('mustBe', (w) => mustBe(w)); def('etaTo', (w, place) => Me.eta(w, D, place)); def('debtOf', (w, d) => Purse.owe(w, d)); const mine = new Set(); for (const m of EXTRA) for (const k in m.WIRE ?? {}) { if (mine.has(k)) throw new Error('two rules for one wire: ' + k); mine.add(k); def(k, m.WIRE[k]); } };
+const wire = (W, D) => { const q = Fares.question(D), def = (k, v) => Object.defineProperty(W, k, { value: v, enumerable: false, configurable: true, writable: true }); def('ask0', (w, a, e, p) => q(w, a, e, p, W)); def('nextWord', (w) => nextWord(w)); def('mustBe', (w) => mustBe(w)); def('etaTo', (w, place) => Me.eta(w, D, place)); def('anew', (w, p, from) => P.anew(w, D, p, from)); def('debtOf', (w, d) => Purse.owe(w, d)); const mine = new Set(); for (const m of EXTRA) for (const k in m.WIRE ?? {}) { if (mine.has(k)) throw new Error('two rules for one wire: ' + k); mine.add(k); def(k, m.WIRE[k]); } };
 export function begin(D, seed, o = {}) {
   const W = { seed, off: o.off ?? [], without: o.without ?? null, over: false, choices: [], tried: {} }; On.set(W, o.on ?? D.on); const m0 = o.from ?? 9 * 60 + 10; R.start(W, m0); P.start(W, D); Bonds.start(W, D); Purse.start(W, D); Mem.start(W, D); Body.start(W, D); Me.start(W, D); Fares.start(W, D); for (const m of EXTRA) m.start?.(W, D); wire(W, D);
   R.plan(W, W.now + 20, 'memory.talk', { key: 'talk' }); R.plan(W, DAY - 1, 'town.day', { key: 'day' }); Purse.first(W, D); for (const m of EXTRA) m.first?.(W, D); if (['why', 'face', 'book'].some((k) => On.on(W, k))) W.eyes = 0; return W;
@@ -43,7 +43,7 @@ export const wayOf = (ask, o) => (ask.kind === 'free' ? `${o.do}:${o.a?.id ?? o.
 const ROUND = new Set(['fares.work', 'wheel.rank', 'heads.keep', 'life.wait', 'life.sleep', 'life.eat', 'things.fence']);
 const tried = (W, id) => { const c = W.choices; for (let i = c.length - 1; i >= 0 && W.now - c[i][0] < 480; i--) if (c[i][1] === 'free' && c[i][2] === id) return true; return false; };
 // what he could not finish before the next hour he gave his word for is not put to him (in the new town only)
-function fits(W, D, o, m) { if (!m || ROUND.has(o.do)) return true; const a = o.a ?? {}, p = a.at ?? a.place ?? (D.people[a.p ?? a.q] ? P.where(W, D, a.p ?? a.q).at : null); if (!D.place[p]) return true; const back = p === m.place ? 0 : Math.min(minutes(D, p, m.place), (W.me.nocar ? 1e4 : 0) + minutes(D, p, m.place, 'car')); return W.now + Me.eta(W, D, p) + back + 9 <= m.at; }
+function fits(W, D, o, m) { if (!m || ROUND.has(o.do)) return true; const a = o.a ?? {}, p = a.at ?? a.place ?? (D.people[a.p ?? a.q] ? P.where(W, D, a.p ?? a.q).at : null); if (!D.place[p]) return true; const back = p === m.place ? 0 : Math.min(minutes(D, p, m.place), (W.me.nocar ? 1e4 : 0) + minutes(D, p, m.place, 'car')); return W.now + Me.eta(W, D, p) + (W.weeks ? Math.ceil(back * 1.12) + 20 : back + 9) <= m.at; }
 export function offers(W, D) { const l = [], m = W.on ? mustBe(W) : null; for (const f of OFFERS) for (const o of f(W, D)) if ((ROUND.has(o.do) || !tried(W, o.id)) && fits(W, D, o, m)) l.push(o); return W.shade?.(W, D, l) ?? l; }
 const react = (W, D) => { for (const m of EXTRA) if (m.heard) for (const [p, d] of W.freshNow) m.heard(W, D, p, d); };
 // some rules look at everything that has been written down, once and in its order; what they write themselves goes by them too
@@ -52,7 +52,7 @@ function settleFresh(W, D) { for (let n = 0; n < 9; n++) { let k = 0; while (W.f
 // the town runs on by itself up to a minute while he is somewhere it cannot reach; what is held back is not acted on until later
 export function alongside(W, D, until, later, kept) { shutFor(W.street2?.shut); for (let ev; (ev = R.nextEvent(W)) && ev.at <= until;) { R.takeEvent(W); R.setNow(W, Math.max(W.now, ev.at)); Me.arrive(W); RUN[ev.run](W, D, ev.a); const l = Mem.takeFresh(W); kept.push(...l.filter(later)); Mem.refresh(W, l.filter((x) => !later(x))); settleFresh(W, D); W.watch?.(W); } R.setNow(W, Math.max(W.now, until)); Me.arrive(W); }
 // whoever expects him sees his lamps at the corner, and waits
-const STAYS = new Set(['evening', 'ride', 'visit', 'job', 'the favour']);
+const STAYS = new Set(['evening', 'ride', 'visit', 'job', 'the favour', 'court', 'questions', 'hearing']); // the bench takes another one first when he is on the stairs already
 function waitsYet(W, ev) {
   const d = W.weeks && ev.a?.due ? W.dues[ev.a.due] : null; if (!d || d.by || !STAYS.has(d.what)) return false;
   if (d.late === undefined) { if (ev.at !== d.at || !d.asks || !d.place || W.me.keeps[d.id] === false || !Me.coming(W, d.place, 20)) return false; R.lateBy(W, d.id, W.me.where.arrive + 1); } else if (ev.at !== d.late) return false;

@@ -11,6 +11,7 @@ Each of them was told nothing, sat down in the middle of an ordinary life (one t
 | 5 | 4105 | 22 to 24 | all three | 0 of 69 | three named; two in the record, the third is only what the scene itself says |
 | 6 | 4106 | 25 to 27 | all three | 3 of 36 | three named, all three in the record |
 | 7 | 4107 | 30 to 32 | all three | 2 of 63 | three named, all three in the record |
+| 8 | 4108 | 37 to 39 | all three | 3 of 83 | three named, all three in the record |
 
 ## Player 1 (week two, Monday 22 to Wednesday 24 October)
 
@@ -154,3 +155,30 @@ The first day of this seat begins in a cell: Frank had been out after ten. Went 
 - A step of a bigger job that he leaves for now is not put before him three times a day: he can go back to it himself, and it comes up by itself the next morning.
 - Whether much or little hangs on a visit shows at the door: some small thing, or something that will not wait.
 - Nobody pays back a loan with money that he has not got (found on the way).
+
+## Player eight (life 4108, Tuesday 20 to Thursday 22 November)
+
+The game that was begun on the other machine is lost; this is a fresh player in the same seat, and only this one counts.
+
+- **Went on** after Tuesday (Frank in a cell, the coin shop ahead, and "the gun really made Maureen Jensen back down"; "I am annoyed though that he was locked up for missing a hearing I had sent him to"), after Wednesday (the coins, and "the men in the yard at night were the best thing so far"; but "the second evening in a cell with the very same knock on the wall nearly made me stop"), and after Thursday, the last, "for the Friday, because everything I put off falls due on that one morning"; "I would not promise more days than that, since the scenes begin to repeat and the big job with the coins ended in one line".
+- **Unclear, 3 of 83:** "settle by name, from the tin" was said to cost nothing and took all he had, £35.25; "forty a week, and his own half", the name of a card; what Maureen Jensen wanted with "a meal that is kept hot" ("a good riddle"). He should have marked the coin shop three times more: who is coming for the drawer, what is wrong with driving twice, how one hour differs from another.
+- **Dullest:** Wednesday from 13:48 to 20:23, the second time in the cell: the same call, the same two answers for Pauline Kitching, the same knock on the wall, word for word. The biggest let-down: the job at the coin shop, over in one line and £50, and nobody came for the drawer.
+- **Best:** Wednesday 23:05 to Thursday 10:12: eleven people in the yard, Sheila's letter, Rita's clock, Malcolm's £30, Maureen Jensen's plate. "Nearly every time somebody stood in front of Frank and wanted one particular thing."
+- **Counted:** he sold Clive Ackroyd's stolen car (Tuesday), and the police kept the money (Wednesday 11:44), and Clive had it from the man who bought it and wanted £102 (Thursday 16:19); he asked Grace Rinaldi to say what he is worth (Tuesday 08:03), and she stood there before the bench (Wednesday 10:00); he told Maureen Jensen what he holds against her man (Tuesday 13:11), and her six o'clock was off. All three are in the record.
+- **Made no sense or came too often:** the page sent him to Pauline half an hour before he had to be in court, and he was locked up for being late; he was blamed all over the town for evenings that he had missed because he sat in a cell, and two of them he had never promised himself; Janet Lumb signs against him and carries for him the next day; Grace sits with him in her house and cannot get into her house; who had a hand in Arthur's till was never said; "say it before she does", when the wages had long been made good; ringing up Pauline from the room in which she sits; the curfew stood on the page after it had ended; more than sixty names.
+- **Remembers:** the yard at night, and Terry Hodgson, who "says his are Fridays, and goes home"; Maureen Jensen watching him eat, and the tally of the dock; Neil Screeton under the lamp; the drainpipe that "comes away with him, slowly".
+
+**Mended after player 8.**
+
+- Nothing is put to him any more that would make him late: the way there at that hour, the talk and the way on are counted. Before a long way the page says by when he has to leave. When he is late already the page says when he can be there, and the bench takes somebody else first when he is on the stairs. Hearings missed: 15 in a hundred lives before, 3 now.
+- When the police have him at the hour at which the detective wanted to ask him something, she knows where he is, and names another hour.
+- From the cell he can have everybody told that he cannot come, with his one call or by whoever visits him. Whoever has waited in vain while he sat there holds it against him much less often, and says what he or she has heard of it. Grudges over a missed hour: 16 a life before, 11 now.
+- Somebody knocks on the wall only when he has something to say through it.
+- Whoever has signed against him does not carry for him; the page says why.
+- When a big job was to bring something away with its owner, somebody does come for it a night later, finds nothing, and the owner sees it by the lock and lets Frank know.
+- A hand in the till has a name, when the record has one; or it was no thief, and the page says what it was. The question what is to be done comes with the news of it, and not half an hour later.
+- Goods that his man has hidden at somebody's door: the man says so when they have been found already.
+- What Friday takes stands on the page in one line, once a day from Wednesday on: each sum, all of it together, and what he has.
+- Wages that were made good are off the list; nobody is rung up who sits in the same room; the curfew goes from the page when it has ended; the same shop is held out to him once a day at the most; three kinds of scenes do not happen in somebody's own house; "for days" is not said of a thing of this morning.
+- Found on the way, by the check of the record: a man who is given another post still set out for an old appointment from where he had stood before, and came twelve minutes too early to be true.
+- Not mended, because it is the owner's or because it is the size of the thing: the names of the cards, the drawer of coins that is told in one line, and how many people there are.

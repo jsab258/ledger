@@ -164,7 +164,7 @@ export const asksNow = (W, D, q, e, k) => { const at = W.me.where.at, m = where(
 const leftToSay = (W, q) => !q.price || onHim(W) + W.money.tin >= q.price * 0.5 || ['time', 'own', 'lie'].some((k) => !q.said?.includes(k));
 export const knowsOf = (W, D, q) => W.log.some((e) => e.m > W.now - 10 * DAY && e.v === 2 && ((e.who === D.roles.me && e.to === q.by) || (e.to === D.roles.me && e.who === q.by)) && e.mt === q.id);
 export const DO = {
-  'heads.calloff': (W, D, a, b) => { const d = W.dues[a.due], me = D.roles.me, p = d.who === me ? d.to : d.who, e = note(W, { r: 'heads.calloff', k: 'cries.off', who: me, to: p, at: null, n: { hour: d.at, place: d.place }, b: [b, d.from], v: 1 }); ANSWER.word(W, D, { a: { due: a.due, e } }, { id: 'stay away' }, b); if (p) like(W, p, -0.02, e); use(W, 'heads.calloff'); Me.stay(W, 2, 'has the office ring'); },
+  'heads.calloff': (W, D, a, b) => { callsOff(W, D, a.due, b); Me.stay(W, 2, 'has the office ring'); },
   'heads.keep': (W, D, a, b) => { const d = W.dues[a.due], need = d.a?.price ?? 0; Me.steps(W, [...(need > onHim(W) && W.money.tin > 0 && d.place !== D.roles.office ? [{ go: D.roles.office }, { run: 'heads.fetch', a: { pence: need, b } }] : []), { go: d.place }, { run: 'heads.hold', a: { at: d.at } }]); },
   'heads.stops': (W, D, a, b) => { const q = W.matters[a.id], e = note(W, { r: 'heads.stops', k: 'no.more', who: D.roles.me, to: q.by, at: W.me.where.at, n: { pence: q.want.pence, deed: q.d[0] }, b: [q.end, b], v: 1, mt: q.id }); Mt.set(q, { stop: e }); use(W, 'heads.stops'); Me.stay(W, 2, 'makes up his mind'); },
   'heads.late': (W, D, a) => { use(W, 'heads.late'); Me.steps(W, [{ go: a.at }, { run: 'heads.hold', a: { at: W.now + 2 } }]); },
@@ -176,7 +176,9 @@ export const standEnd = (W, D, q, ok, e, how) => { Mt.set(q, { due: null }); if 
 // whoever told them is named across the table, and he will remember it
 const headAnswer = ANSWER.head;
 ANSWER.head = (W, D, ask0, o, b) => { const n0 = W.log.length, q = W.matters[ask0.a.id], h = M.has(W, q.by, q.d[0]), from = h?.how === 'told' && q.why !== 'love' ? h.from : null; headAnswer(W, D, ask0, o, b); const e = W.log.slice(n0).find((x) => x.k === 'answer')?.id; if (e && from) W.gaveAway?.(W, D, from, q.d[0], q.by, e); };
-export const WIRE = { tellHim, wordTo: post, standEnd,
+// an hour he gave his word for is taken back in time, by himself or by whoever rings for him
+function callsOff(W, D, due, b, by) { const d = W.dues[due], me = D.roles.me, p = d.who === me ? d.to : d.who, e = note(W, { r: 'heads.calloff', k: 'cries.off', who: me, to: p, at: null, n: { hour: d.at, place: d.place, by }, b: [b, d.from], v: 1 }); ANSWER.word(W, D, { a: { due, e } }, { id: 'stay away' }, b); if (p) like(W, p, -0.02, e); use(W, 'heads.calloff'); return e; }
+export const WIRE = { tellHim, wordTo: post, standEnd, callsOff,
   // he has heard that another is to meet him about such a thing: the next of those hours will do for him as well
   goesAlong: (W, D, q) => (!W.face || q.on !== D.roles.me || W.mayRaise(W, D, q.by, q.d[0], true)) && Object.values(W.dues).filter((d) => d.what === 'head' && !d.by && d.to === D.roles.me && d.a?.id !== q.id && d.at > W.now + 120).sort((x, y) => x.at - y.at || (x.id < y.id ? -1 : 1)).some((d) => along(W, D, q, d.id, true)),
 };

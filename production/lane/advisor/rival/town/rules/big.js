@@ -74,7 +74,10 @@ const WAYS = {
 const stepsOf = (j) => j.plan ?? STEPS, missing = (j) => stepsOf(j).filter((s) => !j.got[s] && (s !== 'hour' || stepsOf(j).every((k) => k === 'hour' || j.got[k]))); export const left = (W, j) => j.until - W.now;
 // what the police have kept, or what he has thrown away since, he has no longer
 const TOOL = ['crowbar', 'picks'], bare = (W, j) => j.got.tools && !['none', 'key'].includes(j.got.tools.w) && !TOOL.some((k) => W.me.kit.includes(k)), loses = (W, D, j) => { const g = j.got.tools, m = W.log[W.index[g.e]]?.m ?? 0, law = W.log.findLast((e) => e.k === 'arrested' && e.m >= m && /crowbar|picks/.test(e.n?.kit ?? '')), e = note(W, { r: 'big.toolgone', k: 'job.toolgone', who: me0(D), at: W.me.where.at, n: { place: j.at, what: j.what, police: law ? true : undefined, whose: g.w === 'lends' ? g.p : undefined }, b: [law?.id ?? g.e, g.e, j.e], v: 1 }); use(W, 'big.toolgone'); return e; };
+// whoever puts a name to a paper against him does not carry for him any more. He learns why when he has seen the paper; before that he only learns that nobody comes
+export function sees(W, D, e) { if (!W.weeks || e.k !== 'signs' || W.deeds[e.n.deed]?.by !== me0(D)) return; const j = job(W); if (!j || j.end || j.got.man?.p !== e.who) return; j.out = { p: e.who, e: e.id, d: e.n.deed }; j.asked.push(e.who); delete j.got.man; j.steps = j.steps.filter((s) => s !== 'man'); use(W, 'big.signedout'); }
 function asks(W, D, j) {
+  if (j.out) { const z = j.out; delete j.out; note(W, { r: 'big.signedout', k: 'job.signed', who: z.p, to: null, at: null, n: { place: j.at, what: j.what, signed: W.law.charges.some((c) => c.d === z.d) || undefined }, c: ['p:' + me0(D)], b: [z.e, j.e], v: 1 }); }
   if (j.plan && !j.way) return W.asksWay(W, D, j); if (W.noWay?.(W, D, j)) return false;
   if (bare(W, j)) { loses(W, D, j); delete j.got.tools; j.steps = j.steps.filter((s) => s !== 'tools'); }
   // what lies in the boot already needs nobody to be asked for it
