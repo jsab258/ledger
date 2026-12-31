@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-30T23:35+01:00",
+ "updated": "2026-12-31T07:34+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -71,24 +71,6 @@
   }
  ],
  "dates": [
-  {
-   "at": "2026-12-30",
-   "what": "Rita's portraits from more sides are made on your PC, 19:45 to 20:45"
-  },
-  {
-   "at": "2026-12-30T18:42",
-   "what": "The yard at night is ready to play: https://claude.ai/artifact/1yXRHPZZJfQtJ8g1KELX92",
-   "you": true
-  },
-  {
-   "at": "2026-12-31T04:00",
-   "what": "A new week begins on the third account"
-  },
-  {
-   "at": "2026-12-31T07:28",
-   "what": "Mandy from head to foot, eight pictures",
-   "you": true
-  },
   {
    "at": "2026-12-31T12:00",
    "what": "The envelope handed over anew, as a film",
@@ -191,7 +173,7 @@
    "steps": [],
    "name": "Lips that move with speech",
    "what": "For recorded and live voices, on the new man.",
-   "wait": "ten hours of work; it may stand still until Thursday 04:00, when that account begins its new week",
+   "wait": "nothing saved since 01:10; it probably needs your \"continue\"",
    "fit": "So that you have room on that account until then. Before Rita, so that she gets them too.",
    "q": "speak",
    "start": "2026-12-30T20:28",
@@ -212,28 +194,27 @@
   },
   {
    "where": "pc",
-   "state": "running",
-   "at": "2026-12-30T22:25",
+   "state": "done",
+   "at": "2026-12-31T00:46",
    "start": "2026-12-30T22:25",
    "steps": [],
    "name": "Mandy from head to foot, eight pictures",
    "what": "Evening clothes from four sides, work clothes, and two in a place, with the face and figure you chose.",
-   "wait": "until about 01:00 tonight",
    "fit": "Her body and clothes are built after them.",
    "q": "people",
-   "news": null
+   "news": "All eight are on your picture page."
   },
   {
    "where": "pc",
-   "state": "running",
-   "at": "2026-12-30T23:36",
+   "state": "done",
+   "at": "2026-12-31T00:54",
    "start": "2026-12-30T23:36",
    "steps": [],
    "name": "Your own picture page",
    "what": "A page on your PC that makes full-length pictures of Mandy the way tonight's job does, with the words filled in and open to change.",
-   "wait": "until about 01:30 tonight",
    "fit": "Later it also serves for the pictures of the whole cast.",
-   "q": "people"
+   "q": "people",
+   "news": "It works: about five minutes a picture. Hands are its weak point."
   },
   {
    "where": "pc",
@@ -470,15 +451,15 @@
   },
   {
    "where": "pc",
-   "state": "waiting",
+   "state": "done",
    "steps": [],
    "name": "Water, sky and bare trees",
    "what": "The harbour gets real water with coloured lamp streaks, the grey sky real clouds, and the streets their first trees and weeds.",
    "fit": "Three areas where other AI games were far ahead of us.",
    "q": "places",
    "start": "2026-12-30T23:00",
-   "wait": "through Wednesday night",
-   "news": "It starts with three faults of the new light and ground."
+   "news": "Water that carries the lamps, bare trees and ivy, puddles that shine. About one thousandth of a second a picture. Goes into the game you play once you like it.",
+   "at": "2026-12-31T06:46"
   },
   {
    "where": "pc",
