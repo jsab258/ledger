@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-31T11:23+01:00",
+ "updated": "2026-12-31T11:41+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -2227,20 +2227,20 @@
  "join": [
   {
    "piece": "The night, mended",
-   "made": "Thu 31 December, evening",
+   "made": "Fri 1 January, morning",
    "into": "Sun 3 January",
    "week": 0
   },
   {
    "piece": "The new walk",
    "made": "Thu 31 December, evening",
-   "into": "Sun 3 January, if you say yes on Thursday",
+   "into": "Sun 3 January, if you say yes on Thursday or Friday",
    "week": 0
   },
   {
    "piece": "Everyday movements",
-   "made": "first three Wed 30 December, the rest Thu 31 December",
-   "into": "Sun 3 January, those you approve",
+   "made": "Thu 31 December",
+   "into": "Sun 3 January, those you approve; the envelope as it is, mended for good from Tue 5 January",
    "week": 0
   },
   {
@@ -2263,7 +2263,7 @@
   },
   {
    "piece": "Guns",
-   "made": "about Fri 1 to Sat 2 January, third account, in a yard of their own",
+   "made": "Thu 31 December, late evening, third account, in a yard of their own",
    "into": "week of 4 January, once you have tried them",
    "week": 1
   },
@@ -2294,25 +2294,25 @@
   {
    "piece": "Hiding and the watchman",
    "made": "Wed 30 December, late, in a yard of their own",
-   "into": "week of 18 January, if it is fun",
+   "into": "week of 18 January, as a real haulier's yard on the Hook",
    "week": 3
   },
   {
    "piece": "Mickey's office and the cab",
-   "made": "from Thu 31 December, third account",
-   "into": "week of 18 January, each after your yes",
+   "made": "third account, after the guns and the town",
+   "into": "week of 18 January at the earliest, each after your yes",
    "week": 3
   },
   {
    "piece": "Rita and Mandy",
-   "made": "from Thu 31 December, third account",
-   "into": "week of 18 January, each after your yes",
+   "made": "third account, after the guns and the town",
+   "into": "week of 18 January at the earliest, each after your yes",
    "week": 3
   },
   {
    "piece": "Voices, and lips",
-   "made": "Ron Wed 30 December, the others one by one",
-   "into": "as soon as you like one",
+   "made": "Haigh and Ada done; Ron's pace and melody by Fri 1 January; Danny and Rita after him; lips Thu 31 December",
+   "into": "Haigh, Ada and Ron Sun 3 January, the others and the lips as soon as you like one",
    "week": 4
   }
  ]
