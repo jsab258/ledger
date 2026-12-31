@@ -24,9 +24,9 @@ export function makeMap(o = {}) {
   const solid = (kind, cls, x0, x1, z0, z1, y1, q) => S.push(B(kind, cls, x0, x1, z0, z1, y1, q)), wall = (x0, x1, z0, z1, y1, q) => solid('wall', 'masonry', x0, x1, z0, z1, y1, { name: 'the wall', ...q });
   // ---- the edge of the quay: one cannot walk into the dock ----------------------------------------------------------------------
   solid('quayrail', 'none', WORLD.x0, WORLD.x1, -0.4, 0.12, 1.2, { see: false, shot: false });
-  // ---- walls. The gate stands open; beside the warehouse a path runs out along the quay --------------------------------------------
+  // ---- walls. The gate stands open, only in the fight it is chained from outside until they break it; beside the warehouse a path runs out along the quay --------------------------------------------
   wall(-0.35, 0, -0.4, 26.35, 2.6); wall(0, 20.6, 26, 26.35, 2.4); wall(27.0, 38, 26, 26.35, 2.4); for (const x of [20.6, 26.6]) wall(x, x + 0.45, 25.95, 26.40, 2.7, { kind: 'pier' });
-  solid('gateleaf', 'sheet_metal', 20.75, 20.83, 22.9, 25.9, 2.2, { name: 'the gate' }); solid('gateleaf', 'sheet_metal', 26.85, 26.93, 22.9, 25.9, 2.2, { name: 'the gate' });
+  for (const x of [20.75, 26.85]) solid('gateleaf', 'sheet_metal', x, x + 0.08, 22.9, 25.9, 2.2, { name: 'the gate', leaf: true }); for (const x of [20.84, 23.85]) solid('shutgate', 'sheet_metal', x, x + 2.99, 25.82, 25.90, 2.2, { name: 'the gate', leaf: true });
   solid('warehouse', 'masonry', 38, 45.5, 7.5, 26.35, 9, { name: 'the warehouse' }); wall(45.2, 45.5, 0, 0.9, 2.4); wall(45.2, 45.5, 2.1, 7.5, 2.4); wall(45.2, 45.5, 0.9, 2.1, 2.4, { y0: 2.1 }); solid('quaydoor', 'sheet_metal', 45.28, 45.34, 0.9, 2.1, 2.1, { name: 'the quay door', leaf: true });  wall(41.2, 45.2, 3.6, 3.9, 2.4);                  // a door at the end of the quay: beyond it a path runs round the warehouse to the street
   // ---- the shed: tin on posts, a door to the south, one to the east, a window to the quay ------------------------------------------------
   const sh = (x0, x1, z0, z1, q) => solid('shed', 'sheet_metal', x0, x1, z0, z1, 2.7, { name: 'the shed', ...q }), X0 = 8, X1 = 15, Z0 = 6, Z1 = 11.4, t = 0.06;

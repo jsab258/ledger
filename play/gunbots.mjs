@@ -23,7 +23,7 @@ export class Bot {
   get cool() { return true; }
   load(g) { const F = g.frank, G = F.G; if (!G || G.live + 0 >= G.ch.length && !G.busy || G.loose <= 0 && !G.busy) return false; if (!G.busy) this.h.load = true; this.h.loadHeld = true; return true; }
   drawn(g, kind = 'revolver') { const F = g.frank; if (F.act) return false; if (!F.has(kind)) kind = kind === 'revolver' ? 'sawnoff' : 'revolver'; if (!F.has(kind)) return false; if (F.gun === kind) return true; if (this.drawT > g.t) return false; this.drawT = g.t + 0.4; if (F.gun || F.last !== kind) this.h.swap = true; else this.h.draw = true; return false; }
-  exit(g) { const F = g.frank, l = this.foes(); let b = null, v = 1e9; for (const e of g.map.exits) { const L = g.place.length(F.x, F.z, e.x, e.z); let q = L; for (const k of l) q += clamp(16 - hyp(k.x - e.x, k.z - e.z), 0, 16) * 1.3; if (v > q) { v = q; b = e; } } return b; }
+  exit(g) { const F = g.frank, l = this.foes(); let b = null, v = 1e9; for (const e of g.map.exits) { if (e.id === 'gate' && !g.place.open || e.id === 'quay' && !g.place.door.gone && !g.place.open) continue; const L = g.place.length(F.x, F.z, e.x, e.z); let q = L; for (const k of l) q += clamp(16 - hyp(k.x - e.x, k.z - e.z), 0, 16) * 1.3; if (v > q) { v = q; b = e; } } return b; }
   cover(g, o = {}) { const F = g.frank, k = this.nearest(g); if (!k) return null; const s = choose(g, { x: F.x, z: F.z, R: this.R }, { x: k.x, z: k.z }, { within: 10, want: 10, least: 4, haste: 0.6, ...o }); return s; }
   // ---- one step
   hands(g, dt = 1 / 60) {

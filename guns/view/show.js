@@ -10,6 +10,7 @@ import { Fx } from './fx.js';
 import { PropMesh } from './propmesh.js';
 import { bagMesh } from './bag.js';
 import { Motor, Doors } from './motors.js';
+import { hung } from './dress.js';
 import { VOICE } from '../sim/lines.js';
 import { J } from '../../src/body.js';
 
@@ -42,9 +43,14 @@ export class Show {
   events(ev) { for (const e of ev) { if (e.kind === 'shot' && e.who === this.game.frank && !this.still) { const K = N[e.gun].kick; this.shake.v += 0.5 * K.body; this.shake.qv += 0.36 * Math.sqrt(K.body); this.shake.rv += (Math.random() - 0.5) * 0.5 * K.body; } if (e.kind === 'hit' && e.who === this.game.frank) { const k = e.out === 'sting' ? 0.5 : 1; this.shake.v -= 0.9 * k; this.shake.qv -= 0.9 * k; this.shake.rv += (Math.random() < 0.5 ? -1 : 1) * 1.6 * k; } if (e.kind === 'shot' && this.yard) for (const id in this.yard.cars) { const h = e.s.hits.filter(h => h.box?.car === id && !h.out); if (h.length) this.yard.cars[id].userData.hit(e.s.d, Math.min(0.24, 0.075 + 0.02 * h.length)); } this.fx?.event(e, this); } }
   /** the cars that come and go; built once each, kept for the next try */
   motors(dt) { this.police = null; for (const c of this.game.cars) { let m = this.pool[c.kind]; if (!m) { m = this.pool[c.kind] = new Motor(c, this.o); this.sc.add(m.root); } if (m.c !== c) { m.c = c; m.v0 = c.v; } m.set(dt, this.soft); if (c.kind === 'police' && !c.gone) this.police = m; } }
+  /** the gate: shut and chained, shaken by blows, or flown open against its stops */
+  gates() {
+    const g = this.game; let L = this.yard?.gates || this.leaves; if (!L) { const m = new THREE.MeshStandardMaterial({ color: 0x4c5a52, roughness: 0.8 }); L = this.leaves = [[20.79, 1], [26.89, -1]].map(([x, s]) => { const b = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.1, 2.94), m); b.position.set(x, 1.1, 24.4); b.castShadow = b.receiveShadow = true; const G = hung(x, 25.86, s, [b]); this.sc.add(G); return G; }); }
+    if (!this.chain) { this.chain = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.045, 0.13), new THREE.MeshStandardMaterial({ color: 0x8a8d90, roughness: 0.45, metalness: 0.7 })); this.chain.position.set(23.84, 1.12, 25.86); this.sc.add(this.chain); } const shut = !g.place.open; this.chain.visible = shut; L.forEach((G, i) => { let k = 0; if (shut) { const u = g.t - (g.shookAt ?? -9); k = 1 - (u < 1 ? 0.035 * Math.exp(-u * 6) * Math.abs(Math.cos(u * 34)) : 0); } else if (g.gateAt != null) { const u = g.t - g.gateAt, T = 0.34 + 0.07 * i; k = u < T ? 1 - Math.pow(u / T, 1.5) : 0.13 * Math.abs(Math.sin((u - T) * 4.6)) * Math.exp(-(u - T) * 1.9); } G.userData.turn(k); });
+  }
   /** the quay door, on its hinges */
   door(dt) { let d = this.leaf; if (!d) { d = this.leaf = new THREE.Group(); const m = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.08, 1.18), new THREE.MeshStandardMaterial({ color: 0x3e5a4c, roughness: 0.6, metalness: 0.3 })); m.position.set(0, 1.04, -0.59); m.castShadow = m.receiveShadow = true; d.add(m); d.position.set(45.31, 0, 2.09); } if (d.parent !== this.sc) this.sc.add(d); const on = this.game.place.door.gone; this.dk = ease(this.dk ?? (on ? 1 : 0), on ? 1 : 0, dt, 7); d.rotation.y = 1.85 * this.dk; }
-  frame(dt) { if (!this.game) return; this.t += dt; this.door(dt); this.people(dt); this.lying(); this.motors(dt); this.doors.set(dt); for (const p of this.pm) p.set(); this.camera(dt); this.yard?.tick(dt, this); this.plain?.userData.tick(); this.fx?.step(dt, this); }
+  frame(dt) { if (!this.game) return; this.t += dt; this.door(dt); this.gates(); this.people(dt); this.lying(); this.motors(dt); this.doors.set(dt); for (const p of this.pm) p.set(); this.camera(dt); this.yard?.tick(dt, this); this.plain?.userData.tick(); this.fx?.step(dt, this); }
   draw() { this.R.render(this.sc, this.cam); }
   ready() { return this.R.compileAsync(this.sc, this.cam); }
   softer(on) { this.soft = on; if (this.fx) this.fx.soft = on ? 0.35 : 1; }

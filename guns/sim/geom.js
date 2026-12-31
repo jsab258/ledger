@@ -11,8 +11,10 @@ export class Place {
     this.map = map; const W = this.W = map.world; this.all = map.solids; this.cs = 2; this.nx = Math.ceil((W.x1 - W.x0) / this.cs) + 2; this.nz = Math.ceil((W.z1 - W.z0) / this.cs) + 2;
     for (const b of this.all) this.bounds(b);
     this.net = Array.from({ length: this.nx * this.nz }, () => []); for (const b of this.all) if (b.walk !== false) { const e = b.box; for (let i = this.ix(e[0] - 0.8); i <= this.ix(e[1] + 0.8); i++) for (let k = this.iz(e[2] - 0.8); k <= this.iz(e[3] + 0.8); k++) this.net[i + k * this.nx].push(b); }
-    this.sight = this.all.filter(b => b.see !== false); this.stop = this.all.filter(b => b.shot !== false); this.door = this.all.find(b => b.leaf); if (this.door) this.door.gone = true; this.grid = new Grid(this); if (this.door) this.door.gone = false;
+    this.sight = this.all.filter(b => b.see !== false); this.stop = this.all.filter(b => b.shot !== false); this.door = this.all.find(b => b.kind === 'quaydoor'); this.gate(true); if (this.door) this.door.gone = true; this.grid = new Grid(this); if (this.door) this.door.gone = false;
   }
+  /** the two leaves of the gate, open or shut */
+  gate(open) { this.open = open; for (const b of this.all) if (b.kind === 'gateleaf') b.gone = !open; else if (b.kind === 'shutgate') b.gone = open; }
   /** things that stand here only for this try, a motor in the street: walked round and shot at like the rest, but unknown to the ways on foot */
   dyn(L = []) {
     const o = this.base ||= { sight: this.sight, stop: this.stop }; for (const b of this.dynL || []) for (const n of this.net) { const i = n.indexOf(b); if (i >= 0) n.splice(i, 1); } this.dynL = L;
