@@ -936,3 +936,12 @@ Blueprint: 5.1.1, in lane-2026-11, production/lane/blueprint.
 4. The same fault, a body that does nothing while an arm works, is to be looked for in ALL twenty movements by a number (how far chest, hips and head travel while a hand travels more than 30 cm, beside the recordings), and the worst three are mended too.
 5. Checks as in touch1 (tools\check.py) and the five questions (block touch1, 12). Films at 60 pictures a second; nobody's praise counts, only his eye.
 Blueprint: 5.2, 1.6, 2.14, in lane-2026-11, production/lane/blueprint.
+
+## cabpic1 (job 81, 1 January, 07:00)
+
+1. The owner, 31 December, 13:11, on "there is no real car of our cab, all cars are invented": "We could generate one." So the cab gets what the people get: pictures first, he picks, then it is built (his rule of 30 December, 23:10).
+2. What it is (lane-2026-11, production/lane/blueprint/data/vehicles.json, models and firm_fleet; BLUEPRINT-04 4.6.1): Harwick Carrow, an INVENTED plain family saloon, four doors, 4.4 x 1.7 m, white, plate E412 TKL (registered 1987), three years of hard use as a minicab in a port town, roof sign MICKEY'S CARS without a light. No real make or model, no badge that exists: whoever names a real car at first sight has found a fault. Blend the class (British and European saloons of 1980 to 1988), never copy one.
+3. The way that held for people (block mandy2, rita2, cast1): a measured body underneath, photograph painted over it. For a car: a plain block model with the true measures, wheels, windows, lamps and panel lines (Blender or code), rendered from fixed cameras as depth and lines; the picture is held to it. Only so does the same car come from every side. The block model of the picked design becomes the starting shape of the one-shot (cab-1).
+4. The picture model writes no text and makes cars of today: letters of plate and sign are laid in afterwards, straight, in the perspective of the block model. Give it film grain, dull paint, black plastic bumpers, steel wheels with hub caps, narrow tyres, brown or grey velour inside.
+5. Our own older pictures with cars (his four look pictures of 22 December are the look): ledger-reading, concept-look-2026-12-22.
+Blueprint: 4.6.1, in lane-2026-11, production/lane/blueprint.

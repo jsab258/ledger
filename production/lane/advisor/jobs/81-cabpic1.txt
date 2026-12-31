@@ -1,0 +1,17 @@
+model: claude-opus-5-6
+effort: max
+not before: 2027-01-01 07:00
+
+/goal Photographs of a car that does not exist: the cab of our game, in four different designs, for the owner to choose from before it is built. Met only when (1) out\ holds for each of the four designs, at least 1344 x 896: from behind at three quarters (this is how the player sees it nearly always), from the front at three quarters, and straight from the side, plainly the same car in all three; (2) SHEET.jpg shows the four rows beside one another, STREET.jpg each of them on a wet quay road at dusk in October 1990, with lamps on, as a photograph; (3) two fresh helpers, shown the pictures and asked only "what car is this, and from when?", name no real model for any design and put it between 1980 and 1990; whatever they recognise is changed; (4) the four differ in kind and not in degree, and all four look like a tired minicab and not like a collector's car; (5) block\ holds the plain model of each design with its measures, so that the picked one can be built from it; (6) REPORT.md, twelve lines, worst first. Or at Friday 1 January, 12:00, or at PRICE: 0.5 points: then the best, and say what is missing. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, end. Nobody answers; you decide.
+
+WHY. The owner, 31 December, when told that our cab has no real model: "We could generate one." He picks, then one session builds it as well as we can.
+
+START. Read block "cabpic1" in ..\SOLVED.md and ..\HOUSE-RULES.md first, then ..\mandy2 and ..\rita2 (NOTES.md: how a photograph is held to a model underneath; take their tools).
+
+THE WAY. First twenty small drawings of outlines, quickly, by blending the proportions of ordinary British and European saloons of the time; keep four that differ (boxy, wedge, rounded, old-fashioned). Then the block models with true measures, then the photographs over them. The same light and place for all four on SHEET.jpg, so that he compares the car and not the picture.
+
+USED, NOT PRETTY. Three hard years in salt air: dull white paint, rust at the arches and sills, a door edge knocked, a hub cap missing, road dirt up to the windows, a dent somebody never mended, seat covers. Letters of the plate (E412 TKL) and the roof sign (MICKEY'S CARS, not lit) are laid in afterwards, never by the picture model. No badge of any maker.
+
+THIS PC. The card is yours Friday 07:00 to 10:00; write every use into ..\WINDOW.txt. The picture setup is the owner's own: change no setting, no model, no file of his; what of yours lies in its folders goes away again, only yours, by name. If ComfyUI answers already and its queue is empty for ten minutes, use it as it stands and leave it running; else start it the way mandy2 did and close it by its number. A line "owner" in WINDOW.txt, or a game in front, and you wait. 3 GB at most, and leave under 0.5 GB behind.
+
+HOUSE. Two helpers at a time at most. Nothing paid, no accounts, no installs. Photographs of real cars only to look at, never as a base under a picture. Stop only your own programs, by number; delete only what you made, never through a link. Never open a folder named keys. Change nobody else's folder. Push nothing.

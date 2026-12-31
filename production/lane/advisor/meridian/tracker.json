@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-31T12:31+01:00",
+ "updated": "2026-12-31T13:12+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -89,6 +89,11 @@
   {
    "at": "2027-01-01T07:28",
    "what": "Faces of the eleven people of the evening, for five of them you choose one of four",
+   "you": true
+  },
+  {
+   "at": "2027-01-01T12:00",
+   "what": "Four designs of the cab as photographs, you pick one",
    "you": true
   },
   {
@@ -258,6 +263,18 @@
    "start": "2027-01-07"
   },
   {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "Pictures of the cab, four designs",
+   "what": "Photographs of a car that does not exist: four designs of our cab, each from behind, from the front and from the side, and on a wet street at dusk.",
+   "wait": "Friday 07:00",
+   "fit": "You pick one, then the cab is built from it.",
+   "q": "places",
+   "news": "Your idea of Thursday 13:11.",
+   "start": "2027-01-01T07:00"
+  },
+  {
    "where": "cloud",
    "state": "waiting",
    "steps": [],
@@ -266,7 +283,8 @@
    "wait": "right after lips, guns and town",
    "fit": "You see it from close up nearly every minute you drive.",
    "q": "places",
-   "start": "2027-01-01"
+   "start": "2027-01-01",
+   "news": "Your two points of Thursday: pictures of our own invented car first, and damage from the start: scratches, dents, broken lamps, things that hang and fall off, a bent wheel."
   },
   {
    "where": "cloud",
