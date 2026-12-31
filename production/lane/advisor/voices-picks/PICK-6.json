@@ -1,0 +1,35 @@
+{
+ "round": 6,
+ "picks": {
+  "a1": "A",
+  "a2": "A",
+  "b1": "2",
+  "b2": "2",
+  "b3": "1"
+ },
+ "done": true,
+ "last": "2026-12-31 13:44",
+ "from": "the advisor, 13:55: his picks out of the page, and what he said in the chat at 13:44.",
+ "key read": "a1 A = even (this morning's), a2 A = lively; joke Nearly, policeman Nearly, tired line NO (this morning it was Nearly).",
+ "his words": [
+  "DANNY: 'the laugh is actually not that bad, the laugh itself, but the word nobody sounds like it's spoken twice at the same time. And the other sentence also sounds like that, like it's being spoken twice, like it's doubled ... something weird. Not terrible, but it's noticeable.'",
+  "RON, first line. A (even): 'it sounds like it's artificially deep and slow'. B (lively): 'sounds weird, like he's trying to have an evil voice ... And the gap with boss is kind of strange also. I don't know if you're just making a gap to have a gap, or is it actually how people talk'. C (quick): 'something similar also with the word boss separation. It's not working.'",
+  "RON, all: 'it doesn't sound to me like a northern accent. It sounds like it could be southern.'"
+ ],
+ "read": [
+  "1. DOUBLED: measured by the advisor on the page's mp3s (averaged cepstrum): every clip of Danny since this morning carries the SAME fixed echo, 7.1 ms (20 to 28 times the floor), again at 9.8 and 13.8 ms, whatever the words. The actor's three clips have nothing there (5 to 6), Ron nothing (2 to 7), Rita round 4 has it (15 to 22), Rita and Ada of round 3 weaker (11 to 16). That is the first reflection of a computed room: one voice twice, seven thousandths apart. The husky layer underneath and `punch` may add to it. First suspect the room.",
+  "2. THE GAP WAS THE ADVISOR'S MISTAKE. Out of his one word about 'nephew' I made a rule for everybody without looking at how people talk, and the tired line went from Nearly to No with it. 701 files of Haigh, Ada and Rita were changed by that rule after he had approved Haigh and Ada.",
+  "3. ARTIFICIALLY DEEP AND SLOW is what a slowed tape sounds like: body.tape .93 to .94 (throat, height and pace together), chest +4 dB, slow. He liked it for his age on 30 December, on four lines; heard again it is an effect.",
+  "4. SOUTHERN: the first line has 'after' and 'ask', the second 'asking'. With a long A they are the plainest mark of the south there is; in Hull they have the short A of 'cat'. Your own note calls spelled vowels worse, but it was the two ears that said so, and both have been wrong since.",
+  "5. Every fault he named today comes out of what we do AFTER the engine: room, tape, punch, gap. So the bare voice has to be heard."
+ ],
+ "next": [
+  "0. AT ONCE: Haigh, Ada and Rita back to their files from before `setapart` (as he approved them), in the playable copy and live. Nothing of an approved voice is changed again before he has heard it. Then take the fixed room out of all of them if the program finds the echo there (compare with and without; without is the default from now on; the game's own rooms make the room).",
+  "1. HOW PEOPLE REALLY ADDRESS SOMEBODY: at least 60 places in free recordings of talk or read dialogue (', sir', ', my dear', ', boss', ', love', a name at the end or in the middle), measured: gap, height, loudness, length against the word before. Expected: at the end mostly no gap at all, lower and weaker, hung onto the sentence; in the middle a small one after it. Then a rule out of the numbers, with their spread, not one value.",
+  "2. ACCENT, for all who come from the Hook: the words with the short A (after, ask, last, past, laugh, bath, can't stays long), the U of 'cup, money, nobody's come, mother, front' as in 'put', the O of 'don't, only, nobody, know, owe' and the A of 'they, eight, day' as one steady sound instead of a glide. Published measurements of Hull speech (Williams and Kerswill 1999; Hughes and Trudgill) are the target. Do it by the engine's own sound signs, word by word from a list, first in those three groups of words only, and MEASURE the vowels in the finished sound (first and second formant against the target), instead of asking an ear program. Count how many recorded lines of each person hold such a word.",
+  "3. RON: no tape below 1.0, no chest, the worn colour out of the engine alone, about 100 Hz, pace as 'quick' (4.1 with silences), no push (that made him sound evil). DANNY: no room, no husk underneath, `punch` halved, his laugh stays as it is: he called it not bad.",
+  "4. ROUND-7.html, under a minute: Ron, two lines, three versions: bare engine with the northern words; the same with the least we need (loudness, clean ends); 'even' as it is. 'Which one is Ron?', none. One question under it: 'Where is he from?' North / South / I cannot say. Danny: joke and policeman, bare and dressed beside each other, 'Which one?', none; the tired line with 'nephew' said as in 1. Good would be tonight 19:00, Friday 12:00 at the latest.",
+  "5. If he says of Ron once more 'artificial': no further mending after the engine. Then a new mixture for him whose own throat is right without help.",
+  "Until he has chosen, 'even' stays in the game for Sunday. Price stays 6."
+ ]
+}
