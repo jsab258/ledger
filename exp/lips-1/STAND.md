@@ -50,7 +50,7 @@ words 70 / 71, together 69 / 71, sound 45 / 42, films alone 32 / 31, loudness 10
 
 **Against the men, sound by sound** (what each part of the face does on a sound, told by the same reader): his upper lip goes .95 as far as theirs, the corners .99, the lower lip and chin 1.3 times; openings and speeds lie inside the men's range on all six lines.
 
-**The second head** (`head2/`): ICT-FaceKit's head (MIT, nobody in particular). 53 named points and a soft bend carry every movement of the docker over in 2 to 4 seconds; eyelids are the head's own.
+**The second head** (`head2/`): ICT-FaceKit's head (MIT, nobody in particular). 53 named points and a soft bend carry every movement of the docker over in 2 to 4 seconds; eyelids are the head's own. Round the corners of the mouth the carried movement is evened out along the skin, or they crumple when the lips draw in.
 
 **Not to be had here**: Google's own film reader (GNM prediction), because its weights lie on a host this machine may not reach. Its head model has the same net of points as his (GNM 3 and 4 share it), so the 383 numbers are found with MediaPipe's 478 points and a fit instead (`films/fit.py`).
 

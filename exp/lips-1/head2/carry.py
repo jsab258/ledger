@@ -4,6 +4,7 @@ usage: carry.py folder_of_ICT out_dir        needs HUMAN_WORK (his moves.npz)"""
 import sys, os, json, time, numpy as np
 from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import dijkstra, connected_components; from scipy.spatial import cKDTree
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, '../films'), os.path.join(HERE, '../../human-1/build')]; import man, ict
+SOFT, REACH = float(os.environ.get('SOFT', 4)), (float(os.environ.get('FULL', 5)), float(os.environ.get('REACH', 14)))
 class Bend:
     """thin plate in space through the named points, with its slope at every place"""
     def __init__(s, src, dst, soft=.02):
@@ -24,6 +25,9 @@ def main(folder, out, log=print):
     ring = np.unique(up + low); keep = np.ones(len(V), bool); keep[ring] = False; e = f[keep[f].all(1)]; _, lab = connected_components(graph(V, e), directed=False); inner = (lab == lab[H['deep']]) & keep & (part == 1); log('points inside the mouth', int(inner.sum()), 'on the line of the lips', len(ring))
     near = lambda x, s: np.concatenate([x, 13. * s[:, None]], 1); tree = cKDTree(near(P[hs], sh[hs])); d, j = tree.query(near(Q[skin], sn[skin]), k=14); w = np.exp(-.5 * (d / np.maximum(1.7, .75 * d[:, 2:3])) ** 2); w /= w.sum(1, keepdims=True); out_ = np.zeros((len(names), len(V), 3))
     for m in range(len(names)): out_[m][skin] = np.einsum('nab,nb->na', back[skin], (D[m][hs[j]] * w[:, :, None]).sum(1))
+    # round the corners of the mouth his few points are too coarse for the new skin, which would crumple when the lips draw in: there each point goes as the skin about it goes (counted along the skin, so the lips stay apart)
+    ends = [c[0], c[4]]; far = dijkstra(Gn, indices=ends, min_only=True); a_ = np.where((part == 1) & (far < REACH[1]))[0]; dd = dijkstra(Gn, indices=a_, limit=4 * SOFT)[:, a_]; ww = np.where(np.isfinite(dd), np.exp(-.5 * (np.where(np.isfinite(dd), dd, 0) / SOFT) ** 2), 0); ww /= ww.sum(1, keepdims=True); mix = np.clip((REACH[1] - far[a_]) / (REACH[1] - REACH[0]), 0, 1); mix = (mix * mix * (3 - 2 * mix))[:, None]
+    for m in range(len(names)): o = out_[m][a_]; out_[m][a_] = o * (1 - mix) + mix * (ww @ (ww @ o))
     # teeth and gums below ride on the jaw as one piece; what he does to his own lower teeth is a turn about the joint, taken as a slope in space
     lt = Gp['lower_teeth']; X = np.c_[P[lt], np.ones(len(lt))]; jaw = np.linalg.solve(X.T @ X + 1e-6 * np.eye(4), np.einsum('na,mnb->mab', X, D[:, lt])); lj = np.where(H['lower_jaw'])[0]; mid = back[np.where(H['lower_teeth'])[0]].mean(0)
     for m in range(len(names)): out_[m][lj] = (np.c_[Q[lj], np.ones(len(lj))] @ jaw[m]) @ mid.T
