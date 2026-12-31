@@ -52,8 +52,31 @@ A man in this is a few numbers: `nerve` (0 to 1), a gun and its rounds, a friend
 
 ## What was changed against the rules we started from
 
-@@CHANGES@@
+| What we started with (`RULES.md`, `COVER.md`, `RANGE.md`, `ROWS.md`, or a first guess where they are silent) | What a hand (or 300 fights) showed | Now |
+|---|---|---|
+| The barrel falls back in 0.1 s (`ROWS.md`) | No weight at all | 0.36 s; and a second quick shot is less sure than the first |
+| One number for a man's will | Brave men ran and cowards stood, both by chance | Two: how firm he is (falls with wounds, lost friends, empty guns) and how frightened (rises with shots and shouts, wears off) |
+| A threat always counts the same | Shouting "Drop it!" five times won every fight | Each shout counts 0.8 of the one before; less from afar, less against a man behind cover with his own gun up. He says why he refuses |
+| Two men together give up 12 times in 100 | Too easy; one threat ended it | 7 in 100. A man whose friend cannot see Frank: 50 in 100 |
+| A shot in the air frightens like a near miss | Firing at the sky won | Half as much |
+| A hit in the body puts a man down | One lucky ball ended the story | A ball in the side lets him keep his feet once; he drops his gun half the time. Frank's first hit in the body does not put him down, a hit in the head does |
+| Men shoot as well at the tenth shot as at the first | One good corner won every time | They get their eye in on whoever stays on one spot, and say so. Whoever moves is rid of it |
+| Men come at once, from anywhere | Nobody could say where from | They talk first. The gate is chained and they break it with two blows; one comes there, the other by the quay door |
+| They walk in and look | Who waited with his gun on the gate won 90 in 100 | The first man looks round the pier. If a gun waits for him he stays outside, shouts it, and his friend comes from the side |
+| They fire as soon as they see | "Why was I shot?" | Nobody fires before he has shouted or been shot at |
+| Whoever is hit is shot again | Two hits within a second and no say in it | Who has hit Frank stops for a breath. If Frank has no gun up he is told to raise his hands. Hurt and with empty hands in the street, he may be let go |
+| They count to six and come | Right, and it stays. But they were still afraid | Six counted shots also take away most of their fear |
+| Who runs at them is an easy mark | Running always lost | A man with a gun who runs straight at them frightens them |
+| The law comes after minutes | Nobody ever met it | Bells after 34 to 50 seconds, in two steps: far, then near. Then everybody goes |
+
+Added, because play asked for it: a man who is covered before his own gun is up stands still ("held") and goes for it only when Frank looks away; men turn round at steps behind them; they stay out of a known sawn-off's reach; one asks to help the other off, and that truce holds; men who run get into their motor; whoever walks away is called back once.
 
 ## What it costs
 
-@@COSTS@@
+Measured on a machine without a graphics card, so the picture itself could not be timed:
+
+- one step of the fight, with bodies, smoke and sound events: 0.45 ms of the 16.7 ms that one picture may take;
+- 112 draw calls, 164 thousand triangles, 54 textures;
+- 54 files, 6.5 MB, of which the voices are 5 MB.
+
+If a picture takes longer than 18.6 ms, the page draws it coarser by itself until it does not.
