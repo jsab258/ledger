@@ -2,7 +2,7 @@
 
 Not an order yet: ideas, answered 21:50. Waits for his go on the test.
 
-**Why, as far as is known.** (1) Learned from 59 people, judged by "can it be told from people": right on average, nobody in particular. A big game has one actor for its hero for hours, then animators. (2) Running rests on eight recorded people, six without the two faulty ones. (3) Jacket, hands and gaze stand almost still: nobody knows how much of "not there yet" is them.
+**Why, as far as is known.** (1) Learned from 59 people, judged by "can it be told from people": right on average, nobody in particular. A big game has one actor for its hero for hours, then animators. (2) Running was judged against eight recorded people, seven without the two whose clock runs double (METHOD.md). (3) Jacket, hands and gaze stand almost still: nobody knows how much of "not there yet" is them.
 
 **The test (recommended first, about 1 point, an estimate).** The same way, same Frank, same street, same camera, four times, unnamed, mixed: a real recorded person played straight onto Frank (no joins); MotionBricks live; the new walk; today's. Set off, walk, turn, run, stop. Astra first, then his eye. If the real one does not convince him either: body, jacket, hands, gaze, camera come first. If it does: the walk is the fault, and we see how near MotionBricks gets.
 
