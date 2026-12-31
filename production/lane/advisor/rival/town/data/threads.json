@@ -59,6 +59,9 @@
    "{who} is standing at {place:pl}, and has been waiting for him.",
    "{who} crosses over to him at {place:pl}.", "{who} stops him at {place:pl}.", "{who} finds him at {place:pl}.", "{who} has come to {place:pl} because of him."
   ],
+  "outside": [
+   "{who} comes up to him outside {place:pl}.", "{who} is standing outside {place:pl}, and has been waiting for him.", "{who} crosses over to him outside {place:pl}.", "{who} stops him outside {place:pl}.", "{who} finds him outside {place:pl}."
+  ],
   "rings": [
    "The telephone rings. It is {who}.",
    "{who} is on the telephone.", "{who} rings.", "It is {who} on the line."
@@ -79,6 +82,9 @@
    "{who} stands at the kerb at {place:pl} with one arm up, and gets in. {who.He} does not want to go anywhere.",
    "{who} waves the cab down at {place:pl}, and sits down in front.",
    "At {place:pl} {who} steps off the kerb, and gets in. He may drive on, {who.he} says."
+  ],
+  "rider": [
+   "It is {who} who has waved the cab down. At the second corner {who.he} leans forward.", "{who} gets in, names a street, and is silent for the length of two.", "{who} sits down in the back. {who.He} looks at him in the mirror for a while before {who.he} says something.", "{who} rides with him, and has something on {who.his} mind.", "The fare is {who}. {who.He} would have come to the office about it in any case."
   ],
   "ride": [
    "Somebody gets into the cab.",

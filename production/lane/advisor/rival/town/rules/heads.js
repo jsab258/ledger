@@ -145,6 +145,8 @@ function blow(W, D, { q, a, p, at: at0, r, e0, end, again, here }) {
 // a beaten man's pockets
 export function rob(W, D, p, e) { const pays = []; for (const k of ['dirty', 'pocket']) { const x = Math.round(W.money[k] * 0.7); if (x > 0) pays.push([k, 'p:' + p, x]); } if (pays.length) move(W, { r: 'heads.robbed', k: 'robbed', who: p, to: D.roles.me, at: where(W, D, p).at, n: { pence: pays.reduce((s, q) => s + q[2], 0) }, b: [e], v: 1 }, pays); use(W, 'heads.robbed'); }
 export const OFFERS = [
+  // an hour he has given his word for, and cannot or will not keep after all: he lets them know in time
+  (W, D) => (!W.weeks || Me.held(W) ? [] : Object.values(W.dues).filter((d) => !d.by && d.asks && d.place && W.me.keeps[d.id] === true && ['card', 'ride', 'visit', 'evening'].includes(d.what) && d.at - W.now > 60).sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1)).slice(0, 2).map((d) => ({ id: 'calls off ' + d.id, do: 'heads.calloff', a: { due: d.id }, f: { mins: 3, gain: -1500, risk: 0.3, warm: -0.05, tag: 'cold' } }))),
   // the hour has gone by, and whoever asked for him still stands there
   (W, D) => { const g = W.agenda.find((q) => q.run === 'story.still' && q.a.kept); return g && Me.eta(W, D, g.a.at) + W.now < g.a.until - 4 ? [{ id: 'late, but he goes', do: 'heads.late', a: { at: g.a.at }, f: { mins: 5, tag: 'hour' } }] : []; },
   // an hour he has given his word for draws near
@@ -162,6 +164,7 @@ export const asksNow = (W, D, q, e, k) => { const at = W.me.where.at, m = where(
 const leftToSay = (W, q) => !q.price || onHim(W) + W.money.tin >= q.price * 0.5 || ['time', 'own', 'lie'].some((k) => !q.said?.includes(k));
 export const knowsOf = (W, D, q) => W.log.some((e) => e.m > W.now - 10 * DAY && e.v === 2 && ((e.who === D.roles.me && e.to === q.by) || (e.to === D.roles.me && e.who === q.by)) && e.mt === q.id);
 export const DO = {
+  'heads.calloff': (W, D, a, b) => { const d = W.dues[a.due], me = D.roles.me, p = d.who === me ? d.to : d.who, e = note(W, { r: 'heads.calloff', k: 'cries.off', who: me, to: p, at: null, n: { hour: d.at, place: d.place }, b: [b, d.from], v: 1 }); ANSWER.word(W, D, { a: { due: a.due, e } }, { id: 'stay away' }, b); if (p) like(W, p, -0.02, e); use(W, 'heads.calloff'); Me.stay(W, 2, 'has the office ring'); },
   'heads.keep': (W, D, a, b) => { const d = W.dues[a.due], need = d.a?.price ?? 0; Me.steps(W, [...(need > onHim(W) && W.money.tin > 0 && d.place !== D.roles.office ? [{ go: D.roles.office }, { run: 'heads.fetch', a: { pence: need, b } }] : []), { go: d.place }, { run: 'heads.hold', a: { at: d.at } }]); },
   'heads.stops': (W, D, a, b) => { const q = W.matters[a.id], e = note(W, { r: 'heads.stops', k: 'no.more', who: D.roles.me, to: q.by, at: W.me.where.at, n: { pence: q.want.pence, deed: q.d[0] }, b: [q.end, b], v: 1, mt: q.id }); Mt.set(q, { stop: e }); use(W, 'heads.stops'); Me.stay(W, 2, 'makes up his mind'); },
   'heads.late': (W, D, a) => { use(W, 'heads.late'); Me.steps(W, [{ go: a.at }, { run: 'heads.hold', a: { at: W.now + 2 } }]); },

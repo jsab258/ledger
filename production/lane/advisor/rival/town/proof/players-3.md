@@ -7,6 +7,7 @@ Each of them was told nothing, sat down in the middle of an ordinary life (one t
 | 1 | 4101 | 8 to 10 | all three | 1 of 79 | three named, all three in the record |
 | 2 | 4102 | 11 to 13 | the first two; **stopped after the third** | 1 of 44 | three named; one in the record, one is only what the scene itself says, one came to nothing and the page did not say so |
 | 3 | 4103 | 15 to 17 | all three | 0 of 77 | three named, all three in the record |
+| 4 | 4104 | 18 to 20 | all three | 3 of 69 | three named, all three in the record |
 
 ## Player 1 (week two, Monday 22 to Wednesday 24 October)
 
@@ -59,3 +60,23 @@ Went on after every day. After Monday: "because the window is due at half past e
 - "Looks as if they had something to say" comes with such a thing first, and the list says what it is about.
 - Somebody who expects him waits a few minutes when he is on the way; he can put down what he has and ask for the rest until Friday; half is half; a deed is brought up by three people at the most, wherever they are; whoever gave him the job is the one left out, not the woman he was to follow.
 - "Do more about it" says what can be done; the long list comes in pages of eight; the second robbery at a place is called the second; money put through the book is told; what presses, but has been passed over twice, no longer heads every list.
+
+## Player 4 (week three, Thursday 1 to Saturday 3 November)
+
+Went on after every day. After Thursday: "to see whether he can pay the Widow, the rent, the fine and Boddy today when he is short, and what comes of the stolen tape". After Friday: "whether he makes up the short wages and what Cammack's people and Billany do next, though much of the driving is getting samey". After Saturday: "what Stathers asks at the dock gate and what happens in Tadeusz's shop on Tuesday, though I would skim the fares". A fourth day: yes, "but only mildly".
+
+- **Unclear (3 of 69):** what there was between him and Rodney Usher, when Edith Stockill offered to speak for him; what claim Gary Mawer had over Craig Fewson's stolen car; whether Lee Drewery meant it well when he told the others that Frank had struck out his debt.
+- **Dullest:** Saturday 09:48 to 16:29: "I chose 'drive' again and again for one fare of about £2.60 at a time, with little happening between."
+- **Best:** Thursday 18:55 to Friday 17:00: the Widow's £75 on top of the rent, the fine and Boddy. "I was counting pounds, stole a tape instead of buying it, went after Iveson's debt, and had £0 in my pocket on Friday morning. Every choice had a price I could see."
+- **Counted:** telling Tadeusz Wrona that he would stand in the shop (Friday 11:22), and from that the hour on Tuesday; sending Ron with the lamp to Harry Holt (Friday 09:47), and from that the boat that went out twenty minutes late; sending Ron to the launderette (Saturday 09:40), and from that nine people and one who wanted a cab. All three are in the record. "The last two are only reports, not things that changed my situation. With money and promises, yes. With people, only partly: the lists of who likes Frank move about, but I rarely saw what that did."
+- **Made no sense or came too often:** friends who "do not care much for him"; why Shane Boddy does not open to him, offered over and over, each time with somebody else to ask; the stolen car three times; £12 "that no fare explains" on every page; the rent gone from the tin without a line; "he is worth £63"; first shown finding Gary Mawer and only then sitting in the Infirmary, although that had been chosen last; four people in a row who only want to hear "I will come"; the third day over, and then two more pages.
+- **Remembers:** Edith Stockill forgetting to breathe when he came into the chapel, and him naming the one good place in the singing; Ron walking open the gate he had worked for eighteen years; the bird in the cage that says the wrong woman's name.
+
+**Mended after player 4.**
+
+- Whoever has something of weight to say sees to it that it is his cab that stops, and says it in the back. Before, of 103 rides with people he knows not one led to anything.
+- Somebody who has nothing against him asks for an hour at which nothing else is waiting: he says yes, and the page says so. He can still let them know that he cannot come. Before, that was a page of its own, and fourteen players had said yes on 142 of 157 of them.
+- What he has just agreed to comes first, and then what he was on his way to.
+- The page says what lies between him and somebody and what is asked for it; that Craig Fewson had blamed Gary Mawer for the car that Frank took; that a remark is meant well; whom he still owes a share; that the rent has gone out of the tin; who has a tenth of his week fetched on Fridays, and who pays him to be left alone.
+- "Who does not care much for him" had been said of the one behind the shut door, not of the one he would ask. That question rests when it has been passed over three times, whoever is to be asked.
+- He is offered a visit only where something may come of it. The last day ends with the day.
