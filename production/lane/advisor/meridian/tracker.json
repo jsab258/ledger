@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-31T11:41+01:00",
+ "updated": "2026-12-31T11:46+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -192,11 +192,11 @@
    "steps": [],
    "name": "Rita",
    "what": "A second, very different person. Out of it come a builder that makes a person from a sheet, and a skill that says how.",
-   "wait": "after the lips",
+   "wait": "after what is going on with everybody",
    "fit": "She shows what in the way is general and what was only him.",
    "news": "Her face is chosen: number 4. Her wrinkles, spots and skin colour will be read from her portrait instead of made by rule.",
    "q": "people",
-   "start": "2026-12-31"
+   "start": "2027-01-07"
   },
   {
    "where": "pc",
@@ -244,7 +244,7 @@
    "fit": "The proof that it can be repeated, and the true hours for each further person.",
    "news": "Her face is chosen: 2b. Her figure: number 2, with smaller breasts.",
    "q": "people",
-   "start": "2026-12-31"
+   "start": "2027-01-07"
   },
   {
    "where": "cloud",
@@ -255,7 +255,7 @@
    "wait": "after Mandy",
    "fit": "After the light and the small things.",
    "q": "places",
-   "start": "2026-12-31"
+   "start": "2027-01-07"
   },
   {
    "where": "cloud",
@@ -263,10 +263,10 @@
    "steps": [],
    "name": "The cab",
    "what": "One car at the best quality we can reach.",
-   "wait": "after the office",
-   "fit": "Last: nothing else waits for it.",
+   "wait": "right after lips, guns and town",
+   "fit": "You see it from close up nearly every minute you drive.",
    "q": "places",
-   "start": "2026-12-31"
+   "start": "2027-01-01"
   },
   {
    "where": "cloud",
@@ -274,7 +274,7 @@
    "steps": [],
    "name": "What is going on with everybody",
    "what": "Everybody in the town gets a life of his own: good news, trouble, somebody he waits for, somewhere he must be. One thing leads to the next, with or without you, and you must be able to find every one of them. First as text in the town's rules, a hundred lives.",
-   "wait": "third account, after the town",
+   "wait": "third account, after the cab",
    "fit": "Your idea of 30 December. It comes before the everyday lines, so that people have something to talk about. Then three of them go into the two evenings.",
    "q": "game",
    "start": "2027-01-02"
@@ -2292,15 +2292,21 @@
    "week": 2
   },
   {
+   "piece": "The cab",
+   "made": "third account, right after lips, guns and town",
+   "into": "week of 11 January, after your yes",
+   "week": 2
+  },
+  {
    "piece": "Hiding and the watchman",
    "made": "Wed 30 December, late, in a yard of their own",
    "into": "week of 18 January, as a real haulier's yard on the Hook",
    "week": 3
   },
   {
-   "piece": "Mickey's office and the cab",
-   "made": "third account, after the guns and the town",
-   "into": "week of 18 January at the earliest, each after your yes",
+   "piece": "Mickey's office",
+   "made": "third account, after the cab, Rita and Mandy",
+   "into": "week of 18 January at the earliest, after your yes",
    "week": 3
   },
   {
