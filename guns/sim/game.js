@@ -15,7 +15,7 @@ import { street } from './street.js';
 import { J } from '../../src/body.js';
 
 let MAP = null, PLACE = null, SPOTS = null;
-const START = { range: { x: 27, z: 2.7, yaw: -Math.PI / 2 }, menace: { x: 18.6, z: 19.6, yaw: 2.6 }, fight: [{ x: 21.6, z: 10.9, yaw: 0.10 }, { x: 13.4, z: 14.4, yaw: 0.75 }, { x: 27.6, z: 13.4, yaw: -0.35 }], shot: { x: 24.2, z: 20.4, yaw: 0 } };
+const START = { range: { x: 27, z: 2.7, yaw: -Math.PI / 2 }, menace: { x: 19.6, z: 18.3, yaw: -2.23 }, fight: [{ x: 21.6, z: 10.9, yaw: 0.10 }, { x: 13.4, z: 14.4, yaw: 0.75 }, { x: 27.6, z: 13.4, yaw: -0.35 }], shot: { x: 24.2, z: 20.4, yaw: 0 } };
 export class Game {
   constructor(o = {}) {
     this.o = o; this.seed = o.seed ?? 1; this.R = rng(this.seed); this.map = MAP ||= makeMap(); this.place = PLACE ||= new Place(MAP); this.spots = SPOTS ||= makeSpots(MAP, PLACE); this.t = 0; this.n = 0; this.ev = []; this.men = []; this.props = []; this.items = []; this.log = []; this.track = []; this.wait = []; this.over = null; this.done = false; this.siren = null; this.fear = 0; this.scene = o.scene || 'range'; this.said = new Map();
@@ -27,7 +27,9 @@ export class Game {
   }
   later(t, f) { this.wait.push({ t: this.t + t, f }); }
   say2(kind, o) { this.ev.push({ kind, t: this.t, ...o }); }
-  note(k, o = {}) { const F = this.frank; this.log.push({ t: this.t, k, ...o, wx: o.who ? +o.who.x.toFixed(1) : null, wz: o.who ? +o.who.z.toFixed(1) : null, fx: +F.x.toFixed(1), fz: +F.z.toFixed(1), looks: F.vy, up: F.up > 0.5 }); }
+  note(k, o = {}) { const F = this.frank; this.log.push({ t: this.t, k, ...o, wx: o.who ? +o.who.x.toFixed(1) : null, wz: o.who ? +o.who.z.toFixed(1) : null, fx: +F.x.toFixed(1), fz: +F.z.toFixed(1), looks: F.vy, up: F.up > 0.5, held: +F.held.toFixed(1), run: F.run && F.speed > 3, v: +F.speed.toFixed(1), busy: !!F.G?.busy, low: F.cr > 0.5, gun: o.gun ?? F.gun, live: F.G?.live ?? null }); }
+  /** the thing he stands behind, if any */
+  behind(q) { let b = null, d = 0.95; for (const s of this.spots) { const e = hyp(s.x - q.x, s.z - q.z); if (e < d) { d = e; b = s; } } return b; }
   // ============================================================================================================= speech
   /** somebody calls out. Nobody talks over himself unless it is urgent, and two do not say the same thing at once */
   say(who, key, p = null, o = {}) {
@@ -36,7 +38,7 @@ export class Game {
   }
   /** Frank speaks: i 1.. out of the list for this moment */
   speak(i) { const w = this.words()[i - 1]; if (!w || this.frank.out) return; this.say(this.frank, w.key, null, { urgent: true }); this.dir?.told?.(w.key); }
-  words() { return this.dir?.words?.() || []; }
+  words() { return (this.dir?.words?.() || []).map(q => ({ ...q, text: LINES.frank[q.key][0] })); }
   // ============================================================================================================= noise and aim
   /** n: { who x z kind reach }. Every man near enough hears it; a wall between makes it shorter */
   noise(n) { for (const m of this.men) { if (m === n.who || !m.hears || m.gone) continue; const d = hyp(m.x - n.x, m.z - n.z); let r = n.reach * N.sound.dusk; if (d > r) continue; if (d > r * N.sound.wall && n.kind !== 'shot' && this.place.blocked(n.x, 1.2, n.z, m.x, 1.5, m.z)) continue; m.hears({ ...n, d }); } }
@@ -54,7 +56,7 @@ export class Game {
   // ============================================================================================================= a shot
   shot(who, o, d, kind, muzzle) {
     const s = fire(this.w, o, d, kind, who), F = this.frank, S = N.sound; s.muzzle = muzzle || o; s.id = ++this.shots || (this.shots = 1); this.ev.push({ kind: 'shot', who, s, gun: kind, x: s.muzzle[0], y: s.muzzle[1], z: s.muzzle[2] }); const sp = N[kind].speed, hitWho = s.bodies.map(b => b.who); this.note('shot', { who, gun: kind, d: [...d], hit: s.bodies.map(b => ({ who: b.who, zone: b.zone, str: b.str })), n: s.id, dist: who === F ? null : hyp(F.x - who.x, F.z - who.z) });
-    this.struck(s, kind); for (const b of s.bodies) this.later(b.far / sp, () => { if (b.who.gone) return; const out = b.who.struck(b, kind, who); this.note('hit', { who: b.who, by: who, zone: b.zone, str: b.str, out, mortal: b.mortal, gun: kind, far: b.far }); this.say2('hit', { who: b.who, by: who, zone: b.zone, out, x: b.x, y: b.y, z: b.z }); });
+    this.struck(s, kind); for (const b of s.bodies) this.later(b.far / sp, () => { if (b.who.gone) return; const out = b.who.struck(b, kind, who); const beh = b.who === F ? this.behind(F) : null; this.note('hit', { who: b.who, by: who, zone: b.zone, str: b.str, out, mortal: b.mortal, gun: kind, far: b.far, cover: beh?.name || null, place: placeName(this.map, b.who.x, b.who.z), from: placeName(this.map, who.x, who.z), sees: b.who.sees }); this.say2('hit', { who: b.who, by: who, zone: b.zone, out, x: b.x, y: b.y, z: b.z }); });
     // near misses: the line itself, and what it strikes beside him
     const close = new Map(s.near.map(q => [q.who, q.m])); for (const h of s.hits) for (const m of this.w.bodies) if (m !== who && !hitWho.includes(m)) { const q = hyp(h.x - m.x, h.z - m.z); if (q < 1.0 && (!h.pellet || q < 0.8)) close.set(m, Math.min(close.get(m) ?? 9, q)); } const sky = d[1] > 0.22; for (const [m, q] of close) { const l = hyp(m.x - o[0], m.z - o[2]); this.later(l / sp, () => { if (m === F) { F.near = N.aim.flinchFor; this.say2('pass', { m: q }); this.fear = Math.min(1, this.fear + 0.35); } else if (!m.gone) m.nearMiss?.(q, sky, who); }); }
     if (who === F) { const wide = !hitWho.length && (sky || ![...close.values()].some(q => q < 1.6)); if (wide) F.warnAt = this.t; this.dir?.fired?.(s, wide); this.noise({ who, x: o[0], z: o[2], kind: 'shot', reach: 400, gun: kind, id: s.id, wide, sky }); } else this.dir?.firedAt?.(who, s); return s;

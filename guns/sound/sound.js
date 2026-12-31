@@ -63,14 +63,14 @@ export class Sound {
   }
   async speak(e) {
     const w = this.words?.[e.id || e.text]; if (!w) return; const id = e.who.sayId = (e.who.sayId || 0) + 1; if (e.who.talk) this.stop(e.who.talk, 0.06); let b = this.said.get(e.id || e.text); if (!b) { try { b = await this.C.decodeAudioData(this.pack.slice(w[0], w[0] + w[1])); } catch { return; } this.said.set(e.id || e.text, b); if (this.said.size > 90) this.said.delete(this.said.keys().next().value); } if (id !== e.who.sayId) return;
-    const loud = e.loud ?? 1, me = e.who === this.g.frank; e.who.talk = this.play(b, e.who.x, e.who.z, { who: e.who, gain: me ? 0.62 : 0.55 + 0.6 * loud, reach: me ? 6 : 6 + 13 * loud, wet: 0.7 + loud, rate: 1 });
+    const loud = e.loud ?? 1, me = e.who === this.g.frank; e.who.talk = this.play(b, e.who.x, e.who.z, { who: e.who, gain: me ? 0.11 : 0.09 + 0.11 * loud, reach: me ? 6 : 6 + 13 * loud, wet: 0.8 + 1.2 * loud, rate: 1 });
   }
   frame(g, ear, dt) {
     this.g = g; this.ear = ear; if (!this.ready) return; const n = this.clock(), set = (p, v, t = 0.05) => p.setTargetAtTime(v, n, t); this.inside = ear.x > 8 && ear.x < 15 && ear.z > 6 && ear.z < 11.4;
     this.live = this.live.filter(l => !l.end); for (const L of this.live) { if (L.stopping) continue; if (L.o.who) { L.x = L.o.who.x; L.z = L.o.who.z; } const f = this.from(L.x, L.z, L.o.reach); set(L.g.gain, f.gain * (L.vol ?? L.o.gain ?? 1)); set(L.p.pan, f.pan); set(L.lp.frequency, f.cut); set(L.w.gain, f.wet * (L.o.wet ?? 1) * 0.5); }
     const S = g.siren, on = S && S.k > 0.01; if (on && !this.sir) this.sir = this.play(this.lib['~siren'][0], S.x, S.z, { gain: S.k, reach: 40, loop: true }); if (this.sir && !on) { this.stop(this.sir, 0.6); this.sir = null; } if (on && this.sir) { this.sir.x = S.x; this.sir.z = S.z; this.sir.vol = S.k; }
     // his own breath when he is winded, his heart when somebody has a gun on him
-    const F = g.frank; if (F.wind < 0.4 && (this.pant = (this.pant ?? 0) - dt) < 0) { this.pant = 0.75 + 0.5 * F.wind; this.play(this.one('breath'), F.x, F.z, { gain: 0.28 * (1.1 - F.wind), reach: 4, rate: 1.15 }); } const q = g.fear || 0; if (q > 0.15 && (this.beat = (this.beat ?? 0) - dt) < 0) { this.beat = 0.95 - 0.32 * q; this.play(this.one('heart'), F.x, F.z, { gain: 0.55 * q, flat: true }); }
+    const F = g.frank; if (F.wind < 0.4 && (this.pant = (this.pant ?? 0) - dt) < 0) { this.pant = 0.75 + 0.5 * F.wind; this.play(this.one('breath'), F.x, F.z, { gain: 0.28 * (1.1 - F.wind), reach: 4, rate: 1.15 }); } const q = g.fear || 0; if (q > 0.15 && (this.beat = (this.beat ?? 0) - dt) < 0) { this.beat = 0.95 - 0.32 * q; this.play(this.one('heart'), F.x, F.z, { gain: 0.16 * q, flat: true }); }
     if ((this.hornT = (this.hornT ?? 22) - dt) < 0) { this.hornT = 50 + Math.random() * 60; this.play(this.lib['~horn'][0], ear.x + 5, -80, { gain: 0.5, reach: 14 }); }
   }
 }

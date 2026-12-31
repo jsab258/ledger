@@ -1,0 +1,6 @@
+// bag.js - Len's bag: a worn holdall, two handles, drawn in a hand or on the ground.
+import * as THREE from 'three';
+export function bagMesh() {
+  const r = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: 0x4a2f22, roughness: 0.75 }), d = new THREE.MeshStandardMaterial({ color: 0x1e1713, roughness: 0.8 }), s = new THREE.Shape(); s.moveTo(-0.13, 0); s.lineTo(0.13, 0); s.quadraticCurveTo(0.155, 0.12, 0.10, 0.23); s.quadraticCurveTo(0, 0.275, -0.10, 0.23); s.quadraticCurveTo(-0.155, 0.12, -0.13, 0); const b = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 0.46, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.02, bevelSegments: 2 }), m); b.position.set(0, -0.36, -0.23); b.rotation.y = 0; r.add(b);
+  for (const z of [-0.12, 0.12]) { const w = new THREE.Mesh(new THREE.BoxGeometry(0.285, 0.25, 0.03), d); w.position.set(0, -0.24, z); r.add(w); } for (const x of [-0.05, 0.05]) { const h = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.009, 6, 14, Math.PI), d); h.rotation.y = Math.PI / 2; h.position.set(x, -0.115, 0); r.add(h); } const z = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.012, 0.42), new THREE.MeshStandardMaterial({ color: 0x9a8a60, metalness: 0.7, roughness: 0.4 })); z.position.set(0, -0.092, 0); r.add(z); r.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; }); return r;
+}

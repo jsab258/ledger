@@ -9,4 +9,7 @@ export class Log { constructor(opts) { this.opts = opts; this.steps = []; } add(
 export const load = f => JSON.parse(zlib.gunzipSync(fs.readFileSync(f)));
 /** a bot plays; its run comes back as a log and the finished game */
 export function botRun(kind, seed, o = {}) { const opts = { seed, scene: 'fight', ...o }, g = new Game(opts), b = new Bot(kind, seed), log = new Log(opts); while (!g.done && g.t < 240) { const h = tidy(b.hands(g)); log.add(h); g.step(h); } return { g, log }; }
-if (process.argv[1] === new URL(import.meta.url).pathname) { const [kind, seed, out] = process.argv.slice(2), { g, log } = botRun(kind, +seed); log.save(out); console.log(out, g.over?.how, g.t.toFixed(1)); }
+/** a run from a list: [[seconds, held keys, keys tapped at its beginning], ...] */
+export function script(opts, list) { const g = new Game(opts), log = new Log(opts); for (const [s, held, once] of list) for (let i = 0, n = Math.round(s * 60); i < n; i++) { const h = tidy({ ...held, ...(i === 0 ? once : {}) }); log.add(h); g.step(h); } return { g, log }; }
+if (process.argv[1] === new URL(import.meta.url).pathname && process.argv[2] === 'script') { const { log } = script(JSON.parse(process.argv[3]), JSON.parse(process.argv[4])); log.save(process.argv[5]); }
+else if (process.argv[1] === new URL(import.meta.url).pathname) { const [kind, seed, out] = process.argv.slice(2), { g, log } = botRun(kind, +seed); log.save(out); console.log(out, g.over?.how, g.t.toFixed(1)); }
