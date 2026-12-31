@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-31T18:17+01:00",
+ "updated": "2026-12-31T19:36+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -139,9 +139,9 @@
    "what": "Round two gets finished. Then all seven weeks are played by hand by ten fresh players, with six changes out of the study of five games.",
    "fit": "Mends what its own report calls dull, before anybody writes the lines.",
    "at": "2026-12-31T13:13",
-   "news": "Goes on since Thursday 17:40. Player eight is through, and the dull free hours now have a small trouble that ends the same evening.",
+   "news": "All ten players have been through, the last one written up at 19:13 on Thursday. The closing report is being written.",
    "q": "game",
-   "wait": "until Friday",
+   "wait": "tonight or on Friday",
    "start": "2026-12-31T13:13"
   },
   {
@@ -353,7 +353,7 @@
    "fit": "By Friday evening you can talk to Ron, Haigh and Ada out loud in a test copy.",
    "q": "speak",
    "start": "2026-12-28T13:10",
-   "news": "Round 7 is nearly ready: Ron light northern, full northern and south-eastern, Danny without the doubled sound. On the voices page Thursday evening.",
+   "news": "Round 7 is on the voices page: Ron in three accents, Danny without the doubled sound. Waits for your ear.",
    "at": "2026-12-29T20:50"
   },
   {
@@ -439,15 +439,15 @@
   },
   {
    "where": "pc",
-   "state": "running",
+   "state": "done",
    "steps": [],
    "name": "Walking, running, doors",
    "what": "Frank starts, walks, runs, turns, stops and goes through doors like a real man.",
-   "wait": "until Thursday evening",
+   "wait": null,
    "fit": "Before the guns, so that Frank with a gun is made only once.",
    "q": "move",
    "start": "2026-12-29T07:00",
-   "news": "Has your three faults since 08:30. It lets the body learn from 59 recorded people, because the pure code is still easy to tell apart. Your walking man stays the one to beat.",
+   "news": "Finished on Thursday at 18:39. No recordings any more while he is on his feet, so no joins. You can play it: pad right changes between new and old. He sets off a little later than before.",
    "at": "2026-12-29T07:00"
   },
   {
@@ -516,15 +516,15 @@
   },
   {
    "where": "pc",
-   "state": "running",
+   "state": "done",
    "steps": [],
    "name": "Our own Windows program",
    "what": "The test street without a browser. Since your decision it serves speed: what does our own program do better than the browser, and what would it cost.",
-   "wait": "until Friday morning",
+   "wait": null,
    "q": "speed",
    "start": "2026-12-30T13:30",
    "at": "2026-12-30T13:30",
-   "news": "The trial works, with AMD's sharper picture, but it is not faster than Chrome and answers the pad a little later. One last ten-minute run at 18:00."
+   "news": "Finished on Thursday. It works and the picture is clearer, but it is not faster than Chrome and answers the pad a little later. We stay with Chrome for now."
   },
   {
    "where": "cloud",
@@ -536,7 +536,7 @@
    "fit": "In a yard of their own, like the hiding yard, so that the PC works for the evening you play on Sunday.",
    "q": "game",
    "start": "2026-12-31T11:04",
-   "news": "Goes on since Thursday 17:40. The second draft is half done: men give up, run or draw, and the street wakes after a shot.",
+   "news": "Saved at 19:17 on Thursday. They turn round for steps behind them, call for a friend, run after whoever breaks out, and wounds end a fight sooner.",
    "at": "2026-12-31T11:04"
   },
   {
@@ -919,7 +919,7 @@
    "q": "game",
    "start": "2026-12-30T09:15",
    "at": "2026-12-30T09:05",
-   "news": "Your Wednesday and a new Thursday evening run one after the other, with 119 people living behind them. Still to come: speed on your card at 10:50, two fresh players, a last critic."
+   "news": "The first fresh player went through both evenings without a crash. The second plays tonight from 23:00."
   },
   {
    "where": "later",
