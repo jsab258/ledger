@@ -32,7 +32,7 @@ export class Game {
   }
   stands(c) { const g = frame(c.x, c.z, c.yaw), b = (y0, y1, z0, z1, q) => ({ kind: 'motor', cls: 'car_body', name: 'the motor', g, x0: -0.83, x1: 0.83, z0, z1, y0, y1, ...q }); this.place.dyn([b(0.3, 0.92, -2.15, 2.15, {}), b(0.92, 1.36, -1.25, 0.7, { see: false })]); }
   /** the door at the end of the quay. In the fight it is locked until one of the two comes through it */
-  openDoor(who) { const d = this.place.door; if (!d || d.gone) return; d.gone = true; this.doorAt = this.t; if (who) { this.say2('noise', { what: 'door', x: 45.2, z: 1.5, gain: 1, reach: 45 }); this.note('door', { who }); } }
+  openDoor(who) { const d = this.place.door; if (!d || d.gone) return; d.gone = true; this.doorAt = this.t; this.doorBy = who; if (who) { this.say2('noise', { what: 'door', x: 45.2, z: 1.5, gain: 1, reach: 45 }); this.note('door', { who }); } }
   /** the gate is chained from outside. They throw themselves against it, twice, and at the third time it flies open */
   gateHit(who) { this.shookAt = this.t; this.say2('noise', { what: 'gatehit', x: 24.4, z: 25.8, gain: 0.9, reach: 55 }); this.note('gatehit', { who }); }
   openGate(who) { if (this.place.open) return; this.place.gate(true); this.gateAt = this.t; this.say2('noise', { what: 'gate', x: 23.9, z: 25.8, gain: 1, reach: 65 }); this.note('gate', { who }); const F = this.frank; if (F.z > 22.4 && F.z < 25.8 && F.x > 20.7 && F.x < 27) { F.shove = { x: F.x < 23.9 ? -1.6 : 1.6, z: -2.4, t: F.t }; F.reel = Math.max(F.reel || 0, 0.5); } }

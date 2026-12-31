@@ -14,11 +14,19 @@ const O = [0, 0, 0, 0];
 function sole(Q, j, yaw, a, k) { const y = yaw / 2, p = a / 2, sy = Math.sin(y), cy = Math.cos(y), sx = Math.sin(p), cx = Math.cos(p), T = [cy * sx, sy * cx, -sy * sx, cy * cx], o = 4 * j; let d = 0; for (let i = 0; i < 4; i++) d += Q[o + i] * T[i]; const s = d < 0 ? -1 : 1; let l = 0; for (let i = 0; i < 4; i++) { const v = Q[o + i] * (1 - k) + s * T[i] * k; Q[o + i] = v; l += v * v; } l = 1 / Math.sqrt(l); for (let i = 0; i < 4; i++) Q[o + i] *= l; }
 
 export class Run {
-  constructor() { this.w = 0; this.ph = 0; this.v = 0; this.acc = 0; this.hx = 0; this.hz = 1; this.land = [false, false]; this.f = [0, 1].map(() => ({ down: false, x: 0, z: 0, r: [0, 0.1, 0], th: 0, toe: 0, from: [0, 0.1, 0, 0] })); }
+  constructor() { this.halt = null; this.w = 0; this.ph = 0; this.v = 0; this.acc = 0; this.hx = 0; this.hz = 1; this.land = [false, false]; this.f = [0, 1].map(() => ({ down: false, x: 0, z: 0, r: [0, 0.1, 0], th: 0, toe: 0, from: [0, 0.1, 0, 0] })); }
+  /** he stops from a run: one foot goes down ahead of him and takes his weight, the other comes to it. to: where his feet shall stand */
+  stop(P, y0, to, live = false) { const D = this.D || 0.35, up = [0, 1].map(i => this.part(i) >= D), ah = i => this.f[i].r[0] * this.hx + this.f[i].r[2] * this.hz, i = up[0] !== up[1] ? (up[0] ? 0 : 1) : ah(0) < ah(1) ? 0 : 1; this.halt = { t: 0, i, live, h: P[1] - y0, a: this.f.map(f => [P[0] + f.r[0], f.r[1], P[2] + f.r[2], f.th]), to }; }
+  halting(b, P, dt, y0) {
+    const H = this.halt; H.t += dt; this.w += (1 - this.w) * (1 - Math.exp(-dt * 25)); this.v = 0; this.acc += (-6 * (1 - smooth(H.t / 0.34)) - this.acc) * (1 - Math.exp(-dt * 12)); this.land[0] = this.land[1] = false;
+    if (H.live) { this.acc *= Math.exp(-dt * 10); H.to = FOOT.map(j => [P[3 * j], P[3 * j + 2], P[3 * j + 1] - y0]); }                        // he only slows down: his feet run into those of the walking man
+    for (let i = 0; i < 2; i++) { const F = this.f[i], one = i === H.i, t0 = one || H.live ? 0 : 0.13, T = one ? 0.17 : H.live ? 0.26 : 0.21, s = clamp((H.t - t0) / T, 0, 1), k = smooth(s), a = H.a[i], q = H.to[i], was = F.down; F.r[0] = mix(a[0], q[0], k) - P[0]; F.r[1] = mix(a[1], q[2] ?? b.ankle, smooth(s * 1.15)) + (one ? 0.03 : H.live ? 0.05 : 0.07) * Math.sin(Math.PI * s); F.r[2] = mix(a[2], q[1], k) - P[2]; F.th = a[3] * (1 - smooth(s * 1.4)) - (one ? 0.16 : 0.05) * Math.sin(Math.PI * s); F.toe = Math.min(0, F.th); F.down = s >= 1; F.go = null; if (F.down && !was) this.land[i] = true; }
+    const up = mix(H.h, H.live ? P[1] - y0 : b.standH - 0.055 * Math.sin(Math.PI * clamp(H.t / 0.42, 0, 1)), smooth(H.t / 0.16)) + y0, dy = (up - P[1]) * this.w; for (let j = 1; j < P.length; j += 3) P[j] += dy; if (H.t > (H.live ? 0.27 : 0.36)) { this.halt = null; return true; } return false;
+  }
   part(i) { return (this.ph + (i ? 0.5 : 0)) % 1; }
   /** want: runs or not; (vx, vz) how he goes; y0 the ground. Moves his hips up and down; the feet are laid later, by legs() */
   step(b, P, dt, want, vx, vz, yaw, y0) {
-    const v = Math.hypot(vx, vz), L = this.land; L[0] = L[1] = false; if (!want && this.w < 0.01) { this.w = 0; this.v = v; return; }
+    const v = Math.hypot(vx, vz), L = this.land; if (want) this.halt = null; L[0] = L[1] = false; if (!want && this.w < 0.01) { this.w = 0; this.v = v; return; }
     if (this.w < 0.02) { const sx = Math.sin(yaw), sz = Math.cos(yaw), a = 3 * J.footL, c = 3 * J.footR; this.hx = sx; this.hz = sz; this.ph = (P[a] - P[c]) * sx + (P[a + 2] - P[c + 2]) * sz < 0 ? 0.14 : 0.64; this.f.forEach((f, i) => { const q = 3 * FOOT[i]; f.down = false; f.r = [P[q] - P[0], P[q + 1] - y0, P[q + 2] - P[2]]; f.th = 0; f.from = [(f.r[0]) * sx + f.r[2] * sz, f.r[1], 0.3]; f.go = this.part(i); }); this.w = 0.02; }                        // the foot that is behind pushes off, the other comes through
     this.w += ((want ? 1 : 0) - this.w) * (1 - Math.exp(-dt * (want ? 15 : 11))); this.acc += (clamp((v - this.v) / dt, -16, 16) - this.acc) * (1 - Math.exp(-dt * 12)); this.v = v;
     if (v > 0.7) { const k = 1 - Math.exp(-dt * 18); this.hx += (vx / v - this.hx) * k; this.hz += (vz / v - this.hz) * k; const l = Math.hypot(this.hx, this.hz); if (l < 0.05) { this.hx = vx / v; this.hz = vz / v; } else { this.hx /= l; this.hz /= l; } }
