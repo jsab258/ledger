@@ -8,6 +8,7 @@ Each of them was told nothing, sat down in the middle of an ordinary life (one t
 | 2 | 4102 | 11 to 13 | the first two; **stopped after the third** | 1 of 44 | three named; one in the record, one is only what the scene itself says, one came to nothing and the page did not say so |
 | 3 | 4103 | 15 to 17 | all three | 0 of 77 | three named, all three in the record |
 | 4 | 4104 | 18 to 20 | all three | 3 of 69 | three named, all three in the record |
+| 5 | 4105 | 22 to 24 | all three | 0 of 69 | three named; two in the record, the third is only what the scene itself says |
 
 ## Player 1 (week two, Monday 22 to Wednesday 24 October)
 
@@ -80,3 +81,24 @@ Went on after every day. After Thursday: "to see whether he can pay the Widow, t
 - The page says what lies between him and somebody and what is asked for it; that Craig Fewson had blamed Gary Mawer for the car that Frank took; that a remark is meant well; whom he still owes a share; that the rent has gone out of the tin; who has a tenth of his week fetched on Fridays, and who pays him to be left alone.
 - "Who does not care much for him" had been said of the one behind the shut door, not of the one he would ask. That question rests when it has been passed over three times, whoever is to be asked.
 - He is offered a visit only where something may come of it. The last day ends with the day.
+
+## Player 5 (week four, Monday 5 to Wednesday 7 November)
+
+Went on after every day. After Monday: "what Alf does with what he knows now he is with Cammack, whether the police get further, and what comes of the landing". After Tuesday: "whether Rita's tray gets away before anybody comes and whether Cairns finds out". After Wednesday: "Friday brings rent, wages and Metcalfe all at once, and Fewson now knows Rita has something to tell, so I would play one more day". A fourth day: yes, "a moderate yes. The lists of options were wearing by then."
+
+- **Unclear (0 of 69).** Thinner than the rest: when Carol Ellis asked about the chandlery "I did not know whether Frank had done the break-in, so I could not judge the risk in any answer"; the tray that should have lain there from Thursday night only and was carried out on Wednesday.
+- **Dullest:** Monday from about 11:30 to 16:40 and much of Tuesday midday: "I chose 'drive', got one small incident, and chose 'drive' again. The incidents were pleasant but cost almost nothing either way."
+- **Best:** Tuesday 17:30 to Wednesday 10:00: Joe Cairns asked him to rob Rita Welburn, he went to her, she asked who had told him, and then the dead gull on her step and the way to Fewson. "Each choice had a person on the other end, and Janet's rule about giving people away made the naming question hard."
+- **Counted:** Colin's wall instead of Neil's trunk (Wednesday 09:40), and from that Neil's word before the whole rank at 14:06; going to Rita instead of joining Cairns (Tuesday 17:30), and from that the whole job, the tray out of the house on Wednesday at 21:00, and Rita a friend. Both are in the record. The third, telling Fewson to leave Rita alone (Wednesday 10:00), only did what the scene itself says. "Mostly with appointments and people, much less with money and driving." "I never found out what Cairns did about losing the job."
+- **Made no sense or came too often:** a tray of rings called "boxes"; Alf Garside says that Frank need not worry and has gone over in the next line; "£30 to his informer" and no name; Colin paid short on a Friday and no way to make it good; one and the same shut door three times on the page of the people; "£9.75 that no fare explains" on nearly every page; a man for tonight, another car, somebody's pocket, over and over.
+- **Remembers:** Albert Suggitt lying between the table and the stove, cold and still knowing them, after two bottles of milk at the door; the man in the hired suit who waved him off without turning round; the cat and the kittens written on the board under the drivers.
+
+**Mended after player 5.**
+
+- Whoever brings him a job and hears nothing more of it goes there in one of the nights, finds nothing, and comes to him: he has told one man of it. Frank can say that it was he, say that he knows nothing, or pay for the night.
+- What is missing from somebody's wages he can bring him before the next Friday.
+- When the police ask about a deed, the page says whether it was he.
+- When the next step of a job comes up is said for every way of doing it; goods are no longer always "boxes"; what lies there before its day is told as that.
+- Whom he pays for what he hears is named. Money that no fare explains stands in the first line only when it is much or when it has changed. One shut door is one line. Who turns away from him is told once in four days.
+- Whoever goes over in the same breath has not said before that he need not worry.
+- What a night job is about, and that somebody has something on his mind, is said in several ways; what has been passed over three times rests sooner and longer.

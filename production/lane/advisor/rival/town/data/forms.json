@@ -400,6 +400,7 @@
   "early": "Frank comes to {place:pl} two hours before the hour. The van is there already, and those who mean to catch him with it are not to come before {hour:hm}. [?watch:{watch:nm} sits across the road and sees him take it.][!watch:There is nobody by it yet.]"
  },
  "deeds": {
+  "paper": {"did": "{by} fetched goods from {at} with a false paper", "noun": "the goods fetched from {at} with a false paper", "now": "The paper is good enough. {who} carries {thing} out to the car, worth {worth:gbp}.", "fail": "{who} lays the paper on the counter at {at}, and is not believed."},
   "bait": {
    "did": "{by} took a crate out of the van at {at}",
    "noun": "the crate gone out of the van at {at}",

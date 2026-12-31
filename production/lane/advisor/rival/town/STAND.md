@@ -2,9 +2,9 @@
 
 ## Third round: branch `pc2/town-3` (from `pc2/town-2`), begun 30 December 2026. Ends when it is met, or on Friday 1 January 2027 at 20:00
 
-**Where it lies (Thursday 31 December, 06:45).** Round two is done and frozen in `check/second.txt` (`node check/old.mjs [workers] second` compares; never write
+**Where it lies (Thursday 31 December, 07:10).** Round two is done and frozen in `check/second.txt` (`node check/old.mjs [workers] second` compares; never write
 that file again). Round three: all six changes stand, each behind its switch, and reach their numbers over 100 lives; a fresh critic's 15 findings are answered in
-`proof/critic-3.md`. **Players one to four of ten have played (`proof/players-3.md`): one, three and four went on after each of their three days, two went on twice and said "stop" after
+`proof/critic-3.md`. **Players one to five of ten have played (`proof/players-3.md`): one, three, four and five went on after each of their three days, two went on twice and said "stop" after
 the third, the last.** What they all called dull, the free hours of a working day, is mended: he goes by himself where he has given his word and a drive goes on after a small scene (`play/hand.mjs`:
 `runOn`, `goesOn`), the town turns first to people he already has to do with (`rules/known.js`, used by `threads.js`, `two.js`, `left.js`, `life.js`,
 `fares.js`), the list of a free hour has six answers at most and learns what this player passes over (`untaken`, `passes`), what is coming stands in full once
@@ -17,7 +17,7 @@ light himself, or have a man sit there, and stand before whoever comes. An hour 
 Whoever has something of weight to say is the one who stops his cab, and says it in the back (`threads.js` `riderSays`, `hasSay`); he says yes by himself to somebody who has nothing
 against him, and can still call it off (`play/hand.mjs` `simple`, `heads.calloff`); an answer that would make him miss an hour says so (`play/hand.mjs` `clash`).
 
-**What is next.** Players five to ten, one after the other: seeds 4105 to 4110 from day 22, 25, 30, 37, 43 and 47, three days each
+**What is next.** Players six to ten, one after the other: seeds 4106 to 4110 from day 25, 30, 37, 43 and 47, three days each
 (`node play/hand.mjs <game> from <day> [seed] [days]` begins in the middle of an ordinary life); after each: look their words up in the record, write them into
 `proof/players-3.md`, mend, check, commit. Then the dullest stretch of all ten mended and played again by two new ones, the long checks and the numbers
 once more on the last version, then `WHOLE-GAME.md`, measured with `node check/weeks.mjs [workers] [seeds] [style ...]`.
