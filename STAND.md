@@ -1,25 +1,22 @@
 # STAND: guns in a yard of their own
 
-Started 2026-12-31 10:03 UTC; the session broke off from 11:35 to 12:25 UTC (50 minutes that do not count). This file says what stands, what is next, and the exact commands. (The first yard's own papers are STAND_YARD.md and REPORT_YARD.md; its page is yard.html.)
+Started 2026-12-31 10:03 UTC. The session broke off twice: 11:35 to 12:25 and 13:31 to 17:02 UTC. Those 4 h 22 min are not work and do not count. This file says what stands, what is next, and the exact commands. (The first yard's own papers are STAND_YARD.md and REPORT_YARD.md; its page is yard.html.)
 
-## What stands (13:10 UTC, 3 h 07 min after the start, about 2 h 17 min of work)
+## What stands (17:05 UTC, 7 h 02 min after the start, about 2 h 40 min of work)
 
 - `index.html` is the guns page: four things to do, one key each (1 range, 2 a man at gunpoint, 3 the fight, 4 the one shot). Keyboard, mouse and pad. All its code is in `guns/`: `sim/` runs without a picture, `view/` draws, `sound/` makes every sound by code. All numbers are in `guns/guns.json`.
-- Both guns: draw 1.5 s, raise, kick, return, loading round by round, the click when empty. No crosshair: the eye stands on the gun's own sights.
-- The fight: Terry and Col come, talk, take cover, shout what is true, count shots, flank, fall back, help each other, give up, flee. At the end the page tells in sentences and on a plan why it went as it did.
-- Len at gunpoint: gives up, runs or draws, by his nerve and by what he remembers.
-- The one shot: people freeze, run, ring from the box; windows light up; a constable without a gun comes and keeps people back.
-- Sound: every shot goes out to the walls around and comes back from them (`guns/sound/echo.js`), checked against the plan of the yard: within 10 ms in four places (`play/echoproof.mjs`).
-- New since 12:50: the yard is dressed (brick, tin, cars, terrace, coaster, dusk sky, wet ground, lamps). `?plain` in the address shows the plain boxes it was tried with.
+- The first draft is done and was seen by a fresh critic (twelve faults) and a first stranger (eight fights by hand, could say why). The second draft is half written:
+  - done: a gun raised on a man near by makes him hold still, and there is time to speak; raised hands end the count; no man shoots into his own cover; every shout is checked once more in the moment it is due; a man who will not give up says why; who helps his friend does not take up his gun again unless Frank shoots; a man at the gate hears one run up to it; the street wakes at the first shot, somebody rings the police, the siren comes in two steps; the page at the end is told from facts (what the bullet came through, what gave one away); Frank's own head and shoulder no longer stand before what he aims at; the page at the end fits every window.
+  - next: the bodies (gun fixed in the palm, left hand on the sawn-off, kick through shoulder and trunk, a hit that is seen, slower falls), then the street, Len, cars and glass, the new sentences' voices.
 
-## Measured
+## Measured on the first draft (to be done again)
 
-- 300 fights, seeds from 2000: comes out well: careful 50, hasty 62, cover 64, rusher 48, threat 50, runner 74 in a hundred; middle lengths 23 to 48 s; between 20 s and 3 min 93 in a hundred; without a man badly hurt 34 in a hundred.
+- 300 fights: careful 50, hasty 62, cover 64, rusher 48, threat 50, runner 74 in a hundred come out well; middle lengths 23 to 48 s; 34 in a hundred without a man badly hurt.
 - Hit shares: ten, all within five points of RANGE.md. Slowest button 0.033 s. One step of the game 0.5 ms. Page 5.7 MB.
 
-## Next
+## After that
 
-The first draft is with a fresh critic, and a first stranger is playing. Then: their worst faults, everything once more, two rounds of three strangers each, a breaker, films with sound, the papers, the private page.
+Two rounds of three strangers each, a breaker who looks for a trick, films with sound, the papers, the private page.
 
 ## Commands
 
@@ -28,6 +25,7 @@ python3 -m http.server 8000                  then open http://localhost:8000/   
 node play/fights.mjs 50 --from 2000          300 fights by six kinds of player, with a table (3 min)
 node play/tell.mjs careful 3 [--think]       one fight as a list of what happened
 node play/runs.mjs careful 3 run.gz          write a run down
+node play/retell.mjs run.gz [--from DIR]     tell a saved run as a list, with the page's words (--from: with the code it was played on)
 node play/film.mjs run.gz out.mp4 0 20 --q calls      film it, with sentences (--view own|over|m0|m1, --sheet 20)
 node play/shares.mjs                         hit shares against RANGE.md
 node play/menace.mjs                         Len, by ways and nerves

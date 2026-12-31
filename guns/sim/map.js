@@ -68,4 +68,6 @@ export function placeName(map, x, z) {
   let best = null, bd = 2.6; for (const c of map.covers) { const cx = (c.x0 + c.x1) / 2, cz = (c.z0 + c.z1) / 2; let lx = x, lz = z; if (c.g) { const dx = x - c.g.x, dz = z - c.g.z; lx = dx * c.g.c - dz * c.g.s; lz = dx * c.g.s + dz * c.g.c; } const ex = Math.max(c.x0 - lx, 0, lx - c.x1), ez = Math.max(c.z0 - lz, 0, lz - c.z1), d = Math.hypot(ex, ez); if (d < bd) { bd = d; best = c.name; } }
   if (x > 8 && x < 15 && z > 6 && z < 11.4) return 'in the shed'; if (best) return best; if (z > 26) return 'the street'; if (z < 4.6) return 'the quay'; if (x > 20 && x < 27.5 && z > 21) return 'the gate'; return null;
 }
+/** a thing by the name one would give it in a sentence: "through the wall of the shed" */
+export function thingName(b) { if (!b) return null; if (b.kind === 'windscreen') return `the windscreen of ${b.name}`; if (b.kind === 'carglass' || b.kind === 'rearglass') return `the window of ${b.name}`; if (b.kind === 'seats') return `the seats of ${b.name}`; if (b.kind === 'shed') return 'the wall of the shed'; return b.name || null; }
 export { toWorld };

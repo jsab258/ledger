@@ -2,7 +2,7 @@
 // has happened (for the story afterwards). Runs without any picture; the same seed and the same hands give the same try.
 import { N } from './num.js';
 import { rng, hyp, clamp, wrap, D2R } from './util.js';
-import { makeMap, placeName } from './map.js';
+import { makeMap, placeName, thingName } from './map.js';
 import { Place } from './geom.js';
 import { fire, passes } from './shot.js';
 import { Frank } from './frank.js';
@@ -35,7 +35,7 @@ export class Game {
   // ============================================================================================================= speech
   /** somebody calls out. Nobody talks over himself unless it is urgent, and two do not say the same thing at once */
   say(who, key, p = null, o = {}) {
-    if (who.talkT > 0.15 && !o.urgent) return false; const v = VOICE[who.voice || who.kind] || who.kind, L = LINES[v]?.[key]; if (!L) return false; if (!o.urgent && this.lastSay && this.t - this.lastSay.t < 0.35) { if (!o.tried) this.later(0.5, () => who.able !== false && this.say(who, key, p, { ...o, tried: true })); return false; } if (this.lastSay?.key === key && this.t - this.lastSay.t < 2.2 && who !== this.frank) return false;
+    if (who.talkT > 0.15 && !o.urgent) return false; const v = VOICE[who.voice || who.kind] || who.kind, L = LINES[v]?.[key]; if (!L) return false; if (!o.urgent && this.lastSay && this.t - this.lastSay.t < 0.35) { if (!o.tried) this.later(0.5, () => who.able !== false && (who.gang ? who.call(key, p, { ...o, tried: true }) : this.say(who, key, p, { ...o, tried: true }))); return false; } if (this.lastSay?.key === key && this.t - this.lastSay.t < 2.2 && who !== this.frank) return false;
     const id = v + key, last = this.said.get(id) ?? -1; let i = Math.floor(this.R() * L.length); if (L.length > 1 && i === last) i = (i + 1) % L.length; this.said.set(id, i); const text = fill(L[i], p); who.talkT = 0.35 + text.length * 0.062; this.lastSay = { t: this.t, key, who }; this.ev.push({ kind: 'say', t: this.t, who, key, p, text, id: v + '|' + text, loud: o.loud ?? 1, x: (o.at || who).x, z: (o.at || who).z }); this.log.push({ t: this.t, k: 'say', who, key, p, text }); this.dir?.heard?.(who, key, p); return true;
   }
   /** Frank speaks: i 1.. out of the list for this moment */
@@ -57,17 +57,21 @@ export class Game {
   }
   // ============================================================================================================= a shot
   shot(who, o, d, kind, muzzle) {
-    const s = fire(this.w, o, d, kind, who), F = this.frank, S = N.sound; s.muzzle = muzzle || o; s.id = ++this.shots || (this.shots = 1); this.ev.push({ kind: 'shot', who, s, gun: kind, x: s.muzzle[0], y: s.muzzle[1], z: s.muzzle[2] }); const sp = N[kind].speed, hitWho = s.bodies.map(b => b.who); this.note('shot', { who, gun: kind, d: [...d], hit: s.bodies.map(b => ({ who: b.who, zone: b.zone, str: b.str })), n: s.id, dist: who === F ? null : hyp(F.x - who.x, F.z - who.z) });
-    this.struck(s, kind); for (const b of s.bodies) this.later(b.far / sp, () => { if (b.who.gone) return; const out = b.who.struck(b, kind, who); const beh = b.who === F ? this.behind(F) : null; this.note('hit', { who: b.who, by: who, zone: b.zone, str: b.str, out, mortal: b.mortal, gun: kind, far: b.far, cover: beh?.name || null, place: placeName(this.map, b.who.x, b.who.z), from: placeName(this.map, who.x, who.z), sees: b.who.sees }); this.say2('hit', { who: b.who, by: who, zone: b.zone, out, x: b.x, y: b.y, z: b.z }); });
+    const s = fire(this.w, o, d, kind, who), F = this.frank, S = N.sound; s.muzzle = muzzle || o; s.id = ++this.shots || (this.shots = 1); this.ev.push({ kind: 'shot', who, s, gun: kind, x: s.muzzle[0], y: s.muzzle[1], z: s.muzzle[2] }); const sp = N[kind].speed, hitWho = s.bodies.map(b => b.who); this.note('shot', { who, gun: kind, d: [...d], hit: s.bodies.map(b => ({ who: b.who, zone: b.zone, str: b.str })), n: s.id, dist: who === F ? null : hyp(F.x - who.x, F.z - who.z), stuck: kind === 'revolver' && !s.bodies.length ? this.inWay(who, o, d, s) : null });
+    this.struck(s, kind); for (const b of s.bodies) this.later(b.far / sp, () => { if (b.who.gone) return; const me = b.who === F, was = me ? { swap: F.act?.k || null, rose: F.roseAt != null ? this.t - F.roseAt : 99, still: F.still, low: F.cr > 0.5 } : {}, out = b.who.struck(b, kind, who); if (out == null) return; const beh = me ? this.behind(F) : null, thru = [...new Map(s.rays.filter(r => r.body?.who === b.who).flatMap(r => r.hits.filter(h => h.out && h.box)).map(h => [thingName(h.box), h.cls])).entries()].filter(q => q[0]); this.note('hit', { who: b.who, by: who, zone: b.zone, str: b.str, out, mortal: b.mortal, gun: kind, far: b.far, cover: beh?.name || null, place: placeName(this.map, b.who.x, b.who.z), from: placeName(this.map, who.x, who.z), sees: b.who.sees, thru, knew: who.knew || null, was }); if (me) who.hitHim?.(out); this.say2('hit', { who: b.who, by: who, zone: b.zone, out, x: b.x, y: b.y, z: b.z }); });
     // near misses: the line itself, and what it strikes beside him
     const close = new Map(s.near.map(q => [q.who, q.m])); for (const h of s.hits) for (const m of this.w.bodies) if (m !== who && !hitWho.includes(m)) { const q = hyp(h.x - m.x, h.z - m.z); if (q < 1.0 && (!h.pellet || q < 0.8)) close.set(m, Math.min(close.get(m) ?? 9, q)); } const sky = d[1] > 0.22; for (const [m, q] of close) { const l = hyp(m.x - o[0], m.z - o[2]); this.later(l / sp, () => { if (m === F) { F.near = N.aim.flinchFor; this.say2('pass', { m: q }); this.fear = Math.min(1, this.fear + 0.35); } else if (!m.gone) m.nearMiss?.(q, sky, who); }); }
     if (who === F) { const wide = !hitWho.length && (sky || ![...close.values()].some(q => q < 1.6)); if (wide) F.warnAt = this.t; this.dir?.fired?.(s, wide); this.noise({ who, x: o[0], z: o[2], kind: 'shot', reach: 400, gun: kind, id: s.id, wide, sky }); } else this.dir?.firedAt?.(who, s); return s;
   }
+  /** a shot that would have struck a man, had it not struck something first: what was it? */
+  inWay(who, o, d, s) { for (const m of who === this.frank ? this.men : [this.frank]) { if (m.gone || m.flat) continue; const P = m.P, k = 3 * J.chest, l = hyp(P[k] - o[0], P[k + 2] - o[2]); if (Math.min(passes(o[0], o[1], o[2], d[0], d[1], d[2], l + 2, P[k], P[k + 1] - 0.1, P[k + 2]), passes(o[0], o[1], o[2], d[0], d[1], d[2], l + 2, P[0], P[1], P[2])) > 0.24) continue; const h = s.hits.find(h => h.box && hyp(h.x - o[0], h.z - o[2]) < l - 0.3); if (h) return { who: m, what: thingName(h.box), cls: h.cls, stop: !!h.stop }; } return null; }
   /** what a shot does to things: tins fly, panes fall, a lamp goes out */
   struck(s, kind) { for (const p of s.props) this.later(p.far / N[kind].speed, () => { if (!p.prop.gone) { p.prop.struck(p, kind); this.dir?.prop?.(p.prop); } }); for (const h of s.hits) { const b = h.box; if (b?.pane && !b.gone) { b.gone = true; this.say2('glass', { x: h.x, y: h.y, z: h.z, d: h.d, x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, box: b }); } if (b?.kind === 'houses' && !h.out) { const w = this.map.windows.find(w => !w.broken && Math.abs(h.x - w.x) < w.w / 2 && h.y > w.y0 && h.y < w.y1); if (w) { w.broken = true; w.on = false; this.say2('glass', { x: h.x, y: h.y, z: h.z - 0.03, d: [0, 0, -0.4], x0: w.x - w.w / 2, x1: w.x + w.w / 2, y0: w.y0, y1: w.y1, w }); this.dir?.window?.(w); } } } }
   // ============================================================================================================= things on the ground
   fallItem(i, dt) { if (i.rest) return; i.vy -= 9.8 * dt; i.x += i.vx * dt; i.y += i.vy * dt; i.z += i.vz * dt; i.tip = Math.min(1, (i.tip || 0) + dt * 5); if (i.y < 0.03) { i.y = 0.03; if (Math.abs(i.vy) > 0.8) { i.vy *= -0.25; i.vx *= 0.5; i.vz *= 0.5; } else i.rest = true; } const o = { x: i.x, z: i.z }; if (this.place.push(o, 0.12, 0, 0.4)) { i.x = o.x; i.z = o.z; i.vx = i.vz = 0; } }
   itemNear(q, r = N.frank.pickReach) { let b = null, d = r; for (const i of this.items) { const e = hyp(i.x - q.x, i.z - q.z); if (e < d) { d = e; b = i; } } return b; }
+  /** who has seen enough of the end need not wait for the page */
+  skip() { if (this.over && this.t - this.over.t > 0.8) this.done = true; }
   end(how, o = {}) { if (this.over) return; this.over = { how, t: this.t, ...o }; this.note('end', { how }); }
 }
 export { placeName, wrap };
