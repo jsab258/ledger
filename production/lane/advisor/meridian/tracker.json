@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-31T23:58+01:00",
+ "updated": "2027-01-01T00:08+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -133,15 +133,15 @@
  "jobs": [
   {
    "where": "cloud",
-   "state": "running",
+   "state": "parked",
    "steps": [],
    "name": "The town, whole game",
    "what": "Round two gets finished. Then all seven weeks are played by hand by ten fresh players, with six changes out of the study of five games.",
    "fit": "Mends what its own report calls dull, before anybody writes the lines.",
    "at": "2026-12-31T13:13",
-   "news": "Stands still at the account limit. Eleven players are through. Still to come: two more on the dull hours, all checks over a hundred lives, and the closing report.",
+   "news": "Everything is saved. Eleven players are through and all six changes stand. Two more players, the last checks and the closing report are missing, 2 to 3 hours of work.",
    "q": "game",
-   "wait": "until Friday afternoon",
+   "wait": "Thursday 7 January, when the third account starts a new week",
    "start": "2026-12-31T13:13"
   },
   {
@@ -571,11 +571,11 @@
    "steps": [],
    "name": "Guns, from A to Z",
    "what": "Range, menace, a fight with cover, one shot in the street. New: the echo of a shot is worked out from the walls around it.",
-   "wait": "until Friday morning",
+   "wait": "until Friday evening",
    "fit": "In a yard of their own, like the hiding yard, so that the PC works for the evening you play on Sunday.",
    "q": "game",
    "start": "2026-12-31T11:04",
-   "news": "About five of at most ten hours are done; stands still at the account limit until 23:00 on Thursday. The second draft stands. Now six strangers fight in it, then one tries to break it.",
+   "news": "Two strangers have fought in it and what they showed is saved (Thursday 23:54). It uses up the third account faster than I thought, so it pauses in the night and goes on in the morning.",
    "at": "2026-12-31T11:04"
   },
   {
