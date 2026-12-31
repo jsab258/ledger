@@ -955,3 +955,13 @@ Blueprint: 4.6.1, in lane-2026-11, production/lane/blueprint.
 5. How a fair test looks: same man, clothes, light, place, camera and way, one thing differs. The real one is one take without a join. A film in which the light or the camera gives one away is worthless. Bright day, because in the films of 31 December he was too dark to judge.
 6. The films go to the advisor, who mixes them, asks Astra and then shows the owner without names.
 Blueprint: 5.2, 5.1.1, in lane-2026-11, production/lane/blueprint.
+
+## rhythm1 (job 83, 4 January, 14:00)
+
+1. The owner sent the work of SamGCoder (EnglandRPG, https://x.com/SamGCoder/status/2138358361435570260 , 31 December, 23:07): AI lines have a habit, "short sentence, short sentence, clever last line"; he measures the rhythm of every talk, 131 of 181 failed, 4 of 177 after rewriting. 23:50, "Ok" to the same for ours.
+2. Ours, measured by the advisor on branch evening-2 (4,357 lines, twelve people; lane-2026-11, production/lane/advisor/line-rhythm, with measure.py): 74 of 100 lines are made of several pieces, 5.7 words a sentence, 2 of 100 sentences over 15 words. Pauline 87 of 100 in pieces, Peart 93, Brenda and Danny 86. Recorded British conversation (475,509 turns, https://pdxscholar.library.pdx.edu/comm_fac/111): 67 of 100 turns are ONE piece of 4.5 words; the others run to 19.9 words, spread 22.6. Counted in another way, so count both again by one program.
+3. They do not sound alike: speaker named from one line 65 of 100 (chance 9), from five lines 95. "Boss", "nephew" and "sir" help. That must not get worse.
+4. Done before, do not do again: block with "the commonest fault is a last sentence that rounds the thing off", 660 of 1,434 lines made plainer (24 December). No dashes, no dots, no stock AI words on the screen (17 December).
+5. Haigh's and Ada's voices are approved and spoken: not one of their lines changes. Ron's sheet: "Slow, northern, few words". North or south of the town is open: change no word of dialect, only the rhythm.
+6. Single sentences are easier for the voice (block with "The clip is the performance"): a joined sentence of more than about 25 words is a risk, mark it in SAY-AGAIN.json.
+Blueprint: 3.6.1, 3.6.6, in lane-2026-11, production/lane/blueprint.
