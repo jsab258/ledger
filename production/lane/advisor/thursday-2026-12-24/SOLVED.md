@@ -965,3 +965,23 @@ Blueprint: 5.2, 5.1.1, in lane-2026-11, production/lane/blueprint.
 5. Haigh's and Ada's voices are approved and spoken: not one of their lines changes. Ron's sheet: "Slow, northern, few words". North or south of the town is open: change no word of dialect, only the rhythm.
 6. Single sentences are easier for the voice (block with "The clip is the performance"): a joined sentence of more than about 25 words is a risk, mark it in SAY-AGAIN.json.
 Blueprint: 3.6.1, 3.6.6, in lane-2026-11, production/lane/blueprint.
+
+## south1 (job 84, 1 January, 00:05)
+
+1. The owner: 2 October, the setting is replaceable, not sacred, but before phone cameras and CCTV; 31 December, 16:23, "how married are we to a northern port town?"; 23:51, by ear, Ron in his own south-eastern accent; 23:56, "A but do it properly and thoroughly": the south-east coast of England, still 1990.
+2. What our papers say: canon.md names only "Meridian, a fictional British port town", seven districts (Hook, Copper Row, Exchange, Parade, Fairview, Ironside, Gullwing: a faded resort waterfront), Quay Street, Weighhouse Lane, Tannery Row, Meridian Harbour Board, Meridian Ferry. Nothing northern there. The north sits in the blueprint: about 445 places in 99 files by a first rough count of the advisor (Hull 120, "northern" 106, nowt 89, Grimsby 47, owt 44, Humber 38, Humberside 21, tenfoot 18, Leeds and Sheffield 30), 51 in the town of the second account, and by no program found: surnames (Suddaby, Megginson, Grummitt, Stockill, Suggitt, Pybus are East Yorkshire), "it were", "I'd not", house prices, tide, sunset (some three degrees further south), cream telephone boxes, tenfoots.
+3. Written lines: 236 of 4,201 carry a northern word, 88 of the 516 of the story. Ron's sheet says "Slow, northern, few words. Boss, aye, nowt, owt. Says were for was": slow, few words and boss stay.
+4. Already fits: the cab's plate E412 TKL (KL was given out at Maidstone, check it). Rules that stay: all places, papers, firms, clubs and cars invented; real 1990 news only in papers and radio; real towns around may be named where the rules of canon allow it.
+5. Facts of a place: only from sources with a year; what somebody says today about then is a lead, no proof. Speech: Survey of English Dialects, British Library recordings, BNC of 1991 to 1993, studies of Estuary English (Rosewarne 1984, Milton Keynes, Reading) are places to begin; read, never copy. Dropped h and t are for the voice, in the text only where the voice needs it.
+6. What follows: rhythm1 (Monday 14:00) changes words and rhythm of all other people in one go by your SPEECH.md; a job south2 (from Monday) the rest by TABLE.md. So both must be able to work from your papers alone. Haigh and Ada: their voices are approved, their words must move too; say which lines, change none.
+7. The town and the guns on the third account still write northern lines tonight; count them at the end once more.
+Blueprint: 2.1.1, 3.6.1, in lane-2026-11, production/lane/blueprint.
+
+## townend (job 85, 1 January, 00:10)
+
+1. The owner, 1 January, 00:07: the third account stands at 61 % of its week, "Probably will habe to stop after guns"; 00:10: "We can probably finish town on this account". So the last 2 to 3 hours of round three are done here.
+2. Branch pc2/town-3, last save 31 December, 20:26: all six changes stand and reach their numbers; players one to eleven are written up (nine of the first ten went on after each of their three days). Eleven went on, yet still named the free hours of the one day WITHOUT a trouble as the dullest; the mend for it (the day after, favours by day, changing order of answers) is built and not yet tried by anybody.
+3. The order for the third account: lane-2026-11, production/lane/advisor/town-3/PROMPT-CLOUD.txt.
+4. Only the second and third account and nobody else ever worked on this branch; the session of the third is parked and does not write until this is done.
+5. Learned there: an own check proves the mending, a player proves the town; never talk a player into going on; whole runs over 100 lives in parts and in the background.
+Blueprint: 2.1, 3.1, 8.1, in lane-2026-11, production/lane/blueprint.

@@ -1,0 +1,23 @@
+model: claude-opus-5-6
+effort: max
+not before: 2027-01-01 00:10
+
+/goal Finish the third round of the rule town. It was built on two other machines and stopped there at an account's limit on 31 December, 20:26; everything is saved. Met only when, on branch pc2/town-3: (1) every check that its STAND.md names under "what is next", points 1 and 5, is run on this version, and what it finds is mended; (2) players twelve and thirteen have played working days without a trouble in them and are written up, and neither names the free hours as the dullest again; (3) on the last version, everything on, every condition in STAND.md holds, the ones never run with all twelve switches too, and the six changes still reach their numbers over 100 lives (check/six.mjs, check/five.mjs, check/weeks.mjs); (4) WHOLE-GAME.md stands; (5) REPORT-3.md stands. Or at Friday 1 January, 22:00, or at PRICE: 2.5 points: then the best, and what is missing. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, end. Nobody answers; you decide.
+
+WHY. The third account has no room left this week. The owner, 1 January, 00:10: "We can probably finish town on this account".
+
+START. Read block "townend" in ..\SOLVED.md and ..\HOUSE-RULES.md first. Fetch only branch pc2/town-3 of github.com/jsab258/ledger (it is large: one branch, no history, blobs as needed) into repo\ in your own folder and work in production/lane/advisor/rival/town. STAND.md there says where everything lies; where it says "go on only when the owner says so", he says so. Its deadline and its rule about another machine no longer count. out/ stayed behind: what you need from it, make again.
+
+PLAYERS. One after the other, a fresh helper each, told only what stands in proof/brief-3.md, word for word, and nothing about you or the town. Look through the seat yourself first. Afterwards look his words up in the record, write them into proof/players-3.md, mend, check, save. Talk nobody into going on; a "stop" is a result.
+
+WHOLE-GAME.md, two pages of plain words for somebody who is no programmer: what each of the seven weeks is like, honest and crooked; the best and the dullest day; where the players stopped and why; what the design of the game should change, each point with its number, the most important first. The story's 65 cards are the owner's: say what is wrong with them, change none.
+
+HOW. Rules, not cases. One change at a time, behind the switch weeks: build, run the lives, read three days yourself, mend, save. TOWN=old and TOWN=second stay as they were, to the letter; never write check/old.txt or check/second.txt. No new rule in the last hour without a fresh player after it. No new northern word: the town moves to the south-east coast (..\WINDOW.txt, last line); what is there already stays until that is done for everything together. No crime names a real person; no children, no drink, no gambling.
+
+SAVE after every change to pc2/town-3 only, nowhere else, with STAND.md brought up to date; messages end with [tracker: no change]. If the push is refused, try no other way: keep committing here and say so in REPORT.md.
+
+THIS PC. Text only: no card, no window. Four workers until 07:00 (players and pictures run beside you), then eight. 2 GB at most.
+
+HOUSE. One helper at a time. Nothing paid, no accounts, no installs. Stop only your own programs, by number; delete only what you made, never through a link. Never open a folder named keys. Change nobody else's folder.
+
+END. READY.txt. REPORT.md here: the first ten lines of WHOLE-GAME.md, the three things the design should change first, and what is not proven.

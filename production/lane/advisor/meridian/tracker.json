@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2027-01-01T00:08+01:00",
+ "updated": "2027-01-01T00:13+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -133,15 +133,15 @@
  "jobs": [
   {
    "where": "cloud",
-   "state": "parked",
+   "state": "running",
    "steps": [],
    "name": "The town, whole game",
    "what": "Round two gets finished. Then all seven weeks are played by hand by ten fresh players, with six changes out of the study of five games.",
    "fit": "Mends what its own report calls dull, before anybody writes the lines.",
    "at": "2026-12-31T13:13",
-   "news": "Everything is saved. Eleven players are through and all six changes stand. Two more players, the last checks and the closing report are missing, 2 to 3 hours of work.",
+   "news": "Goes on since Friday 00:12 on your PC with the main account. Two more players, the last checks and the closing report are missing.",
    "q": "game",
-   "wait": "Thursday 7 January, when the third account starts a new week",
+   "wait": "until Friday evening",
    "start": "2026-12-31T13:13"
   },
   {
@@ -280,7 +280,7 @@
    "steps": [],
    "name": "The cab",
    "what": "One car at the best quality we can reach.",
-   "wait": "right after lips, guns and town",
+   "wait": "after the guns and the town",
    "fit": "You see it from close up nearly every minute you drive.",
    "q": "places",
    "start": "2027-01-01",
