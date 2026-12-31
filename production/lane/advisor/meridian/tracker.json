@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-31T21:20+01:00",
+ "updated": "2026-12-31T21:55+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -447,7 +447,20 @@
    "fit": "Before the guns, so that Frank with a gun is made only once.",
    "q": "move",
    "start": "2026-12-29T07:00",
-   "news": "Finished on Thursday at 18:39 and ready to try. Astra finds it better at walking round corners and through doors, worse at running, braking and sharp turns. You decide whether it goes in.",
+   "news": "You, Thursday 21:42: an improvement, but clearly not there yet. It does not go into the evening you play on Sunday.",
+   "at": "2026-12-29T07:00"
+  },
+  {
+   "where": "pc",
+   "state": "running",
+   "steps": [],
+   "name": "Four versions of Frank, one after the other",
+   "what": "Frank starts, walks, runs, turns, stops and goes through doors like a real man.",
+   "wait": "films on Friday evening",
+   "fit": "Before the guns, so that Frank with a gun is made only once.",
+   "q": "move",
+   "start": "2026-12-29T07:00",
+   "news": "Your Go of Thursday 21:53. A real recording, NVIDIA's MotionBricks, our new walk and today's, on the same Frank in the same street. It shows whether the walk is the fault or something else.",
    "at": "2026-12-29T07:00"
   },
   {
