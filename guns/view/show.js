@@ -9,6 +9,7 @@ import { Man } from './clothes.js';
 import { Fx } from './fx.js';
 import { PropMesh } from './propmesh.js';
 import { bagMesh } from './bag.js';
+import { VOICE } from '../sim/lines.js';
 import { J } from '../../src/body.js';
 
 export class Show {
@@ -22,7 +23,7 @@ export class Show {
   build(map) {
     const sc = this.sc = new THREE.Scene(); if (this.o.plain) { sc.background = new THREE.Color(0x5b6884); sc.fog = new THREE.FogExp2(0x5b6884, 0.008); sc.add(new THREE.HemisphereLight(0xb9c8e8, 0x5a5044, 2.0)); const sun = new THREE.DirectionalLight(0xffb27a, 2.2); sun.position.set(-30, 16, -14); sun.target.position.set(18, 0, 13); sun.castShadow = true; Object.assign(sun.shadow.camera, { left: -34, right: 34, top: 26, bottom: -26, near: 1, far: 90 }); sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sc.add(sun, sun.target); sc.add(plainYard(map)); } else this.yard = dressYard(sc, map, this.R, this.o); this.fx = new Fx(sc); this.fx.soft = this.soft ? 0.35 : 1;
   }
-  fig(who) { let f = this.figs.get(who); if (!f) { f = { man: new Man(who.look || who.body.kind, who.body.b, this.o.cheap ? 0.02 : 0.0135), guns: {} }; this.sc.add(f.man.root); this.figs.set(who, f); } return f; }
+  fig(who) { let f = this.figs.get(who); if (!f) { f = { man: new Man(who.look || who.body.kind, who.body.b, this.o.cheap || /^(m1|w1)$/.test(VOICE[who.kind] || '') ? 0.02 : 0.0135), guns: {} }; this.sc.add(f.man.root); this.figs.set(who, f); } return f; }
   people(dt) {
     const g = this.game; for (const w of [g.frank, ...g.men]) { const f = this.fig(w); if (w.gone) { f.man.root.visible = false; if (f.bag) f.bag.visible = false; for (const k in f.guns) f.guns[k].root.visible = false; continue; } f.man.root.visible = true; f.man.show(w.body, w); if (w.bag || f.bag) { if (!f.bag) { f.bag = bagMesh(); this.sc.add(f.bag); } f.bag.visible = !!w.bag; if (w.bag) { const P = w.body.P, h = 3 * J.handL; f.bag.position.set(P[h] - 0.0, P[h + 1] - 0.03, P[h + 2]); f.bag.rotation.set(0, w.yaw, 0.04 * Math.sin(w.t * 3)); } } for (const k of ['revolver', 'sawnoff']) { const has = w.gun === k; if (!has && !f.guns[k]) continue; const m = f.guns[k] ||= (() => { const m = new GunMesh(k); this.sc.add(m.root); return m; })(); m.root.visible = has; if (has) m.set(w.body.gun, w.guns?.[k], dt, w.t - (w.fired ?? -9), w.trig != null ? 1 - clamp(w.trig / N[k].hammer, 0, 1) : 0); } }
   }
