@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-31T08:21+01:00",
+ "updated": "2026-12-31T08:45+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -127,16 +127,17 @@
  ],
  "jobs": [
   {
-   "where": "mac",
+   "where": "cloud",
    "state": "waiting",
    "steps": [],
    "name": "The town, whole game",
    "what": "Round two gets finished. Then all seven weeks are played by hand by ten fresh players, with six changes out of the study of five games.",
    "fit": "Mends what its own report calls dull, before anybody writes the lines.",
    "at": "2026-12-30T08:55",
-   "news": "Six of ten players have gone through the seven weeks, their points are mended and saved.",
+   "news": "Paused on your work Mac on Thursday morning with seven of ten players done. It is finished on the third account: the last three players, the dull hours of a working day, then the report on the whole game.",
    "q": "game",
-   "wait": "paused at your word; the last four players at the earliest from Wednesday, 6 January"
+   "wait": "third account, right after the lips",
+   "start": "2026-12-31T14:00"
   },
   {
    "where": "main",
@@ -512,7 +513,7 @@
    "steps": [],
    "name": "Guns, from A to Z",
    "what": "Range, menace, a fight with cover, one shot in the street. New: the echo of a shot is worked out from the walls around it.",
-   "wait": "you start it when the lips are finished; ten hours of work",
+   "wait": "you start it when the town is finished; ten hours of work",
    "fit": "In a yard of their own, like the hiding yard, so that the PC works for the evening you play on Sunday.",
    "q": "game",
    "start": "2026-12-31",
