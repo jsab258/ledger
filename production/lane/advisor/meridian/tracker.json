@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2026-12-31T08:10+01:00",
+ "updated": "2026-12-31T08:21+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -136,7 +136,7 @@
    "at": "2026-12-30T08:55",
    "news": "Six of ten players have gone through the seven weeks, their points are mended and saved.",
    "q": "game",
-   "wait": "paused at your word on Thursday morning: that account has used more than half of its week in one day"
+   "wait": "paused at your word; the last four players at the earliest from Wednesday, 6 January"
   },
   {
    "where": "main",
@@ -268,15 +268,15 @@
    "start": "2026-12-31"
   },
   {
-   "where": "mac",
+   "where": "cloud",
    "state": "waiting",
    "steps": [],
    "name": "What is going on with everybody",
    "what": "Everybody in the town gets a life of his own: good news, trouble, somebody he waits for, somewhere he must be. One thing leads to the next, with or without you, and you must be able to find every one of them. First as text in the town's rules, a hundred lives.",
-   "wait": "open, because the account on your work Mac has to pause",
+   "wait": "third account, after the guns",
    "fit": "Your idea of 30 December. It comes before the everyday lines, so that people have something to talk about. Then three of them go into the two evenings.",
    "q": "game",
-   "start": "2027-01-01"
+   "start": "2027-01-02"
   },
   {
    "where": "mac",
@@ -284,9 +284,9 @@
    "steps": [],
    "name": "Ordinary days",
    "what": "600 to 800 everyday lines for 17 people.",
-   "wait": "after what is going on with everybody",
+   "wait": "after what is going on with everybody, at the earliest from Wednesday, 6 January",
    "q": "game",
-   "start": "2027-01-03"
+   "start": "2027-01-06"
   },
   {
    "where": "pc",
