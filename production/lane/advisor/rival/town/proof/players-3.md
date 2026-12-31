@@ -13,6 +13,7 @@ Each of them was told nothing, sat down in the middle of an ordinary life (one t
 | 7 | 4107 | 30 to 32 | all three | 2 of 63 | three named, all three in the record |
 | 8 | 4108 | 37 to 39 | all three | 3 of 83 | three named, all three in the record |
 | 9 | 4109 | 43 to 45 | all three | 4 of 113 | three named, all three in the record |
+| 10 | 4110 | 47 to 49 | all three | 2 of 94 | three named, all three in the record |
 
 ## Player 1 (week two, Monday 22 to Wednesday 24 October)
 
@@ -205,3 +206,24 @@ The game that was begun on the other machine is lost; this is a fresh player in 
 - The same question about a place of his does not come a second time while he is on his way to see to it. A firm's man does not ask what he waits for while he is on an errand there.
 - What he could own up to stands on the first list twice a day and then on the second. The car board names one car for each rank. The small openings ("is glad that he has come by just now") come one after the other, twelve of them; a confession is taken by temper, in four ways.
 - Not mended: how many names there are; the lists behind "something else"; whether Frank is nearer to owning the Hook. These are in WHOLE-GAME.md.
+
+## Player ten (life 4110, Friday 30 November to Sunday 2 December, the last three days)
+
+- **Went on** after Friday ("the day broke off while Frank stood in the rain outside the agents' door, and I want to know how that goes"; the detective's Saturday, the Widow's table; "though the long lists between the good moments are tiring") and after Saturday ("the best scenes so far", the Widow and the solicitor were still to come, and the book). After Sunday the days were over; the closing page "is a proper ending". A fourth day: no, unless the Widow or the solicitor stood at the door.
+- **Unclear, 2 of 94:** who speaks from car two on the open channel, what they want, and who "her" is (Saturday 14:40); who "the old firm's man" is, and what Frank once took over from him (Sunday 23:34). Half clear: what Alf had seen; what the line in the book says; what Ian's four points are.
+- **Dullest:** Sunday from 11:36 to midnight. "Nobody pulled at Frank. I drove, called on people who said nothing, and three times read 'It is the last Sunday', with somebody who 'asks for nothing'." Also Friday 08:31 to 09:15, leafing through lists. (About 20 of the 94 answers only turned a page of a list.)
+- **Best:** Saturday 14:40 to 17:00: the stolen car on the open radio, Cammack at the ferry, the books with the detective at the door. "Somebody wanted something from Frank, everybody was watching, and each answer looked dangerous." Then Saturday 17:58 to Sunday 04:00: the tax form, the jackdaw, Ian's paper, the lorry with the cheese, June's call.
+- **Counted:** he kept the hour for Ian and let Philip Danby know that he could not come (Saturday 10:43), and Danby's nine people walked home in the rain, two of them are in bed (Sunday 10:09); he promised June to ring her himself (Saturday 18:26), and at 04:00 it rang once, because she had sat beside it since three; he paid Ron his £46 (Friday 08:32), and at 11:00 it was missing from the rent. All three are in the record. "In small things I felt that what I did counts. In big things hardly, because too much never came back."
+- **Made no sense or came too often:** "keep the hour for Ian Megginson, and send Ian Megginson to Philip Danby"; "talk to her", and then he talks to him (car two); "the firm goes on under another name, and somebody has stayed"; "he has hardly ever called on Alison Sedman", the day after he had called on her; rain through the chapel roof on a dry day; the wages paid out of the rent, with £210 in his pocket; the bought man at the Widow's who never reported; the way into Holt's garage that could never be used; three men without a firm who asked for work and got no answer; the same opening twice within an hour; dozens of names.
+- **Remembers:** Cammack leaving the key in the car, saying that it was a good car, and going down to the boat without a bag; the jackdaw walking out of Grace's chimney "as if they had been late"; the two men with the blue front door, because their mother wanted it; June sitting beside the telephone since three; the last line, in which everybody talks about the weather and looks at his boots.
+
+**Mended after player 10.**
+
+- The last Sunday: two people look in on him, not four. First whoever stood by him, then the one for whom he did most, and that is what they say: "Ada Vane looks in, and says that she has not forgotten it: Frank stayed for tea at her window." Whoever he sits down with tells him something he does not know yet.
+- The long second list is laid out by what the things are (people, the firm, buying and selling, crooked); he turns to the kind he wants, and not through four pages. The first list has one row less.
+- The small openings take turns now. That had been written after player nine and had never worked, because the page did not hand on what it needed; player ten saw the same one twice.
+- Nobody is sent to somebody in place of himself. Rain comes through a roof only when it rains. The missing wages come out of his pocket while the rent lies in the tin. The bought man says when he will report (after three days). A place that has been looked over for him is named on the free page, with the hours in which it can be entered, and it is the first that is held out to him.
+- The closing of the books says what it means: what stands in the book is true, it is not enough, by these sums the firm is closed. And how often he has sat down with the one he neglected.
+- "Her" in the scene with car two stands again as the card has it (this was my own slip after player nine); who speaks from the car is a riddle of the card itself, and goes to the owner.
+- Found by the checks: whoever sold stolen goods for somebody else passed on more than he knew; now he passes on what he knows.
+- Left open, and named in STAND.md: the men of a firm that has fallen ask for work, and nothing on the page answers them.

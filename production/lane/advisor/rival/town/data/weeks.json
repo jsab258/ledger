@@ -27,6 +27,10 @@
   "wayto": {"night": "go there by night, with tools", "paper": "go there by day, with a paper in his hand that says it is his to fetch", "inside": "have a key from somebody who is in and out of there", "owner": "go to whoever it belongs to, and say what is meant", "offer": "ask for it himself, in his good coat"}
  },
  "trips": {"F4": {"carries him to the car and drives": ["infirmary", 20]}},
+  "who": {"old_firm_man": "had the landing by night in Mickey's time"},
+  "close": {"straight": "What stands in the book is true, and it is not enough. By these sums Mickey's firm is closed, and the cars go to somebody else.", "straight_best": "What stands in the book is true, and it is not enough. By these sums Mickey's firm is closed. The cars go on under another name, and he will not stand there alone.", "burned": "What stands in the book does not hold. Mickey's firm is closed, and nobody stands beside him.",
+    "why": {"seldom": "[?seen=0:He has not once sat down with {who} in seven weeks.][!seen=0:He has sat down with {who} {seen:count|time|times} in seven weeks, and that is too seldom.]", "untold": "He has never told {who} one true thing that {who.he} could use against him."}},
+  "wet": ["lead_off_roof", "ride_for_sergeant"],
   "notathome": ["locked", "infog", "yard"],
   "light": ["{who} has a small thing on {who.his} mind.", "There is something else, and {who} comes to it when Frank has his hand on the door already.", "{who} is glad that he has come by just now.", "{who} says that there is one more thing, as long as he is here.", "{who} had half forgotten it, and is glad to see him.", "Before he has sat down {who} has begun with something.", "{who} lets him finish, and then says what {who.he} has been turning over since the morning.", "{who} would not have rung him for it, but now that he stands there.", "It is nothing, says {who}, and tells him all the same.", "{who} asks whether he has five minutes, and does not wait for the answer.", "What {who} says next has nothing to do with what went before."],
   "after": {"pieces|2|tell them to write it down": {"won": true, "wd": 4, "h": 1110, "t": "It is Friday, and the man who comes on Fridays has not come to {who's} door. One letter was enough."},
@@ -36,7 +40,9 @@
   "lines": {
     "nods.off": "Frank has been up for {hours} hours. He nods at the wheel, and wakes with one wing round a lamp post. The car is towed to {garage:pl}, and stands there until {until:dw}.",
     "bench.ends": "For {who} it is done with: the bench has said what there was to say about {deed:deed}.",
-   "fixer.read": "Frank rings {who} and pays {pence:gbp} to hear what {firm~firms} have on him.[?none: They have nothing.][!none: They know of {holds:deed}.] For the days to come: {next~next}.",
+   "turned": "{who} will tell Frank what goes on at {firm~firmhome}, for money. The first of it comes in three days.",
+    "looks.in": "[?act:{who} looks in at {at}, and says that {who.he} has not forgotten it: Frank {act:act}.][!act:It is the last Sunday. {who} looks in at {at}, and asks for nothing.]",
+    "fixer.read": "Frank rings {who} and pays {pence:gbp} to hear what {firm~firms} have on him.[?none: They have nothing.][!none: They know of {holds:deed}.] For the days to come: {next~next}.",
    "draws": "Frank takes {pence:gbp} out of the bank.[?left: {left:gbp} lie there still.][!left: That was the last of it.]",
    "table.comes": "[?how=hook:What he holds is worth more to them than a quarrel with him: until {until:date} none of the three comes against him.][?how=pay:From this Friday on a tenth of every week goes to each of the three, and none of them comes against him.][?how=split:From today {one~firms} and {two~firms} are at each other, and have less time for him.][?how=war:From today all three are against him, and none of them comes to talk any more.]",
    "lapses|asked already": "[?came:{who} comes at the hour all the same, and does not take the pencil out. What {who.he} wanted to know {who.he} knows by now, and {who.he} does not say from whom.][!came:{who} does not put {what} after all: what {who.he} wanted to know, {who.he} knows by now.]",

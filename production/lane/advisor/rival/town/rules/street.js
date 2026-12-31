@@ -2,7 +2,7 @@
 // counter, the evening paper. It happens where its row says, at its hours, to the people it names, and only if he is there
 // to see it. The longer nothing has reached him, the likelier it is. Each choice leaves something behind with somebody.
 // Owns: street.
-import { DAY, dayOf, minOf, clamp, pick } from './time.js';
+import { DAY, dayOf, minOf, clamp, pick, weather } from './time.js';
 import { metres } from './map.js';
 import { note, use, chance, plan, put } from './record.js';
 import { where, alive, asleep, keep } from './people.js';
@@ -25,7 +25,7 @@ function happening(W, D, at, x, q) {
 }
 function side(W, D, at, x, q) {
   if (W.now - W.street.side < 26 * 60 || x < 480 || x > 1380) return false; const act2 = dayOf(W.now) >= 7;
-  const l = D.side.filter((s) => { const r = D.street.side[s.id]; if (!r || W.street.had[s.id] || (s.act === 'II' && !act2) || !S.fits(W, D, r.if)) return false; const p = r.who ? D.roles[r.who] : s.giver; return there(W, D, p, at) && r.e.every((c) => c.do.flat().every((q) => !D.people[q] || (alive(W, q) && !where(W, D, q).kept))); });
+  const l = D.side.filter((s) => { const r = D.street.side[s.id]; if (!r || W.street.had[s.id] || (s.act === 'II' && !act2) || !S.fits(W, D, r.if) || (W.weeks && D.weeks.wet.includes(s.id) && weather(D, W.seed, W.now) === 'dry_overcast')) return false; const p = r.who ? D.roles[r.who] : s.giver; return there(W, D, p, at) && r.e.every((c) => c.do.flat().every((q) => !D.people[q] || (alive(W, q) && !where(W, D, q).kept))); });
   if (!l.length || chance(W, `side|${Math.round(W.now)}`) > clamp(0.12 + 0.06 * q, 0.12, 0.9)) return false; const s = l.sort((a, b) => chance(W, `s|${a.id}`) - chance(W, `s|${b.id}`))[0], r = D.street.side[s.id], p = r.who ? D.roles[r.who] : s.giver;
   const e = note(W, { r: 'street.side', k: 'asks.him', who: p, to: D.roles.me, at: where(W, D, p).at, n: { s: s.id }, b: ['row:side:' + s.id], v: 0 }); W.street.had[s.id] = W.now; W.street.side = W.now; W.street.seen = W.now; use(W, 'street.side'); const can = W.money.pocket + W.money.dirty + (metres(D, at, D.roles.office) < 60 ? W.money.tin + W.money.night : 0);
   const opts = r.e.map((c, i) => ({ id: c.n ?? s.ends[i].choice, a: { i }, f: c.f })).filter((o) => S.cost(r.e[o.a.i].do) <= can && !(W.on && forDebt(W, D, r.e[o.a.i]) === false)); put(W, { kind: 'side', who: p, at, a: { s: s.id, who: [p], e }, opts }); return true;

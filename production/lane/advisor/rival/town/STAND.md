@@ -2,10 +2,9 @@
 
 ## Third round: branch `pc2/town-3` (from `pc2/town-2`), begun 30 December 2026. Ends when it is met, or on Friday 1 January 2027 at 20:00
 
-**Where it lies (Thursday 31 December, 17:50 UTC, taken up again on another machine; nothing of `out/` came along).** Round two is done and frozen in `check/second.txt` (`node check/old.mjs [workers] second` compares; never write
+**Where it lies (Thursday 31 December, 18:15 UTC, taken up again on another machine; nothing of `out/` came along).** Round two is done and frozen in `check/second.txt` (`node check/old.mjs [workers] second` compares; never write
 that file again). Round three: all six changes stand, each behind its switch, and reach their numbers over 100 lives; a fresh critic's 15 findings are answered in
-`proof/critic-3.md`. **Players eight (the seat of the other machine again) and nine went on after all three days; so eight of nine have gone on; player ten sits in life 4110 from day 47. All are written up in `proof/players-3.md`: one and three to nine went on after each of their three days, two went on twice and said "stop" after
-the third, the last.** What they all called dull, the free hours of a working day, is mended: he goes by himself where he has given his word and a drive goes on after a small scene (`play/hand.mjs`:
+`proof/critic-3.md`. **All ten players have played and are written up in `proof/players-3.md`: nine of the ten (one and three to ten) went on after each of their three days, two went on twice and said "stop" after the third, the last. Now two new players play working days (the free hours): eleven sits in life 4116 from day 17, twelve will sit in life 4112 from day 23.** What they all called dull, the free hours of a working day, is mended: he goes by himself where he has given his word and a drive goes on after a small scene (`play/hand.mjs`:
 `runOn`, `goesOn`), the town turns first to people he already has to do with (`rules/known.js`, used by `threads.js`, `two.js`, `left.js`, `life.js`,
 `fares.js`), the list of a free hour has six answers at most and learns what this player passes over (`untaken`, `passes`), what is coming stands in full once
 a day. Whoever is kept in stands before the bench the next morning (`rules/court.js` `soon`, `forward`). A day inside is a day as well (`rules/inside.js`, `data/inside.json`, switch `weeks`):
@@ -25,7 +24,7 @@ stands:** the home rank is safe and poor; at an end that one of the firms calls 
 stay, or get out). Whoever says no twice in a week finds out how that firm says it a third time. A small scene in which somebody "goes to the police" now
 reaches the police (`law.tell` was handed the wrong name; mended for the third round only).
 
-**Built, but not yet proved.** The mends after players eight and nine (what the table comes to is said, `rules/story.js` `table.comes`; money can be fetched from the bank, `rules/hold.js` `hold.draw`; whoever has left him says so first, `rules/life.js` `sore`; a deed heard in the street has a name only when three know it, `rules/threads.js` `heard`), and **the day's trouble** (`rules/day.js`, `data/day.json`, switch `weeks`): on a free morning, every
+**Built, but not yet proved.** The mends after player ten (the last Sunday: two come, and say what he did for them, `rules/friends.js` `comers`; the second list laid out by kinds, `play/hand.mjs` `sortOf`; a place looked over for him stands on the free page, `lookedOver`; whoever he visits and does a small good turn tells him something, `rules/threads.js`; the closing of the books in plain words, `data/weeks.json` `close`). The mends after players eight and nine (what the table comes to is said, `rules/story.js` `table.comes`; money can be fetched from the bank, `rules/hold.js` `hold.draw`; whoever has left him says so first, `rules/life.js` `sore`; a deed heard in the street has a name only when three know it, `rules/threads.js` `heard`), and **the day's trouble** (`rules/day.js`, `data/day.json`, switch `weeks`): on a free morning, every
 second or third day, somebody he has to do with has a trouble that ends between 18:00 and 19:00 the same day. Six kinds, each read out of the record (`KINDS`): a stolen thing that turns
 up, blame for what another did, something seen, a signature, a man short, money owed. Whoever has it in hand wants one of seven things (`wants`: cash, a word said to the face, news, his word,
 the word of somebody stronger, an hour of work, a paper), out of greed, grudge, mouth, liking, nerve and law. At most three stations; the offer stands first on the free page, the hour in a line under the date
@@ -35,12 +34,11 @@ How to look at it: `node check/seat.mjs <seed> <first day> [days] [style|lot] [h
 **What is next, in this order.**
 
 1. The checks on this version: `TOWN=old node check/old.mjs 4`, `TOWN=second node check/old.mjs 4 second`, and with nothing said (everything on) `node check/truth.mjs 20 4`,
-   `node check/planted.mjs`, `node check/told.mjs 3`, `node check/writers.mjs 1` (alone, about two minutes; read what it prints). Mend what they find. They were run on the version before the
-   day's trouble: planted 23 of 23, old town 100 of 100 to the letter, writers 0, told no hole, truth 99 of 100 (mended); round two differed in 9 lives because lines in `data/tell.json` had been changed
-   (put back; new wording belongs into `data/weeks.json`, `lines`).
-2. Player eight: done.
-3. **Players nine and ten:** 4109 from day 43, 4110 from day 47 (the last page is the ending). One after the other, a fresh helper each, told only what stands in
-   `proof/brief-3.md`. Look through the seat first. After each: look their words up in the record, write them into `proof/players-3.md`, mend, check, commit.
+   `node check/planted.mjs`, `node check/told.mjs 3`, `node check/writers.mjs 1` (alone, about two minutes; read what it prints). On the version of 17:52 UTC: both older rounds 100 of 100
+   to the letter, planted 23 of 23, writers 0, told no hole, names 0, truth: one missing pair of causes and one real fault (whoever sold stolen goods for another knew too much), both mended.
+   A line in `data/tell.json` is never changed (round two is looked up by whole text); new wording belongs into `data/weeks.json`, `lines`.
+2. Players eight, nine and ten: done.
+3. Open, seen by player ten: when a firm has fallen its men ask him for work (`rules/rivals.js` `fall`, "asks for work"), and nothing on the page answers them.
 4. **The dullest stretch.** Built (above). Two new players play such days; neither may name those hours as the dullest again.
 5. On the last version, everything on: every condition below (`lives` and `rules` have never been run with all twelve switches on; `without, tenth, care, save, data, sums,
    pace, again, wednesday, same, lot` not since the days inside were built), then `node check/six.mjs` and `node check/five.mjs` over 100 lives.
