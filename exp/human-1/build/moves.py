@@ -72,6 +72,10 @@ def build(g, I, log=print):
     m = np.zeros_like(P); m[:, 1] = 3.4 * pad + 1.1 * g_(0, 214, 21, 9) + .35 * g_(0, 228, 20, 6); m[:, 2] = .9 * pad + .7 * two - 1.1 * fur; m[:, 0] = -.05 * P[:, 0] * pad; out['CH'] = np.zeros(383); more['CH'] = m
     # the wings of the nose open for a deep breath
     wing = np.exp(-((np.abs(P[:, 0]) - 18) / 6.5) ** 2 - ((y - 262) / 7.5) ** 2 - ((P[:, 2] - 129) / 9) ** 2) * (1 - hold); out['NO'] = np.zeros(383); more['NO'] = np.stack([np.sign(P[:, 0]) * 1.5 * wing, .7 * wing, .3 * wing], 1)
+    # no mouth is even. SK: the lower lip and the jaw slide sideways, 1 mm in the middle of the lip; CR: one corner goes 1 mm lower and further out than the other
+    sx = np.clip(P[:, 0] / cx, -1, 1); mk = np.maximum(1 - np.abs(sx) ** 2.4, 0); shift = lambda idx, a, b: np.stack([a * mk[idx] + b * (1 - mk[idx]), 0 * mk[idx], 0 * mk[idx]], 1); fl = G['full_lips']; near_ = lambda s_: fl[P[fl, 0] * s_ > .80 * cx]
+    out['SK'] = solve([(il, shift(il, 1.0, .40), 5), (ol, shift(ol, 1.0, .40), 5), (iu, shift(iu, .16, .40), 5), (ou_, shift(ou_, .12, .40), 4), (chin, [.72, 0, 0], 2.6), (lo, [.50, 0, 0], 5), (up, 0, 5), (tn, [.50, 0, 0], 1.5)] + brow + eyes, .12)
+    out['CR'] = solve([(near_(1), [.55, -.50, -.10], 5), (near_(-1), [.55, .50, .10], 5), (fl[np.abs(P[fl, 0]) < .3 * cx], 0, 4), (chin, 0, 2), (lo, 0, 5), (up, 0, 5), (tn, 0, 2)] + brow + eyes, .12)
     # squinting and blinking leave the forehead alone: its folds may not come and go with the lids
     up = P[:, 1]; k_ = np.clip((up - 315) / 10, 0, 1); k_ = (k_ * k_ * (3 - 2 * k_) * (P[:, 2] > 20))[:, None]
     for n in ('squintL', 'squintR', 'blinkL', 'blinkR'): m = more.get(n, np.zeros_like(P)); more[n] = m - (np.tensordot(out[n], B, 1) + m) * k_

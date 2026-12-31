@@ -104,6 +104,9 @@ function closeAll(w, h, m) {
   if (h.shut > .001) shutRound(out, m.gap0 + opens(out) + (out.MB || 0) * G('MB'), h, m, n => n !== 'MB' && n !== 'press' && n !== 'OM');
   chin(out, h, .9); return tongue(out, h.high ?? -1.6, h, m);
 }
+// ---- no mouth is even: while he talks the lower lip slides sideways and one corner hangs lower and goes further out, partly out of habit (the more, the wider he opens), partly as it comes. Sizes from the filmed men: beyond the reader's own noise .67 mm for the lip, .41 for the corners; he has two thirds of that
+const hash = (k, i) => { const s = Math.sin((i + k * 131.7) * 127.1) * 43758.5453; return (s - Math.floor(s)) * 2 - 1; }, wob = (k, x) => { const i = Math.floor(x), u = x - i; return mix(hash(k, i), hash(k, i + 1), u * u * (3 - 2 * u)); };
+export function uneven(w, h, m, t, seed = 7) { if (!('SK' in m.G)) return w; let o = m.gap0; for (const n in w) o += (m.G[n] ?? 0) * w[n]; o = clamp(o, 0, 14); const q = clamp(.2 + o / 5, 0, 1) * (1 - .75 * h.rest); w.SK = q * (.050 * o + 1.0 * wob(seed + 61, t * 1.7) + .70 * wob(seed + 67, t * 4.1)); w.CR = q * (.042 * o + .66 * wob(seed + 71, t * 1.3) + .48 * wob(seed + 73, t * 3.7)); return w; }
 // ---- how loud, 0..1, at any moment: from the listener's own steps of 5 ms. lev: how loud this voice usually is
 // the same in decibels against the louder fifth of this voice, not cut off above
 export function level(top, lev, t, wide = .045) { const c = t / .005, s = wide / .005; let v = 0, k = 0; for (let i = Math.max(0, Math.floor(c - 2.5 * s)); i <= c + 2.5 * s && i < top.length; i++) { const g = Math.exp(-.5 * ((i + .5 - c) / s) ** 2); v += g * Math.exp(top[i] - lev); k += g; } return k > 1e-3 ? 4.343 * Math.log(v / k + 1e-6) : -9; }
@@ -127,5 +130,5 @@ export const WAYS = {
   // 4. learned from films of men talking: the net alone; only when he has finished does he shut his mouth
   films: c => { const w = calm(c, 1), h = holds(c.plan, c.t); for (const n in w) w[n] *= 1 - h.rest; return tongue(w, -1.6, {}, c.m); },
   // 5. all together: how far and how fast from the films, what must touch from the words, the tongue from the words
-  together: c => { const h = { ...holds(c.plan, c.t), high: high(c.plan, c.t) }, r = tone(shapes(c.plan, c.t, c.loud(.045), c.mood), c), f = calm(c, c.mood?.open ?? 1), w = { ...f }, round = clamp(((r.OO || 0) + .55 * (r.SH || 0) + .45 * (r.RR || 0) + .3 * (r.OH || 0)) / .40, 0, 1), k = (c.share ?? .30) + .58 * round, size = c.db ? clamp(1 + .020 * (c.db() - USUAL), .74, 1.18) : 1; for (const n in w) w[n] *= 1 - k; for (const n in r) w[n] = (w[n] || 0) + k * r[n]; for (const n in w) if (n !== 'OO' && n !== 'UL' && n !== 'press') w[n] *= size; return close(w, h, c.m); }
+  together: c => { const h = { ...holds(c.plan, c.t), high: high(c.plan, c.t) }, r = tone(shapes(c.plan, c.t, c.loud(.045), c.mood), c), f = calm(c, c.mood?.open ?? 1), w = { ...f }, round = clamp(((r.OO || 0) + .55 * (r.SH || 0) + .45 * (r.RR || 0) + .3 * (r.OH || 0)) / .40, 0, 1), k = (c.share ?? .30) + .58 * round, size = c.db ? clamp(1 + .020 * (c.db() - USUAL), .74, 1.18) : 1; for (const n in w) w[n] *= 1 - k; for (const n in r) w[n] = (w[n] || 0) + k * r[n]; for (const n in w) if (n !== 'OO' && n !== 'UL' && n !== 'press') w[n] *= size; return uneven(close(w, h, c.m), h, c.m, c.t, c.seed); }
 };

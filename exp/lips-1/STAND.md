@@ -12,15 +12,19 @@ The docker from exp/human-1 speaks six lines he was never fitted to, in five way
 5. together, the best so far: 70 % films, 30 % words (nearly all words on round sounds, because the film reader sees the rounding of lips only by half), and what must touch does touch.
 Everything besides the mouth (`page/being.js`) is the same for all five: breath, head, brows, eyes, blinks, seven moods.
 
-**Measured, best way, on the teeth and lips as drawn** (30 Dec, 23:18): no M, B, P, F, V missed on any line; at most 28 ms late and 34 ms early; shut within 0.2 s of silence; no trembling; live pieces join without a jump. The second head the same, but for one F in the joke 60 ms early ("fifty": the lip does not leave the teeth between the two f's) and two small wiggles in the joke. The other ways miss 14 (loudness), 7 (sound) and 13 (films alone) of these sounds; words alone miss none. The best way costs .06 to .11 ms a picture and .4 to 7.6 ms a piece of sound on this machine; he starts 80 ms after the first piece came.
+**Measured, best way, on the teeth and lips as drawn** (30 Dec, 23:59): no M, B, P, F, V missed on any line; at most 36 ms late and 34 ms early; shut within 0.2 s of silence; no trembling; at the joins of live pieces the mouth moves no more than at the same moments of the same lines made beforehand (.37 mm a picture both, `ruler/joins.py`). The second head the same: none missed, at most 28 ms late and 34 ms early, no trembling. The other ways miss 14 (loudness), 8 (sound) and 13 (films alone) of these sounds; words alone miss none. The best way costs .06 ms a picture on a quiet machine (.13 while four others draw) and .4 to 7.6 ms a piece of sound; he starts 80 ms after the first piece came.
 
-**What a fresh critic saw through** (22:24, 20 points of 100) and what became of it, each point first measured against the filmed men:
+**What two fresh critics saw through** (the first gave 20 points of 100, the second, an hour later, 35), each point first measured against the filmed men:
 - lips opened 25 to 90 ms after the voice on w, y, r: the listener puts these borders in the middle of the glide. Now the step into the vowel sits where the voice itself rises steepest (`tune()` in `page/speak.js`, `films/tune.py` for the men), and the net was taught again on these times
-- no round sounds: new round shapes (dark small hole, lower teeth covered), and tongue sounds between round sounds keep the lips round, as the men do
+- no round sounds, then snaps from flat to round: new round shapes; the lips draw in while they are still shut (movement OM), as the men do a tenth of a second before
 - a wince and a jump of the cheeks at every blink, blinks like a clock: lids alone shut the eye; blinks come unevenly, 11 to 23 a minute
-- snap and freeze: a tenth of a second and more out of a pause; held vowels sink together; short vowels between two lip sounds get their opening
-- soft lips and dead chin on m, b, p: lips roll in and thin, the chin bunches
-- tongue a flash and a black hole: its underside now stands like a wall behind the lower teeth; the lower row goes on to the corner of the mouth
+- snap and freeze: a tenth of a second and more out of a pause, nearly two tenths back to rest; held vowels sink together; no vowel is swallowed; a resting mouth is never quite still
+- size of the mouth without regard to the voice: it now follows by about .17 mm a decibel (the men: .12)
+- soft lips and dead chin on m, b, p: lips roll in and thin, the chin bunches; they part just before the voice
+- f and v like m: the lower lip is tucked under the upper teeth and stands lower
+- tongue a flat bright wall: darker, arched, behind the lower teeth, half up between two tongue sounds
+- cracks on the lower lip when it narrows, thin seams across the lower teeth: gone
+- a breath without a body: the chest fills before the first word and sinks as he talks, the shoulders rise 4 mm
 - moustache fizzed when he moved: each hair covers some of the four grains of a picture point
 
 **His head since exp/human-1**: tongue with a tip that reaches the ridge behind the teeth and a back that reaches the palate; F and V made for the teeth he really has; chin muscle, wings of the nose; dark corners of the mouth; moustache on small springs; cheeks go with the sound; lids that reopen more slowly than they shut.
@@ -29,7 +33,7 @@ Everything besides the mouth (`page/being.js`) is the same for all five: breath,
 
 **Against the men, sound by sound** (what each part of the face does on a sound, told by the same reader): his upper lip goes .95 as far as theirs, the corners .99, the lower lip and chin 1.3 times; openings and speeds lie inside the men's range on all six lines.
 
-**The second head** (`head2/`): ICT-FaceKit's head (MIT, nobody in particular). 53 named points and a soft bend carry every movement of the docker over in 4 seconds; eyelids are the head's own.
+**The second head** (`head2/`): ICT-FaceKit's head (MIT, nobody in particular). 53 named points and a soft bend carry every movement of the docker over in 2 to 4 seconds; eyelids are the head's own.
 
 **Not to be had here**: Google's own film reader (GNM prediction), because its weights lie on a host this machine may not reach. Its head model has the same net of points as his (GNM 3 and 4 share it), so the 383 numbers are found with MediaPipe's 478 points and a fit instead (`films/fit.py`).
 
@@ -41,7 +45,7 @@ Everything besides the mouth (`page/being.js`) is the same for all five: breath,
 - films with sound: `SIZE=1.5 HUMAN_OUT=D python tools/films.py out V work films [ways] [lines] together` (four at once: three pictures a second)
 - learn, in a folder that holds points.npz: `films/fit.py`, `sounds.py`, `tune.py` (times moved to where the voice opens up; the three that follow take its folder), `agree.py`, `learn.py`, `calibrate.py`, `spread.py`, `pack.py`, each with its usage on top; `moves.py` takes `W/learned.npz` up as movements L0..L3
 - second head: `python head2/ict.py`, `head2/carry.py ICTFILES H`, `head2/bundle.py H/head2.npz H`; then speak and measure as above with `HUMAN_OUT=H`; film with `PAGE=head2/page`
-- a box for judges: `LINES=L python judge/kit.py films out V box seed [ways] [lines]`; the key lies outside the box. Besides the films it holds the mouth in order and the film seen sideways (`judge/slit.py`: a slit through the mouth over time, above sound and words)
+- a box for judges: `LINES=L python judge/side.py films out V box seed ways [lines]`; the key lies outside the box. Besides the films it holds the mouths of all ways in order, one row a film, and the films seen sideways over one another (a slit through the mouth over time, above sound and words). `judge/kit.py` makes one set of sheets a film, for a critic
 - the page: `python webpage/build.py films out page_folder seed points.json` (usage on top)
 
 **Next**: a second fresh critic; all five ways as films; two rounds of two judges; films of the second head; page and REPORT.md.
