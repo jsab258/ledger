@@ -4,7 +4,7 @@
 // Owns: big.
 import { DAY, dayOf, minOf, clamp } from './time.js';
 import { metres, isOpen, outdoors } from './map.js';
-import { note, use, chance, promise, openDue, plan, put } from './record.js';
+import { note, use, chance, promise, openDue, plan, put, lateBy } from './record.js';
 import { where, at as whoAt, alive, asleep, send, withdraw, hold as holdUp } from './people.js';
 import { move, spend, has, worth, onHim } from './purse.js';
 import { like, refuses, tie, meet } from './bonds.js';
@@ -147,7 +147,8 @@ export const RUN = {
     const x = l.sort((y, z) => z[0] - y[0] || (y[2] < z[2] ? -1 : 1))[0]; if (!x || x[0] < 0.75 - 0.03 * a.n) { plan(W, W.now + 170, 'big.leaks', { ...a, key: a.key, n: a.n + 1 }); return; }
     if (!j.d) { meant(W, D, j, a.e); if (!M.has(W, x[1], j.d)) M.learn(W, D, x[1], { d: j.d, how: 'told', from: me0(D), at: x[3], sure: 1, who: 4, e: a.e }); } /* nobody had to be told until now: whoever let him in on it knows it from him */ const e = note(W, { r: 'big.leaks', k: 'job.leaks', who: x[1], to: x[2], at: x[3], n: { place: j.at, what: j.what }, knows: [j.d], b: [a.e], v: 1 }); M.learn(W, D, x[2], { d: j.d, how: 'told', from: x[1], at: x[3], sure: 0.7, who: W.weeks ? Math.min(4, M.has(W, x[1], j.d)?.who ?? 4) : 4, e }); j.know.push(x[2]); use(W, 'big.leaks'); },
   'big.night': (W, D, a) => {
-    const j = W.big.jobs[a.id]; if (!j || j.end) return; const me = me0(D), due = j.due, b = due ? [W.dues[due].from] : [a.e], man = j.got.man?.p, mate = man && where(W, D, man).at === j.at ? man : null, o = owner(D, j.at); j.due = null; const know = mate ?? man ?? j.tip ?? o;
+    const j = W.big.jobs[a.id]; if (!j || j.end) return;
+    if (W.weeks && j.plan && ['owner', 'offer'].includes(j.way) && j.tip !== undefined && j.due && openDue(W, j.due) && !a.waits && Me.held(W) && W.me.until - W.now <= 75 && j.until > W.me.until + 120) { const o = owner(D, j.at), at = Math.ceil((W.me.until + 30) / 15) * 15, e = note(W, { r: 'big.waits', k: 'job.waits', who: o, to: me0(D), at: null, n: { place: j.at, what: j.what, hour: at }, b: [W.dues[j.due].from], v: 1 }); lateBy(W, j.due, at); plan(W, at, 'big.night', { ...a, waits: true }); W.tellHim?.(W, D, e, o); use(W, 'big.waits'); return; } const me = me0(D), due = j.due, b = due ? [W.dues[due].from] : [a.e], man = j.got.man?.p, mate = man && where(W, D, man).at === j.at ? man : null, o = owner(D, j.at); j.due = null; const know = mate ?? man ?? j.tip ?? o;
     if (W.me.where.at !== j.at || W.me.where.act === 'asleep' || Me.held(W)) {
       // he is on his way: whoever waits there waits a while longer. Else the hour is gone, and once he may set another
       const g = W.me.segs.at(-1); if (due && !Me.held(W) && g && !g.at && g.to === j.at && g.b > W.now && g.b - W.now <= 35) { const e = note(W, { r: 'big.late', k: 'job.late', who: me, to: mate, at: null, n: { place: j.at, what: j.what }, settles: due, b, v: 1 }); plan(W, g.b + 1, 'big.night', { key: j.id, id: j.id, e }); use(W, 'big.late'); return; }

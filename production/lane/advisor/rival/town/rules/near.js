@@ -26,6 +26,9 @@ function picks(W, D) {
 // what this one will not put up with: the temper, the trade, and what has been heard of him already
 const shopOf = (D, p) => Object.keys(D.place).some((id) => D.place[id].owner === p && D.threads.n.shops.includes(D.place[id].kind));
 const crosses = (D, line, x) => D.near.deeds[line].includes(x.k) || (line === 'robs' && x.k === 'store' && D.threads.n.shops.includes(D.place[x.at]?.kind));
+
+// is that one of the things that the one who stands by him will not put up with
+export const overLine = (W, D, x) => !!W.near?.line && crosses(D, W.near.line, x);
 const heardOf = (W, D, p, line) => (W.holds[p] ?? []).map((h) => [h, W.deeds[h.d]]).filter(([h, x]) => h.who >= 3 && x.by === me0(D) && crosses(D, line, x)).length;
 function draws(W, D) { const p = W.near.p, w = D.near.weigh, t = T(D, p); return Object.keys(D.near.deeds).map((k) => [(w[k].base ?? 0) + ['law', 'nerve', 'greed', 'grudge', 'mouth'].reduce((s, q) => s + (w[k][q] ?? 0) * t[q], 0) + (shopOf(D, p) ? w[k].shop ?? 0 : 0) + (heardOf(W, D, p, k) ? w.known : 0) + w.luck * chance(W, `line|${k}`), k]).sort((a, b) => b[0] - a[0])[0][1]; }
 // ---- what comes next ----

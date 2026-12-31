@@ -5,7 +5,8 @@ import { DAY, dayOf, minOf, band } from './time.js';
 import { minutes, metres, SPEED } from './map.js';
 import { use } from './record.js';
 export const start = (W, D) => { W.me = { where: { at: D.roles.landing, act: 'off the boat' }, until: W.now, steps: [], segs: [{ a: W.now, b: W.now, at: D.roles.landing, why: 'off the boat' }], car: null, carAt: D.roles.rank_home, coat: 'jacket', coats: ['jacket'], kit: [], woke: W.now, ate: W.now, slept: W.now, counted: -1, skill: { hand: 0.1, wheel: 0.25, quiet: 0.1 }, keeps: {}, plan: null, cased: {}, been: { [D.roles.landing]: 1, [D.roles.flat]: 1 }, bed: D.roles.flat, did: {}, last: null, gone: 0 }; };
-export const steps = (W, l) => { W.me.steps.push(...l); }; export const clearSteps = (W) => { W.me.steps = []; W.me.plan = null; };
+export const steps = (W, l) => { W.me.steps.push(...l); }; export const takeSteps = (W) => { const l = W.me.steps; W.me.steps = []; return l; };
+export const clearSteps = (W) => { W.me.steps = []; W.me.plan = null; };
 // what follows at once from what he has just done goes before whatever else he had in mind
 export const soon = (W, l) => { W.me.steps.unshift(...l); };
 // what he is at when nobody can come up to him: asleep, in somebody's house, or keeping out of sight
@@ -46,7 +47,7 @@ export const away = (W, until) => { cut(W); const l = W.me.segs; while (l.length
 // what he had laid out from here on falls away: he is where he is, at this minute, and so is his car
 export const early = (W) => { const l = W.me.segs; while (l.length > 1 && l.at(-1).a >= W.now) l.pop(); const z = l.at(-1); if (z.b > W.now) z.b = W.now; W.me.until = W.now; arrive(W); if (!W.me.nocar) W.me.carAt = z.at ?? z.to; };
 // he stands waiting, and the wait may last until that minute and no longer; what was laid out behind it falls away
-export const until = (W, m) => { const l = W.me.segs; while (l.length > 1 && l.at(-1).a > W.now) l.pop(); const z = l.at(-1); if (!z.at) return; if (z.b > m) z.b = Math.max(W.now, m); W.me.until = z.b; clearSteps(W); if (!W.me.nocar) W.me.carAt = z.at; arrive(W); };
+export const until = (W, m) => { const l = W.me.segs; while (l.length > 1 && l.at(-1).a > W.now) l.pop(); const z = l.at(-1); if (!z.at) { if (W.weeks) W.me.until = Math.max(W.now, z.b); return; } if (z.b > m) z.b = Math.max(W.now, m); W.me.until = z.b; clearSteps(W); if (!W.me.nocar) W.me.carAt = z.at; arrive(W); };
 // whoever stops him on his way makes the way longer by that much
 // he stays where he stands: a way that was still before him is not gone
 export const halt = (W) => { const s = W.me.segs; while (s.length > 1 && s.at(-1).a > W.now) s.pop(); W.me.steps = []; W.me.plan = null; W.me.until = s.at(-1).b; cut(W); };

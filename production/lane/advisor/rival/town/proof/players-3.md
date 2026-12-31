@@ -9,6 +9,7 @@ Each of them was told nothing, sat down in the middle of an ordinary life (one t
 | 3 | 4103 | 15 to 17 | all three | 0 of 77 | three named, all three in the record |
 | 4 | 4104 | 18 to 20 | all three | 3 of 69 | three named, all three in the record |
 | 5 | 4105 | 22 to 24 | all three | 0 of 69 | three named; two in the record, the third is only what the scene itself says |
+| 6 | 4106 | 25 to 27 | all three | 3 of 36 | three named, all three in the record |
 
 ## Player 1 (week two, Monday 22 to Wednesday 24 October)
 
@@ -102,3 +103,31 @@ Went on after every day. After Monday: "what Alf does with what he knows now he 
 - Whom he pays for what he hears is named. Money that no fare explains stands in the first line only when it is much or when it has changed. One shut door is one line. Who turns away from him is told once in four days.
 - Whoever goes over in the same breath has not said before that he need not worry.
 - What a night job is about, and that somebody has something on his mind, is said in several ways; what has been passed over three times rests sooner and longer.
+
+## Player 6 (week four, Thursday 8 to Saturday 10 November)
+
+The first day of this seat begins in a cell: Frank had been out after ten. Went on after every day. After Thursday: "what happens to the rent, the fine and the job at Rita's while Frank is locked up, though so far the day was short and mostly one police cell". After Friday: "the fight for the north road rank and the tray of rings". A fourth day: yes, "but only mildly keen. The menus of idle choices had begun to wear."
+
+- **Unclear (3 of 36):** Malcolm Ruddock asks in the cell whether it is true what they say he did, and the page does not say what; Ron Kirby and "the night of the rockets"; the load at the landing: whose it is, what it is, what Frank gets for it.
+- **Dullest:** Thursday 07:35 to 12:19: "a phone call, a ten-minute visit, the bench, then the same phone call and the same visit again". Driving "until something comes up" on Saturday "was also flat".
+- **Best:** Saturday 16:20 to 19:03: Grace Rinaldi with her letter and the packed bag, then the carrying at Rita's, Stanley Hirst watching from across the road and taking hold in the end, and the £140. "It had people who wanted things, and one thing led to the next."
+- **Counted:** leaning on Victor Tasker for Julie's pay (Saturday 10:15), and at 21:21 Ron Kirby knows who went to the police about it: Alison Sedman, who had seen it herself; going across to Stanley Hirst instead of looking away (Saturday 18:00), and from that the £140 and three wages made good at 19:09; scrubbing the corridor (Friday 08:15), and from that out on Friday at 18:00 and not on Saturday. All three are in the record. The word to the constable came to nothing, and the page did not say why.
+- **Made no sense or came too often:** the bench "will only bind him over", and it was two days; out at 22:14 although he has to be indoors by ten, and nobody says a word; on Friday at 18:00 he is not at Rita's, cannot get away, and is out again, all in one paragraph; "Tom's flat", and who Tom is; on a Saturday the solicitor's letter has already kept a man away for two Fridays; Ron Kirby, who looks as if he had something to say, "has gone when he comes" in the same minute; money that is hard to follow; "far too many names, most with no weight".
+- **Remembers:** Grace folding the letter until it was quite small, and Sundays at seven, when he need not bring anything; the chalk line down two feet of yard, "the first thing they had agreed on in nine years".
+
+**Mended after player 6.**
+
+- What the page foretells before the bench is what the bench does: two days or more for whoever did not keep to what was laid on him, a week or two indoors, or mornings of work; and being bound over is said only for the case that nothing is proved.
+- One telephone call for one stay in the cell, also when the bench keeps him in.
+- Whoever waits for him with an open door hears where he is, and waits until he is let out, when that is soon.
+- Who asks him in the cell whether it is true has heard of one particular thing, and says which.
+- What an answer would cost him in the evening says that he has to be indoors by ten; and past ten the page says once a night that he is not.
+- The load of the last boat, and what the landing is worth, are said before he chooses.
+- What a letter or a word does by Friday is told on Friday.
+- When somebody is not there yet but comes in a few minutes, he waits.
+
+**Between player six and player seven: the driving.** All six had called it dull ("none of it pressed on anything", "also flat"). So the drive got something to look at and something to decide.
+
+- What he sees from the wheel: twelve kinds of sight, each of them true at that minute (who owes him money and has new shoes on; a witness beside a constable; his own man with one of theirs; somebody who has been tying the same shoelace for a while before a shop door; a shop that should be open). He stops or drives on, and most of the price comes later. About two in three days.
+- Where he stands is his choice: the home rank is safe and poor; at the ferry, the coaches or the snooker hall an hour brings about 1.7 times as much, and it belongs to somebody, who comes over and asks.
+- Found beside it: whoever "goes to the police" in a small scene never got there, because the rule was handed the name in the wrong field. They get there now.

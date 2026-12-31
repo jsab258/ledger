@@ -40,7 +40,7 @@ function makesRoom(W, D) { const w = W.me.where; if (!W.on || W.ask || W.me.unti
 // the kind of thing an answer is, whoever and wherever it is about: what he has tried of the town so far is counted by it
 export const wayOf = (ask, o) => (ask.kind === 'free' ? `${o.do}:${o.a?.id ?? o.a?.row ?? o.a?.kit ?? ''}` : `${ask.kind}:${o.id.split(':')[0]}`);
 // what he has tried of his own accord he does not try again the same half day; only the round of the day comes back at once
-const ROUND = new Set(['fares.work', 'heads.keep', 'life.wait', 'life.sleep', 'life.eat', 'things.fence']);
+const ROUND = new Set(['fares.work', 'wheel.rank', 'heads.keep', 'life.wait', 'life.sleep', 'life.eat', 'things.fence']);
 const tried = (W, id) => { const c = W.choices; for (let i = c.length - 1; i >= 0 && W.now - c[i][0] < 480; i--) if (c[i][1] === 'free' && c[i][2] === id) return true; return false; };
 // what he could not finish before the next hour he gave his word for is not put to him (in the new town only)
 function fits(W, D, o, m) { if (!m || ROUND.has(o.do)) return true; const a = o.a ?? {}, p = a.at ?? a.place ?? (D.people[a.p ?? a.q] ? P.where(W, D, a.p ?? a.q).at : null); if (!D.place[p]) return true; const back = p === m.place ? 0 : Math.min(minutes(D, p, m.place), (W.me.nocar ? 1e4 : 0) + minutes(D, p, m.place, 'car')); return W.now + Me.eta(W, D, p) + back + 9 <= m.at; }
