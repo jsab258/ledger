@@ -16,11 +16,13 @@ export const first = (W) => { plan(W, W.now + 33, 'seen.look', { key: 'look' });
 const near = (W, D, p, at) => { const w = where(W, D, p); return alive(W, p) && w.at && !w.kept && !w.side && !asleep(W, D, p) && (w.at === at || (outdoors(D, at) && outdoors(D, w.at) && metres(D, w.at, at) <= 25)); };
 // what somebody has settled with him is settled: it is not held up to him again
 const peace = (W, D, p, d) => Object.values(W.matters).some((q) => q.by === p && q.on === D.roles.me && !q.open && q.d.includes(d));
+// has asked him to come, and the hour is still ahead
+const waits = (W, p) => Object.values(W.dues).some((d) => !d.by && d.asks && (d.who === p || d.to === p) && d.at > W.now && d.at - W.now < DAY);
 // the step a person shows, and what it is about; null when there is nothing to show
 export function step(W, D, p) {
   const me = D.roles.me, t = D.people[p].temper, h = (W.holds[p] ?? []).filter((q) => { const x = W.deeds[q.d]; return x.by === me && q.how !== 'did' && !q.hush && q.who >= 2 && W.now - x.m < 21 * DAY && W.now - x.m > 90 && !peace(W, D, p, q.d) && !(W.face && (!W.mayRaise(W, D, p, q.d) || W.comesWith(W, D, p, q.d))); }).sort((a, b) => W.deeds[b.d].sev * b.sure * b.who - W.deeds[a.d].sev * a.sure * a.who || (a.d < b.d ? -1 : 1))[0]; if (refuses(W, p)) return { step: 'refuse', d: h?.d }; if (!h) return null;
   const x = W.deeds[h.d], told = !['saw', 'felt'].includes(h.how), hurt = x.on === p || tie(D, p, x.on) >= 0.6; if (h.who === 2 || (told && h.sure < 0.5)) return { step: 'notice', d: h.d };
-  if (!told && hurt && t.nerve >= 0.6 && W.regard[p] < 0.25) return { step: 'confront', d: h.d }; if (!hurt && (W.regard[p] >= 0.45 || W.crew?.men[p])) return { step: t.mouth >= 0.6 ? 'comment' : 'notice', d: h.d }; if (W.fear[p] >= 0.3 || (t.nerve < 0.35 && x.sev >= 0.35)) return { step: 'avoid', d: h.d }; if (t.mouth >= 0.6) return { step: 'comment', d: h.d }; return { step: told ? 'notice' : 'watch', d: h.d };
+  if (!told && hurt && t.nerve >= 0.6 && W.regard[p] < 0.25) return { step: 'confront', d: h.d }; if (!hurt && (W.regard[p] >= 0.45 || W.crew?.men[p])) return { step: t.mouth >= 0.6 ? 'comment' : 'notice', d: h.d }; if ((W.fear[p] >= 0.3 || (t.nerve < 0.35 && x.sev >= 0.35)) && !(W.face && waits(W, p))) return { step: 'avoid', d: h.d }; if (t.mouth >= 0.6) return { step: 'comment', d: h.d }; return { step: told ? 'notice' : 'watch', d: h.d };
 }
 // how he is met by those who hold nothing against him, by what they think of him and by his name in the town
 export function greeting(W, D, p) { const r = W.regard[p], f = W.fear[p], g = W.name?.rung ?? 1; if (!W.knows[p]) return null; if (f >= 0.4) return 'goes quiet'; if (r < 0.05) return 'looks through him'; if (r >= 0.55) return g >= 3 ? 'holds the door' : 'a good word'; if (r >= 0.3) return g >= 2 ? 'says his name' : 'a nod'; return null; }
