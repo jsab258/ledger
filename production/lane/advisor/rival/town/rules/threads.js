@@ -160,6 +160,9 @@ function comes(W, D) {
 function onMind(W, D, p, m) { const X = W.threads, x = minOf(m), d = dayOf(m); for (const [, r] of D.threads.small.filter((r) => { const s = r.s['1']; return !r.rider && !r.foot && !s.spot && !r.spot && s.how === 'comes' && !((X.used[r.id] ?? []).at(-1) > W.now - 9 * DAY) && inHours(x, s.h); }).map((r) => [chance(W, `mind|${p}|${r.id}|${d}`) * (r.w ?? 1) - 0.45 * (X.used[r.id]?.length ?? 0), r]).sort((a, b) => b[0] - a[0] || (a[1].id < b[1].id ? -1 : 1))) { const c = cast(W, D, r, [p], `${p}|${d}`); if (c) return [r, c]; } return null; }
 // who has something on the mind today that they would come to him with sooner or later: it can be seen in passing (m: the minute at which he would be there)
 const mayBring = (W, D, p, m = W.now) => on(W, 'honest') && !!D.people[p] && about(W, D, p, true) && (!!W.stakeFor?.(W, D, p, m) || !(W.threads.met[p] > W.now - rest(W.face ? inPlay(W, D) : null, p, 4)) && chance(W, `visit|${p}|${dayOf(m)}`) <= D.threads.n.visit && !!onMind(W, D, p, m));
+// and whether much hangs on it: the answers of some scenes lie far apart, and those of others hardly at all
+const APART = { gain: 0.001, warm: 40, risk: 20, heat: 20, hurt: 40 }, apart = (r) => { const l = r.s['1'].o.map((o) => o.f ?? {}); return Object.entries(APART).reduce((s, [k, w]) => { const v = l.map((f) => (typeof f[k] === 'number' ? f[k] : 0) * w); return s + Math.max(...v) - Math.min(...v); }, 0); };
+const mindSize = (W, D, p, m = W.now) => { if (W.stakeFor?.(W, D, p, m)) return 'big'; const c = onMind(W, D, p, m); return c && apart(c[0]) >= 4 ? 'big' : 'small'; };
 // he looks in on somebody, and it comes out
 function visited(W, D, p, e) {
   if (W.ask || Me.held(W) || !mayBring(W, D, p)) return false; const X = W.threads, s = W.stakeFor?.(W, D, p), [r, c] = s ?? onMind(W, D, p, W.now), t = opens(W, D, r, c, true, c.more); t.f.visit = true; (X.used[r.id] ??= []).push(W.now); X.met[p] = W.now; use(W, 'threads.visit'); asks(W, D, t, r.s['1'], p); return true;
@@ -193,7 +196,7 @@ function measure(W, D, t) {
   const k = l.map((q) => [(R[q].w ?? 1) * (0.5 + chance(W, `measure|${q}|${c.used.length}`)), q]).sort((a, b) => b[0] - a[0])[0][1]; c.used.push(k); if (k === 'driver') t.q = cars[0]; if (k === 'regular') t.q = rode[0]; use(W, 'threads.cabs.' + k); return k;
 }
 const share = (W, D) => { const c = W.threads.cab; c.share = r2(Math.max(0.6, 1 - Object.entries(c.on).reduce((s, [k, v]) => s + v * (D.threads.n.cut[k] ?? 0), 0))); }, over = (W, how, x) => { const c = W.threads.cab; c.over = how; c.on = {}; c.share = x; };
-export const WIRE = { rideDown, visited, mayBring, bringsUp, riderSays, hasSay, rivalCab: (W) => W.threads?.cab.share ?? 1, stranger, unknownFor: (W, D) => { if (!on(W, 'honest')) return 0; alone(W, D); return nameless(W); } };
+export const WIRE = { rideDown, visited, mayBring, mindSize, bringsUp, riderSays, hasSay, rivalCab: (W) => W.threads?.cab.share ?? 1, stranger, unknownFor: (W, D) => { if (!on(W, 'honest')) return 0; alone(W, D); return nameless(W); } };
 // ---- his answer ----
 export const ANSWER = { thread: (W, D, ask, o, b) => {
   const t = get(W, ask.a.id); if (!t || t.end || t.k !== ask.a.k) return; const a = { id: t.id, k: t.k, i: o.a.i, e: ask.a.e, b, phone: ask.a.phone }; plan(W, W.now + 6 * 60, 'threads.check', { key: `${t.id}|${t.k}`, ...a }); sets_off(W, D, t, a); if (get(W, a.id) && !t.end && t.k === a.k) plan(W, W.now + 75, 'threads.again', { key: `${t.id}|${t.k}`, ...a });

@@ -13,6 +13,7 @@ import * as M from './memory.js';
 import * as Dd from './deeds.js';
 import * as L from './law.js';
 import * as Th from './threads.js';
+import * as Life from './life.js';
 import { on } from './on.js';
 const me0 = (D) => D.roles.me, T = (D, p) => D.people[p].temper, named = (D) => Object.keys(D.roles).filter((k) => !D.near.n.roles.includes(k)).flatMap((k) => [D.roles[k]].flat());
 export function start(W, D) { if (on(W, 'lose')) { const N = D.near.n; W.near = { p: null, line: null, step: 'first', next: N.from[0] * DAY + N.from[1] + Math.round((N.wait[0] + (N.wait[1] - N.wait[0]) * chance(W, 'near|first')) * DAY), scene: null, told: null, word: false, key: false, strikes: 0, promised: 0, miss: 0, stake: 0, faced: 0, sundays: false, sat: -1, used: {}, not: [], seen: [], due: [], marks: {}, reck: N.reckon[0] + Math.round((N.reckon[1] - N.reckon[0]) * chance(W, 'near|reckon')), reckoned: null, lost: null, e: null }; } }
@@ -34,7 +35,7 @@ function draws(W, D) { const p = W.near.p, w = D.near.weigh, t = T(D, p); return
 // ---- what comes next ----
 const rowOf = Th.rowOf, his = (W, D) => W.hurt?.[me0(D)];
 function suits(W, D, r, x = {}) {
-  const p = W.near.p, c = r.who, { me_poor, me_hurt, can, knows, law0, ...rest } = c; if (!Th.fits(W, D, p, rest)) return null; if (me_poor && worth(W) > 3500) return null; if (me_hurt && !(his(W, D)?.times?.at(-1) > W.now - 5 * DAY)) return null; if (can && (W.money['p:' + p] ?? 0) < can) return null; if (knows && !(W.holds[p] ?? []).some((h) => h.how !== 'did' && !W.heardTalk?.[`${h.d}|${p}`] && W.now - h.m < 8 * DAY && W.deeds[h.d].by !== p)) return null;
+  const p = W.near.p, c = r.who, { me_poor, me_hurt, can, knows, law0, ...rest } = c; if (!Th.fits(W, D, p, rest)) return null; if (me_poor && worth(W) > 3500) return null; if (me_hurt && !(his(W, D)?.times?.at(-1) > W.now - 5 * DAY)) return null; if (can && (W.money['p:' + p] ?? 0) < can) return null; if (knows && W.weeks && !Life.toTell(W, D, p)) return null; if (knows && !(W.holds[p] ?? []).some((h) => h.how !== 'did' && !W.heardTalk?.[`${h.d}|${p}`] && W.now - h.m < 8 * DAY && W.deeds[h.d].by !== p)) return null;
   const out = { p, q: null, deed: x.deed ?? null }; if (law0) { const d = W.law.stage >= 1 ? W.law.reports.filter((q) => q.by === me0(D) && W.now - W.deeds[q.d].m < 12 * DAY && !W.deeds[q.d].settled && M.has(W, D.roles.detective, q.d)).sort((a, b) => W.deeds[b.d].m - W.deeds[a.d].m || (a.d < b.d ? -1 : 1))[0]?.d : null; if (!d) return null; out.deed = d; }
   if (r.two) { const c2 = r.two, l = D.ids.filter((q) => q !== p && q !== me0(D) && alive(W, q) && !where(W, D, q).kept && !D.roles.officers.includes(q) && (c2.presser ? Th.fits(W, D, q, { presser: true }) && sore(W, D, q) : ['regular', 'minor'].includes(D.people[q].kind) && (!c2.cold || W.regard[q] < 0.2) && (!c2.near || metres(D, D.people[q].home, D.people[p].home) <= c2.near) && !D.place[D.people[q].home]?.off)).map((q) => [chance(W, `near|${r.id}|${q}|${dayOf(W.now)}`), q]).sort((a, b) => b[0] - a[0] || (a[1] < b[1] ? -1 : 1)); if (!l.length) return null; out.q = l[0][1]; }
   return out;

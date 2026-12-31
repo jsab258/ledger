@@ -25,7 +25,7 @@ export const OFFERS = [
 // whoever does not go to bed: first the car, then himself, wherever he stands
 export function weary(W, D) { const h = Me.awake(W), at = W.me.where.at, me = D.roles.me; if (h < 20 || !at || Me.held(W)) return false;
   if (h >= D.n.drops_off) { const e = note(W, { r: 'life.drops', k: 'drops.off', who: me, at, n: { hours: Math.round(h) }, b: ['row:number:drops_off'], v: 2 }); Me.stay(W, 330, 'asleep'); Me.steps(W, [{ run: 'life.wake', a: {} }]); use(W, 'life.drops'); return !!e; }
-  const z = W.me.segs.findLast((s) => s.by), k = `nods|${Math.floor(W.now / 40)}`; if (!z || z.by !== 'car' || W.now - z.b > 40 || z.b - z.a < 4 || W.me.nocar || chance(W, k) >= 0.3 * Me.tired(W)) return false; const e = note(W, { r: 'life.nods', k: 'nods.off', who: me, at, n: { hours: Math.round(h) }, b: ['row:number:drops_off'], v: 2 }); W.offRoad?.(W, D, at, e, 1, 'car two'); use(W, 'life.nods'); return false; }
+  const z = W.me.segs.findLast((s) => s.by), k = `nods|${Math.floor(W.now / 40)}`; if (!z || z.by !== 'car' || W.now - z.b > 40 || z.b - z.a < 4 || W.me.nocar || chance(W, k) >= 0.3 * Me.tired(W)) return false; const e = note(W, { r: 'life.nods', k: 'nods.off', who: me, at, n: { hours: Math.round(h), ...(W.weeks ? { until: (dayOf(W.now) + 1) * DAY + 600, garage: D.roles.garage } : {}) }, b: ['row:number:drops_off'], v: 2 }); W.offRoad?.(W, D, at, e, 1, 'car two'); use(W, 'life.nods'); return false; }
 // he knows people's hours well enough not to set out for somebody who will have gone by the time he comes
 const stays = (W, D, p, at) => { const m = W.now + Me.eta(W, D, at) + 4; return where(W, D, p, m).at === at && !asleep(W, D, p, m); };
 export const DO = {

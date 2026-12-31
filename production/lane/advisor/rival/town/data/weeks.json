@@ -32,6 +32,8 @@
   "about": {"S23": "the night of the rockets, and how a load is to get away from the last boat"},
   "night": ["something by night that might be worth his while", "something that is not to be said over the wireless", "a door, and an hour at which nobody stands behind it", "money that lies about, and not for long", "something that wants two people and a quiet night"],
   "lines": {
+    "nods.off": "Frank has been up for {hours} hours. He nods at the wheel, and wakes with one wing round a lamp post. The car is towed to {garage:pl}, and stands there until {until:dw}.",
+    "bench.ends": "For {who} it is done with: the bench has said what there was to say about {deed:deed}.",
    "job.waits": "{who} has heard where he is, and waits at {place:pl} until {hour:when}.",
    "not.indoors": "A constable knocked at Frank's own door, over the office, after ten, and nobody opened.[?again: It is the second time, and he is to be fetched for it.][!again: The next time he is fetched for it.]",
    "sign": "{who} {sign~signs}.[?for=short: {who.He} has not forgotten the Friday when {who.he} was paid short.][?for=threat: It is since Frank threatened {who.him}.][?for=sat: Frank let {who.him} sit in a cell.][?for=beaten: Frank has had his hands on {who.him}.][?for=waited: {who.He} has not forgotten that {who.he} waited for Frank, and nobody came.][?for=left: Frank had an hour for somebody else, and none for {who.him}.][?for=officer: One does not raise one's hand to a constable, {who.he} has said to the others.][?for=failed: It is since the night that went wrong.][?deed: It is since {deed:deed}.][!known: Nobody has said why.]",

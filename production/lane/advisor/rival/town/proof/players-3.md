@@ -10,6 +10,7 @@ Each of them was told nothing, sat down in the middle of an ordinary life (one t
 | 4 | 4104 | 18 to 20 | all three | 3 of 69 | three named, all three in the record |
 | 5 | 4105 | 22 to 24 | all three | 0 of 69 | three named; two in the record, the third is only what the scene itself says |
 | 6 | 4106 | 25 to 27 | all three | 3 of 36 | three named, all three in the record |
+| 7 | 4107 | 30 to 32 | all three | 2 of 63 | three named, all three in the record |
 
 ## Player 1 (week two, Monday 22 to Wednesday 24 October)
 
@@ -131,3 +132,25 @@ The first day of this seat begins in a cell: Frank had been out after ten. Went 
 - What he sees from the wheel: twelve kinds of sight, each of them true at that minute (who owes him money and has new shoes on; a witness beside a constable; his own man with one of theirs; somebody who has been tying the same shoelace for a while before a shop door; a shop that should be open). He stops or drives on, and most of the price comes later. About two in three days.
 - Where he stands is his choice: the home rank is safe and poor; at the ferry, the coaches or the snooker hall an hour brings about 1.7 times as much, and it belongs to somebody, who comes over and asks.
 - Found beside it: whoever "goes to the police" in a small scene never got there, because the rule was handed the name in the wrong field. They get there now.
+
+## Player seven (life 4107, Tuesday 13 to Thursday 15 November)
+
+- **Went on** after Tuesday ("I want to see what comes of telling Dougie that Julie has something to tell"), after Wednesday ("Friday's payments are close"), and after Thursday, the last, "but only mildly": "the small errands were wearing thin".
+- **Unclear, 2 of 63:** why Herbert Peart still wants £21 when the bench has already ordered £40 to him; and "what was put in the book, that first night" (Ron Kirby's lesson, a card). Half unclear: what the £139 are for that Simon Ombler wants; what the top line on the board gives anybody; what "it" is that he carries out by the back lane.
+- **Dullest:** Thursday from 08:12 to 19:00: "one visit, radio shift or 'let the time pass' after another. The day's one real threat sat untouched until evening. A few of the visits were charming, but none pressed on anything." The record says why it was so empty: he had fallen asleep at the wheel in the night, the car stood at the garage, and the page did not say that he had none.
+- **Best:** Tuesday from 18:07 to about 21:00: the choir or Alison Sedman's page, clapping in the right place, and "then Julie and the dead gull came straight out of that". The court in the morning was good too.
+- **Counted, "and I often felt that what I did counted, mostly because the pages say what something goes back to":** the choir instead of Alison Sedman (Tuesday 18:07), and on Wednesday the Pilot says that Frank could not be reached; the headlights on Dougie Saltmarsh before Peart's shop (Wednesday 16:10, a sight from the wheel), and on Thursday Herbert Peart has heard of it; turning Walter Dobson down (Thursday 09:28), and at 21:26 the letter has been answered by somebody else, in red ink. All three are in the record.
+- **Made no sense or came too often:** the milder sentence that cost £200; the £18 with which "they are square" while the £40 were still due; £30 to an informer he had never agreed to; what was said in the queue, which nobody told; Kenny Varley, "it was Frank who put him there", out of nowhere; Gary Mawer, offered for work although he had said no; the safe job with the same four answers three times; "looks as if he had something to say"; "far too many names".
+- **Remembers:** the letter for Mickey that had lain since August, his umbrella and the X-ray; the jackdaw walking out of the chimney; Rita forgetting to breathe when Frank came into the chapel.
+
+**Mended after player 7.**
+
+- He has no car: the page says since when, where it stands and until when; and he can have one of the others brought round, make the day good to whoever drives it, or not.
+- What the bench has dealt with is dealt with: whoever had a bill to settle with him over it lets it lie from then on. Before the bench the page says what goes with a sentence in money, whatever he pleads.
+- What went before says who tells him things for money, and what it costs.
+- Whoever has listened in a queue has something to tell.
+- The page says why somebody lies in the Infirmary; what a firm calls the money it wants; what the top line is good for; and what must not be found in the office.
+- Whoever has said no to work is not asked again within three weeks.
+- A step of a bigger job that he leaves for now is not put before him three times a day: he can go back to it himself, and it comes up by itself the next morning.
+- Whether much or little hangs on a visit shows at the door: some small thing, or something that will not wait.
+- Nobody pays back a loan with money that he has not got (found on the way).

@@ -14,6 +14,7 @@ import * as Me from './me.js';
 import * as Th from './threads.js';
 import * as Cr from './crew.js';
 import * as Fa from './fares.js';
+import { lendsHim } from './firm.js';
 import { firmOf, nudge } from './rivals.js';
 import { inPlay } from './known.js';
 import { overLine } from './near.js';
@@ -64,7 +65,7 @@ const FOR = {
   man: (W, D, L) => L.filter((z) => W.hisMan?.(W, D, z.p) && metres(D, z.at, D.roles.office) > 60 && ((W.foe?.plan?.id === 'man' && W.foe.plan.man === z.p) || chance(W, `talk|${z.p}|${Math.floor(dayOf(W.now) / 4)}`) < 0.22)).flatMap((z) => L.filter((y) => y.at === z.at && !W.crew.men[y.p]).flatMap((y) => { const k = firmOf(W, D, y.p); return k && y.p !== z.p && !D.roles.firm.includes(y.p) && !W.rivals.firms[k].fallen && W.rivals.firms[k].rung >= 1 && W.rivals.firms[k].head !== y.p ? [{ p: z.p, q: y.p, f: { place: z.at, head: W.rivals.firms[k].head, crew: W.crew.men[z.p]?.wage ? true : undefined } }] : []; })),
 };
 // everything worth a look at this minute, whether it is his turn or not
-export const sights = (W, D) => { const P = spot(W, D); if (!P) return []; const L = seen(W, D, P); return D.wheel.rows.flatMap((r) => FOR[r.for](W, D, L, P).map((c) => ({ r, c }))); };
+export const sights = (W, D) => { const P = spot(W, D); if (!P) return []; const L = seen(W, D, P); return D.wheel.rows.filter((r) => FOR[r.for]).flatMap((r) => FOR[r.for](W, D, L, P).map((c) => ({ r, c }))); };
 // there it is, and he has to do something about it, or nothing
 function shows(W, D, r, c) {
   const Z = W.wheel, d = dayOf(W.now); Z.m = W.now; Z.days[d] = (Z.days[d] ?? 0) + 1; (Z.used[r.id] ??= []).push(Math.round(W.now)); Z.seen[c.p] = Math.round(W.now); Th.noted(W, c.p); use(W, `wheel.${r.for}`);
@@ -113,6 +114,7 @@ const pickOf = (W, D, k) => D.wheel.abouts[Math.floor(chance(W, `about|${k}`) * 
 const tells = (W, D, p, e, least) => { const P = W.foe?.plan; if (P?.id !== 'man' || P.man !== p || W.regard[p] < least) return false; const of = W.foeNews?.(W, P.n); if (!of) return false; W.foeHears(W, D, P.n, p, of, e); use(W, 'wheel.tells'); return true; };
 const off = (W, t) => drop(W, (z) => z.run === 'rivals.does' && z.a.by === t.p && z.at === t.f.hour), stay = (W, mins) => { if (mins > 0 && !Me.longer(W, mins)) Me.stay(W, mins, 'sits in the car'); };
 const DOES = {
+  borrow: (W, D, t, e) => { if (lendsHim(W, t.f.car, t.f.until)) { Me.stay(W, 15, 'waits for the car'); use(W, 'wheel.borrow'); } void e; },
   stands: (W, D, t, e) => { (W.wheel.stood[t.f.k] ??= []).push([Math.round(W.now), e]); nudge(W, D, t.f.k, 'sight', e); use(W, 'wheel.stands'); },
   toll: (W, D, t) => { W.wheel.toll[t.f.k] = t.f.toll * 2; W.wheel.free[t.f.k] = (dayOf(W.now) + 1) * DAY; use(W, 'wheel.toll'); },
   moves: (W, D, t) => { W.wheel.left[t.f.k] = dayOf(W.now); const p = W.me.plan; if (p?.end) { const { end, ...q } = p; Me.set(W, 'plan', q); } use(W, 'wheel.moves'); },
@@ -137,6 +139,8 @@ const DOES = {
   more: (W, D, t, e) => { const m = W.crew.men[t.p]; if (m?.wage) Cr.setMan(W, t.p, 'wage', m.wage + 500); else { const l = out(W, 500, 'p:' + t.p, { office: true, dirty: true }); if (l) move(W, { r: 'wheel.more', k: 'wl.gives', who: me0(D), to: t.p, at: null, n: { pence: 500, phone: 'road' }, b: [e], v: 0 }, l); } const P = W.foe?.plan; if (P?.id === 'man' && P.man === t.p) W.foeEased?.(W, P.n, 0.25, e); use(W, 'wheel.more'); },
 };
 // where the better fares are, whoever it belongs to: another end of the Hook every day
-export const OFFERS = [(W, D) => { if (!W.wheel || W.me.nocar || W.wheel.marked.filter((m) => W.now - m < 7 * DAY).length >= 2) return []; const o = Fa.OFFERS.flatMap((g) => g(W, D)).find((z) => z.do === 'fares.work'); if (!o) return []; const l = Object.entries(D.wheel.ends).filter(([k]) => !W.rivals.firms[k].fallen && (W.wheel.left[k] ?? -1) < dayOf(W.now)).flatMap(([k, v]) => v.map(([at, why]) => ({ k, at, why }))).filter((z) => !(W.firm.heldRank?.[z.at] > W.now)); if (!l.length) return []; const z = l[Math.floor(chance(W, `end|${dayOf(W.now)}`) * l.length)], c = calm(W, z.k); return [{ id: 'stand at ' + z.at, do: 'wheel.rank', a: { until: o.a.until, end: { at: z.at, k: z.k } }, f: { mins: o.f.mins, gain: Math.round(o.f.gain * N(D).busy * 1.2), risk: c ? 0 : 0.06 + 0.5 * chance(W, `dares|${dayOf(W.now)}`), hurt: c ? 0 : 0.04, tag: 'bold' } }]; }];
-export const DO = { 'wheel.rank': (W, D, a, b) => { Fa.DO['fares.work'](W, D, a, b); plan(W, W.now + 45 + Math.round(60 * chance(W, `comes|${Math.floor(W.now)}`)), 'wheel.comes', { key: 'comes', k: a.end.k, at: a.end.at, n: 0 }); use(W, 'wheel.rank'); } };
+// his own car stands at the garage: whoever is at the wheel of another one could do without it for that long
+const spare = (W, D) => { const own = W.firm.cars.find((c) => c.his), x = minOf(W.now), s = x >= 480 && x < 1080 ? 'day' : 'night'; if (!W.wheel || !W.me.nocar || W.banned?.(W) || !own || own.off < W.now + 120 || x < 420 || x > 1320) return null; const l = W.firm.cars.filter((c) => !c.his && c.off <= W.now && c[s] && D.people[c[s]] && alive(W, c[s]) && !where(W, D, c[s]).kept && !asleep(W, D, c[s])).sort((a, b) => W.regard[b[s]] - W.regard[a[s]] || (a.id < b.id ? -1 : 1)); return l.length ? { who: l[0][s], car: l[0].id, until: own.off } : null; };
+export const OFFERS = [(W, D) => { const z = spare(W, D); return z && W.nextWord(W) - W.now > 90 ? [{ id: `take ${z.car} from ${z.who}`, do: 'wheel.borrow', a: z, f: { mins: 15, gain: 500, warm: -0.01, tag: 'work' } }] : []; }, (W, D) => { if (!W.wheel || W.me.nocar || W.wheel.marked.filter((m) => W.now - m < 7 * DAY).length >= 2) return []; const o = Fa.OFFERS.flatMap((g) => g(W, D)).find((z) => z.do === 'fares.work'); if (!o) return []; const l = Object.entries(D.wheel.ends).filter(([k]) => !W.rivals.firms[k].fallen && (W.wheel.left[k] ?? -1) < dayOf(W.now)).flatMap(([k, v]) => v.map(([at, why]) => ({ k, at, why }))).filter((z) => !(W.firm.heldRank?.[z.at] > W.now)); if (!l.length) return []; const z = l[Math.floor(chance(W, `end|${dayOf(W.now)}`) * l.length)], c = calm(W, z.k); return [{ id: 'stand at ' + z.at, do: 'wheel.rank', a: { until: o.a.until, end: { at: z.at, k: z.k } }, f: { mins: o.f.mins, gain: Math.round(o.f.gain * N(D).busy * 1.2), risk: c ? 0 : 0.06 + 0.5 * chance(W, `dares|${dayOf(W.now)}`), hurt: c ? 0 : 0.04, tag: 'bold' } }]; }];
+export const DO = { 'wheel.borrow': (W, D, a, b) => { const r = D.wheel.rows.find((q) => q.id === 'wl.borrow'), t = Th.opens(W, D, r, { p: a.who, q: null, deed: null }, true, { f: { car: a.car, until: a.until } }); Th.asks(W, D, t, r.s['1'], a.who, 'radio'); use(W, 'wheel.borrows'); void b; }, 'wheel.rank': (W, D, a, b) => { Fa.DO['fares.work'](W, D, a, b); plan(W, W.now + 45 + Math.round(60 * chance(W, `comes|${Math.floor(W.now)}`)), 'wheel.comes', { key: 'comes', k: a.end.k, at: a.end.at, n: 0 }); use(W, 'wheel.rank'); } };
 export const WIRE = { wheelDoes: (W, D, t, e, what, ...x) => DOES[what](W, D, t, e, ...x), /* a sight of weight has just been: no small thing beside it */ wheelBusy: (W, D) => !!W.wheel && W.now - W.wheel.m < N(D).quiet };
