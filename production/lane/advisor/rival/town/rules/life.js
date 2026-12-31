@@ -10,6 +10,7 @@ import { like, meet, refuses, stands, kin } from './bonds.js';
 import * as M from './memory.js';
 import * as Me from './me.js';
 import * as B from './body.js';
+import { inPlay } from './known.js';
 const slack = (W) => W.nextWord(W) - W.now;
 export const OFFERS = [
   // sleep: at the flat, or on the office floor when the flat is gone
@@ -18,7 +19,7 @@ export const OFFERS = [
   // the count: only where the book is and while the bookkeeper is at it
   (W, D) => { const bk = where(W, D, D.roles.bookkeeper), d = dayOf(W.now); if (W.me.counted === d || bk.at !== D.roles.office || minOf(W.now) < 15 * 60 || slack(W) < 25) return []; return [{ id: 'the count', do: 'life.count', a: {}, f: { mins: 20, tag: 'count' } }]; },
   // calling on somebody: a friend, a debtor, or whoever he has heard holds something
-  (W, D) => { if (slack(W) < 60) return []; const x = minOf(W.now); if (x < 9 * 60 || x > 21 * 60 + 30) return []; const list = D.ids.filter((p) => alive(W, p) && !D.roles.officers.includes(p) && D.people[p].kind !== 'rival_man' && !Object.values(D.rivals.firms).some((f) => f.head === p) && !(W.me.did['call|' + p] > W.now - 3 * DAY)).map((p) => { const w = where(W, D, p, W.now + 15); if (!w.at || w.kept || D.place[w.at].off || asleep(W, D, p)) return null; if (W.on && !stays(W, D, p, w.at)) return null; const s = (D.roles.friends.includes(p) ? 0.5 : 0) + (W.knows[p] ? 0.25 : 0) + (level(D, p) === 1 ? 0.2 : 0) + W.regard[p] * 0.3 - metres(D, W.me.where.at, w.at) / 900 + chance(W, `call|${p}|${dayOf(W.now)}`) * 0.5 + (M.about(W, D, p, D.roles.me, 4).length ? 0.35 : 0); return { p, at: w.at, s }; }).filter(Boolean).sort((a, b) => b.s - a.s || (a.p < b.p ? -1 : 1)).slice(0, 3); return list.map((l) => ({ id: 'call on ' + l.p, do: 'life.call', a: { who: l.p }, f: { mins: 35, warm: 0.05, know: 1, tag: 'call', friend: D.roles.friends.includes(l.p) } })); },
+  (W, D) => { if (slack(W) < 60) return []; const x = minOf(W.now); if (x < 9 * 60 || x > 21 * 60 + 30) return []; const K = inPlay(W, D), list = D.ids.filter((p) => alive(W, p) && !D.roles.officers.includes(p) && D.people[p].kind !== 'rival_man' && !Object.values(D.rivals.firms).some((f) => f.head === p) && !(W.me.did['call|' + p] > W.now - 3 * DAY)).map((p) => { const w = where(W, D, p, W.now + 15); if (!w.at || w.kept || D.place[w.at].off || asleep(W, D, p)) return null; if (W.on && !stays(W, D, p, w.at)) return null; const s = (D.roles.friends.includes(p) ? 0.5 : 0) + (W.knows[p] ? 0.25 : 0) + (level(D, p) === 1 ? 0.2 : 0) + W.regard[p] * 0.3 - metres(D, W.me.where.at, w.at) / 900 + chance(W, `call|${p}|${dayOf(W.now)}`) * (K ? 0.2 : 0.5) + (K ? 0.8 * (K[p] ?? 0) - (W.regard[p] < 0 ? 0.7 : 0) : 0) + (M.about(W, D, p, D.roles.me, 4).length ? 0.35 : 0); return { p, at: w.at, s }; }).filter(Boolean).sort((a, b) => b.s - a.s || (a.p < b.p ? -1 : 1)).slice(0, 3); return list.map((l) => ({ id: 'call on ' + l.p, do: 'life.call', a: { who: l.p }, f: { mins: 35, warm: 0.05, know: 1, tag: 'call', friend: D.roles.friends.includes(l.p) } })); },
   (W, D) => [{ id: 'wait', do: 'life.wait', a: { mins: clamp(slack(W) - 5, 10, 60) }, f: { mins: 60, tag: 'wait' } }],
 ];
 // whoever does not go to bed: first the car, then himself, wherever he stands

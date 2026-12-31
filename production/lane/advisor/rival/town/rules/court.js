@@ -19,6 +19,9 @@ const mine = (W, due) => W.law.charges.filter((c) => c.due === due && !c.done), 
 const signers = (W, d) => W.law.signed.filter((s) => s.d === d && s.who === 4), against = (W, D, due) => { const l = new Map(); for (const c of mine(W, due)) for (const s of signers(W, c.d)) if (D.people[s.p] && alive(W, s.p) && (!l.has(s.p) || l.get(s.p).sure < s.sure)) l.set(s.p, { ...s, d: c.d }); return [...l.values()].sort((a, b) => b.sure - a.sure || (a.p < b.p ? -1 : 1)); };
 // ---- a day is set. What is open already is heard with it. ----
 const sitting = (W, D, least = B(D).least) => { let d = dayOf(W.now) + least; while (!B(D).days.includes(d % 7)) d++; return d * DAY + B(D).hour; };
+// whoever is kept in stands before them the next morning that is no Sunday, and not only on the day that was set
+const soon = (W, D, late) => { let d = dayOf(W.now); while (d * DAY + B(D).hour < W.now + 300 || d % 7 === 6) d++; const m = d * DAY + B(D).hour; return m < late - 300 ? m : late; };
+function forward(W, D, old, at, e) { const due = promise(W, { at, what: 'court', who: D.roles.me, to: 'town', place: D.roles.station, from: e, asks: true, run: 'law.court', a: {} }), l = mine(W, old).map((q) => q.d); W.court.days[due] = W.court.days[old] ?? { for: [], against: [] }; plan(W, Math.max(W.now + 5, at - 75), 'court.calls', { key: due, due }); Me.keepWord(W, due, true); for (const d of l) L.redate(W, d, due, e); use(W, 'court.forward'); return due; }
 function sets(W, D, e, d, at0) {
   if (!on(W, 'court')) return null; const me = D.roles.me, x = openDays(W).find((q) => (at0 ? q.at === at0 : q.at > W.now + 900)), l = signers(W, d).map((s) => s.p).filter((p) => alive(W, p)), at = at0 ?? x?.at ?? sitting(W, D), s = note(W, { r: 'court.sheet', k: 'charge.sheet', who: me, to: null, at: W.me.where.at, n: { deed: d, names: W.log[W.index[e]]?.n?.deed !== d || undefined, signed: l.length ? [...new Set(l)].slice(0, 3) : undefined, hour: at, joined: x ? true : undefined }, b: [e], v: 2 }); use(W, 'court.sheet'); if (x) { use(W, 'court.joined'); return x.id; }
   const due = promise(W, { at, what: 'court', who: me, to: 'town', place: D.roles.station, from: s, asks: true, run: 'law.court', a: {} }); W.court.days[due] = { for: [], against: [] }; plan(W, Math.max(W.now + 5, at - 75), 'court.calls', { key: due, due }); return due;
@@ -125,6 +128,6 @@ function laid(W, D, { a, x, found, l, plea, base, h, b }) {
 // off the road: his car stands, whoever mends or paints it
 // a cell he was put in without a sheet: with a bench that sits, the gravest thing he is known for is laid on one
 function books(W, D, e) { if (!on(W, 'court')) return; const d = L.worst(W, D) ?? W.law.signed.findLast((s) => s.who === 4 && W.deeds[s.d].by === D.roles.me && !W.deeds[s.d].settled && !W.law.charges.some((c) => c.d === s.d))?.d; if (d) { L.chargeHim(W, D, { d, fine: 0, e }); use(W, 'court.booked'); } }
-export const WIRE = { sets, sits, shade, books, banned: (W) => !!W.court && W.court.ban > W.now };
+export const WIRE = { sits1: soon, forward, sets, sits, shade, books, banned: (W) => !!W.court && W.court.ban > W.now };
 // how it looks to somebody who stands there: what may come of it, and how likely it is proved
 export const band = (W, D, a, how) => { const s = heavy(W, D, a.ds, how === 'solicitor' ? { ...a, brief: true } : a, how === 'guilty'); return s >= 2.7 ? 'days' : s >= 1.2 ? 'weeks' : 'light'; };

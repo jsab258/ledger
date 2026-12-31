@@ -2,17 +2,22 @@
 
 ## Third round: branch `pc2/town-3` (from `pc2/town-2`), begun 30 December 2026. Ends when it is met, or on Friday 1 January 2027 at 20:00
 
-**Where it lies (Thursday 31 December, 02:45).** Round two is done: every condition and every number holds on its last version (`REPORT.md`; the results
-stand in the table below), and it is frozen in `check/second.txt` (`node check/old.mjs [workers] second` compares; never write that file again). Round three:
-all six changes are joined to the town, each behind its switch, and reach their numbers over 100 lives. A fresh critic has tried to break it; what it found and
-what became of each stands in `proof/critic-3.md` (15 findings: 14 mended, one in part). Next: the ten players (`node play/hand.mjs <game> from <day> [seed] [days]`
-begins in the middle of an ordinary life; seeds 4101 to 4110 from day 8, 11, 15, 18, 22, 25, 30, 37, 43 and 47, three days each; their words go into
-`proof/players-3.md`), the long checks and the numbers once more on the last version, then `WHOLE-GAME.md`, measured with `node check/weeks.mjs [workers]
-[seeds] [style ...]` (per week and Frank: choices put before him, choices he starts, what comes to an end, longest stretch with nobody, fullest and emptiest days).
-**Any of the six new switches brings the six of round two with it** (`rules/on.js`): the new changes stand on the old ones.
-**Round two alone is `TOWN=second`** (use it for every test of round two: nothing said means everything on, the new changes too). The one command of round
-three is `node check/six.mjs [workers] [seeds] [style ...]` (`ONLY=new` leaves out "before", `FROM=<seed>` starts elsewhere). A new kind of entry or a new
-way for one to come about needs its row in `check/causes.json`, or `check/truth.mjs` finds a fault in lives in which it happens.
+**Where it lies (Thursday 31 December, 04:00).** Round two is done and frozen in `check/second.txt` (`node check/old.mjs [workers] second` compares; never write
+that file again). Round three: all six changes stand, each behind its switch, and reach their numbers over 100 lives; a fresh critic's 15 findings are answered in
+`proof/critic-3.md`. **Players one and two of ten have played (`proof/players-3.md`): one went on to the end, two stopped after the third day.** What both
+called dull, the middle of a working day, is mended: he goes by himself where he has given his word and a drive goes on after a small scene (`play/hand.mjs`:
+`runOn`, `goesOn`), the town turns first to people he already has to do with (`rules/known.js`, used by `threads.js`, `two.js`, `left.js`, `life.js`,
+`fares.js`), the list of a free hour has six answers at most and learns what this player passes over (`untaken`, `passes`), what is coming stands in full once
+a day. Whoever is kept in stands before the bench the next morning (`rules/court.js` `soon`, `forward`).
+
+**What is next.** Players three to ten, one after the other: seeds 4103 to 4110 from day 15, 18, 22, 25, 30, 37, 43 and 47, three days each
+(`node play/hand.mjs <game> from <day> [seed] [days]` begins in the middle of an ordinary life); after each: look their words up in the record, write them into
+`proof/players-3.md`, mend, check, commit. Then the dullest stretch of all ten mended and played again by two new ones, the long checks and the numbers
+once more on the last version, then `WHOLE-GAME.md`, measured with `node check/weeks.mjs [workers] [seeds] [style ...]`.
+**Any of the six new switches brings the six of round two with it** (`rules/on.js`). **Round two alone is `TOWN=second`** (use it for every test of round two:
+nothing said means everything on, the new changes too). The one command of round three is `node check/six.mjs [workers] [seeds] [style ...]` (`ONLY=new` leaves
+out "before", `FROM=<seed>` starts elsewhere). A new kind of entry or a new way for one to come about needs its row in `check/causes.json`, or
+`check/truth.mjs` finds a fault in lives in which it happens.
 
 First whatever is "to do" for round two (next section), then the whole seven weeks. After every change: commit, push to `pc2/town-3` only.
 

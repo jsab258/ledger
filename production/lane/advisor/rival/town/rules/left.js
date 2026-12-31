@@ -12,6 +12,7 @@ import { badName } from './fares.js';
 import * as Me from './me.js';
 import * as Th from './threads.js';
 import { on } from './on.js';
+import { inPlay } from './known.js';
 const me0 = (D) => D.roles.me, T = (D, p) => D.people[p].temper;
 export function start(W, D) { if (on(W, 'left')) W.left = { n: 0, list: {}, warm: {} }; }
 const morning = (m) => { const x = minOf(m); return x < 445 ? m - x + 445 : x > 1395 ? m - x + DAY + 445 : m; };
@@ -22,7 +23,7 @@ function weighs(W, D, z) {
   return can.map((k) => [s[k] + c(k), k]).sort((a, b) => b[0] - a[0] || (a[1] < b[1] ? -1 : 1));
 }
 // who would do it in his place: near by, awake at that hour, on terms with the one who asks, and nobody's enemy
-const instead = (W, D, z) => { const was = z.f?.other; if (was && alive(W, was) && !where(W, D, was).kept) return was; return D.ids.filter((o) => o !== z.p && o !== z.q && o !== me0(D) && alive(W, o) && !where(W, D, o).kept && !D.roles.officers.includes(o) && ['regular', 'minor', 'firm', 'principal'].includes(D.people[o].kind) && !W.shut[z.p]?.[o]).map((o) => [1.2 * tie(D, z.p, o) - metres(D, D.people[o].home, D.people[z.p].home) / 900 + 0.4 * chance(W, `instead|${z.id}|${o}`), o]).sort((a, b) => b[0] - a[0] || (a[1] < b[1] ? -1 : 1))[0]?.[1] ?? null; };
+const instead = (W, D, z) => { const was = z.f?.other; if (was && alive(W, was) && !where(W, D, was).kept) return was; const K = inPlay(W, D); return D.ids.filter((o) => o !== z.p && o !== z.q && o !== me0(D) && alive(W, o) && !where(W, D, o).kept && !D.roles.officers.includes(o) && ['regular', 'minor', 'firm', 'principal'].includes(D.people[o].kind) && !W.shut[z.p]?.[o]).map((o) => [1.2 * tie(D, z.p, o) - metres(D, D.people[o].home, D.people[z.p].home) / 900 + 0.4 * chance(W, `instead|${z.id}|${o}`) + (K ? 0.5 * (K[o] ?? 0) : 0), o]).sort((a, b) => b[0] - a[0] || (a[1] < b[1] ? -1 : 1))[0]?.[1] ?? null; };
 // x: { p, e, hour, how: 'said' he had promised and did not come, 'back' he took his word back in time, 'none' he had not answered, 'no' he said so in time; th, row, kind, card }
 function leftOut(W, D, x) {
   const L = W.left; if (!L || !D.people[x.p] || !alive(W, x.p) || D.roles.officers.includes(x.p) || ['rival_man', 'officer'].includes(D.people[x.p].kind)) return; const id = `left.${x.key ?? x.e}`; if (L.list[id]) return;
