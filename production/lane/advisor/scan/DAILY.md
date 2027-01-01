@@ -11,7 +11,7 @@ Every morning before the 07:28 summary is written. Twenty minutes, no message of
 6. New Claude models, as every morning.
 
 ## What counts
-- It helps a piece that is being made or comes next (meridian/join.json, WEEK file). Name the piece.
+- It helps a piece that is being made or comes next (meridian/join.json, WEEK file). Name the piece AND the number of its area in the 53 (bar/BAR-final.md), since 1 January. Is it better than the best AI game named there: change "best AI" on the page the same day.
 - Newer than our own answer: look into X-GAPS.md, KNOWN.md, SOLVED.md first.
 - Looked at, not only read: a picture or the running page. Say what was not run.
 - WebGL 2 or WebGPU? Ours is WebGL 2. Cost on an RX 6700 at 3440 x 1440?
