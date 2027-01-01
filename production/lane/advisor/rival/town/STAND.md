@@ -2,6 +2,77 @@
 
 ## Third round: branch `pc2/town-3` (from `pc2/town-2`), begun 30 December 2026. Ends when it is met, or on Friday 1 January 2027 at 20:00
 
+<!-- friday -->
+**Friday 1 January 2027, taken up a third time (another account, another PC).** The town lies in `ledger-work/townend/town` there, beside copies of `blueprint/data` and `ground` which its checks read
+(`load.mjs` finds the blueprint in either place). Nothing is committed from there: every change stands with its time in `townend/SAVED.txt`, and the advisor carries the folder to `pc2/town-3`.
+
+- **Point 1 below was run on the version of 31 December, 20:26:** old 100 of 100, second 100 of 100, truth 100 lives without a fault, planted 23 of 23, told no hole, names 0. `writers` found one field
+  written by two files (`things.*.at`, by `law.js` as well as `things.js`): mended (`T.putAt`), and the check makes its folder `out/` itself now.
+- **Small faults of the page, mended** (`play/hand.mjs`, `tell.mjs`, `data/weeks.json` `then`, `data/two.json`): a talk that contradicted itself, a driver's trouble told twice, an hour without "at", rain on a dry
+  evening, two riders' answers told hours before they came; what is still on its way to him is not told as known.
+- **New: the open half day** (`rules/spare.js`, `data/spare.json`, switch `weeks`). On a working day on which nobody has a trouble something puts itself before Frank that he alone can win or lose, and nobody asks him a
+  favour: a bag left in his cab (`seat`), somebody with a suitcase who means to go away from a debt (`case`), a stranger with a photograph (`asks`), a lot under the hammer (`sale`), work by the week for the firm that
+  writes the better price (`tender`), a coach that stands still while the boat waits (`coach`). The prices lie open, the same day it comes back to him, by night it is over. One at the most in a day, none on a day with a
+  trouble (the morning until 11:15 is kept for a trouble that is due; once the half day has begun no trouble begins). 25 scenes, 82 answers. Measured with the free hours 09:30 to 18:30 of 12 lives: on
+  working days without a trouble the longest stretch without a scene of weight is 2.9 hours (3.8 before), and 4 in 100 of those days have five hours and more without one (20 before).
+- **Near an hour he has given his word for** he drives there instead of waiting six minutes more for a fare (`rules/fares.js`).
+- **Nothing for long: it comes sooner** (`data/weeks.json` `lull`, `data/wheel.json` `dull`, used in `rules/threads.js` and `rules/wheel.js`, switch `weeks`). After 105 minutes awake in which nobody has had to do with
+  him a stranger may get in (200 before), after 110 in the evening and 150 by day somebody comes (170 and 290), after 200 somebody whose name he knows (290), and after 80 he sees something from the wheel (160). Measured
+  with a mixed player over 18 days: holes of three hours and more between two questions 4 (26 before); 27 questions a day.
+- **Strangers of the weekdays** (31 new rows in `data/weeks.json` `strangers`): since somebody comes sooner now, the old strangers would have come twice as
+  often; none comes back within 180 hours (`late`).
+- **New check: `check/cards.mjs [workers] [seeds] [style …]`** counts for the owner's story cards how often each comes, lapses or is lost, and whether what it says of the state of the firm is true when it comes.
+- **A life could stop with an error** when he was free again in the very minute of the hammer (`rules/spare.js`, found by `check/truth.mjs 20`): mended.
+- **New: the table with the head of a firm** (`rules/table.js`, `data/table.json`, switch `weeks`; the consequences stand in `rules/rivals.js`). Two days before it he can find out what the head wants in truth (`lowOf`: one
+  of theirs hurt, something taken from them, or his cars off one rank) from the one he has bought, one who owes him, one who likes him or one who is close to the head, and can ask somebody to sit beside him. At the table:
+  what lies on it (`tb.lays.*`), what it is to cost (the question `table`), what holds from now on (`tb.last.*`). New answers: a twentieth, all at once, or a promise for Friday morning (`table.paid`, `table.missed`).
+- **The hour of a blow** (`rules/foe.js`): what he has made ready (`P.readyE`) stands there and counts also when he is there himself; the constable he had told comes by in seven of ten (`lawThere`); whoever has been bought
+  does not do it himself and tells at once what has been begun (`bought`, `rivals.js` `turn`).
+- **Every small trouble of the firm ends in its own words** (`data/weeks.json` `ended`, eleven troubles by five ways; a list of two is used in turn).
+- **A walk that came to nothing is told** (`data/weeks.json` `vain`: the reason of the stay → the sentence; put in by `since` in `play/hand.mjs`).
+- **Names of entries:** a new entry must not take a kind that an older rule uses already. Three of mine had (`calls.in`, `rest.paid`, `rest.missed`), and the old entry was then told in the new words; they are `owed.out`,
+  `table.paid`, `table.missed` now. `check/told.mjs` shows it as a word that is missing.
+- **After players thirteen to seventeen** (`proof/players-3.md` has all of them, what the record says to each, and what was mended; `townend/SAVED.txt` has every change with its time): shares of a job in one round; the robbed owner knows
+  and says so; broken promises say why; the straight ending on stage (S60 had never come); whoever is out of the town for a day is not taken for dead; nobody breaks into the table with the head of a firm, a good turn makes its
+  sum smaller, and what the head had against him is settled with the peace (`rules/table.js` `atTable`, `goodTurn`); no fare that makes him late; the next step of a job comes when it is announced (`rules/big.js` `jobAt`); a court day that
+  is put off has a list of its own (`rules/court.js` `forward`); thanks in two wordings in turn, the fifth within a week only by word (`rules/day.js`); the same thing on the road twice within a week, not a third time (`rules/wheel.js` `worn`).
+- **An errand does not lead back to the same list** (`play/hand.mjs` `backTo`, before player eighteen): after it he takes fares until something comes up. Only the play by hand knows this rule; the lives of the machines do not change by it.
+- **Players on working days:** twelve 4118 from day 30, thirteen 4121 from 23, fourteen 4146 from 23, fifteen 4165 from 30, sixteen 4221 from 37, seventeen 4193 from 30, eighteen 4301 from 16, nineteen 4336 from 30. Twelve to fifteen and seventeen named free hours as the dullest; sixteen did not, and after
+  the rule above eighteen and nineteen, one after the other, did not. Point 4 below is met by these two, not by twelve and thirteen. What nineteen found is not mended: begin there.
+- **What the checks found today, and what is mended:** a field written by two files (`writers`); two lives that broke off (free again in the minute of the hammer; seen at a daytime job without a second man); a saved life that went on
+  differently after a court day had been put off (`save`, 3 of 100); things that happened although their cause had been taken out (`without`, 5 of 40); somebody taken along who had gone on already (`truth`); a day that could not be told (`told`);
+  three holes in the texts (`hand`, `told`). `check/causes.json` was written anew (724 kinds of entry; every new pair read), two pairs added by hand.
+- **Points 1, 5 and 6 below were run on the last version, all twelve switches on:** 
+
+<!-- checks -->
+- `old`: passed on the last version (01.01. 09:21: All switches off: 100 of 100 lives are the old town to the letter. 75 s)
+- `second`: passed on the last version (01.01. 09:22: The six new switches off: 100 of 100 lives are the second round to the letter. 70 s)
+- `truth`: passed on the last version (01.01. 10:16: 100 lives, 559176 entries: 528054 times somebody was somewhere, 166456 pieces of knowledge, 82087 acts on a deed, 199479 payments, 24979 hours set, 78)
+- `planted`: passed on the last version (01.01. 09:27: 23 of 23 planted lies found)
+- `told`: passed on the last version (01.01. 09:27: 735 days told, 1284 words a day.)
+- `writers`: passed on the last version (01.01. 10:19: 5 lives watched, 1742 fields written, 0 by more than one file.)
+- `names`: passed on the last version (01.01. 09:30: 6098 lines of rules read against 119 people and 281 places: 0 found by name.)
+- `lives`: passed on the last version (01.01. 09:33: 100 of 100 lives ended without a crash in 206 s; 2438 rules met)
+- `rules`: passed on the last version (01.01. 09:33: Of a thousand other lots of forty, 617 have 32 or more met by an ordinary Frank.)
+- `data`: passed on the last version (01.01. 09:33: at the office: sheila_dunn, pauline_kitching, pc_ibbotson | weather drizzle | street 3)
+- `sums`: passed on the last version (01.01. 09:33: All inside the plan.)
+- `pace`: passed on the last version (01.01. 09:35: boss: something new in 86 of 100 pieces of ninety minutes; longest without anybody coming to him 5 waking hours in the middle life, 6 in the worst (se)
+- `again`: passed on the last version (01.01. 10:20: 1470 days told; 84 of them say the same thing three times, or start three days that say it five times (5.7 in 100).)
+- `without`: passed on the last version (01.01. 09:49: 40 deeds taken out: 40 change the week, 40 without one loose end. Leaks on purpose: 6 of 6 found.)
+- `tenth`: passed on the last version (01.01. 09:54: the first costs £27, the tenth £27: 99 in 100 (asked: 34 at least))
+- `care`: passed on the last version (01.01. 09:59: careless caught 53 in 100 (asked: more than 50), careful gets away 80 in 100 (asked: 67))
+- `save`: RUN ON THE LAST VERSION, NOT PASSED (01.01. 10:07: 100 lives stopped and taken up again, 99 end the same to the letter; the biggest save after 49 days 1.70 MB (boss 16), the middle one 1.48 MB (asked: )
+- `wednesday`: passed on the last version (01.01. 10:08: A change on purpose without a name: found. 98 s)
+- `lot`: passed on the last version (01.01. 10:11: 60 lives by lot, 0 broke off, 60 without a fault. 1936 kinds of answer offered, 108 never given: thread:say what is true, thread:talk about drivers, s)
+- `same`: passed on the last version (01.01. 10:11: the same to the letter)
+- `hand`: passed on the last version (01.01. 10:11: Holes in the texts: 0)
+- `six`: passed on the last version (01.01. 09:11: 200 lives in 232 s)
+- `five`: passed on the last version (01.01. 09:15: 200 lives in 238 s)
+- `weeks`: passed on the last version (01.01. 09:17: 100 lives in 131 s)
+- `cards`: passed on the last version (01.01. 09:20: 100 lives in 143 s)
+<!-- /checks -->
+<!-- /friday -->
+
 **Where it lies (Thursday 31 December, 18:15 UTC, taken up again on another machine; nothing of `out/` came along).** Round two is done and frozen in `check/second.txt` (`node check/old.mjs [workers] second` compares; never write
 that file again). Round three: all six changes stand, each behind its switch, and reach their numbers over 100 lives; a fresh critic's 15 findings are answered in
 `proof/critic-3.md`. **All ten players have played and are written up in `proof/players-3.md`: nine of the ten (one and three to ten) went on after each of their three days, two went on twice and said "stop" after the third, the last. Now two new players play working days (the free hours): eleven sits in life 4116 from day 17, twelve will sit in life 4112 from day 23.** What they all called dull, the free hours of a working day, is mended: he goes by himself where he has given his word and a drive goes on after a small scene (`play/hand.mjs`:

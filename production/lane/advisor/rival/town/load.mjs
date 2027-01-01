@@ -5,7 +5,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SECOND } from './rules/on.js';
 export const HOME = path.dirname(fileURLToPath(import.meta.url));
-export const BLUE = path.join(HOME, '../../../blueprint/data');
+// The plan's rows lie three folders up in the tree, or beside this folder when the town has been taken out of it.
+export const BLUE = [path.join(HOME, '../../../blueprint/data'), path.join(HOME, '../blueprint/data')].find((p) => fs.existsSync(p));
 const j = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const own = (f) => j(path.join(HOME, 'data', f + '.json')), blue = (f) => j(path.join(BLUE, f + '.json'));
 const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
@@ -48,7 +49,7 @@ export function loadTown() {
   D.rivalMoves = hap.rival_moves; D.side = fs.readdirSync(path.join(BLUE, 'side-stories')).filter((f) => f.endsWith('.json')).map((f) => j(path.join(BLUE, 'side-stories', f))).map((s) => ({ id: s.id, giver: s.giver, act: String(s.act).split('-')[0], at: (s.steps ?? []).map((x) => x.at), ends: s.ends.map((e) => ({ choice: e.choice, sets: e.sets ?? [], keeps: e.town_keeps ?? '' })) }));
   D.jobs = fs.readdirSync(path.join(BLUE, 'jobs')).filter((f) => f.endsWith('.json')).map((f) => j(path.join(BLUE, 'jobs', f))).map((s) => ({ id: s.id, kind: s.kind, giver: s.giver, rung: s.rung_min ?? 1, pay: s.pay?.pence ?? 0, at: (s.steps ?? []).map((x) => x.at) }));
   D.letters = blue('letters-and-print').letters.map((l) => ({ id: l.id, from: l.from })); D.rooms = blue('rooms');
-  for (const f of ['deeds', 'moves', 'heads', 'cards', 'happens', 'crew', 'shop', 'tell', 'ops', 'rivals', 'styles', 'holdings', 'street', 'squad', 'jobs', 'world', 'fight', 'evening', 'plans', 'hand', 'big', 'bench', 'threads', 'near', 'moods', 'forms', 'two', 'left', 'why', 'weeks', 'face', 'book', 'inside', 'stake', 'wheel']) if (fs.existsSync(path.join(HOME, 'data', f + '.json'))) { if (f === 'jobs') D.jobRows = own(f).jobs; else D[f] = own(f); } D.cards.cards.push(...D.jobRows);
+  for (const f of ['deeds', 'moves', 'heads', 'cards', 'happens', 'crew', 'shop', 'tell', 'ops', 'rivals', 'styles', 'holdings', 'street', 'squad', 'jobs', 'world', 'fight', 'evening', 'plans', 'hand', 'big', 'bench', 'threads', 'near', 'moods', 'forms', 'two', 'left', 'why', 'weeks', 'face', 'book', 'inside', 'stake', 'wheel', 'spare', 'table']) if (fs.existsSync(path.join(HOME, 'data', f + '.json'))) { if (f === 'jobs') D.jobRows = own(f).jobs; else D[f] = own(f); } D.cards.cards.push(...D.jobRows);
   // D.day is everybody's routine: the troubles of a free morning (data/day.json) stand beside it under another name
   if (fs.existsSync(path.join(HOME, 'data/day.json'))) { D.eve = own('day'); for (const r of D.eve.rows) if (r.vars === 'kinds') r.vars = D.eve.kinds; }
   // which changes are on: TOWN=old for none, TOWN=second for the six of the second town, TOWN=second,two for these and one more, nothing for all

@@ -6,7 +6,7 @@ import path from 'node:path'; import { Worker, isMainThread, parentPort, workerD
 import { loadTown } from '../load.mjs'; import { live } from '../run.mjs'; import { STYLES } from '../play/franks.mjs'; import { worth } from '../rules/purse.js';
 const DAY = 1440, self = fileURLToPath(import.meta.url), NEED = /^(work|keep the|eat|sleep|wait|the count|let the)/, KEPT = /custody|inside|cell/, LAID = /laid up/, BED = /asleep|sleeps/, WHEEL = /on the rank|on the radio|the rider|works|wheel|drives/;
 // a choice that weighs: something ends with it, or somebody stands or falls by it
-const HEAVY = new Set(['card', 'either', 'bigway', 'bignight', 'bigseen', 'bigwarns', 'weekown', 'interview', 'bench', 'arrest', 'table', 'visit', 'detective', 'witness', 'foe', 'foelure', 'foeblow', 'foeface', 'foeword', 'pressure', 'sunday', 'book', 'favour', 'sign', 'turn', 'silence', 'speaksfor']);
+const HEAVY = new Set(['card', 'either', 'bigway', 'bignight', 'bigseen', 'bigwarns', 'weekown', 'interview', 'bench', 'arrest', 'table', 'visit', 'detective', 'witness', 'foe', 'foelure', 'foebait', 'foeblow', 'foeface', 'foeword', 'pressure', 'sunday', 'book', 'favour', 'sign', 'turn', 'silence', 'speaksfor']);
 export function weigh(W, D) {
   const me = D.roles.me, by = new Map(), days = Array.from({ length: 49 }, () => ({ asked: 0, starts: 0, need: 0, heavy: 0, fresh: 0, worn: 0, ends: 0, kept: 0, alone: 0, wheel: 0, people: new Set(), forms: new Set() })), last = {}, had = {}, day = (m) => days[Math.floor(m / DAY)];
   for (const e of W.log) for (const b of e.b ?? []) if (b.startsWith('choice:') && !by.has(b)) by.set(b, e);

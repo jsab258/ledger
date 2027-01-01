@@ -6,7 +6,7 @@
 import { DAY, dayOf, minOf, wday } from './time.js';
 import { metres } from './map.js';
 import { note, use, chance, plan } from './record.js';
-import { where, alive, keep, asleep, free, send, hold as holdUp } from './people.js';
+import { where, alive, forGood, keep, asleep, free, send, hold as holdUp } from './people.js';
 import { worth } from './purse.js';
 import { like, kin } from './bonds.js';
 import * as M from './memory.js';
@@ -64,7 +64,7 @@ export const RUN = {
     plan(W, W.now + 30, 'near.tick', { key: 'tick' }); const N = W.near, C = D.near, n = C.n; if (N.lost) return; if (!N.p) { picks(W, D); return; }
     // whoever cannot come in the first days was not the one: somebody else does
     if (N.step === 'first' && !N.e && N.scene !== 'visit' && (where(W, D, N.p).kept || W.now > N.next + n.late * DAY)) { const t = N.scene && W.threads.minor[N.scene]; if (t) Th.goes(W, D, t, 'end:nobody came'); Object.assign(N, { not: [...N.not, N.p], p: null, scene: null, next: W.now }); use(W, 'near.another'); picks(W, D); return; }
-    const p = N.p; if (!alive(W, p)) { loses(W, D, {}, W.log.findLast((e) => e.to === p && e.v >= 2)?.id ?? N.e, 'killed'); return; } if (N.scene) { if (N.scene === 'visit' || W.threads.minor[N.scene]) return; N.scene = null; } if (where(W, D, p).kept) return;
+    const p = N.p; if (W.weeks && !alive(W, p) && !forGood(W, p)) return; /* away for a few days is not dead */ if (!alive(W, p)) { loses(W, D, {}, W.log.findLast((e) => e.to === p && e.v >= 2)?.id ?? N.e, 'killed'); return; } if (N.scene) { if (N.scene === 'visit' || W.threads.minor[N.scene]) return; N.scene = null; } if (where(W, D, p).kept) return;
     // what does not touch the line is not held against him for long
     if (W.regard[p] < n.floor && N.e) { like(W, p, 0.03, N.e, true); }
     if (N.due.length) { const go = N.due.find((q) => q.goes), d = (go ?? N.due.findLast((q) => W.mayRaise?.(W, D, p, q.d) !== false) ?? N.due.at(-1)).d, x = W.deeds[d], mute = W.mayRaise?.(W, D, p, d) === false; N.due = []; comes(W, D, { r: rowOf(D, go ? 'near.leaves' : 'near.face'), c: { p, q: null, deed: d } }, { ...(x.on === p ? { own: true } : {}), ...(mute ? { mute: true } : {}) }); return; }

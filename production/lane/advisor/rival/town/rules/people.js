@@ -65,6 +65,8 @@ export function onward(W, D, p, place, at, stay, why, latest = 30) {
 }
 // an errand that has him there already is made longer; one that came to nothing is taken back, and only that one
 export function stretch(W, p, place, m, until) { for (const e of W.errands[p] ?? []) if (e.at === place && e.from <= m && e.to > m) { if (e.to >= until) return true; if (!clear(W, p, e.to + 1, until)) return false; e.to = until; use(W, 'people.longer'); return true; } return false; }
+// what somebody is at is cut short, because something else weighs more: the last evening
+export const cuts = (W, p, m) => { for (const e of W.errands[p] ?? []) if (e.from <= m && e.to > m) e.to = m; use(W, 'people.cuts'); };
 export const withdraw = (W, p, place, arr) => { W.errands[p] = (W.errands[p] ?? []).filter((e) => !(e.at === place && e.from === arr)); };
 const put = (W, p, e) => { (W.errands[p] ??= []).push(e); W.errands[p].sort((a, b) => a.leave - b.leave || a.to - b.to); };
 
