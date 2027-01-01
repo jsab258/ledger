@@ -65,3 +65,4 @@ What was changed, all before the last hour:
 - They hear a shot even in the motor ("That shot was him, Col! Mind yourself!") and come as one comes to a man who shoots. The police cannot be there sooner than 34 seconds after the two are in the yard.
 - Nobody stands up under a plank. A wall closes the end of the quay. The sound wakes with the next scene. The cylinder is put right however it is shut. What a man cannot see, he does not know. Terry counts when he is there. Len has had enough after 35 to 50 seconds, and goes.
 - The critic's tricks stay in `play/stroll.mjs` and are counted with the others (`play/cheap.mjs`).
+- Counting them again brought one more fault to light: if Frank fired just as the two got out of their motor, in a later fight, both men stayed blind for the whole fight (16 of 16 won). Whoever does anything but get out of the motor can see now (0 of 16).

@@ -40,7 +40,7 @@ export class Gunman extends Man {
   will() { return this.resolve() - this.fear * W_.fear; }
   /** he wants no more of it: he runs, or he is seeing to his friend */
   get leaving() { return this.fleeing || this.gang.truceBy === this && !this.gang.broken && ['beg', 'help'].includes(this.act.k); }
-  now(k, o = {}) { this.act = { k, t: 0, ...o }; if (k !== 'peek' && k !== 'holdup' && k !== 'stand' && k !== 'suppress' && k !== 'chase' && k !== 'grab' && k !== 'cover_') this.want.aim = null; this.loading = false; }
+  now(k, o = {}) { this.act = { k, t: 0, ...o }; if (k !== 'alight') this.blind = false; if (k !== 'peek' && k !== 'holdup' && k !== 'stand' && k !== 'suppress' && k !== 'chase' && k !== 'grab' && k !== 'cover_') this.want.aim = null; this.loading = false; }
   call(key, p, o) { const g = this.g, F = g.frank; if (!this.mateUp && key in ALONE && this.gang.phase === 'fight') { key = ALONE[key]; if (!key) return false; if (key === 'coming' && g.t - (this.comingT ?? -99) < 12) return false; if (key === 'coming') this.comingT = g.t; } if (this.gone || this.down && key !== 'fell' || (F.out || F.yielded) && !AFTER.has(key) || this.yielded && !HANDSUP.test(key) || this.leaving && FIGHTS.test(key) || TRUE[key] && !TRUE[key](this, this.gang, F, g)) return false; return g.say(this, key, p, o); }
 
   // ============================================================================================================= what reaches him

@@ -69,6 +69,8 @@ A man in this is a few numbers: `nerve` (0 to 1), a gun and its rounds, a friend
 | Who runs at them is an easy mark | Running always lost | A man with a gun who runs straight at them frightens them |
 | They know Frank has a gun as soon as he has it in his hand | "He's got a gun!" about a gun behind a brick wall | They know it when they can see the gun, or the hand, or it is raised. Whoever ducks so that nobody sees his hands is asked once to show them; then they take no chances |
 | Whoever has no gun up is shot all the same | A man who stood still with empty hands was shot | Nobody fires at empty hands that keep still. One walks up to him and takes hold of him |
+| Slow counts as still | Whoever strolled off at half a walk got away 95 times in 100, between two drawn guns | Who has moved 0.7 m after "Stand still, Frank!" is run after and taken hold of |
+| A shot before they are there is nobody's business | One shot into the sky at once, then wait for the police: won every time | They hear it in the motor, say so, and come with their guns up. The police's clock starts when they are in the yard |
 | Any cover will do | A man safe in the street ran in through the gate across Frank's gun, and waiting behind the low wall won 95 in 100 | The wall beside the gate is cover for whoever is still outside. He comes in when his friend is firing, or after 12 seconds |
 | A shot heard is placed a few steps wrong | They took a shot in the yard for one in the street, and ran after nobody | A few steps wrong, but never on the wrong side of a wall |
 | They tell each other where he is | Frank ran and could not know what they knew | They call out where he is running to, before he is there. A man on his own has nobody to call to: he talks to Frank |
@@ -78,6 +80,7 @@ A man in this is a few numbers: `nerve` (0 to 1), a gun and its rounds, a friend
 | It always begins alike | Eleven seconds, the same each time | From the second fight on, half the time their motor stands there already and they are 2.2 seconds sooner |
 | The sentences stand in a list that changes | "Go" lay on another key each time | Each sentence keeps its number |
 | The way out is a point in the street | A street that stopped at nothing | The whole breadth of the street |
+| A man at gunpoint waits for ever | He did, for five minutes | After 35 to 50 seconds without a word he goes, running or slowly, by his nerve |
 | The law comes after minutes | Nobody ever met it | Bells after 34 to 50 seconds, in two steps: far, then near. Then everybody goes |
 
 Added, because play asked for it: a man who is covered before his own gun is up stands still ("held") and goes for it only when Frank looks away; men turn round at steps behind them; they stay out of a known sawn-off's reach; one asks to help the other off, and that truce holds; men who run get into their motor; whoever walks away is called back once.
