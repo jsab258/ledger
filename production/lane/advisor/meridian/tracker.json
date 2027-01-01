@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2027-01-01T09:39+01:00",
+ "updated": "2027-01-01T10:23+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -487,7 +487,7 @@
    "fit": "Before anybody works on the walk again.",
    "q": "move",
    "start": "2026-12-31T21:58",
-   "news": "The films exist since Friday 05:00 and are made once more at 11:00 without two signs in the background. Astra sees them first, you get them in the evening without names.",
+   "news": "The films exist. They go through the new check first, so you get them on Friday evening at the earliest, perhaps on Saturday.",
    "at": "2026-12-31T21:58"
   },
   {
@@ -592,9 +592,10 @@
    "steps": [],
    "name": "Same picture, faster: the first try",
    "what": "Your principle: quality first, then a run that does nothing but make it fast. The quay in rain with twenty people, from 45 to 51 pictures a second to 60, and nobody may see a difference.",
-   "wait": "through Friday night",
-   "start": "2027-01-01T23:00",
-   "q": "speed"
+   "wait": "Thursday 7 January, 23:00",
+   "start": "2027-01-07T23:00",
+   "q": "speed",
+   "news": "Moved by a week: this week's allowance goes into the joining and the new check."
   },
   {
    "where": "pc",
@@ -814,13 +815,26 @@
    "where": "pc",
    "state": "waiting",
    "steps": [],
+   "name": "An eye that finds what you find",
+   "what": "Checks a movement by the numbers of every joint and by large pictures of one hand, one foot at a time. Before it is used it must find twenty hidden faults and your four without being told.",
+   "wait": "Friday, 10:30",
+   "fit": "Nothing that moves comes to you before it has been through this.",
+   "q": "move",
+   "start": "2027-01-01T10:30",
+   "news": "Your word of Friday 10:19. A first try showed all four of your places, but it knew where to look."
+  },
+  {
+   "where": "pc",
+   "state": "paused",
+   "steps": [],
    "name": "Twenty everyday movements",
    "what": "The first twenty for the evening, made with lists of touches on the game's own dressed people: smoking at the rail, handing something over, carrying a box, tea, the newspaper, sweeping, two who talk, a door, a car.",
    "fit": "Makes the street live. First three are shown to you, then the rest.",
    "q": "move",
    "start": "2026-12-29T23:05",
-   "wait": "your numbers until Friday evening: which of the sixteen are not right",
-   "news": "The envelope goes into Sunday as it is. The film of the other sixteen came to you on Thursday at 15:45, numbered: you say which are not right."
+   "wait": "the new check, then the mending from Tuesday 5 January",
+   "news": "Withdrawn on Friday: you found four faults in the first two films. Not in the joining of Saturday. First a better way of checking, then the mending.",
+   "at": "2026-12-30T14:53"
   },
   {
    "where": "pc",
@@ -2296,7 +2310,7 @@
   {
    "piece": "Everyday movements",
    "made": "Thu 31 December",
-   "into": "Sun 3 January, those you approve; the envelope as it is, mended for good from Tue 5 January",
+   "into": "smoking and the crate Sun 3 January, as you approved them; the sixteen after the new check and the mending, from Tue 5 January",
    "week": 0
   },
   {
@@ -2307,8 +2321,8 @@
   },
   {
    "piece": "The first speed run",
-   "made": "night to Sat 2 January",
-   "into": "Sun 3 January",
+   "made": "night to Fri 8 January",
+   "into": "week of 4 January, late",
    "week": 0
   },
   {

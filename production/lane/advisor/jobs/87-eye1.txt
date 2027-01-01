@@ -1,0 +1,17 @@
+model: claude-opus-5-6
+effort: max
+not before: 2027-01-01 10:30
+
+/goal An eye for movement that finds what the owner finds, before he does. Met only when (1) LOOK.md is a way in two steps which a fresh Opus follows alone: first numbers from the data of the movement (every joint of every person in every picture is known, nobody has to guess it from a film), then large pictures of ONE part at a time, each hand, each foot, each face, each place where two things touch, from three sides, six to ten pictures a second, drawn straight from that data without the game; (2) the limits come from recordings of real people, never from faults known before; (3) THE TEST: a helper hides 20 faults of ten kinds, small to middling, in copies of real recordings and tells nobody; the four places the owner found today stand in there too, unnamed; a fresh helper who knows nothing finds at least 18 of the 20 and all four of his; (4) ten pieces of real recordings, untouched, come out clean in at least nine; (5) then it goes over all nineteen movements of ..\touch1 and the three of this morning's question (thumb, feet, hands that do not move) first: FAULTS.md, movement by movement, each with second, part, number, picture, and how plainly a player would see it; (6) CAUSES.md: which few causes make most of them (the same hand pose and the same rule for feet were used everywhere), what mending each would cost, in what order; (7) the four walks in ..\walk2\films and their data go through it, WALK.md. Or at Friday 1 January, 23:30, or at PRICE: 1 point: then the best, and say what it still does not see. Test before list, list before walks. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, end. Nobody answers; you decide.
+
+WHY. The owner, 1 January, 10:19, after two of sixteen films: "found 4 issues immediately. this is sloppy work and not ready for me to review. need to find a better way to analyze these videos. maybe even astra isnt reliable but maybe you can find a better way for opus to do it". Astra had called both "ok". touch1's own checker found nothing in any of them: it knew only five old faults.
+
+START. Read block "eye1" in ..\SOLVED.md and ..\HOUSE-RULES.md first, then ..\shared\eye (three small programs of the advisor and two sheets: in ten minutes they showed all four places, but he knew where to look). Take ..\touch1\tools and data as a copy; touch1 and walk2 stay as they are.
+
+THE WAY. One part at a time, never the whole person: a whole film is where everybody, Astra too, sees "ok". For each part a list of questions with yes or no and a second ("does the thumb come out of the hand where a thumb comes out?"). Hold every sheet beside the same part of a real person in the same act. What no number catches goes onto the list of questions; what no question catches becomes a number. Two fresh eyes for the list, one part each, never the whole.
+
+THIS PC. Processor only, six threads, four while another job measures. No card, no window. 2 GB at most.
+
+HOUSE. Two helpers at a time at most. You mend nothing. Nothing paid, no accounts, no installs beyond python packages in your own folder. Stop only your own programs, by number; delete only what you made, never through a link. Never open a folder named keys. Push nothing.
+
+END. REPORT.md, twelve lines, worst first: what it finds, what it misses.
