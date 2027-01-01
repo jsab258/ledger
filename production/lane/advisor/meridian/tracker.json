@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2027-01-01T12:54+01:00",
+ "updated": "2027-01-01T14:16+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -564,16 +564,15 @@
   },
   {
    "where": "cloud",
-   "state": "running",
+   "state": "done",
    "steps": [],
    "name": "Guns, from A to Z",
    "what": "Range, menace, a fight with cover, one shot in the street. New: the echo of a shot is worked out from the walls around it.",
-   "wait": "this afternoon, or earlier if you pause it",
    "fit": "In a yard of their own, like the hiding yard, so that the PC works for the evening you play on Sunday.",
    "q": "game",
    "start": "2026-12-31T11:04",
-   "news": "The yard plays since Friday 10:54 and the fights tell a story. Not ready for you: while aiming Frank vanishes and a hand floats in the picture, and one trick nearly always works.",
-   "at": "2027-01-01T11:15"
+   "news": "Second round finished on Friday at 14:06. Frank is whole while he aims, hands and feet are new, the nearly certain trick wins less. Patience behind a wall still wins too often. Ready for you to try: https://claude.ai/artifact/9zDhBzb26d9ApPi2ZSTh4J",
+   "at": "2027-01-01T14:06"
   },
   {
    "where": "later",
