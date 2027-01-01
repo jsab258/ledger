@@ -68,7 +68,7 @@ function shape(b, o = {}) {
   return L;
 }
 
-function coneDist(p, x, y, z) {                       // rounded cone, flattened in its joint's frame
+export function coneDist(p, x, y, z) {                       // rounded cone, flattened in its joint's frame
   const { a, b, ra, rb, fx, fz } = p; const ix = 1 / fx, iz = 1 / fz; x *= ix; z *= iz;
   const ax = a[0] * ix, ay = a[1], az = a[2] * iz, bx = b[0] * ix - ax, by = b[1] - ay, bz = b[2] * iz - az, px = x - ax, py = y - ay, pz = z - az;
   const l2 = bx * bx + by * by + bz * bz, rr = ra - rb, a2 = l2 - rr * rr, il = 1 / Math.max(l2, 1e-9), yy = px * bx + py * by + pz * bz, zz = yy - l2;

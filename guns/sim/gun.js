@@ -6,6 +6,8 @@ export class Gun {
   get live() { let n = 0; for (const c of this.ch) if (c === 'live') n++; return n; }
   get spent() { let n = 0; for (const c of this.ch) if (c === 'spent') n++; return n; }
   get busy() { return !!this.act || this.open; }
+  /** which hole the next round goes into, counted from the one on top */
+  get hole() { const i = this.ch.indexOf('empty'); return i < 0 ? 0 : i + (this.kind === 'sawnoff' ? 0 : this.top); }
   /** the hammer falls: 'bang' or 'click'. The cylinder turns either way; the other barrel is next */
   pull() { const c = this.ch[this.top], bang = c === 'live'; if (bang) { this.ch[this.top] = 'spent'; this.shots++; } this.top = (this.top + 1) % this.ch.length; this.cool = bang ? this.g.between : 0.32; return bang ? 'bang' : 'click'; }
   /** one press on the loading button. Opens it, puts one round in, or says why not */

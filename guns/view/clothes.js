@@ -2,7 +2,7 @@
 // Everything is worked out from the joints: no picture, no model file. After yard/view/clothes.js, made for more than two men.
 import * as THREE from 'three';
 import { J, NJ } from '../../src/body.js';
-import { makeSkin, handSticks } from '../../src/figure.js';
+import { makeSkin } from '../../src/figure.js'; import { Hands3 } from './handmesh.js';
 import { stick } from '../../src/scene.js';
 import { rot } from '../../src/walker.js';
 import { Heap, tint } from '../../yard/view/heap.js';
@@ -42,7 +42,7 @@ export class Man {
         // folds: long and shallow round the sleeve, a few at the bend of the elbow, none that look like rings
         const el = FORE.has(j) ? ss(-0.10, -0.01, v) : ARM.has(j) ? ss(-b.uarm + 0.10, -b.uarm + 0.01, v) : 0, fold = wr ? 0.0030 * el * Math.sin(v * 130 + 3.0 * Math.sin(u * 34) + w * 60) + 0.0014 * Math.sin(v * 46 + 5 * Math.sin(u * 22 + w * 18)) : 0.0026 * Math.sin(y * 44 + 3 * Math.sin(x * 17)) * (j === J.spine || j === J.loin ? 1.4 : 0.6); out += fold;
         if (K.yoke && (j === J.clavL || j === J.clavR || j === J.chest && v > 0.045 || ARM.has(j) && v > -0.085)) c = T.coat2; if (K.band && (j === J.pelvis && v > -0.02 && v < 0.05 || FORE.has(j) && v < -b.farm + 0.045)) { c = T.coat2; out += 0.004; } else if (K.band && j === J.spine && v < 0.06) out += 0.010; if (K.belt && j === J.spine && v > -0.02 && v < 0.03) { c = [0.02, 0.02, 0.022]; out += 0.006; } if (K.zip && w > 0.05 && Math.abs(u) < 0.010 && TRUNK.has(j)) c = T.zip; if (!K.zip && w > 0.04 && TRUNK.has(j) && j === J.chest && v > 0.05 - Math.abs(u) * -1.4 && Math.abs(u) < 0.045) c = T.shirt;
-        if (FORE.has(j) && v < -b.farm + 0.008) { c = T.hand; out = 0; } if (j === J.pelvis && v < -0.015) { c = T.legs; out = 0.004; }
+        if (FORE.has(j)) out = mix(-0.003, out, ss(-b.farm + 0.030, -b.farm + 0.060, v)); if (FORE.has(j) && v < -b.farm + 0.008) { c = T.hand; out = -0.004; } if (j === J.pelvis && v < -0.015) { c = T.legs; out = 0.004; }
       }
       else if (THIGH.has(j) || SHIN.has(j)) { c = T.legs; const skirt = K.hat === 'long' || K.hat === 'scarf'; out = skirt && SHIN.has(j) ? 0.001 : 0.007 + 0.004 * Math.sin(v * 58 + 2.4 * Math.sin(u * 30)) * (SHIN.has(j) ? ss(-b.shin * 0.55, -b.shin, v) + ss(-0.12, 0, v) * 0.7 : ss(-b.thigh * 0.7, -b.thigh, v)); if (SHIN.has(j) && v < -b.shin + 0.10 && !skirt) out += 0.013; if (SHIN.has(j) && v < -b.shin + 0.012) c = T.shoe; }
       else if (FOOT.has(j)) { c = y < 0.022 ? T.sole : T.shoe; out = y < 0.022 ? 0.003 : 0.002; }
@@ -53,10 +53,8 @@ export class Man {
     this.root = new THREE.Group(); this.bones = []; const inv = []; for (let j = 0; j < NJ; j++) { const o = new THREE.Bone(); this.root.add(o); this.bones.push(o); inv.push(new THREE.Matrix4().compose(V3(S.bind.P, j), Q4(S.bind.Q, j), ONE).invert()); } const mat = this.mat = cloth(0.8, 0.78), skel = this.skel = new THREE.Skeleton(this.bones, inv);
     const hang = (geo, m = mat) => { const o = new THREE.SkinnedMesh(geo, m); o.boundingSphere = this.ball ||= new THREE.Sphere(new THREE.Vector3(), 1.35); o.castShadow = o.receiveShadow = true; o.bindMode = 'detached'; o.bind(skel, new THREE.Matrix4()); o.userData.keep = o.userData.body = true; this.root.add(o); return o; }; this.mesh = hang(g); this.skirt = hang(this.hem(K, S, T, H));
     const at = (j, heap) => { for (const o of heap.meshes(n => ({ skin: mat, cloth: mat, iron: METAL, dark: EYE }[n] || mat))) { o.userData.keep = o.userData.body = true; if (o.name !== 'cloth') o.castShadow = false; if (o.name === 'dark') this.eyes = o; this.bones[j].add(o); } };
-    { const Hh = new Heap(); (HATS[K.hat] || (() => { }))(Hh, hs, K); face(Hh, hs, K); at(J.head, Hh); } { const C = new Heap(), R = K.hem > 0.15 ? [[0.072, 0.095], [0.092, 0.10], [0.088, 0.155], [0.078, 0.172], [0.070, 0.165]] : [[0.074, 0.098], [0.088, 0.104], [0.084, 0.138], [0.076, 0.146], [0.069, 0.140]]; C.turned('cloth', 0, b.off[3 * J.neck + 1] - 0.152, b.off[3 * J.neck + 2] + 0.002, R.map(q => [q[0] * H, q[1]]), { c: K.collar, n: 20 }); if (K.badge) C.box('iron', 0.072, 0.092, 0.045, 0.070, 0.118, 0.126, { c: 0xcfd2d6 }); at(J.chest, C); }
-    { // both hands in one piece: every finger hangs on its own bone all the same
-      const pos = [], nor = [], col = [], si = [], sw = [], idx = [], p = new THREE.Vector3(), q = new THREE.Vector3(); for (const [s, jh] of [[1, J.handL], [-1, J.handR]]) for (const k of handSticks(b, s)) { const j = jh + k.j, geo = stick(k), A = geo.attributes, o = pos.length / 3, M = new THREE.Matrix4().compose(V3(S.bind.P, j), Q4(S.bind.Q, j), ONE), R = new THREE.Matrix3().getNormalMatrix(M); for (let i = 0; i < A.position.count; i++) { p.fromBufferAttribute(A.position, i).applyMatrix4(M); q.fromBufferAttribute(A.normal, i).applyMatrix3(R).normalize(); pos.push(p.x, p.y, p.z); nor.push(q.x, q.y, q.z); col.push(...T.hand); si.push(j, 0, 0, 0); sw.push(1, 0, 0, 0); } const n = geo.index ? geo.index.count : A.position.count; for (let i = 0; i < n; i++) idx.push(o + (geo.index ? geo.index.getX(i) : i)); geo.dispose(); }
-      const h = new THREE.BufferGeometry(); h.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); h.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); h.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); h.setAttribute('stay', new THREE.Float32BufferAttribute(new Float32Array(pos.length / 3).fill(1), 1)); h.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4)); h.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4)); h.setIndex(idx); this.hands = hang(h); }
+    { const Hh = new Heap(); (HATS[K.hat] || (() => { }))(Hh, hs, K); face(Hh, hs, K); at(J.head, Hh); } { const C = new Heap(), R = K.hem > 0.15 ? [[0.072, 0.095], [0.092, 0.10], [0.088, 0.155], [0.078, 0.172], [0.070, 0.165]] : [[0.074, 0.098], [0.088, 0.104], [0.084, 0.138], [0.076, 0.146], [0.069, 0.140]]; C.turned('cloth', 0, b.off[3 * J.neck + 1] - 0.152, b.off[3 * J.neck + 2] + 0.002, R.map(q => [q[0] * H, q[1]]), { c: K.collar, n: 20 }); for (const j of [J.foreL, J.foreR]) { const U = new Heap(), y = -b.farm; U.turned('cloth', 0, 0, 0.001, [[0.0300, y - 0.002], [0.0385, y - 0.001], [0.0408, y + 0.006], [0.0415, y + 0.024], [0.0412, y + 0.040], [0.0370, y + 0.046]].map(q => [q[0] * H, q[1]]), { c: K.band || K.hem > 0.15 ? K.coat2 : K.coat, n: 18 }); at(j, U); } if (K.badge) C.box('iron', 0.072, 0.092, 0.045, 0.070, 0.118, 0.126, { c: 0xcfd2d6 }); at(J.chest, C); }
+    this.paws = new Hands3(b, T.hand, mat); this.paws.mesh.boundingSphere = this.ball; this.root.add(this.paws.root);
   }
   /** the lower edge of the coat: hangs from the hips and goes a part of the way with each thigh */
   hem(K, S, T, H) {
@@ -65,9 +63,9 @@ export class Man {
   }
   /** thins out what stands right before the eye */
   near(k) { this.mat.userData.U.near.value = k; if (this.eyes) this.eyes.visible = k < 0.3; }
-  show(m) { const { P, Q } = m; this.ball.center.set(P[0], P[1] - 0.05, P[2]); for (let j = 0; j < NJ; j++) { const b = this.bones[j]; b.position.set(P[3 * j], P[3 * j + 1], P[3 * j + 2]); b.quaternion.set(Q[4 * j], Q[4 * j + 1], Q[4 * j + 2], Q[4 * j + 3]); } this.root.updateMatrixWorld(true); this.skel.update(); }
+  show(m) { const { P, Q } = m; this.ball.center.set(P[0], P[1] - 0.05, P[2]); for (let j = 0; j < NJ; j++) { const b = this.bones[j]; b.position.set(P[3 * j], P[3 * j + 1], P[3 * j + 2]); b.quaternion.set(Q[4 * j], Q[4 * j + 1], Q[4 * j + 2], Q[4 * j + 3]); } this.root.updateMatrixWorld(true); this.skel.update(); this.paws.set(P, Q, m.grips || REST, m.t || 0); }
 }
-const ONE = new THREE.Vector3(1, 1, 1), V3 = (P, j) => new THREE.Vector3(P[3 * j], P[3 * j + 1], P[3 * j + 2]), Q4 = (Q, j) => new THREE.Quaternion(Q[4 * j], Q[4 * j + 1], Q[4 * j + 2], Q[4 * j + 3]);
+const REST = ['rest', 'rest'], ONE = new THREE.Vector3(1, 1, 1), V3 = (P, j) => new THREE.Vector3(P[3 * j], P[3 * j + 1], P[3 * j + 2]), Q4 = (Q, j) => new THREE.Quaternion(Q[4 * j], Q[4 * j + 1], Q[4 * j + 2], Q[4 * j + 3]);
 const dome = (H, s, c, R, z = 0.012) => H.turned('cloth', 0, 0, z * s, R.map(q => [q[0] * s, q[1] * s]), { c, n: 26 });
 const HATS = {
   knit(H, s, K) { dome(H, s, 0x3a4049, [[0.088, 0.088], [0.101, 0.090], [0.106, 0.105], [0.103, 0.128], [0.096, 0.134]]); dome(H, s, K.hatC, [[0.097, 0.128], [0.096, 0.150], [0.082, 0.178], [0.055, 0.196], [0.022, 0.204], [0, 0.205]]); },

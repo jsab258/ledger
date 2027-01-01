@@ -12,6 +12,7 @@ import { bagMesh } from './bag.js';
 import { Motor, Doors } from './motors.js';
 import { hung } from './dress.js';
 import { VOICE } from '../sim/lines.js';
+import { ROUND } from '../body/person.js';
 import { J } from '../../src/body.js';
 
 /** a wall behind him can be left out when its face looks the way he looks, near enough: then nothing in the picture is missing */
@@ -33,7 +34,7 @@ export class Show {
   }
   /** the round between his fingers while he loads */
   pinch(w) {
-    const f = this.figs.get(w), b = w.body, on = b.pinch && w.gun && w.G?.busy, big = w.gun === 'sawnoff'; let m = f?.round; if (!on) { if (m) m.visible = false; return; } if (!m) { m = f.round = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 1, 10), new THREE.MeshStandardMaterial({ roughness: 0.35, metalness: 0.7 })); this.sc.add(m); } m.visible = true; m.material.color.set(big ? 0x9a3426 : 0xc79a48); const h = big ? 0.021 : 0.0115; m.scale.set(h, big ? 0.065 : 0.036, h); const Q = b.Q, i = 4 * J.handL, q = (this.q0 ||= new THREE.Quaternion()).set(Q[i], Q[i + 1], Q[i + 2], Q[i + 3]), P = b.P, k = 3 * J.handL, v = (this.v0 ||= new THREE.Vector3()).set(-0.012, -0.118, 0.045).applyQuaternion(q); m.position.set(P[k] + v.x, P[k + 1] + v.y, P[k + 2] + v.z); m.quaternion.copy(q).multiply(this.q1 ||= new THREE.Quaternion().setFromEuler(new THREE.Euler(0.5, 0, 0.5)));
+    const f = this.figs.get(w), b = w.body, on = b.pinch && w.gun && w.G?.busy, big = w.gun === 'sawnoff'; let m = f?.round; if (!on) { if (m) m.visible = false; return; } if (!m) { m = f.round = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 1, 10), new THREE.MeshStandardMaterial({ roughness: 0.35, metalness: 0.7 })); this.sc.add(m); } m.visible = true; m.material.color.set(big ? 0x9a3426 : 0xc79a48); const h = big ? 0.021 : 0.0115; m.scale.set(h, big ? 0.065 : 0.036, h); const A = (big ? ROUND.shell : ROUND.pinch), Q = b.Q, i = 4 * J.handL, q = (this.q0 ||= new THREE.Quaternion()).set(Q[i], Q[i + 1], Q[i + 2], Q[i + 3]), P = b.P, k = 3 * J.handL, v = (this.v0 ||= new THREE.Vector3()).set(A.p[0] - 0.006 * A.c, A.p[1] - 0.006 * A.s, A.p[2]).multiplyScalar(b.b.height / 1.8).applyQuaternion(q); m.position.set(P[k] + v.x, P[k + 1] + v.y, P[k + 2] + v.z); m.quaternion.copy(q).multiply(this.q1 ||= new THREE.Quaternion()).multiply((this.q2 ||= new THREE.Quaternion()).setFromUnitVectors(this.v2 ||= new THREE.Vector3(0, 1, 0), (this.v3 ||= new THREE.Vector3()).set(-A.c, -A.s, 0)));
   }
   /** guns that lie about */
   lying() { const L = this.im ||= new Map(), I = this.game.items; for (const [i, m] of L) if (!I.includes(i)) { this.sc.remove(m.root); L.delete(i); } for (const i of I) { let m = L.get(i); if (i.kind === 'bag') { if (!m) { m = { root: bagMesh() }; this.sc.add(m.root); L.set(i, m); } m.root.visible = true; m.root.position.set(i.x, i.y + 0.33, i.z); m.root.rotation.set(0, i.a, 0); continue; } if (!m) { m = new GunMesh(i.kind); this.sc.add(m.root); L.set(i, m); } const c = Math.cos(i.a), s = Math.sin(i.a), k = i.tip || 0; m.root.visible = true; m.set({ k: i.kind, x: i.x, y: i.y + 0.02, z: i.z, d: [s, 0.02, c], u: [c * k, 1 - k * 0.97, -s * k], open: 0 }, i.gun, 1 / 60, 9, 0); } }
