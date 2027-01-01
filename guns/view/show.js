@@ -102,7 +102,10 @@ export class Show {
   door(dt) { let d = this.leaf; if (!d) { d = this.leaf = new THREE.Group(); const m = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.08, 1.18), new THREE.MeshStandardMaterial({ color: 0x3e5a4c, roughness: 0.6, metalness: 0.3 })); m.position.set(0, 1.04, -0.59); m.castShadow = m.receiveShadow = true; d.add(m); d.position.set(45.31, 0, 2.09); } if (d.parent !== this.sc) this.sc.add(d); const on = this.game.place.door.gone; this.dk = ease(this.dk ?? (on ? 1 : 0), on ? 1 : 0, dt, 7); d.rotation.y = 1.85 * this.dk; }
   frame(dt) { if (!this.game) return; this.t += dt; this.door(dt); this.gates(); this.people(dt); this.lying(); this.motors(dt); this.doors.set(dt); for (const p of this.pm) p.set(); this.camera(dt); this.yard?.tick(dt, this); this.plain?.userData.tick(); this.fx?.step(dt, this); }
   draw() { this.R.render(this.sc, this.cam); }
-  ready() { return this.R.compileAsync(this.sc, this.cam); }
+  /** all shaders before the first picture: first as the men wear them, then once more with the four planes of things() (three.js takes their number from what was drawn last) */
+  async ready() {
+    this.things(false); await this.R.compileAsync(this.sc, this.cam); const s = new THREE.Scene(), m = new THREE.Mesh(new THREE.PlaneGeometry(0.01, 0.01), new THREE.MeshBasicMaterial({ clippingPlanes: this.planes, clipIntersection: true })); m.frustumCulled = false; s.add(m); this.R.render(s, this.cam); await this.R.compileAsync(this.sc, this.cam); m.geometry.dispose(); m.material.dispose();
+  }
   softer(on) { this.soft = on; if (this.fx) this.fx.soft = on ? 0.35 : 1; }
   /** where a point of the yard lies on the picture: x, y from 0 to 1, and whether it is behind the eye */
   project(x, y, z) { const v = this.pv ||= new THREE.Vector3(); this.cam.updateMatrixWorld(); v.set(x, y, z).applyMatrix4(this.cam.matrixWorldInverse); const back = v.z > -0.05; v.applyMatrix4(this.cam.projectionMatrix); return [(v.x + 1) / 2, (1 - v.y) / 2, back]; }

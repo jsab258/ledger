@@ -144,7 +144,7 @@ export class Person {
     { const ax = wx - P[AR], ay = wy - P[AR + 1], az = wz - P[AR + 2], e = Math.hypot(ax, ay, az) || 1, q = clamp(e - (b.uarm + b.farm) * (m.gun === 'sawnoff' ? 0.90 : 0.994), m.gun === 'sawnoff' ? 0 : -0.05, 0.075) * A / e; P[AR] += ax * q; P[AR + 1] += ay * q; P[AR + 2] += az * q; }
     arm(b, P, Q, 1, wx, wy, wz, A, ...this.out(1, [wx, wy, wz], l, 0.216 + 0.95 * near, m.ledge)); this.hand(1, 1, d.map((v, i) => v * s.c - u[i] * s.s), l, A);
     const t2 = m.gun === 'sawnoff' ? 0 : m.braced || 0; if (t2 > 0.02 && !(m.hurtArm === 'armL')) { const o = s.over, off = [P[HR] - wx, P[HR + 1] - wy, P[HR + 2] - wz], [x, y, z] = g.map((v, i) => v + d[i] * o.d + l[i] * o.l + u[i] * o.u + off[i]);          // on the other hand, wherever that one is: in a quick turn it lags behind the sights
-      this.stretch(x, y, z, 0.10 * A * t2, 0.985); arm(b, P, Q, 0, x, y, z, A * t2, ...this.out(0, [x, y, z], l, 0.464 + 0.75 * near, m.ledge)); this.hand(0, 0.85, d.map((v, i) => v * o.c - u[i] * o.s - l[i] * o.in), l.map((v, i) => v + d[i] * o.in), A * t2); }
+      this.stretch(x, y, z, 0.10 * A * t2, 0.985); arm(b, P, Q, 0, x, y, z, A * t2, ...this.out(0, [x, y, z], l, 0.464 - 0.25 * near, m.ledge)); this.hand(0, 0.85, d.map((v, i) => v * o.c - u[i] * o.s - l[i] * o.in), l.map((v, i) => v + d[i] * o.in), A * t2); }
   }
   /** where the gun is and where it points, as drawn: out of the hand, or out of the sights when it is up */
   gunPose(m, A, dt) {

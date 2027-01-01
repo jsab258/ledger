@@ -1,6 +1,6 @@
 // breaker.mjs - a program in the place of a critic: it makes up ways to play at random (where to wait, how low, which gun, hidden or shown, how near they may come, a word first or not, stay, move on or leave)
 // and plays each until it has lost too often. Whatever is left standing after 30 fights would be a trick that (nearly) always wins.   node play/breaker.mjs [seconds = 240] [seed = 1]
-//   node play/breaker.mjs --sure 24      the nearly certain way it found, NOT mended: low behind the white car, one shot when Terry is through the gate, then run out of the gate and off down the street
+//   node play/breaker.mjs --sure 24      the nearly certain way it once found (79 of 80): low behind the white car, one shot when Terry is through the gate, then run out of the gate and off down the street. Terry takes his cover at the gate post since; this counts it again
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads'; import os from 'node:os'; import { fileURLToPath } from 'node:url';
 import { Game } from '../guns/sim/game.js'; import { Trick } from './cheap.mjs'; import { hyp, rng } from '../guns/sim/util.js';
 export class Any extends Trick {

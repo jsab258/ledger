@@ -8,8 +8,8 @@ The yard is a room to try things in. What should go into the game is the way a g
 |---|---|---|
 | `guns/guns.json` | every number, with the unit in its name or in the note beside it | nothing |
 | `guns/sim/` | the rules, 60 steps a second, without a picture and without three.js | `guns/body/`, `src/` |
-| `guns/body/` | drawing, aiming, kick, loading, crouching, running, wounds and falls, laid over the walking man | `src/` (the walking man by code) |
-| `guns/view/` | guns, clothes, holes, glass, smoke, dusk | three.js r180, `yard/view/heap.js`, `yard/view/surfaces.js` |
+| `guns/body/` | drawing, aiming, kick, loading, crouching, running, wounds and falls, feet that stand, laid over the walking man | `src/` (the walking man by code) |
+| `guns/view/` | guns, hands with joints, shoes, clothes, holes, glass, smoke, dusk | three.js r180, `yard/view/heap.js`, `yard/view/surfaces.js` |
 | `guns/sound/` | shots, casings, hits, the echo, and the voices (`voice.mp3`, `voice.json`) | nothing |
 
 No package and no build step. **Never copy** `ref/`, `page/walks.json` or `tools/`: they hold or read recordings that may not be sold on, and nothing needs them.
@@ -82,8 +82,23 @@ A man in this is a few numbers: `nerve` (0 to 1), a gun and its rounds, a friend
 | The way out is a point in the street | A street that stopped at nothing | The whole breadth of the street |
 | A man at gunpoint waits for ever | He did, for five minutes | After 35 to 50 seconds without a word he goes, running or slowly, by his nerve |
 | The law comes after minutes | Nobody ever met it | Bells after 34 to 50 seconds, in two steps: far, then near. Then everybody goes |
+| A shot scatters them | Terry dived for cover inside the yard and left the gate free: one shot from behind the white car, then out, got away 79 times in 80 | At the shot he takes his cover at the gate post, where the way out stays in his sight (`post` in `guns.json`) |
+| The eye sits behind Frank, and a wall pushes it towards him | He vanished when he aimed: a stump of an arm in the middle of the picture, a hand in the air | One place behind the right shoulder, always. What is in the way there is left out of the picture, never Frank |
 
 Added, because play asked for it: a man who is covered before his own gun is up stands still ("held") and goes for it only when Frank looks away; men turn round at steps behind them; they stay out of a known sawn-off's reach; one asks to help the other off, and that truce holds; men who run get into their motor; whoever walks away is called back once.
+
+## The picture while he aims
+
+- **The eye** stands 0.36 m to the right of his shoulder, 0.10 m above it and 1.05 m behind it, with a long lens (38 degrees, 35 when he is steady, 56 while he walks freely). He stands square, both hands on the gun, his body a little to the left of it. So head, shoulder and arm fill the left third, the arm leads to the gun, and the man he means stands free in the middle. The numbers are in `guns.json` (`aim`); change one and look at `node play/aimsheet.mjs out.jpg all`.
+- **Nothing of him is ever thinned out.** What stands between the eye and his back is left out instead (`openWall` in `view/show.js`): a crate, a car, a leaf of the gate goes as a whole, a long wall loses only the piece that is in the way. Four clipping planes do it. They are always there and lie far off when nothing is in the way, so no shader is made in the middle of a fight. What must never be left out carries `userData.keep`: ground, water, sky.
+- **One case stays tight:** a wall close at his right elbow. There the eye comes nearer, over his head, and he stands low in the middle of the picture, still whole.
+- **Elbows:** `m.tight` (how far the gun is drawn in before a wall) and `m.ledge` (the top of what he aims over) tell the body where the elbows may go.
+
+## Hands and feet
+
+- `view/handmesh.js` makes the skin of one hand by itself at the start, with every joint of every finger. A grip is a name and a row of angles (`pistol`, `support`, `fore`, `pinch`, `press`, `open`); a program closed each finger round the real gun until it touched. `SEAT` in `body/person.js` says where the wrist lies against each gun: a new gun needs one new seat.
+- `plant()` in `body/person.js` keeps a foot that stands where it stands, whatever the body above it does. He makes a small step when a foot is too far from its place.
+- `view/shoes.js` and `view/clothes.js`: shoes, turn-ups and cloth, all by code.
 
 ## What it costs
 
