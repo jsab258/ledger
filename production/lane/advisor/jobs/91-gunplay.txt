@@ -1,0 +1,15 @@
+model: claude-opus-5-6
+effort: max
+not before: 2027-01-01 14:35
+
+/goal Say with proof whether the guns are fit for the owner's hands tonight, and make them so if little is missing. Met only when (1) the page of branch exp/guns runs from your own folder in a real window on this card at 3440 x 1440, and SPEED.md gives for each of the four scenes the middle, the slowest tenth and the worst second in pictures a second, with its moment; never under 30 in any second, 60 in the middle, or the cause is mended; (2) the pad is played for real (the way of ..\PLAYERS.md and its tools): every button does what the screen says, the stick aims without jumps or dead places, the words on screen name the pad; (3) TWO fresh players in a row, told nothing, each with another habit, play all four scenes on ONE frozen build, each at least six fights, watch the film of their own play at full speed, and say what a demanding player would hate, worst first; what they name that is not on the list of known faults in the block is a fault; serious ones are mended and the next pair plays anew; (4) VERDICT.txt: PASS only if the last two named nothing serious in common, else BACK with the reasons, in three lines; (5) PLAY.bat starts exactly the build they played; (6) FOR-HIM.txt, ten lines: how it starts, the four things, what to feel for, known faults, worst first. Or at Friday 1 January, 19:45, or at PRICE: 0.5 points: then VERDICT.txt with what is known, and BACK if it is not proven. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, end. Nobody answers; you decide.
+
+WHY. The owner, 1 January, 14:17: "Is it actually ready for me to play? Like I said I dont want to playtest untested slop". The last changes were seen by their builder alone, on a machine without a graphics card.
+
+START. Read block "gunplay" in ..\SOLVED.md, ..\HOUSE-RULES.md (14, 15) and ..\PLAYERS.md. Get the branch: git clone --depth 1 -b exp/guns https://github.com/jsab258/ledger into throwaway\, then copy it WITHOUT .git into your folder and work there (house rule 16).
+
+THE WAY. First start it and play it yourself for five minutes; what already hurts there is mended before anybody else plays. Small mends only: rules and numbers of the fight (guns.json) stay. No praise counts, no number of wins counts: only what hurts.
+
+THIS PC. Window and card: 16:55 to 19:45, yours alone, write it into ..\WINDOW.txt; before that only what needs neither. Off everything by 19:50, the evening is the owner's. room: 3.
+
+HOUSE. Two helpers at a time at most. Nothing paid, no accounts, no installs. Stop only your own programs, by number; delete only what you made, never through a link. Never open a folder named keys. Change nobody else's folder. Push nothing; the advisor carries your mends to the branch: list them in MENDS.md, file by file.

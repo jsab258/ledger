@@ -1063,3 +1063,14 @@ Blueprint: 5.2, 1.6, in lane-2026-11, production/lane/blueprint.
 7. TERMS.md (his ok of 30 December): about sixty words of https://hypercho.com that are not for shooters or jumping games, each with yes, no or not needed for OUR picture as it stands in this build, and where one sees it; for the reviewers. Read there, take nothing. Never named by us so far: leading the eye, wind-up and follow-through, a pattern thrown by blinds, moonlight, shade of passing clouds, dark corners that still shine, the pitch of a passing car, not drawing what stands behind houses.
 8. Freeze the last good state every time; the last frozen one is what he gets if the clock runs out.
 Blueprint: 9 (machinery), 1.1, in lane-2026-11, production/lane/blueprint.
+
+## gunplay (job 91, 1 January, 14:35)
+
+1. What it is: exp/guns (5d13b7248), a page of four scenes in a yard of its own (1 range, 2 a man at gunpoint, 3 the fight, 4 the one shot), three.js, no build step: python3 -m http.server and a browser. STAND.md, REPORT.md, play/STRANGERS.md (what earlier players said), play/hand.mjs (hands in words). Thirteen hours in the cloud, never on a graphics card, never with a real pad.
+2. KNOWN, not new when a player names it: patience behind the low wall with the gun hidden wins 86 in 100; near a wall on his right the eye climbs over his hat and the wall fills half the picture; feet drag a little when a run begins or ends; his own head can hide a man before he aims; up to four sentences at once; a sleeve without a hand for a moment over the low wall; jagged colours on Col's jacket; hat and jumper pale near the shed's lamp; a thin red strip at a brick pier. People and yard are plain: the game's own take their place later, so looks are no fault here unless something is broken, missing, floating or gone.
+3. Looked at by the advisor in stills only (range, fight, menace): Frank whole while aiming. Nobody has judged the movement.
+4. What he found in other builds and will find here first: a flick of the stick that jerks; pictures dropped at the first shot, first smoke, first broken glass (everything that is made for the first time); prompts that name the keyboard or the wrong pad; walking through things; a thing that vanishes in the hand; words on the screen one does not understand; waiting without knowing for what.
+5. His pad and its approved buttons: blueprint/controls/CHANGE-2026-12-25.md and blueprint/data/verbs.json (lane-2026-11). Where the yard departs from them, say so; change it if it is a line in a table.
+6. Third person only, from one fixed shoulder (his ruling of 24 November); no children, no alcohol; only light gore.
+7. The PC is busy with other jobs (processor): measure speed twice, once as it is and once with their load named beside it; a slow second counts only if it comes again.
+Blueprint: 1.9 and 5.2, in lane-2026-11, production/lane/blueprint.
