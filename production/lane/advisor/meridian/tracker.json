@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2027-01-01T10:23+01:00",
+ "updated": "2027-01-01T10:26+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -133,15 +133,14 @@
  "jobs": [
   {
    "where": "pc",
-   "state": "running",
+   "state": "done",
    "steps": [],
    "name": "The town, whole game",
    "what": "Round two gets finished. Then all seven weeks are played by hand by ten fresh players, with six changes out of the study of five games.",
    "fit": "Mends what its own report calls dull, before anybody writes the lines.",
-   "at": "2026-12-31T13:13",
-   "news": "Going well on your PC since 02:50: fifteen players have been through the seven weeks, player sixteen is playing now. Then the last checks and the closing report.",
+   "at": "2027-01-01T10:21",
+   "news": "Finished on Friday at 10:21. All seven weeks run by rules; 18 of 19 test players went on after every day. Still dull: free hours in the morning, and the big scenes too often happen without you.",
    "q": "game",
-   "wait": "until Friday evening",
    "start": "2026-12-31T13:13"
   },
   {
