@@ -22,7 +22,7 @@ let game = null, hands = null; const calls = [];
 
 // ---- one try after another -----------------------------------------------------------------------------------------------------------------
 function begin(o) { game = new Game(o); run.t = 0; run.end = 0; run.scene = game.scene; calls.length = 0; $('calls').textContent = ''; $('end').hidden = true; $('hint').hidden = true; show.begin(game); show.frame(0); if (!DRIVE) write(0); return game; }
-function start(scene, o = {}) { run.n++; run.seed++; const p = run.past[scene] ||= { n: 0 }; const g = begin({ seed: run.seed, scene, long: p.n < 1, past: p, place: p.n, ...o }); p.n++; run.paused = false; $('stop').hidden = true; list(false); tell(); return g; }
+function start(scene, o = {}) { run.n++; run.seed++; const p = run.past[scene] ||= { n: 0 }; const g = begin({ seed: run.seed, scene, long: p.n < 1, past: p, place: p.n, ...o }); p.n++; run.paused = false; if (sound?.asleep) sound.sleep(false); $('stop').hidden = true; list(false); tell(); return g; }
 /** the four things, always one key away */
 function list(on) { run.listed = on; const n = $('four'); n.innerHTML = FOUR.map((q, i) => `<button data-i="${i}" class="${q[0] === run.scene && run.n ? 'on' : ''}"><b>${i + 1}</b><span>${q[1]}</span><i>${q[2]}</i></button>`).join(''); n.classList.toggle('shy', !on); run.pick = Math.max(0, FOUR.findIndex(q => q[0] === run.scene)); }
 $('four').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { sound?.start(); hands.on = true; start(FOUR[+b.dataset.i][0]); hands.lock(); $('c').focus({ preventScroll: true }); } });

@@ -48,3 +48,20 @@ One thing was wrong in the version these two played: when the men had searched t
 - With one of them down, the third sentence is "Take him and go! I won't stop you!".
 - The sleeves thin out while one aims; the eye looks over a car or a wall at his back; whoever leans round a corner puts a foot out.
 - The end page no longer gives reasons that were not so ("had you in sight too"), and names the long silence.
+
+## The last critic (1 January, 07:28 to 08:11 UTC), told to break it
+
+One fresh helper, told only to find a trick that always wins and a way to get stuck. This critic played by hand, wrote programs of their own for it, and broke it:
+
+- **Empty hands and a slow walk.** Nobody fires at a man whose hands are empty and who keeps still. But "still" meant slower than 0.8 metres a second, and whoever wanted to take hold of him was slower yet. So Frank could stroll out between two drawn guns: 153 of 160 fights, and not one shot fired. With one shot into the sky at the very start, so that the police came in time: 119 of 120.
+- **A wedge.** At the range, crouched under the far plank and then standing up, no walking key moved him. Only the crouch key did.
+- **The edge of the world.** Out by the quay door and on to the east, past the last stone.
+- **Silence.** Picking another scene from the stop page left the game without sound.
+- The two men noticed through a wall that Frank put his hand into his coat. The gun could click with live rounds in it if one changed guns in the middle of loading. Terry began to count to three from outside the yard, 26 metres off. Len stood there for ever if nobody let him go. The page said "You stood there" of a man who had walked.
+
+What was changed, all before the last hour:
+
+- Whoever strolls on after "Stand still, Frank!" is run after and taken hold of. Nobody fires at him, but he does not get away: 0 of 100 fights.
+- They hear a shot even in the motor ("That shot was him, Col! Mind yourself!") and come as one comes to a man who shoots. The police cannot be there sooner than 34 seconds after the two are in the yard.
+- Nobody stands up under a plank. A wall closes the end of the quay. The sound wakes with the next scene. The cylinder is put right however it is shut. What a man cannot see, he does not know. Terry counts when he is there. Len has had enough after 35 to 50 seconds, and goes.
+- The critic's tricks stay in `play/stroll.mjs` and are counted with the others (`play/cheap.mjs`).

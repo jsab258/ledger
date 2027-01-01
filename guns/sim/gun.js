@@ -19,8 +19,10 @@ export class Gun {
     if (a.k === 'open' && !a.out && a.t > a.dur * 0.62) { a.out = true; const n = this.spent; this.ch = this.ch.map(c => c === 'spent' ? 'empty' : c); say('cases', n); }
     if (a.k === 'round' && !a.in && a.t > a.dur * 0.7) { a.in = true; const i = this.ch.indexOf('empty'); if (i >= 0 && this.loose > 0) { this.ch[i] = 'live'; this.loose--; say('round', this.live); } }
     if (a.t < a.dur) return; this.act = null;
-    if (a.k === 'open') { this.open = true; say('opened'); if (a.more || hold) this.next(); } else if (a.k === 'round') { if (a.more || hold) this.next(); } else if (a.k === 'close') { this.open = false; const i = this.ch.indexOf('live'); if (i >= 0 && this.ch[this.top] !== 'live') { this.top = i; for (let q = 0; q < this.ch.length; q++) if (this.ch[(i + q) % this.ch.length] === 'live' && this.ch[(i + q - 1 + this.ch.length) % this.ch.length] !== 'live') { this.top = (i + q) % this.ch.length; break; } } say('closed'); }
+    if (a.k === 'open') { this.open = true; say('opened'); if (a.more || hold) this.next(); } else if (a.k === 'round') { if (a.more || hold) this.next(); } else if (a.k === 'close') { this.lock(); say('closed'); }
   }
+  /** shut, whatever was going on. The first live round comes under the hammer */
+  lock() { this.act = null; this.open = false; const n = this.ch.length, i = this.ch.indexOf('live'); if (i < 0 || this.ch[this.top] === 'live') return; this.top = i; for (let q = 0; q < n; q++) if (this.ch[(i + q) % n] === 'live' && this.ch[(i + q - 1 + n) % n] !== 'live') { this.top = (i + q) % n; break; } }
   /** he wants it now: snaps it shut whatever is in it. Says how long that takes */
   hurry() { if (this.act?.k === 'close') return this.act.dur - this.act.t; if (this.open || this.act) { this.act = { k: 'close', t: 0, dur: this.g.close * 0.8 }; return this.act.dur; } return 0; }
 }

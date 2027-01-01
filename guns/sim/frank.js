@@ -33,7 +33,7 @@ export class Frank {
     this.t += dt; const g = this.g; this.calm = !this.gun && !this.act && !this.out && this.speed < 0.8 ? (this.calm || 0) + dt : 0; this.talkT = Math.max(0, (this.talkT || 0) - dt); if (this.out) return this.lying(dt, h); if (this.yielded) h = { dyaw: h.dyaw, dpitch: h.dpitch };
     // ---- where he looks -------------------------------------------------------------------------------------------------------
     this.vy = wrap(this.vy + (h.dyaw || 0)); this.vp = clamp(this.vp + (h.dpitch || 0), -A.pitchDown * D2R, A.pitchUp * D2R);
-    if (this.cr > 0.6) this.wasLow = true; else if (this.cr < 0.42 && this.wasLow) { this.wasLow = false; this.roseAt = g.t; } if (h.crouch) { this.crouch = !this.crouch; g.say2('stance', { who: this, low: this.crouch }); }
+    if (this.cr > 0.6) this.wasLow = true; else if (this.cr < 0.42 && this.wasLow) { this.wasLow = false; this.roseAt = g.t; } if (h.crouch && (!this.crouch || this.room())) { this.crouch = !this.crouch; g.say2('stance', { who: this, low: this.crouch }); }
     if (h.use && !this.act) this.use(); this.heal(dt); this.hands(dt, h); this.walk(dt, h); this.sights(dt, h); this.shoot(dt, h); this.dress(dt); this.steps(dt);
   }
   // ============================================================================================================= hands
@@ -45,12 +45,14 @@ export class Frank {
     if (this.act) { const a = this.act; a.t += dt; if (a.k === 'draw' && !this.gun && a.t > a.dur * 0.46) { this.gun = this.last; g.gunSound(this, 'out'); g.showed(this); } if (a.k === 'away' && this.gun && a.t > a.dur * 0.6) { this.gun = null; g.gunSound(this, 'in'); } if (a.t >= a.dur) { this.act = null; if (a.then) this.begin('draw', N[a.then].draw * 0.8); else if (a.done) a.done(); } }
     if (G) { const calm = !h.aim && this.up < 0.3 && !this.act; if (h.load && calm) { const r = G.load(); if (r === 'close' && !G.act) g.gunSound(this, 'full'); } if (G.busy && (h.aim || h.fire)) G.hurry(); G.step(dt, !!h.loadHeld && calm, say); }
   }
-  begin(k, dur, from = 0) { const G = this.G; this.g.gunSound(this, 'reach'); if (G?.busy) { G.act = null; G.open = false; } this.act = { k, t: from * dur, dur }; if (k === 'draw') this.g.reached(this); }
+  begin(k, dur, from = 0) { const G = this.G; this.g.gunSound(this, 'reach'); if (G?.busy) G.lock(); this.act = { k, t: from * dur, dur }; if (k === 'draw') this.g.reached(this); }
   has(k) { return !this.lost?.has(k); }
   // ============================================================================================================= feet
+  /** room to stand up here? */
+  room() { return this.g.place.free(this.x, this.z, F.radius - 0.01, 0, 1.6); }
   walk(dt, h) {
     let f = h.f || 0, r = h.r || 0; const l = hyp(f, r); if (l > 1) { f /= l; r /= l; } const s = Math.min(1, l), aim = this.up > 0.25 || h.aim && this.gun, hurry = h.run && s > 0.3 && !this.limp && !(this.side && this.pain > 0) && !(this.G?.busy) && !(aim) && this.wind > 0;
-    if (hurry && this.crouch) this.crouch = false; const top = hurry ? F.run : aim ? F.aimWalk : this.crouch ? F.creep : F.walk, v = top * s * (this.limp ? F.limp : 1) * (this.pain > 0 ? 0.6 : 1) * (this.G?.busy ? 0.85 : 1), sn = Math.sin(this.vy), cs = Math.cos(this.vy);
+    const under = this.crouch && !this.room(); if (hurry && !under) this.crouch = false; const top = hurry && !under ? F.run : aim ? F.aimWalk : this.crouch ? F.creep : F.walk, v = top * s * (this.limp ? F.limp : 1) * (this.pain > 0 ? 0.6 : 1) * (this.G?.busy ? 0.85 : 1), sn = Math.sin(this.vy), cs = Math.cos(this.vy);
     if (this.shove) { const q = this.shove, k = Math.exp(-(this.t - q.t) / B.shoveFor); if (k < 0.05) this.shove = null; else { this.x += q.x * k * dt; this.z += q.z * k * dt; } }
     this.tvx = l > 0.05 ? (sn * f - cs * r) / Math.max(l, 1e-6) * v : 0; this.tvz = l > 0.05 ? (cs * f + sn * r) / Math.max(l, 1e-6) * v : 0; const dx = this.tvx - this.vx, dz = this.tvz - this.vz, d = hyp(dx, dz), m = F.acc * dt, k = d > m ? m / d : 1; this.vx += dx * k; this.vz += dz * k; const ox = this.x, oz = this.z; this.x += this.vx * dt; this.z += this.vz * dt;
     this.g.place.push(this, F.radius, 0, this.cr > 0.6 ? 1.0 : 1.6); for (const q of this.g.men) if (!q.flat && !q.gone) { const ex = this.x - q.x, ez = this.z - q.z, e = hyp(ex, ez); if (e < 0.55 && e > 1e-6) { this.x += ex / e * (0.55 - e); this.z += ez / e * (0.55 - e); } } this.vx = clamp((this.x - ox) / dt, -8, 8) * 0.6 + this.vx * 0.4; this.vz = clamp((this.z - oz) / dt, -8, 8) * 0.6 + this.vz * 0.4;
