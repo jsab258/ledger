@@ -1,19 +1,22 @@
-# REPORT: guns in a yard of their own
+# REPORT: guns in a yard of their own, three more hours
 
-(How it joins our game: JOIN.md. What the players said: play/STRANGERS.md. All numbers: guns/guns.json. The first yard's report is REPORT_YARD.md.)
+(How it joins our game: JOIN.md. What the players said: play/STRANGERS.md. What stands, with all numbers: STAND.md.)
 
-**What is good.** One shot has weight: the gun must be drawn, raised and held still, it jumps and comes back late, and the street answers with light, voices and a constable. A fight is a story: two men break the gate, one comes round by the quay and shouts it, they count Frank's shots aloud, one begs to carry the other off. All five strangers could say why their last fight went as it did and what they would try next; the page at the end names the cause of every hit. In 900 fights played by program, each of the six kinds of player came out well 40 to 66 times in 100.
+**1. The picture while aiming: mended.** Frank stands whole and solid in the left third, seen over his right shoulder. His arm leads to the gun, the other hand holds it too, and the man he aims at is free. So also crouched, leaning and with both guns. What stands in the eye's way is left out of the picture, never Frank.
 
-**What is dull.** The first ten seconds, before the gate gives way. Two unhurt men seldom give in to words. The man with the bag has few sentences. The range is only a range.
+**2. The nearly certain way out: mended.** At the shot Terry takes his cover at the gate post and keeps the way out in his sight. This way won 79 of 80; now it wins 109 of 160. Of 35 tricks, counted again, none wins always.
 
-**What the last critic broke, now mended.** With empty hands and a slow walk one could stroll out between two drawn guns, 95 times in 100. Now they run after him and take hold of him: none of 304 got away. Two places to get wedged, a way off the edge of the world and a loss of sound are mended too.
+**3. Patience in cover: no cure.** Both men coming at the same moment from two sides changed nothing, so it is left out. The first man is down too soon: in 40 of 96 fights he is hit within two seconds of the first shot, and the other is still 24 metres off.
 
-**What is missing.** One way to play is nearly certain: crouch behind the white car, fire one shot when Terry is through the gate, then run out of it. He dives for cover and leaves the gate free. 79 of 80 got away. A program found it in the last minutes, too late to mend. Patience in cover is too strong as well: wait low, then shoot. It wins 83 to 88 times in 100, and five cures did not help.
+**4. Hands and feet: made anew.** Every finger has its joints and closes round the gun. Feet stay where they stand: in one fight a foot slid 37 times before, now once or twice. My first check had looked only at Frank, and so it had missed the others.
 
-**What is not proven.**
+**What is still wrong, worst first**
 
-- 60 pictures a second. The processor needs 2 to 5 of the 16.7 milliseconds a picture may take, but there is no graphics card here. Somebody must look at it on a real computer.
-- The sound. It was measured, but no human ear has judged the bang, the echo or the voices.
-- The pad. A program has pressed its buttons, no thumb has.
-- The strangers were programs that play by hand, with pictures and words. They were five, not six, and nobody fresh has played since the critic: you ordered it so.
-- The barrel comes back in 0.36 seconds, not in 0.1 as in other games: 0.1 had no weight. That is taste.
+1. Patience wins too often: low behind the low wall, gun hidden, then shoot: 103 of 120.
+2. With a wall close at his right elbow the eye has no room. It climbs over his hat, he stands low in the middle, and the wall fills up to half of the picture.
+3. Before he aims, his own head can hide a man, and up to four sentences can stand in the picture at once.
+4. Small things: feet drag a little when a run begins or ends; as the gun comes up over the low wall, one sees for a moment a sleeve without a hand; the colours on Col's jacket meet in a jagged line; near the lamp of the shed Frank's hat turns pale.
+
+**What is not proven.** 60 pictures a second on a real graphics card, the sound in a human ear, the pad under a thumb. The six strangers were programs that play by hand, and the last mendings (the shed while walking, where the words stand, the fall) were seen by none of them.
+
+**Counted again on the last version.** 300 fights: each of the six kinds of player comes out well 42 to 60 times in 100, and 43 in 100 end without a man badly hurt. The hit shares lie within five points of RANGE.md. The page test says yes to everything.

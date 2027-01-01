@@ -74,3 +74,34 @@ Nobody fresh was to come after the critic, so programs looked once more for the 
 - `play/stuck.mjs` walks Frank at random through all four scenes. Nothing is cut off and nothing lies outside the world. It found one more wedge: behind the far plank of the range there is a gap between two boards. He could creep in and stand up there, and then no walking key moved him. He stays low there now, and creeps out again. He can still stand up on every one of 159,157 squares that a standing man can walk to.
 - `play/breaker.mjs` makes up ways to play (where to wait, how low, which gun, hidden or shown, how near they may come, words first or not, stay, move on or leave) and plays each until it has lost too often. Of 194 ways (1,153 fights, 09:33 to 09:44 UTC) none won always, but eight won 27 to 29 of 30. All eight are the same idea: wait low behind something solid, let the men come to 14 to 30 metres, perhaps call out first, then shoot with a calm hand. With fresh fights the eight together won 48 of 57 (84 in 100), so much of it was luck. One was not: low behind the white car, one shot when Terry is through the gate, then a run out of the gate got away 79 times in 80 (`node play/breaker.mjs --sure 24`). Terry dives for cover inside the yard and leaves the gate free, and Col is still coming in by the quay. Two more won 42 and 40 of 48. None of this is mended: it was found in the last ten minutes, and no rule was to change then without a fresh player.
 - Played by hand once more, the man with the bag showed a fault: when he had gone, the scene closed after 15 seconds, even while Frank was on his way to the bag. That clock stands still now as long as he walks towards it.
+
+## Kim (1 January, 11:00 to 12:27 UTC): eight fights and twenty pictures of aiming
+
+Kim knew nothing of the work before. The task: play eight fights by hand, look hard at the picture while aiming, then look at twenty pictures of aiming from all over the yard. Nothing may be missing, nothing may float, nothing may hide the man aimed at.
+
+**The eight fights:** they ran (4), they gave up (1), they are down (1), away by the gate (1), Frank down (1). 23 to 35 seconds each. Each time Kim could say why it went as it did.
+
+**What the first look showed, and what became of it.** All of it was mended, and Kim looked again:
+
+| Seen first | Mended by |
+|---|---|
+| The picture torn open at the right when a wall is close | Whole things are left out, never slices of them |
+| The leaf of the gate not drawn | The leaf goes as a whole or stays as a whole |
+| The arm sunk into the coping stone of the low wall | The elbow stays above what he leans on |
+| The wrist like a stump before a wall | The arm folds, the gun comes back, the hands stay on it |
+| Dots over the picture when he is hit | Nobody is thinned out any more |
+| Open fingers beside the gun in a fast turn | The left hand follows the right one, wherever it is |
+| No head when he lies on the ground | The head stays, and since the second look the eye looks down at him |
+| His own smoke before the face of the man he shot at | His own smoke rises at once and is thinner |
+| The hints written over the gun | They stand at the lower right |
+
+**What the second look showed.** In all twenty pictures Frank is whole, both hands are on the gun, and nothing floats. In one (place 3, low behind the low wall) the man stood behind the leaf of the gate: a place chosen badly, not a fault of the eye. In one (place 18, the container close at his right) the edge of the container covers a hand of the man.
+
+New faults, and what became of them. (Kim had finished by then: what is called mended here was looked at only by the one who mended it, in some sixty pictures and in the films.)
+
+- Walking round the shed one looked into it as if it were cut open. Mended: a wall that only runs along his side stays; if the eye would stand inside the shed, the shed is left out as one thing.
+- Words lay over the man he shot at. Mended: they stand above the head of the speaker, never on the middle of the picture while Frank aims. The four sentences fade while a man stands behind them.
+- When Frank is down he was out of the picture. Mended: the eye goes back and looks at him.
+- The help of the first seconds and the hint printed over each other. Mended.
+- A strip of skin between sleeve and cuff. Mended.
+- **Stays:** with a wall close at his right the eye climbs over his hat, he stands low in the middle, and the wall takes up to half of the picture. Near the lamp of the shed his hat and jumper turn pale. For a moment, as the gun comes up over the low wall, one sees the end of a sleeve and no hand. A thin red strip stands before one brick pier.

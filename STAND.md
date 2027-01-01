@@ -1,36 +1,48 @@
 # STAND: guns in a yard of their own
 
-Started 2026-12-31 10:03 UTC. The account's limit broke the work off four times: 11:35 to 12:25, 13:31 to 17:02, 19:26 to 22:01 and 00:06 to 06:57 UTC. Those 13 h 48 min do not count. Ten hours of work end at about 09:50 UTC on 1 January. This file says what stands, what is next, and the exact commands. (The first yard's own papers are STAND_YARD.md and REPORT_YARD.md; its page is yard.html.)
+Started 2026-12-31 10:03 UTC. Ten hours of work ended at about 09:50 UTC on 1 January. Then the owner gave three more hours and four things to do; they began at 10:00 UTC. The account's limit stopped the work from 11:26 to 11:51 UTC; that does not count. (The first yard's own papers are STAND_YARD.md and REPORT_YARD.md; its page is yard.html.)
 
-## What stands (1 January, 09:55 UTC, about 10 h 4 min of work): the ten hours are over
+## What stands (1 January, 13:06 UTC)
 
-- `index.html` is the guns page: four things to do, one key each (1 range, 2 a man at gunpoint, 3 the fight, 4 the one shot). Keyboard, mouse and pad. All its code is in `guns/`: `sim/` runs without a picture, `view/` draws, `sound/` makes the sounds, `guns.json` holds the numbers.
-- Seen by two critics and five strangers (`play/STRANGERS.md`): five of five strangers could say why their last fight went as it did and what they would try next. The owner ordered round two to end with the two who were already playing.
-- The last critic broke it (a slow walk with empty hands won 95 times in 100, a place to get wedged, the edge of the world, a loss of sound). All of it is mended, and the critic's tricks are counted with the others now.
+- `index.html` is the guns page: four things to do, one key each (1 range, 2 a man at gunpoint, 3 the fight, 4 the one shot). Keyboard, mouse and pad. All its code is in `guns/`: `sim/` runs without a picture, `body/` moves the bodies, `view/` draws, `sound/` makes the sounds, `guns.json` holds the numbers.
+- **1. The picture while aiming: mended.** Frank is whole and solid behind his right shoulder, both hands on the gun, standing, crouched, leaning and with both guns. What stands between the eye and his back is left out of the picture, never he. How it works: JOIN.md, "The picture while he aims".
+- **2. The nearly certain way out: mended.** At the shot Terry takes his cover at the gate post. The way won 79 of 80; on the last version it wins 109 of 160. In 141 of the 160 Terry stood at the post.
+- **3. Patience in cover: not cured.** Both coming at the same moment from two sides did not help (96 fights with the same seeds: 76 in 100 without it, 77 storming together, 80 with the last dash together, 71 and 75 coming in together: chance). It was left out again. Why: in 40 of the 96 the first man is hit within two seconds of the first shot, and the other is still 24 metres off.
+- **4. Hands and feet: made anew.** Hands with every joint (`view/handmesh.js`), grips closed round the real guns, shoes, turn-ups, feet that stay where they stand, a helper who kneels beside his friend, a hand flat on a wound.
+- Seen by two critics and six strangers (`play/STRANGERS.md`). The sixth, kim, played eight fights and looked at twenty pictures of aiming for this order. What kim's second look showed was mended after kim had finished; no stranger has seen that.
 - All 614 sentences have a voice. Every number that decides what a man does stands in `guns/guns.json`.
-- `REPORT.md` (what is good, dull, not proven) and `JOIN.md` (how it joins the game) are written.
-- Films, each under 5 MB, with sound: `films/guns-range.mp4`, `films/guns-menace.mp4` (two visits: one gives up, one draws), `films/guns-fight.mp4` (played by hand on the last version: 37 seconds, hit twice, both gave way), `films/guns-shot.mp4` (one shot, then up to the constable). The other three were made before the last critic's faults were mended.
+- Films, each under 5 MB, with sound, all made anew on the last version: `films/guns-range.mp4`, `films/guns-menace.mp4`, `films/guns-fight.mp4`, `films/guns-shot.mp4`.
+
+## What stays wrong, worst first
+
+1. **Patience wins too often.** Low behind the low wall, the gun hidden, then shooting the first man who comes round: 103 of 120 (`node play/cheap.mjs 48 --only ambush`). The search by chance finds the same thing in other corners: crouched beside the skip, the gun drawn late, 86 of 100.
+2. **A wall close at his right elbow.** There is no room for the eye: it climbs over his hat, he stands low in the middle of the picture, still whole, and the wall fills up to half of it. In one of the twenty places the edge of the container also covers a hand of the man.
+3. **Before he aims** his own head can hide a man, and up to four sentences can stand in the picture at once. Once Col called that he could not see Frank, three metres from the raised gun.
+4. **Hands and feet, what stays:** feet drag a little when a run begins or ends; the left hand swings before the belly while he walks; the hands under a man who lies on his belly cannot be judged; as the gun comes up over the low wall one sees for a moment the end of a sleeve and no hand; the colours on Col's jacket meet in a jagged line.
+5. **Light:** near the lamp of the shed Frank's hat and jumper turn pale. Beside one brick pier a thin red strip stands by itself.
+6. **Not proven:** 60 pictures a second on a real graphics card, the sound in a human ear, the pad under a thumb.
 
 ## Next, if somebody goes on
 
-0. First of all: one way to play is nearly certain. Low behind the white car, one shot when Terry is through the gate, then a run out of the gate: 79 of 80 got away (`node play/breaker.mjs --sure 24`). At the shot Terry dives for cover inside the yard and leaves the gate free; Col is still coming in by the quay. Found in the last ten minutes, not mended. To try: at the first shot Terry takes his cover at the gate post, where the way out stays in his sight. Then count all tricks again and let a fresh player try.
 1. A person with a real computer, a pad and ears: 60 pictures a second, the weight of the trigger, the bang, the echo and the voices.
-2. Patience is the strongest way to play: crouched behind the low wall, the gun hidden, shooting the first man who comes round. Five cures were tried on the last morning and none was one: they get their eye in sooner; they do not cross his open field of fire; they walk the last metres with the gun on his place; they fire from there; from the second fight on they know he has a gun. What is left to try: both come at the same moment, from two sides.
+2. Patience: six cures were tried and none was one (they get their eye in sooner; they do not cross his open field of fire; they walk the last metres with the gun on his place; they fire from there; from the second fight on they know he has a gun; both come at the same moment from two sides). What the counts point at: the first man is down too soon. So the thing to change is how the first man comes into the yard, not what the second one does.
 3. The man with the bag has few sentences.
 
 ## Measured last
 
-- 300 fights (08:58 UTC, seeds from 96000): careful 42, hasty 46, cover 28, rusher 44, threat 50, runner 70 in a hundred come out well; 37 in a hundred without a man badly hurt; 99 in a hundred last between 20 seconds and 3 minutes, the longest under 3. Together with the two counts before (seeds from 92000 and 95000; only mended faults lie between them) 900 fights: 52, 45, 40, 51, 53, 66.
-- The same as from the second fight on, when they may come sooner (09:00 UTC, seeds from 97000): 56, 46, 46, 50, 54, 64; 43 in a hundred; 91 in a hundred (the rest are runners who were gone in less than 20 seconds).
-- Thirty-five cheap tricks (09:06 and 09:14 UTC, 24 fights each as the first and as a later fight). None wins always. Ducked behind the low wall with the gun hidden, then shooting: 83 (196 fights); the same with "Drop it!" instead: 79; out of the gate at once 72, behind the car 64, the far corner 61 (148 fights each); all others 75 and less. The critic's slow walks: 0 of 304.
-- Hit shares (09:08 UTC, 2,000 shots a case): all ten within five points of RANGE.md.
-- Slowest button (08:51 UTC): 0.033 s.
-- The man at gunpoint (09:08 UTC, 40 visits each): the soft one runs, the middling one gives up or runs, the hard one reaches for his own as soon as one looks away.
-- The closing words were asked for 3,759 times, at any moment in all four scenes (09:02 UTC): they never fell over.
-- Do they keep to what we say of them (08:55 UTC, 54 fights)? No shot at a man who is down or has given up; nobody with empty hands shot at before he was told to show them.
-- Senseless hands (09:15 UTC, 64 runs in all four scenes): nothing broke, nobody got stuck.
-- Bodies (09:14 UTC, 51,045 looks): a foot a hand deep in the ground 9 times, in the air 5 times, sliding 46 times.
-- The page in its real loop (08:50 UTC): all keys, mouse, pad, sound and 614 voices answer; 54 files, 7.2 MB, 112 draw calls, 164 thousand triangles; one step of the game 0.5 to 0.9 ms.
+All on the last version, 1 January.
+
+- 300 fights (12:36 UTC, seeds from 98600): careful 56, hasty 52, cover 42, rusher 60, threat 52, runner 58 in a hundred come out well; 43 in a hundred without a man badly hurt; 97 in a hundred last between 20 seconds and 3 minutes. An hour earlier, other seeds (98200): 60, 42, 44, 60, 60, 54; 42; 97.
+- The way out that was nearly certain: 109 of 160.
+- Thirty-five cheap tricks (12:19 UTC, 24 fights each). None wins always. Low behind the low wall with the gun hidden, then shooting: 103 of 120; the same with "Drop it!" instead: 89 of 120; behind the car with the gun hidden: 78 of 120; out of the gate at once: 76 of 120; the far corner 67 in a hundred; one shot at the sky, then careful: 67. All others 50 or less, and eleven of them 4 or less.
+- Ways made up by chance (12:30 and 12:45 UTC, 65 ways, 419 fights): one stood for 30 fights, with 28 won. Counted again on fresh seeds it won 74 of 100. The best of the second search won 86 of 100 on fresh seeds. The best of many tries always looks better than it is; `--way` in `play/breaker.mjs` counts one again.
+- Hit shares (2,000 shots a case): all ten within five points of RANGE.md.
+- Slowest button: 0.033 s.
+- The man at gunpoint: the soft one runs, the middling one gives up or runs, the hard one reaches for his own.
+- Senseless hands (64 runs in all four scenes): nothing broke, nobody got stuck. No place in the yard is cut off or outside the world.
+- Bodies (24 fights, 137,626 looks): a foot slides 33 times, drags 881 times, hangs in the air 40 times; hips too low 361 times.
+- The page in its real loop (12:54 UTC): 28 questions, all answered yes: keys, mouse, pad, sound, voices, no error; 56 files, 7.29 MB; 127 draw calls, 202 thousand triangles, 77 textures; one step of the fight takes the processor 0.8 ms of the 16.7.
+- What a whole picture costs the processor (13:05 UTC, 200 pictures a scene): range and fight 2.2 ms, the one shot 5.3 ms of the 16.7; 95 in 100 under 8.7; the worst of 600 took 17.0. What the graphics card needs is not in this.
 
 ## Commands
 
@@ -43,7 +55,7 @@ node play/retell.mjs run.gz [--from DIR]     tell a saved run as a list, with th
 node play/film.mjs run.gz out.mp4 0 20 --q calls      film it, with sentences (--view own|over|m0|m1, --sheet 20)
 node play/cheap.mjs 40 [--again]             thirty-five cheap tricks, how often each comes out well (--again: as from the second fight on)
 node play/breaker.mjs 240 1                  makes up ways to play for 240 seconds and looks for one that always wins
-node play/breaker.mjs --sure 24              the nearly certain way, as it stands
+node play/breaker.mjs --sure 24              the way that was nearly certain, counted again
 node play/stuck.mjs 30 5 [fight]             walks at random: is any place cut off, too tight, or outside the world?
 node play/shares.mjs                         hit shares against RANGE.md
 node play/monkey.mjs 16                      senseless hands in all four scenes: does anything break or stick?
@@ -52,6 +64,8 @@ node play/bodycheck.mjs 4                    does anybody sink, hang away from h
 node play/menace.mjs                         Len, by ways and nerves
 node play/oneshot.mjs 3 walk out.gz          the one shot, played by a script
 node play/films.mjs outdir [range,menace,fight,shot]     the four films, with sound (--fight run.gz --from 4 --to 34)
+node play/aimsheet.mjs out.jpg all [--free]  the picture while aiming, in some thirty places (--free: while walking)
+node play/closeup.mjs outdir aim,saw,help    hands and feet 400 pixels large, from three sides
 node play/buttons.mjs                        how fast each button answers
 node play/pace_guns.mjs                      what one picture costs the processor (not the graphics card)
 node play/pagetest.mjs                       the page in its real loop: keys, mouse, pad, sound

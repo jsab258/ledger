@@ -91,6 +91,9 @@ Added, because play asked for it: a man who is covered before his own gun is up 
 
 - **The eye** stands 0.36 m to the right of his shoulder, 0.10 m above it and 1.05 m behind it, with a long lens (38 degrees, 35 when he is steady, 56 while he walks freely). He stands square, both hands on the gun, his body a little to the left of it. So head, shoulder and arm fill the left third, the arm leads to the gun, and the man he means stands free in the middle. The numbers are in `guns.json` (`aim`); change one and look at `node play/aimsheet.mjs out.jpg all`.
 - **Nothing of him is ever thinned out.** What stands between the eye and his back is left out instead (`openWall` in `view/show.js`): a crate, a car, a leaf of the gate goes as a whole, a long wall loses only the piece that is in the way. Four clipping planes do it. They are always there and lie far off when nothing is in the way, so no shader is made in the middle of a fight. What must never be left out carries `userData.keep`: ground, water, sky.
+- **While he walks** only what really hides him goes; a wall that runs along his side stays. The shed (`SHED`) counts as one thing for a man outside it, with its roof and lamp. The open leaf of the quay door (`QUAYLEAF`) stops nobody but can hide him, so it is on the list too.
+- **When he is down** the eye goes back half a metre and looks down at him.
+- **Words** stand above the head of the speaker, never on the middle of the picture while he aims. The four sentences fade while a man stands behind them.
 - **One case stays tight:** a wall close at his right elbow. There the eye comes nearer, over his head, and he stands low in the middle of the picture, still whole.
 - **Elbows:** `m.tight` (how far the gun is drawn in before a wall) and `m.ledge` (the top of what he aims over) tell the body where the elbows may go.
 
@@ -104,9 +107,9 @@ Added, because play asked for it: a man who is covered before his own gun is up 
 
 Measured on a machine without a graphics card, so the picture itself could not be timed:
 
-- one step of the fight, with bodies, smoke and sound events: about 0.5 ms of the 16.7 ms that one picture may take;
-- a whole picture costs the processor 2 to 5 ms (95 in 100 under 8.4, the worst of 720 took 14.3; `play/pace_guns.mjs`); what the graphics card needs is not in this;
-- 112 draw calls, 164 thousand triangles, 54 textures;
-- 54 files, 7.2 MB, of which the voices are 5.6 MB.
+- one step of the fight, with bodies, smoke and sound events: 0.5 to 0.8 ms of the 16.7 ms that one picture may take;
+- a whole picture costs the processor 2 to 5 ms (95 in 100 under 8.7, the worst of 600 took 17.0; `play/pace_guns.mjs`); what the graphics card needs is not in this;
+- 127 draw calls, 202 thousand triangles, 77 textures;
+- 56 files, 7.3 MB, of which the voices are 5.6 MB.
 
 If a picture takes longer than 18.6 ms, the page draws it coarser by itself until it does not.
