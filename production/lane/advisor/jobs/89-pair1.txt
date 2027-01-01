@@ -1,0 +1,15 @@
+model: claude-opus-5-6
+effort: max
+not before: 2027-01-04 13:10
+
+/goal Two movements of two people, made WHOLE, so that the owner finds nothing at first sight. FIRST UP (Jason helps old Herbert up, CMU 22_01 with 23_01), and only when UP stands, TALK (Pauline and Rita, CMU 18_08 with 19_08). Met only when, for each, (1) both bodies come out of ONE recording of both together, one unbroken stretch, nothing cut, turned round, repeated or put in from another; they stand to each other as the recorded two did; (2) feet are as recorded: a standing sole slides .5 cm in the middle and 2 cm at most, every step lifts and lands as his did, and no rule of ours steps for him; (3) TOUCHES.md names every touch (who, which hand, where, from when to when), read off the recording and off real films of the same act; each holds within .5 cm, nothing sinks in over .3 cm; (4) every finger comes out of ..\fingers1\library or closes on what it touches; none from a formula; (5) DEPART.md shows joint by joint how far we left the recording: arm and shoulder round a touch, fingers, eyes, and nothing else without its reason; (6) ..\eye1\LOOK.md was gone through, numbers first, then every part large, by you and then by a fresh helper who knows nothing: no fault "at once", none marked !!!; (7) films\ holds each new one and the one the owner refused, same people, clothes, light, place, three cameras, 60 pictures a second, neutral names, KEY.json; (8) REPORT.md, twelve lines, worst first, with hours and points for each. Or at Wednesday 6 January, 12:00, or at PRICE: 2.5 points: then the best, and say what is missing. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, end. Nobody answers; you decide.
+
+WHY. The owner looked at two of our sixteen films and found four faults at once: a thumb, a tapping foot, sliding feet, a foot in a strange position. The one thing he called "by far the best" came from one source for both bodies, every touch read off by eye, and six hours of care for twenty seconds. This is the proof whether our way can do that. If he finds a fault at first sight, nothing is multiplied this way.
+
+START. Read block "pair1" in ..\SOLVED.md and ..\HOUSE-RULES.md first, then ..\eye1\LOOK.md, FAULTS.md and CAUSES.md, ..\fingers1\REPORT.md and HOW.md, ..\touch1\NOTES.md.
+
+THE WAY. Lay both recordings on our two first and change nothing: look at that, it is the truth you have to keep. Then touches, then fingers, then eyes. After every step compare with the raw one. If it got worse, take it back. A fault is mended at its cause, never covered by a second rule. Take the time: one that is right is worth more than two that are nearly right.
+
+THIS PC. Processor at once. Card and window for filming only in your turn, written into ..\WINDOW.txt: Tuesday 5 January 08:00 to 19:30. 20:00 to 23:00 belongs to the owner. room: 8. Leave under 1.5 GB behind.
+
+HOUSE. Two helpers at a time at most. Nothing paid, no accounts, no installs. Stop only your own programs, by number; delete only what you made, never through a link. Never open a folder named keys. Change nobody else's folder. Push nothing.
