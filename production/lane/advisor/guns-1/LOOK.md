@@ -1,4 +1,4 @@
-# My look at the guns, 1 January 2027, 10:57 to 11:05 (four films, as single pictures; not played, no sound heard)
+# My look at the guns, 1 January 2027, 10:57 (four films, as single pictures; not played, no sound heard)
 
 Strong: the fight tells a story one can follow (who shouts what, who goes where), windows light up, people run, a constable comes; the range at dusk; the end page names the cause of each hit.
 Plain to see within a minute: WHILE AIMING FRANK IS GONE. A round furry stump with a gun in the middle, a bare hand floating at the left, half see-through. Against his ruling of 24 November (third person, one fixed shoulder). It came from a stranger's remark ("one's own sleeve hides the man one aims at"): cured by hiding him instead of moving the camera.
