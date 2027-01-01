@@ -35,14 +35,14 @@ h2{font-size:27px;padding:34px 0 8px;border-bottom:3px solid var(--ink)}
 .end{padding:28px 16px 60px;font-size:14px;color:var(--soft)}
 </style>
 <div class="w"><div class="f" id="f" role="group" aria-label="Show"></div><div id="list"></div></div>
-<p class="w end">"Sunday" means: it gets its place and price in the new plan on 3 January. The AAA line is the goal behind it: the big studio game that does this best, and what it has that we lack.</p>
+<p class="w end">The comparison with other games is from 29 December and has not been repeated. "Ours today" and "When" are from 1 January. "No date yet" means: nobody works on it; it gets its place in the plan of Sunday, 3 January. The AAA line is the goal behind it: the big studio game that does this best, and what it has that we lack.</p>
 <script>{
 const D=/*DATA*/;
 const $=i=>document.getElementById(i),E=(t,c,...k)=>{const e=document.createElement(t);if(c)e.className=c;e.append(...k);return e};
 const G=[...new Set(D.map(d=>d.g))],dots=n=>'●'.repeat(n)+'○'.repeat(3-n);
 for(const g of G){const s=E('span');for(const d of D.filter(d=>d.g===g).sort((a,b)=>'alb'.indexOf(a.v[0])-'alb'.indexOf(b.v[0]))){const i=E('i',d.v==='behind'?'':d.v==='level'?'n':'k');i.title=d.a;s.append(i)}$('map').append(E('div','g',g,s))}
 const k=E('p','key');k.append(E('i','k'),'we lead',E('i','n'),'level',E('i'),'something to learn');$('map').append(k);
-const F=[['All 53',d=>1],['Something to learn',d=>d.v==='behind'],['Level',d=>d.v==='level'],['We lead',d=>d.v==='ahead'],['In work this week',d=>!/Sunday|your yes/.test(d.s)],['Your eye needed',d=>d.e]];
+const F=[['All 53',d=>1],['Something to learn',d=>d.v==='behind'],['Level',d=>d.v==='level'],['We lead',d=>d.v==='ahead'],['No date yet',d=>d.s==='No date yet'],['Made or in work',d=>!/^(No date yet|Keep it)$/.test(d.s)],['Your eye needed',d=>d.e]];
 let cur=0;const m=(w,n)=>{const e=E('div','m',w);e.append(E('span',n>1?'n':'',dots(n)));e.setAttribute('aria-label',w+': '+['','far from AAA','near AAA','AAA'][n]);return e};
 const draw=()=>{$('f').replaceChildren(...F.map(([n,f],i)=>{const b=E('button','',n+(i?' ('+D.filter(f).length+')':''));b.setAttribute('aria-pressed',i===cur);b.onclick=()=>{cur=i;draw()};return b}));
  $('list').replaceChildren(...G.flatMap(g=>{const x=D.filter(d=>d.g===g&&F[cur][1](d));if(!x.length)return[];return[E('h2','',g),...x.map(d=>{
@@ -50,6 +50,6 @@ const draw=()=>{$('f').replaceChildren(...F.map(([n,f],i)=>{const b=E('button','
   const link=d.u?Object.assign(E('a','',d.b),{href:d.u}):d.b;
   const one=E('div','',E('small','','Best AI: ',link),d.h||'Nobody was ahead of us here.');
   const two=E('div','',E('small','','What we take'),d.k,E('small','','Ours today: '+d.o));
-  const m3=E('div','s'+(d.s==='Sunday'?' q':''),E('small','','When'),E('b','',/your yes/.test(d.s)?'Waits for '+d.s:d.s[0].toUpperCase()+d.s.slice(1)));
+  const m3=E('div','s'+(d.s==='No date yet'?' q':''),E('small','','When'),E('b','',d.s));
   return E('div','r',a,one,two,m3,E('p','aaa','AAA goal: '+d.t+'. '+d.l+' We are '+(d.us>1?'near.':'far.')))})]}))};draw();
 }</script></body></html>

@@ -1,0 +1,19 @@
+model: claude-opus-5-6
+effort: max
+not before: 2027-01-04 23:00
+
+/goal Bring our one photoreal man, the old docker, into the game he plays, near, alive and fast. Met only when (1) he stands on the quay in a copy of that game on the game's own body and walk, dressed, and one can walk up to him and talk; (2) he costs at most 3 thousandths of a second at 3440 x 1440 when his face fills a third of the picture, and everybody else costs what they cost before; (3) nobody can see a switch while walking up to him from 30 metres, tried ten times on film at 60 pictures a second; (4) PLAY.bat opens it, one button changes between him and today's face; (5) SIDE.jpg shows him in the game beside his own page and beside a photograph at the same distance; (6) METHOD.md says what the next head costs. Or at Tuesday 5 January, 07:00, or at PRICE: 4 points. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, STAND.md, end. Nobody answers; you decide.
+
+WHY. In still pictures he is the best head found among all AI games, and better than MetaHuman to all judges. But he stands on a page of his own and takes 10 thousandths of a second, most of a whole picture. In the game the faces are dolls. The owner, 29 December: "eventually we need to stitch them together and add them into the game". You make the first seam of that kind.
+
+START. Read block "head1" in ..\SOLVED.md and ..\HOUSE-RULES.md first. The man: branch exp/human-1 of github.com/jsab258/ledger, folder exp/human-1, HOW.md whole. Measure first where his 10 ms go on this card, part by part (hair, skin, shine, shadows, samples), before you change anything.
+
+THE ORDER. 1. One hour: he stands in the game as he is, however slow: does he fit the light, the size, the body, the neck? 2. Then make him cheap. Hair first: 94,000 strands only when his face is near; a surface with the drawn direction of the strands and some thousand loose hairs on top otherwise. Skin light worked out in his sheet at a lower size. Fewer samples, the last pictures carried along. 3. The way between near and far: size, light and colour must be the same before anything is exchanged. 4. Life: breath, blinks, glances, and his mouth with the game's speech. Feelings in layers only if time is left (rows 16 and 19 of ..\bar\BAR.csv: how others do it).
+
+NOT YOURS. No new face, no wrinkles, no further rounds on his looks: sixteen rounds changed nothing. If a part cannot be made cheap, say so with its number and leave the dear version for talks at arm's length.
+
+HOW. Judge him moving, at the distance of play, in rain at dusk and under the lamp; stills prove nothing about a switch. Give the WORST second, never only the average.
+
+THIS PC. The card is yours from 23:00 to 07:00; another job (touch2) begins at 07:00 sharp. 5 GB on the card at most, 8 GB on C:. A visible game window of the owner comes before all.
+
+HOUSE. Two helpers at most, for building, never as audience. npm packages, nothing paid, no accounts, no installs. Stop only your own programs, by number; delete only what you made, never through a link. Never open a folder named keys. Change nobody else's folder. Push nothing.
