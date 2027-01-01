@@ -6,7 +6,9 @@
 
 **What is dull.** The first ten seconds, before the gate gives way. Two unhurt men seldom give in to words. The man with the bag has few sentences. The range is only a range.
 
-**What the last critic broke, now mended.** With empty hands and a slow walk one could stroll out between two drawn guns, 95 times in 100. Now they run after him and take hold of him: none of 304 got away. There was also a place to get wedged, a way off the edge of the world and a loss of sound. The strongest way left is patience: crouched behind the low wall, gun hidden, shooting the first man who comes round. It wins 83 times in 100. I tried five cures and found none.
+**What the last critic broke, now mended.** With empty hands and a slow walk one could stroll out between two drawn guns, 95 times in 100. Now they run after him and take hold of him: none of 304 got away. Two places to get wedged, a way off the edge of the world and a loss of sound are mended too.
+
+**What is missing.** One way to play is nearly certain: crouch behind the white car, fire one shot when Terry is through the gate, then run out of it. He dives for cover and leaves the gate free. 79 of 80 got away. A program found it in the last minutes, too late to mend. Patience in cover is too strong as well: wait low, then shoot. It wins 83 to 88 times in 100, and five cures did not help.
 
 **What is not proven.**
 

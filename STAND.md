@@ -2,7 +2,7 @@
 
 Started 2026-12-31 10:03 UTC. The account's limit broke the work off four times: 11:35 to 12:25, 13:31 to 17:02, 19:26 to 22:01 and 00:06 to 06:57 UTC. Those 13 h 48 min do not count. Ten hours of work end at about 09:50 UTC on 1 January. This file says what stands, what is next, and the exact commands. (The first yard's own papers are STAND_YARD.md and REPORT_YARD.md; its page is yard.html.)
 
-## What stands (1 January, 09:47 UTC, about 9 h 56 min of work): finished
+## What stands (1 January, 09:55 UTC, about 10 h 4 min of work): the ten hours are over
 
 - `index.html` is the guns page: four things to do, one key each (1 range, 2 a man at gunpoint, 3 the fight, 4 the one shot). Keyboard, mouse and pad. All its code is in `guns/`: `sim/` runs without a picture, `view/` draws, `sound/` makes the sounds, `guns.json` holds the numbers.
 - Seen by two critics and five strangers (`play/STRANGERS.md`): five of five strangers could say why their last fight went as it did and what they would try next. The owner ordered round two to end with the two who were already playing.
@@ -13,6 +13,7 @@ Started 2026-12-31 10:03 UTC. The account's limit broke the work off four times:
 
 ## Next, if somebody goes on
 
+0. First of all: one way to play is nearly certain. Low behind the white car, one shot when Terry is through the gate, then a run out of the gate: 79 of 80 got away (`node play/breaker.mjs --sure 24`). At the shot Terry dives for cover inside the yard and leaves the gate free; Col is still coming in by the quay. Found in the last ten minutes, not mended. To try: at the first shot Terry takes his cover at the gate post, where the way out stays in his sight. Then count all tricks again and let a fresh player try.
 1. A person with a real computer, a pad and ears: 60 pictures a second, the weight of the trigger, the bang, the echo and the voices.
 2. Patience is the strongest way to play: crouched behind the low wall, the gun hidden, shooting the first man who comes round. Five cures were tried on the last morning and none was one: they get their eye in sooner; they do not cross his open field of fire; they walk the last metres with the gun on his place; they fire from there; from the second fight on they know he has a gun. What is left to try: both come at the same moment, from two sides.
 3. The man with the bag has few sentences.
@@ -42,6 +43,7 @@ node play/retell.mjs run.gz [--from DIR]     tell a saved run as a list, with th
 node play/film.mjs run.gz out.mp4 0 20 --q calls      film it, with sentences (--view own|over|m0|m1, --sheet 20)
 node play/cheap.mjs 40 [--again]             thirty-five cheap tricks, how often each comes out well (--again: as from the second fight on)
 node play/breaker.mjs 240 1                  makes up ways to play for 240 seconds and looks for one that always wins
+node play/breaker.mjs --sure 24              the nearly certain way, as it stands
 node play/stuck.mjs 30 5 [fight]             walks at random: is any place cut off, too tight, or outside the world?
 node play/shares.mjs                         hit shares against RANGE.md
 node play/monkey.mjs 16                      senseless hands in all four scenes: does anything break or stick?
