@@ -57,7 +57,7 @@ A man in this is a few numbers: `nerve` (0 to 1), a gun and its rounds, a friend
 | The barrel falls back in 0.1 s (`ROWS.md`) | No weight at all | 0.36 s; and a second quick shot is less sure than the first |
 | One number for a man's will | Brave men ran and cowards stood, both by chance | Two: how firm he is (falls with wounds, lost friends, empty guns) and how frightened (rises with shots and shouts, wears off) |
 | A threat always counts the same | Shouting "Drop it!" five times won every fight | Each shout counts 0.8 of the one before; less from afar, less against a man behind cover with his own gun up. He says why he refuses |
-| Two men together give up 12 times in 100 | Too easy; one threat ended it | 7 in 100. A man whose friend cannot see Frank: 50 in 100 |
+| Two men together give up 12 times in 100 | Right, once the other tricks were shut (for some hours it stood at 7) | 13 in 100. A man whose friend cannot see Frank: 50 in 100. A man just hit gives in more readily (0.32 on the scale) |
 | A shot in the air frightens like a near miss | Firing at the sky won | Half as much |
 | A hit in the body puts a man down | One lucky ball ended the story | A ball in the side lets him keep his feet once; he drops his gun half the time. Frank's first hit in the body does not put him down, a hit in the head does |
 | Men shoot as well at the tenth shot as at the first | One good corner won every time | They get their eye in on whoever stays on one spot, and say so. Whoever moves is rid of it |
@@ -67,6 +67,17 @@ A man in this is a few numbers: `nerve` (0 to 1), a gun and its rounds, a friend
 | Whoever is hit is shot again | Two hits within a second and no say in it | Who has hit Frank stops for a breath. If Frank has no gun up he is told to raise his hands. Hurt and with empty hands in the street, he may be let go |
 | They count to six and come | Right, and it stays. But they were still afraid | Six counted shots also take away most of their fear |
 | Who runs at them is an easy mark | Running always lost | A man with a gun who runs straight at them frightens them |
+| They know Frank has a gun as soon as he has it in his hand | "He's got a gun!" about a gun behind a brick wall | They know it when they can see the gun, or the hand, or it is raised. Whoever ducks so that nobody sees his hands is asked once to show them; then they take no chances |
+| Whoever has no gun up is shot all the same | A man who stood still with empty hands was shot | Nobody fires at empty hands that keep still. One walks up to him and takes hold of him |
+| Any cover will do | A man safe in the street ran in through the gate across Frank's gun, and waiting behind the low wall won 95 in 100 | The wall beside the gate is cover for whoever is still outside. He comes in when his friend is firing, or after 12 seconds |
+| A shot heard is placed a few steps wrong | They took a shot in the yard for one in the street, and ran after nobody | A few steps wrong, but never on the wrong side of a wall |
+| They tell each other where he is | Frank ran and could not know what they knew | They call out where he is running to, before he is there. A man on his own has nobody to call to: he talks to Frank |
+| They ask nothing and shoot a man in whose hand nobody has seen a gun | "Why did he shoot? I had nothing" | "Hands!" first, then 1.4 seconds to do it |
+| A voice at a man's back is only words | He strolled on, with a gun three steps behind him | He stops where he stands, and his nerve decides: about every third gives up |
+| Behind cover one is safe as long as one likes | Two corners won 9 in 10 | After 8 to 16 seconds on the same spot, gun up, they have found him with their eye. Whoever moves starts afresh |
+| It always begins alike | Eleven seconds, the same each time | From the second fight on, half the time their motor stands there already and they are 2.2 seconds sooner |
+| The sentences stand in a list that changes | "Go" lay on another key each time | Each sentence keeps its number |
+| The way out is a point in the street | A street that stopped at nothing | The whole breadth of the street |
 | The law comes after minutes | Nobody ever met it | Bells after 34 to 50 seconds, in two steps: far, then near. Then everybody goes |
 
 Added, because play asked for it: a man who is covered before his own gun is up stands still ("held") and goes for it only when Frank looks away; men turn round at steps behind them; they stay out of a known sawn-off's reach; one asks to help the other off, and that truce holds; men who run get into their motor; whoever walks away is called back once.
@@ -75,8 +86,8 @@ Added, because play asked for it: a man who is covered before his own gun is up 
 
 Measured on a machine without a graphics card, so the picture itself could not be timed:
 
-- one step of the fight, with bodies, smoke and sound events: 0.45 ms of the 16.7 ms that one picture may take;
+- one step of the fight, with bodies, smoke and sound events: about 0.5 ms of the 16.7 ms that one picture may take;
 - 112 draw calls, 164 thousand triangles, 54 textures;
-- 54 files, 6.5 MB, of which the voices are 5 MB.
+- 54 files, 7.1 MB, of which the voices are 5.6 MB.
 
 If a picture takes longer than 18.6 ms, the page draws it coarser by itself until it does not.

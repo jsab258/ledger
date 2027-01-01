@@ -23,3 +23,28 @@ Weight: the counted shots, creeping out behind Terry's back, "Get up, Terry. Ple
 - A man on his own calls to Frank, not to a friend who is gone. No "Cover me!" to nobody.
 - Men call out where Frank runs before he is there. A man hit on the head holds his head. Dust flies larger further off.
 - The page says once for each thing what it stops ("Brick. Nothing comes through.").
+
+## Round two (the fourth draft, from 31 December, 23:38 UTC)
+
+Two fresh strangers, each nine or more tries. A third was planned and left out: the owner's order was to let only those go on who were already playing. So both rounds together are five strangers, not six.
+
+**The fourth** (8 fights, the last: 89 seconds, they ran). "I hid in the shed behind the iron stove. Thirty-seven seconds nothing moved. Then I moved, they found me and hit my leg in the open. I hit Terry, stunned Col, and the last man on his own gave in." Next time: "Crouch behind the open leaf of the gate, let the first man pass and say 'Drop it!' at his back before the other is there; and do not lecture a man who stands behind cover with a loaded gun: shoot." *Can say why, can say what next: yes.*
+Weight: "Terry, help me!", the faces in the lit windows, the words about cover and the plan on the end page ("they taught me most"). Dull: thirty-seven silent seconds, ten with his hands up.
+
+**The fifth** (8 fights, the last: 43 seconds, they ran, not a scratch). "They saw me at once because I aimed over the wall, and my warning shot did nothing: there were two of them. Then Terry shouted 'I'm going round by the drums!', so I knew where to aim. Col had counted my shots and missed that I had loaded: he stepped out, sure I was empty." Next time: "Head down, no warning shot, Terry first, where he says he is going; then load quietly and let Col count." *Yes.*
+Weight: they talk and it pays to listen; the count can be fooled; when one falls the other stops; the one shot in the street. Dull: the first eleven seconds always alike. Clumsy: one's own sleeve hides the man one aims at. Unfair: no threat ever made an unhurt man give up.
+
+**Both rounds: five of five could say why, and what next.**
+
+One thing was wrong in the version these two played: when the men had searched the first place and found nobody, a slip in the code kept them from going on to the next. That made the thirty-seven silent seconds longer. It is mended.
+
+## What was changed after round two
+
+- From the second fight on, their motor sometimes stands there already and they are two seconds sooner.
+- A man who hears "Drop it!" close at his back stops where he stands. Then it is his nerve.
+- Nobody shoots before he has asked, as long as nobody has seen or heard a gun. Nobody shoots at a man who is down.
+- They find a man who has kept the same corner for long, even behind cover. Whoever moves is rid of it.
+- They count "One! Two! Three!" after they have said so.
+- With one of them down, the third sentence is "Take him and go! I won't stop you!".
+- The sleeves thin out while one aims; the eye looks over a car or a wall at his back; whoever leans round a corner puts a foot out.
+- The end page no longer gives reasons that were not so ("had you in sight too"), and names the long silence.

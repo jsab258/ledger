@@ -28,7 +28,7 @@ export class Frank {
   get barrel() { return this.line.d; }
 
   /** empty hands, and he stands: nobody shoots at that */
-  get harmless() { return this.calm > 0.5; }
+  get harmless() { return this.calm > N.fight.calm; }
   step(dt, h) {
     this.t += dt; const g = this.g; this.calm = !this.gun && !this.act && !this.out && this.speed < 0.8 ? (this.calm || 0) + dt : 0; this.talkT = Math.max(0, (this.talkT || 0) - dt); if (this.out) return this.lying(dt, h); if (this.yielded) h = { dyaw: h.dyaw, dpitch: h.dpitch };
     // ---- where he looks -------------------------------------------------------------------------------------------------------

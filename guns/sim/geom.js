@@ -21,7 +21,7 @@ export class Place {
     for (const b of L) { this.bounds(b); const e = b.box; for (let i = this.ix(e[0] - 0.8); i <= this.ix(e[1] + 0.8); i++) for (let k = this.iz(e[2] - 0.8); k <= this.iz(e[3] + 0.8); k++) this.net[i + k * this.nx].push(b); } this.sight = L.length ? [...o.sight, ...L.filter(b => b.see !== false)] : o.sight; this.stop = L.length ? [...o.stop, ...L] : o.stop;
   }
   /** what the eye behind Frank's shoulder may not go through: walls, and the inside of a car */
-  get solid() { return this.solidL?.of === this.sight ? this.solidL : Object.assign(this.solidL = [...this.sight, ...this.all.filter(b => b.kind === 'hull')], { of: this.sight }); }
+  get solid() { return this.solidL?.of === this.sight ? this.solidL : Object.assign(this.solidL = [...this.sight, ...this.all.filter(b => b.kind === 'hull' || b.kind === 'phonebox')], { of: this.sight }); }
   bounds(b) { if (!b.g) { b.box = [b.x0, b.x1, b.z0, b.z1]; return; } const P = [[b.x0, b.z0], [b.x1, b.z0], [b.x0, b.z1], [b.x1, b.z1]].map(([x, z]) => toWorld(b.g, x, z)); b.box = [Math.min(...P.map(p => p[0])), Math.max(...P.map(p => p[0])), Math.min(...P.map(p => p[1])), Math.max(...P.map(p => p[1]))]; }
   ix(x) { return clamp(Math.floor((x - this.W.x0) / this.cs) + 1, 0, this.nx - 1); }
   iz(z) { return clamp(Math.floor((z - this.W.z0) / this.cs) + 1, 0, this.nz - 1); }

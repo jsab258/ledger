@@ -72,15 +72,20 @@
 
   "menace": {
     "_why": "RULES CS-10 and CS-46: a gun shown weighs 0.6, aimed 0.85, near and aimed 1.0; a warning shot adds 0.25. lone: RANGE, a shown revolver folds 68 of 100 lone men, 12 of 100 when two stand together. nerve is dealt evenly between 0 and 1. two: 11, one under the paper, for with 12 those who only threaten came out too well in the first counts. hurt: how much a wound adds; the paper has none, but every stranger tried his words on a man just hit, and half of the hurt give way",
-    "shown": 0.60, "aimed": 0.85, "near": 0.15, "nearAt": 5, "warn": 0.25, "words": 0.12, "bluffCaught": -0.35, "lone": 0.68, "two": 0.11, "apart": 0.50, "hurt": 0.32,
+    "shown": 0.60, "aimed": 0.85, "near": 0.15, "nearAt": 5, "warn": 0.25, "words": 0.12, "bluffCaught": -0.35, "lone": 0.68, "two": 0.13, "apart": 0.50, "hurt": 0.32,
     "fold": 1.0, "think": [0.7, 1.7], "tell": 1.5, "reach": 0.55
   },
 
   "men": {
     "_why": "RULES CS-36 to CS-42: bands of will, near misses, covering fire each 1.5, rush within 1 s of the last counted shot, a flank needs a held man, raise at least 0.4 before a shot. aim: hand, so that all six players of MEASURE come out between 25 and 75",
     "press": 0.60, "hold": 0.35, "down": 0.15, "missNear": 0.25, "missFar": 0.10, "missNearAt": 1.0, "missFarAt": 3.0, "rushed": 0.6, "fear": 3.6, "fearMore": 0.6, "fearCap": 10,
-    "coverWithin": 7, "dash": 5.2, "up": 0.5, "covering": 1.5, "friend": 1.0, "rush": 1.0, "flankFar": 40, "flankLong": 20, "yieldAt": 8, "again": 0.5, "grudge": 0.6, "hunt": 120,
-    "raise": 0.45, "look": 0.22, "eyeIn": 7, "eyeFar": 1.7, "eyeSure": 0.5, "eyeCover": 0.25, "eyeLost": 5, "afterHit": [1.0, 1.8], "sawFar": 11, "sway": 1.45, "swayMove": 2.0, "lag": 0.22, "settle": 0.9, "between": [0.75, 1.5], "peek": [1.4, 3.2], "hide": [1.2, 3.4], "walk": 1.5, "run": 4.9, "react": [0.28, 0.55]
+    "coverWithin": 7, "dash": 5.2, "up": 0.5, "covering": 1.5, "friend": 1.0, "rush": 1.0, "flankFar": 40, "flankLong": 20, "yieldAt": 8, "behind": 8, "again": 0.5, "grudge": 0.6, "hunt": 120,
+    "raise": 0.45, "look": 0.22, "eyeIn": 7, "eyeFar": 1.7, "eyeSure": 0.5, "eyeCover": 0.25, "eyeUp": 1.0, "eyeStay": [8, 16], "eyeLost": 5, "afterHit": [1.0, 1.8], "sawFar": 11, "sway": 1.45, "swayMove": 2.0, "lag": 0.22, "settle": 0.9, "between": [0.80, 1.6], "peek": [1.4, 3.2], "hide": [1.2, 3.4], "walk": 1.5, "run": 4.9, "react": [0.28, 0.55]
+  },
+
+  "fight": {
+    "_why": "hand, and what the strangers said. gateShare: how often Terry comes by the gate and Col by the quay. gateAt: the gate is open; gateAtLong: when both have something to say before; second: the other one, that much later. again: from the second fight on, this often their motor already stands there, and they are sooner by that much. talk: they speak from this near. siren: that long after the first shot, sirenFor until it is here. post: that long a man stays behind the gate post if his friend does not fire. calm: empty hands count as harmless after that long; grab: the gun on him that long, then he is taken hold of. ask: nobody has seen a gun on him: that long between the word and the first shot",
+    "gateShare": 0.62, "longShare": 0.6, "gateAt": 11.0, "gateAtLong": 12.6, "second": 2.4, "again": 0.5, "sooner": 2.2, "talk": 17, "count": 4.9, "siren": [34, 50], "sirenFor": 26, "post": 12, "calm": 0.5, "grab": 2.8, "ask": 1.4
   },
 
   "street": {

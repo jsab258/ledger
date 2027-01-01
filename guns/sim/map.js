@@ -72,5 +72,5 @@ export function placeName(map, x, z, near = 2.6) {
   if (x > 8 && x < 15 && z > 6 && z < 11.4) return 'in the shed'; if (best) return best; if (z > 26) return 'the street'; if (z < 4.6) return 'the quay'; if (x > 20 && x < 27.5 && z > 21) return 'the gate'; return null;
 }
 /** a thing by the name one would give it in a sentence: "through the wall of the shed" */
-export function thingName(b) { if (!b) return null; if (b.kind === 'windscreen') return `the windscreen of ${b.name}`; if (b.kind === 'carglass' || b.kind === 'rearglass') return `the window of ${b.name}`; if (b.kind === 'seats') return `the seats of ${b.name}`; if (b.kind === 'shed') return 'the wall of the shed'; return b.name || null; }
+export function thingName(b) { if (!b) return null; if (b.kind === 'windscreen') return `the windscreen of ${b.name}`; if (b.kind === 'carglass') return `the side window of ${b.name}`; if (b.kind === 'rearglass') return `the rear window of ${b.name}`; if (b.kind === 'seats') return `the seats of ${b.name}`; if (b.kind === 'shed') return 'the wall of the shed'; return b.name || null; }
 export { toWorld };
