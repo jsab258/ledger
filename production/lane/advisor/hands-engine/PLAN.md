@@ -31,3 +31,12 @@ PRICE, a guess: collecting and reading about .5 points, proof about 1.5. Reading
 
 ## Found while laying the job (12:30): the best source so far, and nobody had named it
 REAL GLOVE RECORDINGS OF EVERYDAY ACTS, FREE, MAKERS TO BE NAMED (CC BY 4.0): KIN-MUS UJI (22 people, 26 acts, 572 recordings; eye1 already fetched it as its measure and lays it on our hands) and MOVMUS-UJI (26 people, 161 acts, more than 4,100, both hands, 4.6 GB). So things in the hand need no films; films only for hands that talk or rest. Not known: where the hand is in the room, and the outermost finger joint.
+
+## His question of 1 January, 12:34: is this the best approach, given goal, failures, possibilities? CHECKED 12:40 against all verdicts of his since 24 December
+DIRECTION YES, PROOF NO. Three gaps, all mine:
+1. The proof asked only about fingers. Three of his four faults were FEET (tap, slide, position).
+2. His best result ever, the fight scene (28 December: "by far the best"), came from ONE source for both bodies, every touch read off by eye (29), and six hours of care for 20 seconds. The twenty movements of touch1 had 6 to 95 minutes each and are sewn together from up to five recordings; the envelope out of three, two men recorded alone. That recipe was not in the proof.
+3. A learned engine makes the average of many people: our walk is one, and he said "clearly not there yet" (31 December). So the library of real pieces comes first; an engine only later, for quantity, never for scenes.
+WEIGHED AND LEFT: bought recordings and AI films (his no); Kimodo and MotionBricks (no fingers, three of ten inside the numbers); everything by rule (hands2, two-people: refused); cutting and bending recordings (refused twice).
+PROPOSED, WAITS: Monday's proof = the two films he found faults in, made anew WHOLE: talk (CMU 18_08 with 19_08, recorded together, left at their 1.3 m) and helping the old man up (CMU 22_01 with 23_01, recorded together): uncut, feet as recorded, touches listed, real fingers, as much care as the fight scene. About 2.5 points instead of 1.5 (guess). Line fixed before: he finds nothing at first sight in either, or nothing is multiplied. Film as source comes third, for what no recording holds: the film program is not on his PC yet.
+NOT KNOWN: whether our bodies' own hands and skin look right even with perfect angles; whether anybody reaches a big game's level without bought recordings and animators: nobody found so far.
