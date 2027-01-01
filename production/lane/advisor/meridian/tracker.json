@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2027-01-01T22:35+01:00",
+ "updated": "2027-01-01T22:56+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -579,12 +579,12 @@
    "where": "pc",
    "state": "waiting",
    "steps": [],
-   "name": "How finished games aim: measured",
-   "what": "Where the eye sits while he aims, what it does near a wall, how fast one turns with the pad, how hard a gun kicks.",
-   "fit": "The guns take these numbers before they go into your game.",
+   "name": "How finished games aim, look and talk: measured",
+   "what": "The camera while aiming, near walls, on foot, in rooms and in talks. How fast one turns with the pad, how hard a gun kicks, how people hold themselves while they talk, when passers-by step aside.",
+   "fit": "The guns take these numbers before they go into your game. The talks as real scenes and the street take theirs later.",
    "q": "game",
    "start": "2027-01-04T13:10",
-   "news": "Your go of Friday 22:34. The eye while aiming and near walls, turning with the pad, the kick: read from GTA VI, The Last of Us Part II and Red Dead 2, and from ours with the same ruler.",
+   "news": "Your go of Friday 22:34 and 22:55. Read from GTA VI, The Last of Us Part II and Red Dead 2, and from ours with the same ruler. Passers-by come last, if the 1.5 points are enough.",
    "wait": "Monday 4 January, 13:10"
   },
   {
@@ -783,7 +783,7 @@
    "q": "speed",
    "start": "2027-01-01T13:15",
    "at": "2027-01-01T13:15",
-   "news": "Everything you approved is in and the build is frozen. A fresh player plays both evenings with the pad alone tonight, a second one on Saturday on the mended build.",
+   "news": "Everything you approved is in and the build is frozen. A fresh player plays both evenings with the pad alone tonight, a second one on Saturday on the mended build. Frank's punch gets faster on Saturday morning.",
    "wait": "Sunday about noon"
   },
   {

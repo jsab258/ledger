@@ -19,5 +19,5 @@ Looked at: branch wip, production/research/lane/measurements/STATUS.md and produ
 ## Dropped on purpose, stays dropped
 The rest of November's plan (142 hours): more driving games, hour shares, headlamps, more heat.
 
-## Proposed to him
+## Proposed to him, and his answer at 22:55: "All" (so passers-by too, last row of gunrows)
 (a) Punch to about 0.25 s, looked at as film, in Saturday's mending of together. (b) Monday's gunrows also reads the eye without a gun: on foot, in a room, in a talk, running; and how people hold themselves in a talk (how often they look away, shift weight, move a hand), for "talks as real scenes": 1 to 1.5 points. (c) Passers-by later, with "small life".
