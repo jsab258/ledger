@@ -23,6 +23,8 @@ export const GRIP = {
   fist: { f: [[78, 92, 50, 0], [82, 94, 52, 0], [84, 94, 52, 0], [84, 90, 50, 0]], t: [74, 48, 46, 34] },
   open: { f: [[2, 8, 5, 7], [2, 7, 4, 2], [4, 9, 5, -4], [6, 11, 7, -11]], t: [30, 46, 2, 2] },
   cup: { f: [[30, 38, 20, 1], [34, 42, 22, 0], [36, 44, 23, -1], [36, 42, 22, -3]], t: [58, 46, 10, 14] },
+  /** flat on a wound */
+  press: { f: [[8, 14, 9, 3], [7, 13, 8, 0], [9, 14, 9, -2], [12, 16, 10, -5]], t: [26, 40, 6, 8] },
   // these were not guessed: a program closed each finger round the real gun until it touched (the seat of the hand in person.js belongs to them)
   /** round the wood of a grip, the first finger at the trigger */
   pistol: { f: [[1, 87, 17, 8], [68, 81, 46, -5], [67, 79, 44, -3], [49, 71, 40, -4]], t: [70, 66, 48, 22] },
@@ -95,4 +97,4 @@ export class Hands3 {
     } this.root.updateMatrixWorld(true); this.skel.update();
   }
 }
-void ONE;
+

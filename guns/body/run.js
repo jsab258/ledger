@@ -11,7 +11,7 @@ export function along(K, s, o) {
 }
 const O = [0, 0, 0, 0];
 /** turns foot j (and the toes) flat along `yaw`, toes down by `a` */
-function sole(Q, j, yaw, a, k) { const y = yaw / 2, p = a / 2, sy = Math.sin(y), cy = Math.cos(y), sx = Math.sin(p), cx = Math.cos(p), T = [cy * sx, sy * cx, -sy * sx, cy * cx], o = 4 * j; let d = 0; for (let i = 0; i < 4; i++) d += Q[o + i] * T[i]; const s = d < 0 ? -1 : 1; let l = 0; for (let i = 0; i < 4; i++) { const v = Q[o + i] * (1 - k) + s * T[i] * k; Q[o + i] = v; l += v * v; } l = 1 / Math.sqrt(l); for (let i = 0; i < 4; i++) Q[o + i] *= l; }
+export function sole(Q, j, yaw, a, k) { const y = yaw / 2, p = a / 2, sy = Math.sin(y), cy = Math.cos(y), sx = Math.sin(p), cx = Math.cos(p), T = [cy * sx, sy * cx, -sy * sx, cy * cx], o = 4 * j; let d = 0; for (let i = 0; i < 4; i++) d += Q[o + i] * T[i]; const s = d < 0 ? -1 : 1; let l = 0; for (let i = 0; i < 4; i++) { const v = Q[o + i] * (1 - k) + s * T[i] * k; Q[o + i] = v; l += v * v; } l = 1 / Math.sqrt(l); for (let i = 0; i < 4; i++) Q[o + i] *= l; }
 
 export class Run {
   constructor() { this.halt = null; this.w = 0; this.ph = 0; this.v = 0; this.acc = 0; this.hx = 0; this.hz = 1; this.land = [false, false]; this.f = [0, 1].map(() => ({ down: false, x: 0, z: 0, r: [0, 0.1, 0], th: 0, toe: 0, from: [0, 0.1, 0, 0] })); }
