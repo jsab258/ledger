@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2027-01-01T12:36+01:00",
+ "updated": "2027-01-01T12:54+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -370,16 +370,15 @@
   },
   {
    "where": "pc",
-   "state": "waiting",
+   "state": "running",
    "steps": [],
    "name": "Three scenes beside professionals",
    "what": "Three scenes of about a minute, written as whole scenes and spoken with an intention: each as it is today, new, and next to professional actors.",
-   "wait": "Monday 4 January, 14:00",
    "fit": "Your measure: professional writers and actors. Only after your yes are the other people written and recorded anew.",
    "q": "speak",
-   "start": "2027-01-04T14:00",
-   "news": "Your Ok of Friday 03:16, in place of the rhythm job. Ron brings bad news, Ada and Haigh at her door, Danny wants his money. About 2 points.",
-   "at": "2027-01-04T14:00"
+   "start": "2027-01-01T13:05",
+   "news": "Brought forward from Monday: until Monday 01:00 work costs half.",
+   "at": "2027-01-01T13:05"
   },
   {
    "where": "pc",
@@ -764,14 +763,15 @@
   },
   {
    "where": "pc",
-   "state": "waiting",
+   "state": "running",
    "steps": [],
    "name": "The first joining",
-   "what": "Sunday's evening: the mended night, the new walk and the movements you pass, together in one game, with two changes that make it faster.",
-   "wait": "after the speed run of Friday night",
+   "what": "Sunday's game: the mended night, the Thursday after it, water, trees and puddles, the smoking man, the crate and the envelope, the voices of Haigh, Ada and Ron, the new surnames, better lines for the pad, and two changes that make it faster. Not the new walk, not the other sixteen movements.",
    "fit": "Without it you would decide on Sunday from pieces that never stood together.",
    "q": "speed",
-   "start": "2027-01-02"
+   "start": "2027-01-01T13:15",
+   "at": "2027-01-01T13:15",
+   "news": "Begins on Friday instead of Saturday, so that two fresh players can play it through before you do."
   },
   {
    "where": "pc",
@@ -835,15 +835,15 @@
   },
   {
    "where": "pc",
-   "state": "waiting",
+   "state": "running",
    "steps": [],
    "name": "Two movements made whole",
    "what": "The old man who is helped up, then the two women who talk, made anew out of one recording of both people together: nothing cut, feet as recorded, every touch listed, real fingers, and as much care as your fight scene got.",
    "fit": "The proof of the way. If you find a fault at first sight, no more are made like this. If not, the other movements follow.",
    "q": "move",
-   "start": "2027-01-04T13:10",
-   "wait": "Monday 4 January, 13:10, right after the library of real hands",
-   "news": "Your ok of Friday 12:35."
+   "start": "2027-01-01T13:05",
+   "news": "Brought forward from Monday on your word of Friday 12:51: until Monday 01:00 work costs half.",
+   "at": "2027-01-01T13:05"
   },
   {
    "where": "pc",

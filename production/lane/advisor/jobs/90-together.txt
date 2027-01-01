@@ -1,0 +1,17 @@
+model: claude-opus-5-6
+effort: max
+not before: 2027-01-01 13:15
+
+/goal ONE game for the owner's Sunday: the evening he knows, the Thursday after it, and everything he has approved this week, in one build that holds. Met only when (1) together\PLAY.bat starts it; base join1's last build, then one piece after the other in the order of block "together", each with its own switch, each kept only if the game with it is no worse than before (checks, a look, speed); what breaks stays out and is named; (2) nobody has two names and nobody two voices: Ron's new lines are in, the surnames are the new ones wherever one reads or hears them, the town is called by one name; (3) two fresh players who were told nothing play Wednesday and Thursday to the end on the FINAL build in a real window, one of them lying to everybody: no crash, no standstill, nobody knows what he cannot know, and both say what was worst; what they found is mended and looked at again in the window; (4) speed: the same walk, the same drive, rain at dusk, at 3440 x 1440, old and new: never under 30 in any second, the worst second named with its place; (5) SUNDAY.md, one phone screen for him: how to start, what is new and where he sees it, what is still wrong, worst first, no praise; (6) evening\PLAY.bat still starts the old one, untouched; (7) TERMS.md: the sheet of words as in the block, last of all, falls first. Or at Sunday 3 January, 12:00, or at PRICE: 3 points: then the best that HOLDS, never the newest that does not. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, end. Nobody answers; you decide.
+
+WHY. On Sunday he plays it and decides from it how January goes on. A piece missing is a small thing; a game that hangs is a lost week.
+
+START. Read block "together" in ..\SOLVED.md and ..\HOUSE-RULES.md first, then ..\join1\STAND.md and NOTES.md, and for each piece only the file the block names. Copy without .git (house rule 16).
+
+THE WAY. First a build that is join1 and nothing else, started, walked, kept: from then on there is always something he can play. Then piece by piece: join, checks, look, keep. By Saturday 20:00 everything that will be in is in; after that only mending. Saturday night the two players, Sunday morning the last look by yourself in the window, both evenings' beginnings and ends, every new piece once from near.
+
+THIS PC. Processor at once. Window and card: today until 16:55 in turns of 20 minutes with rhythm1; then from Saturday 09:45 on they are yours before everybody, but 20:00 to 23:00 belongs to the owner. Write every turn into ..\WINDOW.txt and write free after it. room: 12.
+
+HOUSE. Two helpers at a time at most. Nothing paid, no accounts, no installs. Stop only your own programs, by number; delete only what you made, never through a link. Never open a folder named keys. Change nobody else's folder. Push nothing.
+
+END. REPORT.md, twelve lines, worst first; entry in ..\TEST-ME.md; folder swept.

@@ -959,7 +959,7 @@ Blueprint: 4.6.1, in lane-2026-11, production/lane/blueprint.
 6. The films go to the advisor, who mixes them, asks Astra and then shows the owner without names.
 Blueprint: 5.2, 5.1.1, in lane-2026-11, production/lane/blueprint.
 
-## rhythm1 (job 83, 4 January, 14:00; order rewritten 1 January, 03:20: three scenes instead of the rhythm of all lines)
+## rhythm1 (job 83, 1 January, 13:05, brought forward from Monday; order rewritten 1 January, 03:20: three scenes instead of the rhythm of all lines)
 
 1. Why: the owner, 1 January, 03:11, professional writers and actors are the measure. Thought through in lane-2026-11, production/lane/advisor/writers-actors/NOTES.md. He agreed to the trial at 03:16.
 2. What is good already, do not throw it away: each person's file in the evening (data/words/NAME.json, field sheet: wants, hides, speaks, never) has a want and a secret, each line a hint of what he does (field d). Good lines exist: Ron, "It were me put it in there. For his flowers. I'd not told anybody." What is missing is the scene round them.
@@ -1031,7 +1031,7 @@ Blueprint: 5.2, in lane-2026-11, production/lane/blueprint.
 9. Traps: left and right are mirrored in many readers; a hand seen from its edge fools them all; a thumb has two joints that bend and a root that turns, three angles and not one; smoothing kills small quick moves, which are what makes a hand alive: compare the speed of the fingers with A before and after smoothing.
 Blueprint: 5.2, in lane-2026-11, production/lane/blueprint.
 
-## pair1 (job 89, 4 January, 13:10)
+## pair1 (job 89, 1 January, 13:05; brought forward from Monday)
 
 1. The owner, 1 January, 12:35: "ok" to this proof. Why it exists: lane-2026-11, production/lane/advisor/hands-engine/PLAN.md, last part. Not fingers alone: three of his four faults (1 January, 10:19) were feet, and the twenty movements of ..\touch1 are sewn together from up to five recordings each, 6 to 95 minutes of care.
 2. The recordings lie in ..\hands2\ext\cmu (22_01, 23_01, 18_08, 19_08, .bvh, 120 a second, both people in one frame of space and time). 22_01 pulls somebody up from the seat; 18_08 two talk. Free also in a game that is sold.
@@ -1041,7 +1041,25 @@ Blueprint: 5.2, in lane-2026-11, production/lane/blueprint.
 6. If one of our two bodies makes it impossible (Herbert too heavy, Pauline too small), take two others of ours that fit the recorded two better, and say so. The movement counts here, not the cast.
 7. Touches as in ..\shared\five.zip (a list with who, which hand, where, from when to when) and the solver of ..\hands2 for the last centimetres. Palms on a sleeve, a clasp, a hand under an elbow: look at real films of helping up (..\clips2, ..\clips3) picture by picture first.
 8. Eyes and head: the head is recorded, keep it; only the eyes are ours: to the other's face, to the hands at the grip, and away. Lips in TALK stay shut or as the game moves them; say which. Clothes: not your work; name what disturbs.
-9. From Monday 01:00 everything counts double on this account: 2.5 points are about half of what they were in December. So UP alone, done to the end, comes before both done halfway.
-10. ..\fingers1 is ready on Monday at 12:00. If its films failed its own test, its glove recordings stay and are enough for UP; for TALK take the nearest and say so.
+9. Brought forward on the owner's word of 1 January, 12:51 (use the allowance while it counts half, until Monday 01:00). 2.5 points should carry both; still UP is done to the end before TALK begins.
+10. ..\fingers1 is ready on Sunday 3 January, 16:00 at the latest, its glove recordings earlier. If its films failed its own test, its glove recordings stay and are enough for UP; for TALK take the nearest and say so.
 11. Not for the owner's eye by your word. The advisor looks first, then Astra for the whole, then he, without names.
 Blueprint: 5.2, 1.6, in lane-2026-11, production/lane/blueprint.
+
+## together (job 90, 1 January, 13:15)
+
+1. The owner's order since 30 December: one piece after the other goes into the evening he plays; he plays it on Sunday 3 January. Best quality first, but never under 30 pictures a second.
+2. BASE: ..\join1\both (build 0101-0045_join1, state a0ffcc9; the mended night up to d466d9c is in it). If mend5 has changed something after that (..\mend5\REPORT.md, 1 January, 05:43), take it with tools\takeover.sh. Checks: tools\row.sh, the ruler, tools\final.sh freezes a build. Its last mends have been played by nobody, its 1,100 new lines heard by nobody.
+3. THE PIECES, in this order; each only as he approved it:
+   a. Water, bare trees, puddles ("very nice, clear improvement"): ..\water1\NOTES.md and REPORT.md, folder town\game\src\w1 and the lines marked w1 in six files; made on mend4d, so three-way. Puddles and shoes' shade: street\. +1.1 ms at most.
+   b. Voices: Haigh and Ada as approved; RON new, 559 lines, ready Saturday 07:00 (..\livevoice\READY-RON.txt; not there: leave Ron as he is, recorded AND live, never half). Live voices of Ron, Haigh, Ada as in ..\livevoice\PLAY-LIVE-VOICES.bat; recorded and live must be the same man. .2 s of quiet before each recorded line: lips and picture start with the sound.
+   c. Names: Suddaby Hollamby, Laverack Laslett, Welburn Weller, Cammack Coomber, Kitching Kennard; Haigh keeps his. In Ron's new lines they are new already. So change them everywhere one reads (sheets, book, paper, signs, lines) and in what the live answers know; count the recorded lines of others that still SAY an old one: few, and the voice stands (..\join1's tools): speak them again; many: use the line without the name, or the written one. ..\south1\INVENTORY.json knows the places. The rest of the move to Kent is not your work: people go on talking northern.
+   d. Smoking at the rail and the man with the crate (..\touch1, he said ok), and the envelope as it is (he: into Sunday "as it is"). NOT the other sixteen movements, NOT the new walk: refused for now.
+   e. Lines made for the moment for who plays with a pad (..\suggest\STAND.md, one command). In only if a whole evening in the window shows no line that does not fit and no wait that one notices; else the written list stays, switch off.
+   f. The two speed changes of ..\stress\REPORT.md: people worked out beside the page first (2 to 3 ms); far people drawn in one go only if walking up to ten of them shows no switch of a person (he sees that at once) and rain gains by it.
+4. KNOWN FAULTS he may meet, mend if cheap, else name: Rita misunderstands money said in his own words; a promised constable never knocks; "cross" read as strike out; start 45 s, the very first time three minutes (begin once yourself so that his is not the first); the night says nothing of Rita, Ron and Darren on its last pages.
+5. Traps of earlier joins: both sides owned the same fact (SEAM.md says who owns what); the save grew twelvefold; a speed comparison on a busy PC says nothing unless both games run under the same load; the page's own first start after a change builds all drawing programs anew.
+6. His pad: buttons after blueprint/controls/CHANGE-2026-12-25.md; nothing may shift.
+7. TERMS.md (his ok of 30 December): about sixty words of https://hypercho.com that are not for shooters or jumping games, each with yes, no or not needed for OUR picture as it stands in this build, and where one sees it; for the reviewers. Read there, take nothing. Never named by us so far: leading the eye, wind-up and follow-through, a pattern thrown by blinds, moonlight, shade of passing clouds, dark corners that still shine, the pitch of a passing car, not drawing what stands behind houses.
+8. Freeze the last good state every time; the last frozen one is what he gets if the clock runs out.
+Blueprint: 9 (machinery), 1.1, in lane-2026-11, production/lane/blueprint.
