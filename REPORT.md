@@ -1,15 +1,17 @@
 # REPORT: guns in a yard of their own
 
-(How it gets into our game stands in JOIN.md, what the players said in play/STRANGERS.md, all numbers in guns/guns.json. The first yard's report is REPORT_YARD.md.)
+(How it joins our game: JOIN.md. What the players said: play/STRANGERS.md. All numbers: guns/guns.json. The first yard's report is REPORT_YARD.md.)
 
-**What is good.** One shot has weight: the gun must be drawn, raised and held still, it jumps, comes back late, and the street answers with light, voices and a constable. A fight is a story: two men break the gate, one comes round by the quay and shouts it, they count Frank's shots aloud, one begs to carry the other off. All five strangers could say why their last fight went as it did and what they would try next. The page at the end names the cause of every hit and draws it on a plan.
+**What is good.** One shot has weight: the gun must be drawn, raised and held still, it jumps and comes back late, and the street answers with light, voices and a constable. A fight is a story: two men break the gate, one comes round by the quay and shouts it, they count Frank's shots aloud, one begs to carry the other off. All five strangers could say why their last fight went as it did and what they would try next; the page at the end names the cause of every hit. In 900 fights played by program, each of the six kinds of player came out well 40 to 66 times in 100.
 
-**What is dull.** The first ten seconds, before the gate gives way; in half of the later fights they come sooner. Two men who are not hurt seldom give way to words alone. The man with the bag has few sentences; after three visits one knows him. The range is only a range.
+**What is dull.** The first ten seconds, before the gate gives way. Two unhurt men seldom give in to words. The man with the bag has few sentences. The range is only a range.
+
+**What the last critic broke, now mended.** With empty hands and a slow walk one could stroll out between two drawn guns, 95 times in 100. Now they run after him and take hold of him: none of 304 got away. There was also a place to get wedged, a way off the edge of the world and a loss of sound. The strongest way left is patience: crouched behind the low wall, gun hidden, shooting the first man who comes round. It wins 83 times in 100. I tried five cures and found none.
 
 **What is not proven.**
 
-- 60 pictures a second. This machine has no graphics card. One step of the game takes half a thousandth of a second, a picture 112 draw calls, and the page draws coarser by itself if it is slow. Somebody must look at it on a real computer.
-- The sound. It was made, measured and looked at as a picture. No human ear has judged the bang, the echo or the voices.
+- 60 pictures a second. There is no graphics card here. Somebody must look at it on a real computer.
+- The sound. It was measured, but no human ear has judged the bang, the echo or the voices.
 - The pad. A program has pressed its buttons, no thumb has.
-- The strangers were programs that play by hand, with pictures and words, not people at a screen. There were five, not six: the second round ended with two, as you ordered.
-- The barrel comes back in 0.36 seconds, not in 0.1 as in other games, because 0.1 had no weight. That is taste.
+- The strangers were programs that play by hand, with pictures and words. They were five, not six, and nobody fresh has played since the critic: you ordered it so.
+- The barrel comes back in 0.36 seconds, not in 0.1 as in other games: 0.1 had no weight. That is taste.

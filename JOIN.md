@@ -91,6 +91,6 @@ Measured on a machine without a graphics card, so the picture itself could not b
 
 - one step of the fight, with bodies, smoke and sound events: about 0.5 ms of the 16.7 ms that one picture may take;
 - 112 draw calls, 164 thousand triangles, 54 textures;
-- 54 files, 7.1 MB, of which the voices are 5.6 MB.
+- 54 files, 7.2 MB, of which the voices are 5.6 MB.
 
 If a picture takes longer than 18.6 ms, the page draws it coarser by itself until it does not.
