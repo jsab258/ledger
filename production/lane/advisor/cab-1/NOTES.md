@@ -23,3 +23,8 @@
 - Only the passenger side is in the pictures. Dent, rust and bare front wheel are the painter's: how worn Frank's cab is stays open.
 - WAITS for his pick. Then cab-1/PROMPT.txt (third account, from 7 January 04:00, after the rest of the guns).
 - C:\tmp\t1: three trial pictures of the job, written there by a wrong path, outside ledger-work: needs his yes to delete (ask in a summary, once).
+
+## 1 January, 12:14: HIS PICK: A. And: "not sure why you're even showing me B/C and even D, they don't look like 90s cars to me. did you research any of this?"
+- HE IS RIGHT. outlines.py blended measures of nineteen real cars "from memory", among them cars of the sixties and seventies (Hunter, 2500, Ital), because my order asked for an "old-fashioned" one; nobody looked at a photograph of a minicab of 1990. I saw that C was too modern and D drawn, and showed them all the same.
+- RULE: an invented thing of 1990 (car, shop, clothes, tool) begins with photographs of the real ones of 1985 to 1990, looked at part by part, before anything is drawn; what does not fit the time is not shown to him.
+- FIRST PART OF cab-1/PROMPT.txt: A beside photographs of what really drove as minicabs outside London then (Ford Sierra, Vauxhall Cavalier, Nissan Bluebird, Peugeot 405, Lada: https://www.taxi-point.co.uk/post/taxi-drivers-look-back-on-the-1990s-a-licence-to-print-money-maps-in-the-glovebox-and-diesel-at ; also Montego, Carina): nose, lamps, glass, pillars, bumpers, wheels, inside; correct A, then build. Photographs only to look at.

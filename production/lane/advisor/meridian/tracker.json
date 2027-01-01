@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2027-01-01T11:57+01:00",
+ "updated": "2027-01-01T12:24+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -269,7 +269,7 @@
    "what": "Photographs of a car that does not exist: four designs of our cab, each from behind, from the front and from the side, and on a wet street at dusk.",
    "fit": "You pick one, then the cab is built from it.",
    "q": "places",
-   "news": "Finished on Friday at 11:01, on the picture page. Looked at by the advisor: A is the most believable car of its time; C looks too modern for its plate. You pick one.",
+   "news": "Finished on Friday at 11:01. You picked A. The designs came from remembered measures, not from photographs of the time; that is made good before A is built.",
    "start": "2027-01-01T07:00",
    "at": "2027-01-01T11:01"
   },
@@ -279,11 +279,11 @@
    "steps": [],
    "name": "The cab",
    "what": "One car at the best quality we can reach.",
-   "wait": "your pick of the four designs, then the third account from Thursday 7 January, after the guns",
+   "wait": "third account from Thursday 7 January, after the guns",
    "fit": "You see it from close up nearly every minute you drive.",
    "q": "places",
    "start": "2027-01-07",
-   "news": "Your two points of Thursday: pictures of our own invented car first, and damage from the start: scratches, dents, broken lamps, things that hang and fall off, a bent wheel."
+   "news": "You picked design A on Friday. First it is held against photographs of real minicabs of the late eighties and corrected. Damage is in from the start: scratches, dents, broken lamps, things that hang and fall off, a bent wheel."
   },
   {
    "where": "cloud",

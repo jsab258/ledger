@@ -1,0 +1,30 @@
+# Hands, feet and two people: the approach of 1 January 2027, 12:13 (his order: "think about a proper approach")
+
+His words: no mocap packs "or anything" bought. Our own animations, our own engine, hands learned from videos of hands; use his X links, search X and GitHub. STATUS: proposed, waits for his go. touch2 (Tue 5 Jan 07:00) stays laid until then.
+
+## What we have and had forgotten to say
+- OUR OWN ENGINE EXISTS, for walking: three small networks, learned on the processor from recorded people, 2 MB, no recording is played (movement\METHOD.md). It has no fingers, because CMU, ACCAD, 100STYLE and Kimodo have none.
+- OUR OWN FILM READER EXISTS: film-machine-2026-12-29 reads bodies and, where the film shows them, fingers (21 marks a hand, fingers.py), on the processor; 5 to 32 minutes a clip. Planted feet stay within 1 cm in 97 of 100 stands.
+- Handcraft (MIT, 64 finger movements, 60 a second) lies here since 28 December. Taken from it: grips and joint limits only (hands2). Its FINGER LAYER over a moving body was never tried. My omission.
+- touch1's fingers are invented throughout: free hands move by a formula with chance in it (fingerlife.py), touching hands hold a pose set by hand; the thumb he found (21.3 to 22.8 s) lies in such a set pose.
+
+## Found today
+- Body2Hands (CVPR 2021): fingers learned from arm movement, taught with internet videos. His idea, proven in research: https://people.eecs.berkeley.edu/~evonne_ng/projects/body2hands/ (its model is not for us; the way is).
+- HandsInMotion (10 December 2026): 6,610 recordings with body and fingers, 84 everyday gestures, 30 people, 120 a second; model body to fingers, three days on one strong card. Data link still empty, terms not stated: look again every week. https://arxiv.org/abs/2612.16585
+- 25th-procedural-hands (MIT, three.js): fingers close on a thing until they touch, 0.05 ms. Read its grasp.js for the touch.
+- GEM-X (NVIDIA, hands since 21 October), BYOMocap (24 December), ExMR, RGB MoCap: readers of film; NVIDIA cards. Not needed while ours reads.
+- X (two searches, his word of 12:13): most people read movement out of film now, real or made by AI; several say hands come out best. AI films cost money: out.
+- His links that count here: ICE_N (key poses, model between: no fingers), conceptual-smooth-rigging (record of every touch), swapp19902 (two people out of ONE film).
+
+## The approach, in layers
+1. BODY: whole recording or whole film, never cut and bent. Feet stay as recorded; the body's way is fitted to them, not the feet to the way.
+2. FINGERS: our own hand engine. In: arm, wrist, what he holds, mood. Out: ten fingers. Taught with real hands read out of free films (archive.org, Wikimedia: talks, interviews, people smoking, drinking, handling things). First as a LIBRARY (the program takes the real piece that fits the arm best), then as a small network like the walk's.
+3. TOUCH: only the last centimetres by rule: fingers close on the thing until they touch.
+4. TWO PEOPLE: only out of one film or one recording of both.
+5. CHECK: eye1, then the advisor, then Astra, then he.
+
+## The proof, before anything is multiplied
+The very piece he found the thumb in (the women who talk), and one with a thing in the hand (mug or cigarette). Three versions, no names: today's fingers; Handcraft's finger layer; real fingers from our library. The network only if the library wins.
+STOP RULE: first the reader is held against recordings whose fingers are known. If it is too coarse or trembles, say so before building on it.
+RISKS: fingers hidden in films; old films are small and grainy; the reader is slow (a light one for hands alone is needed).
+PRICE, a guess: collecting and reading about .5 points, proof about 1.5. Reading 84 % at 12:14: collecting can begin tonight, the rest after Monday 13:00.
