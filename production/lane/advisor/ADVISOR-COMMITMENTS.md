@@ -920,4 +920,4 @@ His words, 19:26: "This is like the 4th time this week you've ignored/ forgotten
   FACES on the picture page (#people, version 1798785273-f91a), my suggestion: Haigh 4, Peart 1, Jason 3 (younger), Pauline 2, Brenda 3, Sheila 1, Darren 2, Frank 1, Danny neither. AFTER HIS PICKS: cast2 (full length; Danny and Jason younger first), new week.
   GUNS: nothing saved since 00:38: he has not typed "continue". Main account 82 % at 06:14, 79 at 02:14. fast1 will very likely wait: look 19:28.
   OWED TODAY: cab pictures at noon (#cab); walk films in the evening (after 13:00 the second version); town to branch pc2/town-3 when it ends; order "together" for Saturday 10:00, now with join1's Thursday (base join1, then mend5p, water, the movements he approves, Ron if recorded; what breaks stays out); hypercho sheet.
-  Next summary: 19:28 (send_later).
+  Next summary: trig_01CtiuuPu7qV9UBfJnTvBNtg (Fri 19:28). Plan page renewed 07:38.
