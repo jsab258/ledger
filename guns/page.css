@@ -9,7 +9,7 @@ canvas#c{display:block;width:100vw;height:100vh;outline:0}
 #edge{background:radial-gradient(ellipse at center,transparent 52%,rgba(8,10,16,.62) 100%);opacity:.55}
 #hurt{background:radial-gradient(ellipse at center,transparent 40%,rgba(70,12,8,.55) 100%)}
 #four{position:fixed;left:26px;top:24px;display:grid;gap:3px;transition:opacity .5s;text-shadow:0 1px 3px #000a}
-#four:before,#tell:not(:empty):before{content:'';position:fixed;left:0;z-index:-1;pointer-events:none}#four:before{top:0;width:32rem;height:26rem;background:radial-gradient(100% 100% at 0 20%,#0a0d13c4,#0a0d1378 48%,transparent)}#tell:not(:empty):before{bottom:0;width:56rem;height:12rem;background:radial-gradient(100% 100% at 0 100%,#0a0d13c0,#0a0d1366 52%,transparent)}
+#four:before,#tell:not(:empty):before{content:'';position:fixed;left:0;z-index:-1;pointer-events:none}#four:before{top:0;width:32rem;height:26rem;background:radial-gradient(100% 80% at 0 20%,#0a0d13c4,#0a0d1378 52%,transparent)}#tell:not(:empty):before{bottom:0;width:56rem;height:12rem;background:radial-gradient(100% 100% at 0 100%,#0a0d13c0,#0a0d1366 52%,transparent)}
 #four button{all:unset;cursor:pointer;display:grid;grid-template-columns:1.5em auto;padding:5px 12px 4px 8px;border-radius:3px;color:var(--ink)}
 #four button b{color:var(--lamp);font-weight:700}#four button i{grid-column:2;font-style:normal;font-size:0.824rem;color:var(--dim);max-width:21em}
 #four button:hover,#four button.on,#four button:focus-visible{background:#0b0e14b8}#four.shy{opacity:0;pointer-events:none}

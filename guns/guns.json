@@ -21,10 +21,10 @@
   },
 
   "aim": {
-    "_why": "sway 1.0 each way steady, x2 moving, x1.5 winded, x3 for a snap shot, settling in 0.4: RULES CS-23 and ROWS. low and braced, tired arm: hand",
+    "_why": "sway 1.0 each way steady, x2 moving, x1.5 winded, x3 for a snap shot, settling in 0.4: RULES CS-23 and ROWS. low and braced, tired arm: hand. arm, stance, twist, side: he stands square with the gun in both hands and his body a little to the left of it, so that from behind his right shoulder the whole of him is seen beside the gun and the man he means is free. camRight, camUp, camBack, fov: the eye, measured from that shoulder; it looks at the point the gun is meant for. men...: how the other two stand, as before",
     "sway": 1.0, "snap": 3.0, "settle": 0.40, "resettle": 0.30, "moving": 2.0, "movingAt": 1.4, "winded": 1.5, "flinch": 1.5, "flinchFor": 1.0, "low": 0.80, "braced": 0.65,
     "holdFree": 7, "holdFull": 14, "tired": 1.6, "walk": 1.25, "pitchUp": 60, "pitchDown": 50,
-    "eyeBack": 0.72, "arm": 0.745, "armTwo": 0.42, "right": 0.33, "eyeUp": 1.60, "eyeUpLow": 1.04, "fov": 36, "fovSteady": 29, "fovFree": 56, "stance": 0.56, "twist": 0.36, "stanceTwo": -0.40, "twistTwo": -0.40, "sideTwo": 0.10, "overFor": 0.5, "over": 0.075,
+    "eyeBack": 0.72, "arm": 0.62, "armTwo": 0.42, "right": 0.33, "eyeUp": 1.60, "eyeUpLow": 1.04, "camRight": 0.36, "camUp": 0.10, "camBack": 1.05, "fov": 38, "fovSteady": 35, "fovFree": 56, "stance": -0.10, "twist": -0.12, "side": 0.16, "stanceTwo": -0.40, "twistTwo": -0.40, "sideTwo": 0.16, "menStance": 0.504, "menTwist": 0.324, "menSideTwo": 0.10, "overFor": 0.5, "over": 0.075,
     "leans": [0, 0.18, 0.34, 0.50, 0.64], "rises": [0, 0.25, 0.5, 0.75, 1.0], "leanFor": 0.20
   },
 
@@ -111,8 +111,8 @@
   },
 
   "fight": {
-    "_why": "hand, and what the strangers said. gateShare: how often Terry comes by the gate and Col by the quay. gateAt: the gate is open; gateAtLong: when both have something to say before; second: the other one, that much later. again: from the second fight on, this often their motor already stands there, and they are sooner by that much. talk: they speak from this near. siren: that long after the first shot, sirenFor until it is here. post: that long a man stays behind the gate post if his friend does not fire. calm: empty hands count as harmless after that long; grab: the gun on him that long, then he is taken hold of; strolls: metres he may move after the word before they run after him. ask: nobody has seen a gun on him: that long between the word and the first shot",
-    "gateShare": 0.62, "longShare": 0.6, "gateAt": 11.0, "gateAtLong": 12.6, "second": 2.4, "again": 0.5, "sooner": 2.2, "talk": 17, "count": 4.9, "siren": [34, 50], "sirenFor": 26, "post": 12, "calm": 0.5, "grab": 2.8, "strolls": 0.7, "ask": 1.4
+    "_why": "hand, and what the strangers said. gateShare: how often Terry comes by the gate and Col by the quay. gateAt: the gate is open; gateAtLong: when both have something to say before; second: the other one, that much later. again: from the second fight on, this often their motor already stands there, and they are sooner by that much. talk: they speak from this near. siren: that long after the first shot, sirenFor until it is here. post: that long a man stays behind the gate post if his friend does not fire; postFrom: shot at this near the gate, he goes back behind the post; grudge: if Frank has fired, they let him go out of the gate that much less often. calm: empty hands count as harmless after that long; grab: the gun on him that long, then he is taken hold of; strolls: metres he may move after the word before they run after him. ask: nobody has seen a gun on him: that long between the word and the first shot",
+    "gateShare": 0.62, "longShare": 0.6, "gateAt": 11.0, "gateAtLong": 12.6, "second": 2.4, "again": 0.5, "sooner": 2.2, "talk": 17, "count": 4.9, "siren": [34, 50], "sirenFor": 26, "post": 12, "postFrom": 7.5, "grudge": 0.45, "calm": 0.5, "grab": 2.8, "strolls": 0.7, "ask": 1.4
   },
 
   "street": {
