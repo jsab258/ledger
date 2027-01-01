@@ -1,0 +1,19 @@
+model: claude-opus-5-6
+effort: max
+not before: 2027-01-05 23:00
+
+/goal One head for each of the eleven people of the evening, so that front and side are plainly the same person. Met only when (1) for each: the chosen front picture is laid onto ONE built head (the head bent to the picture, not the picture redrawn), and every other view is that same head turned: front, half turned left and right, full side; paint only where the front picture could not see (ear, side of the hair, under the jaw); (2) TURN.mp4: each head turns slowly from side to side and back, 60 pictures a second, one light, so that nobody can change on the way; (3) measured: front against half turned at least as alike as two photographs of one real person, by the same program, and no point of the face more than 1.5 mm off between the views; (4) two fresh helpers get fronts and sides mixed and put every pair together rightly; (5) ages as on the sheets, named within 4 years by fresh helpers who know nothing: Jason 20 and Danny 27 above all, then Brenda 50, Peart 62; Danny without blotches, young, quick, not an actor; (6) still plain people of 1990, no model, no face of a known person; (7) Jason no longer in the same jacket as Darren; (8) SHEET.jpg and eleven folders (head as points, its numbers, skin picture, hair) which the builder of these people and the full-length pictures can begin from. Or at Wednesday 6 January, 07:00, or at PRICE: 1.2 points: then the best, and say what is missing. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, end. Nobody answers; you decide.
+
+WHY. The owner, 1 January, 08:05, on the faces of cast1: "Hard to choose faces because side view is often very different from front. But fine we'll go w your suggestions if you improve as suggsted". The two views were painted one by one; that is the fault, and painting them more carefully does not end it.
+
+START. Read block "cast2" in ..\SOLVED.md and ..\HOUSE-RULES.md first, then ..\cast1\NOTES.md and REPORT.md.
+
+CHOSEN. Haigh 4, Peart 1, Jason 3, Pauline 2, Brenda 3, Sheila 1, Darren 2, Frank 1; Ron and Ada as they are; Danny neither: a new front for him first, three to choose the best from, yourself. Where the front itself is mended (age), mend the front, then the head, then the views: always in this order.
+
+THE WAY. First one person from beginning to end, Haigh: if his side view is not plainly him, question the way before the other ten. Worst case is the hair: build it once round the head and turn it with the head; a painted wig for each view is the old fault again. Look at every view at the size of the page yourself.
+
+THIS PC. Card through the night, yours from 23:00; write into ..\WINDOW.txt and leave it if the owner or a game is there. Nothing near the card before 23:00. 3 GB at most.
+
+HOUSE. Two helpers at a time at most. Nothing paid, no accounts, no installs. Stop only your own programs, by number; delete only what you made, never through a link. Never open a folder named keys. Push nothing.
+
+END. REPORT.md, twelve lines, worst first.

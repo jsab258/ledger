@@ -990,3 +990,16 @@ Blueprint: 2.1.1, 3.6.1, in lane-2026-11, production/lane/blueprint.
 4. Only the second and third account and nobody else ever worked on this branch; the session of the third is parked and does not write until this is done.
 5. Learned there: an own check proves the mending, a player proves the town; never talk a player into going on; whole runs over 100 lives in parts and in the background.
 Blueprint: 2.1, 3.1, 8.1, in lane-2026-11, production/lane/blueprint.
+
+## cast2 (job 86, 5 January, 23:00)
+
+1. The owner, 1 January, 08:05: side views are often very different from the front; the advisor's suggestions hold if the faces are improved as suggested (Danny again and younger, Jason younger, Brenda nearer to 50).
+2. Why it happened: cast1 painted front and half turned one by one over the same bones (paint.py, .46 to .54 of full freedom), and the front pictures were corrected afterwards without the turned ones (REPORT, line 5).
+3. The step that is missing exists already: lane-2026-11, production/lane/advisor/rita-1/faces, README point 6, tohead.py: the head bent to a painted picture in the model's own 253 numbers (GNM, Google's free head), for Mandy 0.8 to 1.3 mm before, 0.5 to 1.0 after. align.py and its 106 points beside it. New is only what follows: the front picture as colour on that head, then turning the head.
+4. Which head belongs to whom: ..\cast1\tools\people.py (chance heads of rita-1/faces), the six with an approved face on their own built heads (approved.py, built.py). Frozen by his word: Ron P2, Sheila S4 with its hair, Darren S6, Frank L1. He has now seen the changed Sheila 1 and Darren 2 beside his old choice and agreed: these are the targets.
+5. Hair on a GNM head, a whole recipe and moving examples: rita-1/NOTES.md, lines of 29 December. For these pictures a simple shell with strands round the edge is enough, as long as it turns with the head.
+6. Traps of the card and of RealVisXL: cast1\NOTES.md, "Canvases" and "Traps"; 896 x 1152 and ComfyUI's own encoder hang the card.
+7. Jason and Darren both wear the purple shell suit by the blueprint; the advisor decides: Darren keeps it, Jason gets one of his own (navy and white, worn). Names: Pauline Kennard, Brenda Laslett, Danny Coomber.
+8. Faces that remind of somebody known: most helpers refuse the question. Ask instead whether the face could hang in a film poster, and change the one that could.
+9. After this: full-length pictures as with Mandy (mandy2), then the builders on the third account.
+Blueprint: 5.1.1, in lane-2026-11, production/lane/blueprint.
