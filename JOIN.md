@@ -38,7 +38,7 @@ So any street of the game can hold a gunfight as soon as its walls are known as 
 
 ## People
 
-A man in this is a few numbers: `nerve` (0 to 1), a gun and its rounds, a friend or none, and a voice. Everything else follows: whether he gives up at gunpoint, runs or reaches for his own; whether he goes round the side; when he has had enough. Bystanders and the constable are the same man with other lists (`street.js`).
+A man in this is a few numbers: `nerve` (0 to 1), a gun and its rounds, a friend or none, and a voice. Everything else follows: whether he gives up at gunpoint, runs or reaches for his own; whether he goes round the side; when he has had enough. The weights stand in `guns.json`: `will` (what makes him firm), `fright` (what frightens him, and for how long), `held` (a gun on him before his own is up), `plans` (what he does next), `len` (the man alone with a bag). Bystanders and the constable are the same man with other lists (`street.js`).
 
 - **Shouts are true.** Each sentence has a rule that is asked again in the moment it is spoken (`TRUE` in `gunmen.js`). New sentences belong in `lines.js` with such a rule.
 - **What goes into the town's memory** (all of it stands in `g.log`): who was threatened and by whom, who gave up, who was let go, who was hit and by which gun, how many shots the street heard, who telephoned, who saw Frank's face with a gun in his hand. The man at gunpoint already remembers here: the second time he is quicker, for better or worse.

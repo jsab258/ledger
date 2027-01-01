@@ -71,9 +71,15 @@
   },
 
   "menace": {
-    "_why": "RULES CS-10 and CS-46: a gun shown weighs 0.6, aimed 0.85, near and aimed 1.0; a warning shot adds 0.25. lone: RANGE, a shown revolver folds 68 of 100 lone men, 12 of 100 when two stand together. nerve is dealt evenly between 0 and 1. two: 11, one under the paper, for with 12 those who only threaten came out too well in the first counts. hurt: how much a wound adds; the paper has none, but every stranger tried his words on a man just hit, and half of the hurt give way",
+    "_why": "RULES CS-10 and CS-46: a gun shown weighs 0.6, aimed 0.85, near and aimed 1.0; a warning shot adds 0.25. lone: RANGE, a shown revolver folds 68 of 100 lone men, 12 of 100 when two stand together. nerve is dealt evenly between 0 and 1. two: 13, one over the paper, for with 11 those who only threaten came out badly too often once the cheap tricks were shut. hurt: how much a wound adds; the paper has none, but every stranger tried his words on a man just hit, and half of the hurt give way",
     "shown": 0.60, "aimed": 0.85, "near": 0.15, "nearAt": 5, "warn": 0.25, "words": 0.12, "bluffCaught": -0.35, "lone": 0.68, "two": 0.13, "apart": 0.50, "hurt": 0.32,
     "fold": 1.0, "think": [0.7, 1.7], "tell": 1.5, "reach": 0.55
+  },
+
+  "len": {
+    "_why": "the man with the bag (by hand and by counts over nerves). far: beyond so many metres the gun counts less, per metre; words: at most, and how fast they wear off; shotAt, bluffed, wound: what he remembers; bored: a gun that only points loses its force, after seconds, per second, at most; asked: chance to obey, and what his dread adds; bold: a nerve from which he may reach for his own, and the chance; runs: nerve below, farther than, chance; gives: dread over his nerve that makes him give up by himself, after seconds; runsFar; tries: margin, seconds, silence, nerve, chance; away: Frank looks off: nerve to reach, nerve to run, chance; lookOff: seconds without the gun on him; bag: he uses the bending down; caught: Frank says he has seen it; stop: shouted at while running; trust: kind words; race: he tries to be quicker than Frank's draw",
+    "far": [9, 0.035], "words": 0.2, "wordsFade": 0.03, "shotAt": 0.12, "bluffed": -0.18, "wound": 0.35, "bored": [7, 0.018, 0.3], "asked": [0.45, 1.1], "bold": [0.6, 0.55], "runs": [0.45, 5, 0.6], "gives": [0.30, 2.2], "runsFar": [9.5, 0.6, 0.4],
+    "tries": [-0.05, 3.5, 2.5, 0.62, 0.30], "away": [0.58, 0.40, 0.35], "lookOff": [1.1, 1.5], "bag": [0.66, 0.40], "caught": [1.25, 0.55], "stop": [1.05, 0.9, 0.15, 7, 0.05], "trust": [0.12, 0.35], "race": [0.7, 0.62, 1.5]
   },
 
   "men": {
@@ -81,6 +87,27 @@
     "press": 0.60, "hold": 0.35, "down": 0.15, "missNear": 0.25, "missFar": 0.10, "missNearAt": 1.0, "missFarAt": 3.0, "rushed": 0.6, "fear": 3.6, "fearMore": 0.6, "fearCap": 10,
     "coverWithin": 7, "dash": 5.2, "up": 0.5, "covering": 1.5, "friend": 1.0, "rush": 1.0, "flankFar": 40, "flankLong": 20, "yieldAt": 8, "behind": 8, "again": 0.5, "grudge": 0.6, "hunt": 120,
     "raise": 0.45, "look": 0.22, "eyeIn": 7, "eyeFar": 1.7, "eyeSure": 0.5, "eyeCover": 0.25, "eyeUp": 1.0, "eyeStay": [8, 16], "eyeLost": 5, "afterHit": [1.0, 1.8], "sawFar": 11, "sway": 1.45, "swayMove": 2.0, "lag": 0.22, "settle": 0.9, "between": [0.80, 1.6], "peek": [1.4, 3.2], "hide": [1.2, 3.4], "walk": 1.5, "run": 4.9, "react": [0.28, 0.55]
+  },
+
+  "will": {
+    "_why": "how firm a man is, before his fear is taken off (RULES CS-36 gives the bands, the weights are by hand and by counts). base and nerve: where he starts; late: everybody grows impatient; talk: words that nothing came of; friend: one at his side, friendFar: one who cannot see Frank; friendDown, friendGone; dry: he believes Frank empty; hurtSeen: he has hit Frank; hurt, side, limp: his own wounds; siren: at once, and with its nearness; broken: Frank has broken a truce; fear: how much of his fear counts",
+    "base": 0.42, "nerve": 0.42, "late": 0.22, "talk": 0.06, "talkMost": 0.30, "friend": 0.10, "friendFar": 0.02, "friendDown": -0.07, "friendGone": -0.09, "dry": 0.16, "hurtSeen": 0.10,
+    "hurt": -0.18, "side": -0.30, "limp": -0.12, "noGun": -0.18, "noRounds": -0.30, "siren": [-0.10, -0.75], "broken": 0.12, "fear": 0.42
+  },
+
+  "fright": {
+    "_why": "how much a thing frightens, and for how many seconds (near misses stand under men). heard: any shot; fooled: the gun he thought empty fires; armAgain: a second hit in the arm; mateDown, mateUp (hands up), mateRuns; aimed: a barrel on him, gun low or up, again every so often; walk, word: what Frank says; sky: a shot in the air counts that much of a near miss",
+    "heard": [0.05, 1.5], "fooled": 0.3, "armAgain": [0.5, 9], "mateDown": [0.24, 5], "mateUp": [0.32, 6], "mateRuns": [0.18, 5], "runsAt": 2.8, "aimed": [0.05, 0.015, 2.5], "aimedAgain": 1.2, "walk": [0.04, 3], "word": [0.5, 0.7, 3.5], "sky": 0.5
+  },
+
+  "held": {
+    "_why": "a gun on him before his own is up: he stands still and thinks. think: seconds at least, more with less nerve, and chance; yield: chance to give up when he has thought, less nerve, less when his friend is at his side, more alone; told: the same when Frank tells him to drop it, or to go; nervePays: how much his nerve takes off it; two: his friend is up; warned: a warning shot before; again: every further word counts that much",
+    "think": [2.2, 2.0, 0.8], "yield": 0.95, "nervePays": 1.05, "backed": 0.12, "alone": 0.08, "least": 0.03, "most": 0.85, "drop": 1.08, "walk": 1.22, "two": 0.20, "warned": 0.2, "again": 0.7
+  },
+
+  "plans": {
+    "_why": "what he does next, in shares, from the counts: flank: one goes round while the other holds him (more with time), at most every so many seconds; advance: to cover nearer by; loadEarly: loads with a round or two left, unseen; rush: dares it when Frank is empty, at most every so often; late: nobody has found him for so long, then they search",
+    "flank": [0.45, 0.3, 7], "advance": [0.62, 0.3, 6.5], "loadEarly": 0.55, "rushOver": 0.12, "rushAgain": 6, "lost": 4.5
   },
 
   "fight": {

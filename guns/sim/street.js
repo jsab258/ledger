@@ -59,7 +59,7 @@ class Constable extends Man {
   call(key, o) { return this.g.say(this, key, null, o); }
   think(dt) {
     const g = this.g, F = g.frank, a = this.act; if (this.down) return; a.t += dt; const see = this.sight > 0 && this.far(F) < 45; if (see && F.gun && !this.armed) { this.armedT = (this.armedT || 0) + dt; if (this.armedT > 0.6) { this.armed = this.knows = true; g.note('saw', { who: this, far: this.far(F) }); this.call('armed', { urgent: true }); g.later(2.4, () => !this.down && this.sight > 0 && this.call(F.gun ? 'putdown' : 'stay')); } }
-    if (this.here && this.far(F) < T.keep && (this.armed || this.knows) && a.k !== 'back') this.now('back'); this['do_' + a.k](dt, a);
+    if (this.here && this.far(F) < T.keep && (this.armed || this.knows) && a.k !== 'back' && this.x > -9) this.now('back'); this['do_' + a.k](dt, a);
   }
   do_come(dt, a) { if (!a.on) { a.on = true; this.go(this.stopAt[0], this.stopAt[1], { run: true, near: 0.4 }); } if (this.arrived) { this.here = true; g_note(this); this.now('keep', { step: 0 }); } }
   /** stands well off, by the lamp post, with his back half to the wall: talks into his radio, sends people behind him */
