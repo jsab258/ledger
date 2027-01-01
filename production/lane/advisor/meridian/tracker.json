@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2027-01-01T19:31+01:00",
+ "updated": "2027-01-01T22:35+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -574,6 +574,18 @@
    "news": "Tried on your PC on Friday evening: BACK. Fast enough (94 pictures a second, worst second 64) and the pad works, but near walls the eye jumps or sees only brick, and shots go into your own cover. Being mended tonight; two fresh players on Saturday morning.",
    "at": "2027-01-01T19:34",
    "wait": "Saturday about noon"
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "How finished games aim: measured",
+   "what": "Range, menace, a fight with cover, one shot in the street. New: the echo of a shot is worked out from the walls around it.",
+   "fit": "In a yard of their own, like the hiding yard, so that the PC works for the evening you play on Sunday.",
+   "q": "game",
+   "start": "2026-12-31T11:04",
+   "news": "Your go of Friday 22:34. The eye while aiming and near walls, turning with the pad, the kick: read from GTA VI, The Last of Us Part II and Red Dead 2, and from ours with the same ruler.",
+   "wait": "Monday 4 January, 13:10"
   },
   {
    "where": "later",

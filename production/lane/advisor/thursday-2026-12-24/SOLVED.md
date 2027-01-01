@@ -1085,3 +1085,14 @@ Blueprint: 1.9 and 5.2, in lane-2026-11, production/lane/blueprint.
 4. NOT yours: patience behind the low wall (third account, Thursday), men gliding when they rise or stoop (a movement matter, after his judgement of Monday's proof), the looks of people and yard.
 5. What he finds first in our builds: PLAYERS.md, last row of the table too.
 Blueprint: 1.9 and 5.2, in lane-2026-11, production/lane/blueprint.
+
+## gunrows (job 93, 4 January, 13:10)
+
+1. Read already, do not read again: ref/guns/ROWS.md and READINGS.md of branch exp/guns (7 December; GTA V, Red Dead 2, GTA IV: pace of fire, loading, second barrel, draw, fall after a hit). Both are copied into ..\gunplay2\work\ref\guns. What they say they could not read is your list: settling, kick, the eye.
+2. How to read films in the page, step by step: branch lane-2026-11, production/research/lane/FEEL-MEASUREMENT-METHOD-2026-11-20.md and DRIVING-MEASUREMENT-METHOD-2026-11-19.md, section 3 (clip check first: a film of 60 often repeats the pictures of a game of 30; one picture between two marks can be three quarters wrong, ten are about 7 in 100). For GTA VI, and for what may not be written down: production/research/lane/gtavi/FOOTAGE-MEASURING.md.
+3. Turning in degrees: a full turn is 360; count pictures from one landmark back to the same one, at full stick. Only play with a pad (GTA VI is on consoles only; for the others take console films). Mouse says nothing here.
+4. Ours: ..\gunplay2 (its VERDICT.txt names the newest build; if it is not PASS, take it all the same and say so). Its numbers: guns\guns.json, group "aim" (camRight, camUp, camBack, fov, fovSteady, fovFree, settle) and "revolver" and "sawnoff" (kick). Measure the FILM, not the numbers, or the ruler is not the same.
+5. Kept on purpose until the owner says otherwise: no crosshair (a dot as a switch, off), draw 1.5 seconds out of a coat, gun back after 0.36 seconds because 0.1 felt like a toy. One fixed shoulder (24 November).
+6. Mafia is no reference (his ruling). The first order for the guns, of 24 December (jobs/7-guns.txt), had this hour of measuring in it; it was lost when the work went to the cloud. So it is owed, not new.
+7. Who uses it: the third account from Thursday 7 January, 04:00 (patience, the eye), and then the joining.
+Blueprint: 1.9 and 6.11.6, in lane-2026-11, production/lane/blueprint.
