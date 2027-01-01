@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2027-01-01T02:53+01:00",
+ "updated": "2027-01-01T03:08+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -349,11 +349,11 @@
    "steps": [],
    "name": "The town moves to the south-east coast",
    "what": "England, still 1990. Finds the exact stretch of coast, counts everything northern in our work and writes the rules for the change.",
-   "wait": "three decisions from you",
+   "wait": "the change itself, from Monday",
    "fit": "Before any more lines are recorded.",
    "q": "speak",
    "start": "2027-01-01T00:05",
-   "news": "Place, count, table and speech stand since Friday 02:05. The mouth of the Medway in Kent is proposed. Ron's 573 lines are rewritten.",
+   "news": "Decided by you, Friday 03:06: the mouth of the Medway in Kent, five new surnames, Ron says \"boss\" less often. 8,439 places have to change.",
    "at": "2027-01-01T00:05"
   },
   {
