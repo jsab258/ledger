@@ -16,3 +16,10 @@
 - DAMAGE, his question: scratches, dents, bumpers falling off, wheels? IN from the start, because it decides how the car is built: real separate parts with something behind them. Told him: scratches and scraped paint where it touched; dents that stay, in the place and size of the hit; lamps and glass crack and break, a broken lamp gives no light; hub caps, mirrors, plate, bumper first hang, then fall off and lie in the road; bonnet, boot, doors spring open; a wheel gets bent, wobbles, scrapes, the tyre goes flat. A wheel OFF only in the crash that ends the car anyway. Stages by speed: blueprint 1.2.4 (under 10 mph forgiven, dented, crumpled, from about 35 mph it drives no more). Mended overnight at the yard; a dent is a mark that witnesses remember. How the car DRIVES stays as he likes it, only the pull to one side is new.
 - The page needs a wall, a post and a second car to drive into at 10, 20 and 35 mph, and a button "as new". Damage must not cost a standstill (first crack of glass, first new part).
 - Today's own car folds and smokes by code (driving build of 22 December); nothing falls off, wheels never.
+
+## 1 January, 12:00: the four designs (cabpic1, ended 11:01, .51 of .5 points)
+- On the picture page, #cab, sixteen pictures and two sheets. Report and way of making: CABPIC1-REPORT.md, CABPIC1-NOTES.md here; models, plans and measures: ledger-work\cabpic1\block.
+- Looked at by me, large, from behind and from the front: A is a believable saloon of the middle eighties from every side. B too, sharper. C: nose and swollen tail look like a toy, and too modern for an E plate. D: the front (two big lamps, narrow grille) looks drawn, not built. RECOMMENDED: A.
+- Only the passenger side is in the pictures. Dent, rust and bare front wheel are the painter's: how worn Frank's cab is stays open.
+- WAITS for his pick. Then cab-1/PROMPT.txt (third account, from 7 January 04:00, after the rest of the guns).
+- C:\tmp\t1: three trial pictures of the job, written there by a wrong path, outside ledger-work: needs his yes to delete (ask in a summary, once).
