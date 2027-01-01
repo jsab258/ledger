@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2027-01-01T12:24+01:00",
+ "updated": "2027-01-01T12:30+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -823,6 +823,18 @@
   },
   {
    "where": "pc",
+   "state": "running",
+   "steps": [],
+   "name": "Real hands",
+   "what": "Real finger movements of everyday acts, from free recordings with a glove and from free films, brought into one library. So no finger of our people is invented any more.",
+   "fit": "Then two women who talk and one person with a thing in the hand, in three versions without names. If the real ones win, a small engine of our own learns them, as the walk did.",
+   "q": "move",
+   "start": "2027-01-01T12:45",
+   "at": "2027-01-01T12:45",
+   "news": "Your go of Friday 12:27. Nothing is bought."
+  },
+  {
+   "where": "pc",
    "state": "paused",
    "steps": [],
    "name": "Twenty everyday movements",
@@ -830,8 +842,8 @@
    "fit": "Makes the street live. First three are shown to you, then the rest.",
    "q": "move",
    "start": "2026-12-29T23:05",
-   "wait": "the new check, then the mending from Tuesday 5 January",
-   "news": "Withdrawn on Friday: you found four faults in the first two films. Not in the joining of Saturday. First a better way of checking, then the mending.",
+   "wait": "the new check and the proof with real hands",
+   "news": "Withdrawn on Friday: you found four faults in the first two films. Not in the joining of Saturday. The mending waits for the proof with real hands.",
    "at": "2026-12-30T14:53"
   },
   {
@@ -840,10 +852,10 @@
    "steps": [],
    "name": "The envelope, mended for good",
    "what": "The first twenty for the evening, made with lists of touches on the game's own dressed people: smoking at the rail, handing something over, carrying a box, tea, the newspaper, sweeping, two who talk, a door, a car.",
-   "fit": "So that it is not forgotten: it is already laid in on your PC.",
+   "fit": "So that it is not forgotten: it stays laid in on your PC.",
    "q": "move",
-   "start": "2027-01-05T07:00",
-   "wait": "begins on Tuesday, 5 January, 07:00",
+   "start": "2027-01-08T07:00",
+   "wait": "held since Friday: first the proof with real hands",
    "news": "Your word of 31 December: it really needs fixing. Frank gives with his whole body, Danny really opens it, no thumb goes through the paper. The same stiffness is looked for in all twenty movements."
   },
   {
@@ -2308,7 +2320,7 @@
   {
    "piece": "Everyday movements",
    "made": "Thu 31 December",
-   "into": "smoking and the crate Sun 3 January, as you approved them; the sixteen after the new check and the mending, from Tue 5 January",
+   "into": "smoking and the crate Sun 3 January, as you approved them; the sixteen after the new check and the proof with real hands",
    "week": 0
   },
   {

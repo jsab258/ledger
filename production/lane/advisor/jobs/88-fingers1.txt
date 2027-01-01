@@ -1,0 +1,17 @@
+model: claude-opus-5-6
+effort: max
+not before: 2027-01-01 12:45
+
+/goal A library of REAL finger movements, so that no finger of our people is invented any more. Met only when (1) READTEST.md says, with numbers, how well our reader reads fingers out of a film, measured on hands whose fingers are known, before a single film counts; (2) library\ holds pieces in ONE format (60 a second, every joint in degrees, wrist, which hand, what is held, what is being done, source, how sure): at least 200 with a thing in the hand, at least 60 of free hands in talk or at rest, two seconds or longer, from eight or more people, half of them women, and the 64 of Handcraft; (3) every piece out of a film was looked at beside its film, six moments a sheet, and the bad ones are gone; (4) no joint bends where no real one does (..\eye1\eye), nothing trembles; (5) SHEET.jpg and SHOW.mp4: twelve pieces on Pauline's hands as the game draws them, each beside its source; (6) HOW.md, one page: how the next job finds the piece that fits an arm; (7) REPORT.md, twelve lines, worst first. Or at Monday 4 January, 12:00, or at PRICE: 0.5 points: then the best, and say what is missing. Print clock and points (..\COST.md) every turn. STOP here or one folder up: save, end. Nobody answers; you decide.
+
+WHY. The owner found a thumb no person has. Our recordings have no fingers; they were moved by a formula or frozen in a pose. He, 1 January: nothing is bought; build our own; "for hands specifically also learn from videos focusing on hands".
+
+START. Read block "fingers1" in ..\SOLVED.md and ..\HOUSE-RULES.md first, then ..\eye1\LOOK.md and its programs (it already lays glove recordings on our hands).
+
+THE WAY. Cheapest first. A: glove recordings of everyday acts (sources in the block). B: Handcraft, already here. C: films, only for what A and B lack: hands that talk, rest, fidget. For C first the test: our own hands drawn with fingers known from A, as large and as lit as in a film, read back; and a hand that lies still in a film must lie still. PASS, fixed now: middle error at most 12 degrees a joint, trembling at most 1.5 degrees after smoothing. If no reader passes, stop C, say so, finish A and B. Hidden fingers are marked as not seen and never guessed.
+
+FILMS. First those in ..\clips, ..\clips2, ..\clips3. Then archive.org and Wikimedia Commons, by program, a pause between two requests; interviews and lectures of today, large and sharp, hands 80 pixels or more. Never stock sites, never YouTube by program. Grown people only. Films stay in throwaway\ and go at the end; only the numbers stay.
+
+THIS PC. Processor only, no card, no window. Lowest priority; four threads until eye1 has ended (tonight about 23:30) and always from 20:00 to 23:00 (the owner), then eight. room: 10. Leave under 1 GB behind.
+
+HOUSE. One helper at a time. Nothing paid, no accounts; packages only into your own fetched\. Stop only your own programs, by number; delete only what you made, never through a link. Never open a folder named keys. Change nobody else's folder. Push nothing.

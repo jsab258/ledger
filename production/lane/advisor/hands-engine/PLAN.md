@@ -1,6 +1,6 @@
 # Hands, feet and two people: the approach of 1 January 2027, 12:13 (his order: "think about a proper approach")
 
-His words: no mocap packs "or anything" bought. Our own animations, our own engine, hands learned from videos of hands; use his X links, search X and GitHub. STATUS: proposed, waits for his go. touch2 (Tue 5 Jan 07:00) stays laid until then.
+His words: no mocap packs "or anything" bought. Our own animations, our own engine, hands learned from videos of hands; use his X links, search X and GitHub. STATUS: HIS GO, 1 January, 12:27. Job fingers1 (88) laid 12:33: library and reader, .5 points, until Monday 12:00. touch2 held, moved to 8 January 07:00. OWED: on Sunday evening look at fingers1, then lay fingers2 (proof, three ways without names, 1.5 points) for Monday 13:10.
 
 ## What we have and had forgotten to say
 - OUR OWN ENGINE EXISTS, for walking: three small networks, learned on the processor from recorded people, 2 MB, no recording is played (movement\METHOD.md). It has no fingers, because CMU, ACCAD, 100STYLE and Kimodo have none.
@@ -28,3 +28,6 @@ The very piece he found the thumb in (the women who talk), and one with a thing 
 STOP RULE: first the reader is held against recordings whose fingers are known. If it is too coarse or trembles, say so before building on it.
 RISKS: fingers hidden in films; old films are small and grainy; the reader is slow (a light one for hands alone is needed).
 PRICE, a guess: collecting and reading about .5 points, proof about 1.5. Reading 84 % at 12:14: collecting can begin tonight, the rest after Monday 13:00.
+
+## Found while laying the job (12:30): the best source so far, and nobody had named it
+REAL GLOVE RECORDINGS OF EVERYDAY ACTS, FREE, MAKERS TO BE NAMED (CC BY 4.0): KIN-MUS UJI (22 people, 26 acts, 572 recordings; eye1 already fetched it as its measure and lays it on our hands) and MOVMUS-UJI (26 people, 161 acts, more than 4,100, both hands, 4.6 GB). So things in the hand need no films; films only for hands that talk or rest. Not known: where the hand is in the room, and the outermost finger joint.
