@@ -23,3 +23,6 @@ Every morning before the 07:28 summary is written. Twenty minutes, no message of
 
 ## Count
 LOG.md: day, finds, which of them he sent himself and the scan did not have; what it misses shows which place to add. NO PAID X SEARCHES: his word, 30 December, 09:47. Never propose them again.
+
+## 1 January: GitHub's search asks him for a yes
+WebFetch on api.github.com now puts a permission question to him (nobody asked, withdrawn). Do not call it. Instead: WebSearch for new projects, then open only links it returns; npm, Hacker News and the forum by the shell as before.

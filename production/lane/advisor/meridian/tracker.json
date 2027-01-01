@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2027-01-01T03:18+01:00",
+ "updated": "2027-01-01T07:36+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -132,14 +132,14 @@
  ],
  "jobs": [
   {
-   "where": "cloud",
+   "where": "pc",
    "state": "running",
    "steps": [],
    "name": "The town, whole game",
    "what": "Round two gets finished. Then all seven weeks are played by hand by ten fresh players, with six changes out of the study of five games.",
    "fit": "Mends what its own report calls dull, before anybody writes the lines.",
    "at": "2026-12-31T13:13",
-   "news": "Stood before a question from 00:14 to 02:50, now it goes on. Two more players, the last checks and the closing report are missing.",
+   "news": "Going well on your PC since 02:50: fifteen players have been through the seven weeks, player sixteen is playing now. Then the last checks and the closing report.",
    "q": "game",
    "wait": "until Friday evening",
    "start": "2026-12-31T13:13"
@@ -233,10 +233,10 @@
    "steps": [],
    "name": "Pictures of the cast, before anybody is built",
    "what": "The 14 main people: face, half turned, full length, then all of them side by side. About 30 regulars: one full-length picture each.",
-   "wait": "the faces tonight, the full-length pictures after your choice",
+   "wait": "your pick of one number each, from Friday morning",
    "fit": "You approve a person in a minute, before hours go into building.",
    "q": "people",
-   "news": "Begins tonight with the faces of the eleven people you meet in the evening. Five of them are new, four to choose from each.",
+   "news": "The eleven faces are on the picture page since Friday 07:35. Danny is not good yet and gets painted again, younger.",
    "start": "2026-12-31T23:00"
   },
   {
@@ -264,15 +264,16 @@
   },
   {
    "where": "pc",
-   "state": "waiting",
+   "state": "running",
    "steps": [],
    "name": "Pictures of the cab, four designs",
    "what": "Photographs of a car that does not exist: four designs of our cab, each from behind, from the front and from the side, and on a wet street at dusk.",
-   "wait": "Friday 07:00",
+   "wait": "four designs about noon on Friday",
    "fit": "You pick one, then the cab is built from it.",
    "q": "places",
-   "news": "Your idea of Thursday 13:11.",
-   "start": "2027-01-01T07:00"
+   "news": "Began on Friday at 07:00.",
+   "start": "2027-01-01T07:00",
+   "at": "2027-01-01T07:00"
   },
   {
    "where": "cloud",
@@ -366,7 +367,7 @@
    "fit": "By Friday evening you can talk to Ron, Haigh and Ada out loud in a test copy.",
    "q": "speak",
    "start": "2026-12-28T13:10",
-   "news": "Ron with real pauses stood at 00:34. Astra found a wrongly spoken word and pauses that are too even, so he is mended once more before you hear him.",
+   "news": "Ron is ready for your ear: three little talks, mended, on the voices page since Friday 07:35. Live talk now starts after 1.1 seconds, the answer itself after 2.9.",
    "at": "2026-12-29T20:50"
   },
   {
@@ -486,7 +487,7 @@
    "fit": "Before anybody works on the walk again.",
    "q": "move",
    "start": "2026-12-31T21:58",
-   "news": "Your Go of Thursday 21:53. A real recording, NVIDIA's MotionBricks, our new walk and today's, on the same Frank in the same street. It shows whether the walk is the fault or something else.",
+   "news": "The films exist since Friday 05:00 and are made once more at 11:00 without two signs in the background. Astra sees them first, you get them in the evening without names.",
    "at": "2026-12-31T21:58"
   },
   {
@@ -539,19 +540,18 @@
   },
   {
    "where": "pc",
-   "state": "running",
+   "state": "done",
    "steps": [
     "1.1",
     "1.3"
    ],
    "name": "The night, mended",
    "what": "What the liar found: answers that miss the point, Ron's repeated sentence, talks the constable never holds, and an ending that says what became of everybody.",
-   "wait": "until Friday morning",
    "fit": "Before you play it again on Sunday. Your friends come in a few weeks.",
    "q": "game",
    "start": "2026-12-30T07:00",
-   "at": "2026-12-30T07:00",
-   "news": "Goes on at your word of Thursday 09:08. Mended now: the last page contradicted what was seen, going to bed at nine, Ron missing on Thursday morning. Then a fresh player who lies to everybody."
+   "at": "2027-01-01T05:43",
+   "news": "Finished on Friday at 05:43. Three of four fresh players would hand it to a friend. Still open: Rita misunderstands money in your own words, and one promised constable never knocks."
   },
   {
    "where": "pc",
@@ -567,15 +567,15 @@
   },
   {
    "where": "cloud",
-   "state": "running",
+   "state": "paused",
    "steps": [],
    "name": "Guns, from A to Z",
    "what": "Range, menace, a fight with cover, one shot in the street. New: the echo of a shot is worked out from the walls around it.",
-   "wait": "until Friday evening",
+   "wait": "your \"continue\" in the third account",
    "fit": "In a yard of their own, like the hiding yard, so that the PC works for the evening you play on Sunday.",
    "q": "game",
    "start": "2026-12-31T11:04",
-   "news": "Three strangers have fought in it and what they showed is saved (Friday 00:38). The second three were playing when the account reached its limit.",
+   "news": "Saved on Friday at 00:38, nothing since. About three hours are missing: three strangers, a critic, films and the page.",
    "at": "2026-12-31T11:04"
   },
   {
@@ -812,15 +812,14 @@
   },
   {
    "where": "pc",
-   "state": "running",
+   "state": "waiting",
    "steps": [],
    "name": "Twenty everyday movements",
    "what": "The first twenty for the evening, made with lists of touches on the game's own dressed people: smoking at the rail, handing something over, carrying a box, tea, the newspaper, sweeping, two who talk, a door, a car.",
    "fit": "Makes the street live. First three are shown to you, then the rest.",
    "q": "move",
    "start": "2026-12-29T23:05",
-   "wait": "until Thursday 18:00",
-   "at": "2026-12-30T14:53",
+   "wait": "your numbers until Friday evening: which of the sixteen are not right",
    "news": "The envelope goes into Sunday as it is. The film of the other sixteen came to you on Thursday at 15:45, numbered: you say which are not right."
   },
   {
@@ -945,7 +944,7 @@
   },
   {
    "where": "pc",
-   "state": "running",
+   "state": "done",
    "steps": [
     "1.1",
     "1.3",
@@ -953,12 +952,11 @@
    ],
    "name": "The town's rules join the game",
    "what": "What you do on Wednesday comes back to you on a Thursday you can play. Two people want you for the same hours. In a copy of the game.",
-   "wait": "until Sunday noon",
    "fit": "The biggest of all the pieces.",
    "q": "game",
    "start": "2026-12-30T09:15",
-   "at": "2026-12-30T09:05",
-   "news": "The first fresh player went through both evenings without a crash. The second plays tonight from 23:00."
+   "at": "2027-01-01T05:01",
+   "news": "Finished on Friday at 05:01: after your Wednesday you can play a whole Thursday evening, with 119 people living behind it and two visitors who come because of what you did. Not slower than today."
   },
   {
    "where": "later",
@@ -991,7 +989,7 @@
     {
      "id": "1.1",
      "order": 1,
-     "state": "running",
+     "state": "next",
      "name": "The night at the window",
      "plays": "Wednesday seven in the evening to Thursday nine: the pawnshop window, whoever saw it, the constable's knock, the morning after.",
      "parts": [
@@ -1000,12 +998,12 @@
       16,
       1
      ],
-     "note": "Playable now. The liar has played it; his list is mended next."
+     "note": "Playable and mended on Friday morning. Goes together with the new Thursday on Saturday."
     },
     {
      "id": "1.3",
      "order": 6,
-     "state": "running",
+     "state": "next",
      "name": "The evening, from five to a quarter past five",
      "plays": "All of it: two fares, Darren, Danny's twenty pounds, the last fare, Sheila's count, eighteen or short.",
      "parts": [
@@ -1089,7 +1087,7 @@
     {
      "id": "2.2",
      "order": 9,
-     "state": "running",
+     "state": "next",
      "name": "The same night on the town's own rules",
      "plays": "The night at the window again, but now 57 people behind it see, remember and tell.",
      "parts": [
@@ -1098,7 +1096,7 @@
       3,
       2
      ],
-     "note": "Being joined now, in a copy of the game."
+     "note": "Works in a copy of the game since Friday 05:01, with 119 people and a Thursday you can play. Joined on Saturday."
     },
     {
      "id": "3.12",
@@ -2285,14 +2283,14 @@
  "join": [
   {
    "piece": "The night, mended",
-   "made": "Fri 1 January, morning",
+   "made": "Fri 1 January, 05:43",
    "into": "Sun 3 January",
    "week": 0
   },
   {
    "piece": "The new walk",
    "made": "Thu 31 December, evening",
-   "into": "Sun 3 January, if you say yes on Thursday or Friday",
+   "into": "not before it convinces you; four versions side by side on Friday evening",
    "week": 0
   },
   {
@@ -2321,7 +2319,7 @@
   },
   {
    "piece": "Guns",
-   "made": "Thu 31 December, late evening, third account, in a yard of their own",
+   "made": "Fri 1 January, evening, third account, in a yard of their own",
    "into": "week of 4 January, once you have tried them",
    "week": 1
   },
@@ -2333,8 +2331,8 @@
   },
   {
    "piece": "The town's rules, first Thursday",
-   "made": "Sun 3 January, in a copy of the game",
-   "into": "week of 4 January, once you have played it",
+   "made": "Fri 1 January, 05:01, in a copy of the game",
+   "into": "tried in the joining of Saturday; if nothing breaks, Sun 3 January",
    "week": 1
   },
   {
@@ -2351,7 +2349,7 @@
   },
   {
    "piece": "The cab",
-   "made": "third account, right after lips, guns and town",
+   "made": "third account, from Thu 7 January",
    "into": "week of 11 January, after your yes",
    "week": 2
   },
@@ -2375,7 +2373,7 @@
   },
   {
    "piece": "Voices, and lips",
-   "made": "Haigh and Ada done; Ron's pace and melody by Fri 1 January; Danny and Rita after him; lips Thu 31 December",
+   "made": "Haigh and Ada done; Ron waits for your ear since Fri 1 January; the others after the trial of three scenes",
    "into": "Haigh, Ada and Ron Sun 3 January, the others and the lips as soon as you like one",
    "week": 4
   }
