@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2027-01-01T00:13+01:00",
+ "updated": "2027-01-01T02:53+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -139,7 +139,7 @@
    "what": "Round two gets finished. Then all seven weeks are played by hand by ten fresh players, with six changes out of the study of five games.",
    "fit": "Mends what its own report calls dull, before anybody writes the lines.",
    "at": "2026-12-31T13:13",
-   "news": "Goes on since Friday 00:12 on your PC with the main account. Two more players, the last checks and the closing report are missing.",
+   "news": "Stood before a question from 00:14 to 02:50, now it goes on. Two more players, the last checks and the closing report are missing.",
    "q": "game",
    "wait": "until Friday evening",
    "start": "2026-12-31T13:13"
@@ -345,15 +345,15 @@
   },
   {
    "where": "pc",
-   "state": "running",
+   "state": "waiting",
    "steps": [],
    "name": "The town moves to the south-east coast",
    "what": "England, still 1990. Finds the exact stretch of coast, counts everything northern in our work and writes the rules for the change.",
-   "wait": "one page for you on Friday evening",
+   "wait": "three decisions from you",
    "fit": "Before any more lines are recorded.",
    "q": "speak",
    "start": "2027-01-01T00:05",
-   "news": "Your word of Thursday 23:56: A, properly and thoroughly. Ron's lines go first.",
+   "news": "Place, count, table and speech stand since Friday 02:05. The mouth of the Medway in Kent is proposed. Ron's 573 lines are rewritten.",
    "at": "2027-01-01T00:05"
   },
   {
@@ -362,11 +362,11 @@
    "steps": [],
    "name": "Live voices",
    "what": "First the best voice your PC can make, then fast. A two minute page for your ear, the first one this evening.",
-   "wait": "Ron for your ear on Friday",
+   "wait": "Ron for your ear on Friday morning",
    "fit": "By Friday evening you can talk to Ron, Haigh and Ada out loud in a test copy.",
    "q": "speak",
    "start": "2026-12-28T13:10",
-   "news": "You took Ron in his own south-eastern accent, and Danny is settled. Now Ron's sentences get real pauses; one version of him comes on Friday.",
+   "news": "Ron with real pauses stood at 00:34. Astra found a wrongly spoken word and pauses that are too even, so he is mended once more before you hear him.",
    "at": "2026-12-29T20:50"
   },
   {
@@ -575,7 +575,7 @@
    "fit": "In a yard of their own, like the hiding yard, so that the PC works for the evening you play on Sunday.",
    "q": "game",
    "start": "2026-12-31T11:04",
-   "news": "Two strangers have fought in it and what they showed is saved (Thursday 23:54). It uses up the third account faster than I thought, so it pauses in the night and goes on in the morning.",
+   "news": "Three strangers have fought in it and what they showed is saved (Friday 00:38). The second three were playing when the account reached its limit.",
    "at": "2026-12-31T11:04"
   },
   {

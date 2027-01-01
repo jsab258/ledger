@@ -1,0 +1,18 @@
+{
+ "round": 8,
+ "at": "2027-01-01 02:55",
+ "from": "the advisor, NOT the owner: he has not heard ROUND-8 yet. Astra first (his rule of 31 December), and it found a real mistake.",
+ "astra": {
+  "A, the car": "68, sentences 'cut apart'; the first sentence brighter and younger than the others; regular silences; slight metallic doubling at the last words; 'more like reading than confiding'",
+  "B, the watch and the flowers": "81, 'natural'; a little woolly; the breath after 'flowers' cut off",
+  "C, Mickey": "61, 'cut apart'; says 'wind' like the weather, not like winding a watch; suspiciously even gaps; every sentence starts again with the same falling melody",
+  "same man": true
+ },
+ "mend": [
+  "1. 'wind his watch': the verb. And look through RON.json (573 lines) and every other recorded line for words that are spelt alike and spoken differently: wind, read, lead, tear, live, close, use, bow, row, wound, minute, present, does, sow. A list with the line, the right sound, and heard or measured.",
+  "2. The pauses went from too short to too even: .49 to .75 s, all alike to an ear. A second sentence that hangs on the first follows after .15 to .35 s; a new thought after .5 to 1.1 s. Your own measurement of four men talking freely (.17 s in the middle, one in four over .43) is the better ruler.",
+  "3. Not each sentence for itself out of nothing: the same fall every time makes three prompts of one thought. Let him speak two that belong together in one go when the take has a close and a new beginning, and choose takes for how they FOLLOW each other (pitch, loudness, brightness of the one before), not each alone.",
+  "4. Talk 1: the first sentence must be as old and dark as the other two."
+ ],
+ "then": "ROUND-8b.html, the same three talks, one way, READY in STAND.md by Friday 08:00 if it can be done beside the others on the card (a minute or two at a time; walk2 has 04:00 to 05:00, mend5's player 05:00 to 07:00: nothing in those). Astra hears it again, then he does. Do not wait for anything of his."
+}
