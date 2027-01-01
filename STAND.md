@@ -2,7 +2,7 @@
 
 Started 2026-12-31 10:03 UTC. The account's limit broke the work off four times: 11:35 to 12:25, 13:31 to 17:02, 19:26 to 22:01 and 00:06 to 06:57 UTC. Those 13 h 48 min do not count. Ten hours of work end at about 09:50 UTC on 1 January. This file says what stands, what is next, and the exact commands. (The first yard's own papers are STAND_YARD.md and REPORT_YARD.md; its page is yard.html.)
 
-## What stands (1 January, 09:30 UTC, about 9 h 39 min of work): finished
+## What stands (1 January, 09:47 UTC, about 9 h 56 min of work): finished
 
 - `index.html` is the guns page: four things to do, one key each (1 range, 2 a man at gunpoint, 3 the fight, 4 the one shot). Keyboard, mouse and pad. All its code is in `guns/`: `sim/` runs without a picture, `view/` draws, `sound/` makes the sounds, `guns.json` holds the numbers.
 - Seen by two critics and five strangers (`play/STRANGERS.md`): five of five strangers could say why their last fight went as it did and what they would try next. The owner ordered round two to end with the two who were already playing.
@@ -41,6 +41,8 @@ node play/runs.mjs careful 3 run.gz          write a run down
 node play/retell.mjs run.gz [--from DIR]     tell a saved run as a list, with the page's words (--from: with the code it was played on)
 node play/film.mjs run.gz out.mp4 0 20 --q calls      film it, with sentences (--view own|over|m0|m1, --sheet 20)
 node play/cheap.mjs 40 [--again]             thirty-five cheap tricks, how often each comes out well (--again: as from the second fight on)
+node play/breaker.mjs 240 1                  makes up ways to play for 240 seconds and looks for one that always wins
+node play/stuck.mjs 30 5 [fight]             walks at random: is any place cut off, too tight, or outside the world?
 node play/shares.mjs                         hit shares against RANGE.md
 node play/monkey.mjs 16                      senseless hands in all four scenes: does anything break or stick?
 node play/keys.mjs 24                        senseless keys on the real page: is there always a way on?
@@ -49,6 +51,7 @@ node play/menace.mjs                         Len, by ways and nerves
 node play/oneshot.mjs 3 walk out.gz          the one shot, played by a script
 node play/films.mjs outdir [range,menace,fight,shot]     the four films, with sound (--fight run.gz --from 4 --to 34)
 node play/buttons.mjs                        how fast each button answers
+node play/pace_guns.mjs                      what one picture costs the processor (not the graphics card)
 node play/pagetest.mjs                       the page in its real loop: keys, mouse, pad, sound
 node play/echoproof.mjs outdir               the echo against the walls of the plan
 GUNS_PLAY=dir node play/hand.mjs --as NAME start      play by hand, in words (menu 3, look left 60, aim, squeeze ...)

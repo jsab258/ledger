@@ -10,7 +10,7 @@
 
 **What is not proven.**
 
-- 60 pictures a second. There is no graphics card here. Somebody must look at it on a real computer.
+- 60 pictures a second. The processor needs 2 to 5 of the 16.7 milliseconds a picture may take, but there is no graphics card here. Somebody must look at it on a real computer.
 - The sound. It was measured, but no human ear has judged the bang, the echo or the voices.
 - The pad. A program has pressed its buttons, no thumb has.
 - The strangers were programs that play by hand, with pictures and words. They were five, not six, and nobody fresh has played since the critic: you ordered it so.

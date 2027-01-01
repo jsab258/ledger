@@ -90,6 +90,7 @@ Added, because play asked for it: a man who is covered before his own gun is up 
 Measured on a machine without a graphics card, so the picture itself could not be timed:
 
 - one step of the fight, with bodies, smoke and sound events: about 0.5 ms of the 16.7 ms that one picture may take;
+- a whole picture costs the processor 2 to 5 ms (95 in 100 under 8.4, the worst of 720 took 14.3; `play/pace_guns.mjs`); what the graphics card needs is not in this;
 - 112 draw calls, 164 thousand triangles, 54 textures;
 - 54 files, 7.2 MB, of which the voices are 5.6 MB.
 

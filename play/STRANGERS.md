@@ -66,3 +66,11 @@ What was changed, all before the last hour:
 - Nobody stands up under a plank. A wall closes the end of the quay. The sound wakes with the next scene. The cylinder is put right however it is shut. What a man cannot see, he does not know. Terry counts when he is there. Len has had enough after 35 to 50 seconds, and goes.
 - The critic's tricks stay in `play/stroll.mjs` and are counted with the others (`play/cheap.mjs`).
 - Counting them again brought one more fault to light: if Frank fired just as the two got out of their motor, in a later fight, both men stayed blind for the whole fight (16 of 16 won). Whoever does anything but get out of the motor can see now (0 of 16). And one fight in 300 never ended: both men had given way at the first look at the gun, one was hit as he ran and kept down behind the gate post, and in that one case nobody had sent for the police. They come now.
+
+## A program in the critic's place (1 January, 09:30 to 09:45 UTC)
+
+Nobody fresh was to come after the critic, so programs looked once more for the same two things.
+
+- `play/stuck.mjs` walks Frank at random through all four scenes. Nothing is cut off and nothing lies outside the world. It found one more wedge: behind the far plank of the range there is a gap between two boards. He could creep in and stand up there, and then no walking key moved him. He stays low there now, and creeps out again. He can still stand up on every one of 159,157 squares that a standing man can walk to.
+- `play/breaker.mjs` makes up ways to play (where to wait, how low, which gun, hidden or shown, how near they may come, words first or not, stay, move on or leave) and plays each until it has lost too often. Of 194 ways (1,153 fights, 09:33 to 09:44 UTC) none won always, but eight won 27 to 29 of 30. All eight are the same idea: wait low behind something solid, let the men come to 14 to 30 metres, perhaps call out first, then shoot with a calm hand. That is stronger than the ambush behind the low wall (83 in 100). It is not mended.
+- Played by hand once more, the man with the bag showed a fault: when he had gone, the scene closed after 15 seconds, even while Frank was on his way to the bag. That clock stands still now as long as he walks towards it.

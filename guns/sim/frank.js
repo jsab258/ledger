@@ -49,7 +49,7 @@ export class Frank {
   has(k) { return !this.lost?.has(k); }
   // ============================================================================================================= feet
   /** room to stand up here? */
-  room() { return this.g.place.free(this.x, this.z, F.radius - 0.01, 0, 1.6); }
+  room() { const p = this.g.place; if (!p.free(this.x, this.z, F.radius - 0.01, 0, 1.6)) return false; for (let i = 0; i < 8; i++) { const s = Math.sin(i * Math.PI / 4) * 0.05, c = Math.cos(i * Math.PI / 4) * 0.05, o = { x: this.x, z: this.z }; for (let n = 0; n < 10; n++) { o.x += s; o.z += c; p.push(o, F.radius, 0, 1.6); } if (Math.hypot(o.x - this.x, o.z - this.z) > 0.3) return true; } return false; /* nobody stands up in a gap that a standing man could not walk out of */ }
   walk(dt, h) {
     let f = h.f || 0, r = h.r || 0; const l = hyp(f, r); if (l > 1) { f /= l; r /= l; } const s = Math.min(1, l), aim = this.up > 0.25 || h.aim && this.gun, hurry = h.run && s > 0.3 && !this.limp && !(this.side && this.pain > 0) && !(this.G?.busy) && !(aim) && this.wind > 0;
     const under = this.crouch && !this.room(); if (hurry && !under) this.crouch = false; const top = hurry && !under ? F.run : aim ? F.aimWalk : this.crouch ? F.creep : F.walk, v = top * s * (this.limp ? F.limp : 1) * (this.pain > 0 ? 0.6 : 1) * (this.G?.busy ? 0.85 : 1), sn = Math.sin(this.vy), cs = Math.cos(this.vy);
