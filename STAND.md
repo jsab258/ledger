@@ -2,14 +2,14 @@
 
 Started 2026-12-31 10:03 UTC. The account's limit broke the work off four times: 11:35 to 12:25, 13:31 to 17:02, 19:26 to 22:01 and 00:06 to 06:57 UTC. Those 13 h 48 min do not count. Ten hours of work end at about 09:50 UTC on 1 January. This file says what stands, what is next, and the exact commands. (The first yard's own papers are STAND_YARD.md and REPORT_YARD.md; its page is yard.html.)
 
-## What stands (1 January, 09:16 UTC, about 9 h 25 min of work): finished
+## What stands (1 January, 09:30 UTC, about 9 h 39 min of work): finished
 
 - `index.html` is the guns page: four things to do, one key each (1 range, 2 a man at gunpoint, 3 the fight, 4 the one shot). Keyboard, mouse and pad. All its code is in `guns/`: `sim/` runs without a picture, `view/` draws, `sound/` makes the sounds, `guns.json` holds the numbers.
 - Seen by two critics and five strangers (`play/STRANGERS.md`): five of five strangers could say why their last fight went as it did and what they would try next. The owner ordered round two to end with the two who were already playing.
 - The last critic broke it (a slow walk with empty hands won 95 times in 100, a place to get wedged, the edge of the world, a loss of sound). All of it is mended, and the critic's tricks are counted with the others now.
 - All 614 sentences have a voice. Every number that decides what a man does stands in `guns/guns.json`.
 - `REPORT.md` (what is good, dull, not proven) and `JOIN.md` (how it joins the game) are written.
-- Films, each under 5 MB, with sound: `films/guns-range.mp4`, `films/guns-menace.mp4` (two visits: one gives up, one draws), `films/guns-fight.mp4` (played by hand), `films/guns-shot.mp4` (one shot, then up to the constable). They were made before the last critic's faults were mended.
+- Films, each under 5 MB, with sound: `films/guns-range.mp4`, `films/guns-menace.mp4` (two visits: one gives up, one draws), `films/guns-fight.mp4` (played by hand on the last version: 37 seconds, hit twice, both gave way), `films/guns-shot.mp4` (one shot, then up to the constable). The other three were made before the last critic's faults were mended.
 
 ## Next, if somebody goes on
 
