@@ -1074,3 +1074,12 @@ Blueprint: 9 (machinery), 1.1, in lane-2026-11, production/lane/blueprint.
 6. Third person only, from one fixed shoulder (his ruling of 24 November); no children, no alcohol; only light gore.
 7. The PC is busy with other jobs (processor): measure speed twice, once as it is and once with their load named beside it; a slow second counts only if it comes again.
 Blueprint: 1.9 and 5.2, in lane-2026-11, production/lane/blueprint.
+
+## gunplay2 (job 92, 1 January, 19:34)
+
+1. Why: gunplay (91) ended BACK at 18:12. Four fresh AI players; the second pair (build guns-0101-1749) both called serious that near walls, crates and the shed's doorway the eye jumps or sees only brick. Everything else of that job holds: 94 pictures a second in the middle, worst second 64, the pad by program, no standstill at a new try. Do not prove that again except once at the end.
+2. Causes as far as known (gunplay\REPORT.md): camera() and aimEye() in guns\view\show.js: the line from him to the eye meets a door post, the distance falls from 2.15 m to almost nothing and is back two pictures later. The gun lies lower than the eye, so a quick shot goes into his own cover before the line of warning comes (0.3 s).
+3. The dot: the design has it since December ("an optional dot, off by default"). "No crosshair" stays as it comes; all four players put it first, so he shall feel both and decide by playing.
+4. NOT yours: patience behind the low wall (third account, Thursday), men gliding when they rise or stoop (a movement matter, after his judgement of Monday's proof), the looks of people and yard.
+5. What he finds first in our builds: PLAYERS.md, last row of the table too.
+Blueprint: 1.9 and 5.2, in lane-2026-11, production/lane/blueprint.

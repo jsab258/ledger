@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2027-01-01T14:20+01:00",
+ "updated": "2027-01-01T19:31+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -357,16 +357,15 @@
   },
   {
    "where": "pc",
-   "state": "running",
+   "state": "done",
    "steps": [],
    "name": "Live voices",
    "what": "First the best voice your PC can make, then fast. A two minute page for your ear, the first one this evening.",
-   "wait": "recorded between 17:00 on Friday and Saturday morning",
    "fit": "By Friday evening you can talk to Ron, Haigh and Ada out loud in a test copy.",
    "q": "speak",
    "start": "2026-12-28T13:10",
-   "news": "Ron is approved (Friday 09:38). The first word is cut a little in two of three talks: mended before his 559 lines are recorded.",
-   "at": "2026-12-29T20:50"
+   "news": "Ron, Haigh, Ada and Rita answer aloud, first sound after about one second. Ron's 559 new lines are recorded and already in the game you get on Sunday.",
+   "at": "2027-01-01T18:09"
   },
   {
    "where": "pc",
@@ -377,8 +376,9 @@
    "fit": "Your measure: professional writers and actors. Only after your yes are the other people written and recorded anew.",
    "q": "speak",
    "start": "2027-01-01T13:05",
-   "news": "Brought forward from Monday: until Monday 01:00 work costs half.",
-   "at": "2027-01-01T13:05"
+   "news": "Written and spoken many times. Programs that read still pick out our writing every time. Three scenes of a better kind are spoken on Saturday morning; then an outside judge listens, then you.",
+   "at": "2027-01-01T13:05",
+   "wait": "Saturday"
   },
   {
    "where": "pc",
@@ -480,11 +480,11 @@
    "steps": [],
    "name": "Four versions of Frank, one after the other",
    "what": "One video that shows whether the walk is the fault, or the body, the jacket and the camera.",
-   "wait": "films on Friday evening",
+   "wait": "Saturday at the earliest",
    "fit": "Before anybody works on the walk again.",
    "q": "move",
    "start": "2026-12-31T21:58",
-   "news": "The films exist. They go through the new check first, so you get them on Friday evening at the earliest, perhaps on Saturday.",
+   "news": "The check cannot decide between them, so your eye does. First one short film without names, looked at part by part.",
    "at": "2026-12-31T21:58"
   },
   {
@@ -571,9 +571,9 @@
    "fit": "In a yard of their own, like the hiding yard, so that the PC works for the evening you play on Sunday.",
    "q": "game",
    "start": "2026-12-31T11:04",
-   "news": "Being tried out on your PC since Friday afternoon, until 19:45: your graphics card, the pad, two fresh players on the very build you would get. Not for you before they find nothing serious. The second round ended at 14:06: Frank is whole while he aims, the nearly certain trick wins less, patience behind a wall still wins too often.",
-   "at": "2027-01-01T14:22",
-   "wait": "this evening, 19:45"
+   "news": "Tried on your PC on Friday evening: BACK. Fast enough (94 pictures a second, worst second 64) and the pad works, but near walls the eye jumps or sees only brick, and shots go into your own cover. Being mended tonight; two fresh players on Saturday morning.",
+   "at": "2027-01-01T19:34",
+   "wait": "Saturday about noon"
   },
   {
    "where": "later",
@@ -771,7 +771,8 @@
    "q": "speed",
    "start": "2027-01-01T13:15",
    "at": "2027-01-01T13:15",
-   "news": "Begins on Friday instead of Saturday, so that two fresh players can play it through before you do."
+   "news": "Everything you approved is in and the build is frozen. A fresh player plays both evenings with the pad alone tonight, a second one on Saturday on the mended build.",
+   "wait": "Sunday about noon"
   },
   {
    "where": "pc",
@@ -811,15 +812,15 @@
   },
   {
    "where": "pc",
-   "state": "waiting",
+   "state": "done",
    "steps": [],
    "name": "An eye that finds what you find",
    "what": "Checks a movement by the numbers of every joint and by large pictures of one hand, one foot at a time. Before it is used it must find twenty hidden faults and your four without being told.",
-   "wait": "Friday, 10:30",
    "fit": "Nothing that moves comes to you before it has been through this.",
    "q": "move",
    "start": "2027-01-01T10:30",
-   "news": "Your word of Friday 10:19. A first try showed all four of your places, but it knew where to look."
+   "news": "Done on Friday 14:16: finds 16 of 20 hidden faults and three of your four. It misses very quick taps of a foot, so those are looked for by hand.",
+   "at": "2027-01-01T14:16"
   },
   {
    "where": "pc",
@@ -831,7 +832,8 @@
    "q": "move",
    "start": "2027-01-01T12:45",
    "at": "2027-01-01T12:45",
-   "news": "Your go of Friday 12:27. Nothing is bought."
+   "news": "345 real movements of hands collected so far, all free.",
+   "wait": "Sunday 16:00"
   },
   {
    "where": "pc",
@@ -842,8 +844,9 @@
    "fit": "The proof of the way. If you find a fault at first sight, no more are made like this. If not, the other movements follow.",
    "q": "move",
    "start": "2027-01-01T13:05",
-   "news": "Brought forward from Monday on your word of Friday 12:51: until Monday 01:00 work costs half.",
-   "at": "2027-01-01T13:05"
+   "news": "Jason helps Herbert up: nearly through, the last touch at the elbow is left. Then the two women who talk.",
+   "at": "2027-01-01T13:05",
+   "wait": "Monday 01:00"
   },
   {
    "where": "pc",
