@@ -56,7 +56,7 @@ export class Person {
 
   /** m: x y z vx vz tvx tvz yaw run speed look cr ln  gun raise hold two  do {name: 0..1}  act {k u} */
   pose(dt, m) {
-    this.n++; this.t += dt; const s = this.s, b = this.b, P = this.P, Q = this.Q, a = this.a, yaw = m.yaw, D = m.do || NONE, t = this.t; if (m.fall) { m.fall.pose(this, dt, m); return this.gunPose(m, 0, dt); }
+    this.n++; this.t += dt; this.dt = dt; const s = this.s, b = this.b, P = this.P, Q = this.Q, a = this.a, yaw = m.yaw, D = m.do || NONE, t = this.t; if (m.fall) { m.fall.pose(this, dt, m); return this.gunPose(m, 0, dt); }
     // leaning out: the outer foot steps out with him, else he would stand there like a falling plank
     const st = 0.55 * (m.ln || 0) + (m.foot || 0), ox = -Math.cos(yaw) * st, oz = Math.sin(yaw) * st, ovx = (ox - (this.ox || 0)) / (dt || 1), ovz = (oz - (this.oz || 0)) / (dt || 1), ok = Math.abs(ovx) + Math.abs(ovz) < 6 ? 1 : 0; this.ox = ox; this.oz = oz;
     a.x = m.x + ox; a.z = m.z + oz; a.y = m.y || 0; a.vx = m.vx + ovx * ok; a.vz = m.vz + ovz * ok; a.tvx = (m.tvx ?? m.vx) + ovx * ok; a.tvz = (m.tvz ?? m.vz) + ovz * ok; a.yaw = yaw; a.yawTo = m.yawTo; a.wide = (m.raise || 0) > 0.3 && (m.cr || 0) < 0.5; { // a wall, a table, another man: something holds him back. Then his legs must not plan to go on
@@ -102,7 +102,7 @@ export class Person {
     if (aim > 0.001 && m.hold) this.aimArm(m, A, two, dt); else if (m.gun && gun > 0.02) this.hand(1, 1); this.gunPose(m, A, dt);
     { const g = this.grips ||= ['rest', 'rest'], bad = R0 ? 1 : 0, K = m.act?.k, big = m.gun === 'sawnoff', free = i => w.up > 0.4 || w.calm > 0.4 && !(i && m.gun) || w.wave > 0.4 ? 'open' : w.belly > 0.3 || w.help > 0.4 || leg_ > 0.3 && i === li ? 'press' : w.pick > 0.3 || w.temple > 0.3 || w.mouth > 0.3 || w.phone > 0.3 || cower > 0.3 || ha > 0.4 && i !== bad ? 'cup' : rw > 0.4 ? 'run' : 'rest'; g[1] = m.gun && !R0 ? aim > 0.5 ? big ? 'shotgun' : 'pistol' : big ? 'shotcarry' : 'carry' : free(1); g[0] = K === 'round' ? big ? 'shell' : 'pinch' : K === 'open' || K === 'close' ? big ? 'fore' : 'cup' : aim > 0.3 && m.braced && m.gun === 'revolver' && !L0 ? 'support' : m.gun === 'sawnoff' && !m.act && !L0 && !R0 && rw < 0.5 && !(w.up > 0.4 || w.help > 0.4 || w.belly > 0.3) ? 'fore' : free(0); }
     // a long gun wants the other hand under its barrels, wherever the first one carries it
-    const fk = ease(s, 'fore', m.gun === 'sawnoff' && !m.act && !L0 && !R0 ? 1 - Math.max(rw * 0.9, w.belly, w.up, w.calm, w.mouth, w.help, w.pick, w.point, w.phone) : 0, dt, 11); if (fk > 0.02 && this.gun.k && !(load > 0.02 && m.act && m.act.k !== 'round')) this.fore(fk); if (load > 0.02 && m.act && m.act.hole != null && this.gun.k && !L0) this.feed(m, fk);
+    const fk = ease(s, 'fore', m.gun === 'sawnoff' && !m.act && !L0 && !R0 ? 1 - Math.max(rw * 0.9, w.belly, w.up, w.calm, w.mouth, w.help, w.pick, w.point, w.phone) : 0, dt, 11); if (fk > 0.02 && this.gun.k && !(load > 0.02 && m.act && m.act.k !== 'round')) this.fore(fk, 0, smooth((m.tight || 0) / 0.20) * A, aim > 0.3 ? m.ledge : null); if (load > 0.02 && m.act && m.act.hole != null && this.gun.k && !L0) this.feed(m, fk);
   }
   /** a foot that stands stays where it stands, whatever the body above it does. It is moved only in the air: he who stands still makes a small step when a foot is too far from its place, one foot after the other */
   plant(dt, sp, low) {
@@ -121,9 +121,9 @@ export class Person {
   /** the left shoulder comes forward when the arm is too short, by so many metres at most */
   stretch(x, y, z, most, full) { const P = this.P, ax = x - P[AL], ay = y - P[AL + 1], az = z - P[AL + 2], e = Math.hypot(ax, ay, az) || 1, q = clamp(e - (this.b.uarm + this.b.farm) * full, 0, most) / e; P[AL] += ax * q; P[AL + 1] += ay * q; P[AL + 2] += az * q; }
   /** the left hand lies under the wood of the short shotgun; the barrels rest in its palm */
-  fore(k, op = 0) {
+  fore(k, op = 0, near = 0, ledge = null) {
     const { x, y, z, d: d0, u: u0 } = this.gun, P = this.P, Q = this.Q, b = this.b, H = b.height / 1.8, c = Math.cos(0.72 * op), s = Math.sin(0.72 * op), d = d0.map((v, i) => v * c - u0[i] * s), u = u0.map((v, i) => v * c + d0[i] * s), l = cross(u, d), f = FORE.f.map((_, i) => l[i] * FORE.f[0] + u[i] * FORE.f[1] + d[i] * FORE.f[2]), n = FORE.n.map((_, i) => l[i] * FORE.n[0] + u[i] * FORE.n[1] + d[i] * FORE.n[2]), W = [x, y, z].map((c, i) => c + u0[i] * 0.005 + d0[i] * 0.055 + d[i] * 0.110 + u[i] * 0.011 - (f[i] * 0.082 + n[i] * 0.033) * H);
-    this.stretch(W[0], W[1], W[2], 0.09 * k, 0.96); arm(b, P, Q, 0, W[0], W[1], W[2], k, l[0] * 0.55 - d[0] * 0.1, -1, l[2] * 0.55 - d[2] * 0.1); this.hand(0, 0.62, f, [-n[0], -n[1], -n[2]], k);
+    this.stretch(W[0], W[1], W[2], 0.09 * k, 0.96); arm(b, P, Q, 0, W[0], W[1], W[2], k, ...this.out(0, W, l, 0.50 + 0.75 * near, ledge)); this.hand(0, 0.62, f, [-n[0], -n[1], -n[2]], k);
   }
   /** loading, the left hand: it brings the round to the very hole that is empty, or swings the cylinder out and in; at the shotgun it breaks the barrels at their wood */
   feed(m, held = 0) {
@@ -132,18 +132,25 @@ export class Person {
     if (t < 0.66) this.hole = m.act.hole || 0; const R = big ? ROUND.shell : ROUND.pinch, a = this.hole * Math.PI / 3 + 1.9, c = Math.cos(0.72), s = Math.sin(0.72), D = big ? d.map((v, i) => v * c - u[i] * s) : d, U = big ? u.map((v, i) => v * c + d[i] * s) : u, M = big ? at(this.hole ? 0.0118 : -0.0118, 0.005 + 0.032 * c, 0.055 + 0.032 * s) : at(0.0344 + 0.0118 * Math.sin(a), -0.0034 + 0.0118 * Math.cos(a), 0), push = smooth((t - 0.45) / 0.2) * (1 - smooth((t - 0.70) / 0.10)), q = mix(R.out, R.in, push), f0 = U.map((v, i) => v * 0.80 - l[i] * 0.60), f = f0.map((v, i) => v * R.c + D[i] * R.s), o = f0.map((v, i) => v * R.s - D[i] * R.c), T = cross(D, f0);
     const e = w * smooth((t - 0.10) / 0.24) * (1 - smooth((t - 0.80) / 0.20) * 0.75); this.pinch = t > 0.16 && t < 0.69 ? 1 : 0; put(M.map((v, i) => v + D[i] * q - (o[i] * R.p[0] - f[i] * R.p[1] + T[i] * R.p[2]) * H), f, o, e);
   }
+  /** where an elbow points: a radians out from straight down. Further out, at last a little up, as long as it would lie in the thing he aims over (ledge: its top) */
+  out(i, W, l, a, ledge) {
+    const o = i ? AR : AL, sg = i ? -1 : 1, { uarm: p, farm: q } = this.b, P = this.P, n = [W[0] - P[o], W[1] - P[o + 1], W[2] - P[o + 2]], e = Math.hypot(...n) || 1, D = clamp(e, Math.abs(p - q) + 0.01, p + q - 0.002), k = (p * p - q * q + D * D) / (2 * D), r = Math.sqrt(Math.max(0, p * p - k * k)), way = a => [l[0] * sg * Math.sin(a), -Math.cos(a), l[2] * sg * Math.sin(a)];
+    if (ledge != null) for (; a < 1.85; a += 0.12) { const w = way(a), c = (w[0] * n[0] + w[1] * n[1] + w[2] * n[2]) / e, v = w.map((x, j) => x - n[j] / e * c); if (P[o + 1] + n[1] / e * k + v[1] / (Math.hypot(...v) || 1) * r > ledge + 0.06) break; }
+    return way(ease(this.s, i ? 'outR' : 'outL', a, this.dt, 16));
+  }
   aimArm(m, A, two, dt) {
-    const h = m.hold, { d, u, g } = h, l = [u[1] * d[2] - u[2] * d[1], u[2] * d[0] - u[0] * d[2], u[0] * d[1] - u[1] * d[0]], b = this.b, P = this.P, Q = this.Q, ey = m.elbow ?? 0.22; const s = SEAT[m.gun] || SEAT.revolver, [wx, wy, wz] = g.map((v, i) => v + d[i] * s.d + l[i] * s.l + u[i] * s.u);
+    const h = m.hold, { d, u, g } = h, l = [u[1] * d[2] - u[2] * d[1], u[2] * d[0] - u[0] * d[2], u[0] * d[1] - u[1] * d[0]], b = this.b, P = this.P, Q = this.Q, near = smooth((m.tight || 0) / 0.20); const s = SEAT[m.gun] || SEAT.revolver, [wx, wy, wz] = g.map((v, i) => v + d[i] * s.d + l[i] * s.l + u[i] * s.u);
     // the shoulder goes forward with a long reach: the arm that aims is all but straight
     { const ax = wx - P[AR], ay = wy - P[AR + 1], az = wz - P[AR + 2], e = Math.hypot(ax, ay, az) || 1, q = clamp(e - (b.uarm + b.farm) * (m.gun === 'sawnoff' ? 0.90 : 0.994), m.gun === 'sawnoff' ? 0 : -0.05, 0.075) * A / e; P[AR] += ax * q; P[AR + 1] += ay * q; P[AR + 2] += az * q; }
-    arm(b, P, Q, 1, wx, wy, wz, A, -l[0] * ey, -1, -l[2] * ey); this.hand(1, 1, d.map((v, i) => v * s.c - u[i] * s.s), l, A);
-    const t2 = m.gun === 'sawnoff' ? 0 : m.braced || 0; if (t2 > 0.02 && !(m.hurtArm === 'armL')) { const o = s.over, [x, y, z] = g.map((v, i) => v + d[i] * o.d + l[i] * o.l + u[i] * o.u); this.stretch(x, y, z, 0.10 * A * t2, 0.985); arm(b, P, Q, 0, x, y, z, A * t2, l[0] * 0.5, -1, l[2] * 0.5); this.hand(0, 0.85, d.map((v, i) => v * o.c - u[i] * o.s - l[i] * o.in), l.map((v, i) => v + d[i] * o.in), A * t2); }
+    arm(b, P, Q, 1, wx, wy, wz, A, ...this.out(1, [wx, wy, wz], l, 0.216 + 0.95 * near, m.ledge)); this.hand(1, 1, d.map((v, i) => v * s.c - u[i] * s.s), l, A);
+    const t2 = m.gun === 'sawnoff' ? 0 : m.braced || 0; if (t2 > 0.02 && !(m.hurtArm === 'armL')) { const o = s.over, off = [P[HR] - wx, P[HR + 1] - wy, P[HR + 2] - wz], [x, y, z] = g.map((v, i) => v + d[i] * o.d + l[i] * o.l + u[i] * o.u + off[i]);          // on the other hand, wherever that one is: in a quick turn it lags behind the sights
+      this.stretch(x, y, z, 0.10 * A * t2, 0.985); arm(b, P, Q, 0, x, y, z, A * t2, ...this.out(0, [x, y, z], l, 0.464 + 0.75 * near, m.ledge)); this.hand(0, 0.85, d.map((v, i) => v * o.c - u[i] * o.s - l[i] * o.in), l.map((v, i) => v + d[i] * o.in), A * t2); }
   }
   /** where the gun is and where it points, as drawn: out of the hand, or out of the sights when it is up */
   gunPose(m, A, dt) {
     const G = this.gun, P = this.P, Q = this.Q; if (!m.gun) { G.k = 0; return; } const dn = rot(Q, J.handR, 0, -1, 0), d = [dn[0], dn[1], dn[2]], up = rot(Q, J.handR, 0, 0, 1), u = [up[0], up[1], up[2]], lf = rot(Q, J.handR, 1, 0, 0), l = [lf[0], lf[1], lf[2]], s = SEAT[m.gun] || SEAT.revolver; G.k = 1; for (let i = 0; i < 3; i++) { const a = d[i], b = u[i]; d[i] = a * s.c + b * s.s; u[i] = b * s.c - a * s.s; } const x = P[HR] - d[0] * s.d - l[0] * s.l - u[0] * s.u, y = P[HR + 1] - d[1] * s.d - l[1] * s.l - u[1] * s.u, z = P[HR + 2] - d[2] * s.d - l[2] * s.l - u[2] * s.u;
     // the gun sits in the palm on its whole way up; only when the arm has all but arrived do the sights say where it is
-    const far = A > 0.8 && m.hold ? Math.hypot(x - m.hold.g[0], y - m.hold.g[1], z - m.hold.g[2]) : 1, q0 = A > 0.8 ? smooth((A - 0.84) / 0.16) * (1 - smooth((far - 0.05) / 0.06)) : 0; if (q0 > 0.001) { const h = m.hold, q = q0; G.x = mix(x, h.g[0], q); G.y = mix(y, h.g[1], q); G.z = mix(z, h.g[2], q); for (let i = 0; i < 3; i++) { G.d[i] = mix(d[i], h.d[i], q); G.u[i] = mix(u[i], h.u[i], q); } } else { G.x = x; G.y = y; G.z = z; for (let i = 0; i < 3; i++) { G.d[i] = d[i]; G.u[i] = u[i]; } } const n = Math.hypot(...G.d) || 1; G.d[0] /= n; G.d[1] /= n; G.d[2] /= n; const k = G.u[0] * G.d[0] + G.u[1] * G.d[1] + G.u[2] * G.d[2]; for (let i = 0; i < 3; i++) G.u[i] -= k * G.d[i]; const e = Math.hypot(...G.u) || 1; for (let i = 0; i < 3; i++) G.u[i] /= e;
+    const far = A > 0.8 && m.hold ? Math.hypot(x - m.hold.g[0], y - m.hold.g[1], z - m.hold.g[2]) : 1, q0 = A > 0.8 ? smooth((A - 0.84) / 0.16) * (1 - smooth((far - 0.015) / 0.03)) : 0; if (q0 > 0.001) { const h = m.hold, q = q0; G.x = mix(x, h.g[0], q); G.y = mix(y, h.g[1], q); G.z = mix(z, h.g[2], q); for (let i = 0; i < 3; i++) { G.d[i] = mix(d[i], h.d[i], q); G.u[i] = mix(u[i], h.u[i], q); } } else { G.x = x; G.y = y; G.z = z; for (let i = 0; i < 3; i++) { G.d[i] = d[i]; G.u[i] = u[i]; } } const n = Math.hypot(...G.d) || 1; G.d[0] /= n; G.d[1] /= n; G.d[2] /= n; const k = G.u[0] * G.d[0] + G.u[1] * G.d[1] + G.u[2] * G.d[2]; for (let i = 0; i < 3; i++) G.u[i] -= k * G.d[i]; const e = Math.hypot(...G.u) || 1; for (let i = 0; i < 3; i++) G.u[i] /= e;
   }
   /** what both hands do at the coat and at the cylinder. m.act = { k, u } */
   actArms(m, F, R, dt) {
