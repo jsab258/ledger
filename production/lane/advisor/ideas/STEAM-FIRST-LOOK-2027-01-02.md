@@ -1,0 +1,5 @@
+# Steam, a first look (2 January 2027, four searches, his question of 15:47; real research only when we come near to selling)
+- 2026: about 35,730 new games, 44.4 % say AI (invenglobal 30605); December 59.2 % (pasqualepillitteri.it). Median of games with any review about US$300, 28 % no review at all (fragwyz.substack.com). 12 % of AI-marked games with 50+ reviews reach 85 % liked, 25 % of the others (gamesbeat, Satvat). Game Oracle: 53 % fewer reviews with the AI notice.
+- Hits: Slotbound (13 Nov, one beginner, 200,000 copies and US$1.33 million in a week, 91 %); Defilade (15 Dec, one man, no. 1 in sales, 61,000 to 65,000 copies in two days by estimate, 78 %, over 200,000 wishlists before; movements from real recordings, AI for buildings and text). Against: Codex Mortis (all AI, small), Vapor World (five people, mostly negative over AI cutscenes). Not AI but nearest to us: Schedule I (one man, crime, about two million).
+- NOT FOUND: a story-driven 3D town game made by AI that did well. Four searches are no proof.
+- For us: live AI talk needs its own notice and guards in Steam's form; Next Fest once per game; page months before.
