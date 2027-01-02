@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2027-01-01T22:56+01:00",
+ "updated": "2027-01-02T03:45+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -586,6 +586,18 @@
    "start": "2027-01-04T13:10",
    "news": "Your go of Friday 22:34 and 22:55. Read from GTA VI, The Last of Us Part II and Red Dead 2, and from ours with the same ruler. Passers-by come last, if the 1.5 points are enough.",
    "wait": "Monday 4 January, 13:10"
+  },
+  {
+   "where": "pc",
+   "state": "waiting",
+   "steps": [],
+   "name": "Things that break: research",
+   "what": "What causes damage, what every material does, who notices and who pays, and where real gives way to fun. One pane and one crate are broken in two ways each as a trial.",
+   "fit": "You read one page and say yes. Then the building run starts on the third account, before the cab.",
+   "q": "game",
+   "start": "2027-01-05T08:00",
+   "news": "Your idea of Saturday 03:40. Glass and smaller things on the street, not only cars. Nothing is built before your yes.",
+   "wait": "Tuesday 5 January, 08:00"
   },
   {
    "where": "later",
