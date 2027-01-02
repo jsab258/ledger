@@ -790,6 +790,7 @@ Blueprint: 5.12, 4.7, in lane-2026-11, production/lane/blueprint.
 8. Added 1 January, 08:15, the owner's find, for his blink (part 4): https://x.com/darkzayni/status/2138630580732305846 . A lid moved in a straight line from open to shut cuts into the eyeball half way, because it really runs on an arc. His cure: lid = open + c x shut + 4c(1 - c) x half, c from 0 to 1, "half" a shape of its own that pushes the lid out again and is nothing at both ends. By the same man: the eyeball sinks back by .79 mm on average in a slow blink (study with MRI, doi 10.1101/2022..., he names it in his answer), the lower lid slides towards the nose (Doane 1980). Look at our docker's lids half shut, from very near and from the side, before you change anything; if they do not cut in, leave them. Since 1 January the same man's whole way lies open: https://github.com/dark13b/eye-blink (MIT). Read SKILL.md and scripts, take the way, run nothing of his: lid rolled over the ball by calculation, a second skin picture for the shut lids, natural timing as a formula, and for near: a pupil that answers light with the delay of a real one. His checks are worth having: closing line nearly level, sagging 3 to 15 % of its width; outer corner about 2 mm lower when shut; look from 60 degrees aside too. His second character passed 18 of 20 of them.
 9. Dates: the night was moved from 31 December to Monday 4 January; the order's end is Tuesday 5 January, 07:00. Saturday's joining (..\together) may be the newest game: take that.
 10. Added 1 January, evening: for likeness use the points per place of block cast2, 10. From the same man, for skin: two layers of shine, a sharp one and a wide one, and the pores go 1.4 times into the sharp and only 0.3 times into the wide one; the same in both looks like wet plastic. White of the eye never white, the iris dark above and light below, a shadow of the lid on the eye.
+11. Added 2 January, the owner's find (https://x.com/Specialdad98/status/2139277834820718652 , skin worked out in Blender, no photograph): an ear with a lamp or low sun behind it glows red. On our head: thin places (rim of the ear, wings of the nose) let light from behind through, small and only then. One picture with the lamp behind him, one without.
 Blueprint: 5.1, 5.4, in lane-2026-11, production/lane/blueprint.
 
 ## room6 (job 69, 30 December, 00:10)
@@ -842,6 +843,7 @@ Blueprint: 2.4, 3.5.7, 6.2.1, 7.2, in lane-2026-11, production/lane/blueprint.
 5. Precedent: the new light could not be played on 25 December and ran at 66 to 103 pictures a second on 26 December at the same picture (look2, one point).
 6. The ruler: ..\ruler\night, node tools\ruler\ruler.mjs views <folder>, runs <folder>; tools\ruler\speed.mjs. It measures in a hidden window: a fifth too kind.
 7. Your result goes into Sunday's evening through "together" on Saturday: every change in a file of its own with one switch.
+8. Added 2 January, the owner's find (https://x.com/threejsresource/status/2139014844145668204 , a driving game on real streets, three.js, WebGPU): a whole quarter of houses is joined to ONE body for each material, so the page gives few orders. Count our orders for a street first (renderer.info); only if they are many is this worth a try.
 Blueprint: 8.1.1, 8.11.1, in lane-2026-11, production/lane/blueprint.
 
 ## quay4 (job 74, 2 January, 23:00)
@@ -853,6 +855,7 @@ Blueprint: 8.1.1, 8.11.1, in lane-2026-11, production/lane/blueprint.
 5. What a harbour of 1990 has lying about, in our own papers: production/lane/advisor/thursday-2026-12-24/hook/STREET-BOOK.md (sizes, counts, dirt), EIGHT-ROADS.md (the Quay, road 1), production/cloud-week/targets/street-dressing and wear, branch lane-2026-11. Read them before you invent a thing.
 6. His four pictures of 22 December are the look he wants (mood, colour): hold C against them too, and say where a photograph and they disagree.
 7. The pictures go onto his one page of pictures; the advisor puts them there.
+8. Added 2 January, the owner's find: https://github.com/qio3/SceneAnything (MIT; skills/scene-anything/SKILL.md and method.md; read, run nothing, its tools want an NVIDIA card). Take three of its rules: sizes from TWO things whose real size is known, and both must agree within 6 in 100; what no photograph shows is marked as guessed; a change stays only if fresh judges, who do not know which is which, prefer it. And its warning: a number that says "nearer to the photograph" was wrong where four judges' eyes were right.
 Blueprint: 4.7, 5.3.3, in lane-2026-11, production/lane/blueprint.
 
 ## rita2 (job 75, 30 December, 16:00)

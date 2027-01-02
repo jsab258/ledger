@@ -28,3 +28,5 @@ LOG.md: day, finds, which of them he sent himself and the scan did not have; wha
 WebFetch on api.github.com now puts a permission question to him (nobody asked, withdrawn). Do not call it. Instead: WebSearch for new projects, then open only links it returns; npm, Hacker News and the forum by the shell as before.
 
 - From 2 January: is Grok 5 open to ordinary customers or to programs (docs.x.ai), and at what price? The day it is: tell him, with the proposal of one fair trial (X-GAPS.md, 1 January, 21:43).
+
+- Watch (2 January): is the code of NVIDIA SceneAnything out (research.nvidia.com/labs/rtr/project/sceneanything)? Then propose a trial on one free clip of a Kent street.
