@@ -1,0 +1,13 @@
+model: claude-opus-5-6
+effort: max
+not before: 2027-01-02 11:40
+
+/goal The proof the guns still lack, for 0.2 points and not more. Met only when (1) from inside each of the four things one finds the other three at once: inside, one quiet line says which button opens the list; on the stop page the list of the four things stands large, first, lit where the pad is; proven with the pad alone by tools\dottest.mjs or a test like it, looked at in two pictures; nothing else is changed; (2) that build is frozen in ..\gunplay2\ready and ..\gunplay2\PLAY.bat starts it; (3) two fresh players who were told nothing but the buttons play it in the real window, one with the dot on and careful, one without it and bold: all four things and six fights EACH, counted by you from the log before you read a word of their lists; who has played less goes on playing and does not write; each then watches the film and names what a demanding player would hate, serious or small; (4) ..\gunplay2\VERDICT.txt: PASS only if nothing serious is named by both and nothing serious about the eye at walls, shots into cover, "Drop it!", the dot or the way back by either; else BACK with what is missing; (5) ..\gunplay2\FOR-HIM.txt true for this build, ten lines, with who played it, when, on which card, how the pad was given; MENDS.md one row more. Or at Sunday 3 January, 11:30, or at PRICE: 0.2 points: then VERDICT.txt with what is known. Print clock and points (..\COST.md) every turn. STOP in YOUR folder or one folder up: save, end; the STOP in ..\gunplay2 is the old job's. Nobody answers; you decide.
+
+START. Read block "gunplay3" in ..\SOLVED.md, ..\gunplay2\REPORT.md and the last part of MENDS.md, rule 16 of ..\HOUSE-RULES.md. Nothing more: points are few. Its maker has ended: this once you write in ..\gunplay2.
+
+PLAYERS. Helpers on a middle-sized model (sonnet), never the smallest; short orders; they write lists, no reports; one after the other.
+
+THIS PC. Window and card when ..\WINDOW.txt says free: after together2, rhythm1's ten minutes and pair1's films, today until 19:30, else Sunday from 08:00; 20:00 to 23:00 belongs to the owner. Write free only when you are truly through. room: 3.
+
+HOUSE. Nothing paid, no accounts, no installs. Stop only your own programs, by number; delete only what you made, never through a link. Never open a folder named keys. Push nothing.

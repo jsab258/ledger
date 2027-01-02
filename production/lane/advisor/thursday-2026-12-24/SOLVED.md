@@ -1123,3 +1123,11 @@ Blueprint: 1.4.8, 1.6.14 and 5.3.4, in lane-2026-11, production/lane/blueprint.
 7. Players cost: p4 and p5 with the work around them .69 points. So no third round of players without need; short orders, lists and not pictures.
 8. Speed: a number counts only if no other heavy program runs; write the load beside it.
 Blueprint: 9 (machinery), 1.1, in lane-2026-11, production/lane/blueprint.
+
+## gunplay3 (job 96, 2 January, 11:35)
+
+1. The owner said yes at 11:32: the guns may use what Sunday's game (together2) leaves over, 0.2 points at most.
+2. Why it came back: P7 (careful, dot) never left the range, P8 (bold, no dot) played one fight of six; both on the smallest model; both did not find the way back to the other three things (the list stands small at the top left of the stop page). The eye at walls, the cover, "Drop it!" and the dot are measured and good (..\gunplay2\MENDS.md, "Numbers"): do not measure them again unless you touch them.
+3. Known and NOT yours (the third account takes them from Thursday): a man who draws and fires at the very moment of a word; Frank's own body over a good part of the picture while he aims; men in the dusk hard to find; 14 seconds until "go on" after he goes down. A player who names these as serious: write it down as such, it counts as named.
+4. A player costs about 0.05. Two players, one mend, one frozen build: that is the whole job.
+Blueprint: 1.9 and 5.2, in lane-2026-11, production/lane/blueprint.
