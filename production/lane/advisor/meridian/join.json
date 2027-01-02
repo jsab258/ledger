@@ -25,8 +25,8 @@
  },
  {
   "piece": "The first speed run",
-  "made": "night to Fri 8 January",
-  "into": "week of 4 January, late",
+  "made": "night to Fri 15 January",
+  "into": "week of 11 January, late",
   "week": 0
  },
  {
@@ -37,7 +37,7 @@
  },
  {
   "piece": "Guns",
-  "made": "Fri 1 January, evening, third account, in a yard of their own",
+  "made": "Fri 1 January, evening, in a yard of their own",
   "into": "week of 4 January, once you have tried them",
   "week": 1
  },
@@ -66,10 +66,28 @@
   "week": 2
  },
  {
-  "piece": "The cab",
-  "made": "after the guns, the day comes with Sunday's plan",
+  "piece": "Things that break",
+  "made": "week of 4 January, after your yes on Tuesday",
+  "into": "week of 11 January",
+  "week": 2
+ },
+ {
+  "piece": "Break-in",
+  "made": "week of 4 January, late",
   "into": "week of 11 January, after your yes",
   "week": 2
+ },
+ {
+  "piece": "A whole fist fight",
+  "made": "week of 4 January, late, if the proof holds",
+  "into": "week of 11 January, after your yes",
+  "week": 2
+ },
+ {
+  "piece": "The cab",
+  "made": "week of 11 January",
+  "into": "week of 18 January, after your yes",
+  "week": 3
  },
  {
   "piece": "Hiding and the watchman",
@@ -79,15 +97,21 @@
  },
  {
   "piece": "Mickey's office",
-  "made": "after the cab, Rita and Mandy",
-  "into": "week of 18 January at the earliest, after your yes",
-  "week": 3
+  "made": "week of 18 January",
+  "into": "week of 25 January at the earliest, after your yes",
+  "week": 4
  },
  {
   "piece": "Rita and Mandy",
-  "made": "after the guns and the town",
-  "into": "week of 18 January at the earliest, each after your yes",
-  "week": 3
+  "made": "Rita week of 11, Mandy week of 18 January",
+  "into": "the week after each, after your yes",
+  "week": 4
+ },
+ {
+  "piece": "Follow and run",
+  "made": "week of 18 January",
+  "into": "week of 25 January, after your yes",
+  "week": 4
  },
  {
   "piece": "Voices, and lips",

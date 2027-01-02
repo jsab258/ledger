@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2027-01-02T13:20+01:00",
+ "updated": "2027-01-02T13:30+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -191,16 +191,16 @@
    "at": "2026-12-31T12:07"
   },
   {
-   "where": "cloud",
+   "where": "main",
    "state": "waiting",
    "steps": [],
    "name": "Rita",
    "what": "A second, very different person. Out of it come a builder that makes a person from a sheet, and a skill that says how.",
-   "wait": "after what is going on with everybody",
+   "wait": "week of 11 January",
    "fit": "She shows what in the way is general and what was only him.",
    "news": "Her face is chosen: number 4. Her wrinkles, spots and skin colour will be read from her portrait instead of made by rule.",
    "q": "people",
-   "start": "2027-01-07"
+   "start": "2027-01-11"
   },
   {
    "where": "pc",
@@ -232,34 +232,34 @@
    "steps": [],
    "name": "Pictures of the cast, before anybody is built",
    "what": "The 14 main people: face, half turned, full length, then all of them side by side. About 30 regulars: one full-length picture each.",
-   "wait": "night of Tuesday 5 January, 23:00",
+   "wait": "night of Tuesday 12 January, 23:00",
    "fit": "You approve a person in a minute, before hours go into building.",
    "q": "people",
    "news": "Your picks of Friday 08:05. Front and side were painted separately and often look like two people. Now each front goes onto one 3D head that is turned. Danny and Jason get younger.",
-   "start": "2027-01-05T23:00"
+   "start": "2027-01-12T23:00"
   },
   {
-   "where": "cloud",
+   "where": "main",
    "state": "waiting",
    "steps": [],
    "name": "Mandy, 24",
    "what": "Rita's clerk: the first young face, dressed for a Friday night in 1990. A fresh session makes her with nothing but the builder and the skill.",
-   "wait": "after Rita",
+   "wait": "week of 18 January",
    "fit": "The proof that it can be repeated, and the true hours for each further person.",
    "news": "Her face is chosen: 2b. Her figure: number 2, with smaller breasts.",
    "q": "people",
-   "start": "2027-01-07"
+   "start": "2027-01-18"
   },
   {
-   "where": "cloud",
+   "where": "main",
    "state": "waiting",
    "steps": [],
    "name": "Mickey's office",
    "what": "One room at the best quality we can reach.",
-   "wait": "after Mandy",
+   "wait": "week of 18 January",
    "fit": "After the light and the small things.",
    "q": "places",
-   "start": "2027-01-07"
+   "start": "2027-01-18"
   },
   {
    "where": "pc",
@@ -274,25 +274,27 @@
    "at": "2027-01-01T11:01"
   },
   {
-   "where": "cloud",
+   "where": "main",
    "state": "waiting",
    "steps": [],
    "name": "The cab",
    "what": "One car at the best quality we can reach.",
-   "wait": "on your main account, after the guns; the day comes with Sunday's plan",
+   "wait": "week of 11 January",
    "fit": "You see it from close up nearly every minute you drive.",
    "q": "places",
-      "news": "You picked design A on Friday. First it is held against photographs of real minicabs of the late eighties and corrected. Damage is in from the start: scratches, dents, broken lamps, things that hang and fall off, a bent wheel."
+   "news": "You picked design A on Friday. First it is held against photographs of real minicabs of the late eighties and corrected. Damage is in from the start: scratches, dents, broken lamps, things that hang and fall off, a bent wheel.",
+   "start": "2027-01-11"
   },
   {
-   "where": "cloud",
+   "where": "main",
    "state": "waiting",
    "steps": [],
    "name": "What is going on with everybody",
    "what": "Everybody in the town gets a life of his own: good news, trouble, somebody he waits for, somewhere he must be. One thing leads to the next, with or without you, and you must be able to find every one of them. First as text in the town's rules, a hundred lives.",
-   "wait": "on your main account, after the cab; the day comes with Sunday's plan",
+   "wait": "week of 11 January, earlier if another account has room",
    "fit": "Your idea of 30 December. It comes before the everyday lines, so that people have something to talk about. Then three of them go into the two evenings.",
-   "q": "game"
+   "q": "game",
+   "start": "2027-01-11"
   },
   {
    "where": "mac",
@@ -300,9 +302,9 @@
    "steps": [],
    "name": "Ordinary days",
    "what": "600 to 800 everyday lines for 17 people.",
-   "wait": "after what is going on with everybody, at the earliest from Wednesday, 6 January",
+   "wait": "after what is going on with everybody, a bonus when the second account has room",
    "q": "game",
-   "start": "2027-01-06"
+   "start": "2027-01-18"
   },
   {
    "where": "pc",
@@ -346,7 +348,7 @@
    "steps": [],
    "name": "The town moves to the south-east coast",
    "what": "England, still 1990. Finds the exact stretch of coast, counts everything northern in our work and writes the rules for the change.",
-   "wait": "the change itself, from Monday",
+   "wait": "the change itself: week of 11 January, earlier if another account has room",
    "fit": "Before any more lines are recorded.",
    "q": "speak",
    "start": "2027-01-01T00:05",
@@ -591,11 +593,56 @@
    "steps": [],
    "name": "Things that break: research",
    "what": "What causes damage, what every material does, who notices and who pays, and where real gives way to fun. One pane and one crate are broken in two ways each as a trial.",
-   "fit": "You read one page and say yes. Then the building run gets its day on your main account, before the cab.",
+   "fit": "You read one page on Tuesday evening and say yes. Then it is built, the same week.",
    "q": "game",
    "start": "2027-01-05T08:00",
    "news": "Your idea of Saturday 03:40. Glass and smaller things on the street, not only cars. Nothing is built before your yes.",
    "wait": "Tuesday 5 January, 08:00"
+  },
+  {
+   "where": "main",
+   "state": "waiting",
+   "steps": [],
+   "name": "Things that break, built",
+   "what": "Windows, bottles, crates, lamps, doors: what you throw, hit, drive into or shoot breaks the way its material does, and the street hears it.",
+   "wait": "your yes to the page of Tuesday 5 January",
+   "fit": "One finished sample first, then the rest. The break-in takes its doors and its glass from here.",
+   "q": "game",
+   "start": "2027-01-06",
+   "news": "You said yes to three big runs a week on Saturday 2 January, this one first."
+  },
+  {
+   "where": "main",
+   "state": "waiting",
+   "steps": [],
+   "name": "In by the back door",
+   "what": "Sneak up, open or force a door, search a room, take something, get out unseen. And what the people do who hear you.",
+   "wait": "week of 4 January, after the things that break",
+   "fit": "Ten of the seventy-three things you can do get their hands here.",
+   "q": "game",
+   "start": "2027-01-07"
+  },
+  {
+   "where": "main",
+   "state": "waiting",
+   "steps": [],
+   "name": "A whole fist fight",
+   "what": "Blocking, grabbing, shoving somebody into a wall, picking up a bat, giving up, helping up.",
+   "wait": "week of 4 January, if the two movements made whole convince",
+   "fit": "Today you can only punch and shove. Two bodies that hold each other failed twice before, so the proof comes first.",
+   "q": "game",
+   "start": "2027-01-08"
+  },
+  {
+   "where": "main",
+   "state": "waiting",
+   "steps": [],
+   "name": "Follow and run",
+   "what": "Stay behind somebody without being noticed, catch somebody who runs, or get away over walls and through back lanes.",
+   "wait": "week of 18 January",
+   "fit": "The last of the big runs you agreed on 2 January.",
+   "q": "game",
+   "start": "2027-01-18"
   },
   {
    "where": "later",
@@ -611,8 +658,8 @@
    "steps": [],
    "name": "Same picture, faster: the first try",
    "what": "Your principle: quality first, then a run that does nothing but make it fast. The quay in rain with twenty people, from 45 to 51 pictures a second to 60, and nobody may see a difference.",
-   "wait": "Thursday 7 January, 23:00",
-   "start": "2027-01-07T23:00",
+   "wait": "Thursday 14 January, 23:00",
+   "start": "2027-01-14T23:00",
    "q": "speed",
    "news": "Moved by a week: this week's allowance goes into the joining and the new check."
   },
@@ -622,7 +669,7 @@
    "steps": [],
    "name": "The second speed run, with a comparison for you",
    "what": "Our street in the rain twice on your screen: as it is, and with the street drawn smaller while Frank and whoever is near him stay sharp. You are not told which is which.",
-   "wait": "in the week after Sunday, 3 January",
+   "wait": "after the first speed run, week of 18 January",
    "fit": "If you cannot tell them apart, the time saved goes into trees, light and more people.",
    "q": "speed",
    "news": "From your find of 30 December, the browser games of Dhruv Saroha."
@@ -890,8 +937,8 @@
    "what": "The first twenty for the evening, made with lists of touches on the game's own dressed people: smoking at the rail, handing something over, carrying a box, tea, the newspaper, sweeping, two who talk, a door, a car.",
    "fit": "So that it is not forgotten: it stays laid in on your PC.",
    "q": "move",
-   "start": "2027-01-08T07:00",
-   "wait": "held since Friday: first the proof with two movements made whole",
+   "start": "2027-01-15T07:00",
+   "wait": "Friday 15 January, after the proof with two movements made whole",
    "news": "Your word of 31 December: it really needs fixing. Frank gives with his whole body, Danny really opens it, no thumb goes through the paper. The same stiffness is looked for in all twenty movements."
   },
   {
@@ -1032,9 +1079,9 @@
    "steps": [],
    "name": "Four pictures of our own quay",
    "what": "The same quay three times: as in the game, with a film's light, and with more things and wear. It shows whether our street lacks light or detail, and gives the builders a target.",
-   "wait": "night of Wednesday 6 January",
+   "wait": "night of Wednesday 13 January",
    "q": "places",
-   "start": "2027-01-02T23:00",
+   "start": "2027-01-13T23:00",
    "news": "Moved by four days, so that they show the harbour of the new place."
   }
  ],
@@ -2367,8 +2414,8 @@
   },
   {
    "piece": "The first speed run",
-   "made": "night to Fri 8 January",
-   "into": "week of 4 January, late",
+   "made": "night to Fri 15 January",
+   "into": "week of 11 January, late",
    "week": 0
   },
   {
@@ -2379,7 +2426,7 @@
   },
   {
    "piece": "Guns",
-   "made": "Fri 1 January, evening, third account, in a yard of their own",
+   "made": "Fri 1 January, evening, in a yard of their own",
    "into": "week of 4 January, once you have tried them",
    "week": 1
   },
@@ -2408,10 +2455,28 @@
    "week": 2
   },
   {
-   "piece": "The cab",
-   "made": "after the guns, the day comes with Sunday's plan",
+   "piece": "Things that break",
+   "made": "week of 4 January, after your yes on Tuesday",
+   "into": "week of 11 January",
+   "week": 2
+  },
+  {
+   "piece": "Break-in",
+   "made": "week of 4 January, late",
    "into": "week of 11 January, after your yes",
    "week": 2
+  },
+  {
+   "piece": "A whole fist fight",
+   "made": "week of 4 January, late, if the proof holds",
+   "into": "week of 11 January, after your yes",
+   "week": 2
+  },
+  {
+   "piece": "The cab",
+   "made": "week of 11 January",
+   "into": "week of 18 January, after your yes",
+   "week": 3
   },
   {
    "piece": "Hiding and the watchman",
@@ -2421,15 +2486,21 @@
   },
   {
    "piece": "Mickey's office",
-   "made": "after the cab, Rita and Mandy",
-   "into": "week of 18 January at the earliest, after your yes",
-   "week": 3
+   "made": "week of 18 January",
+   "into": "week of 25 January at the earliest, after your yes",
+   "week": 4
   },
   {
    "piece": "Rita and Mandy",
-   "made": "after the guns and the town",
-   "into": "week of 18 January at the earliest, each after your yes",
-   "week": 3
+   "made": "Rita week of 11, Mandy week of 18 January",
+   "into": "the week after each, after your yes",
+   "week": 4
+  },
+  {
+   "piece": "Follow and run",
+   "made": "week of 18 January",
+   "into": "week of 25 January, after your yes",
+   "week": 4
   },
   {
    "piece": "Voices, and lips",
