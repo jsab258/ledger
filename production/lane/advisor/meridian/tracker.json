@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2027-01-02T03:45+01:00",
+ "updated": "2027-01-02T07:30+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -376,7 +376,7 @@
    "fit": "Your measure: professional writers and actors. Only after your yes are the other people written and recorded anew.",
    "q": "speak",
    "start": "2027-01-01T13:05",
-   "news": "Written and spoken many times. Programs that read still pick out our writing every time. Three scenes of a better kind are spoken on Saturday morning; then an outside judge listens, then you.",
+   "news": "Programs that read still pick out our writing every time. The reason was found by counting: our people talk about what was, professional ones do something now. Two scenes are new since then, four are spoken. An outside judge listens next, then you.",
    "at": "2027-01-01T13:05",
    "wait": "Saturday"
   },
@@ -787,16 +787,15 @@
   },
   {
    "where": "pc",
-   "state": "running",
+   "state": "waiting",
    "steps": [],
    "name": "The first joining",
    "what": "Sunday's game: the mended night, the Thursday after it, water, trees and puddles, the smoking man, the crate and the envelope, the voices of Haigh, Ada and Ron, the new surnames, better lines for the pad, and two changes that make it faster. Not the new walk, not the other sixteen movements.",
    "fit": "Without it you would decide on Sunday from pieces that never stood together.",
    "q": "speed",
    "start": "2027-01-01T13:15",
-   "at": "2027-01-01T13:15",
-   "news": "Everything you approved is in and the build is frozen. A fresh player plays both evenings with the pad alone tonight, a second one on Saturday on the mended build. Frank's punch gets faster on Saturday morning.",
-   "wait": "Sunday about noon"
+   "news": "Five fresh players in one night: four reached the last page of both evenings, no crash, no freeze; the fifth was cut off when the job reached its limit. Frank's punch lands after 0.25 seconds. The newest build, without the faults the fourth player named, still has to be played through.",
+   "wait": "your word: one more point for the last checks"
   },
   {
    "where": "pc",
@@ -848,15 +847,15 @@
   },
   {
    "where": "pc",
-   "state": "running",
+   "state": "done",
    "steps": [],
    "name": "Real hands",
    "what": "Real finger movements of everyday acts, from free recordings with a glove and from free films, brought into one library. So no finger of our people is invented any more.",
    "fit": "They go into the proof of Monday: two movements made whole.",
    "q": "move",
    "start": "2027-01-01T12:45",
-   "at": "2027-01-01T12:45",
-   "news": "345 real movements of hands collected so far, all free.",
+   "at": "2027-01-01T23:24",
+   "news": "281 movements recorded with gloves and 64 more, all free. 72 pieces of talking hands from films were read but nobody has looked at them yet.",
    "wait": "Sunday 16:00"
   },
   {
@@ -868,7 +867,7 @@
    "fit": "The proof of the way. If you find a fault at first sight, no more are made like this. If not, the other movements follow.",
    "q": "move",
    "start": "2027-01-01T13:05",
-   "news": "Jason helps Herbert up: nearly through, the last touch at the elbow is left. Then the two women who talk.",
+   "news": "Both are built and measured. The films are made this weekend, then they are looked at part by part, then you see them. Known so far: the blouse of one woman frays at the shoulder when she lifts her arm.",
    "at": "2027-01-01T13:05",
    "wait": "Monday 01:00"
   },
