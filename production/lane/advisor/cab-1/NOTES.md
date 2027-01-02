@@ -30,3 +30,6 @@
 - FIRST PART OF cab-1/PROMPT.txt: A beside photographs of what really drove as minicabs outside London then (Ford Sierra, Vauxhall Cavalier, Nissan Bluebird, Peugeot 405, Lada: https://www.taxi-point.co.uk/post/taxi-drivers-look-back-on-the-1990s-a-licence-to-print-money-maps-in-the-glovebox-and-diesel-at ; also Montego, Carina): nose, lamps, glass, pillars, bumpers, wheels, inside; correct A, then build. Photographs only to look at.
 
 - MEASURE FOR THE INSIDE (his find, 1 January, 21:02): RAVE34, rave34.com (kamenev.72, three.js 187, WebGPU). Night, lit dials and radio, drops and snow on the glass, mirror, arms at the wheel. Our talks in the cab (fare, radio) are seen from there: hold the inside beside it, as well as beside photographs.
+
+## Second measure for the inside (2 January 2027, 03:30)
+Endless Road v3, endless.nekdenis.dev (his link of 03:25), camera "Driver": five dials with lit needles, grain on the dashboard, seam lines, sun visors, wipers lying on the glass, two hands on a wooden wheel, mirrors that work, the street sharp behind the glass. Beside RAVE34 (night) this is the one for daylight. Weaker than ours must be: the skin of the hands.
