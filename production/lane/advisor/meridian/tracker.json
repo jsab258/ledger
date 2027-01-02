@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2027-01-02T07:30+01:00",
+ "updated": "2027-01-02T10:50+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -571,7 +571,7 @@
    "fit": "In a yard of their own, like the hiding yard, so that the PC works for the evening you play on Sunday.",
    "q": "game",
    "start": "2026-12-31T11:04",
-   "news": "Tried on your PC on Friday evening: BACK. Fast enough (94 pictures a second, worst second 64) and the pad works, but near walls the eye jumps or sees only brick, and shots go into your own cover. Being mended tonight; two fresh players on Saturday morning.",
+   "news": "Back again on Saturday morning. Near walls, in cover and with the dot it now measures well. But the last two fresh players did not play enough to count: one never left the range, one played one fight of six. The way back to the list of scenes is hard to find and has to be mended first.",
    "at": "2027-01-01T19:34",
    "wait": "Saturday about noon"
   },
@@ -794,7 +794,8 @@
    "fit": "Without it you would decide on Sunday from pieces that never stood together.",
    "q": "speed",
    "start": "2027-01-01T13:15",
-   "news": "Seven fresh players so far, no crash, no freeze. Number six and seven both took the newest build to its last page on Saturday morning. What they named is mended, number eight is playing that now. Every one of them still heard somebody claim a thing that never happened."
+   "news": "Seven fresh players so far, no crash, no freeze. Number six and seven both took the newest build to its last page on Saturday morning. What they named is mended, number eight is playing that now. Every one of them still heard somebody claim a thing that never happened.",
+   "at": "2027-01-02T07:45"
   },
   {
    "where": "pc",
