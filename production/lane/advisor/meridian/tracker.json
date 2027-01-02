@@ -1,6 +1,6 @@
 {
  "shape": 2,
- "updated": "2027-01-02T10:50+01:00",
+ "updated": "2027-01-02T13:20+01:00",
  "goal": "A big studio game, made completely with AI.",
  "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
  "road": [
@@ -173,7 +173,7 @@
    "steps": [],
    "name": "The docker again, by a stranger",
    "what": "A fresh session on another account gets only the written recipe and the free bases, no code and no picture of him. Eight hours at most.",
-   "wait": "when you like, not on the third account before Thursday",
+   "wait": "a bonus: when another account has room, nothing waits for it",
    "fit": "Shows whether the way can be written down, or lives only in the code. That decides what Rita's session gets.",
    "q": "people"
   },
@@ -279,11 +279,10 @@
    "steps": [],
    "name": "The cab",
    "what": "One car at the best quality we can reach.",
-   "wait": "third account from Thursday 7 January, after the guns",
+   "wait": "on your main account, after the guns; the day comes with Sunday's plan",
    "fit": "You see it from close up nearly every minute you drive.",
    "q": "places",
-   "start": "2027-01-07",
-   "news": "You picked design A on Friday. First it is held against photographs of real minicabs of the late eighties and corrected. Damage is in from the start: scratches, dents, broken lamps, things that hang and fall off, a bent wheel."
+      "news": "You picked design A on Friday. First it is held against photographs of real minicabs of the late eighties and corrected. Damage is in from the start: scratches, dents, broken lamps, things that hang and fall off, a bent wheel."
   },
   {
    "where": "cloud",
@@ -291,10 +290,9 @@
    "steps": [],
    "name": "What is going on with everybody",
    "what": "Everybody in the town gets a life of his own: good news, trouble, somebody he waits for, somewhere he must be. One thing leads to the next, with or without you, and you must be able to find every one of them. First as text in the town's rules, a hundred lives.",
-   "wait": "third account, after the cab",
+   "wait": "on your main account, after the cab; the day comes with Sunday's plan",
    "fit": "Your idea of 30 December. It comes before the everyday lines, so that people have something to talk about. Then three of them go into the two evenings.",
-   "q": "game",
-   "start": "2027-01-02"
+   "q": "game"
   },
   {
    "where": "mac",
@@ -593,7 +591,7 @@
    "steps": [],
    "name": "Things that break: research",
    "what": "What causes damage, what every material does, who notices and who pays, and where real gives way to fun. One pane and one crate are broken in two ways each as a trial.",
-   "fit": "You read one page and say yes. Then the building run starts on the third account, before the cab.",
+   "fit": "You read one page and say yes. Then the building run gets its day on your main account, before the cab.",
    "q": "game",
    "start": "2027-01-05T08:00",
    "news": "Your idea of Saturday 03:40. Glass and smaller things on the street, not only cars. Nothing is built before your yes.",
@@ -2411,7 +2409,7 @@
   },
   {
    "piece": "The cab",
-   "made": "third account, from Thu 7 January",
+   "made": "after the guns, the day comes with Sunday's plan",
    "into": "week of 11 January, after your yes",
    "week": 2
   },
@@ -2423,13 +2421,13 @@
   },
   {
    "piece": "Mickey's office",
-   "made": "third account, after the cab, Rita and Mandy",
+   "made": "after the cab, Rita and Mandy",
    "into": "week of 18 January at the earliest, after your yes",
    "week": 3
   },
   {
    "piece": "Rita and Mandy",
-   "made": "third account, after the guns and the town",
+   "made": "after the guns and the town",
    "into": "week of 18 January at the earliest, each after your yes",
    "week": 3
   },

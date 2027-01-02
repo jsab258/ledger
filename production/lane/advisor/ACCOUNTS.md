@@ -1,5 +1,7 @@
 # Which account does what
 
+**2 January 2027, 13:18, HIS WORD, over everything below: "We do everything on this acc. 2nd/3rd accs are just bonus." Every order, day and price is planned on the MAIN account. The second and third take only what nothing waits for; if they have no room, nothing moves.**
+
 **27 December, 00:21: order and dates of the experiments stand in ADVISOR-COMMITMENTS.md (entry of that time) and on the Meridian page; where this file says otherwise, they hold.**
 
 26 December 2026, 18:05, on his word of 17:59. Principle: the main account does what needs his PC (graphics card, game window, voices, the build he plays); the Mac does rules and text; the cloud makes single things that are judged by pictures. Kept current by the advisor.
