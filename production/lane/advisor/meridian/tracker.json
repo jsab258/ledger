@@ -1,29 +1,29 @@
 {
  "shape": 2,
- "updated": "2027-01-02T13:30+01:00",
+ "updated": "2027-01-02T15:26+01:00",
  "goal": "A big studio game, made completely with AI.",
- "now": "You decided on 30 December: on without Unreal, for now. This week makes single pieces. Whatever you approve goes into the evening you play, one piece after the other.",
+ "now": "You decided on 2 January: three big pieces a week, all on your main account. Whatever you approve goes into the game you play, one piece after the other.",
  "road": [
   {
-   "name": "Single pieces",
-   "when": "this week",
+   "name": "You play the evening again",
+   "when": "this weekend",
    "state": "here"
   },
   {
-   "name": "You play the evening again",
-   "when": "Sun 3 Jan"
-  },
-  {
-   "name": "The pieces go in",
+   "name": "Three big pieces a week, each in the game a week later",
    "when": "January"
   },
   {
    "name": "Two evenings in a row",
-   "when": "mid Jan to early Feb"
+   "when": "late January to late February"
+  },
+  {
+   "name": "Any crime in three streets",
+   "when": "mid March to late May"
   },
   {
    "name": "The first week, whole",
-   "when": "spring"
+   "when": "mid May to the end of August"
   }
  ],
  "questions": [
