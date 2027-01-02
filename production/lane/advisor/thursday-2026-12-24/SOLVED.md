@@ -1111,3 +1111,15 @@ Blueprint: 1.9 and 6.11.6, in lane-2026-11, production/lane/blueprint.
 8. Bounds: canon 1988 to 1992, Britain; no drink (bottles are milk and lemonade), no gambling, no children; light gore only; no new pallets or skips; third person. Cars: what the game has is good, here only what it does to other things. The evening never under 30 pictures a second.
 9. Who uses it: the owner reads PAGE.html and says yes; then ORDER.txt goes to the third account from Thursday 7 January, after the guns and before the cab (the cab takes its glass and lamps from it).
 Blueprint: 1.4.8, 1.6.14 and 5.3.4, in lane-2026-11, production/lane/blueprint.
+
+## together2 (job 95, 2 January, 07:45)
+
+1. The owner said yes at 07:41 to one more point for Sunday's game (A: two fresh players finish the newest version, its speed is measured again). His rule of 1 January: "Like I said I dont want to playtest untested" games; ready is a line with a name in it (..\PLAYERS.md).
+2. Where it stands: PLAY.bat calls 0102-0255_third (state 1de7164), played to the end by p4, whose faults are still in it: people tell him what he never did (Sheila's twenty pounds ninety, Ada's wall, Darren's debt that stays open). 0102-0357_fourth (326dc53) has those mended; p5 was cut off on it at Thursday 18.42 by the price. In both lie about a dozen mends after p5, written, unchecked, four recordings in voice\rec\ready.
+3. First to try for the recording that ends elsewhere: it was cut off in the middle of a talk with live replies; the last part may never have been written. Play p5's part up to the last finished talk and compare there; then make a short evening of your own, break it off in a talk in the same way and compare.
+4. Known and left alone unless a player is stopped by it: waiting on Wednesday from 20.40 to 22.10; typed words sometimes missed; the camera in doorways and house fronts; only Rita's window breaks; an arrest is one black page. They stand in SUNDAY.md.
+5. The blow (.25 s) was looked at by the advisor in pictures, from three sides: good, leave it.
+6. ..\together\kept\for-gunrows stays until Monday 19:45 (gunrows needs it). livevoice stays as it is: without it nobody answers aloud.
+7. Players cost: p4 and p5 with the work around them .69 points. So no third round of players without need; short orders, lists and not pictures.
+8. Speed: a number counts only if no other heavy program runs; write the load beside it.
+Blueprint: 9 (machinery), 1.1, in lane-2026-11, production/lane/blueprint.
